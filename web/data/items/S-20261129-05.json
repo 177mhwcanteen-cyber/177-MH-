@@ -1,0 +1,33 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261129-05",
+ "date": "2026-11-29",
+ "by": "साथी → विक्रम जी (3600)",
+ "note": "J.REX सुपर ताला नं. 1 ₹80 × 10 (बिना बारकोड) रैक 11-33",
+ "items": [
+  {
+   "id": "g-jrex-super-padlock-no-1",
+   "name": "J.REX SUPER PADLOCK NO. 1",
+   "short": "J.REX SUPER LOCK NO.1",
+   "hi": "जे.रेक्स सुपर ताला नं. 1",
+   "brand": "J.REX",
+   "alias": "tala lock padlock jrex j rex super no 1 ताला",
+   "cat": "daily",
+   "sub": "home",
+   "unit": "pc",
+   "mrp": 80,
+   "sale": 80,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "11-33",
+   "ph": "b2de5b01",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  }
+ ]
+}
