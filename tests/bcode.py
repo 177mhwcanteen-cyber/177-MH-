@@ -55,6 +55,11 @@ async def main():
         a4 = await pg.evaluate("window.__a4"); await pg.evaluate("SE.printA4=SE._pa")
         assert a4 and "सामान" in a4[0] and "<table>" in a4[1] and "📍 रैक" in a4[1] and "☐" in a4[1] and "कोड" in a4[1], (a4 or ["",""])[0]
         open(f"{SHOTS}/b1-a4.html","w").write(a4[1])
+        # 📲 29-11: WhatsApp सूची — नया ऊपर, #कोड, लेबल = स्टॉक
+        await pg.evaluate("window.__wa=null;SE._wa0=SE.wa;SE.wa=(p,t)=>{window.__wa=t;return true}")
+        await pg.click("[data-sbcwa]"); await pg.wait_for_timeout(200)
+        wa = await pg.evaluate("window.__wa"); await pg.evaluate("SE.wa=SE._wa0")
+        assert wa and "1. #" in wa and "लेबल" in wa and "12 लेबल" in wa, wa
         # 🏷️ 12 लेबल (स्टॉक जितने) + MRP चालू
         await pg.click(f'.sbc-c[data-sbcid="{A}"] [data-sbcadd]')
         q = await pg.evaluate(f"SL.list().find(r=>r.id==='{A}')"); assert q and q["n"] == 12 and q.get("mrp"), q
