@@ -1,0 +1,735 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261129-03",
+ "date": "2026-11-29",
+ "by": "मनजीत भाई → विक्रम जी (3600)",
+ "note": "मनजीत भाई की WhatsApp सूची: 29 नए सामान (रैक बाद में) + मिश्री +24, 4 सामान की गिनती, टूथपिक ₹45, 3 चॉकलेट की श्रेणी ठीक",
+ "items": [
+  {
+   "id": "b8904063253842",
+   "name": "HALDIRAM SALTED PEANUTS",
+   "short": "HALDIRAM PEANUTS 200G",
+   "hi": "हल्दीराम नमकीन मूँगफली",
+   "brand": "HALDIRAM",
+   "size": "200g",
+   "alias": "haldiram salted peanuts हल्दीराम नमकीन मूँगफली",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8904063253842",
+   "mrp": 65,
+   "sale": 65,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "d7687b0f",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901414000896",
+   "name": "BIKANO KAJU MIXTURE",
+   "short": "BIKANO KAJU MIXTURE",
+   "hi": "बीकानो काजू मिक्सचर",
+   "brand": "BIKANO",
+   "alias": "bikano kaju mixture बीकानो काजू मिक्सचर",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8901414000896",
+   "mrp": 80,
+   "sale": 80,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "56709a32",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901414015517",
+   "name": "BIKANO SHAHI MIXTURE",
+   "short": "BIKANO SHAHI MIXTURE",
+   "hi": "बीकानो शाही मिक्सचर",
+   "brand": "BIKANO",
+   "alias": "bikano shahi mixture बीकानो शाही मिक्सचर",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8901414015517",
+   "mrp": 120,
+   "sale": 120,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "7e3b2642",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901242150107",
+   "name": "BAMBINO SOUPER TOMATO SOUP",
+   "short": "BAMBINO TOMATO SOUP",
+   "hi": "बैम्बिनो सूपर टोमैटो सूप",
+   "brand": "BAMBINO",
+   "alias": "bambino souper tomato soup बैम्बिनो सूपर टोमैटो सूप",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8901242150107",
+   "mrp": 50,
+   "sale": 50,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "acc3974e",
+   "open": {
+    "qty": 13,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b4987176373267",
+   "name": "TIDE DOUBLE POWER",
+   "short": "TIDE DOUBLE POWER",
+   "hi": "टाइड डबल पावर (पैकेट)",
+   "brand": "TIDE",
+   "alias": "tide double power टाइड डबल पावर (पैकेट)",
+   "cat": "daily",
+   "sub": "clean",
+   "unit": "pc",
+   "barcode": "4987176373267",
+   "mrp": 65,
+   "sale": 65,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "94dc20c7",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8909081000249",
+   "name": "SUNFEAST DARK FANTASY SANDWICH CREME",
+   "short": "DARK FANTASY SNDWCH CRM",
+   "hi": "डार्क फैंटेसी सैंडविच क्रीम",
+   "brand": "SUNFEAST",
+   "alias": "sunfeast dark fantasy sandwich creme डार्क फैंटेसी सैंडविच क्रीम",
+   "cat": "kirana",
+   "sub": "sweet",
+   "unit": "pc",
+   "barcode": "8909081000249",
+   "mrp": 30,
+   "sale": 30,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "7449a90b",
+   "open": {
+    "qty": 10,
+    "exp": "2027-04",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901023026706",
+   "name": "GOOD KNIGHT FLASH LIQUID VAPORISER COMBO",
+   "short": "GOODKNIGHT FLASH COMBO",
+   "hi": "गुड नाइट फ्लैश मशीन + रिफ़िल",
+   "brand": "GOOD",
+   "alias": "good knight flash liquid vaporiser combo गुड नाइट फ्लैश मशीन + रिफ़िल",
+   "cat": "daily",
+   "sub": "home",
+   "unit": "pc",
+   "barcode": "8901023026706",
+   "mrp": 115,
+   "sale": 115,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "dcfb8ec5",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901571011032",
+   "name": "ENO FRUIT SALT LEMON BOTTLE",
+   "short": "ENO LEMON 100G",
+   "hi": "ENO लेमन बोतल",
+   "brand": "ENO",
+   "size": "100g",
+   "alias": "eno fruit salt lemon bottle ENO लेमन बोतल",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "8901571011032",
+   "mrp": 185,
+   "sale": 185,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "1429c6fd",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8906001053323",
+   "name": "MOTHERS RECIPE GINGER PASTE",
+   "short": "MOTHERS GINGER PASTE",
+   "hi": "मदर्स रेसिपी अदरक पेस्ट",
+   "brand": "MOTHERS",
+   "alias": "mothers recipe ginger paste मदर्स रेसिपी अदरक पेस्ट",
+   "cat": "kirana",
+   "sub": "achar",
+   "unit": "pc",
+   "barcode": "8906001053323",
+   "mrp": 53,
+   "sale": 53,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "ae3c373a",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901207025365",
+   "name": "DABUR HONEY",
+   "short": "DABUR HONEY",
+   "hi": "डाबर हनी",
+   "brand": "DABUR",
+   "alias": "dabur honey डाबर हनी",
+   "cat": "kirana",
+   "sub": "rashan",
+   "unit": "pc",
+   "barcode": "8901207025365",
+   "mrp": 150,
+   "sale": 150,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "ba629230",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901571013333",
+   "name": "ENO 3 IN 1 SIXER PACK",
+   "short": "ENO 3IN1 SIXER",
+   "hi": "ENO 3-इन-1 (6 पाउच)",
+   "brand": "ENO",
+   "alias": "eno 3 in 1 sixer pack ENO 3-इन-1 (6 पाउच)",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "8901571013333",
+   "mrp": 60,
+   "sale": 60,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "47137dda",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901396354604",
+   "name": "DETTOL ANTISEPTIC LIQUID 550 ML",
+   "short": "DETTOL LIQUID 550ML",
+   "hi": "डेटॉल एंटीसेप्टिक 550 ml",
+   "brand": "DETTOL",
+   "size": "550ml",
+   "alias": "dettol antiseptic liquid 550 ml डेटॉल एंटीसेप्टिक 550 ml",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "8901396354604",
+   "mrp": 290,
+   "sale": 290,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "6cf2474d",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901023021701",
+   "name": "GOOD KNIGHT FLASH REFILL",
+   "short": "GOODKNIGHT FLASH REFILL",
+   "hi": "गुड नाइट फ्लैश रिफ़िल",
+   "brand": "GOOD",
+   "alias": "good knight flash refill गुड नाइट फ्लैश रिफ़िल",
+   "cat": "daily",
+   "sub": "home",
+   "unit": "pc",
+   "barcode": "8901023021701",
+   "mrp": 100,
+   "sale": 100,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "00f4141d",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901396117209",
+   "name": "LIZOL LAVENDER FLOOR CLEANER 975 ML",
+   "short": "LIZOL LAVENDER 975ML",
+   "hi": "लाइज़ॉल लैवेंडर 975 ml",
+   "brand": "LIZOL",
+   "size": "975ml",
+   "alias": "lizol lavender floor cleaner 975 ml लाइज़ॉल लैवेंडर 975 ml",
+   "cat": "daily",
+   "sub": "clean",
+   "unit": "pc",
+   "barcode": "8901396117209",
+   "mrp": 249,
+   "sale": 249,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "46f0e05f",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901396476146",
+   "name": "COLIN GLASS CLEANER",
+   "short": "COLIN GLASS CLEANER",
+   "hi": "कॉलिन ग्लास क्लीनर",
+   "brand": "COLIN",
+   "alias": "colin glass cleaner कॉलिन ग्लास क्लीनर",
+   "cat": "daily",
+   "sub": "clean",
+   "unit": "pc",
+   "barcode": "8901396476146",
+   "mrp": 120,
+   "sale": 120,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "193f40a7",
+   "open": {
+    "qty": 18,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901396113003",
+   "name": "LIZOL FLORAL FLOOR CLEANER 500 ML",
+   "short": "LIZOL FLORAL 500ML",
+   "hi": "लाइज़ॉल फ्लोरल 500 ml",
+   "brand": "LIZOL",
+   "size": "500ml",
+   "alias": "lizol floral floor cleaner 500 ml लाइज़ॉल फ्लोरल 500 ml",
+   "cat": "daily",
+   "sub": "clean",
+   "unit": "pc",
+   "barcode": "8901396113003",
+   "mrp": 129,
+   "sale": 129,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "9657b3e6",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8904000925832",
+   "name": "ANCHOR TOOTHBRUSH",
+   "short": "ANCHOR TOOTHBRUSH",
+   "hi": "एंकर टूथब्रश",
+   "brand": "ANCHOR",
+   "alias": "anchor toothbrush एंकर टूथब्रश",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "8904000925832",
+   "mrp": 45,
+   "sale": 45,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "03bf2986",
+   "open": {
+    "qty": 12,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901396350200",
+   "name": "DETTOL ANTISEPTIC LIQUID 125 ML",
+   "short": "DETTOL LIQUID 125ML",
+   "hi": "डेटॉल एंटीसेप्टिक छोटा",
+   "brand": "DETTOL",
+   "size": "125ml",
+   "alias": "dettol antiseptic liquid 125 ml डेटॉल एंटीसेप्टिक छोटा",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "8901396350200",
+   "mrp": 91,
+   "sale": 90,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "8bbdce88",
+   "open": {
+    "qty": 10,
+    "exp": "2030-01",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901396381808",
+   "name": "DETTOL ORIGINAL HAND SANITIZER",
+   "short": "DETTOL HAND SANITIZER",
+   "hi": "डेटॉल हैंड सैनिटाइज़र",
+   "brand": "DETTOL",
+   "alias": "dettol original hand sanitizer डेटॉल हैंड सैनिटाइज़र",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "8901396381808",
+   "mrp": 140,
+   "sale": 140,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "bd0bb07e",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b89002940",
+   "name": "PARACHUTE COCONUT OIL SMALL",
+   "short": "PARACHUTE OIL SMALL",
+   "hi": "पैराशूट नारियल तेल छोटा",
+   "brand": "PARACHUTE",
+   "alias": "parachute coconut oil small पैराशूट नारियल तेल छोटा",
+   "cat": "daily",
+   "sub": "hair",
+   "unit": "pc",
+   "barcode": "89002940",
+   "mrp": 60,
+   "sale": 60,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "52389083",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8909106057647",
+   "name": "PONDS DREAMFLOWER TALC 80 G",
+   "short": "PONDS DREAMFLOWER 80G",
+   "hi": "पॉन्ड्स ड्रीमफ्लावर पाउडर 80 g",
+   "brand": "PONDS",
+   "size": "80g",
+   "alias": "ponds dreamflower talc 80 g पॉन्ड्स ड्रीमफ्लावर पाउडर 80 g",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "8909106057647",
+   "mrp": 118,
+   "sale": 118,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "2036b1ce",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b4987176093714",
+   "name": "GILLETTE SERIES SHAVE GEL 60 G",
+   "short": "GILLETTE SHAVE GEL 60G",
+   "hi": "जिलेट सीरीज़ शेव जेल",
+   "brand": "GILLETTE",
+   "size": "60g",
+   "alias": "gillette series shave gel 60 g जिलेट सीरीज़ शेव जेल",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "4987176093714",
+   "mrp": 99,
+   "sale": 95,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "5d69a6fa",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b4987176177490",
+   "name": "ARIEL MATIC 1 KG",
+   "short": "ARIEL MATIC 1KG",
+   "hi": "एरियल मशीन एक्सपर्ट 1 किलो",
+   "brand": "ARIEL",
+   "size": "1kg",
+   "alias": "ariel matic 1 kg एरियल मशीन एक्सपर्ट 1 किलो",
+   "cat": "daily",
+   "sub": "clean",
+   "unit": "pc",
+   "barcode": "4987176177490",
+   "mrp": 290,
+   "sale": 290,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "0cc8c75e",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8902102194934",
+   "name": "UJALA SUPREME",
+   "short": "UJALA SUPREME",
+   "hi": "उजाला सुप्रीम",
+   "brand": "UJALA",
+   "alias": "ujala supreme उजाला सुप्रीम",
+   "cat": "daily",
+   "sub": "clean",
+   "unit": "pc",
+   "barcode": "8902102194934",
+   "mrp": 90,
+   "sale": 90,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "d9c999c2",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8909106065932",
+   "name": "CLINIC PLUS SHAMPOO 80 ML",
+   "short": "CLINIC PLUS SHAMPOO 80ML",
+   "hi": "क्लिनिक प्लस शैम्पू 80 ml",
+   "brand": "CLINIC",
+   "size": "80ml",
+   "alias": "clinic plus shampoo 80 ml क्लिनिक प्लस शैम्पू 80 ml",
+   "cat": "daily",
+   "sub": "hair",
+   "unit": "pc",
+   "barcode": "8909106065932",
+   "mrp": 49,
+   "sale": 49,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "6e456c34",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8909106059993",
+   "name": "LUX SOAP SMOOTH & RADIANT",
+   "short": "LUX SOAP",
+   "hi": "लक्स साबुन (ग्लूटाथायोन)",
+   "brand": "LUX",
+   "alias": "lux soap smooth & radiant लक्स साबुन (ग्लूटाथायोन)",
+   "cat": "daily",
+   "sub": "clean",
+   "unit": "pc",
+   "barcode": "8909106059993",
+   "mrp": 93,
+   "sale": 93,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "8f453e0b",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8909106059191",
+   "name": "HAMAM NEEM TULSI SOAP",
+   "short": "HAMAM NEEM TULSI SOAP",
+   "hi": "हमाम साबुन",
+   "brand": "HAMAM",
+   "alias": "hamam neem tulsi soap हमाम साबुन",
+   "cat": "daily",
+   "sub": "clean",
+   "unit": "pc",
+   "barcode": "8909106059191",
+   "mrp": 67,
+   "sale": 67,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "efcb8e8b",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8909106036734",
+   "name": "LIFEBUOY SOAP",
+   "short": "LIFEBUOY SOAP",
+   "hi": "लाइफबॉय साबुन",
+   "brand": "LIFEBUOY",
+   "alias": "lifebuoy soap लाइफबॉय साबुन",
+   "cat": "daily",
+   "sub": "clean",
+   "unit": "pc",
+   "barcode": "8909106036734",
+   "mrp": 40,
+   "sale": 40,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "9f75ecbc",
+   "open": {
+    "qty": 6,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b0820294212916",
+   "name": "BC BOONDI 150 G",
+   "short": "BC BOONDI 150G",
+   "hi": "भीखाराम चांदमल बूँदी 150 ग्राम",
+   "brand": "BHIKHARAM CHANDMAL",
+   "size": "150g",
+   "alias": "bhikharam chandmal bc boondi namkeen बूंदी बूँदी",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "0820294212916",
+   "mrp": 40,
+   "sale": 40,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "1f790d21",
+   "open": {
+    "qty": 30,
+    "exp": "2027-01",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "g-mishri-dana-sugar-crystal-200-g-loose-pa",
+   "name": "MISHRI DANA (SUGAR CRYSTAL) 200 G LOOSE PACK",
+   "inq": 24,
+   "bill": "manjeet-29-11"
+  },
+  {
+   "id": "b8909106095731",
+   "name": "VASELINE DEEP MOISTURE BODY LOTION 80 ML",
+   "open": {
+    "qty": 5
+   }
+  },
+  {
+   "id": "g-enauniq-almond-honey-body-lotion-80-ml",
+   "name": "ENAUNIQ ALMOND HONEY BODY LOTION 80 ML",
+   "open": {
+    "qty": 6
+   }
+  },
+  {
+   "id": "b8906073146329",
+   "name": "PONDS DREAMFLOWER PINK LILY TALC 40 G",
+   "open": {
+    "qty": 5
+   }
+  },
+  {
+   "id": "g-amar-suhag-bridal-mehandi-cone-1-pc",
+   "name": "AMAR SUHAG BRIDAL MEHANDI CONE 1 PC",
+   "open": {
+    "qty": 20
+   }
+  },
+  {
+   "id": "g-rony-large-tooth-picks-dibbi",
+   "name": "RONY LARGE TOOTH PICKS (DIBBI)",
+   "upd": {
+    "sale": {
+     "from": 42,
+     "to": 45
+    }
+   }
+  },
+  {
+   "id": "b8902433030598",
+   "name": "SNICKERS 11.5 G BAR 1 PC",
+   "upd": {
+    "sub": {
+     "from": "chocolate",
+     "to": "sweet"
+    }
+   }
+  },
+  {
+   "id": "b8906029791177",
+   "name": "PRIYAGOLD CHOCO GOLD FRUIT & NUT",
+   "upd": {
+    "sub": {
+     "from": "chocolate",
+     "to": "sweet"
+    }
+   }
+  },
+  {
+   "id": "g-tg-snacko-wafer-with-crunch",
+   "name": "TG SNACKO WAFER WITH CRUNCH",
+   "upd": {
+    "sub": {
+     "from": "chocolate",
+     "to": "sweet"
+    }
+   }
+  }
+ ],
+ "min": "1.221"
+}
