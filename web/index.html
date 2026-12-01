@@ -2043,11 +2043,16 @@ function camFlash(ok){const w=$("#camwin");if(!w||w.hidden)return;w.classList.re
 function camBusy(){return !!($("#sheet").innerHTML.trim()||document.querySelector(".qpop,#lock:not([hidden]),.plock"))}
 function onCamCode(c){if(camBusy())return;handleScan(c)}
 async function camOn(){
-  if(SE.cam.on)return;
+  if(SE.cam.on||camOn._busy)return;camOn._busy=1;try{
   const vid=$("#camvid");document.documentElement.classList.add("camon");$("#camwin").hidden=false;camLayout();$("#camlast").textContent="बारकोड लाल लाइन पर रखें · 10-15 cm दूर";
-  let ok=false;try{ok=await SE.cam.start(onCamCode,vid,camROI)}catch(e){camUi(false);toast(e.msg||"कैमरा नहीं खुला — "+(e.message||e.name||""));return}
+  /* 01-12: फोन का कैमरा कभी-कभी पिछला खुला सत्र पकड़े रहता है → लंबी अंग्रेज़ी गलती ("Existing surfaces…") स्क्रीन पर आती थी।
+     अब: बंद करके 0.6 s बाद एक बार फिर; फिर भी न खुले तो छोटा हिंदी संदेश, पूरी गलती सिर्फ़ Sentry में। */
+  let ok=false;try{ok=await SE.cam.start(onCamCode,vid,camROI)}catch(e1){
+    try{await SE.cam.stop()}catch(x){}await new Promise(r=>setTimeout(r,600));
+    try{ok=await SE.cam.start(onCamCode,vid,camROI)}catch(e){camUi(false);try{window.SEW&&SEW.report("कैमरा नहीं खुला",{m:String(e&&(e.message||e.name)||e).slice(0,400)})}catch(x){}
+      toast(e.msg||"📷 कैमरा अभी नहीं खुला — 2 सेकंड बाद फिर दबाएँ (दूसरा कोई ऐप कैमरा तो नहीं चला रहा?)");return}}
   if(!ok){camUi(false);$("#scanFile").click();return}
-  lsSet("se_cam","1");camUi(true);
+  lsSet("se_cam","1");camUi(true);}finally{camOn._busy=0}
   if(lsGet("se_torch")==="1"&&SE.cam.canTorch&&!SE.cam.torch){try{const t=await SE.cam.toggleTorch();$("#camTorch").textContent=t?"🔦 बंद":"🔦"}catch(e){}}
 }
 async function camOff(remember){await SE.cam.stop();camUi(false);if(remember)lsSet("se_cam","0")}
@@ -2070,7 +2075,7 @@ async function liveScan(){
   if(SE.cam.on){camOff(true);return}
   if(SE.isNative||("BarcodeDetector" in window&&navigator.mediaDevices)){camOn();return}
   if(!SE.canLiveScan()){$("#scanFile").click();return}
-  for(;;){let c;try{c=await SE.scan()}catch(e){toast("कैमरा नहीं खुला — "+(e.message||""));return}
+  for(;;){let c;try{c=await SE.scan()}catch(e){try{window.SEW&&SEW.report("स्कैन नहीं खुला",{m:String(e&&e.message||e).slice(0,400)})}catch(x){}toast("📷 कैमरा अभी नहीं खुला — 2 सेकंड बाद फिर दबाएँ");return}
     if(c===undefined){$("#scanFile").click();return}
     if(!c)return;
     await handleScan(c);
