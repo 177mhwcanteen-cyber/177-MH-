@@ -173,7 +173,7 @@ async function repHTML(){const [D,pr]=await Promise.all([loadDays(7),loadPrints(
 async function draw(){const sh=$("#sbcSheet");if(!sh||sh.dataset.new)return;const b=sh.querySelector(".sbc-body");const n=SBC.list().length;
   sh.querySelector(".sbc-tabs").innerHTML=`<button type="button" data-sbctab="need" aria-pressed="${V.tab==="need"}">🏷️ छापने बाकी <b>${SBC.todoList().length}</b></button><button type="button" data-sbctab="pr" aria-pressed="${V.tab==="pr"}">🖨️ छप गए <b>${SBC.prList().length}</b></button><button type="button" data-sbctab="ok" aria-pressed="${V.tab==="ok"}">✅ लग गए <b>${SBC.okList().length}</b></button>${isOwn()?`<button type="button" data-sbctab="rep" aria-pressed="${V.tab==="rep"}">📊 स्कैन-छपाई हिसाब</button>`:""}`;
   const tools=sh.querySelector(".sbc-tools");tools.hidden=V.tab==="rep";const nT=SBC.todoList().length;
-  tools.innerHTML=`<input id="sbcQ" type="search" placeholder="🔍 नाम / कोड" value="${esc(V.q)}" aria-label="सामान खोजें"><button type="button" data-sbca4 title="A4 सूची छापें">📄 सूची</button><button type="button" data-sbcwa title="WhatsApp पर सूची भेजें">📲 WhatsApp</button>`+(V.tab==="need"?`<button type="button" class="pri" data-sbcall ${nT?"":"disabled"}>🏷️ ${V.rk?(V.rk==="—"?"बिना रैक वाले":"रैक "+esc(V.rk)+" के"):"सब"} लिस्ट में</button>${isOwn()?`<button type="button" data-sbcai>🤖 AI से छाँटें</button>`:""}`:"")+(V.busy?`<div class="sbc-busy">${esc(V.busy)}</div>`:"");
+  tools.innerHTML=`<input id="sbcQ" type="search" placeholder="🔍 नाम / कोड" value="${esc(V.q)}" aria-label="सामान खोजें"><button type="button" data-sbca4 title="A4 सूची छापें">📄 सूची</button><button type="button" data-sbcwa title="WhatsApp पर सूची भेजें">📲 WhatsApp</button><button type="button" data-sbcslip title="2 इंच प्रिंटर पर सूची छापें">🧾 2 इंच</button>`+(V.tab==="need"?`<button type="button" class="pri" data-sbcall ${nT?"":"disabled"}>🏷️ ${V.rk?(V.rk==="—"?"बिना रैक वाले":"रैक "+esc(V.rk)+" के"):"सब"} लिस्ट में</button>${isOwn()?`<button type="button" data-sbcai>🤖 AI से छाँटें</button>`:""}`:"")+(V.busy?`<div class="sbc-busy">${esc(V.busy)}</div>`:"");
   const html=V.tab==="rep"&&isOwn()?await repHTML():await needHTML();if($("#sbcSheet"))b.innerHTML=html;
   const c=SL&&SL.count?SL.count():0;sh.querySelector(".sbc-foot").innerHTML=c?`<button type="button" class="big" data-sbcgo>🖨️ लेबल टैब में छापें (${c} लेबल लिस्ट में)</button>`:""}
 /* 📲 29-11-2026 (विक्रम जी): वही सूची WhatsApp पर — सबसे नया जुड़ा सबसे ऊपर, हर सामान का 4 अंक कोड (बिलिंग/लेबल में कोड लिखते ही सामान), लेबल = स्टॉक जितने, रैक */
@@ -182,6 +182,36 @@ SBC.waText=function(max){max=max||30;const L=curList().slice().sort((a,b)=>(+b.a
   const rows=L.slice(0,max).map((i,k)=>{const st=SBC.stock(i),n=st==null?"?":Math.max(0,Math.round(st));const r=i.rack||rkOf(i)||"";
     return `${k+1}. #${i.code||"—"} ${NM(i)} — ${n} लेबल${r?" · 📍"+r:""}`});
   return `${T} (${L.length})${V.rk?" · रैक "+V.rk:""}\nसबसे नया सबसे ऊपर · ऐप में #कोड लिखते ही सामान\n\n`+rows.join("\n")+(L.length>max?`\n…और ${L.length-max} सामान (ऐप में देखें)`:"")};
+/* 🧾 01-12-2026 (विक्रम जी): वही सूची 2 इंच (58mm) प्रिंटर पर — साथी पर्ची हाथ में लेकर रैक-वार लेबल छापे/चिपकाए और ☐ पर ✓ लगाए
+   (WhatsApp में पता नहीं चलता कौन-सा हो गया)। रैक के क्रम में, हर पंक्ति: ☐ · #कोड (बड़ा) · नाम · कितने लेबल। docs/लेबल-पहरा-पर्ची-प्रॉम्प्ट.txt */
+SBC.slipCanvas=function(max){max=max||150;const W=(SE.printer&&SE.printer.width)||384,k=W/384,px=n=>Math.round(n*k),P=px(12),CW=W-2*P;
+  const rk=i=>String(i.rack||rkOf(i)||""),rkN=r=>{const m=/^(\d+)-(\d+)/.exec(r);return m?(+m[1])*1000+(+m[2]):r?99000:99999};
+  const L=curList().slice().sort((a,b)=>rkN(rk(a))-rkN(rk(b))||String(NM(a)).localeCompare(String(NM(b))));
+  const c=document.createElement("canvas");c.width=W;c.height=Math.max(600,140*Math.min(L.length,max)+400);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,c.height);x.fillStyle="#000";x.textBaseline="top";
+  const F='"Mukta","Noto Sans Devanagari","Noto Sans",sans-serif',FB='"Baloo 2","Mukta",sans-serif';const font=(sz,w,f)=>{x.font=`${w||700} ${sz}px ${f||F}`};
+  const fit=(t,mw)=>{t=String(t);if(x.measureText(t).width<=mw)return [t];const w=t.split(" "),o=[];let cur="";for(const z of w){const tt=cur?cur+" "+z:z;if(x.measureText(tt).width>mw&&cur){o.push(cur);cur=z}else cur=tt}if(cur)o.push(cur);return o};
+  let y=px(8);const T={need:"लेबल छापने बाकी",pr:"छप गए — चिपकाने बाकी",ok:"लग गए"}[V.tab]||"बिना बारकोड सामान";
+  font(px(24),800,FB);{const t="🏷️ "+T;const tw=x.measureText(t).width;x.fillText(t,Math.max(P,(W-tw)/2),y)}y+=px(30);
+  font(px(14),700);{const d=new Date(),t=`${L.length} सामान${V.rk?" · रैक "+V.rk:""} · ${d.toLocaleDateString("en-IN",{day:"2-digit",month:"2-digit"})} ${d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}`;const tw=x.measureText(t).width;x.fillText(t,(W-tw)/2,y)}y+=px(22);
+  font(px(12),600);{const t="छापें · चिपकाएँ · ☐ पर ✓ लगाएँ · ऐप में #कोड लिखते ही सामान";const tw=x.measureText(t).width;x.fillText(t,Math.max(P,(W-tw)/2),y)}y+=px(18);
+  x.fillRect(P,y,CW,Math.max(2,px(3)));y+=px(8);let lastRk=null;
+  L.slice(0,max).forEach((i,n)=>{const r=rk(i)||"—";if(r!==lastRk){lastRk=r;y+=px(2);x.fillRect(P,y,CW,px(24));x.fillStyle="#fff";font(px(15),800);x.fillText(r==="—"?"📍 बिना रैक":"📍 रैक "+r,P+px(8),y+px(3));x.fillStyle="#000";y+=px(30)}
+    const st=SBC.stock(i),cnt=st==null?"?":Math.max(0,Math.round(st));const bx=px(22);x.lineWidth=Math.max(2,px(2.5));x.strokeRect(P,y+px(2),bx,bx);
+    font(px(20),800,FB);const code="#"+(i.code||"—");x.fillText(code,P+bx+px(8),y);const cw=x.measureText(code).width;
+    font(px(14),800);const nt=cnt+" लेबल";const nw=x.measureText(nt).width;x.fillText(nt,W-P-nw,y+px(4));
+    font(px(15),700);const lines=fit(NM(i),CW-bx-px(8)).slice(0,2);let yy=y+px(26);lines.forEach(t=>{x.fillText(t,P+bx+px(8),yy);yy+=px(19)});
+    y=yy+px(4);for(let d=P;d<W-P;d+=px(8))x.fillRect(d,y,px(4),Math.max(1,px(1.5)));y+=px(6)});
+  if(L.length>max){font(px(14),700);x.fillText(`…और ${L.length-max} सामान (ऐप में देखें)`,P,y);y+=px(22)}
+  y+=px(6);font(px(13),700);{const t="✂ - - - - - - - - - - - - - - - ✂";const tw=x.measureText(t).width;x.fillText(t,(W-tw)/2,y)}y+=px(28);
+  const out=document.createElement("canvas");out.width=W;out.height=Math.ceil(y);out.getContext("2d").drawImage(c,0,0);return out};
+SBC.listSlip=async function(){if(!curList().length){toast("सूची खाली है");return}const cv=SBC.slipCanvas();
+  try{if(SE.canDirect&&SE.canDirect("bill")&&SE.printer.addr){await SE.rawPrint(SE.printer.addr,SE.printer.type==="tspl"?SE.tspl(cv,{gap:0}):SE.escpos(cv),"bill");toast("🧾 सूची 2 इंच प्रिंटर पर छप रही है");return}}
+  catch(e){toast(e.msg||("नहीं छपी: "+(e.message||"")));return}
+  /* प्रिंटर नहीं — झलक + प्रिंटर जोड़ें */
+  const sh=$("#sheet");sh.innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="2 इंच सूची"><div class="grab"></div><div class="sh-head"><h3>🧾 2 इंच सूची</h3><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    <p class="note">इस फोन में बिल प्रिंटर नहीं जुड़ा — पहले प्रिंटर जोड़ें, फिर फिर से "🧾 2 इंच" दबाएँ।</p><button type="button" class="big" data-prnsheet>🖨️ प्रिंटर जोड़ें</button>
+    <img src="${cv.toDataURL()}" alt="सूची की झलक" style="width:100%;max-width:280px;display:block;margin:10px auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)"></div></div>`;
+  sh.onclick=e=>{if(e.target.matches("[data-close]")||e.target.closest(".x[data-close]"))closeSheet()}};
 SBC.listWa=function(){if(!curList().length){toast("सूची खाली है");return}const t=SBC.waText();try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}SE.wa("",t)};
 /* 📄 20-11-2026 (विक्रम जी): बिना कंपनी-बारकोड वाले सामान की A4 सूची — नाम, 4 अंक कोड (खोज में डालें), रैक, स्टॉक, ☐ लगाया
    साथी इसी से रैक-रैक जाकर लेबल छापें/चिपकाएँ। अभी वाला टैब + रैक-छाँट + खोज जैसा है वैसा ही छपता है। */
@@ -206,6 +236,7 @@ SBC.open=function(tab,rk){if(tab)V.tab=tab;V.more=0;if(rk!=null)V.rk=String(rk);
     if((b=g("[data-sbcrk]"))){V.rk=b.dataset.none?"—":b.dataset.sbcrk;V.more=0;draw();return}
     if(g("[data-sbca4]")){SBC.listA4();return}
     if(g("[data-sbcwa]")){SBC.listWa();return}
+    if(g("[data-sbcslip]")){SBC.listSlip();return}
     if(g("[data-sbcall]")){const L=curList();L.forEach(i=>SL.add(i.id,defN(i),SBC.disc(i)>0?{mrp:1}:{}));toast("🏷️ "+L.length+" सामान लिस्ट में — नीचे 🖨️ दबाएँ");draw();return}
     if((b=g("[data-sbcok]"))){SBC.arm={id:b.dataset.sbcok,kind:"ok"};draw();return}
     if((b=g("[data-sbcpr]"))){await SBC.setPr(b.dataset.sbcpr,+b.dataset.n||0);toast("🖨️ छप गए सूची में — ↩ से वापस");return}

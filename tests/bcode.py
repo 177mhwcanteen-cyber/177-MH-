@@ -60,6 +60,14 @@ async def main():
         await pg.click("[data-sbcwa]"); await pg.wait_for_timeout(200)
         wa = await pg.evaluate("window.__wa"); await pg.evaluate("SE.wa=SE._wa0")
         assert wa and "1. #" in wa and "लेबल" in wa and "12 लेबल" in wa, wa
+        # 🧾 01-12: वही सूची 2 इंच प्रिंटर पर (प्रिंटर हो तो सीधी छपाई, नहीं तो झलक)
+        h = await pg.evaluate("SBC.slipCanvas().height"); assert h > 250, h
+        await pg.evaluate("(()=>{const c=SBC.slipCanvas();c.id='slipShot';c.style.cssText='position:fixed;left:0;top:0;z-index:99999;border:1px solid #000';document.body.appendChild(c)})()")
+        await pg.locator("#slipShot").screenshot(path=f"{SHOTS}/b1b-slip.png"); await pg.evaluate("document.getElementById('slipShot').remove()")
+        await pg.evaluate("window.__raw=null;SE._cd=SE.canDirect;SE._rp=SE.rawPrint;SE.canDirect=()=>true;localStorage.setItem('se_prn','AA');SE.rawPrint=async(a,d)=>{window.__raw=d.length;return true};0")
+        await pg.click("[data-sbcslip]"); await pg.wait_for_timeout(300)
+        assert (await pg.evaluate("window.__raw") or 0) > 1000
+        await pg.evaluate("SE.canDirect=SE._cd;SE.rawPrint=SE._rp;localStorage.removeItem('se_prn')")
         # 🏷️ 12 लेबल (स्टॉक जितने) + MRP चालू
         await pg.click(f'.sbc-c[data-sbcid="{A}"] [data-sbcadd]')
         q = await pg.evaluate(f"SL.list().find(r=>r.id==='{A}')"); assert q and q["n"] == 12 and q.get("mrp"), q
