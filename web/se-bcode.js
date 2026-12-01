@@ -182,34 +182,56 @@ SBC.waText=function(max){max=max||30;const L=curList().slice().sort((a,b)=>(+b.a
   const rows=L.slice(0,max).map((i,k)=>{const st=SBC.stock(i),n=st==null?"?":Math.max(0,Math.round(st));const r=i.rack||rkOf(i)||"";
     return `${k+1}. #${i.code||"—"} ${NM(i)} — ${n} लेबल${r?" · 📍"+r:""}`});
   return `${T} (${L.length})${V.rk?" · रैक "+V.rk:""}\nसबसे नया सबसे ऊपर · ऐप में #कोड लिखते ही सामान\n\n`+rows.join("\n")+(L.length>max?`\n…और ${L.length-max} सामान (ऐप में देखें)`:"")};
-/* 🧾 01-12-2026 (विक्रम जी): वही सूची 2 इंच (58mm) प्रिंटर पर — साथी पर्ची हाथ में लेकर रैक-वार लेबल छापे/चिपकाए और ☐ पर ✓ लगाए
-   (WhatsApp में पता नहीं चलता कौन-सा हो गया)। रैक के क्रम में, हर पंक्ति: ☐ · #कोड (बड़ा) · नाम · कितने लेबल। docs/लेबल-पहरा-पर्ची-प्रॉम्प्ट.txt */
-SBC.slipCanvas=function(max){max=max||150;const W=(SE.printer&&SE.printer.width)||384,k=W/384,px=n=>Math.round(n*k),P=px(12),CW=W-2*P;
-  const rk=i=>String(i.rack||rkOf(i)||""),rkN=r=>{const m=/^(\d+)-(\d+)/.exec(r);return m?(+m[1])*1000+(+m[2]):r?99000:99999};
-  const L=curList().slice().sort((a,b)=>rkN(rk(a))-rkN(rk(b))||String(NM(a)).localeCompare(String(NM(b))));
-  const c=document.createElement("canvas");c.width=W;c.height=Math.max(600,140*Math.min(L.length,max)+400);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,c.height);x.fillStyle="#000";x.textBaseline="top";
-  const F='"Mukta","Noto Sans Devanagari","Noto Sans",sans-serif',FB='"Baloo 2","Mukta",sans-serif';const font=(sz,w,f)=>{x.font=`${w||700} ${sz}px ${f||F}`};
-  const fit=(t,mw)=>{t=String(t);if(x.measureText(t).width<=mw)return [t];const w=t.split(" "),o=[];let cur="";for(const z of w){const tt=cur?cur+" "+z:z;if(x.measureText(tt).width>mw&&cur){o.push(cur);cur=z}else cur=tt}if(cur)o.push(cur);return o};
-  let y=px(8);const T={need:"लेबल छापने बाकी",pr:"छप गए — चिपकाने बाकी",ok:"लग गए"}[V.tab]||"बिना बारकोड सामान";
-  font(px(24),800,FB);{const t="🏷️ "+T;const tw=x.measureText(t).width;x.fillText(t,Math.max(P,(W-tw)/2),y)}y+=px(30);
-  font(px(14),700);{const d=new Date(),t=`${L.length} सामान${V.rk?" · रैक "+V.rk:""} · ${d.toLocaleDateString("en-IN",{day:"2-digit",month:"2-digit"})} ${d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}`;const tw=x.measureText(t).width;x.fillText(t,(W-tw)/2,y)}y+=px(22);
-  font(px(12),600);{const t="छापें · चिपकाएँ · ☐ पर ✓ लगाएँ · ऐप में #कोड लिखते ही सामान";const tw=x.measureText(t).width;x.fillText(t,Math.max(P,(W-tw)/2),y)}y+=px(18);
-  x.fillRect(P,y,CW,Math.max(2,px(3)));y+=px(8);let lastRk=null;
-  L.slice(0,max).forEach((i,n)=>{const r=rk(i)||"—";if(r!==lastRk){lastRk=r;y+=px(2);x.fillRect(P,y,CW,px(24));x.fillStyle="#fff";font(px(15),800);x.fillText(r==="—"?"📍 बिना रैक":"📍 रैक "+r,P+px(8),y+px(3));x.fillStyle="#000";y+=px(30)}
-    const st=SBC.stock(i),cnt=st==null?"?":Math.max(0,Math.round(st));const bx=px(22);x.lineWidth=Math.max(2,px(2.5));x.strokeRect(P,y+px(2),bx,bx);
-    font(px(20),800,FB);const code="#"+(i.code||"—");x.fillText(code,P+bx+px(8),y);const cw=x.measureText(code).width;
-    font(px(14),800);const nt=cnt+" लेबल";const nw=x.measureText(nt).width;x.fillText(nt,W-P-nw,y+px(4));
-    font(px(15),700);const lines=fit(NM(i),CW-bx-px(8)).slice(0,2);let yy=y+px(26);lines.forEach(t=>{x.fillText(t,P+bx+px(8),yy);yy+=px(19)});
-    y=yy+px(4);for(let d=P;d<W-P;d+=px(8))x.fillRect(d,y,px(4),Math.max(1,px(1.5)));y+=px(6)});
-  if(L.length>max){font(px(14),700);x.fillText(`…और ${L.length-max} सामान (ऐप में देखें)`,P,y);y+=px(22)}
-  y+=px(6);font(px(13),700);{const t="✂ - - - - - - - - - - - - - - - ✂";const tw=x.measureText(t).width;x.fillText(t,(W-tw)/2,y)}y+=px(28);
+/* 🧾 01-12-2026 (विक्रम जी): बारकोड पहरा की सूची 2 इंच (58mm) प्रिंटर पर — docs/लेबल-पहरा-पर्ची-प्रॉम्प्ट.txt
+   • सबसे नया जुड़ा सबसे ऊपर, क्रम-नंबर 1, 2, 3… (पूरी सूची में पक्का, बैच बदलने पर भी वही)
+   • हर पंक्ति: क्रम · नाम अंग्रेज़ी (बड़ा) · हिंदी नाम · #4 अंक कोड (ऐप में लिखते ही सामान) · दाएँ ◯ (✓ लगाने को) + "मात्रा ___" (साथी खुद लिखे)
+   • एक बार में 20 — अगली बार 21–40 … (छपे सामान days/all/meta/bslip में, सब फोन में एक जैसा) · दोबारा छापना = 3 बार दबाना */
+SBC.SLIP_N=20;
+const SLIP_REF=()=>S.db&&!S.demo?S.db.doc("days/all/meta/bslip"):null;
+SBC.slipDone=async function(){let ids=[];try{ids=JSON.parse(localStorage.getItem("sbc_slip")||"[]")}catch(e){}
+  try{const r=SLIP_REF();if(r){const g=await r.get();if(g.exists)ids=[...new Set([...ids,...((g.data()||{}).ids||[])])]}}catch(e){}return new Set(ids)};
+SBC.slipMark=async function(L){const ids=L.map(i=>i.id);try{const o=JSON.parse(localStorage.getItem("sbc_slip")||"[]");localStorage.setItem("sbc_slip",JSON.stringify([...new Set([...o,...ids])].slice(-3000)))}catch(e){}
+  try{const r=SLIP_REF();if(r)await r.set({ids:firebase.firestore.FieldValue.arrayUnion(...ids),log:firebase.firestore.FieldValue.arrayUnion({ts:Date.now(),by:(typeof biller==="function"?biller():"")||"",n:ids.length,ids:ids.join(",")})},{merge:true})}catch(e){}};
+SBC.slipList=()=>curList().slice().sort((a,b)=>(+b.addedTs||0)-(+a.addedTs||0)||(+b.order||0)-(+a.order||0));
+SBC.slipCanvas=function(rows,full,info){full=full||SBC.slipList();rows=rows||full.slice(0,SBC.SLIP_N);info=info||{};
+  const W=(SE.printer&&SE.printer.width)||384,k=W/384,px=n=>Math.round(n*k),P=px(10),CW=W-2*P,RC=px(78);
+  const c=document.createElement("canvas");c.width=W;c.height=px(260)+rows.length*px(130);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,c.height);x.fillStyle="#000";x.textBaseline="top";
+  const F='"Mukta","Noto Sans Devanagari","Noto Sans",sans-serif',FB='"Baloo 2","Mukta","Noto Sans",sans-serif';const font=(sz,w,f)=>{x.font=`${w||700} ${sz}px ${f||F}`};
+  const wrap=(t,mw)=>{const w=String(t||"").split(" "),o=[];let cur="";for(const z of w){const tt=cur?cur+" "+z:z;if(x.measureText(tt).width>mw&&cur){o.push(cur);cur=z}else cur=tt}if(cur)o.push(cur);return o};
+  const C=(t,sz,w,f)=>{font(sz,w,f);const tw=x.measureText(t).width;x.fillText(t,Math.max(P,(W-tw)/2),y);y+=Math.round(sz*1.25)};
+  let y=px(8);const idx=new Map(full.map((i,n)=>[i.id,n+1]));const a=rows.length?idx.get(rows[0].id):0,z=rows.length?idx.get(rows[rows.length-1].id):0;
+  C("🏷️ बारकोड लगाने वाले सामान",px(22),800,FB);
+  C(`${info.again?"♻ दोबारा · ":""}क्रम ${a}–${z} · कुल ${full.length}${V.rk?" · रैक "+V.rk:""}`,px(16),800);
+  {const d=new Date();C(d.toLocaleDateString("en-IN",{day:"2-digit",month:"2-digit",year:"numeric"})+"  "+d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})+((typeof biller==="function"&&biller())?" · "+biller():""),px(13),600)}
+  C("लेबल छापें · चिपकाएँ · ◯ में ✓ · मात्रा खुद लिखें",px(12),700);
+  x.fillRect(P,y,CW,Math.max(2,px(3)));y+=px(8);
+  rows.forEach(i=>{const n=idx.get(i.id)||"";const y0=y;
+    /* क्रम-नंबर: काला गोल */
+    const r=px(15);x.beginPath();x.arc(P+r,y0+r+px(2),r,0,Math.PI*2);x.fill();x.fillStyle="#fff";font(px(n>99?13:16),800,FB);{const t=String(n),tw=x.measureText(t).width;x.fillText(t,P+r-tw/2,y0+px(4))}x.fillStyle="#000";
+    const LX=P+2*r+px(8),LW=W-P-RC-LX;
+    font(px(19),800,FB);let yy=y0;wrap(SE.capNm(String(i.short||i.name||"")).toUpperCase(),LW).slice(0,2).forEach(t=>{x.fillText(t,LX,yy);yy+=px(22)});
+    if(i.hi){font(px(15),700);wrap(i.hi,LW).slice(0,1).forEach(t=>{x.fillText(t,LX,yy);yy+=px(19)})}
+    font(px(17),800,FB);x.fillText("कोड #"+(i.code||"—"),LX,yy);yy+=px(22);
+    /* दाएँ: ◯ टिक + मात्रा का खाली डिब्बा */
+    const cx=W-P-RC/2;x.lineWidth=Math.max(2,px(3));x.beginPath();x.arc(cx,y0+px(17),px(15),0,Math.PI*2);x.stroke();
+    x.lineWidth=Math.max(1,px(2));x.strokeRect(W-P-RC+px(4),y0+px(38),RC-px(8),px(30));font(px(11),700);{const t="मात्रा";const tw=x.measureText(t).width;x.fillText(t,cx-tw/2,y0+px(70))}
+    y=Math.max(yy,y0+px(86))+px(4);for(let d=P;d<W-P;d+=px(8))x.fillRect(d,y,px(4),Math.max(1,px(1.5)));y+=px(7)});
+  const left=info.left||0;if(left){C(`बाकी ${left} — अगली बार दबाएँ: क्रम ${z+1} से`,px(14),800)}else C("✅ यह आख़िरी बैच — सब छप गए",px(14),800);
+  C("✂ - - - - - - - - - - - - - - - ✂",px(13),700);y+=px(10);
   const out=document.createElement("canvas");out.width=W;out.height=Math.ceil(y);out.getContext("2d").drawImage(c,0,0);return out};
-SBC.listSlip=async function(){if(!curList().length){toast("सूची खाली है");return}const cv=SBC.slipCanvas();
-  try{if(SE.canDirect&&SE.canDirect("bill")&&SE.printer.addr){await SE.rawPrint(SE.printer.addr,SE.printer.type==="tspl"?SE.tspl(cv,{gap:0}):SE.escpos(cv),"bill");toast("🧾 सूची 2 इंच प्रिंटर पर छप रही है");return}}
+let _again={n:0,t:0};
+SBC.listSlip=async function(){const full=SBC.slipList();if(!full.length){toast("सूची खाली है");return}
+  const done=await SBC.slipDone();let rows=full.filter(i=>!done.has(i.id)).slice(0,SBC.SLIP_N),again=false;
+  if(!rows.length){const now=Date.now();if(now-_again.t>8000)_again.n=0;_again.n++;_again.t=now;
+    if(_again.n<3){toast(`✅ ये सब पहले छप चुके — दोबारा छापने हैं तो ${3-_again.n} बार और दबाएँ`);return}
+    _again.n=0;again=true;rows=full.slice(0,SBC.SLIP_N)}
+  const left=again?0:full.filter(i=>!done.has(i.id)).length-rows.length;const cv=SBC.slipCanvas(rows,full,{again,left});
+  const direct=SE.canDirect&&SE.canDirect("bill")&&SE.printer.addr;
+  try{if(direct){await SE.rawPrint(SE.printer.addr,SE.printer.type==="tspl"?SE.tspl(cv,{gap:0}):SE.escpos(cv),"bill");if(!again)await SBC.slipMark(rows);
+      toast(`🧾 ${rows.length} सामान छप रहे हैं${left?` · बाकी ${left} अगली बार`:""}`);try{draw()}catch(e){}return}}
   catch(e){toast(e.msg||("नहीं छपी: "+(e.message||"")));return}
-  /* प्रिंटर नहीं — झलक + प्रिंटर जोड़ें */
   const sh=$("#sheet");sh.innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="2 इंच सूची"><div class="grab"></div><div class="sh-head"><h3>🧾 2 इंच सूची</h3><button class="x" data-close aria-label="बंद करें">✕</button></div>
-    <p class="note">इस फोन में बिल प्रिंटर नहीं जुड़ा — पहले प्रिंटर जोड़ें, फिर फिर से "🧾 2 इंच" दबाएँ।</p><button type="button" class="big" data-prnsheet>🖨️ प्रिंटर जोड़ें</button>
+    <p class="note">इस फोन में बिल प्रिंटर नहीं जुड़ा — पहले प्रिंटर जोड़ें, फिर "🧾 2 इंच" दबाएँ। (यह झलक "छपी" नहीं मानी गई)</p><button type="button" class="big" data-prnsheet>🖨️ प्रिंटर जोड़ें</button>
     <img src="${cv.toDataURL()}" alt="सूची की झलक" style="width:100%;max-width:280px;display:block;margin:10px auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)"></div></div>`;
   sh.onclick=e=>{if(e.target.matches("[data-close]")||e.target.closest(".x[data-close]"))closeSheet()}};
 SBC.listWa=function(){if(!curList().length){toast("सूची खाली है");return}const t=SBC.waText();try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}SE.wa("",t)};
