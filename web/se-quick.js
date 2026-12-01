@@ -57,7 +57,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-dgo]");if(
   S.tab="bill";S.flt=k;S.cat="all";showTab()});
 
 /* ================= 🔢 बिल का बारकोड (BW-XXXXXX) स्कैन → वही बिल + माल वापसी ================= */
-SA.scan=function(code){const c=String(code||"").trim().toUpperCase();if(!/^BW-[0-9A-Z]{6}$/.test(c))return false;
+SA.scan=function(code){const c=String(code||"").trim().toUpperCase();/* 01-12: नया रूप L01-7 / L01-P3-7 भी */if(!/^BW-[0-9A-Z]{6}$/.test(c)&&!/^[A-L]\d{2}-(P\d-)?\d{1,4}$/.test(c))return false;
   try{beep(true)}catch(e){}SA.openBill(c);return true};
 SA.openBill=async function(no){const d=window.SF&&SF.decodeBill?SF.decodeBill(no):null;
   let b=(S.dayBills||[]).find(x=>x.no===no);
@@ -179,3 +179,15 @@ wrap("renderBcust",()=>{const b=$("#bcust");if(!b||S.mode!=="walk"||b.querySelec
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pts]");if(b){e.preventDefault();SA.ptsSheet(b.dataset.pts)}});
 const st=setInterval(()=>{const s=typeof S!=="undefined"?S:null;if(s&&s.db&&s.isOwner){clearInterval(st);SA.aiInit()}},2500);
 })();
+
+/* 🔢 01-12 (विक्रम जी): सर्च में बिल नंबर ("L01-7", "l1-7") लिखते ही ऊपर "🔢 बिल खोलें" पट्टी — एक टैप में वही बिल */
+(function(){const bar=()=>{const g=document.getElementById("grid");if(!g)return;let b=document.getElementById("billHit");
+  const n=typeof S!=="undefined"&&S.tab==="bill"&&window.SF&&SF.normBill?SF.normBill(S.q||""):"";
+  if(!n){if(b)b.remove();return}const d=SF.decodeBill(n);
+  if(!b){b=document.createElement("button");b.type="button";b.id="billHit";b.className="billhit";g.parentNode.insertBefore(b,g)}
+  b.dataset.no=n;b.innerHTML=`<b>🔢 बिल ${n} खोलें</b><span>${d?fdate(d.date)+" · उस दिन का "+d.serial+"वाँ बिल"+(d.dev?" (बिना नेट)":""):""}</span>`};
+  document.addEventListener("input",e=>{if(e.target&&e.target.id==="q")setTimeout(bar,0)});
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#billHit");if(!b)return;const n=b.dataset.no;b.remove();try{clearSearch();renderBill()}catch(x){}SA.openBill(n)});
+  document.addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target||e.target.id!=="q")return;const b=document.getElementById("billHit");if(!b)return;
+    const bl=typeof billList==="function"?billList():null;if(bl&&bl.list&&bl.list.length)return;e.preventDefault();b.click()},true);
+  const st=document.createElement("style");st.textContent=`.billhit{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;margin:0 0 8px;padding:9px 12px;border-radius:14px;border:2px solid #1e3a8a;background:linear-gradient(90deg,#eef2ff,#fff);color:#1e3a8a;cursor:pointer;text-align:left;font:inherit}.billhit b{font-size:16px}.billhit span{font-size:12.5px;color:#475569}`;document.head.appendChild(st)})();

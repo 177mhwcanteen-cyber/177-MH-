@@ -75,9 +75,9 @@ async def main():
         await pg.evaluate("localStorage.removeItem('se_prn_w');localStorage.removeItem('se_slim')")
         # प्रिंटर कार्ड में विकल्प + झलक
         await pg.evaluate("prnGo()"); await pg.wait_for_timeout(600)
-        assert await pg.locator('[data-prnopt="se_autoprn"]').count() >= 1 and await pg.locator('[data-prnopt="se_slim"]').count() >= 1
-        assert await pg.evaluate("(document.getElementById('slimPrev')||{}).height||0") > 300
-        await pg.locator(".slimprev:visible").first.screenshot(path=f"{SHOTS}/2-prn-card-preview.png")
+        assert await pg.locator('.prn-sh [data-prnopt="se_autoprn"]').count() >= 1 and await pg.locator('[data-prnopt="se_slim"]').count() >= 1
+        assert await pg.evaluate("(document.getElementById('slimPrev2')||{}).height||0") > 300
+        await pg.locator(".prn-sh").screenshot(path=f"{SHOTS}/2-prn-sheet.png")
         print("✓ 2 इंच पर्ची")
 
         # 🧑‍💼 3. Claude-डिब्बा: इस टेस्ट की चाबी से ताला → खोलें, कार्ड

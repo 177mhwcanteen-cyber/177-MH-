@@ -121,6 +121,10 @@ async def main():
         # 🖨️ साथी भी अपने फोन में प्रिंटर जोड़ सके (19-11-2026): ☰ → प्रिंटर जोड़ें → लेबल टैब में बिल + लेबल प्रिंटर का कार्ड
         assert await pg.locator('#hmMain [data-hmgo="prn"]').count() == 1, "साथी को प्रिंटर जोड़ें"
         await pg.click('#hmMain [data-hmgo="prn"]'); await pg.wait_for_timeout(300)
+        # 01-12: पहले प्रिंटर-शीट (2 इंच खोजें, टेस्ट पर्ची) → "लेबल प्रिंटर" से पुराना लेबल-टैब कार्ड
+        assert await pg.locator(".prn-sh [data-prntest2]").count() == 1 and await pg.locator(".prn-sh [data-prnopt]").count() == 2
+        await pg.screenshot(path=f"{SHOTS}/menu-staff-prn-sheet.png")
+        await pg.click(".prn-sh [data-prnlabel]"); await pg.wait_for_timeout(300)
         assert await pg.evaluate("S.tab") == "label" and await pg.locator("#p-label details.sl-prn[open]").count() == 1
         t = await pg.inner_text("#p-label .sl-prn"); assert "बारकोड लेबल प्रिंटर" in t and "ब्लूटूथ प्रिंटर" in t, t[:300]
         await pg.screenshot(path=f"{SHOTS}/menu-staff-printer.png")

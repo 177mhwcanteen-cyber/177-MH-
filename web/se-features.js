@@ -1152,12 +1152,22 @@ SF.chartsHTML=function(){
 /* अंदर: (दिन-क्रमांक × 10 + फोन) × 1000 + आज का क्रम → गुप्त गुणा → 6 अक्षर।  ऐप वापस खोलकर तारीख और क्रम बता देता है। */
 const BN={M:2176782336n,A:1000000007n,B:555555555n,AI:1863926711n,E:Date.UTC(2026,0,1)};
 const dayIdx=d=>Math.round((Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))-BN.E)/864e5);
-SF.encodeBill=function(date,serial,dev){const x=BigInt((dayIdx(date)*10+(dev||0))*1000+serial);const y=(BN.A*x+BN.B)%BN.M;return "BW-"+y.toString(36).toUpperCase().padStart(6,"0")};
-SF.decodeBill=function(no){const m=/^BW-([0-9A-Z]{6})$/.exec(String(no||""));if(!m)return null;
+/* 🔢 01-12-2026 (विक्रम जी): नया बिल नंबर = महीने का अक्षर (A=जनवरी … L=दिसंबर) + तारीख + उस दिन का क्रम → L01-7। बिना नेट: L01-P3-7।
+   पुराने BW-XXXXXX बिल वैसे ही (SF.decodeOld)। docs/फास्ट-फूड-और-बिल-नंबर-प्रॉम्प्ट.txt */
+const MON="ABCDEFGHIJKL";
+SF.encodeBill=function(date,serial,dev){const m=+date.slice(5,7),d=date.slice(8,10);return MON[m-1]+d+"-"+(dev?"P"+dev+"-":"")+serial};
+SF.billRe=/^([A-La-l])\s*0?(\d{1,2})\s*[-\s/.]?\s*(?:P(\d)\s*-?\s*)?(\d{1,4})$/i;
+/* "l1-7", "L 01 7" → "L01-7" (खोज/स्कैन) */
+SF.normBill=function(t){const m=SF.billRe.exec(String(t||"").trim());if(!m)return "";const d=+m[2];if(d<1||d>31||+m[4]<1)return "";return m[1].toUpperCase()+String(d).padStart(2,"0")+"-"+(m[3]?"P"+m[3]+"-":"")+(+m[4])};
+SF.decodeOld=function(no){const m=/^BW-([0-9A-Z]{6})$/.exec(String(no||""));if(!m)return null;
   const y=BigInt(parseInt(m[1],36));const x=Number((((y-BN.B)%BN.M+BN.M)%BN.M*BN.AI)%BN.M);
   const serial=x%1000,dev=Math.floor(x/1000)%10,di=Math.floor(x/10000);if(di<0||di>40000||serial<1)return null;
   const dt=new Date(BN.E+di*864e5);const date=dt.getUTCFullYear()+"-"+String(dt.getUTCMonth()+1).padStart(2,"0")+"-"+String(dt.getUTCDate()).padStart(2,"0");
   return {date,serial,dev}};
+SF.decodeBill=function(no){const o=SF.decodeOld(no);if(o)return o;const n=SF.normBill(no);if(!n||n!==String(no||"").toUpperCase())return null;
+  const m=SF.billRe.exec(n),mo=MON.indexOf(m[1].toUpperCase())+1,dd=+m[2],t=today();let y=+t.slice(0,4);
+  const ds=yy=>yy+"-"+String(mo).padStart(2,"0")+"-"+String(dd).padStart(2,"0");if(ds(y)>t)y--;/* साल नहीं लिखा — सबसे पास वाली बीती तारीख */
+  return {date:ds(y),serial:+m[4],dev:+(m[3]||0)}};
 SF.billLabel=no=>{const d=SF.decodeBill(no);return d?`${fdate(d.date)} का बिल #${d.serial}${d.dev?" · बिना नेट बना":""}`:""};
 function devSlot(){let v=LS.get("se_dev");if(!v){v=String(1+Math.floor(Math.random()*9));LS.set("se_dev",v)}return +v}
 SF.reserveBillNo=async function(){
@@ -1166,12 +1176,12 @@ SF.reserveBillNo=async function(){
     try{const ref=S.db.doc("days/"+d+"/meta/counter");
       const n=await Promise.race([S.db.runTransaction(async t=>{const g=await t.get(ref);const n=Math.max(g.exists?(+g.data().n||0):0,loc)+1;t.set(ref,{n,ts:Date.now()},{merge:true});return n}),
         new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),5000))]);
-      if(n>=1&&n<=999){LS.set(k,String(n));return SF.encodeBill(d,n,0)}
+      if(n>=1&&n<=9999){LS.set(k,String(n));return SF.encodeBill(d,n,0)}
     }catch(e){}
   }
   // बिना नेट: आगे का क्रम इसी फोन से; फोन-निशान अलग ताकि दो फोन का कोड कभी न टकराए। नेट आने पर सर्वर का क्रम इससे आगे बढ़ेगा।
   const n=loc+1;LS.set(k,String(n));
-  return SF.encodeBill(d,Math.min(n,999),devSlot());
+  return SF.encodeBill(d,Math.min(n,9999),devSlot());
 };
 
 /* =============== 🧾 कागज़ जैसी रसीद + सेटल + शेयर =============== */

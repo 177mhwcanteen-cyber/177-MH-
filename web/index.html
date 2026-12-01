@@ -1306,7 +1306,7 @@ function billList(){
   const catOk=i=>S.flt==="fav"?!!(window.SA&&SA.isFav(i)):S.flt==="low"?isLow(i):S.flt==="exp"?!!expInfo(i):(S.cat==="all"||mcat(i)===S.cat)&&(S.sub==="all"||(S.cat==="mela"?melaSub(i):i.sub)===S.sub);
   const hit=i=>String(i.name).toLowerCase().includes(ql)||String(i.short||"").toLowerCase().includes(ql)||String(i.hi||"").includes(q)||i.id.includes(ql)||String(i.alias||"").toLowerCase().includes(ql)||SN.en(i).toLowerCase().includes(ql)||String(i.code||"")===q||codes(i).includes(q)||(ql.length>=2&&String(i.rack||"").toLowerCase()===ql);/* 📍 A3-2 = उस खाने का सारा सामान */
   const exact=q&&S.items.find(i=>i.active!==false&&String(i.code||"")===q);
-  const list=exact?[exact]:S.items.filter(i=>i.active!==false&&!(i.cat==="mela"&&!melaOn())&&(q?true:catOk(i)&&!isVariant(i))&&(!q||hit(i)));
+  const list=exact?[exact]:S.items.filter(i=>i.active!==false&&!(i.cat==="mela"&&!melaOn())&&!(window.SFF&&SFF.hide(i,q))&&(q?true:catOk(i)&&!isVariant(i))&&(!q||hit(i)));
   if(S.sortTop){const sc=S.top7||{};list.sort((a,b)=>(sc[b.id]||0)-(sc[a.id]||0))}
   if(q){const QU=q.toUpperCase(),st=i=>String(i.name||"").toUpperCase().startsWith(QU)||String(i.hi||"").startsWith(q)?1:0;list.sort((a,b)=>st(b)-st(a))}/* 23-11: छोटे अक्षर में लिखें (ma) तब भी MAGGI ऊपर */
   return {raw,q,qq,list};
@@ -1678,10 +1678,12 @@ async function saveBill(){
   const cph=S.mode==="walk"?S.cust.phone:"",cnm=S.mode==="walk"?S.cust.name:"";
   const cost=r2(lines.reduce((a,l)=>a+l.cost*l.qty,0));
   if(c.no==="…"&&window.SF){S.saving=true;drawCheckout();try{c.no=await SF.reserveBillNo()}finally{S.saving=false}}
+  /* 🎟️ 01-12: फास्ट फूड वाले बिल का टोकन नंबर (KOT) — छपाई में बिल के नीचे */
+  let _tok=0;if(S.mode!=="inst"&&window.SFF&&lines.some(SFF.isKot)){try{_tok=await SFF.reserveTok()}catch(e){}}
   const _l=window.SR&&SR.last&&Date.now()-SR.last.ts<15*60000?SR.last:null;
   const bill={...(_l?{loc:{lat:_l.lat,lng:_l.lng,acc:_l.acc||0}}:{}),no:c.no,ts:now,date,by:S.uid||"",byName:biller(),mode:S.mode,partyId:S.mode==="udhar"?S.partyId:"",partyName:S.mode==="udhar"?(party?.name||""):S.mode==="inst"?S.inst:(cnm||"VIP ग्राहक"),custPhone:cph,custName:cnm,
     lines,sub:cartTotal(),disc:+c.disc||0,total:S.mode==="inst"?cartTotal():tot,pay,payMode:c.pay,cost,
-    rateChanged:lines.some(l=>l.changed),cancelled:false,...(warn.length?{warn}:{}),settled:c.pay!=="pending",...(c.photo?{photo:true}:{})};if(window.SR)SR.stamp(bill);if(window.SBC)SBC.onBill(lines);if(bill.mode==="inst"&&window.SB&&SB.instReprice)SB.instReprice(bill);
+    rateChanged:lines.some(l=>l.changed),cancelled:false,...(_tok?{tok:_tok}:{}),...(warn.length?{warn}:{}),settled:c.pay!=="pending",...(c.photo?{photo:true}:{})};if(window.SR)SR.stamp(bill);if(window.SBC)SBC.onBill(lines);if(bill.mode==="inst"&&window.SB&&SB.instReprice)SB.instReprice(bill);
   if(c.photo){const ph={d:c.photo,no:c.no,date,ts:now,by:S.uid||"",byName:biller()};S.billPhotos=S.billPhotos||{};S.billPhotos[c.no]=c.photo;if(!S.demo)S.db.collection("billPhotos").doc(c.no).set(ph).catch(()=>{})}
   S.saving=true;drawCheckout();
   if(S.demo){S.dayBills=[bill,...S.dayBills];if(pay.udhar>0)S.ledger.push({id:c.no,ts:now,date,partyId:bill.partyId,partyName:bill.partyName,type:"udhar",amt:pay.udhar,billNo:c.no,byName:biller()});await adjStock(trackedPairs(lines,-1),"बिल "+c.no);S.saving=false;closeCurTab();refreshAfterCart();if(bill.settled===false&&window.SB)SB.settleSheet(bill);else quickDone(bill,false);autoPrint(bill);return}
@@ -2557,7 +2559,7 @@ function renderSettings(){
   ${window.SKJ&&SKJ.zeroHTML?SKJ.zeroHTML():""}
   ${window.SPK?SPK.html():""}
   ${window.SA?SA.bkHTML():""}
-  ${window.SRc?SRc.settingsHTML():""}
+  ${window.SRc?SRc.settingsHTML():""}${window.SRc&&SRc.slimSettingsHTML?SRc.slimSettingsHTML():""}
   ${window.SF?SF.labelSettingsHTML():""}
   <div class="card2"><h3>🔄 ऐप अपडेट</h3>${updBoxHTML()}</div>
   <div class="card2"><h3>🤖 Google AI (Gemini) — अनजान बारकोड व पैकेट की फोटो</h3><p class="note" style="margin:0 0 6px">aistudio.google.com से बनी मुफ़्त चाबी (AIza… या AQ.… से शुरू) यहाँ चिपकाएँ। चाबी सिर्फ़ आपके Firebase में रहती है, GitHub/कोड में नहीं।</p>
@@ -2640,6 +2642,7 @@ async function printBill(b,auto){
     let o=window.SF?SF.rcptOpts(b,!b.pay||(b.pay.udhar>0)):{shop:"177 वेट कैंटीन",date:fdate(b.date)+" "+ftime(b.ts),fq};
     /* 🧾 01-12: 2 इंच की छोटी पर्ची (हर फोन की अपनी सेटिंग, 58mm पर पहले से चालू) — संस्था चालान पूरा ही */
     if(window.SRc&&SRc.slimOn&&SRc.slimOn()&&b.mode!=="inst")o=SRc.slimOpts(b,o);
+    o={...o,kot:true};/* 🎟️ फास्ट फूड हो तो बिल के नीचे टोकन */
     const how=await SE.printReceipt(b,o);
     if(how==="dup")return;SE._prnErr="";
     toast(how==="bt"||how==="serial"?"🖨️ "+(auto?"पर्ची अपने-आप छप रही है":"रसीद छप रही है"):"प्रिंट खुल गया");
@@ -2839,6 +2842,8 @@ boot();
 <script src="se-desk.js"></script>
 <script src="se-sabji.js"></script>
 <script src="se-claude.js"></script>
+<script src="se-slim.js"></script>
+<script src="se-fast.js"></script>
 <script>renderBills=ownOnly(renderBills);renderDay=ownOnly(renderDay);if(window.SK)SK.bind();if(window.SI)SI.bind();if(window.SM)SM.bind();</script>
 
 </body></html>

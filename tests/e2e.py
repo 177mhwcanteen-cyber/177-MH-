@@ -137,7 +137,8 @@ async def main():
         await pg.screenshot(path=f"{SHOTS}/5-after-save.png")
         bl = bills_of(await pg.evaluate("window.__MOCK__"))
         assert bl and bl[0]["byName"] == "दिनेश जी" and bl[0]["settled"] is True and bl[0]["pay"]["cash"] == bl[0]["total"], bl[:1]
-        assert bl[0]["no"].startswith("BW-"), bl[0]["no"]
+        import re as _re  # 01-12: नया बिल नंबर = महीने का अक्षर + तारीख + क्रम (L01-1)
+        assert _re.match(r"^[A-L]\d{2}-\d+$", bl[0]["no"]), bl[0]["no"]
         assert any(l.get("mrp") for l in bl[0]["lines"]), "MRP not stored on lines"
         lays1 = await pg.evaluate("(window.__MOCK__.pstock.k1027||{}).qty")
         assert abs((lays0 - 2) - lays1) < 1e-6, (lays0, lays1)

@@ -1,0 +1,58 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261201-01",
+ "date": "2026-12-01",
+ "by": "विक्रम जी",
+ "note": "⚡ फास्ट फूड: चाउमीन/मोमोज़ हाफ प्लेट (नए, भाव अंदाज़े से — विक्रम जी बदलेंगे) + एक्स्ट्रा पाव ₹20 → ₹10",
+ "items": [
+  {
+   "id": "ff-chowmein-h",
+   "name": "CHOWMEIN HALF PLATE",
+   "short": "CHOWMEIN HALF",
+   "hi": "चाउमीन हाफ प्लेट",
+   "alias": "chowmein half chaumin हाफ चाउमीन",
+   "emoji": "🍜",
+   "cat": "fast",
+   "sub": "chinese",
+   "unit": "pl",
+   "code": "2161",
+   "mrp": 0,
+   "sale": 40,
+   "cost": 0,
+   "track": false,
+   "ph": "80d92e10"
+  },
+  {
+   "id": "ff-momos-h",
+   "name": "MOMOS HALF PLATE (4PC)",
+   "short": "MOMOS HALF (4PC)",
+   "hi": "मोमोज़ हाफ प्लेट",
+   "alias": "momos half हाफ मोमोज़",
+   "emoji": "🥟",
+   "cat": "fast",
+   "sub": "chinese",
+   "unit": "pl",
+   "code": "2162",
+   "mrp": 0,
+   "sale": 30,
+   "cost": 0,
+   "track": false,
+   "ph": "69ea9b5d"
+  },
+  {
+   "id": "ff-extra-pav",
+   "name": "EXTRA PAV",
+   "short": "EXTRA PAV",
+   "upd": {
+    "sale": {
+     "from": [
+      20
+     ],
+     "to": 10
+    }
+   }
+  }
+ ]
+}
