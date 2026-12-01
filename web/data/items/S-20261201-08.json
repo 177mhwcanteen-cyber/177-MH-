@@ -1,0 +1,27 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261201-08",
+ "date": "2026-12-01",
+ "by": "विक्रम जी",
+ "note": "3600: बीकाजी कुछ-कुछ ₹10 पैकेट — गिनती/रैक बाकी",
+ "items": [
+  {
+   "id": "b8905950003540",
+   "name": "BIKAJI ALL-IN-ONE KUCH-KUCH ₹10",
+   "short": "BIKAJI KUCH-KUCH ₹10",
+   "hi": "बीकाजी ऑल-इन-वन कुछ-कुछ ₹10",
+   "brand": "BIKAJI",
+   "alias": "bikaji kuch kuch all in one namkeen 10 कुछ कुछ नमकीन",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8905950003540",
+   "mrp": 10,
+   "sale": 10,
+   "cost": 0,
+   "ph": "7418371f"
+  }
+ ]
+}
