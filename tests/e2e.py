@@ -93,7 +93,7 @@ async def main():
         await pg.wait_for_selector("#lock", state="hidden"); await pg.wait_for_timeout(800)
         tabs = await pg.eval_on_selector_all("[data-tab]", "e=>e.map(x=>x.dataset.tab)")
         assert "set" not in tabs and "report" not in tabs and "route" not in tabs, tabs
-        assert "दिनेश" in await pg.inner_text("#who")
+        assert "दिनेश" in (await pg.get_attribute("#who","title") or "") and (await pg.inner_text("#who")).strip().startswith("द")  # 01-12: सिर्फ़ पहला अक्षर
         # 12 घंटे बाद ही PIN (घंटे-घंटे पर नहीं)
         await pg.evaluate("localStorage.setItem('se_act',String(Date.now()-3*3600e3));pinGate()"); await pg.wait_for_timeout(200)
         assert await pg.locator(".pinlock").count() == 0, "PIN must not be asked after only 3 hours"
@@ -283,6 +283,8 @@ async def main():
         assert ["t-vimal",1] in c and ["t-vimal-pk",1] in c and ["t-rajni",1] in c, c
         print("pack popup ok", c)
         await pg.wait_for_timeout(400); await pg.screenshot(path=f"{SHOTS}/3c-tobacco.png")
+        # 🍬 01-12: मिठाई ग्रिड में सिर्फ़ काउंटर वाली — यहाँ m-kaju काउंटर पर है
+        await pg.evaluate("S.settings.counter=['m-kaju',...(S.settings.counter||[])]")
         await pg.evaluate("S.cat='mithai';S.sub='all';renderBill()"); await pg.wait_for_timeout(200)
         await pg.screenshot(path=f"{SHOTS}/3d-mithai.png")
         await pg.click('#grid [data-item="m-kaju"] .tile'); await pg.wait_for_timeout(300)

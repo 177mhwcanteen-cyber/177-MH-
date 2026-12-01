@@ -20,7 +20,21 @@ SFF.isHalf=l=>!!l&&HALF.has(l.id||l);
 SFF.plateTag=l=>{if(!l)return "";if(HALF.has(l.id))return "HALF PLATE";const i=it(l.id);const f=SFF.LIST.find(x=>x.id===l.id);if(f&&!f.extra&&(!i||i.unit==="pl"))return "FULL PLATE";return ""};
 /* बिलिंग-ग्रिड से छिपाना: बंद फास्ट फूड हमेशा; हाफ प्लेट सिर्फ़ बिना खोज */
 SFF.offOn=()=>{try{return !S.settings||S.settings.ffOffOn!==false}catch(e){return true}};
-SFF.hide=function(i,q){if(!i)return false;if(SFF.offOn()&&SFF.OFF.includes(i.id))return true;return !q&&HALF.has(i.id)};
+SFF.hide=function(i,q){if(!i)return false;if(SFF.offOn()&&SFF.OFF.includes(i.id))return true;if(q)return false;if(HALF.has(i.id))return true;
+  /* 🍬 01-12 (विक्रम जी): मिठाई में सिर्फ़ काउंटर पर मौजूद (बाकी सिर्फ़ खोज में) — आदमी कन्फ्यूज़ न हो */
+  /* लेबल/भाव-मोड और ⭐/कम-स्टॉक/एक्सपायरी फ़िल्टर में सब मिठाई दिखे */
+  if(S.lblMode||S.rateMode||["fav","low","exp"].includes(S.flt))return false;
+  return typeof mcat==="function"&&mcat(i)==="mithai"&&!SFF.ctrSet().has(i.id)};
+/* ================= 🍬 मिठाई काउंटर (जो अभी काउंटर पर है) ================= */
+SFF.CTR_DEF=[["ff-kachori"],["ff-dhokla"],["ms-jalebi"],["ms-motichoor"],["ms-gulab-jamun"],["ms-milk-cake"],["ms-kesar-peda"],["",/white\s*barfi|milk\s*barfi|safed\s*barfi|सफ़?ेद\s*बर्फ|मिल्क\s*बर्फ|मावा\s*बर्फ/i],
+  ["ms-besan-laddu"],["",/gond|गोंद/i],["ms-kaju-katli"],["ms-rasmalai"],["ff-patties"],["ms-paneer"]];
+SFF.ctrIds=function(){let L=null;try{L=S.settings&&Array.isArray(S.settings.counter)?S.settings.counter:null}catch(e){}
+  if(!L){L=[];SFF.CTR_DEF.forEach(([id,re])=>{let x=id&&it(id);if(!x&&re)x=(S.items||[]).find(i=>i.active!==false&&!i.virtual&&(typeof mcat!=="function"||mcat(i)==="mithai")&&re.test(String(i.name||"")+" "+String(i.hi||"")+" "+String(i.alias||"")));if(x&&!L.includes(x.id))L.push(x.id)})}
+  return L.filter(id=>{const x=it(id);return x&&x.active!==false})};
+let _cs=null,_ck="";SFF.ctrSet=function(){const k=JSON.stringify((typeof S!=="undefined"&&S.settings&&S.settings.counter)||"")+"|"+((S.items||[]).length);if(!_cs||_ck!==k){_ck=k;_cs=new Set(SFF.ctrIds())}return _cs};
+SFF.rank=i=>SFF.ctrSet().has(i.id)?1:0;
+/* बिकने के हिसाब से ऊपर (पिछले 7 दिन — S.top7) */
+SFF.ctrSorted=function(){const ids=SFF.ctrIds(),t=(typeof S!=="undefined"&&S.top7)||{};return ids.map((id,n)=>[id,n]).sort((a,b)=>((t[b[0]]||0)-(t[a[0]]||0))||a[1]-b[1]).map(x=>x[0])};
 /* 🎟️ टोकन नंबर — दिन में 1 से, सब फोन एक क्रम (बिना नेट: इस फोन का अपना आगे) */
 SFF.reserveTok=async function(){const d=today(),k="se_tok_"+d,loc=+LS.get(k)||0;
   if(!S.demo&&S.db&&navigator.onLine!==false){try{const ref=S.db.doc("days/"+d+"/meta/tok");
@@ -47,10 +61,31 @@ SFF.html=function(){const st=SFF.stats(),fp=st.plates?Math.round(st.full/st.plat
   <div class="row2" style="margin:8px 0 0"><button type="button" class="big ghost" data-ffcodes>🏷️ बारकोड छापें</button><button type="button" class="big ghost" data-prnsheet>🖨️ प्रिंटर</button></div>
   ${S.isOwner?`<div class="seg" style="margin-top:8px"><span class="note" style="align-self:center">बाकी फास्ट फूड (डोसा, पिज़्ज़ा, फ्राई मोमोज़, दाबेली, सैंडविच)</span><button class="chip" data-ffoff="1" aria-pressed="${SFF.offOn()}">छिपे</button><button class="chip" data-ffoff="0" aria-pressed="${!SFF.offOn()}">दिखें</button></div>
   <p class="note" style="margin:4px 0 0">भाव बदलना: ✏️ भाव बदलें से (हाफ प्लेट भी) — हर बदलाव priceLog में।</p>`:""}`};
-SFF.sheet=function(){const sh=document.getElementById("sheet");if(!sh)return;if(S.tab!=="bill"){S.tab="bill";try{showTab()}catch(e){}}
-  sh.innerHTML=`<div class="scrim" data-close><div class="sheet px ff-sh" role="dialog" aria-label="फास्ट फूड"><div class="grab"></div>
-  <div class="sh-head"><h3>⚡ फास्ट फूड <small class="note">टैप = 1 फुल प्लेट</small></h3><button class="x" data-close aria-label="बंद करें">✕</button></div><div id="ffBody">${SFF.html()}</div></div></div>`};
-const redraw=()=>{const b=document.getElementById("ffBody");if(b)b.innerHTML=SFF.html()};
+/* 🍬 मिठाई काउंटर का हिस्सा — फास्ट फूड के नीचे (स्क्रॉल) और 🍬 बटन से सीधा यहीं */
+SFF.edit=false;SFF.eq="";
+const unitT=i=>i.unit==="kg"?"/kg":i.unit==="pl"?"/प्लेट":"/पीस";
+SFF.mtHTML=function(){const ids=SFF.ctrSorted();
+  const tiles=ids.map(id=>{const i=it(id);if(!i)return "";const ph=window.SE&&SE.photoSrc?SE.photoSrc(i):"",n=inCart(id);
+    return `<div class="mt-t"><button type="button" class="mt-b" data-mtadd="${esc(id)}" aria-label="${esc(i.name)} जोड़ें">${ph?`<img src="${esc(ph)}" alt="" loading="lazy">`:`<i>${esc(i.emoji||"🍬")}</i>`}${n?`<em class="ff-n">${Math.round(n*100)/100}</em>`:""}
+      <b>${esc(String(i.short||i.name).replace(/^(DG|SHAHI|ALWAR|CRISPY|KESAR|KESARIYA|MARWARI|MALAI|VEG)\s+/i,""))}</b><span>${rsf(price(i))}${unitT(i)}</span></button>
+      ${SFF.edit?`<button type="button" class="mt-x" data-mtrm="${esc(id)}" aria-label="काउंटर से हटाएँ">✕</button>`:""}</div>`}).join("");
+  let add="";if(SFF.edit){const q=SFF.eq.trim().toLowerCase(),have=new Set(ids);
+    const R=q?(S.items||[]).filter(i=>i.active!==false&&!i.virtual&&!have.has(i.id)&&(String(i.name).toLowerCase().includes(q)||String(i.hi||"").includes(SFF.eq.trim())||String(i.alias||"").toLowerCase().includes(q))).slice(0,12):[];
+    add=`<div class="mt-add"><input class="inp" id="mtQ" value="${esc(SFF.eq)}" placeholder="🔍 मिठाई/सामान खोजकर काउंटर में जोड़ें" autocomplete="off">
+      ${R.map(i=>`<button type="button" class="mt-r" data-mtput="${esc(i.id)}">＋ ${esc(i.name)} <small>${rsf(price(i))}${unitT(i)}</small></button>`).join("")}${q&&!R.length?`<p class="note">नहीं मिला — पहले ✏️ नया सामान जोड़ें, फिर यहाँ</p>`:""}</div>`}
+  return `<div class="mt-h" id="mtSec"><b>🍬 मिठाई काउंटर</b><span>${ids.length} चीज़ें · किलो वाली पर मात्रा पूछेगा</span>${S.isOwner?`<button type="button" class="chip" data-mtedit aria-pressed="${SFF.edit}">${SFF.edit?"✓ हो गया":"✏️ काउंटर बदलें"}</button>`:""}</div>
+  ${add}<div class="mt-grid">${tiles||'<p class="note">काउंटर खाली — ✏️ से मिठाई जोड़ें</p>'}</div>
+  <p class="note" style="margin:6px 2px 0">बाकी मिठाई बिलिंग में नहीं दिखती — सर्च में मिलती है (काउंटर वाली सबसे ऊपर)। मिठाई पर टोकन नहीं।</p>`};
+SFF.saveCtr=function(ids){try{saveSetting({counter:ids})}catch(e){}if(S.settings)S.settings.counter=ids;_cs=null};
+SFF.sheet=function(to){const sh=document.getElementById("sheet");if(!sh)return;if(S.tab!=="bill"){S.tab="bill";try{showTab()}catch(e){}}
+  sh.innerHTML=`<div class="scrim" data-close><div class="sheet px ff-sh" role="dialog" aria-label="फास्ट फूड और मिठाई"><div class="grab"></div>
+  <div class="sh-head"><h3>⚡ फास्ट फूड · 🍬 मिठाई <small class="note">टैप = जोड़ें</small></h3><button class="x" data-close aria-label="बंद करें">✕</button></div><div id="ffBody">${SFF.html()}</div><div id="mtBody">${SFF.mtHTML()}</div></div></div>`;
+  /* ✕ / बाहर दबाने पर बंद (01-12: पहले यह शीट बंद नहीं होती थी — onclick नहीं लगा था) */
+  sh.onclick=e=>{if(e.target.matches("[data-close]")||e.target.closest(".x[data-close]")){closeSheet();return}};
+  sh.oninput=e=>{if(e.target&&e.target.id==="mtQ"){SFF.eq=e.target.value;const pos=e.target.selectionStart;redrawMt();const q=document.getElementById("mtQ");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}}};
+  if(to==="mt")setTimeout(()=>{const m=document.getElementById("mtSec");if(m)m.scrollIntoView({block:"start",behavior:"smooth"})},60)};
+const redrawMt=()=>{const b=document.getElementById("mtBody");if(b)b.innerHTML=SFF.mtHTML()};
+const redraw=()=>{const b=document.getElementById("ffBody");if(b)b.innerHTML=SFF.html();redrawMt()};
 SFF.add=function(id){const i=it(id);if(!i){toast&&toast("यह सामान अभी ऐप में नहीं आया — विक्रम जी एक बार ऐप अपडेट करें");return}
   try{quickAdd(i,1)}catch(e){}try{beep(true)}catch(e){}
   if(HALF.has(id)){const f=SFF.LIST.find(x=>x.half===id),fi=f&&it(f.id),d=fi?price(fi)-price(i):0;if(d>0&&typeof toast==="function")toast(`💡 फुल प्लेट सिर्फ़ ${rsf(d)} और — ग्राहक को फुल बताइए`)}
@@ -66,17 +101,28 @@ SFF.codesCanvas=function(){const W=(window.SE&&SE.printer&&SE.printer.width)||38
   y+=px(14);const out=document.createElement("canvas");out.width=W;out.height=y;out.getContext("2d").drawImage(c,0,0);return out};
 SFF.printCodes=async function(){const cv=SFF.codesCanvas();
   try{if(SE.canDirect("bill")&&SE.printer.addr){await SE.rawPrint(SE.printer.addr,SE.printer.type==="tspl"?SE.tspl(cv,{gap:0}):SE.escpos(cv),"bill");toast("🏷️ बारकोड छप रहे हैं — काउंटर पर चिपकाएँ");return}}catch(e){toast(e.msg||("नहीं छपा: "+(e.message||"")));return}
-  const sh=document.getElementById("sheet");sh.innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="बारकोड"><div class="grab"></div><div class="sh-head"><h3>🏷️ फास्ट फूड बारकोड</h3><button class="x" data-close>✕</button></div><p class="note">प्रिंटर नहीं जुड़ा — यह तस्वीर छापें/स्क्रीनशॉट लें।</p><img src="${cv.toDataURL()}" style="width:100%;max-width:300px;display:block;margin:auto;background:#fff"></div></div>`};
+  const sh=document.getElementById("sheet");sh.innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="बारकोड"><div class="grab"></div><div class="sh-head"><h3>🏷️ फास्ट फूड बारकोड</h3><button class="x" data-close>✕</button></div><p class="note">प्रिंटर नहीं जुड़ा — यह तस्वीर छापें/स्क्रीनशॉट लें।</p><img src="${cv.toDataURL()}" style="width:100%;max-width:300px;display:block;margin:auto;background:#fff"></div></div>`;sh.onclick=e=>{if(e.target.matches("[data-close]")||e.target.closest(".x[data-close]"))closeSheet()}};
 document.addEventListener("click",e=>{const t=e.target;let b;
   if(t.closest("#ffBtn")){SFF.sheet();return}
+  if(t.closest("#mtBtn")){SFF.sheet("mt");return}
+  if((b=t.closest("[data-mtadd]"))){const i=it(b.dataset.mtadd);if(!i)return;if(!(price(i)>0)){toast&&toast("इसका भाव ₹0 है — ✏️ भाव बदलें से भाव डालें");return}
+    if(typeof isPc==="function"&&isPc(i.unit)){try{quickAdd(i,1)}catch(x){}try{beep(true)}catch(x){}redraw()}else{try{openQty(i)}catch(x){}}return}
+  if(t.closest("[data-mtedit]")&&S.isOwner){SFF.edit=!SFF.edit;SFF.eq="";redrawMt();return}
+  if((b=t.closest("[data-mtrm]"))&&S.isOwner){SFF.saveCtr(SFF.ctrIds().filter(x=>x!==b.dataset.mtrm));redrawMt();try{renderBill()}catch(x){}return}
+  if((b=t.closest("[data-mtput]"))&&S.isOwner){SFF.saveCtr([...SFF.ctrIds(),b.dataset.mtput]);SFF.eq="";redrawMt();try{renderBill()}catch(x){}return}
   if((b=t.closest("[data-ffadd]"))){SFF.add(b.dataset.ffadd);return}
   if(t.closest("[data-ffgo]")){if(typeof closeSheet==="function")closeSheet();try{openCheckout()}catch(x){}return}
   if(t.closest("[data-ffcodes]")){SFF.printCodes();return}
   if((b=t.closest("[data-ffoff]"))&&S.isOwner){try{saveSetting({ffOffOn:b.dataset.ffoff==="1"})}catch(x){}setTimeout(()=>{redraw();try{renderBill()}catch(x){}},400);return}});
 /* बटन: सर्च और कैमरे के बीच */
-function mount(){const sb=document.getElementById("sbar"),cam=document.getElementById("scanBtn");if(!sb||!cam||document.getElementById("ffBtn"))return;
-  const b=document.createElement("button");b.type="button";b.id="ffBtn";b.className="ffbtn";b.setAttribute("aria-label","फास्ट फूड — चाउमीन, मोमोज़, पाव भाजी");
-  b.innerHTML=`<span aria-hidden="true">🍜</span><small>फास्ट</small>`;sb.insertBefore(b,cam)}
+/* 01-12 (2, विक्रम जी): सर्च | 🍜 फास्ट | 🍬 मिठाई — और 📷 कैमरा ऊपर नाम (👤) के पास; नाम सिर्फ़ पहला अक्षर (छोटा) */
+function mount(){const sb=document.getElementById("sbar"),cam=document.getElementById("scanBtn");if(!sb||!cam)return;
+  if(!document.getElementById("ffBtn")){const b=document.createElement("button");b.type="button";b.id="ffBtn";b.className="ffbtn";b.setAttribute("aria-label","फास्ट फूड — चाउमीन, मोमोज़, पाव भाजी");
+    b.innerHTML=`<span aria-hidden="true">🍜</span><small>फास्ट</small>`;sb.appendChild(b)}
+  if(!document.getElementById("mtBtn")){const b=document.createElement("button");b.type="button";b.id="mtBtn";b.className="ffbtn mt";b.setAttribute("aria-label","मिठाई काउंटर");
+    b.innerHTML=`<span aria-hidden="true">🍬</span><small>मिठाई</small>`;sb.appendChild(b)}
+  const who=document.getElementById("who");if(who&&cam.parentNode!==who.parentNode){who.parentNode.insertBefore(cam,who);cam.classList.add("hdrcam");
+    const sync=()=>{cam.hidden=!!sb.hidden};sync();try{new MutationObserver(sync).observe(sb,{attributes:true,attributeFilter:["hidden"]})}catch(e){}}}
 mount();setTimeout(mount,1500);
 const st=document.createElement("style");st.textContent=`
 #sbar .ffbtn{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:0;border-radius:12px;cursor:pointer;
@@ -93,5 +139,18 @@ const st=document.createElement("style");st.textContent=`
 .ff-p{margin:6px 8px 0;border-radius:10px;background:linear-gradient(135deg,#ea580c,#dc2626);color:#fff;font-weight:900;font-size:15px;padding:6px 4px}
 .ff-n{position:absolute;top:6px;right:6px;min-width:28px;height:28px;border-radius:99px;background:#16a34a;color:#fff;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .ff-half{border:1.5px dashed #cbd5e1;background:#f8fafc;border-radius:10px;padding:5px;font-size:12.5px;font-weight:700;color:#64748b;cursor:pointer}
-.ff-t.ex .ff-full img,.ff-t.ex .ff-full i{height:64px}.ff-go{margin-top:12px;font-size:18px}`;document.head.appendChild(st);
+.ff-t.ex .ff-full img,.ff-t.ex .ff-full i{height:64px}.ff-go{margin-top:12px;font-size:18px}
+#sbar .ffbtn.mt{background:linear-gradient(160deg,#db2777,#9333ea);box-shadow:0 4px 12px rgba(147,51,234,.35)}
+.brand .hdrcam{flex:none;width:40px;height:36px;padding:0;border:0;border-radius:12px;font-size:19px;display:flex;align-items:center;justify-content:center;background:var(--grad,linear-gradient(135deg,#fb923c,#ea580c));color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
+.brand .hdrcam[aria-pressed="true"]{background:#22c55e}
+html .brand .who{flex:none;width:36px;height:36px;max-width:36px;padding:0;border-radius:50%;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;text-overflow:clip}
+.mt-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 8px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#831843,#581c87);color:#fff;scroll-margin-top:10px}
+.mt-h b{font-size:17px}.mt-h span{font-size:12px;opacity:.85;flex:1}.mt-h .chip{background:#fff;color:#581c87;border:0}
+.mt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mt-t{position:relative}.mt-b{position:relative;width:100%;display:flex;flex-direction:column;align-items:stretch;border:2px solid #f0abfc;border-radius:14px;overflow:hidden;background:#fff;padding:0 0 6px;cursor:pointer;color:inherit;font:inherit;text-align:center}
+.mt-b img,.mt-b i{width:100%;height:66px;object-fit:cover;font-size:36px;font-style:normal;display:flex;align-items:center;justify-content:center;background:#fdf4ff}
+.mt-b b{font-size:12.5px;line-height:1.15;margin:4px 4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
+.mt-b span{font-size:12px;font-weight:900;color:#9d174d}
+.mt-x{position:absolute;top:-6px;left:-6px;width:28px;height:28px;border-radius:50%;border:0;background:#dc2626;color:#fff;font-weight:900;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.mt-add{display:grid;gap:6px;margin:0 0 8px}.mt-r{text-align:left;border:1.5px dashed #c084fc;background:#faf5ff;border-radius:10px;padding:8px 10px;font-weight:700;cursor:pointer;color:inherit}.mt-r small{color:#6b21a8}`;document.head.appendChild(st);
 })();

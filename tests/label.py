@@ -92,6 +92,7 @@ async def main():
         # बंद करो → सामान फिर से बिल में
         await pg.click("[data-lbloff]")
         assert await pg.is_hidden("#lblbar")
+        await pg.evaluate("S.settings.counter=S.items.filter(i=>mcat(i)==='mithai').map(i=>i.id);renderBill()")  # 🍬 01-12: काउंटर (मिठाई ग्रिड में सिर्फ़ काउंटर वाली)
         await pg.click(f'#grid [data-item="{ids[3]}"] .tile'); await pg.wait_for_timeout(150)
         print("billing label mode ok")
 

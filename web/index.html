@@ -1238,7 +1238,9 @@ function billFab(){let b=$("#bfab");if(!b){b=document.createElement("button");b.
   b.hidden=S.tab==="bill"}
 function renderTabs(){
   const TI={mkt:"🛍️",stock:"📦",bill:"🧾",kharid:"🚚",udhar:"📒",bills:"📋",day:"🌙",label:"🏷️",route:"📍",report:"📈",set:"⚙️"};billFab();$("#tabs").innerHTML=tabsList().map(([k,v])=>`<button role="tab" aria-selected="${S.tab===k}" data-tab="${k}"><span class="ti">${TI[k]||""}</span> ${v}</button>`).join("");if(renderTabs._t!==S.tab){renderTabs._t=S.tab;const a=$("#tabs [aria-selected=\"true\"]");if(a&&a.scrollIntoView)try{a.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}}
-  $("#who").textContent="👤 "+(biller()||"नाम डालें");
+  /* 01-12 (विक्रम जी): ऊपर नाम का छोटा गोल बटन — सिर्फ़ पहला अक्षर (D / V), पूरा नाम दबाने पर */
+  {const nm=String(biller()||"").trim(),w=$("#who");let f="👤";try{if(nm)f=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter("hi",{granularity:"grapheme"}).segment(nm)][0].segment:nm[0]}catch(e){f=nm[0]||"👤"}
+   w.textContent=/[a-z]/.test(f)?f.toUpperCase():f;w.title=nm||"नाम डालें";w.setAttribute("aria-label",(nm||"नाम डालें")+" — प्रिंटर, अपडेट, लॉग-आउट")}
 }
 {const L=document.getElementById("lgBtn");if(L){const go=()=>{if(S.tab!=="bill"){S.tab="bill";showTab()}window.scrollTo(0,0);try{if(typeof camOn==="function")camOn()}catch(e){}};L.onclick=go;L.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}}}
 $("#tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;S.tab=b.dataset.tab;showTab()};
@@ -1308,7 +1310,8 @@ function billList(){
   const exact=q&&S.items.find(i=>i.active!==false&&String(i.code||"")===q);
   const list=exact?[exact]:S.items.filter(i=>i.active!==false&&!(i.cat==="mela"&&!melaOn())&&!(window.SFF&&SFF.hide(i,q))&&(q?true:catOk(i)&&!isVariant(i))&&(!q||hit(i)));
   if(S.sortTop){const sc=S.top7||{};list.sort((a,b)=>(sc[b.id]||0)-(sc[a.id]||0))}
-  if(q){const QU=q.toUpperCase(),st=i=>String(i.name||"").toUpperCase().startsWith(QU)||String(i.hi||"").startsWith(q)?1:0;list.sort((a,b)=>st(b)-st(a))}/* 23-11: छोटे अक्षर में लिखें (ma) तब भी MAGGI ऊपर */
+  if(q){const QU=q.toUpperCase(),st=i=>String(i.name||"").toUpperCase().startsWith(QU)||String(i.hi||"").startsWith(q)?1:0;list.sort((a,b)=>st(b)-st(a))}
+  if(q&&window.SFF&&SFF.rank)list.sort((a,b)=>SFF.rank(b)-SFF.rank(a));/* 🍬 01-12: काउंटर पर मौजूद मिठाई खोज में सबसे ऊपर *//* 23-11: छोटे अक्षर में लिखें (ma) तब भी MAGGI ऊपर */
   return {raw,q,qq,list};
 }
 function clearSearch(){if(S.q){S.q="";$("#q").value="";S.qq=0}}

@@ -48,8 +48,8 @@ async def main():
         # ⚡ 2. फास्ट फूड
         await pg.evaluate("(()=>" + HALF + ")()")
         assert await pg.locator("#sbar #ffBtn").count() == 1
-        pos = await pg.evaluate("(()=>{const a=document.getElementById('q').getBoundingClientRect(),b=document.getElementById('ffBtn').getBoundingClientRect(),c=document.getElementById('scanBtn').getBoundingClientRect();return [a.right<=b.left+1,b.right<=c.left+1,b.width]})()")
-        assert pos[0] and pos[1] and pos[2] >= 44, pos
+        pos = await pg.evaluate("(()=>{const r=id=>document.getElementById(id).getBoundingClientRect(),q=r('q'),f=r('ffBtn'),m=r('mtBtn'),c=r('scanBtn'),w=r('who');return [q.right<=f.left+1,f.right<=m.left+1,f.width,Math.abs(c.top-w.top)<20,c.right<=w.left+1,document.getElementById('scanBtn').parentNode.className]})()")
+        assert pos[0] and pos[1] and pos[2] >= 44 and pos[3] and pos[4] and "brand" in pos[5], pos
         # बंद फास्ट फूड ग्रिड/खोज में नहीं; हाफ खोज में दिखे, ग्रिड में नहीं
         await pg.evaluate("S.cat='all';S.q='';renderBill()")
         ids = await pg.evaluate("billList().list.map(i=>i.id)")
@@ -58,7 +58,7 @@ async def main():
         await pg.evaluate("S.q='chowmein half';renderBill()"); assert "ff-chowmein-h" in await pg.evaluate("billList().list.map(i=>i.id)")
         await pg.evaluate("S.q='';clearSearch();renderBill()")
         await pg.click("#ffBtn"); await pg.wait_for_timeout(300)
-        assert await pg.locator(".ff-sh .ff-full").count() == 4
+        assert await pg.locator(".ff-sh .ff-full").count() == 4 and await pg.locator(".ff-sh #mtSec").count() == 1
         await pg.click('[data-ffadd="ff-chowmein"]'); await pg.click('[data-ffadd="ff-chowmein"]'); await pg.click('[data-ffadd="ff-momos-h"]'); await pg.wait_for_timeout(200)
         cart = await pg.evaluate("S.cart.map(l=>[l.id,l.qty])")
         assert ["ff-chowmein", 2] in cart and ["ff-momos-h", 1] in cart, cart
@@ -76,8 +76,40 @@ async def main():
         st = await pg.evaluate("SFF.stats()"); assert st["plates"] == 3 and st["full"] == 2 and st["half"] == 1 and st["bills"] == 1 and st["amt"] == 170, st
         await pg.evaluate("closeSheet&&closeSheet()"); await pg.click("#ffBtn"); await pg.wait_for_timeout(200)
         assert "₹170" in await pg.inner_text(".ff-stat")
-        await pg.evaluate("closeSheet()")
+        # ✕ से शीट बंद (01-12: पहले नहीं होती थी)
+        await pg.click(".ff-sh .x[data-close]"); await pg.wait_for_timeout(150)
+        assert await pg.locator(".ff-sh").count() == 0, "✕ से बंद नहीं हुई"
         print("✓ फास्ट फूड + टोकन", b)
+        # 🍬 मिठाई काउंटर: डिफ़ॉल्ट सूची, बाकी मिठाई ग्रिड में नहीं, खोज में काउंटर वाली ऊपर, किलो पर मात्रा-खिड़की
+        await pg.evaluate("""(()=>{[['ms-jalebi','Crispy Jalebi','कुरकुरी जलेबी',200],['ms-kaju-katli','Shahi Kaju Katli','काजू कतली',840],['ms-kaju-roll','Kaju Roll','काजू रोल',940],['ms-rasmalai','Kesar Rasmalai','रसमलाई',520],['t-white','WHITE BARFI','सफेद बर्फी',400]]
+          .forEach(([id,name,hi,sale])=>{if(!item(id))S.items.push({id,name,hi,cat:'mithai',sub:'mithai',unit:'kg',sale,active:true})});
+          if(!item('ff-kachori'))S.items.push({id:'ff-kachori',name:'Marwari Kachori',cat:'fast',sub:'nashta',unit:'pc',sale:25,active:true});SFF.saveCtr&&delete S.settings.counter})()""")
+        ids = await pg.evaluate("SFF.ctrIds()")
+        assert ids[:2] == ["ff-kachori", "ms-jalebi"] and "t-white" in ids and "ms-kaju-katli" in ids and "ms-kaju-roll" not in ids, ids
+        await pg.evaluate("S.cat='all';S.q='';renderBill()"); g = await pg.evaluate("billList().list.map(i=>i.id)")
+        assert "ms-kaju-roll" not in g and "ms-kaju-katli" in g, "grid"
+        await pg.evaluate("S.q='kaju';renderBill()"); g = await pg.evaluate("billList().list.map(i=>i.id)")
+        assert g.index("ms-kaju-katli") < g.index("ms-kaju-roll"), g
+        await pg.evaluate("S.q='';clearSearch();renderBill()")
+        await pg.click("#mtBtn"); await pg.wait_for_timeout(400)
+        assert await pg.locator("#mtSec").count() == 1 and await pg.locator(".mt-b").count() >= 5
+        await pg.screenshot(path=f"{SHOTS}/2b-mithai.png")
+        await pg.click('[data-mtadd="ff-kachori"]'); await pg.wait_for_timeout(150)
+        assert ["ff-kachori", 1] in await pg.evaluate("S.cart.map(l=>[l.id,l.qty])")
+        await pg.click('[data-mtadd="ms-rasmalai"]'); await pg.wait_for_timeout(300)
+        assert await pg.locator("#qIn").count() == 1, "किलो पर मात्रा-खिड़की"
+        await pg.evaluate("closeSheet();S.cart=[];renderCart&&renderCart()")
+        # मालिक: काउंटर बदलें — हटाएँ / जोड़ें
+        await pg.evaluate("S.isOwner=true;S.uid='own'"); await pg.click("#mtBtn"); await pg.wait_for_timeout(300)
+        await pg.click("[data-mtedit]"); await pg.wait_for_timeout(100)
+        await pg.click('[data-mtrm="ms-jalebi"]'); await pg.wait_for_timeout(100)
+        await pg.fill("#mtQ", "kaju roll"); await pg.wait_for_timeout(150)
+        await pg.click('[data-mtput="ms-kaju-roll"]'); await pg.wait_for_timeout(600)
+        c = await pg.evaluate("S.settings.counter"); assert "ms-jalebi" not in c and "ms-kaju-roll" in c, c
+        await pg.screenshot(path=f"{SHOTS}/2c-mithai-edit.png")
+        await pg.click(".ff-sh .x[data-close]"); await pg.wait_for_timeout(150); assert await pg.locator(".ff-sh").count() == 0
+        await pg.evaluate("S.isOwner=false;S.uid='u2'")
+        print("✓ मिठाई काउंटर")
 
         # 🧾 3. 7 पर्ची डिज़ाइन + 7 टोकन डिज़ाइन — हर एक बने, 384 चौड़ा, टोकन साथ
         r = await pg.evaluate("""(()=>{const {b,o}=SRc.slimSample(true);const out={};

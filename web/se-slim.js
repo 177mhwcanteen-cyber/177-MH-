@@ -175,6 +175,7 @@ R.prnSheet=function(){const sh=document.getElementById("sheet");if(!sh)return;
   <button type="button" class="big ghost prn-test" data-prntest2>🧾 टेस्ट पर्ची छापें <small>(बिल + टोकन)</small></button>
   <div class="slimprev"><canvas id="slimPrev2" aria-label="टेस्ट पर्ची की झलक"></canvas></div>
   <button type="button" class="big ghost" data-prnlabel style="margin-top:8px">🏷️ बारकोड लेबल प्रिंटर (अलग) ›</button></div></div></div>`;
+  sh.onclick=e=>{if(e.target.matches("[data-close]")||e.target.closest(".x[data-close]"))closeSheet()};/* 01-12: ✕ से बंद */
   setTimeout(()=>{const cv=document.getElementById("slimPrev2");if(!cv)return;try{const {b,o}=R.slimSample(true);const src=SE.receiptCanvas(b,{...(R.slimOn()?R.slimOpts(b,o):o),kot:true},384);cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0)}catch(e){}},0)};
 R.testPrint=async function(){const {b,o}=R.slimSample(true);b.no=b.no+"-TEST";
   try{const how=await SE.printReceipt(b,{...(R.slimOn()?R.slimOpts(b,o):o),kot:true});SE._prnErr="";if(typeof toast==="function")toast(how==="web"?"प्रिंट खुल गया":"🖨️ टेस्ट पर्ची छप रही है")}
