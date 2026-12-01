@@ -1,0 +1,159 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261201-03",
+ "date": "2026-12-01",
+ "by": "विक्रम जी",
+ "note": "3600: MDH सब्ज़ी मसाला ₹40×50 · पेलिकन टॉफी पैकेट (पान शाही, फ्रूट शॉट्स, मिल्क शेक) ₹50×5 · सेनको ताला 53mm ₹60×6 · मशरूम माचिस पैकेट ₹10 · एलु-फ्रेश फॉइल 1kg ₹720×2 · फ्रूटिन्स सिरका 700ml ×12 — रैक बाकी; माचिस गिनती, सिरके का भाव पूछा",
+ "items": [
+  {
+   "id": "b8902167009242",
+   "name": "MDH SABZI MASALA",
+   "short": "MDH SABZI MASALA",
+   "hi": "एमडीएच सब्ज़ी मसाला",
+   "brand": "MDH",
+   "alias": "mdh sabzi sabji masala सब्जी मसाला",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8902167009242",
+   "mrp": 0,
+   "sale": 40,
+   "cost": 0,
+   "ph": "e5d77c63",
+   "open": {
+    "qty": 50
+   }
+  },
+  {
+   "id": "b8906060950953",
+   "name": "PELICAN PAN SHAHI CANDY PACKET",
+   "short": "PELICAN PAN SHAHI PKT",
+   "hi": "पेलिकन पान शाही टॉफी पैकेट",
+   "brand": "PELICAN",
+   "alias": "pelican pan shahi paan candy toffee packet पान शाही टॉफी",
+   "cat": "kirana",
+   "sub": "sweet",
+   "unit": "pc",
+   "barcode": "8906060950953",
+   "mrp": 0,
+   "sale": 50,
+   "cost": 0,
+   "ph": "da35c998",
+   "open": {
+    "qty": 5
+   }
+  },
+  {
+   "id": "b8906060950670",
+   "name": "PELICAN FRUIT SHOTS BIG MAZZA PACKET",
+   "short": "PELICAN FRUIT SHOTS PKT",
+   "hi": "पेलिकन फ्रूट शॉट्स टॉफी पैकेट",
+   "brand": "PELICAN",
+   "alias": "pelican fruit shots big mazza toffee chew packet टॉफी",
+   "cat": "kirana",
+   "sub": "sweet",
+   "unit": "pc",
+   "barcode": "8906060950670",
+   "mrp": 50,
+   "sale": 50,
+   "cost": 0,
+   "ph": "7188e164",
+   "open": {
+    "qty": 5
+   }
+  },
+  {
+   "id": "b8906060950762",
+   "name": "PELICAN MILK SHAKE CHEWS PACKET",
+   "short": "PELICAN MILK SHAKE PKT",
+   "hi": "पेलिकन मिल्क शेक टॉफी पैकेट",
+   "brand": "PELICAN",
+   "alias": "pelican milk shake chews toffee packet मिल्क शेक टॉफी",
+   "cat": "kirana",
+   "sub": "sweet",
+   "unit": "pc",
+   "barcode": "8906060950762",
+   "mrp": 0,
+   "sale": 50,
+   "cost": 0,
+   "ph": "398e11c0",
+   "open": {
+    "qty": 5
+   }
+  },
+  {
+   "id": "g-senco-top-padlock-53mm",
+   "name": "SENCO TOP 7 LEVERS PADLOCK 53 MM",
+   "short": "SENCO TOP PADLOCK 53MM",
+   "hi": "सेनको टॉप ताला 53 mm",
+   "brand": "SENCO",
+   "alias": "senco top padlock lock tala 53mm ताला",
+   "cat": "daily",
+   "sub": "home",
+   "unit": "pc",
+   "mrp": 0,
+   "sale": 60,
+   "cost": 0,
+   "ph": "b3e5af79",
+   "open": {
+    "qty": 6
+   }
+  },
+  {
+   "id": "g-mushroom-safety-matches-10-box",
+   "name": "MUSHROOM SAFETY MATCHES PACKET (10 BOX)",
+   "short": "MUSHROOM MATCHES 10 BOX",
+   "hi": "मशरूम माचिस पैकेट (10 डिब्बी)",
+   "brand": "MUSHROOM",
+   "alias": "mushroom safety matches machis match box packet माचिस",
+   "cat": "daily",
+   "sub": "home",
+   "unit": "pc",
+   "mrp": 0,
+   "sale": 10,
+   "cost": 0,
+   "ph": "0746aefa"
+  },
+  {
+   "id": "b8906186240174",
+   "name": "ALU-FRESHH ALUMINIUM FOIL 1 KG",
+   "short": "ALU-FRESHH FOIL 1KG",
+   "hi": "एलु-फ्रेश एल्युमिनियम फॉइल 1 किलो",
+   "brand": "ALU-FRESHH",
+   "size": "1kg",
+   "alias": "alu freshh aluminium foil silver foil 1kg सिल्वर फॉइल",
+   "cat": "daily",
+   "sub": "home",
+   "unit": "pc",
+   "barcode": "8906186240174",
+   "mrp": 0,
+   "sale": 720,
+   "cost": 0,
+   "ph": "c860ec0f",
+   "open": {
+    "qty": 2
+   }
+  },
+  {
+   "id": "b8906030060606",
+   "name": "FRUTIN'S VINEGAR 700 ML",
+   "short": "FRUTINS VINEGAR 700ML",
+   "hi": "फ्रूटिन्स सिरका 700 ml",
+   "brand": "FRUTIN'S",
+   "size": "700ml",
+   "alias": "frutins vinegar sirka सिरका",
+   "cat": "kirana",
+   "sub": "achar",
+   "unit": "pc",
+   "barcode": "8906030060606",
+   "mrp": 0,
+   "cost": 0,
+   "ph": "5716fcde",
+   "open": {
+    "qty": 12
+   }
+  }
+ ]
+}
