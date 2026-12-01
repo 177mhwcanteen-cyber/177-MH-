@@ -1,0 +1,62 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261201-04",
+ "date": "2026-12-01",
+ "by": "विक्रम जी",
+ "note": "माचिस का नाम बिना कंपनी — MACHIS BOX; फ्रूटिन्स सिरका 700ml ₹60",
+ "items": [
+  {
+   "id": "g-mushroom-safety-matches-10-box",
+   "name": "MACHIS BOX",
+   "short": "MACHIS BOX",
+   "upd": {
+    "name": {
+     "from": [
+      "MUSHROOM SAFETY MATCHES PACKET (10 BOX)"
+     ],
+     "to": "MACHIS BOX"
+    },
+    "short": {
+     "from": [
+      "MUSHROOM MATCHES 10 BOX"
+     ],
+     "to": "MACHIS BOX"
+    },
+    "hi": {
+     "from": [
+      "मशरूम माचिस पैकेट (10 डिब्बी)"
+     ],
+     "to": "माचिस बॉक्स"
+    },
+    "brand": {
+     "from": [
+      "MUSHROOM"
+     ],
+     "to": ""
+    },
+    "alias": {
+     "from": [
+      "mushroom safety matches machis match box packet माचिस"
+     ],
+     "to": "machis match box matchbox माचिस बॉक्स"
+    }
+   }
+  },
+  {
+   "id": "b8906030060606",
+   "name": "FRUTIN'S VINEGAR 700 ML",
+   "short": "FRUTIN'S VINEGAR 700 ML",
+   "upd": {
+    "sale": {
+     "from": [
+      0,
+      null
+     ],
+     "to": 60
+    }
+   }
+  }
+ ]
+}
