@@ -16,7 +16,10 @@ SRG.TONES=[["t1","🚨 सायरन"],["t2","🛎️ होटल की घ�
 SRG.tone=()=>{const t=LS.get("srg_tone");return SRG.TONES.some(x=>x[0]===t)?t:"t1"};
 let au=null;SRG.play=function(t,loop){SRG.hush();if(!t||t==="sys")return;try{au=new Audio("sounds/"+t+".wav");au.loop=!!loop;au.play().catch(()=>{})}catch(e){}};
 SRG.hush=function(){try{if(au){au.pause();au.src=""}}catch(e){}au=null};
-SRG.off=()=>LS.get("srg_off")==="1";
+/* 01-12 (विक्रम जी): साथी के फोन पर घंटी-सेवा ही गल्ला-घंटी भी बजाती है — इसलिए साथी के फोन पर "बंद" तभी माना जाए जब मालिक ने
+   गल्ला-घंटी बंद की हो। पहले साथी "⛔ बंद" दबा देते थे तो हर घंटे की गल्ला-घंटी भी चुप हो जाती थी। */
+SRG.mustRun=()=>{try{return typeof S!=="undefined"&&!!S.db&&!S.demo&&!S.isOwner&&(S.settings||{}).gallaAlarm!==false}catch(e){return false}};
+SRG.off=()=>LS.get("srg_off")==="1"&&!SRG.mustRun();
 const who=()=>{try{return typeof biller==="function"?String(biller()||""):""}catch(e){return ""}};
 const isUnimpl=e=>/not implemented|UNIMPLEMENTED|is not a function/i.test(String(e&&(e.code||e.message)||e));
 
@@ -25,7 +28,7 @@ SRG.start=async function(ask){if(!SRG.native()||SRG.unsupported)return null;
   try{const u=firebase.auth().currentUser;if(!u)return null;const fc=(window.SE_CONFIG||{}).firebase||{};
     const c=window.SON&&SON.cfg?SON.cfg():{};
     const r=await BP().ringStart({rt:u.refreshToken||"",key:fc.apiKey||"",pid:fc.projectId||"",every:20,open:mins(c.open),close:mins(c.close),loud:LS.get("srg_soft")!=="1",tone:SRG.tone(),name:who(),ask:ask!==false,...SRG.gOpts()});
-    SRG.st=r;SRG.ok=true;return r}catch(e){if(isUnimpl(e))SRG.unsupported=true;return null}};
+    SRG.st=r;SRG.ok=true;SRG._gk=JSON.stringify(SRG.gOpts())+"|"+who();return r}catch(e){if(isUnimpl(e))SRG.unsupported=true;return null}};
 /* ⏰ हर घंटे गल्ला गिनती की घंटी (APK 20-11-2026 से; पुरानी APK इन्हें अनदेखा करती है) — मालिक को 15 मिनट बाद, साथी को 2 मिनट बाद */
 SRG.gOpts=function(){try{const st=(typeof S!=="undefined"&&S.settings)||{},w=window.SG&&SG.win?SG.win():[7,22],on=st.gallaAlarm!==false&&(!window.SG||SG.hrs()===1);
   return {gOn:!!on,gFrom:w[0],gTo:w[1],gWait:2,gOwner:!!(typeof S!=="undefined"&&S.isOwner)}}catch(e){return {}}};
@@ -44,6 +47,7 @@ SRG.auth=async function(){if(!SRG.native())return null;try{const u=firebase.auth
 SRG.boot=async function(){if(SRG._boot||!SRG.native()||S.demo)return;SRG._boot=1;SRG.wrapLogout();SRG.auth();
   const r0=await SRG.status();if(SRG.unsupported)return;
   if(!SRG.off())await SRG.start(true);
+  setTimeout(SRG.beat,4000);
   setTimeout(SRG.nag,2500);SRG.checkOpened()};
 /* पहली बार (और जब कोई ज़रूरी इजाज़त कम हो — दिन में एक बार) छोटी शीट */
 SRG.nag=async function(){if(SRG.off()||!SRG.ok)return;const r=await SRG.status();if(!r)return;const g=SRG.gaps(r);if(!g.length)return;
@@ -75,7 +79,7 @@ SRG.html=function(r){if(!SRG.native())return `<p class="note">यह घंट�
   return `<div class="srg-top ${live?"ok":on?"wait":"off"}"><b>${live?"✅ घंटी चालू है":on?"⏳ घंटी चालू हो रही है…":"⛔ इस फोन पर घंटी बंद"}</b>
     <span>${live?`आख़िरी जाँच ${age<60?age+" सेकंड":Math.round(age/60)+" मिनट"} पहले · ऐप बंद करके भी बजेगी`:r.lastErr?"⚠ "+esc(r.lastErr):on?"कुछ सेकंड रुकें":"ग्राहक ऑर्डर करे तो इस फोन पर नहीं बजेगी"}</span>${r.pending?`<span>🛵 अभी ${r.pending} नया ऑर्डर रुका है</span>`:""}</div>
   ${on&&g.length?`<p class="note" style="margin:8px 0 4px"><b>पक्की घंटी के लिए ये ${g.length} इजाज़त दें</b> (एक-एक दबाकर "Allow / अनुमति दें"):</p>${g.map(([k,t,d])=>`<button type="button" class="srg-g" data-srgfix="${k}"><b>${t}</b><span>${d}</span><i>›</i></button>`).join("")}`:on?`<p class="note" style="margin:8px 0">✅ सारी इजाज़तें मिल गईं।</p>`:""}
-  <div class="row2" style="margin:8px 0 0"><button type="button" class="big" data-srgtest ${on?"":"disabled"}>🔔 जाँच-घंटी बजाओ</button><button type="button" class="big ghost" data-srgtoggle>${on?"⛔ इस फोन पर बंद करें":"✅ चालू करें"}</button></div>
+  <div class="row2" style="margin:8px 0 0"><button type="button" class="big" data-srgtest ${on?"":"disabled"}>🔔 जाँच-घंटी बजाओ</button>${on&&SRG.mustRun()?`<span class="note" style="align-self:center">🔒 साथी के फोन पर घंटी हमेशा चालू (गल्ला-घंटी भी इसी से)</span>`:`<button type="button" class="big ghost" data-srgtoggle>${on?"⛔ इस फोन पर बंद करें":"✅ चालू करें"}</button>`}</div>
   <div class="srg-tn"><b>🎵 घंटी की आवाज़</b> <span class="note">(दबाकर सुनें, ✓ से चुनें)</span>
     <div class="srg-tl">${SRG.TONES.map(([k,t])=>`<div class="srg-to${SRG.tone()===k?" on":""}"><button type="button" class="srg-pl" data-srgplay="${k}" aria-label="${t} सुनें">▶</button><span>${t}</span><button type="button" class="srg-pk" data-srgtone="${k}" aria-pressed="${SRG.tone()===k}">${SRG.tone()===k?"✓ चुनी":"चुनें"}</button></div>`).join("")}</div></div>
   <label class="srg-ck"><input type="checkbox" data-srgloud ${LS.get("srg_soft")==="1"?"":"checked"}> घंटी के समय फोन की अलार्म-आवाज़ तेज़ कर दो (बाद में पहले जैसी)</label>
@@ -124,7 +128,25 @@ try{const st=document.createElement("style");st.textContent=`
 .sp-b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.sp-b .g{border:1.5px solid var(--line,#ddd);background:var(--bg,#f4f4f5);color:inherit;border-radius:12px;padding:11px 4px;font-weight:800;text-align:center;text-decoration:none;font-size:14px;cursor:pointer}
 .srg-warn{background:#fff7ed;border:1.5px solid #d97706;border-radius:12px;padding:12px;font-size:14px}`;document.head.appendChild(st)}catch(e){}
 /* लॉगिन होते ही अपने-आप */
-let tries=0;const iv=setInterval(()=>{tries++;try{if(typeof S!=="undefined"&&S.db&&!S.demo&&window.firebase&&firebase.auth&&firebase.auth().currentUser){clearInterval(iv);SRG.boot()}}catch(e){}if(tries>200)clearInterval(iv)},3000);
+/* 01-12: पहले 10 मिनट बाद लॉगिन देखना छोड़ देता था (देर से लॉगिन = घंटी शुरू ही नहीं) — अब हमेशा, 10 मिनट बाद धीरे */
+let tries=0;(function chk(){tries++;try{if(typeof S!=="undefined"&&S.db&&!S.demo&&window.firebase&&firebase.auth&&firebase.auth().currentUser){SRG.boot();return}}catch(e){}setTimeout(chk,tries>200?30000:3000)})();
+/* ⏰ 01-12: पहरेदार — सेटिंग (गल्ला-घंटी/समय/1 घंटा) बदले या सेवा बंद मिले तो फिर चालू; हर फोन अपना हाल meta/ring में (मालिक देखें) */
+SRG._gk="";SRG._hb=0;
+SRG.watch=async function(){if(!SRG._boot||!SRG.native()||SRG.unsupported||typeof S==="undefined"||S.demo)return;
+  try{const k=JSON.stringify(SRG.gOpts())+"|"+who();const r=await SRG.status();
+    if(!SRG.off()&&(k!==SRG._gk||(r&&!r.running))){SRG._gk=k;await SRG.start(false)}
+    if(Date.now()-SRG._hb>10*60000)SRG.beat()}catch(e){}};
+SRG.beat=async function(){try{if(!S.db||!S.uid)return;SRG._hb=Date.now();const r=SRG.st||{},g=SRG.gOpts(),d=typeof today==="function"?today():"";if(!d)return;
+  const v={n:who(),own:!!S.isOwner,on:!!r.on&&!SRG.off(),run:!!r.running,ok:+r.lastOk||0,err:String(r.lastErr||"").slice(0,80),notif:r.notif!==false&&r.chan!==false,bat:!!r.battery,g:!!g.gOn,off:SRG.off()?1:0,ts:Date.now(),v:String((window.SE&&SE.version)||"")};
+  await S.db.doc("days/"+d+"/meta/ring").set({[S.uid]:v},{merge:true})}catch(e){}};
+setInterval(()=>{try{SRG.watch()}catch(e){}},60000);
+/* 👀 मालिक: किस साथी के फोन पर घंटी चालू है (गल्ला कार्ड में) */
+SRG._team=null;SRG._teamAt=0;
+SRG.teamHTML=function(){if(typeof S==="undefined"||!S.isOwner)return "";
+  if(!S.demo&&S.db&&Date.now()-SRG._teamAt>60000){SRG._teamAt=Date.now();S.db.doc("days/"+today()+"/meta/ring").get().then(x=>{SRG._team=x.exists?x.data():{};if(S.tab==="day"&&typeof renderDay==="function"&&!document.querySelector(".scrim"))renderDay()}).catch(()=>{})}
+  const T=Object.values(SRG._team||{}).filter(v=>v&&!v.own);if(!T.length)return `<p class="note" style="margin:6px 0 0">🔔 साथी के फोन की घंटी: आज अभी किसी फोन ने हाल नहीं भेजा (ऐप खुलते ही भेजेगा)</p>`;
+  const why=v=>!v.on?"घंटी बंद":!v.run?"सेवा रुकी":!v.notif?"सूचना की इजाज़त नहीं":!v.g?"गल्ला-घंटी बंद":!v.bat?"बैटरी-बचत से छूट नहीं":"";
+  return `<div class="note" style="margin:6px 0 0">🔔 साथी के फोन की घंटी: ${T.map(v=>{const w=why(v),old=Date.now()-(+v.ts||0)>40*60000;return `<b>${esc(v.n||"साथी")}</b> ${w&&w!=="बैटरी-बचत से छूट नहीं"?"❌ "+w:w?"⚠ "+w:"✅"}${old?" ("+(typeof ftime==="function"?ftime(v.ts):"")+" का हाल)":""}`}).join(" · ")}</div>`};
 /* लॉग-आउट पर इस फोन की घंटी बंद (चाबी भी मिटे) */
 SRG.wrapLogout=function(){const lo=window.SE&&SE.logout;if(lo&&!lo._srg){const w=async function(){try{await SRG.stop()}catch(e){}try{if(SRG.native())await BP().authClear()}catch(e){}return lo.apply(this,arguments)};w._srg=1;SE.logout=w}};SRG.wrapLogout();
 })();

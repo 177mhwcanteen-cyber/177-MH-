@@ -512,7 +512,13 @@ SE.escpos=canvasToEscPos;
 /* 💻 21-11: सीधी छपाई — फोन में ब्लूटूथ (APK), लैपटॉप में Web Serial (se-desk.js SDK) */
 SE.canDirect=r=>SE.isNative||!!(window.SDK&&SDK.has(r));
 SE.rawPrint=async function(addr,data,r){if(SE.isNative)return N.BtPrinter.print({address:addr,data});return SDK.send(r||"label",data)};
-SE.printReceipt=async function(b,o){
+/* 01-12 (सब्ज़ी एक्सप्रेस से): छपाई की कतार — एक पूरी हो तब अगली; वही बिल (उसी भुगतान-हाल में) 10 सेकंड में दोबारा (अपने-आप + 🖨️ साथ) तो दूसरी नहीं।
+   दो छपाई आपस में मिलें तो प्रिंटर कचरा (उल्टे-सीधे अक्षर) छापता है। */
+SE._prnQ=Promise.resolve();SE._prnLast={};
+SE.printReceipt=function(b,o){const k=b&&b.no?b.no+"|"+(b.pay?1:0)+"|"+(o&&o.slim?1:0):"";const now=Date.now();
+  if(k&&SE._prnLast[k]&&now-SE._prnLast[k]<10000)return Promise.resolve("dup");if(k)SE._prnLast[k]=now;
+  const run=SE._prnQ.then(()=>SE._printReceipt(b,o));SE._prnQ=run.catch(()=>{});run.catch(()=>{if(k)delete SE._prnLast[k]});return run};
+SE._printReceipt=async function(b,o){
   const cv=SE.receiptCanvas(b,o);
   if(SE.canDirect("bill")){
     if(!SE.printer.addr)throw {code:"noprinter",msg:"इस फोन में बिल प्रिंटर नहीं चुना — 👤 (अपना नाम) → 🖨️ प्रिंटर, या लेबल टैब में ऊपर 🖨️"};

@@ -6,6 +6,7 @@
      इसलिए 177 का स्टॉक/रैक/बारकोड/लेबल/ऑनलाइन-भाव/रिपोर्ट-सूचियाँ इन्हें नहीं छूतीं (वे सब !i.virtual छाँटती हैं)।
    • बिल में आम सामान जैसे (किलो = मात्रा पूछे), बिल-पंक्ति id sx-… से; भाव 177 में नहीं बदलता (सब्ज़ी एक्सप्रेस में बदलें)।
    • फोन पर कैश (se_sx) — नेट न हो तब भी आख़िरी भाव; हर 15 मिनट और 🥬 चिप दबाने पर ताज़ा।
+   • 📦 01-12: पैकेट/पीस वाले सामान (मशरूम पैकेट…) का बारकोड pub/rates के `b` से — सब्ज़ी एक्सप्रेस का छपा लेबल यहाँ भी स्कैन होता है।
    ब्योरा: docs/सब्ज़ी-177-में-प्रॉम्प्ट.txt */
 (function(){
 const SSX=window.SSX={list:[],ts:0,at:0,old:0};
@@ -18,7 +19,7 @@ const pic=p=>!p?"":/^(https?:|data:)/.test(p)?(/^data:/.test(p)?"":p):(SC.base||
 function toItem(r,i){const id="sx-"+String(r.id).replace(/[^\w-]/g,"");const en=String(r.e||"").trim(),hi=String(r.n||"").trim();
   return {id,name:en&&hi?en.toUpperCase()+" "+hi:(en||hi).toUpperCase(),short:(en||hi).toUpperCase().slice(0,24),hi:en?hi:"",alias:[en,hi,r.id,"sabzi sabji सब्ज़ी"].join(" "),
     emoji:r.c==="fal"?"🍎":r.c==="patta"?"🌿":"🥬",cat:"sabzi",sub:SUB[r.c]||"sabzi",unit:UNIT[r.u]||r.u||"kg",sale:+r.s||0,mrp:0,cost:0,
-    hue:+r.h||120,plu:0,active:true,virtual:true,sx:true,sxImg:pic(r.p),sxOut:r.o?1:0,order:i}}
+    hue:+r.h||120,plu:0,barcode:/^\d{8,14}$/.test(String(r.b||""))?String(r.b):"",active:true,virtual:true,sx:true,sxImg:pic(r.p),sxOut:r.o?1:0,order:i}}
 /* S.items में आभासी सब्ज़ी जोड़ो/ताज़ा करो (पुरानी sx- हटाकर) — items की हर snapshot के बाद भी */
 SSX.merge=function(){if(typeof S==="undefined"||!Array.isArray(S.items))return;
   for(let k=S.items.length-1;k>=0;k--)if(S.items[k]&&S.items[k].sx)S.items.splice(k,1);

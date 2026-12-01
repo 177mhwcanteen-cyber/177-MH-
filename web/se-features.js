@@ -491,7 +491,7 @@ SF.dayStockHTML=function(){
   <div class="card2"><h3>🖼️ आज का भाव-पोस्टर</h3><p class="note" style="margin:0">सामान की फोटो और आज के भाव वाली सुंदर तस्वीर — WhatsApp ग्रुप या स्टेटस पर डालें।</p><button class="big ghost" data-sxposter>🖼️ पोस्टर बनाएँ और भेजें</button></div>`;
   return `<div data-ds="sar">${P2.html}${SF.xyzWarnHTML()}${window.SR&&SR.miniMapHTML?SR.miniMapHTML():""}</div>
   <div data-ds="paisa">${SF.gpayCardHTML()}</div>
-  <div data-ds="ai">${SF.copyCardHTML()+SF.auditCardHTML()}</div>
+  <div data-ds="ai">${window.SCL&&SCL.cardHTML?SCL.cardHTML():""}${SF.copyCardHTML()+SF.auditCardHTML()}</div>
   <div data-ds="maal">${window.SX?SX.mandiHTML()+SX.priceHTML():""}${SF.liveStockHTML()+SF.nightReviewHTML()}
   ${SF.missingBuyHTML()}
   <div class="card2"><h3>🌙 रात का स्टॉक</h3>

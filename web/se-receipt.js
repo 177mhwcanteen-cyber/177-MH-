@@ -171,7 +171,56 @@ SRc.draw=function(b,o,widthPx,cfg){
   if(th==="premium"){x.lineWidth=px(1.5);x.setLineDash([px(4),px(4)]);x.strokeRect(px(4),px(4),W-px(8),y-px(8));x.setLineDash([])}
   const out=document.createElement("canvas");out.width=W;out.height=Math.ceil(y);out.getContext("2d").drawImage(c,0,0);return out;
 };
-SE.receiptCanvas=function(b,o,w){o=o||{};if(o.points==null&&window.SA&&SA.points&&b&&b.custPhone)try{o={...o,points:SA.points(b.custPhone)}}catch(e){}try{return SRc.draw(b,o,w)}catch(e){console.warn("receipt",e);return OLD(b,o,w)}};
+/* ================= 🧾 2 इंच (58mm) की छोटी पर्ची — सब्ज़ी एक्सप्रेस जैसी (विक्रम जी 01-12-2026, docs/चार-काम-01-12-प्रॉम्प्ट.txt) =================
+   सिर्फ़ प्रिंटर पर (o.slim) — WhatsApp/PDF वाली रसीद पूरी ही। सब अंग्रेज़ी: 177 MH CANTEEN · Bill+समय · VIP CUSTOMER · ITEM | QTY × RATE | AMT ·
+   TOTAL बड़ा · भुगतान/बचत एक लाइन · पैसा बाकी हो तो बड़ा QR (रकम भरी) · Thank you। तम्बाकू का नाम पहले से "Misc Item …" (billNm)। */
+const DV=/[\u0900-\u097F]/;
+SRc.slimName=function(t){t=String(t||"").replace(/\s+/g," ").trim();let e=t.split(" ").filter(w=>w&&!DV.test(w)).join(" ").replace(/\(\s*\)/g,"").replace(/\s+/g," ").trim();
+  if(!e||!/[A-Za-z0-9]/.test(e))e=SRc.en(t);return SE.capNm(String(e||t).toUpperCase())};
+SRc.slim=function(b,o,widthPx){o=o||{};
+  const W=widthPx||SE.printer.width,k=W/384,fs=n=>Math.round(n*k),P=Math.round(W*0.05),CW=W-2*P,MID=W/2;
+  const F='"Mukta","Noto Sans","Noto Sans Devanagari",sans-serif',FB='"Baloo 2","Mukta","Noto Sans",sans-serif';
+  const c=document.createElement("canvas");c.width=W;c.height=4000;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,W,c.height);x.fillStyle="#000";x.textBaseline="top";let y=fs(6);
+  const font=(sz,w,fam)=>{x.font=`${w||600} ${sz}px ${fam||F}`};
+  const C=(t,sz,w,fam)=>{font(sz,w,fam);for(const ln of wrap(x,t,CW)){const tw=x.measureText(ln).width;x.fillText(ln,MID-tw/2,y);y+=Math.round(sz*1.22)}};
+  const fit=(t,max)=>{if(x.measureText(t).width<=max)return t;while(t.length>1&&x.measureText(t+"…").width>max)t=t.slice(0,-1);return t+"…"};
+  const DASH=()=>{y+=fs(3);for(let i=P;i<W-P;i+=fs(9))x.fillRect(i,y,fs(5),Math.max(2,fs(2)));y+=fs(8)};
+  const LINE=()=>{y+=fs(2);x.fillRect(P,y,CW,Math.max(2,fs(3)));y+=fs(8)};
+  const cfg=SRc.cfg();const shop=String(cfg.slimShop||"177 MH CANTEEN");
+  C(shop,fs(34),800,FB);y-=fs(2);LINE();
+  {font(fs(17),700);const l="Bill: "+(b.no||""),r=String(o.date||"").replace(/\s+/g," ").replace(/(\d\d-\d\d-)\d\d(\d\d)/,"$1$2");const rw=x.measureText(r).width;
+   x.fillText(fit(l,CW-rw-fs(8)),P,y);x.fillText(r,W-P-rw,y);y+=fs(22)}
+  if(o.vip&&o.custTag){const h=fs(28);x.fillRect(P,y,CW,h);x.fillStyle="#fff";font(fs(18),800,FB);const t="★ VIP CUSTOMER ★",tw=x.measureText(t).width;x.fillText(t,MID-tw/2,y+fs(4));x.fillStyle="#000";y+=h+fs(4)}
+  else if(o.custTag){C(SRc.en(String(o.custTag)).replace(/^[^A-Za-z0-9₹]+/,""),fs(16),800)}
+  DASH();
+  const L=b.lines||[],qf=l=>SRc.en((o.fq?o.fq(l.qty,l.unit):String(l.qty)).replace(" कि.ग्रा"," kg")).replace(/\s+/g,""),
+    rt=l=>l.free?"FREE":"×"+money(l.rate).replace("₹","");
+  const sz=fs(18),c3=W-P;font(sz,800);const amW=Math.max(x.measureText("₹0000").width,...L.map(l=>x.measureText(money(l.amt)).width));const c2=c3-amW-fs(10);
+  font(fs(13),800);x.fillText("ITEM",P,y);{const t="QTY × RATE";x.fillText(t,c2-x.measureText(t).width,y)}{const t="AMT";x.fillText(t,c3-x.measureText(t).width,y)}y+=fs(19);
+  L.forEach(l=>{const am=money(l.amt),q=qf(l)+(l.free?" FREE":rt(l));font(sz,800);x.fillText(am,c3-x.measureText(am).width,y);
+    font(fs(15),600);const qw=x.measureText(q).width,room=c2-qw-P-fs(8),nm=SRc.slimName(l.name);font(sz,700);
+    const nl=wrap(x,nm,Math.max(room,CW*0.45));const first=nl.length>1&&room<CW*0.45;
+    if(first){/* नाम लंबा — पहली लाइन पूरी चौड़ाई, मात्रा-भाव आख़िरी लाइन पर */}
+    let yy=y;nl.slice(0,3).forEach((t,j)=>{font(sz,700);x.fillText(j===2&&nl.length>3?fit(t+"…",room):t,P,yy);if(j<Math.min(nl.length,3)-1)yy+=Math.round(sz*1.2)});
+    font(fs(15),600);x.fillText(q,c2-qw,yy+fs(2));y=yy+Math.round(sz*1.36)});
+  DASH();
+  {const n=L.length,pc=L.reduce((a,l)=>a+(l.unit==="kg"||l.unit==="g"?1:(+l.qty||0)),0);font(fs(15),700);x.fillText(n+" item"+(n>1?"s":"")+(pc>n?" · "+Math.round(pc)+" pcs":""),P,y+fs(12));
+   font(fs(32),800,FB);const t="TOTAL "+money(b.total),tw=x.measureText(t).width;x.fillText(t,W-P-tw,y);y+=fs(40)}
+  if(o.saved>0)C("You saved "+money(o.saved)+" on MRP",fs(15),700);
+  const p=b.pay;if(p&&o.paid!==false){const parts=[p.upi?"UPI "+money(p.upi):"",p.cash?"Cash "+money(p.cash):"",p.udhar?"Credit "+money(p.udhar):""].filter(Boolean);if(parts.length)C((p.udhar&&!p.upi&&!p.cash?"":"✔ PAID · ")+parts.join(" · "),fs(16),800)}
+  if(o.qr){LINE();C(o.qrLabel||"SCAN & PAY",fs(19),800);y+=fs(6);const s=Math.round(W*0.66);x.imageSmoothingEnabled=false;x.drawImage(o.qr,Math.round(MID-s/2),y,s,s);y+=s+fs(6);
+    if(o.upi)C("UPI: "+o.upi,fs(13),600)}
+  else LINE();
+  y+=fs(2);C("Thank you! Visit again",fs(17),700);
+  y+=fs(10);const out=document.createElement("canvas");out.width=W;out.height=Math.ceil(y);out.getContext("2d").drawImage(c,0,0);return out};
+SRc.slimOn=()=>{try{const v=localStorage.getItem("se_slim");return v==null?SE.printer.mm==="58":v!=="0"}catch(e){return true}};
+SRc.autoPrn=()=>{try{return localStorage.getItem("se_autoprn")!=="0"}catch(e){return true}};
+/* छोटी पर्ची के विकल्प: QR सिर्फ़ जब पैसा लेना बाकी हो (रकम भरा) — पैसा मिल चुका तो कागज़ बचे */
+SRc.slimOpts=function(b,o){o={...(o||{})};const q=window.SF&&SF.qrFor?SF.qrFor(b):null;const due=q&&q.amt>0&&(b.settled===false||!b.pay||(b.pay&&b.pay.udhar>0));
+  o.slim=true;o.qr=due?SF.qrCanvas(q.amt,b.no,Math.round(SE.printer.width*0.8)):null;o.qrLabel=due?(b.settled===false||!b.pay?"SCAN & PAY  "+money(q.amt):"BALANCE "+money(q.amt)+" · SCAN & PAY"):"";
+  if(o.vip&&!o.custTag)o.custTag="VIP";return o};
+SE.receiptCanvas=function(b,o,w){o=o||{};if(o.slim&&b&&b.mode!=="inst"){try{return SRc.slim(b,o,w)}catch(e){console.warn("slim",e)}}if(o.points==null&&window.SA&&SA.points&&b&&b.custPhone)try{o={...o,points:SA.points(b.custPhone)}}catch(e){}try{return SRc.draw(b,o,w)}catch(e){console.warn("receipt",e);return OLD(b,o,w)}};
 SE.receiptCanvasOld=OLD;
 
 /* ================= नमूना बिल (झलक के लिए) ================= */
@@ -219,3 +268,7 @@ const css=document.createElement("style");css.textContent=`
 .rc-prev canvas{display:block;margin:0 auto;width:100%;max-width:300px;height:auto;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.3)}`;document.head.appendChild(css);
 bindSettings();
 })();
+/* 🧾 01-12: प्रिंटर कार्ड में छोटी पर्ची की झलक + चेकबॉक्स */
+try{const st=document.createElement("style");st.textContent=`
+label.chk{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:700;margin:6px 2px;cursor:pointer}label.chk input{width:22px;height:22px;flex:none;accent-color:#ea580c}
+.slimprev{margin:8px auto 0;max-width:240px;border:1px dashed #cbd5e1;border-radius:10px;padding:6px;background:#fff;max-height:420px;overflow:auto}.slimprev canvas{width:100%;height:auto;display:block}`;document.head.appendChild(st)}catch(e){}

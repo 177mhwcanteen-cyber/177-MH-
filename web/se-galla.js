@@ -30,6 +30,8 @@ SG.slots=function(){const [f,t]=SG.win(),L=SG.list().filter(g=>g.kind==="open"||
     const past=!isT||h<H,cur=isT&&h===H,afterClose=closeTs&&new Date(closeTs).getHours()<h;
     out.push({h,e:last,n:e.length,st:last?"ok":afterClose?"off":past?"miss":cur?"now":"later"})}
   return out};
+/* 01-12: ऐप खुलते ही आज की आख़िरी गिनती/खुला/बंद से meta/gh पक्का (पुराने दिनों में छूटी हो तो भी) */
+SG.ghSync=function(){try{if(S.demo||!S.db||!Array.isArray(S.galla))return;const L=S.galla.filter(g=>g&&g.date===today()&&/^(open|count|close)$/.test(g.kind)&&g.ts).sort((a,b)=>a.ts-b.ts);const g=L[L.length-1];if(g)SG.ghMark(g)}catch(e){}};
 SG.ghMark=function(doc){try{if(S.demo||!S.db)return;const h=new Date(doc.ts).getHours();S.db.doc("days/"+today()+"/meta/gh").set({d:today(),h,ts:doc.ts,by:doc.byName||"",closed:doc.kind==="close"},{merge:true}).catch(()=>{})}catch(e){}};
 const hh=h=>{const a=h%12||12;return a+(h<12?" AM":" PM")};
 /* 📈 हर घंटे का ग्राफ़ — बार = उस घंटे गिना पैसा; मालिक को "होना चाहिए" की लाइन भी; छूटे घंटे लाल */
@@ -99,7 +101,7 @@ SG.listen=function(d){S.galla=[];if(S.demo||!S.db)return ()=>{};let first=true;
   return S.db.collection("days/"+d+"/galla").onSnapshot(s=>{
     const prev=new Set((S.galla||[]).map(g=>g.id));S.galla=s.docs.map(x=>({id:x.id,...x.data()}));
     if(S.isOwner&&!first)S.galla.filter(g=>!prev.has(g.id)&&g.by!==S.uid&&g.kind!=="open").forEach(alertOwner);
-    first=false;if(S.tab==="day"&&typeof renderDay==="function")renderDay();SG.nag();
+    if(first&&d===today())SG.ghSync();first=false;if(S.tab==="day"&&typeof renderDay==="function")renderDay();SG.nag();
   },()=>{})};
 function alertOwner(g){setTimeout(()=>{try{
   if(KH(g.kind)){toast("🪙 "+(g.byName||"")+": "+khTxt(g));return}
@@ -155,6 +157,7 @@ SG.sheet=function(kind){
     const sb=e.target.closest("[data-sgsave]");if(sb.dataset.busy)return;sb.dataset.busy="1";sb.disabled=true;/* 23-11: "पैसा दिया"/गिनती दो बार दबने पर दो एंट्री नहीं (गल्ला कम दिखता था) — 24-11: रोक सिर्फ़ इसी बटन पर */
     try{if(S.demo)S.galla.push({id,...doc});else await S.db.collection("days/"+today()+"/galla").doc(id).set(doc);
       if(!S.galla.some(g=>g.id===id))S.galla.push({id,...doc});
+      if(kind!=="out")SG.ghMark(doc);/* ⏰ 01-12: फोन की घंटी-सेवा को "इस घंटे की गिनती हो गई" — इसके बिना घंटी गिनने के बाद भी बजती रहती थी (docs/चार-काम-01-12-प्रॉम्प्ट.txt) */
       LSg.set("sg_last_"+today(),String(doc.ts));closeSheet();beep(true);
       toast(kind==="out"?"✓ "+rs(total)+" दर्ज हुए"+(doc.adv?" — लौटने पर 🔁 हिसाब ज़रूर दर्ज करें":""):"✓ गल्ला "+(kind==="open"?"खुला":kind==="close"?"बंद हुआ":"गिनती सेव")+" · कुल "+rs(total)+" — धन्यवाद 🙏");
       if(kind==="close"&&doc.keep!=null&&S.isOwner)saveSetting({float:doc.keep});
@@ -197,6 +200,8 @@ SG.dayHTML=function(){
     <button type="button" class="lnk" data-sgwho style="margin-top:8px">📤 किसने कितना ले गया (30 दिन) ›</button>
     <div class="seg" style="margin-top:8px"><span class="note" style="align-self:center">कर्मचारी को गिनती की याद हर</span>${[1,2,3].map(h=>`<button class="chip" data-sghrs="${h}" aria-pressed="${SG.hrs()===h}">${h} घंटे</button>`).join("")}</div>
     <div class="seg" style="margin-top:6px"><span class="note" style="align-self:center">⏰ फोन पर घंटी (${hh(SG.win()[0])}–${hh(SG.win()[1])})</span><button class="chip" data-sgal="1" aria-pressed="${(S.settings||{}).gallaAlarm!==false}">चालू</button><button class="chip" data-sgal="0" aria-pressed="${(S.settings||{}).gallaAlarm===false}">बंद</button></div>
+    ${(S.settings||{}).gallaAlarm!==false&&SG.hrs()>1?`<div class="warn">🔕 फोन की घंटी सिर्फ़ "1 घंटे" चुनने पर बजती है — अभी ${SG.hrs()} घंटे चुना है, इसलिए साथी के फोन पर घंटी नहीं बजेगी</div>`:""}
+    ${window.SRG&&SRG.teamHTML?SRG.teamHTML():""}
     <div class="seg" style="margin-top:6px"><span class="note" style="align-self:center">🎲 बीच में अचानक भी याद (हर घंटे किसी भी मिनट)</span><button class="chip" data-sgrnd="1" aria-pressed="${!!(S.settings||{}).gallaRand}">चालू</button><button class="chip" data-sgrnd="0" aria-pressed="${!(S.settings||{}).gallaRand}">बंद</button></div>
   </div>`;
 };

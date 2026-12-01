@@ -1684,7 +1684,7 @@ async function saveBill(){
     rateChanged:lines.some(l=>l.changed),cancelled:false,...(warn.length?{warn}:{}),settled:c.pay!=="pending",...(c.photo?{photo:true}:{})};if(window.SR)SR.stamp(bill);if(window.SBC)SBC.onBill(lines);if(bill.mode==="inst"&&window.SB&&SB.instReprice)SB.instReprice(bill);
   if(c.photo){const ph={d:c.photo,no:c.no,date,ts:now,by:S.uid||"",byName:biller()};S.billPhotos=S.billPhotos||{};S.billPhotos[c.no]=c.photo;if(!S.demo)S.db.collection("billPhotos").doc(c.no).set(ph).catch(()=>{})}
   S.saving=true;drawCheckout();
-  if(S.demo){S.dayBills=[bill,...S.dayBills];if(pay.udhar>0)S.ledger.push({id:c.no,ts:now,date,partyId:bill.partyId,partyName:bill.partyName,type:"udhar",amt:pay.udhar,billNo:c.no,byName:biller()});await adjStock(trackedPairs(lines,-1),"बिल "+c.no);S.saving=false;closeCurTab();refreshAfterCart();if(bill.settled===false&&window.SB)SB.settleSheet(bill);else quickDone(bill,false);return}
+  if(S.demo){S.dayBills=[bill,...S.dayBills];if(pay.udhar>0)S.ledger.push({id:c.no,ts:now,date,partyId:bill.partyId,partyName:bill.partyName,type:"udhar",amt:pay.udhar,billNo:c.no,byName:biller()});await adjStock(trackedPairs(lines,-1),"बिल "+c.no);S.saving=false;closeCurTab();refreshAfterCart();if(bill.settled===false&&window.SB)SB.settleSheet(bill);else quickDone(bill,false);autoPrint(bill);return}
   const item={bill,done:{}};let offline=false;
   try{if(navigator.onLine===false)throw {code:"offline"};await commitBill(item)}
   catch(err){
@@ -1696,7 +1696,7 @@ async function saveBill(){
     if(!S.dayBills.find(x=>x.no===bill.no))S.dayBills=[bill,...S.dayBills];
   }
   rasoiPush(bill);
-  if(window.SR&&bill.custPhone)SR.custHist(bill,bill.custPhone);S.saving=false;closeCurTab();refreshAfterCart();if(bill.settled===false&&window.SB)SB.settleSheet(bill,offline);else quickDone(bill,offline);netbar();beat();
+  if(window.SR&&bill.custPhone)SR.custHist(bill,bill.custPhone);S.saving=false;closeCurTab();refreshAfterCart();if(bill.settled===false&&window.SB)SB.settleSheet(bill,offline);else quickDone(bill,offline);autoPrint(bill);netbar();beat();
 }
 /* ⚡ एक टैप वाला बिल: सेव+सेटल के बाद सीधे बिलिंग स्क्रीन (रसीद स्क्रीन नहीं) */
 function quickDone(bill,offline){
@@ -2635,13 +2635,18 @@ function shrink(file){return new Promise((res,rej)=>{const img=new Image();const
 
 
 /* ---------- प्रिंट ---------- */
-async function printBill(b){
+async function printBill(b,auto){
   try{
-    const o=window.SF?SF.rcptOpts(b,!b.pay||(b.pay.udhar>0)):{shop:"177 वेट कैंटीन",date:fdate(b.date)+" "+ftime(b.ts),fq};
+    let o=window.SF?SF.rcptOpts(b,!b.pay||(b.pay.udhar>0)):{shop:"177 वेट कैंटीन",date:fdate(b.date)+" "+ftime(b.ts),fq};
+    /* 🧾 01-12: 2 इंच की छोटी पर्ची (हर फोन की अपनी सेटिंग, 58mm पर पहले से चालू) — संस्था चालान पूरा ही */
+    if(window.SRc&&SRc.slimOn&&SRc.slimOn()&&b.mode!=="inst")o=SRc.slimOpts(b,o);
     const how=await SE.printReceipt(b,o);
-    toast(how==="bt"?"🖨️ रसीद छप रही है":"प्रिंट खुल गया");
-  }catch(err){toast(err.msg||("प्रिंट नहीं हुआ: "+(err.message||err.code||"")))}
+    if(how==="dup")return;SE._prnErr="";
+    toast(how==="bt"||how==="serial"?"🖨️ "+(auto?"पर्ची अपने-आप छप रही है":"रसीद छप रही है"):"प्रिंट खुल गया");
+  }catch(err){SE._prnErr=err.msg||err.message||err.code||"";toast((auto?"🖨️ पर्ची नहीं छपी — ":"")+(err.msg||("प्रिंट नहीं हुआ: "+(err.message||err.code||""))))}
 }
+/* 🖨️ 01-12: बिल बनते ही अपने-आप छपाई (सब्ज़ी एक्सप्रेस जैसी) — प्रिंटर चुना हो + "बिल बनते ही छापें" चालू (हर फोन का, पहले से चालू) */
+function autoPrint(bill){try{if(bill&&bill.mode!=="inst"&&window.SRc&&SRc.autoPrn()&&(SE.canDirect("bill")&&SE.printer.addr||S._fakePrn))setTimeout(()=>printBill(bill,true),150)}catch(e){}}
 function reportA4(date){
   const all=S.dayBills.filter(b=>!b.cancelled),sale=all.filter(b=>b.mode!=="inst"),inst=all.filter(b=>b.mode==="inst");
   const sum=(a,f)=>r2(a.reduce((x,b)=>x+f(b),0));
@@ -2664,7 +2669,17 @@ function reportA4(date){
    साथी अपने फोन में प्रिंटर नहीं जोड़ पाते थे। अब बिल + लेबल प्रिंटर का कार्ड "लेबल" टैब में भी (सबके लिए), ☰ सब काम → 🖨️ प्रिंटर जोड़ें, 👤 में भी। */
 function prnCardHTML(){return `<div class="card2"><h3>🖨️ ब्लूटूथ प्रिंटर <small class="note">(बिल)</small></h3>
     <p class="note" style="margin:0">${SE.isNative?(SE.printer.addr?"चुना हुआ: <b>"+esc(SE.printer.name)+"</b> · "+(SE.printer.mm==="100"?"4 इंच · लेबल-भाषा (TSPL)":SE.printer.mm+"mm"):"पहले फोन की Bluetooth सेटिंग में प्रिंटर को pair करें, फिर यहाँ चुनें।"):"फोन के ऐप में प्रिंटर यहीं चुना जाता है। लैपटॉप/कंप्यूटर पर नीचे वाले 💻 कार्ड से जोड़ें।"}</p>
-    ${SE.isNative?'<div class="row2" style="margin:0"><button class="big ghost" data-prnpick="58">58mm प्रिंटर चुनें</button><button class="big ghost" data-prnpick="80">80mm प्रिंटर चुनें</button></div><button class="big ghost" data-prnpick="100">4 इंच प्रिंटर (Xprinter XP-D4601B जैसा) चुनें</button><div class="prnList" id="prnList"></div><button class="big ghost" data-prntest>टेस्ट प्रिंट</button>':""}</div>${window.SDK?SDK.cardHTML():""}`}
+    ${SE.isNative?'<div class="row2" style="margin:0"><button class="big ghost" data-prnpick="58">58mm प्रिंटर चुनें</button><button class="big ghost" data-prnpick="80">80mm प्रिंटर चुनें</button></div><button class="big ghost" data-prnpick="100">4 इंच प्रिंटर (Xprinter XP-D4601B जैसा) चुनें</button><div class="prnList" id="prnList"></div><button class="big ghost" data-prntest>टेस्ट प्रिंट</button>':""}${prnOptsHTML()}</div>${window.SDK?SDK.cardHTML():""}`}
+/* 🧾 01-12: हर फोन की छपाई-सेटिंग — अपने-आप छपाई + 2 इंच की छोटी पर्ची (झलक के साथ) */
+function prnOptsHTML(){if(!window.SRc||!SRc.slim)return "";const on=k=>k==="se_slim"?SRc.slimOn():SRc.autoPrn();setTimeout(prnSlimPrev,0);
+  return `<label class="chk" style="margin-top:10px"><input type="checkbox" data-prnopt="se_autoprn" ${on("se_autoprn")?"checked":""}> बिल बनते ही अपने-आप छापें</label>
+  <label class="chk"><input type="checkbox" data-prnopt="se_slim" ${on("se_slim")?"checked":""}> 2 इंच की छोटी पर्ची (नाम · सामान · कुल · बड़ा QR)</label>
+  ${on("se_slim")?`<div class="slimprev"><canvas id="slimPrev" aria-label="छोटी पर्ची की झलक"></canvas></div>`:""}
+  ${SE._prnErr?`<p class="note" style="margin:6px 0 0;color:#b91c1c">🖨️ पिछली पर्ची नहीं छपी: ${esc(SE._prnErr)}</p>`:""}`}
+function prnSlimPrev(){const cv=document.getElementById("slimPrev");if(!cv||!window.SRc||!SRc.sample)return;try{const {b,o}=SRc.sample();b.pay=null;b.settled=false;
+  const src=SRc.slim(b,SRc.slimOpts(b,{...o,paid:false}),384);cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0)}catch(e){}}
+document.addEventListener("change",e=>{const t=e.target;if(t&&t.matches&&t.matches("[data-prnopt]")){try{localStorage.setItem(t.dataset.prnopt,t.checked?"1":"0")}catch(x){}toast(t.checked?"✓ चालू":"बंद");prnRefresh();
+  const c=t.closest(".card2");if(c&&!document.getElementById("slimPrev")&&t.dataset.prnopt==="se_slim"&&t.checked){c.insertAdjacentHTML("beforeend",'<div class="slimprev"><canvas id="slimPrev"></canvas></div>');prnSlimPrev()}else if(t.dataset.prnopt==="se_slim"&&!t.checked){const p=document.querySelector(".slimprev");if(p)p.remove()}}});
 function prnRefresh(){try{if(S.tab==="set")renderSettings();if(window.SL&&document.querySelector("#p-label .sl-prn"))SL.render(1)}catch(e){}}
 window.prnGo=function(){try{localStorage.setItem("se_prnopen","1")}catch(e){}if(typeof closeSheet==="function")closeSheet();if(typeof SMN!=="undefined"&&SMN.closeHome)SMN.closeHome();S.tab="label";showTab();if(window.SL)SL.render(1);setTimeout(()=>{const c=document.querySelector("#p-label .sl-prn");if(c)c.scrollIntoView({block:"start",behavior:"smooth"})},80)};
 document.addEventListener("click",async e=>{
@@ -2823,6 +2838,7 @@ boot();
 <script src="se-khula.js"></script>
 <script src="se-desk.js"></script>
 <script src="se-sabji.js"></script>
+<script src="se-claude.js"></script>
 <script>renderBills=ownOnly(renderBills);renderDay=ownOnly(renderDay);if(window.SK)SK.bind();if(window.SI)SI.bind();if(window.SM)SM.bind();</script>
 
 </body></html>
