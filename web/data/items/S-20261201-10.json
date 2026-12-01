@@ -1,0 +1,25 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261201-10",
+ "date": "2026-12-01",
+ "by": "विक्रम जी",
+ "note": "सूखा नारियल (जटा वाला, पूजा वाला) ₹35 नग — सिर्फ़ 177 दुकान में; गिनती/रैक बाकी। (हरा पानी वाला ₹60 = सब्ज़ी एक्सप्रेस)",
+ "items": [
+  {
+   "id": "g-sukha-nariyal-jata-pc",
+   "name": "SUKHA NARIYAL (JATA WALA)",
+   "short": "SUKHA NARIYAL",
+   "hi": "सूखा नारियल (जटा वाला, पूजा)",
+   "alias": "nariyal sukha dry coconut whole husk pooja shriphal jata नारियल श्रीफल पूजा",
+   "cat": "kirana",
+   "sub": "pooja",
+   "unit": "pc",
+   "mrp": 35,
+   "sale": 35,
+   "cost": 0,
+   "ph": "e450a909"
+  }
+ ]
+}
