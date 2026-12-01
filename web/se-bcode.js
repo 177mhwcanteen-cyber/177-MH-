@@ -181,7 +181,7 @@ async function draw(){const sh=$("#sbcSheet");if(!sh||sh.dataset.new)return;cons
 SBC.waText=function(max){max=max||30;const L=curList().slice().sort((a,b)=>(+b.addedTs||0)-(+a.addedTs||0)||(+b.order||0)-(+a.order||0));
   const T={need:"🏷️ लेबल छापने बाकी",pr:"🖨️ छप गए — चिपकाने बाकी",ok:"✅ लग गए"}[V.tab]||"बिना बारकोड सामान";
   const rows=L.slice(0,max).map((i,k)=>{const st=SBC.stock(i),n=st==null?"?":Math.max(0,Math.round(st));const r=i.rack||rkOf(i)||"";
-    const pr=+(typeof priceOf==="function"?priceOf(i):i.sale)||0;return `${k+1}. #${i.code||"—"} ${NM(i)}${pr>0?" · ₹"+pr:""} — ${n} लेबल${r?" · 📍"+r:""}`});
+    const pr=+(typeof priceOf==="function"?priceOf(i):i.sale)||+i.mrp||+i.sale||0;return `${k+1}. #${i.code||"—"} ${NM(i)}${pr>0?" · ₹"+pr:""} — ${n} लेबल${r?" · 📍"+r:""}`});
   return `${T} (${L.length})${V.rk?" · रैक "+V.rk:""}\nसबसे नया सबसे ऊपर · ऐप में #कोड लिखते ही सामान\n\n`+rows.join("\n")+(L.length>max?`\n…और ${L.length-max} सामान (ऐप में देखें)`:"")};
 /* 🧾 01-12-2026 (विक्रम जी): बारकोड पहरा की सूची 2 इंच (58mm) प्रिंटर पर — docs/लेबल-पहरा-पर्ची-प्रॉम्प्ट.txt
    • सबसे नया जुड़ा सबसे ऊपर, क्रम-नंबर 1, 2, 3… (पूरी सूची में पक्का, बैच बदलने पर भी वही)
@@ -213,7 +213,7 @@ SBC.slipCanvas=function(rows,full,info){full=full||SBC.slipList();rows=rows||ful
     font(px(19),800,FB);let yy=y0;wrap(SE.capNm(String(i.short||i.name||"")).toUpperCase(),LW).slice(0,2).forEach(t=>{x.fillText(t,LX,yy);yy+=px(22)});
     if(i.hi){font(px(15),700);wrap(i.hi,LW).slice(0,1).forEach(t=>{x.fillText(t,LX,yy);yy+=px(19)})}
     /* 💰 01-12 (विक्रम जी): भाव भी — कौन-सा ताला किस भाव का, तुरंत पता चले */
-    {const pr=+(typeof priceOf==="function"?priceOf(i):i.sale)||0;font(px(17),800,FB);const ct="कोड #"+(i.code||"—");x.fillText(ct,LX,yy);
+    {const pr=+(typeof priceOf==="function"?priceOf(i):i.sale)||+i.mrp||+i.sale||0;font(px(17),800,FB);const ct="कोड #"+(i.code||"—");x.fillText(ct,LX,yy);
      if(pr>0){const cw=x.measureText(ct).width;const pt="₹"+(Math.round(pr*100)/100);font(px(15),800,FB);const pw=x.measureText(pt).width+px(12);
        x.fillRect(LX+cw+px(10),yy,pw,px(21));x.fillStyle="#fff";x.fillText(pt,LX+cw+px(16),yy+px(1));x.fillStyle="#000"}}yy+=px(22);
     /* दाएँ: ◯ टिक + मात्रा का खाली डिब्बा */
@@ -248,7 +248,7 @@ SBC.slipHTML=async function(){if(!SBC._sl)await SBC.slipLoad();const st=SBC.slip
     <details class="slp-d" open><summary>👁 पर्ची ऐसी छपेगी</summary><div class="slp-pv"><canvas id="slpPrev" aria-label="पर्ची की झलक"></canvas></div></details>
     ${log?`<details class="slp-d"${next.length?"":" open"}><summary>📜 छप चुकी पर्चियाँ (${(SBC._sl.log||[]).length})</summary>${log}</details>`:""}
     ${full.length?`<button type="button" class="big ghost" data-sbcslipre>♻ पहले वाली दोबारा छापें <small>(3 बार दबाएँ)</small></button>`:""}
-    <p class="note">पर्ची पर: क्रम · नाम · हिंदी नाम · कोड · ◯ में ✓ · मात्रा साथी खुद लिखे। एक बार में ${SBC.SLIP_N} — जो छप गया वह दोबारा नहीं आता (किसी भी फोन से)।</p></div>`};
+    <p class="note">पर्ची पर: क्रम · नाम · हिंदी नाम · कोड · ₹ भाव · ◯ में ✓ · मात्रा साथी खुद लिखे। एक बार में ${SBC.SLIP_N} — जो छप गया वह दोबारा नहीं आता (किसी भी फोन से)।</p></div>`};
 SBC.slipPrev=function(){const cv=document.getElementById("slpPrev");if(!cv)return;const st=SBC.slipState();const rows=st.next.length?st.next:st.full.slice(0,SBC.SLIP_N);if(!rows.length)return;
   const src=SBC.slipCanvas(rows,st.full,{left:Math.max(0,st.pend.length-rows.length),again:!st.next.length});cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0)};
 SBC.slipPrint=async function(again){const st=SBC.slipState();let rows=st.next;
