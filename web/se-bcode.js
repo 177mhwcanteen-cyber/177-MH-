@@ -181,7 +181,7 @@ async function draw(){const sh=$("#sbcSheet");if(!sh||sh.dataset.new)return;cons
 SBC.waText=function(max){max=max||30;const L=curList().slice().sort((a,b)=>(+b.addedTs||0)-(+a.addedTs||0)||(+b.order||0)-(+a.order||0));
   const T={need:"🏷️ लेबल छापने बाकी",pr:"🖨️ छप गए — चिपकाने बाकी",ok:"✅ लग गए"}[V.tab]||"बिना बारकोड सामान";
   const rows=L.slice(0,max).map((i,k)=>{const st=SBC.stock(i),n=st==null?"?":Math.max(0,Math.round(st));const r=i.rack||rkOf(i)||"";
-    return `${k+1}. #${i.code||"—"} ${NM(i)} — ${n} लेबल${r?" · 📍"+r:""}`});
+    const pr=+(typeof priceOf==="function"?priceOf(i):i.sale)||0;return `${k+1}. #${i.code||"—"} ${NM(i)}${pr>0?" · ₹"+pr:""} — ${n} लेबल${r?" · 📍"+r:""}`});
   return `${T} (${L.length})${V.rk?" · रैक "+V.rk:""}\nसबसे नया सबसे ऊपर · ऐप में #कोड लिखते ही सामान\n\n`+rows.join("\n")+(L.length>max?`\n…और ${L.length-max} सामान (ऐप में देखें)`:"")};
 /* 🧾 01-12-2026 (विक्रम जी): बारकोड पहरा की सूची 2 इंच (58mm) प्रिंटर पर — docs/लेबल-पहरा-पर्ची-प्रॉम्प्ट.txt
    • सबसे नया जुड़ा सबसे ऊपर, क्रम-नंबर 1, 2, 3… (पूरी सूची में पक्का, बैच बदलने पर भी वही)
@@ -212,7 +212,10 @@ SBC.slipCanvas=function(rows,full,info){full=full||SBC.slipList();rows=rows||ful
     const LX=P+2*r+px(8),LW=W-P-RC-LX;
     font(px(19),800,FB);let yy=y0;wrap(SE.capNm(String(i.short||i.name||"")).toUpperCase(),LW).slice(0,2).forEach(t=>{x.fillText(t,LX,yy);yy+=px(22)});
     if(i.hi){font(px(15),700);wrap(i.hi,LW).slice(0,1).forEach(t=>{x.fillText(t,LX,yy);yy+=px(19)})}
-    font(px(17),800,FB);x.fillText("कोड #"+(i.code||"—"),LX,yy);yy+=px(22);
+    /* 💰 01-12 (विक्रम जी): भाव भी — कौन-सा ताला किस भाव का, तुरंत पता चले */
+    {const pr=+(typeof priceOf==="function"?priceOf(i):i.sale)||0;font(px(17),800,FB);const ct="कोड #"+(i.code||"—");x.fillText(ct,LX,yy);
+     if(pr>0){const cw=x.measureText(ct).width;const pt="₹"+(Math.round(pr*100)/100);font(px(15),800,FB);const pw=x.measureText(pt).width+px(12);
+       x.fillRect(LX+cw+px(10),yy,pw,px(21));x.fillStyle="#fff";x.fillText(pt,LX+cw+px(16),yy+px(1));x.fillStyle="#000"}}yy+=px(22);
     /* दाएँ: ◯ टिक + मात्रा का खाली डिब्बा */
     const cx=W-P-RC/2;x.lineWidth=Math.max(2,px(3));x.beginPath();x.arc(cx,y0+px(17),px(15),0,Math.PI*2);x.stroke();
     x.lineWidth=Math.max(1,px(2));x.strokeRect(W-P-RC+px(4),y0+px(38),RC-px(8),px(30));font(px(11),700);{const t="मात्रा";const tw=x.measureText(t).width;x.fillText(t,cx-tw/2,y0+px(70))}
