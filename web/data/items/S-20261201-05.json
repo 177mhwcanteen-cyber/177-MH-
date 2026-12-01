@@ -1,0 +1,30 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261201-05",
+ "date": "2026-12-01",
+ "by": "विक्रम जी",
+ "note": "3600: टेम्प्टिन शेज़वान डिप ₹30×10 — रैक बाकी",
+ "items": [
+  {
+   "id": "b8903553003929",
+   "name": "TEMPTIN SCHEZWAN DIP & SPREAD",
+   "short": "TEMPTIN SCHEZWAN DIP",
+   "hi": "टेम्प्टिन शेज़वान डिप एंड स्प्रेड",
+   "brand": "TEMPTIN",
+   "alias": "temptin schezwan sezwan chutney dip spread ram bandhu empire शेज़वान चटनी",
+   "cat": "kirana",
+   "sub": "achar",
+   "unit": "pc",
+   "barcode": "8903553003929",
+   "mrp": 0,
+   "sale": 30,
+   "cost": 0,
+   "ph": "c7fc83aa",
+   "open": {
+    "qty": 10
+   }
+  }
+ ]
+}
