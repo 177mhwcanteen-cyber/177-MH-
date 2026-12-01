@@ -1,0 +1,66 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261201-07",
+ "date": "2026-12-01",
+ "by": "विक्रम जी",
+ "note": "3600: मखनिया लस्सी ₹50 (पहले वाली KULHAD LASSI ही — नाम+फोटो, फ्रिज 22-1) · पेपर ग्लास 1 पीस ₹3 / पैकेट 25 पीस ₹70",
+ "items": [
+  {
+   "id": "g-kulhad-lassi-50",
+   "name": "KULHAD LASSI",
+   "short": "KULHAD LASSI",
+   "hi": "मखनिया कुल्हड़ लस्सी",
+   "alias": "makhaniya makhaniya kulhad lassi मखनिया लस्सी कुल्हड़",
+   "ph": "93e6b10d",
+   "upd": {
+    "name": {
+     "from": [
+      "KULHAD LASSI"
+     ],
+     "to": "MAKHANIYA KULHAD LASSI"
+    },
+    "short": {
+     "from": [
+      "KULHAD LASSI",
+      ""
+     ],
+     "to": "MAKHANIYA LASSI"
+    }
+   }
+  },
+  {
+   "id": "g-paper-glass-brown-pc",
+   "name": "PAPER GLASS (1 PC)",
+   "short": "PAPER GLASS 1 PC",
+   "hi": "पेपर ग्लास 1 पीस",
+   "alias": "paper glass cup disposable kagaz glass पेपर ग्लास",
+   "cat": "kirana",
+   "sub": "disposal",
+   "unit": "pc",
+   "mrp": 0,
+   "sale": 3,
+   "cost": 0,
+   "perPack": 25,
+   "ph": "65f2a7c1"
+  },
+  {
+   "id": "g-paper-glass-brown-pack-25",
+   "name": "PAPER GLASS PACKET (25 PC)",
+   "short": "PAPER GLASS PKT 25",
+   "hi": "पेपर ग्लास पैकेट 25 पीस",
+   "alias": "paper glass packet 25 pc disposable पेपर ग्लास पैकेट",
+   "cat": "kirana",
+   "sub": "disposal",
+   "unit": "pc",
+   "mrp": 0,
+   "sale": 70,
+   "cost": 0,
+   "perPack": 25,
+   "packOf": "g-paper-glass-brown-pc",
+   "track": false,
+   "ph": "65f2a7c1"
+  }
+ ]
+}
