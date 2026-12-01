@@ -174,6 +174,7 @@ async function draw(){const sh=$("#sbcSheet");if(!sh||sh.dataset.new)return;cons
   sh.querySelector(".sbc-tabs").innerHTML=`<button type="button" data-sbctab="need" aria-pressed="${V.tab==="need"}">🏷️ छापने बाकी <b>${SBC.todoList().length}</b></button><button type="button" data-sbctab="pr" aria-pressed="${V.tab==="pr"}">🖨️ छप गए <b>${SBC.prList().length}</b></button><button type="button" data-sbctab="ok" aria-pressed="${V.tab==="ok"}">✅ लग गए <b>${SBC.okList().length}</b></button>${isOwn()?`<button type="button" data-sbctab="rep" aria-pressed="${V.tab==="rep"}">📊 स्कैन-छपाई हिसाब</button>`:""}`;
   const tools=sh.querySelector(".sbc-tools");tools.hidden=V.tab==="rep";const nT=SBC.todoList().length;
   tools.innerHTML=`<input id="sbcQ" type="search" placeholder="🔍 नाम / कोड" value="${esc(V.q)}" aria-label="सामान खोजें"><button type="button" data-sbca4 title="A4 सूची छापें">📄 सूची</button><button type="button" data-sbcwa title="WhatsApp पर सूची भेजें">📲 WhatsApp</button><button type="button" data-sbcslip title="2 इंच प्रिंटर पर सूची छापें">🧾 2 इंच</button>`+(V.tab==="need"?`<button type="button" class="pri" data-sbcall ${nT?"":"disabled"}>🏷️ ${V.rk?(V.rk==="—"?"बिना रैक वाले":"रैक "+esc(V.rk)+" के"):"सब"} लिस्ट में</button>${isOwn()?`<button type="button" data-sbcai>🤖 AI से छाँटें</button>`:""}`:"")+(V.busy?`<div class="sbc-busy">${esc(V.busy)}</div>`:"");
+  if(V.slip){tools.hidden=true;const h=await SBC.slipHTML();if($("#sbcSheet")){b.innerHTML=h;sh.querySelector(".sbc-foot").innerHTML="";setTimeout(SBC.slipPrev,0)}return}
   const html=V.tab==="rep"&&isOwn()?await repHTML():await needHTML();if($("#sbcSheet"))b.innerHTML=html;
   const c=SL&&SL.count?SL.count():0;sh.querySelector(".sbc-foot").innerHTML=c?`<button type="button" class="big" data-sbcgo>🖨️ लेबल टैब में छापें (${c} लेबल लिस्ट में)</button>`:""}
 /* 📲 29-11-2026 (विक्रम जी): वही सूची WhatsApp पर — सबसे नया जुड़ा सबसे ऊपर, हर सामान का 4 अंक कोड (बिलिंग/लेबल में कोड लिखते ही सामान), लेबल = स्टॉक जितने, रैक */
@@ -190,8 +191,8 @@ SBC.SLIP_N=20;
 const SLIP_REF=()=>S.db&&!S.demo?S.db.doc("days/all/meta/bslip"):null;
 SBC.slipDone=async function(){let ids=[];try{ids=JSON.parse(localStorage.getItem("sbc_slip")||"[]")}catch(e){}
   try{const r=SLIP_REF();if(r){const g=await r.get();if(g.exists)ids=[...new Set([...ids,...((g.data()||{}).ids||[])])]}}catch(e){}return new Set(ids)};
-SBC.slipMark=async function(L){const ids=L.map(i=>i.id);try{const o=JSON.parse(localStorage.getItem("sbc_slip")||"[]");localStorage.setItem("sbc_slip",JSON.stringify([...new Set([...o,...ids])].slice(-3000)))}catch(e){}
-  try{const r=SLIP_REF();if(r)await r.set({ids:firebase.firestore.FieldValue.arrayUnion(...ids),log:firebase.firestore.FieldValue.arrayUnion({ts:Date.now(),by:(typeof biller==="function"?biller():"")||"",n:ids.length,ids:ids.join(",")})},{merge:true})}catch(e){}};
+SBC.slipMark=async function(L,l0){const ids=L.map(i=>i.id);try{const o=JSON.parse(localStorage.getItem("sbc_slip")||"[]");localStorage.setItem("sbc_slip",JSON.stringify([...new Set([...o,...ids])].slice(-3000)))}catch(e){}
+  try{const r=SLIP_REF();if(r)await r.set({ids:firebase.firestore.FieldValue.arrayUnion(...ids),log:firebase.firestore.FieldValue.arrayUnion(l0||{ts:Date.now(),by:(typeof biller==="function"?biller():"")||"",n:ids.length,ids:ids.join(",")})},{merge:true})}catch(e){}};
 SBC.slipList=()=>curList().slice().sort((a,b)=>(+b.addedTs||0)-(+a.addedTs||0)||(+b.order||0)-(+a.order||0));
 SBC.slipCanvas=function(rows,full,info){full=full||SBC.slipList();rows=rows||full.slice(0,SBC.SLIP_N);info=info||{};
   const W=(SE.printer&&SE.printer.width)||384,k=W/384,px=n=>Math.round(n*k),P=px(10),CW=W-2*P,RC=px(78);
@@ -219,21 +220,45 @@ SBC.slipCanvas=function(rows,full,info){full=full||SBC.slipList();rows=rows||ful
   const left=info.left||0;if(left){C(`बाकी ${left} — अगली बार दबाएँ: क्रम ${z+1} से`,px(14),800)}else C("✅ यह आख़िरी बैच — सब छप गए",px(14),800);
   C("✂ - - - - - - - - - - - - - - - ✂",px(13),700);y+=px(10);
   const out=document.createElement("canvas");out.width=W;out.height=Math.ceil(y);out.getContext("2d").drawImage(c,0,0);return out};
-let _again={n:0,t:0};
-SBC.listSlip=async function(){const full=SBC.slipList();if(!full.length){toast("सूची खाली है");return}
-  const done=await SBC.slipDone();let rows=full.filter(i=>!done.has(i.id)).slice(0,SBC.SLIP_N),again=false;
-  if(!rows.length){const now=Date.now();if(now-_again.t>8000)_again.n=0;_again.n++;_again.t=now;
-    if(_again.n<3){toast(`✅ ये सब पहले छप चुके — दोबारा छापने हैं तो ${3-_again.n} बार और दबाएँ`);return}
-    _again.n=0;again=true;rows=full.slice(0,SBC.SLIP_N)}
-  const left=again?0:full.filter(i=>!done.has(i.id)).length-rows.length;const cv=SBC.slipCanvas(rows,full,{again,left});
-  const direct=SE.canDirect&&SE.canDirect("bill")&&SE.printer.addr;
-  try{if(direct){await SE.rawPrint(SE.printer.addr,SE.printer.type==="tspl"?SE.tspl(cv,{gap:0}):SE.escpos(cv),"bill");if(!again)await SBC.slipMark(rows);
-      toast(`🧾 ${rows.length} सामान छप रहे हैं${left?` · बाकी ${left} अगली बार`:""}`);try{draw()}catch(e){}return}}
-  catch(e){toast(e.msg||("नहीं छपी: "+(e.message||"")));return}
-  const sh=$("#sheet");sh.innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="2 इंच सूची"><div class="grab"></div><div class="sh-head"><h3>🧾 2 इंच सूची</h3><button class="x" data-close aria-label="बंद करें">✕</button></div>
-    <p class="note">इस फोन में बिल प्रिंटर नहीं जुड़ा — पहले प्रिंटर जोड़ें, फिर "🧾 2 इंच" दबाएँ। (यह झलक "छपी" नहीं मानी गई)</p><button type="button" class="big" data-prnsheet>🖨️ प्रिंटर जोड़ें</button>
-    <img src="${cv.toDataURL()}" alt="सूची की झलक" style="width:100%;max-width:280px;display:block;margin:10px auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)"></div></div>`;
-  sh.onclick=e=>{if(e.target.matches("[data-close]")||e.target.closest(".x[data-close]"))closeSheet()}};
+/* 🧾 2 इंच पर्ची का पन्ना (01-12 दूसरा दौर, विक्रम जी: "दबाने पर दिखे क्या छपा, क्या बाकी, अगली पर्ची कैसी होगी") —
+   बारकोड पहरा के अंदर ही (शीट नहीं बदलती): हाल (कुल/छपे/बाकी + पट्टी) · अगली पर्ची का क्रम + झलक + सामान · 🖨️ छापें · छप चुकी पर्चियाँ (कौन/कब/क्रम) · ♻ दोबारा (3 बार) */
+let _again={n:0,t:0};SBC._sl=null;
+SBC.slipLoad=async function(){let ids=new Set(),log=[];try{JSON.parse(localStorage.getItem("sbc_slip")||"[]").forEach(x=>ids.add(x))}catch(e){}
+  try{const r=SLIP_REF();if(r){const g=await r.get();if(g.exists){const d=g.data()||{};(d.ids||[]).forEach(x=>ids.add(x));log=(d.log||[]).slice()}}}catch(e){}
+  try{JSON.parse(localStorage.getItem("sbc_slog")||"[]").forEach(l=>{if(!log.some(z=>z.ts===l.ts))log.push(l)})}catch(e){}
+  log.sort((a,b)=>b.ts-a.ts);SBC._sl={ids,log};return SBC._sl};
+SBC.slipState=function(){const full=SBC.slipList(),D=(SBC._sl&&SBC._sl.ids)||new Set();const pend=full.filter(i=>!D.has(i.id));const next=pend.slice(0,SBC.SLIP_N);
+  const idx=new Map(full.map((i,n)=>[i.id,n+1]));return {full,pend,next,idx,done:full.length-pend.length}};
+const rng=(ids,idx)=>{const n=String(ids||"").split(",").map(id=>idx.get(id)).filter(Boolean).sort((a,b)=>a-b);if(!n.length)return "";const R=[];let s0=n[0],p0=n[0];
+  for(const v of n.slice(1)){if(v===p0+1){p0=v;continue}R.push(s0===p0?s0:s0+"–"+p0);s0=p0=v}R.push(s0===p0?s0:s0+"–"+p0);return R.join(", ")};
+SBC.slipHTML=async function(){if(!SBC._sl)await SBC.slipLoad();const st=SBC.slipState(),{full,pend,next,idx}=st,pct=full.length?Math.round(st.done/full.length*100):0;
+  const a=next.length?idx.get(next[0].id):0,z=next.length?idx.get(next[next.length-1].id):0,prn=SE.canDirect&&SE.canDirect("bill")&&SE.printer.addr;
+  const T={need:"🏷️ छापने बाकी",pr:"🖨️ छप गए",ok:"✅ लग गए"}[V.tab]||"";
+  const log=(SBC._sl.log||[]).slice(0,8).map(l=>{const d=new Date(l.ts);return `<div class="slp-l"><b>${d.toLocaleDateString("en-IN",{day:"2-digit",month:"2-digit"})} ${d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}</b><span>${esc(l.by||"—")} · ${l.n} सामान${rng(l.ids,idx)?" · क्रम "+rng(l.ids,idx):""}${l.again?" · ♻ दोबारा":""}</span></div>`}).join("");
+  return `<div class="slp">
+    <div class="slp-top"><button type="button" class="slp-back" data-sbcslipback>◁ सूची</button><b>🧾 2 इंच पर्ची</b><span>${esc(T)}${V.rk?" · रैक "+esc(V.rk):""}${V.q?" · खोज: "+esc(V.q):""}</span></div>
+    <div class="slp-k"><div><b>${full.length}</b><span>कुल सामान</span></div><div class="ok"><b>${st.done}</b><span>पर्ची में छप चुके</span></div><div class="due"><b>${pend.length}</b><span>बाकी</span></div></div>
+    <div class="slp-bar" aria-label="${pct}% छप चुका"><i style="width:${pct}%"></i></div>
+    ${next.length?`<div class="slp-nx"><b>अगली पर्ची: क्रम ${a}–${z}</b><span>${next.length} सामान · सबसे नया सबसे ऊपर${pend.length>next.length?` · इसके बाद ${pend.length-next.length} और`:""}</span></div>
+      ${prn?`<button type="button" class="big pri slp-go" data-sbcslipgo>🖨️ छापें — क्रम ${a}–${z}</button>`:`<p class="note" style="margin:6px 0">इस फोन में 2 इंच प्रिंटर नहीं जुड़ा — पहले जोड़ें, फिर यहीं से छापें।</p><button type="button" class="big pri" data-prnsheet>🖨️ प्रिंटर जोड़ें</button>`}`
+      :`<div class="slp-nx ok"><b>✅ इस सूची के सब सामान पर्ची में छप चुके</b><span>नया सामान जुड़ेगा तो वह अगली पर्ची में आएगा</span></div>`}
+    <details class="slp-d" open><summary>👁 पर्ची ऐसी छपेगी</summary><div class="slp-pv"><canvas id="slpPrev" aria-label="पर्ची की झलक"></canvas></div></details>
+    ${log?`<details class="slp-d"${next.length?"":" open"}><summary>📜 छप चुकी पर्चियाँ (${(SBC._sl.log||[]).length})</summary>${log}</details>`:""}
+    ${full.length?`<button type="button" class="big ghost" data-sbcslipre>♻ पहले वाली दोबारा छापें <small>(3 बार दबाएँ)</small></button>`:""}
+    <p class="note">पर्ची पर: क्रम · नाम · हिंदी नाम · कोड · ◯ में ✓ · मात्रा साथी खुद लिखे। एक बार में ${SBC.SLIP_N} — जो छप गया वह दोबारा नहीं आता (किसी भी फोन से)।</p></div>`};
+SBC.slipPrev=function(){const cv=document.getElementById("slpPrev");if(!cv)return;const st=SBC.slipState();const rows=st.next.length?st.next:st.full.slice(0,SBC.SLIP_N);if(!rows.length)return;
+  const src=SBC.slipCanvas(rows,st.full,{left:Math.max(0,st.pend.length-rows.length),again:!st.next.length});cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0)};
+SBC.slipPrint=async function(again){const st=SBC.slipState();let rows=st.next;
+  if(again){const now=Date.now();if(now-_again.t>8000)_again.n=0;_again.n++;_again.t=now;if(_again.n<3){toast(`♻ दोबारा छापने के लिए ${3-_again.n} बार और दबाएँ`);return}_again.n=0;
+    const last=(SBC._sl.log||[])[0];rows=last?String(last.ids||"").split(",").map(id=>item(id)).filter(Boolean):st.full.slice(0,SBC.SLIP_N);if(!rows.length)rows=st.full.slice(0,SBC.SLIP_N)}
+  if(!rows.length){toast("✅ सब छप चुके");return}
+  const cv=SBC.slipCanvas(rows,st.full,{again:!!again,left:again?0:Math.max(0,st.pend.length-rows.length)});
+  try{await SE.rawPrint(SE.printer.addr,SE.printer.type==="tspl"?SE.tspl(cv,{gap:0}):SE.escpos(cv),"bill")}catch(e){toast(e.msg||("नहीं छपी: "+(e.message||"")));return}
+  const l={ts:Date.now(),by:(typeof biller==="function"?biller():"")||"",n:rows.length,ids:rows.map(i=>i.id).join(","),...(again?{again:1}:{})};
+  try{const o=JSON.parse(localStorage.getItem("sbc_slog")||"[]");o.unshift(l);localStorage.setItem("sbc_slog",JSON.stringify(o.slice(0,30)))}catch(e){}
+  if(!again)await SBC.slipMark(rows,l);else{try{const r=SLIP_REF();if(r)await r.set({log:firebase.firestore.FieldValue.arrayUnion(l)},{merge:true})}catch(e){}}
+  SBC._sl.log.unshift(l);if(!again)rows.forEach(i=>SBC._sl.ids.add(i.id));toast(`🧾 ${rows.length} सामान की पर्ची छप रही है`);draw()};
+SBC.listSlip=async function(){if(!SBC.slipList().length){toast("सूची खाली है");return}V.slip=true;SBC._sl=null;draw()};
 SBC.listWa=function(){if(!curList().length){toast("सूची खाली है");return}const t=SBC.waText();try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}SE.wa("",t)};
 /* 📄 20-11-2026 (विक्रम जी): बिना कंपनी-बारकोड वाले सामान की A4 सूची — नाम, 4 अंक कोड (खोज में डालें), रैक, स्टॉक, ☐ लगाया
    साथी इसी से रैक-रैक जाकर लेबल छापें/चिपकाएँ। अभी वाला टैब + रैक-छाँट + खोज जैसा है वैसा ही छपता है। */
@@ -247,18 +272,21 @@ SBC.listA4=async function(){const L=curList().slice().sort((a,b)=>{const ra=rkOf
     <table><thead><tr><th class="r">#</th><th>सामान</th><th class="c">कोड</th><th>जगह (रैक-खाना)</th><th class="r">स्टॉक</th><th class="c">लगाया</th></tr></thead><tbody>${rows}</tbody></table>`)};
 SBC.refresh=function(){if($("#sbcSheet"))draw();if(S.tab==="set"&&$("#sbcCard"))$("#sbcCard").outerHTML=SBC.settingsHTML();const bar=$("#sbcBar");if(bar)bar.outerHTML=barHTML()};
 function addLbl(id,n,mrp){const it=item(id);if(!it||!window.SL)return;const o=mrp||SBC.disc(it)>0?{mrp:1}:{};const k=SL.add(id,n,o);toast("🏷️ "+NM(it)+" · "+k+" लेबल लिस्ट में")}
-SBC.open=function(tab,rk){if(tab)V.tab=tab;V.more=0;if(rk!=null)V.rk=String(rk);loadCnt().then(()=>{if(Object.keys(CNT).length)draw()});
+SBC.open=function(tab,rk){if(tab)V.tab=tab;V.more=0;V.slip=false;if(rk!=null)V.rk=String(rk);loadCnt().then(()=>{if(Object.keys(CNT).length)draw()});
   $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px sbc" id="sbcSheet" role="dialog" aria-label="बारकोड पहरा"><div class="grab"></div>
   <div class="sh-head"><h3 style="font-size:17px">🏷️ बारकोड पहरा</h3><button class="x" data-close aria-label="बंद करें">✕</button></div>
   <div class="sbc-tabs seg"></div><div class="sbc-tools"></div><div class="sbc-body"><p class="note">⏳…</p></div><div class="sbc-foot"></div></div></div>`;
   const sh=$("#sheet");
   sh.onclick=async e=>{const t=e.target;if(t.matches("[data-close]")){SBC.arm=null;closeSheet();return}const g=s=>t.closest(s);let b;
-    if((b=g("[data-sbctab]"))){V.tab=b.dataset.sbctab;draw();return}
+    if((b=g("[data-sbctab]"))){V.tab=b.dataset.sbctab;V.slip=false;draw();return}
     if((b=g("[data-sbcadd]"))){addLbl(b.dataset.sbcadd,+b.dataset.n||1,!!b.dataset.mrp);draw();return}
     if((b=g("[data-sbcrk]"))){V.rk=b.dataset.none?"—":b.dataset.sbcrk;V.more=0;draw();return}
     if(g("[data-sbca4]")){SBC.listA4();return}
     if(g("[data-sbcwa]")){SBC.listWa();return}
     if(g("[data-sbcslip]")){SBC.listSlip();return}
+    if(g("[data-sbcslipback]")){V.slip=false;draw();return}
+    if(g("[data-sbcslipgo]")){SBC.slipPrint(false);return}
+    if(g("[data-sbcslipre]")){SBC.slipPrint(true);return}
     if(g("[data-sbcall]")){const L=curList();L.forEach(i=>SL.add(i.id,defN(i),SBC.disc(i)>0?{mrp:1}:{}));toast("🏷️ "+L.length+" सामान लिस्ट में — नीचे 🖨️ दबाएँ");draw();return}
     if((b=g("[data-sbcok]"))){SBC.arm={id:b.dataset.sbcok,kind:"ok"};draw();return}
     if((b=g("[data-sbcpr]"))){await SBC.setPr(b.dataset.sbcpr,+b.dataset.n||0);toast("🖨️ छप गए सूची में — ↩ से वापस");return}
@@ -325,3 +353,13 @@ const css=document.createElement("style");css.textContent=`
 @media (max-width:360px){.sbc-g{grid-template-columns:1fr 1fr}.sbc-ph .tile{height:104px!important}.sbc-k{grid-template-columns:1fr 1fr}.sbc-new{grid-template-columns:110px 1fr}}`;
 document.head.appendChild(css);
 })();
+try{const st=document.createElement("style");st.textContent=`
+.slp{display:grid;gap:10px}.slp-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.slp-top b{font-size:17px}.slp-top span{font-size:12.5px;color:var(--muted,#64748b)}
+.slp-back{border:1.5px solid var(--line,#e2e8f0);background:var(--bg,#f8fafc);border-radius:10px;padding:6px 10px;font-weight:800;cursor:pointer;color:inherit}
+.slp-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.slp-k div{display:flex;flex-direction:column;align-items:center;border-radius:14px;padding:8px 4px;background:#eef2ff;color:#1e3a8a}
+.slp-k div.ok{background:#dcfce7;color:#166534}.slp-k div.due{background:#ffedd5;color:#9a3412}.slp-k b{font-size:22px}.slp-k span{font-size:11.5px;font-weight:700}
+.slp-bar{height:10px;border-radius:99px;background:#fde68a;overflow:hidden}.slp-bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e)}
+.slp-nx{display:flex;flex-direction:column;gap:2px;border:2px solid #ea580c;background:#fff7ed;border-radius:14px;padding:10px 12px}.slp-nx b{font-size:17px;color:#9a3412}.slp-nx span{font-size:12.5px}
+.slp-nx.ok{border-color:#16a34a;background:#f0fdf4}.slp-nx.ok b{color:#166534}.slp-go{font-size:18px}
+.slp-d summary{cursor:pointer;font-weight:800;padding:6px 2px}.slp-pv{max-width:260px;margin:6px auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);max-height:520px;overflow:auto}.slp-pv canvas{width:100%;height:auto;display:block}
+.slp-l{display:flex;flex-direction:column;border-bottom:1px dashed var(--line,#e2e8f0);padding:6px 2px}.slp-l b{font-size:13.5px}.slp-l span{font-size:12.5px;color:var(--muted,#475569)}`;document.head.appendChild(st)}catch(e){}

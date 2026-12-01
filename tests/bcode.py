@@ -65,20 +65,25 @@ async def main():
         await pg.evaluate("(()=>{const c=SBC.slipCanvas();c.id='slipShot';c.style.cssText='position:fixed;left:0;top:0;z-index:99999;border:1px solid #000';document.body.appendChild(c)})()")
         await pg.locator("#slipShot").screenshot(path=f"{SHOTS}/b1b-slip.png"); await pg.evaluate("document.getElementById('slipShot').remove()")
         await pg.evaluate("window.__raw=null;SE._cd=SE.canDirect;SE._rp=SE.rawPrint;SE.canDirect=()=>true;localStorage.setItem('se_prn','AA');SE.rawPrint=async(a,d)=>{window.__raw=d.length;return true};0")
-        await pg.evaluate("localStorage.removeItem('sbc_slip');SBC.SLIP_N=6;window.__rawN=0;const _r=SE.rawPrint;SE.rawPrint=async(a,d)=>{window.__rawN++;return _r(a,d)};0")
+        await pg.evaluate("localStorage.removeItem('sbc_slip');localStorage.removeItem('sbc_slog');SBC.SLIP_N=6;window.__rawN=0;const _r=SE.rawPrint;SE.rawPrint=async(a,d)=>{window.__rawN++;return _r(a,d)};0")
         tot = await pg.evaluate("SBC.slipList().length"); assert tot >= 8, tot
-        await pg.click("[data-sbcslip]"); await pg.wait_for_timeout(400)
-        assert (await pg.evaluate("window.__raw") or 0) > 1000 and await pg.evaluate("window.__rawN") == 1
-        d1 = await pg.evaluate("JSON.parse(localStorage.getItem('sbc_slip')||'[]').length"); assert d1 == 6, d1
-        await pg.click("[data-sbcslip]"); await pg.wait_for_timeout(400)  # अगले 6 (7–12)
-        d2 = await pg.evaluate("JSON.parse(localStorage.getItem('sbc_slip')||'[]').length"); assert d2 == min(12, tot), d2
-        while await pg.evaluate("JSON.parse(localStorage.getItem('sbc_slip')||'[]').length") < tot:
-            await pg.click("[data-sbcslip]"); await pg.wait_for_timeout(300)
+        # 🧾 दबाते ही पन्ना खुले: कुल / छपे / बाकी, अगली पर्ची क्रम 1–6, झलक
+        await pg.click("[data-sbcslip]"); await pg.wait_for_timeout(500)
+        t = await pg.inner_text("#sbcSheet .slp"); assert "अगली पर्ची: क्रम 1–6" in t and "बाकी" in t, t[:300]
+        assert await pg.evaluate("document.getElementById('slpPrev').height") > 300 and await pg.evaluate("window.__rawN") == 0
+        await pg.screenshot(path=f"{SHOTS}/b1d-slip-panel.png")
+        await pg.click("[data-sbcslipgo]"); await pg.wait_for_timeout(600)
+        assert await pg.evaluate("window.__rawN") == 1 and (await pg.evaluate("window.__raw") or 0) > 1000
+        t = await pg.inner_text("#sbcSheet .slp"); assert "अगली पर्ची: क्रम 7–" in t and "छप चुकी पर्चियाँ (1)" in t, t[:400]
+        while "अगली पर्ची: क्रम" in await pg.inner_text("#sbcSheet .slp"):
+            await pg.click("[data-sbcslipgo]"); await pg.wait_for_timeout(500)
+        assert "सब सामान पर्ची में छप चुके" in await pg.inner_text("#sbcSheet .slp")
         n0 = await pg.evaluate("window.__rawN")
-        await pg.click("[data-sbcslip]"); await pg.wait_for_timeout(200); await pg.click("[data-sbcslip]"); await pg.wait_for_timeout(200)
-        assert await pg.evaluate("window.__rawN") == n0 and "बार और दबाएँ" in await pg.text_content("#toast"), "दोबारा बिना 3 बार नहीं"
-        await pg.click("[data-sbcslip]"); await pg.wait_for_timeout(300)
+        await pg.click("[data-sbcslipre]"); await pg.wait_for_timeout(200); await pg.click("[data-sbcslipre]"); await pg.wait_for_timeout(200)
+        assert await pg.evaluate("window.__rawN") == n0, "दोबारा बिना 3 बार नहीं"
+        await pg.click("[data-sbcslipre]"); await pg.wait_for_timeout(400)
         assert await pg.evaluate("window.__rawN") == n0 + 1, "3 बार पर दोबारा"
+        await pg.click("[data-sbcslipback]"); await pg.wait_for_timeout(300); assert await pg.locator("#sbcSheet .slp").count() == 0
         await pg.evaluate("(()=>{const F=SBC.slipList();const c=SBC.slipCanvas(F.slice(6,12),F,{left:3});c.id='slipShot';c.style.cssText='position:fixed;left:0;top:0;z-index:99999;border:1px solid #000';document.body.appendChild(c)})()")
         await pg.locator("#slipShot").screenshot(path=f"{SHOTS}/b1c-slip-batch2.png"); await pg.evaluate("document.getElementById('slipShot').remove();SBC.SLIP_N=20")
         await pg.evaluate("SE.canDirect=SE._cd;SE.rawPrint=SE._rp;localStorage.removeItem('se_prn')")

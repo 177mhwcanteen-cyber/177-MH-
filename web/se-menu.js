@@ -33,6 +33,7 @@ const ACTS=[
  {k:"label",i:"🏷️",t:"लेबल छापें",d:"भाव और बारकोड के स्टिकर",g:"chhap",tab:"label",kw:"label barcode sticker print"},
  {k:"prn",i:"🖨️",t:"प्रिंटर जोड़ें",d:"इस फोन में बिल / लेबल प्रिंटर चुनें",g:"chhap",run:()=>prnGo(),need:"prnGo",kw:"printer printar प्रिंटर bluetooth naya नया label bill"},
  {k:"sbc",i:"🔖",t:"बारकोड पहरा",d:"जिन पर बारकोड नहीं — छापें, लगाएँ",g:"chhap",run:()=>SBC.open("need"),need:"SBC",kw:"barcode pehra"},
+ {k:"sbcslip",i:"🧾",t:"बारकोड सूची (2 इंच)",d:"क्या छपा, क्या बाकी · अगले 20 की पर्ची",g:"chhap",run:()=>{SBC.open("need");setTimeout(()=>SBC.listSlip(),150)},need:"SBC",kw:"barcode list parchi 2 inch slip suchi"},
  {k:"report",i:"📈",t:"रिपोर्ट",d:"बिक्री · मुनाफ़ा · सामान-वार",g:"malik",tab:"report",kw:"report profit munafa bikri"},
  {k:"route",i:"🧭",t:"लोकेशन",d:"साथी कहाँ हैं · ग्राहक रजिस्टर",g:"malik",tab:"route",kw:"location map grahak customer"},
  {k:"set",i:"⚙️",t:"सेटिंग",d:"भाव, साथी, प्रिंटर, डिज़ाइन, बैकअप",g:"malik",tab:"set",kw:"setting rate bhav"}
