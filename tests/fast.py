@@ -85,7 +85,7 @@ async def main():
           .forEach(([id,name,hi,sale])=>{if(!item(id))S.items.push({id,name,hi,cat:'mithai',sub:'mithai',unit:'kg',sale,active:true})});
           if(!item('ff-kachori'))S.items.push({id:'ff-kachori',name:'Marwari Kachori',cat:'fast',sub:'nashta',unit:'pc',sale:25,active:true});SFF.saveCtr&&delete S.settings.counter})()""")
         ids = await pg.evaluate("SFF.ctrIds()")
-        assert ids[:2] == ["ff-kachori", "ms-jalebi"] and "t-white" in ids and "ms-kaju-katli" in ids and "ms-kaju-roll" not in ids, ids
+        assert ids.index("ff-kachori") < ids.index("ms-jalebi") and "t-white" in ids and "ms-kaju-katli" in ids and "ms-kaju-roll" not in ids, ids
         await pg.evaluate("S.cat='all';S.q='';renderBill()"); g = await pg.evaluate("billList().list.map(i=>i.id)")
         assert "ms-kaju-roll" not in g and "ms-kaju-katli" in g, "grid"
         await pg.evaluate("S.q='kaju';renderBill()"); g = await pg.evaluate("billList().list.map(i=>i.id)")

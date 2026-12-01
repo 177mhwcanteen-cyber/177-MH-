@@ -1,0 +1,117 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261201-02",
+ "date": "2026-12-01",
+ "by": "विक्रम जी",
+ "note": "🍬 मिठाई काउंटर: नई — वाइट बर्फी, केसर बर्फी, गोंद लड्डू (₹580), वाइट पेड़ा (₹540); भाव: चॉकलेट बर्फी 440→480, मोतीचूर 440→400, बेसन लड्डू 460→480",
+ "items": [
+  {
+   "id": "ms-white-barfi",
+   "name": "WHITE BARFI",
+   "short": "WHITE BARFI",
+   "hi": "वाइट बर्फी",
+   "alias": "white barfi safed barfi milk barfi सफेद बर्फी वाइट बर्फी",
+   "emoji": "🍬",
+   "cat": "mithai",
+   "sub": "mithai",
+   "unit": "kg",
+   "code": "5141",
+   "mrp": 0,
+   "sale": 580,
+   "cost": 0,
+   "track": false,
+   "ph": "f799b2fd"
+  },
+  {
+   "id": "ms-kesar-barfi",
+   "name": "KESAR BARFI",
+   "short": "KESAR BARFI",
+   "hi": "केसर बर्फी",
+   "alias": "kesar barfi kesariya केसर बर्फी",
+   "emoji": "🍬",
+   "cat": "mithai",
+   "sub": "mithai",
+   "unit": "kg",
+   "code": "5142",
+   "mrp": 0,
+   "sale": 580,
+   "cost": 0,
+   "track": false,
+   "ph": "3532f501"
+  },
+  {
+   "id": "ms-gond-laddu",
+   "name": "GOND LADDU",
+   "short": "GOND LADDU",
+   "hi": "गोंद के लड्डू",
+   "alias": "gond laddu ladoo gond ke laddu गोंद लड्डू",
+   "emoji": "🍬",
+   "cat": "mithai",
+   "sub": "mithai",
+   "unit": "kg",
+   "code": "5143",
+   "mrp": 0,
+   "sale": 580,
+   "cost": 0,
+   "track": false,
+   "ph": "9c4ac86e"
+  },
+  {
+   "id": "ms-white-peda",
+   "name": "WHITE PEDA",
+   "short": "WHITE PEDA",
+   "hi": "वाइट पेड़ा",
+   "alias": "white peda safed peda milk peda सफेद पेड़ा वाइट पेड़ा",
+   "emoji": "🍬",
+   "cat": "mithai",
+   "sub": "mithai",
+   "unit": "kg",
+   "code": "5144",
+   "mrp": 0,
+   "sale": 540,
+   "cost": 0,
+   "track": false
+  },
+  {
+   "id": "ms-choco-barfi",
+   "name": "CHOCOLATE BARFI",
+   "short": "CHOCOLATE BARFI",
+   "upd": {
+    "sale": {
+     "from": [
+      440
+     ],
+     "to": 480
+    }
+   }
+  },
+  {
+   "id": "ms-motichoor",
+   "name": "DG MOTICHOOR LADDU",
+   "short": "DG MOTICHOOR LADDU",
+   "upd": {
+    "sale": {
+     "from": [
+      440
+     ],
+     "to": 400
+    }
+   }
+  },
+  {
+   "id": "ms-besan-laddu",
+   "name": "DG BESAN LADDU",
+   "short": "DG BESAN LADDU",
+   "upd": {
+    "sale": {
+     "from": [
+      460
+     ],
+     "to": 480
+    }
+   }
+  }
+ ]
+}

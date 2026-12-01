@@ -26,10 +26,17 @@ SFF.hide=function(i,q){if(!i)return false;if(SFF.offOn()&&SFF.OFF.includes(i.id)
   if(S.lblMode||S.rateMode||["fav","low","exp"].includes(S.flt))return false;
   return typeof mcat==="function"&&mcat(i)==="mithai"&&!SFF.ctrSet().has(i.id)};
 /* ================= 🍬 मिठाई काउंटर (जो अभी काउंटर पर है) ================= */
-SFF.CTR_DEF=[["ff-kachori"],["ff-dhokla"],["ms-jalebi"],["ms-motichoor"],["ms-gulab-jamun"],["ms-milk-cake"],["ms-kesar-peda"],["",/white\s*barfi|milk\s*barfi|safed\s*barfi|सफ़?ेद\s*बर्फ|मिल्क\s*बर्फ|मावा\s*बर्फ/i],
-  ["ms-besan-laddu"],["",/gond|गोंद/i],["ms-kaju-katli"],["ms-rasmalai"],["ff-patties"],["ms-paneer"]];
-SFF.ctrIds=function(){let L=null;try{L=S.settings&&Array.isArray(S.settings.counter)?S.settings.counter:null}catch(e){}
-  if(!L){L=[];SFF.CTR_DEF.forEach(([id,re])=>{let x=id&&it(id);if(!x&&re)x=(S.items||[]).find(i=>i.active!==false&&!i.virtual&&(typeof mcat!=="function"||mcat(i)==="mithai")&&re.test(String(i.name||"")+" "+String(i.hi||"")+" "+String(i.alias||"")));if(x&&!L.includes(x.id))L.push(x.id)})}
+/* 01-12 (2, विक्रम जी): काउंटर पर अभी — मिल्क केक, वाइट पेड़ा, चॉकलेट बर्फी, गुलाब जामुन, काजू कतली, मोतीचूर, बेसन लड्डू, वाइट बर्फी, केसर बर्फी,
+   गोंद लड्डू + पेस्ट्री, केक; पहले वाले (कचौरी, ढोकला, जलेबी, पेड़ा, रसमलाई, पैटीज़, पनीर) भी रहें */
+SFF.CTR_DEF=[["ms-milk-cake"],["ms-white-peda"],["ms-choco-barfi"],["ms-gulab-jamun"],["ms-kaju-katli"],["ms-motichoor"],["ms-besan-laddu"],
+  ["ms-white-barfi",/white\s*barfi|milk\s*barfi|safed\s*barfi|सफ़?ेद\s*बर्फ|वाइट\s*बर्फ/i],["ms-kesar-barfi"],["ms-gond-laddu",/gond|गोंद/i],["ms-pastry"],["ms-cake-half"],["ms-cake-1kg"],
+  ["ff-kachori"],["ff-dhokla"],["ms-jalebi"],["ms-kesar-peda"],["ms-rasmalai"],["ff-patties"],["ms-paneer"]];
+SFF.CTR_V=2;SFF.CTR_NEW=["ms-white-peda","ms-choco-barfi","ms-white-barfi","ms-kesar-barfi","ms-gond-laddu","ms-pastry","ms-cake-half","ms-cake-1kg"];
+SFF.ctrDef=function(){const L=[];SFF.CTR_DEF.forEach(([id,re])=>{let x=id&&it(id);if(!x&&re)x=(S.items||[]).find(i=>i.active!==false&&!i.virtual&&(typeof mcat!=="function"||mcat(i)==="mithai")&&re.test(String(i.name||"")+" "+String(i.hi||"")+" "+String(i.alias||"")));if(x&&!L.includes(x.id))L.push(x.id)});return L};
+SFF.ctrIds=function(){let L=null;try{L=S.settings&&Array.isArray(S.settings.counter)?S.settings.counter.slice():null}catch(e){}
+  if(!L)L=SFF.ctrDef();
+  /* मालिक ने पहले काउंटर बदला हो तो भी नई मिठाई (CTR_NEW) एक बार जुड़ जाए — मालिक के फोन से settings में (ctrV) */
+  else if((+(S.settings||{}).ctrV||0)<SFF.CTR_V){const add=SFF.CTR_NEW.filter(id=>it(id)&&!L.includes(id));if(add.length||S.isOwner){L=[...L,...add];if(S.isOwner&&!S.demo&&S.db&&SFF.CTR_NEW.every(id=>it(id))){/* खेप उतरने के बाद ही पक्का */try{S.db.doc("settings/main").set({counter:L,ctrV:SFF.CTR_V},{merge:true});S.settings.counter=L;S.settings.ctrV=SFF.CTR_V}catch(e){}}}}
   return L.filter(id=>{const x=it(id);return x&&x.active!==false})};
 let _cs=null,_ck="";SFF.ctrSet=function(){const k=JSON.stringify((typeof S!=="undefined"&&S.settings&&S.settings.counter)||"")+"|"+((S.items||[]).length);if(!_cs||_ck!==k){_ck=k;_cs=new Set(SFF.ctrIds())}return _cs};
 SFF.rank=i=>SFF.ctrSet().has(i.id)?1:0;
@@ -71,9 +78,9 @@ SFF.mtHTML=function(){const ids=SFF.ctrSorted();
       ${SFF.edit?`<button type="button" class="mt-x" data-mtrm="${esc(id)}" aria-label="काउंटर से हटाएँ">✕</button>`:""}</div>`}).join("");
   let add="";if(SFF.edit){const q=SFF.eq.trim().toLowerCase(),have=new Set(ids);
     const R=q?(S.items||[]).filter(i=>i.active!==false&&!i.virtual&&!have.has(i.id)&&(String(i.name).toLowerCase().includes(q)||String(i.hi||"").includes(SFF.eq.trim())||String(i.alias||"").toLowerCase().includes(q))).slice(0,12):[];
-    add=`<div class="mt-add"><input class="inp" id="mtQ" value="${esc(SFF.eq)}" placeholder="🔍 मिठाई/सामान खोजकर काउंटर में जोड़ें" autocomplete="off">
-      ${R.map(i=>`<button type="button" class="mt-r" data-mtput="${esc(i.id)}">＋ ${esc(i.name)} <small>${rsf(price(i))}${unitT(i)}</small></button>`).join("")}${q&&!R.length?`<p class="note">नहीं मिला — पहले ✏️ नया सामान जोड़ें, फिर यहाँ</p>`:""}</div>`}
-  return `<div class="mt-h" id="mtSec"><b>🍬 मिठाई काउंटर</b><span>${ids.length} चीज़ें · किलो वाली पर मात्रा पूछेगा</span>${S.isOwner?`<button type="button" class="chip" data-mtedit aria-pressed="${SFF.edit}">${SFF.edit?"✓ हो गया":"✏️ काउंटर बदलें"}</button>`:""}</div>
+    add=`<div class="mt-add"><input class="inp" id="mtQ" value="${esc(SFF.eq)}" placeholder="🔍 दुकान का सामान खोजें (जो सर्च में मिलता है) → ＋ से काउंटर में" autocomplete="off">
+      ${R.map(i=>`<button type="button" class="mt-r" data-mtput="${esc(i.id)}">＋ ${esc(i.name)} <small>${rsf(price(i))}${unitT(i)}</small></button>`).join("")}${q&&!R.length?`<p class="note">दुकान में नहीं मिला — यहाँ सिर्फ़ ऐप में पहले से मौजूद सामान जुड़ता है</p>`:""}</div>`}
+  return `<div class="mt-h" id="mtSec"><b>🍬 मिठाई काउंटर</b><span>${ids.length} चीज़ें · किलो वाली पर मात्रा पूछेगा</span>${S.isOwner?`<button type="button" class="chip" data-mtedit aria-pressed="${SFF.edit}">${SFF.edit?"✓ हो गया":"＋ जोड़ें / ✕ हटाएँ"}</button>`:""}</div>
   ${add}<div class="mt-grid">${tiles||'<p class="note">काउंटर खाली — ✏️ से मिठाई जोड़ें</p>'}</div>
   <p class="note" style="margin:6px 2px 0">बाकी मिठाई बिलिंग में नहीं दिखती — सर्च में मिलती है (काउंटर वाली सबसे ऊपर)। मिठाई पर टोकन नहीं।</p>`};
 SFF.saveCtr=function(ids){try{saveSetting({counter:ids})}catch(e){}if(S.settings)S.settings.counter=ids;_cs=null};
