@@ -1,0 +1,35 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261201-09",
+ "date": "2026-12-01",
+ "by": "विक्रम जी (3600)",
+ "note": "ब्लू चिप स्ट्रॉबेरी लिप बाम 7ml ₹20 × 28, रैक 11-38",
+ "items": [
+  {
+   "id": "b8904263802604",
+   "name": "BLUE CHIP INTENSIVE LIP BALM STRAWBERRY 7 ML",
+   "short": "BLUE CHIP LIP BALM 7ML",
+   "hi": "ब्लू चिप स्ट्रॉबेरी लिप बाम 7 ml",
+   "brand": "BLUE CHIP",
+   "size": "7ml",
+   "alias": "blue chip lip balm strawberry lipbalm लिप बाम होंठ mehta cosmetics",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "8904263802604",
+   "mrp": 20,
+   "sale": 20,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "11-38",
+   "ph": "1af9fc23",
+   "open": {
+    "qty": 28,
+    "exp": "",
+    "batchNo": ""
+   }
+  }
+ ]
+}
