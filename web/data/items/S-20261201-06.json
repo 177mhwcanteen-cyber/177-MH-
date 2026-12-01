@@ -1,0 +1,32 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261201-06",
+ "date": "2026-12-01",
+ "by": "विक्रम जी",
+ "note": "माचिस बॉक्स 100 पीस (स्टॉक) · टेम्प्टिन शेज़वान ₹30 का खाना 8-2 (250g वाले के साथ)",
+ "items": [
+  {
+   "id": "g-mushroom-safety-matches-10-box",
+   "name": "MACHIS BOX",
+   "short": "MACHIS BOX",
+   "inq": 100,
+   "bill": "गिनती 01-12"
+  },
+  {
+   "id": "b8903553003929",
+   "name": "TEMPTIN SCHEZWAN DIP & SPREAD",
+   "short": "TEMPTIN SCHEZWAN DIP & S",
+   "upd": {
+    "rack": {
+     "from": [
+      null,
+      ""
+     ],
+     "to": "8-2"
+    }
+   }
+  }
+ ]
+}
