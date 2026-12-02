@@ -184,6 +184,7 @@ SRc.autoPrn=()=>{try{return localStorage.getItem("se_autoprn")!=="0"}catch(e){re
 SRc.money=money;SRc.wrap=wrap;
 SRc.slimOpts=function(b,o){o={...(o||{})};const q=window.SF&&SF.qrFor?SF.qrFor(b):null;const due=q&&q.amt>0&&(b.settled===false||!b.pay||(b.pay&&b.pay.udhar>0));
   o.slim=true;o.qr=due?SF.qrCanvas(q.amt,b.no,Math.round(SE.printer.width*0.8)):null;o.qrLabel=due?(b.settled===false||!b.pay?"SCAN & PAY  "+money(q.amt):"BALANCE "+money(q.amt)+" · SCAN & PAY"):"";
+  if(o.points==null&&window.SA&&SA.points&&b&&b.custPhone)try{o.points=SA.points(b.custPhone)}catch(e){}
   if(o.vip&&!o.custTag)o.custTag="VIP";return o};
 SE.receiptCanvas=function(b,o,w){o=o||{};if(o.slim&&b&&b.mode!=="inst"){try{return SRc.slim(b,o,w)}catch(e){console.warn("slim",e)}}if(o.points==null&&window.SA&&SA.points&&b&&b.custPhone)try{o={...o,points:SA.points(b.custPhone)}}catch(e){}try{return SRc.draw(b,o,w)}catch(e){console.warn("receipt",e);return OLD(b,o,w)}};
 SE.receiptCanvasOld=OLD;

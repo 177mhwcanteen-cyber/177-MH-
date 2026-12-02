@@ -131,7 +131,23 @@ async def main():
         await pg.evaluate("S.isOwner=true;S.uid='own'")
         await pg.evaluate("(()=>{const d=document.createElement('div');d.id='tmpSet';d.innerHTML=SRc.slimSettingsHTML();document.body.prepend(d)})()"); await pg.wait_for_timeout(300)
         assert await pg.locator("#tmpSet [data-slth]").count() == 7 and await pg.locator("#tmpSet [data-sltok]").count() == 7
-        await pg.click('#tmpSet [data-slth="vip"]'); await pg.click('#tmpSet [data-sltok="ticket"]'); await pg.wait_for_timeout(700)
+        await pg.click('#tmpSet [data-slth="vip"]'); await pg.click('#tmpSet [data-sltab="tok"]'); await pg.click('#tmpSet [data-sltok="ticket"]'); await pg.wait_for_timeout(700)
+        # 🎟️ 02-12: टोकन के बटन + "बिल + टोकन" झलक; 📄 2 इंच चालान + उसके बटन
+        assert await pg.locator("#tmpSet [data-tkshow]").count() == 6 and await pg.evaluate("document.getElementById('slTkPrev').height") > 600
+        h1 = await pg.evaluate("document.getElementById('slTkPrev').height")
+        await pg.click('#tmpSet label:has([data-tkshow="plates"])'); await pg.wait_for_timeout(300)
+        assert await pg.evaluate("SRc.slimCfg().tk.plates") == 0 and await pg.evaluate("document.getElementById('slTkPrev').height") < h1
+        await pg.locator("#tmpSet").screenshot(path=f"{SHOTS}/5-token-tab.png")
+        await pg.click('#tmpSet [data-sltab="ch"]'); await pg.wait_for_timeout(300)
+        assert await pg.locator("#tmpSet [data-chshow]").count() == 9 and await pg.evaluate("document.getElementById('slChPrev').height") > 300
+        c1 = await pg.evaluate("document.getElementById('slChPrev').height")
+        await pg.click('#tmpSet label:has([data-chshow="sign"])'); await pg.wait_for_timeout(300)
+        assert await pg.evaluate("SRc.slimCfg().ch.sign") == 0 and await pg.evaluate("document.getElementById('slChPrev').height") < c1
+        ch = await pg.evaluate("(()=>{const {b,o}=SRc.chSample();const c=SE.receiptCanvas(b,{...o,slim:true},384),f=SE.receiptCanvas(b,o,384);return [c.width,c.height>200,c.height!==f.height]})()")
+        assert ch[0] == 384 and ch[1] and ch[2], ch
+        await pg.locator("#tmpSet").screenshot(path=f"{SHOTS}/5-challan-tab.png")
+        await pg.click('#tmpSet [data-sltab="bill"]'); await pg.wait_for_timeout(200)
+        assert await pg.locator("#tmpSet [data-slshow]").count() == 13
         sc = await pg.evaluate("SRc.slimCfg()"); assert sc["theme"] == "vip" and sc["tok"] == "ticket", sc
         await pg.locator("#tmpSet").screenshot(path=f"{SHOTS}/5-design-card.png"); await pg.evaluate("document.getElementById('tmpSet').remove()")
         print("✓ 7+7 डिज़ाइन")

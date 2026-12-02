@@ -2649,7 +2649,7 @@ async function printBill(b,auto){
   try{
     let o=window.SF?SF.rcptOpts(b,!b.pay||(b.pay.udhar>0)):{shop:"177 वेट कैंटीन",date:fdate(b.date)+" "+ftime(b.ts),fq};
     /* 🧾 01-12: 2 इंच की छोटी पर्ची (हर फोन की अपनी सेटिंग, 58mm पर पहले से चालू) — संस्था चालान पूरा ही */
-    if(window.SRc&&SRc.slimOn&&SRc.slimOn()&&b.mode!=="inst")o=SRc.slimOpts(b,o);
+    if(window.SRc&&SRc.slimOn&&SRc.slimOn()&&(b.mode!=="inst"||(SRc.chOn&&SRc.chOn())))o=SRc.slimOpts(b,o);/* 📄 02-12: चालान भी 2 इंच पर्ची में (मालिक बदल सकें) */
     o={...o,kot:true};/* 🎟️ फास्ट फूड हो तो बिल के नीचे टोकन */
     const how=await SE.printReceipt(b,o);
     if(how==="dup")return;SE._prnErr="";
@@ -2827,6 +2827,7 @@ boot();
 <script src="se-bill.js"></script>
 <script src="se-plus.js"></script>
 <script src="se-online.js"></script>
+<script src="se-gtk.js"></script>
 <script src="se-galla.js"></script>
 <script src="se-open.js"></script>
 <script src="se-return.js"></script>

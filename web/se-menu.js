@@ -80,7 +80,7 @@ const MAP=[
  {key:"staff",t:/कर्मचारी|साथी/,i:"👥",n:"साथी और PIN",d:"नया साथी जोड़ें · PIN बदलें · बंद करें",g:"dukan",kw:"staff login pin karmchari"},
  {key:"online",id:/^sonSet$/,i:"🛵",n:"ऑनलाइन दुकान",d:"घर बैठे ऑर्डर · QR कार्ड · डिलीवरी शुल्क",g:"dukan",kw:"online order delivery qr"},
  {key:"printer",t:/^\S*\s*ब्लूटूथ प्रिंटर/,i:"🖨️",n:"बिल का प्रिंटर",d:"ब्लूटूथ प्रिंटर चुनें",g:"chhap",kw:"printer bluetooth"},
- {key:"rc",id:/^rcDesign$/,i:"🧾",n:"बिल का डिज़ाइन",d:"बिल पर क्या छपे · थीम · भाषा",g:"chhap",kw:"bill design receipt theme"},
+ {key:"rc",id:/^(rcDesign|slimDesign)$/,i:"🧾",n:"बिल का डिज़ाइन",d:"बड़ा बिल · 2 इंच पर्ची · चालान · 🎟️ टोकन",g:"chhap",kw:"bill design receipt theme 2 inch slim challan token kot टोकन चालान पर्ची"},
  {key:"lblp",t:/लेबल प्रिंटर/,i:"🖨️",n:"लेबल का प्रिंटर",d:"बारकोड लेबल वाला प्रिंटर",g:"chhap",kw:"label printer"},
  {key:"sl",id:/^slDesign$/,i:"🎨",n:"लेबल का डिज़ाइन",d:"लेबल का आकार · नमूना · क्या छपे",g:"chhap",kw:"label design size"},
  {key:"upd",t:/ऐप अपडेट/,i:"🔄",n:"ऐप अपडेट",d:"नया संस्करण लें",g:"system",kw:"update version"},

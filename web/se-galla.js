@@ -195,7 +195,7 @@ SG.dayHTML=function(){
     <div class="amtline" style="margin:0"><span>अभी गल्ले में होना चाहिए</span><b>${rs(now.exp)}</b></div>
     ${isT&&st.open&&!st.close&&gap!=null&&gap>=SG.hrs()?`<div class="warn">⏰ आख़िरी गिनती ${gap} घंटे पहले हुई थी</div>`:""}
     ${isT&&!st.open?`<div class="warn">🌅 आज अभी तक गल्ला नहीं खोला गया</div>`:""}
-    ${SG.graphHTML(true)}${advH}${(()=>{const u=st.outs.filter(o=>!o.ok);return u.length?`<div class="warn">📤 क्लियर बाकी: ${u.map(o=>esc(o.person||o.to||"")+" "+rs(o.total)).join(" · ")}</div>`:""})()}${rows?`<div class="list" style="margin:8px 0">${rows}</div>`:""}
+    ${SG.graphHTML(true)}${window.GTK?GTK.cardHTML(S.billsDate,true):""}${advH}${(()=>{const u=st.outs.filter(o=>!o.ok);return u.length?`<div class="warn">📤 क्लियर बाकी: ${u.map(o=>esc(o.person||o.to||"")+" "+rs(o.total)).join(" · ")}</div>`:""})()}${rows?`<div class="list" style="margin:8px 0">${rows}</div>`:""}
     ${btns}${kh}
     <button type="button" class="lnk" data-sgwho style="margin-top:8px">📤 किसने कितना ले गया (30 दिन) ›</button>
     <div class="seg" style="margin-top:8px"><span class="note" style="align-self:center">कर्मचारी को गिनती की याद हर</span>${[1,2,3].map(h=>`<button class="chip" data-sghrs="${h}" aria-pressed="${SG.hrs()===h}">${h} घंटे</button>`).join("")}</div>
@@ -308,9 +308,11 @@ SG.nag=function(force){
   if(!k&&!st.close&&st.open&&(S.settings||{}).gallaRand){const d=new Date(),hr=d.getHours();let x=0;for(const c of today()+"|"+hr)x=(x*31+c.charCodeAt(0))%997;const rm=5+x%46,mn=d.getMinutes();
     if(mn>=rm&&mn<rm+10&&(!st.last||Date.now()-st.last.ts>=25*60000)&&LSg.get("sg_rnd")!==today()+"|"+hr){LSg.set("sg_rnd",today()+"|"+hr);msg="🎲 अचानक जाँच — अभी गल्ला गिनकर लिखें (1 मिनट)";k="count"}}
   if(!k)return false;
-  const sk="sg_snz_"+today()+"_"+k;if(!force&&Date.now()-(+LSg.get(sk)||0)<(k==="count"&&SG.hrs()===1?10:20)*60000)return false;
+  const sk="sg_snz_"+today()+"_"+k;if(!force&&Date.now()-(+LSg.get(sk)||0)<20*60000)return false;/* 02-12 (विक्रम जी): बिज़ी हो तो 20 मिनट आगे */
   const el=document.createElement("div");el.id="sgNag";el.className="sgnag";el.setAttribute("role","status");
-  el.dataset.k=k;el.innerHTML=`<b>${msg}</b><div><button class="nag-go" data-sgnag="${k}">अभी करें</button><button data-sgnag="later">${k==="count"&&SG.hrs()===1?"10":"20"} मिनट बाद</button></div>`;
+  el.dataset.k=k;el.innerHTML=`<b>${msg}</b><div><button class="nag-go" data-sgnag="${k}">अभी करें</button><button data-sgnag="later">⏰ 20 मिनट बाद</button></div>`;
+  /* 📊 02-12: पहरा-लॉग (se-gtk.js) — घंटी कब बजी, साथी ने कितनी देर में/कितनी बार टालकर गिना → मालिक का चार्ट */
+  if((k==="count"||k==="open")&&!force&&window.GTK)try{GTK.log("ring",{h:new Date().getHours(),snd:"sg"})}catch(e){}
   /* 📢 27-11 (विक्रम जी): गल्ला गिनने की याद = ऑर्डर वाली घंटी (छोटी, ~2.5 से.) + कंपन + "विक्रम जी ने बोला है" */
   if(k==="count"||k==="open"||k==="close"){el.querySelector("b").insertAdjacentHTML("afterbegin",'<span style="display:block;color:#b91c1c">📢 विक्रम जी ने बोला है: गल्ला गिनकर डालना है</span>');
     try{if(!force){const R=window.SRG;if(R&&R.play){R.play(R.tone()==="sys"?"t1":R.tone());setTimeout(()=>{try{R.hush()}catch(x){}},2500)}else if(typeof beep==='function'){beep(true);setTimeout(()=>beep(true),700);setTimeout(()=>beep(true),1400)}navigator.vibrate&&navigator.vibrate([300,150,300])}}catch(e){}}
@@ -324,7 +326,7 @@ document.addEventListener("click",e=>{
   const h=e.target.closest("[data-sghrs]");if(h&&S.isOwner){saveSetting({gallaHrs:+h.dataset.sghrs});return}
   const al=e.target.closest("[data-sgal]");if(al&&S.isOwner){saveSetting({gallaAlarm:al.dataset.sgal==="1"});setTimeout(()=>{try{window.SRG&&SRG.start&&SRG.start(false)}catch(x){}},800);return}
   const n=e.target.closest("[data-sgnag]");if(n){const el=document.getElementById("sgNag");const k=el?el.dataset.k:"count";
-    if(el)el.remove();if(n.dataset.sgnag==="later"){LSg.set("sg_snz_"+today()+"_"+k,String(Date.now()));return}if(n.dataset.sgnag==="back"){SG.backSheet();return}SG.sheet(n.dataset.sgnag)}
+    if(el)el.remove();const lg=(k==="count"||k==="open")&&window.GTK;if(n.dataset.sgnag==="later"){LSg.set("sg_snz_"+today()+"_"+k,String(Date.now()));if(lg)try{GTK.log("snz")}catch(x){}return}if(lg)try{GTK.log("go")}catch(x){}if(n.dataset.sgnag==="back"){SG.backSheet();return}SG.sheet(n.dataset.sgnag)}
   if(e.target.closest("[data-sgback]")){SG.backSheet();return}
   const ok=e.target.closest("[data-sgok]");if(ok){ok.disabled=true;SG.clear(ok.dataset.sgok,ok.dataset.d).then(()=>{if(document.getElementById("sgWho"))SG.whoSheet();if(SG.rng!=="t"){SG._rc=null;if(typeof renderDay==="function")renderDay()}});return}
   if(e.target.closest("[data-sgwho]")){SG.whoSheet();return}
@@ -351,3 +353,10 @@ html.camon .sgnag{display:none}
 .sgnag .nag-go{background:var(--haldi);color:var(--haldi-ink)}`;
 document.head.appendChild(css);
 })();
+
+/* 📊 02-12: साझा पहरा-मॉड्यूल (web/se-gtk.js) — 177 में घंटी SG.nag + APK की; GTK सिर्फ़ लॉग + मालिक का ECharts चार्ट */
+if(window.GTK){const cnt=L=>L.filter(g=>!g.void&&/^(open|count|close)$/.test(g.kind)&&g.ts).map(g=>({ts:g.ts,amt:num(g.total),by:g.byName||"",diff:(()=>{if(g.kind==="open")return null;try{const e=SG.expAt(g.ts);return e&&e.exp!=null?r2(num(g.total)-num(e.exp)):null}catch(x){return null}})()}));
+  const old={};GTK.use({app:"mh177",wins:()=>[SG.win()],who:()=>typeof biller==="function"?biller():"",openCount:()=>SG.sheet("count"),canRing:()=>false,
+    counts:d=>d===S.billsDate?cnt(S.galla||[]):(old[d]||[]),
+    countsAsync:async d=>{if(d===S.billsDate)return cnt(S.galla||[]);if(old[d])return old[d];if(S.demo||!S.db)return [];
+      try{const q=await S.db.collection("days/"+d+"/galla").get();old[d]=cnt(q.docs.map(x=>x.data()))}catch(e){old[d]=[]}return old[d]}})}

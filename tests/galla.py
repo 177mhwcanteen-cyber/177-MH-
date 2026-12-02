@@ -123,6 +123,19 @@ async def main():
         await pg.evaluate("S.tab='day';showTab()"); await pg.wait_for_timeout(300)
         await pg.screenshot(path=f"{SHOTS}/5-hourly.png", full_page=True)
         print("hourly galla ok")
+        # 📊 02-12: पहरा-लॉग + ECharts पहरा-चार्ट (मालिक) — कल: 8 बजे घंटी→12 मि. में गिनती, 10 बजे 2 बार टाला→45 मि., 9 बजे छूटा
+        r = await pg.evaluate("""()=>{const y=new Date();y.setDate(y.getDate()-1);const d=today(y),at=(h,m)=>{const x=new Date(y);x.setHours(h,m,0,0);return x.getTime()};
+          const log=[{ev:'ring',h:8,ts:at(8,5)},{ev:'ring',h:9,ts:at(9,5)},{ev:'ring',h:10,ts:at(10,0)},{ev:'snz',h:10,ts:at(10,1)},{ev:'snz',h:10,ts:at(10,21)}];
+          const cnt=[{ts:at(7,10),amt:500},{ts:at(8,17),amt:800},{ts:at(10,45),amt:700}];
+          const R=GTK.rows(d,log,cnt,[7,8,9,10]),s=GTK.sum(R);return [R.map(x=>x.st),R.map(x=>x.delay),R[2].rings,R[3].snz,s.pct,s.snz]}""")
+        assert r[0] == ["self", "late", "miss", "vlate"] and r[1] == [0, 12, None, 45] and r[3] == 2 and r[4] == 25 and r[5] == 2, r
+        await pg.evaluate("S.isOwner=true;S.tab='day';showTab()"); await pg.wait_for_timeout(1800)
+        if await pg.locator(".gtk-card").count():
+            assert await pg.locator(".gtk-card .gtk-ch canvas").count() >= 1, "ECharts चार्ट नहीं बना"
+            await pg.evaluate("document.querySelector('.gtk-card').scrollIntoView()"); await pg.wait_for_timeout(300); await pg.screenshot(path=f"{SHOTS}/6-gtk.png")
+        # घंटी की पट्टी: "20 मिनट बाद" + लॉग में ring/snz
+        await pg.evaluate("S.isOwner=false")
+        print("gtk chart ok")
     srv.shutdown()
     assert not errs, errs
     print("✅ गल्ला-प्रबंधन टेस्ट पास")
