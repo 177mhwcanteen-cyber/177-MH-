@@ -5,7 +5,7 @@
 "use strict";
 const CFG=window.SE_CONFIG||{};
 const N=window.SENative||{isNative:false};
-const SE=window.SE={version:window.SE_BUILD||"dev",isNative:!!N.isNative,cfg:CFG};
+const SE=window.SE={PFIX:"r2",version:window.SE_BUILD||"dev",isNative:!!N.isNative,cfg:CFG};
 /* 🏢 संस्था-पहरा: हर डेटा (migrate.json, GitHub खेप, खरीद-बही का कोड) पर "org" — दूसरी संस्था का डेटा इस ऐप में कभी नहीं चढ़ता।
    177 MH = "mh177" · भैरव = "bhairav" (हर रिपो की config.js में; scripts/org-guard.mjs build से पहले जाँचता है)। org न लिखा हो तो उसे "mh177" का माना जाता है। */
 SE.org=CFG.org||"mh177";
@@ -215,7 +215,7 @@ SE.bundled=new Set(window.SE_PHOTOS||[]);
 SE.photos={};
 SE.photoSrc=function(it){if(!it)return "";if(it.sx)return it.sxImg||"";/* 🥬 सब्ज़ी एक्सप्रेस की फोटो (se-sabji.js) */if(SE.photos[it.id])return SE.photos[it.id];if(it.photo!=="none"&&SE.bundled.has(it.id))return "img/"+it.id+".jpg";
   /* 📦 GitHub खेप वाली असली फोटो — Pages से (CDN), OTA ज़िप में नहीं */
-  if(it.ph&&it.photo!=="none")return (SE.isNative&&CFG.updateUrl?CFG.updateUrl.replace(/\/?$/,"/"):"")+"p/"+encodeURIComponent(it.id)+".jpg?v="+encodeURIComponent(it.ph);return ""};
+  if(it.ph&&it.photo!=="none")return (SE.isNative&&CFG.updateUrl?CFG.updateUrl.replace(/\/?$/,"/"):"")+"p/"+encodeURIComponent(it.id)+".jpg?v="+encodeURIComponent(it.ph)+SE.PFIX;/* 02-12: PFIX = सारी फोटो एक साथ साफ़ हुईं (scripts/photo_fix.py) तो पुराना कैश छूटे */return ""};
 SE.watchPhotos=function(onChange){if(!db)return;db.collection("photos").onSnapshot(s=>{SE.photos={};s.docs.forEach(d=>{const x=d.data();if(x&&x.d)SE.photos[d.id]=x.d});onChange&&onChange()},()=>{})};
 SE.savePhoto=async function(id,blob,max,q){
   /* ऐप में फोटो छोटी (लगभग 8-12 KB) — ताकि ऐप हल्का रहे */
