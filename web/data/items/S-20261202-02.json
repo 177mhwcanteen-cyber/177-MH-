@@ -1,0 +1,33 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261202-02",
+ "date": "2026-12-02",
+ "by": "विक्रम जी",
+ "note": "बीकाजी सोया स्टिक्स ₹60 × 10 पीस (रैक बाद में विक्रम जी बताएँगे) — 200g ₹80 वाला (b8905950003892) अलग है",
+ "items": [
+  {
+   "id": "b8905950003908",
+   "name": "BIKAJI SOYA STICKS MASALA MUNCH ₹60",
+   "short": "BIKAJI SOYA STICKS ₹60",
+   "hi": "बीकाजी सोया स्टिक्स मसाला मंच ₹60 (छोटा पैकेट)",
+   "brand": "BIKAJI",
+   "alias": "bikaji soya sticks masala munch namkeen सोया स्टिक",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8905950003908",
+   "mrp": 60,
+   "sale": 60,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "28dab34b",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  }
+ ]
+}
