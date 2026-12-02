@@ -1,0 +1,76 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261202-03",
+ "date": "2026-12-02",
+ "by": "विक्रम जी (3600)",
+ "note": "जीरा में बारकोड+100 पीस · कोलगेट सुपर फ्लेक्सी ब्रश ₹20 ×24 · खुली इमली ₹250/kg + 100g पैकेट ₹25 (गिनती बाकी)",
+ "items": [
+  {
+   "id": "g-savour-spice-valley-jeera-10",
+   "name": "SAVOUR SPICE VALLEY JEERA ₹10",
+   "barcode": "8906020730762",
+   "open": {
+    "qty": 100,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "g-colgate-super-flexi-toothbrush",
+   "name": "COLGATE SUPER FLEXI TOOTHBRUSH SOFT",
+   "short": "COLGATE SUPERFLEXI BRUSH",
+   "hi": "कोलगेट सुपर फ्लेक्सी टूथब्रश",
+   "brand": "COLGATE",
+   "alias": "colgate super flexi toothbrush tooth brush दांत ब्रश टूथब्रश",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "mrp": 20,
+   "sale": 20,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "80070752",
+   "open": {
+    "qty": 24,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "g-imli-tamarind-loose-kg",
+   "name": "IMLI TAMARIND (LOOSE PER KG)",
+   "short": "IMLI LOOSE 1KG",
+   "hi": "इमली खुली (किलो)",
+   "size": "1kg",
+   "alias": "imli emli tamarind khuli loose इमली",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "kg",
+   "mrp": 0,
+   "sale": 250,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "c0ec0912"
+  },
+  {
+   "id": "g-imli-tamarind-100g-pkt",
+   "name": "IMLI TAMARIND 100 G PACKET",
+   "short": "IMLI 100G PKT",
+   "hi": "इमली 100 ग्राम पैकेट",
+   "size": "100g",
+   "alias": "imli emli tamarind 100g packet इमली पैकेट",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "mrp": 0,
+   "sale": 25,
+   "cost": 0,
+   "perPack": 0.1,
+   "packOf": "g-imli-tamarind-loose-kg",
+   "track": false,
+   "ph": "c0ec0912"
+  }
+ ]
+}
