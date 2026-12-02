@@ -269,7 +269,7 @@ main{padding-block:10px 120px}
 .qtip.go{background:var(--haldi);color:var(--haldi-ink);border-radius:10px;padding:6px 10px}
 .modes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}
 .modes .chip{padding:5px 12px;font-size:13px}
-.cats{margin-bottom:8px}.cats .chip{padding:4px 11px;font-size:13px}
+.cats{margin-bottom:8px}.cats .chip{padding:4px 11px;font-size:13px}.cats .chip .catimg{width:22px;height:22px;border-radius:50%;object-fit:cover;margin:-3px 5px -6px -6px;vertical-align:middle;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .cust{padding:6px 10px;margin-bottom:8px}
 .qscrim{position:fixed;inset:0;z-index:20;background:rgba(5,15,9,.5)}
 .qpop{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:21;max-width:520px;margin:0 auto;background:var(--surface);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.4);padding:12px;display:grid;gap:10px;animation:qdn .15s ease-out}
@@ -690,6 +690,8 @@ kbd{border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;padding:0
 .skstats{grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}.skstats b{font-size:18px}
 /* 177 MH: ऊपर वाला 🛒 बटन = सीधे बिलिंग+स्कैनर; बिल-टैब पूरी चौड़ाई में (4–5 एक साथ), मोबाइल/नाम पतली पट्टी */
 #lgBtn{cursor:pointer;transition:transform .12s}#lgBtn:active{transform:scale(.88)}
+/* 📷 02-12 (विक्रम जी): बाएँ कोने का बटन = स्कैनर (पहले 🛒 था) — दाएँ कैमरे जैसा केसरिया */
+html #lgBtn{background:linear-gradient(135deg,#f97316,#ea580c);box-shadow:0 3px 10px rgba(234,88,12,.45)}#lgBtn .lgscan{width:72%;height:72%;display:block}
 #lgBtn:focus-visible{outline:2px solid var(--haldi);outline-offset:2px}
 .btabs{flex-wrap:wrap;row-gap:6px}
 #bts{flex:1 1 100%!important;max-width:100%!important;gap:5px}
@@ -938,6 +940,9 @@ html .ob-g>div{background:var(--surface2)}
 .grid .tile.hasimg .em,.grid .tile.hasimg .tbr{display:none!important}
 .grid .tile.hasimg img{object-fit:contain;padding:4px}.grid .tile.hasimg.food img{object-fit:cover;padding:0}
 @media (prefers-color-scheme:dark){.grid .tile.art.hasimg{background:#f8fafc!important}}
+.grid:not(.rows) .card .tile.hasimg:not(.food){aspect-ratio:1/1!important}
+.grid .tile.hasimg.pt:not(.food) img,.grid .tile.hasimg.sq:not(.food) img{object-fit:cover!important;padding:0!important;object-position:50% 46%;image-rendering:auto;filter:contrast(1.06) saturate(1.08)}
+.grid .tile.hasimg.ls:not(.food) img{object-fit:contain!important;padding:2px!important}
 /* 🧾 27-11 स्कैन-ट्रे: जो जुड़ा वह तुरंत नीचे दिखे — फोटो, नाम, −/+ , ✕ ; नीचे "बिल बनाएँ" */
 #ctray{background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:16px 16px 12px 12px;box-shadow:0 -6px 24px rgba(15,23,42,.14);margin:0 0 8px;overflow:hidden}
 #ctray .cth{display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:13px;font-weight:800;background:linear-gradient(90deg,#fff7ed,#fff);border-bottom:1px solid var(--line,#e5e7eb);color:#9a3412}
@@ -955,6 +960,11 @@ html .ob-g>div{background:var(--surface2)}
 .ctr .ctq b{min-width:26px;text-align:center;font-size:14px}.ctr .ctq button.w{width:auto;padding:0 8px;font-size:12.5px}
 .ctr .cta{font-weight:800;font-size:13.5px;min-width:44px;text-align:right}
 .ctr .ctx{border:0;background:#fee2e2;color:#b91c1c;border-radius:50%;width:28px;height:28px;font-weight:900;font-size:14px;padding:0}
+.ctr.big{grid-template-columns:88px 1fr auto 30px;grid-template-areas:"i n n x" "i q a x";row-gap:4px;min-height:100px;padding:8px;background:linear-gradient(90deg,#fff7ed,#fff)}
+.ctr.big .cti{grid-area:i;width:88px;height:88px;border-radius:14px;font-size:40px;box-shadow:0 2px 8px rgba(0,0,0,.12)}.ctr.big .ctn{grid-area:n}.ctr.big .ctq{grid-area:q;justify-self:start}.ctr.big .cta{grid-area:a;font-size:17px}.ctr.big .ctx{grid-area:x;align-self:start}
+.ctr.big .ctn b{font-size:15.5px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ctr.big .ctn small{font-size:13px;font-weight:700;color:#9a3412}
+.skt-lb{cursor:pointer}.skt-lb .mid b::after{content:" 🧾›";color:#2563eb}
+.ctr.big .ctq button{width:38px;height:36px;font-size:20px}.ctr.big .ctq b{min-width:32px;font-size:16px}
 @media (min-width:900px){#ctray{display:none}}
 /* ⏳ भुगतान-बाकी: छोटी नंबर वाली पट्टी */
 .sb-pend.sm{padding:6px 8px}.sb-pend.sm>div{gap:5px}.sb-pend.sm button{font-size:12.5px!important;padding:4px 8px!important;border-radius:999px;display:inline-flex;align-items:center;gap:4px}
@@ -983,7 +993,7 @@ html .ob-g>div{background:var(--surface2)}
 
 <header class="px">
   <div class="brand">
-    <i class="lg" id="lgBtn" role="button" tabindex="0" aria-label="बिलिंग और स्कैनर खोलें" title="छूते ही बिलिंग + स्कैनर">🛒</i>
+    <i class="lg" id="lgBtn" role="button" tabindex="0" aria-label="बिलिंग और स्कैनर खोलें" title="छूते ही बिलिंग + स्कैनर"><svg class="lgscan" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V6a3 3 0 0 1 3-3h4M22 3h4a3 3 0 0 1 3 3v4M29 22v4a3 3 0 0 1-3 3h-4M10 29H6a3 3 0 0 1-3-3v-4"/><rect x="8" y="11" width="16" height="11" rx="2.5"/><circle cx="16" cy="16.5" r="3.2"/><path d="M12.5 11l1.4-2.2h4.2l1.4 2.2"/></svg></i>
     <nav class="tabs" role="tablist" id="tabs" aria-label="177 वेट कैंटीन"></nav>
     <button class="who" id="who" type="button">👤</button>
   </div>
@@ -1177,10 +1187,13 @@ function art(it){const k=(it.name||"")+" "+(it.hi||"")+" "+(it.alias||"");const 
   const em=b&&generic?b[2]:kw?kw[1]:(it.emoji||"🛒");
   const brand=it.cat==="mela"&&it.hi?String(it.hi).slice(0,16):(b&&b[3])||String(it.name||"").split(/\s*[·|]\s*|\s+/)[0].slice(0,14);
   const h=b?b[1]:(it.hue!=null&&!(generic&&+it.hue===30)?+it.hue:hhash(brand)%360);return {em,h,brand}}
+/* 📸 02-12 (विक्रम जी): "फोटो साफ़, बड़ी, ठीक से फिट" — फोन से खिंची लंबी (खड़ी) फोटो छोटी दिखती थी (contain + सफ़ेद पट्टियाँ)।
+   अब फोटो का आकार देखकर: खड़ी/चौकोर = पूरा खाना भरे (बीच वाला हिस्सा, सामान वहीं होता है), लेटी = पूरी दिखे; टाइल चौकोर (बड़ी) */
+function phFit(img){try{const r=img.naturalWidth/Math.max(1,img.naturalHeight),t=img.parentNode;if(!t||!t.classList)return;t.classList.remove("pt","sq","ls");t.classList.add(r<.9?"pt":r>1.3?"ls":"sq")}catch(e){}}
 function tileHTML(it,cls=""){
   const a=art(it);
   const em=`<span class="em" aria-hidden="true">${esc(a.em)}</span><span class="tbr${a.brand.length>8?" tl2":a.brand.length>5?" tl1":""}" aria-hidden="true">${esc(a.brand)}</span>`;
-  const psrc=SE.photoSrc(it);const img=psrc?`<img src="${esc(psrc)}" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0" onerror="this.remove()">`:"";
+  const psrc=SE.photoSrc(it);const img=psrc?`<img src="${esc(psrc)}" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0" onload="phFit(this)" onerror="this.remove()">`:"";
   const vm=it.veg==="veg"||it.veg==="nonveg"||it.veg==="egg"?`<i class="vegm ${it.veg}" title="${it.veg==="veg"?"शाकाहारी":"मांसाहारी"}"></i>`:"";
   const sm=it.storage==="frozen"?`<i class="stor">❄️</i>`:it.storage==="fridge"?`<i class="stor">🧊</i>`:"";
   const food=["mithai","fast","mela","sabzi"].includes(mcat(it))&&!it.photoFit||it.photoFit==="cover";
@@ -1288,7 +1301,11 @@ function openPack(it){const pk=packsOf(it),p1=priceOf(it);
 /* 🎪 मेला + ⚙️ टैब: मेला महीने में एक बार — बंद हो तो टैब सबसे आख़िर में, उसका सामान कहीं नहीं दिखता; मालिक कोई भी टैब छिपा सकते हैं (settings/main) */
 function melaOn(){return !!(S.settings&&S.settings.melaOn)}
 function hiddenCats(){return (S.settings&&S.settings.hideCats)||[]}
-function catsOrdered(){return [...CATS.filter(([k])=>k!=="mela"),...CATS.filter(([k])=>k==="mela")]}
+/* 02-12 (विक्रम जी): क्रम = 🧰 औज़ार · सब · 🥬 सब्ज़ी (फोटो) · 🥟 नाश्ता/फास्ट फूड · बाकी … · ⭐ फ़ेवरेट सबसे आख़िर */
+const CAT_FRONT=["all","sabzi","fast"];
+function catsOrdered(){return [...CAT_FRONT.map(k=>CATS.find(c=>c[0]===k)).filter(Boolean),...CATS.filter(([k])=>k!=="mela"&&!CAT_FRONT.includes(k)),...CATS.filter(([k])=>k==="mela")]}
+/* 🥬 चिप पर असली सब्ज़ी की छोटी फोटो (सबसे ज़्यादा बिकने वाली) */
+function catLbl(k,v){if(k!=="sabzi")return v;const sx=S.items.filter(i=>i.sx&&i.sxImg);if(!sx.length)return v;const sc=S.top7||{};const t=sx.slice().sort((a,b)=>(sc[b.id]||0)-(sc[a.id]||0))[0];return `<img class="catimg" src="${esc(t.sxImg)}" alt="" loading="lazy" onerror="this.remove()">सब्ज़ी-फल`}
 async function saveCatCfg(patch){S.settings={...(S.settings||{}),...patch};try{if(!S.demo&&S.db)await S.db.doc("settings/main").set(patch,{merge:true})}catch(e){toast("सेव नहीं हुआ — नेट देखें")}renderBill()}
 function openCatSet(){const draw=()=>{const h=hiddenCats();
   $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="टैब दिखाएँ या छिपाएँ"><div class="grab"></div>
@@ -1310,6 +1327,10 @@ function billList(){
   const exact=q&&S.items.find(i=>i.active!==false&&String(i.code||"")===q);
   const list=exact?[exact]:S.items.filter(i=>i.active!==false&&!(i.cat==="mela"&&!melaOn())&&!(window.SFF&&SFF.hide(i,q))&&(q?true:catOk(i)&&!isVariant(i))&&(!q||hit(i)));
   if(S.sortTop){const sc=S.top7||{};list.sort((a,b)=>(sc[b.id]||0)-(sc[a.id]||0))}
+  /* 🥬 02-12 बग: ऐप खुलते ही "सब" में सबसे पहले सब्ज़ी दिखती थी (आभासी sx- सामान का order 0,1,2…) — "सब" में सब्ज़ी हमेशा आख़िर में;
+     🥬 सब्ज़ी टैब में 177 में सबसे ज़्यादा बिकने वाली सबसे पहले */
+  if(!q&&!S.flt&&S.cat==="all")list.sort((a,b)=>(a.sx?1:0)-(b.sx?1:0));
+  if(!q&&!S.flt&&S.cat==="sabzi"){const sc=S.top7||{};list.sort((a,b)=>(sc[b.id]||0)-(sc[a.id]||0)||(a.sxOut||0)-(b.sxOut||0))}
   if(q){const QU=q.toUpperCase(),st=i=>String(i.name||"").toUpperCase().startsWith(QU)||String(i.hi||"").startsWith(q)?1:0;list.sort((a,b)=>st(b)-st(a))}
   if(q&&window.SFF&&SFF.rank)list.sort((a,b)=>SFF.rank(b)-SFF.rank(a));/* 🍬 01-12: काउंटर पर मौजूद मिठाई खोज में सबसे ऊपर *//* 23-11: छोटे अक्षर में लिखें (ma) तब भी MAGGI ऊपर */
   return {raw,q,qq,list};
@@ -1369,7 +1390,7 @@ function renderBill(){setTimeout(qOverlay,0);setTimeout(()=>{try{window.SSX&&SSX
   const act=S.items.filter(i=>i.active!==false);if(!S._melaInit&&melaOn()&&act.some(i=>i.cat==="mela")){S._melaInit=1;if(S.cat==="all")S.cat="mela"}const nLow=act.filter(isLow).length,nExp=act.filter(i=>expInfo(i)).length;
   $("#greet").hidden=searching;if(!searching)$("#greet").innerHTML=greetHTML();
   const _tl=(window.SR?SR.rateChipHTML():"")+(window.SL?SL.chipHTML():"")+(window.SRX?SRX.chipHTML():""),_to=!!S.toolsOpen||/chip[^"]* on"/.test(_tl);/* चरण 4: औज़ार एक बटन में; कोई मोड चालू हो तो खुला ही रहे */
-  $("#cats").innerHTML=(_tl?`<button class="chip toolchip toolbtn" data-tools aria-expanded="${_to}">🧰 औज़ार ${_to?"‹":"›"}</button>`+(_to?_tl:""):"")+(window.SA?SA.favChipHTML():"")+catsOrdered().filter(([k])=>(k===S.cat||!hiddenCats().includes(k))&&(k==="mela"?act.some(i=>i.cat==="mela"):NEWCATS.includes(k)?act.some(i=>mcat(i)===k):true)).map(([k,v])=>`<button class="chip ${k==="mela"?(melaOn()?"melac":"melaoff"):""}" aria-pressed="${!S.flt&&S.cat===k}" data-cat="${k}">${k==="mela"&&!melaOn()?"🎪 मेला (बंद)":v}</button>`).join("")+(nLow?`<button class="chip warnc" aria-pressed="${S.flt==="low"}" data-flt="low">⚠ कम स्टॉक ${nLow}</button>`:"")+(nExp?`<button class="chip warnc" aria-pressed="${S.flt==="exp"}" data-flt="exp">⏰ एक्सपायरी ${nExp}</button>`:"")+`<button class="chip" aria-pressed="${S.sortTop}" data-sorttop>⭐ टॉप सेलिंग ऊपर</button><button class="chip" data-view>${S.view==="list"?"▦ फोटो":"☰ लिस्ट"}</button>${S.isOwner?`<button class="chip" data-catset aria-label="टैब दिखाएँ/छिपाएँ">⚙️ टैब</button>`:""}`;
+  $("#cats").innerHTML=(_tl?`<button class="chip toolchip toolbtn" data-tools aria-expanded="${_to}">🧰 औज़ार ${_to?"‹":"›"}</button>`+(_to?_tl:""):"")+catsOrdered().filter(([k])=>(k===S.cat||!hiddenCats().includes(k))&&(k==="mela"?act.some(i=>i.cat==="mela"):NEWCATS.includes(k)?act.some(i=>mcat(i)===k):true)).map(([k,v])=>`<button class="chip ${k==="mela"?(melaOn()?"melac":"melaoff"):""}" aria-pressed="${!S.flt&&S.cat===k}" data-cat="${k}">${k==="mela"&&!melaOn()?"🎪 मेला (बंद)":catLbl(k,v)}</button>`).join("")+(nLow?`<button class="chip warnc" aria-pressed="${S.flt==="low"}" data-flt="low">⚠ कम स्टॉक ${nLow}</button>`:"")+(nExp?`<button class="chip warnc" aria-pressed="${S.flt==="exp"}" data-flt="exp">⏰ एक्सपायरी ${nExp}</button>`:"")+`<button class="chip" aria-pressed="${S.sortTop}" data-sorttop>⭐ टॉप सेलिंग ऊपर</button><button class="chip" data-view>${S.view==="list"?"▦ फोटो":"☰ लिस्ट"}</button>${window.SA?SA.favChipHTML():""}${S.isOwner?`<button class="chip" data-catset aria-label="टैब दिखाएँ/छिपाएँ">⚙️ टैब</button>`:""}`;
   const subs=!S.flt&&S.cat==="mela"?MELA_G.filter(([k])=>act.some(i=>mcat(i)==="mela"&&melaSub(i)===k)):!S.flt&&SUBS[S.cat]?SUBS[S.cat].filter(([k])=>act.some(i=>mcat(i)===S.cat&&i.sub===k)):[];
   $("#cats2").hidden=searching||!subs.length;
   $("#cats2").innerHTML=subs.length?`<button class="chip" aria-pressed="${S.sub==="all"}" data-sub="all">सब</button>`+subs.map(([k,v])=>`<button class="chip" aria-pressed="${S.sub===k}" data-sub="${k}">${v}</button>`).join(""):"";
@@ -1557,10 +1578,11 @@ let CT_prev={};
 function ctray(show){let t=$("#ctray");
   if(!show){if(t)t.remove();CT_prev={};return}
   if(!t){t=document.createElement("div");t.id="ctray";$("#cartbar").prepend(t);if(lsGet("se_ctmin")==="1")t.classList.add("min")}
-  const now={};S.cart.forEach(l=>now[l.key||l.id]=l.qty);let hl="";for(const k in now)if(CT_prev[k]!==now[k])hl=k;CT_prev=now;
-  const L=S.cart.map((l,i)=>({l,i})).reverse();
+  const now={};S.cart.forEach(l=>now[l.key||l.id]=l.qty);let hl="";for(const k in now)if(CT_prev[k]!==now[k]&&(CT_prev[k]==null||now[k]>CT_prev[k]))hl=k;CT_prev=now;
+  /* 🔝 02-12 (विक्रम जी): जो अभी जोड़ा/बढ़ाया वह सबसे ऊपर बड़ी फोटो के साथ (पहचान के लिए) — पहले वाले नीचे छोटे */
+  if(hl)S._ctTop=hl;const L=S.cart.map((l,i)=>({l,i})).reverse();{const ti=L.findIndex(x=>(x.l.key||x.l.id)===S._ctTop);if(ti>0)L.unshift(L.splice(ti,1)[0])}
   t.innerHTML=`<div class="cth"><span>🧾 चालू बिल · ${S.cart.length} सामान · ${rs(cartTotal())}</span><button type="button" data-ctmin>${t.classList.contains("min")?"▴ दिखाएँ":"▾ छोटा"}</button></div>
-  <div class="ctl">${L.map(({l,i})=>{const it=item(l.id),pc=isPc(l.unit),ps=it&&SE.photoSrc(it);return `<div class="ctr${(l.key||l.id)===hl?" hl":""}" data-cti="${i}">
+  <div class="ctl">${L.map(({l,i},n)=>{const it=item(l.id),pc=isPc(l.unit),ps=it&&(SE.photoSrc(it)||it.sxImg);return `<div class="ctr${n===0&&L.length>0?" big":""}${(l.key||l.id)===hl?" hl":""}" data-cti="${i}">
     <span class="cti">${ps?`<img src="${esc(ps)}" alt="" loading="lazy" onerror="this.remove()">`:esc(l.emoji||"🛒")}</span>
     <span class="ctn"><b>${esc(appNm(l))}</b><small>₹${l.rate}${pc?"":"/"+(UNITS[l.unit]||l.unit)}${rkOf(l.id)?" · 📍"+esc(rkOf(l.id)):""}</small></span>
     <span class="ctq">${pc&&!l.changed&&!l.free?`<button type="button" data-ctdec="${esc(l.id)}" aria-label="एक कम">−</button><b>${l.qty}</b><button type="button" data-ctinc="${esc(l.id)}" aria-label="एक और">+</button>`:`<button type="button" class="w" data-ctedit="${i}">${fq(l.qty,l.unit)}</button>`}</span>
@@ -1810,9 +1832,10 @@ async function createParty0(o){
 function balRaw(pid){return r2(S.ledger.filter(l=>l.partyId===pid).reduce((a,l)=>a+(l.type==="udhar"?l.amt:-l.amt),0))}
 function bal(pid){const p=(S.parties||[]).find(x=>x.id===pid);return p&&p.hide?0:balRaw(pid)}
 function renderUdhar(){
+  if(window.SKT&&SKT.seg==="reg"){SKT.render();return}/* 🧾 02-12: बिल-रजिस्टर (उधार · संस्था, तारीख/पार्टी फ़िल्टर) — se-khata.js */
   let rows=S.parties.map(p=>({...p,b:bal(p.id)})).sort((a,b)=>b.b-a.b);
   const total=r2(rows.reduce((a,r)=>a+Math.max(0,r.b),0));
-  $("#p-udhar").innerHTML=`<h2 class="sec">उधार खाता</h2>
+  $("#p-udhar").innerHTML=`<h2 class="sec">उधार खाता</h2>${window.SKT?SKT.segHTML():""}
   ${S.isOwner?`<div class="kpis"><div class="kpi hero"><span>कुल बकाया (सबका मिलाकर)</span><b>${rs(total)}</b></div></div>`:""}
   ${window.SR&&S.isOwner?SR.udharTopHTML():""}
   ${window.SF&&SF.udBarHTML?SF.udBarHTML():""}<div class="list">${(rows=window.SF&&SF.udFilter?SF.udFilter(rows):rows).length?rows.map(r=>`<button class="li" data-party="${esc(r.id)}"><div class="mid"><b>${esc(r.name)}</b><span>${r.qtr?esc(r.qtr)+" · ":""}${r.phone?esc(r.phone):"नंबर नहीं"}${r.b>0&&udharAge(r.id)!=null?` · <span class="pill ${udharAge(r.id)>15?"red":"blue"}">${udharAge(r.id)} दिन से बाकी</span>`:""}${+r.limit>0?` · सीमा ${rs(r.limit)}`:""}</span></div>${r.hide?`<div class="rt" style="color:var(--muted,#888)">${r.hide==="home"?"🏠":"🔒"}<small>${r.hide==="home"?"घर का खाता":"सिर्फ़ नोट"}</small></div>`:!S.isOwner?`<div class="rt" style="color:var(--muted,#888)"><small>खोलें ›</small></div>`:`<div class="rt" style="color:${r.b>0?"var(--chili)":"var(--leaf)"}">${rs(r.b)}<small>${r.b>0?"बाकी":"साफ़"}</small></div>`}</button>`).join(""):`<div class="empty"><b>कोई खाता नहीं</b>नीचे बटन से पहला खाता जोड़ें।</div>`}</div>
@@ -1857,7 +1880,7 @@ function openParty(pid){
     ${window.SR?SR.openingHTML(p):""}
     ${S.isOwner&&!S.demo?`<label class="fld" style="margin-top:12px">उधार सीमा ₹ (इससे ज़्यादा होने पर बिलर को चेतावनी)<input class="inp" id="pLimit" inputmode="decimal" value="${+p.limit||""}" placeholder="जैसे 5000"></label><button class="big ghost" data-phide="${esc(p.id)}" style="margin-top:8px">${p.hide?"👁 रकम फिर दिखाएँ (वसूली वाला खाता)":"🔒 रकम छिपाएँ — वसूली नहीं, सिर्फ़ नोट"}</button><label class="fld" style="margin-top:12px">✏️ खाते का नाम (सिर्फ़ मालिक बदल सकते हैं)<input class="inp" id="pName" data-pid="${esc(p.id)}" value="${esc(p.name)}"></label><button class="big ghost" data-pdel="${esc(p.id)}" style="margin-top:8px;color:var(--chili);border-color:var(--chili)">🗑️ यह खाता हटाएँ</button>`:""}
     <h4 style="margin:16px 0 6px">पूरा हिसाब</h4>
-    <div class="list">${ents.length?ents.map(l=>`<div class="li"><div class="mid"><b>${l.type==="udhar"?(l.opening?"📜 पुराना बाकी"+(l.note?" · "+esc(l.note):""):"उधार · बिल "+esc(l.billNo||"")):"जमा · "+(l.mode==="upi"?"UPI":"नकद")}</b><span>${fdate(l.date)} ${ftime(l.ts)} · ${esc(l.byName||"")}${l.opening&&window.SR?SR.opEditBtn(l):""}</span></div><div class="rt" style="color:${l.type==="udhar"?"var(--chili)":"var(--leaf)"}">${p.hide&&!S.isOwner?"•••":(l.type==="udhar"?"+":"−")+rs(l.amt)}</div></div>`).join(""):`<div class="empty">अभी कोई एंट्री नहीं</div>`}</div>
+    <div class="list">${ents.length?ents.map(l=>`<div class="li${l.type==="udhar"&&!l.opening&&l.billNo&&l.billNo!=="पिछला बाकी"?" skt-lb":""}" ${l.type==="udhar"&&!l.opening&&l.billNo&&l.billNo!=="पिछला बाकी"?`data-skob="${esc(l.billNo)}" data-skd="${esc(l.date||"")}" role="button" tabindex="0" title="बिल खोलें"`:""}><div class="mid"><b>${l.type==="udhar"?(l.opening?"📜 पुराना बाकी"+(l.note?" · "+esc(l.note):""):"उधार · बिल "+esc(l.billNo||"")):"जमा · "+(l.mode==="upi"?"UPI":"नकद")}</b><span>${fdate(l.date)} ${ftime(l.ts)} · ${esc(l.byName||"")}${l.opening&&window.SR?SR.opEditBtn(l):""}</span></div><div class="rt" style="color:${l.type==="udhar"?"var(--chili)":"var(--leaf)"}">${p.hide&&!S.isOwner?"•••":(l.type==="udhar"?"+":"−")+rs(l.amt)}</div></div>`).join(""):`<div class="empty">अभी कोई एंट्री नहीं</div>`}</div>
     </div></div>`;
   };
   draw();
@@ -2439,7 +2462,7 @@ function renderReport(){
     R("short","item","📉","माल में कमी",shortTot>0?rs(shortTot):"कोई नहीं",()=>`${srows.length?`<h3 style="margin:0 0 6px;color:var(--chili)">⚠ माल में कमी (रात के स्टॉक से)</h3><div class="list">${srows.map(r=>`<div class="li"><div class="mid"><b>${esc(SE.capNm(r.it.name))}</b><span>आया ${fq(r.open,r.it.unit)} · बिका ${fq(r.sold,r.it.unit)} · खराब ${fq(r.waste,r.it.unit)} · बचा ${fq(r.close,r.it.unit)}</span></div><div class="rt" style="color:var(--chili)">${fq(r.short,r.it.unit)}<small>${rs(r.shortVal)}</small></div></div>`).join("")}</div>`:""}${srows.length?"":`<div class="empty">रात के स्टॉक से कोई कमी नहीं 👍</div>`}`,shortTot>0),
     R("stock","item","🏷️","स्टॉक · कम स्टॉक · एक्सपायरी","",null),
     R("profit","item","💹","सामान-वार मुनाफ़ा (दिन चुनें)","",()=>window.SQ?SQ.html():""),
-    R("udhar","party","📒","आज का उधार",ud?rs(ud):"कोई नहीं",()=>(window.SB&&SB.udharHTML?SB.udharHTML():"")||`<div class="empty">आज कोई नया उधार नहीं</div>`),
+    R("udhar","party","📒","आज का उधार · संस्था",ud?rs(ud):"कोई नहीं",()=>(window.SKT?SKT.todayHTML():"")+(window.SB&&SB.udharHTML?SB.udharHTML():"")||`<div class="empty">आज कोई नया उधार नहीं</div>`),
     R("ledger","party","🧾","पार्टी / उधार खाता (स्टेटमेंट)","",null),
     R("topc","party","⭐","सबसे अच्छे ग्राहक",topC.length+"",()=>`${topC.length?`<h3 style="margin:0 0 6px">सबसे ज़्यादा खरीदने वाले ग्राहक</h3><div class="list">${topC.map(c=>`<div class="li"><div class="mid"><b>${esc(c.name||c.phone)}</b><span>${esc(c.phone)} · ${c.visits||0} बार · आखिरी बार ${daysAgo(c.lastTs||Date.now())} दिन पहले</span></div><div class="rt">${rs(c.spent||0)}</div></div>`).join("")}</div>`:""}${topC.length?"":`<div class="empty">अभी कोई ग्राहक नहीं</div>`}`),
     R("sleep","party","😴","सोए ग्राहक (30 दिन से नहीं आए)",S.customers.filter(c=>c.lastTs&&Date.now()-c.lastTs>30*864e5&&(c.visits||0)>=2).length+"",()=>{const L=S.customers.filter(c=>c.lastTs&&Date.now()-c.lastTs>30*864e5&&(c.visits||0)>=2).sort((a,b)=>(b.spent||0)-(a.spent||0)).slice(0,40);
@@ -2828,6 +2851,7 @@ boot();
 <script src="se-plus.js"></script>
 <script src="se-online.js"></script>
 <script src="se-gtk.js"></script>
+<script src="se-khata.js"></script>
 <script src="se-galla.js"></script>
 <script src="se-open.js"></script>
 <script src="se-return.js"></script>
