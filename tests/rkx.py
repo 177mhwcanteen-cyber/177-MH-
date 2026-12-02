@@ -36,14 +36,15 @@ async def main():
         await pg.evaluate("S.tab='bill';showTab()"); await pg.wait_for_timeout(200)
         if not await pg.locator("#cats [data-rkxopen]").count(): await pg.click("#cats [data-tools]"); await pg.wait_for_timeout(150)  # चरण 4
         chip = pg.locator("#cats [data-rkxopen]")
-        assert await chip.count() == 1 and "रैक बदलें" in await chip.inner_text()
+        assert await chip.count() == 1 and "रैक जाँच" in await chip.inner_text()  # 02-12: नाम "📍 रैक जाँच · बदलें"
         col = await chip.evaluate("e=>{const c=getComputedStyle(e);return [c.color,c.backgroundColor]}")
         assert col[0] != col[1], col
         await chip.click(); await pg.wait_for_selector("#rxMain")
         # पूरी स्क्रीन: ऊपर पट्टी (‹ · 📷 · 3 टैब), ऐप का हेडर छिपा
-        assert await pg.locator("#srxSheet [data-rxtab]").count() == 3 and await pg.is_visible("[data-rxback]")
+        assert await pg.locator("#srxSheet [data-rxtab]").count() == 4 and await pg.is_visible("[data-rxback]")  # 02-12: 🔍 जाँच + 3 पुराने
         assert await pg.evaluate("getComputedStyle(document.querySelector('header')).visibility") == "hidden"
         await pg.screenshot(path=f"{SHOTS}/x1-open.png")
+        await pg.click('[data-rxtab="move"]'); await pg.wait_for_timeout(150)  # पुराने ट्रांसफ़र की जाँच
         # 📷 कैमरा चालू हो तो कैमरे की खिड़की पट्टी के ठीक नीचे पूरी दिखे, काम उसके नीचे (पहले कैमरा ढक जाता था)
         geo = await pg.evaluate("""(()=>{document.documentElement.classList.add('camon');const w=document.getElementById('camwin');w.hidden=false;w.style.display='block';
           const g=e=>e.getBoundingClientRect(),b=g(document.querySelector('#srxSheet .rx-bar')),c=g(w),m=g(document.getElementById('rxMain'));
@@ -85,7 +86,7 @@ async def main():
         assert await pg.evaluate(f"!!SRX.xfer('{B}','6-1','6-5',4,true)")
         _v = await pg.evaluate(f"SRX.locs(item('{B}')).map(l=>[l.k,l.q,l.main])"); assert _v == [["6-5", 4, True], ["6-1", 7, False]], _v
         # आज के ट्रांसफ़र + ↩
-        await pg.evaluate("SRX.close();SRX.open()"); await pg.wait_for_timeout(100)
+        await pg.evaluate("SRX.close();SRX.open(null,{tab:'move'})"); await pg.wait_for_timeout(100)
         assert await pg.locator(".rx-log [data-rxundo]").count() >= 3
         await pg.locator(".rx-log [data-rxundo]").first.click(); await pg.wait_for_timeout(150)
         assert await pg.evaluate(f"[item('{B}').rack,SRX.more(item('{B}'))]") == ["6-1", 0]
@@ -95,7 +96,7 @@ async def main():
         assert await pg.locator("#srxSheet").count() == 0 and await pg.evaluate("getComputedStyle(document.querySelector('header')).visibility") == "visible"
         assert await pg.evaluate(f"(document.querySelector('.card[data-item=\"{C}\"] .rkb')||{{}}).textContent||''") == "📍6-2+1"
         # खाने का स्टिकर पहले (सामान नहीं चुना) = उस खाने का सामान
-        await pg.evaluate("SRX.open()"); await pg.evaluate("handleScan('R6-4')"); await pg.wait_for_timeout(150)
+        await pg.evaluate("SRX.open(null,{tab:'move'})"); await pg.evaluate("handleScan('R6-4')"); await pg.wait_for_timeout(150)
         assert "6-4" in await pg.inner_text("#rxMain") and await pg.input_value("#srxN") == str(10 + 3)
         # नाम से खोज → सूची में 📍 जगह
         await pg.click("[data-rxnew]"); await pg.fill("#srxQ", await pg.evaluate(f"item('{B}').name.slice(0,4)")); await pg.wait_for_timeout(150)

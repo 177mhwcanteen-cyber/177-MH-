@@ -122,13 +122,13 @@ SRX.ideas=function(){const Z=SRX.zones(),M=khMap(),out=[],two=[],none=[];let inH
   return {Z,out,two,none,mixed:Object.entries(KH).map(([c,ks])=>({c,ks})),score:tot?Math.round(inH/tot*100):null,inH,tot,M}};
 
 /* ---------- 🖥️ पूरी स्क्रीन (बिलिंग जैसी): ऊपर पट्टी · कैमरा · नीचे काम ---------- */
-const V={open:false,tab:"move",id:"",from:"",to:"",n:"",mk:false,q:"",kh:"",rk:0,rkh:"",preTo:"",done:null,more:0};
+const V={open:false,tab:"jch",jk:"",jr:0,jq:"",jlast:"",id:"",from:"",to:"",n:"",mk:false,q:"",kh:"",rk:0,rkh:"",preTo:"",done:null,more:0};
 const camOnNow=()=>document.documentElement.classList.contains("camon");
 const U=it=>(typeof UNITS!=="undefined"&&UNITS[it.unit])||"पीस";
 const Qn=(q,it)=>q==null?"?":(typeof fq==="function"?fq(q,it.unit):q+" "+U(it));
 const stepOf=it=>typeof isPc==="function"&&!isPc(it.unit)?0.5:1;
-SRX.chipHTML=()=>`<button class="chip toolchip rkxchip" data-rkxopen>📍 रैक बदलें</button>`;
-SRX.open=function(id,o){V.open=true;V._cam=camOnNow();V.tab=(o&&o.tab)||"move";V.q="";V.kh="";V.done=null;V.more=0;if(id)pick(id,o);else{V.id="";V.from="";V.to="";V.n="";V.mk=false}
+SRX.chipHTML=()=>`<button class="chip toolchip rkxchip" data-rkxopen>📍 रैक जाँच · बदलें</button>`;
+SRX.open=function(id,o){V.open=true;V._cam=camOnNow();V.tab=(o&&o.tab)||(id?"move":"jch");V.q="";V.kh="";V.done=null;V.more=0;if(id)pick(id,o);else{V.id="";V.from="";V.to="";V.n="";V.mk=false}
   if(!loaded)pull(S.isOwner?14:3).then(()=>{if(V.open)draw()});draw();
   /* फोन में कैमरा पहले से पसंद है तो सीधा चालू — स्कैन करते ही काम */
   try{if(window.SE&&SE.isNative&&!SE.cam.on&&typeof lsGet==="function"&&lsGet("se_cam")==="1"&&typeof camOn==="function")camOn()}catch(e){}};
@@ -144,9 +144,9 @@ const row=(i,attr,right)=>`<button type="button" class="rx-row" ${attr}>${tileHT
 
 function barHTML(){const cam=camOnNow(),n=LOG.filter(e=>!e.undo).length;
   return `<div class="rx-bar1"><button type="button" class="rx-back" data-rxback aria-label="वापस">‹</button>
-    <div class="rx-ttl"><b>📍 रैक बदलें</b><span>माल एक खाने से दूसरे में${n?" · आज "+n+" ट्रांसफ़र":""}</span></div>
+    <div class="rx-ttl"><b>📍 रैक जाँच · बदलें</b><span>${V.tab==="jch"?"स्कैन करें — रैक अपने-आप खुलेगा"+(JLOG.length?" · आज "+JLOG.length+" जाँच":""):"माल एक खाने से दूसरे में"+(n?" · आज "+n+" ट्रांसफ़र":"")}</span></div>
     <button type="button" class="rx-camb${cam?" on":""}" data-rxcam aria-pressed="${cam}" aria-label="कैमरा">📷<small>${cam?"बंद करें":"स्कैन"}</small></button></div>
-  <div class="rx-seg" role="tablist">${[["move","↔","ट्रांसफ़र"],["rack","🗄️","रैक देखें"],["idea","🧠","सुझाव"]].map(([k,e,t])=>`<button type="button" role="tab" data-rxtab="${k}" aria-selected="${V.tab===k}"><i>${e}</i> ${t}</button>`).join("")}</div>`}
+  <div class="rx-seg" role="tablist">${[["jch","🔍","जाँच"],["move","↔","ट्रांसफ़र"],["rack","🗄️","रैक"],["idea","🧠","सुझाव"]].map(([k,e,t])=>`<button type="button" role="tab" data-rxtab="${k}" aria-selected="${V.tab===k}"><i>${e}</i> ${t}</button>`).join("")}</div>`}
 function stepsHTML(st,nOk){const T=[["सामान"],["कितने"],["नया खाना"]];
   return `<div class="rx-steps">${T.map(([t],i)=>{const k=i+1,ok=k<st||(k===2&&st>1&&nOk),on=k===st;return `<div class="rx-step${ok&&!on?" ok":on?" on":""}"><i>${ok&&!on?"✓":k}</i><span>${t}</span></div>`}).join('<u></u>')}</div>`}
 function doneHTML(){const e=V.done;if(!e)return "";
@@ -231,11 +231,91 @@ function ideaHTML(){const D=SRX.ideas(),Z=Object.values(D.Z).filter(z=>z.n>=3).s
   <h4 class="rx-h">⬜ खाली खाने <small>${E.length} — नया सामान यहाँ</small></h4>
   <div class="rx-card rx-emp">${Object.keys(byR).length?Object.entries(byR).map(([r,L])=>`<div><b>रैक ${r}</b><span>${L.map(c=>`<button type="button" data-rxput="${H(c)}">${H(c)}</button>`).join("")}</span></div>`).join(""):`<p class="rx-none">कोई खाना खाली नहीं</p>`}</div>`}
 
+
+/* ================= 🔍 रैक जाँच (02-12-2026, विक्रम जी) =================
+   "कुछ दबाना न पड़े — सामान स्कैन करते ही उसका रैक/खाना खुले, उस खाने का सारा सामान फोटो के साथ; गिनती डालो;
+    नया सामान स्कैन = इसी खाने में जुड़े; ✕ = यहाँ नहीं; 7 लिखो तो 7-1, 7-2… आएँ; विक्रम जी को 'पहले यह था, अब यह' रिपोर्ट।"
+   • ड्राफ़्ट इसी फोन में (srx_jc) — बीच में ऐप बंद हो तो भी गिनती बची रहे।
+   • "✓ जाँच पूरी" → days/<आज>/meta/rkchk.log (arrayUnion) {ts,k,by,byName,rows:[{id,name,app,cnt,st:ok|diff|new|gone}]};
+     नया सामान SRX.addAt से उस खाने में दर्ज। स्टॉक में बदलाव सिर्फ़ मालिक की रिपोर्ट से ("✓ स्टॉक में लगाएँ" → adjStock)। */
+let JD=LS.get("srx_jc")||{};/* k → {c:{id:n}, a:[ids], g:[ids]} */let JLOG=[],JT=0,JAP={};
+const jSave=()=>LS.set("srx_jc",JD),jOf=k=>JD[k]||(JD[k]={c:{},a:[],g:[]});
+const jRows=k=>{const d=jOf(k),here=SRX.at(k),ids=[...new Set([...here.map(i=>i.id),...d.a])];return ids.map(id=>{const it=item(id);if(!it)return null;const l=SRX.locs(it).find(x=>x.k===k);
+  return {it,app:l?l.q:null,cnt:d.c[id]!=null?d.c[id]:null,isNew:d.a.includes(id)&&!here.some(i=>i.id===id),gone:d.g.includes(id)}}).filter(Boolean)
+  .sort((a,b)=>(b.it.id===V.jlast)-(a.it.id===V.jlast)||(a.cnt==null)-(b.cnt==null)||String(NM(a.it)).localeCompare(String(NM(b.it))))};
+const jChecked=k=>JLOG.some(e=>e.k===k);
+SRX.jLoad=async function(){if(S.demo||!S.db||Date.now()-JT<45000)return;JT=Date.now();try{const g=await S.db.doc("days/"+today()+"/meta/rkchk").get();const D=g.exists?g.data():{};JLOG=(D.log||[]).slice().sort((a,b)=>b.ts-a.ts);JAP=D.ap||{}}catch(e){}};
+function jSet(id,v,live){const d=jOf(V.jk);if(v==null||!isFinite(v))delete d.c[id];else d.c[id]=Math.max(0,Math.round(v*1000)/1000);d.g=d.g.filter(x=>x!==id);jSave();if(live){const f=$("#rxJf");if(f)f.innerHTML=jFootHTML()}}
+function jGo(v){const c=can(v);if(!c)return;if(/^\d{1,2}$/.test(c)){V.jr=+c;V.jk="";V.jq="";draw(1);return}
+  if(/^\d{1,2}-\d{1,3}$/.test(c)||info(c)){V.jk=c;V.jr=rkN(c)||V.jr;V.jq="";draw(1);return}
+  const bc=typeof findByCode==="function"?findByCode(v):null,L=bc?[bc]:hits(v);if(L.length===1){jScanItem(L[0]);return}const h=$("#rxJh");if(h)h.innerHTML=jHitsHTML()}
+function jHitsHTML(){const q=String(V.jq||"").trim();if(!q||/^\d{1,2}(-\d{1,3})?$/.test(q))return "";const L=hits(q);
+  return L.length?L.map(i=>row(i,`data-jpick="${H(i.id)}"`)).join(""):`<p class="rx-none">"${H(q)}" नहीं मिला</p>`}
+function jScanItem(it){let k=V.jk;
+  if(!k){k=can(it.rack)||((SRX.locs(it).find(l=>l.k)||{}).k)||"";if(!k){V.jq="";V.pend=it.id;draw(1);toast("📍 "+NM(it)+" की कोई जगह नहीं — नीचे खाना चुनें या खाने का स्टिकर स्कैन करें");return}V.jk=k;V.jr=rkN(k)}
+  const d=jOf(k),here=SRX.at(k).some(i=>i.id===it.id);
+  if(!here&&!d.a.includes(it.id)){d.a.push(it.id);const from=can(it.rack);toast("➕ "+NM(it)+" इस खाने "+k+" में जोड़ा"+(from&&from!==k?" (ऐप में 📍"+from+" लिखा है)":"")+" — गिनती लिखें")}
+  d.g=d.g.filter(x=>x!==it.id);d.c[it.id]=Math.round(((+d.c[it.id]||0)+1)*1000)/1000;V.jlast=it.id;V.jq="";jSave();draw();
+  setTimeout(()=>{const r=document.querySelector(`#rxMain [data-jrow="${CSS.escape(it.id)}"]`);if(r){r.classList.add("hl");r.scrollIntoView({block:"nearest",behavior:"smooth"})}},30)}
+function jScan(code){const c=String(code||"").trim().toUpperCase(),m=/^R(\d{1,2}-\d{1,3})$/.exec(c);
+  if(m){beep(true);if(typeof camFlash==="function")camFlash(true);const k=can(m[1]);if(V.pend){const it=item(V.pend);V.pend="";V.jk=k;V.jr=rkN(k);if(it){jScanItem(it);return true}}V.jk=k;V.jr=rkN(k);draw(1);return true}
+  const it=typeof findByCode==="function"?findByCode(code):null;beep(!!it);if(typeof camFlash==="function")camFlash(!!it);
+  if(!it){toast("⚠ यह बारकोड ऐप में नहीं ("+code+") — पहले सामान जोड़ें");return true}jScanItem(it);return true}
+function jFootHTML(){const R=jRows(V.jk),n=R.filter(r=>r.cnt!=null||r.gone).length,df=R.filter(r=>r.cnt!=null&&r.app!=null&&Math.abs(r.cnt-r.app)>1e-9).length,nw=R.filter(r=>r.isNew).length;
+  return `<div class="jf-s"><b>${n}/${R.length}</b> गिने${df?` · <em>${df} में फ़र्क</em>`:""}${nw?` · ➕ ${nw} नए`:""}</div><button type="button" class="big jf-go" data-jdone ${n?"":"disabled"}>✓ जाँच पूरी — विक्रम जी को भेजें</button>`}
+function jchHTML(){SRX.jLoad().then(()=>{if(V.open&&V.tab==="jch"&&!$("#rxMain input:focus"))0});const cam=camOnNow(),Rl=RL();
+  const search=`<div class="rx-search"><span aria-hidden="true">🔍</span><input id="srxJq" placeholder="सामान स्कैन करें · या रैक 7 / खाना 7-4 / नाम" value="${H(V.jq)}" autocomplete="off" enterkeyhint="go" aria-label="रैक, खाना या सामान"></div><div id="rxJh" class="rx-hits">${jHitsHTML()}</div>`;
+  const rackChips=r=>{const x=Rl.find(v=>v.r===+r);if(!x)return "";const M={};act().forEach(it=>SRX.locs(it).forEach(l=>{if(l.k)M[l.k]=(M[l.k]||0)+1}));
+    return `<div class="jk-row">${[...Array(x.n)].map((_,i)=>{const c=x.r+"-"+(i+1);if(can(c)!==c)return "";return `<button type="button" class="jk${V.jk===c?" on":""}${jChecked(c)?" ok":""}" data-jk="${c}"><b>${H(c)}</b><small>${M[c]||0} सामान${jChecked(c)?" ✓":""}</small></button>`}).join("")}</div>`};
+  if(!V.jk&&!V.jr){return `${V.pend?`<div class="rx-pre">📍 <b>${H(NM(item(V.pend)||{name:""}))}</b> — किस खाने में है? नीचे रैक/खाना चुनें या खाने का स्टिकर स्कैन करें <button type="button" class="lnk" data-jpend0>✕</button></div>`:""}
+    <div class="rx-hero${cam?" rx-cam":""}" ${cam?"":'data-rxcam role="button" tabindex="0"'}><div class="rx-bcode" aria-hidden="true"><span></span></div><div class="rx-ht"><b>${cam?"कैमरा चालू — किसी भी सामान का बारकोड दिखाएँ":"किसी भी सामान का बारकोड स्कैन करें"}</b><span>उसका रैक और खाना अपने-आप खुलेगा, वहाँ का सारा सामान फोटो के साथ</span></div></div>
+    ${search}<h4 class="rx-h">🗄️ या रैक चुनें <small>${JLOG.length?"आज "+JLOG.length+" खाने जाँचे":""}</small></h4>
+    <div class="jr-grid">${Rl.map(x=>{let done=0;for(let k=1;k<=x.n;k++)if(jChecked(x.r+"-"+k))done++;return `<button type="button" class="jr" data-jr="${x.r}"><span class="rx-rn">${x.r}</span><b>${H(x.nm||"रैक "+x.r)}</b><small>${x.n} खाने${done?` · ✓ ${done}`:""}</small></button>`}).join("")||'<p class="rx-none">रैक का नक्शा अभी नहीं बना</p>'}</div>${jLogHTML()}`}
+  if(!V.jk)return `${search}<div class="rx-rkh"><button type="button" class="rx-mini" data-jr="0">‹ सब रैक</button><b>रैक ${V.jr}</b></div><p class="rx-lead">खाना चुनें — या उस खाने का कोई भी सामान स्कैन करें</p>${rackChips(V.jr)}${jLogHTML()}`;
+  const R=jRows(V.jk);
+  return `${search}<div class="rx-rkh"><button type="button" class="rx-mini" data-jr="${rkN(V.jk)||0}">‹ रैक ${rkN(V.jk)||""}</button><b>📍 ${H(V.jk)}</b><small>${H(info(V.jk))}</small></div>
+  ${rkN(V.jk)?rackChips(rkN(V.jk)):""}
+  <p class="rx-lead">📷 यहाँ का हर सामान स्कैन करें (हर स्कैन = +1) या गिनती लिखें। नया सामान स्कैन = इसी खाने में जुड़ेगा। जो यहाँ नहीं है उस पर ✕।</p>
+  <div class="jl">${R.length?R.map(r=>{const id=H(r.it.id),df=r.cnt!=null&&r.app!=null&&Math.abs(r.cnt-r.app)>1e-9;return `<div class="jrow${r.gone?" gone":""}${r.isNew?" nw":""}${df?" df":""}${r.it.id===V.jlast?" last":""}" data-jrow="${id}">
+    ${tileHTML(r.it)}<div class="jm"><b>${H(NM(r.it))}</b><small>${r.it.code?"#"+H(r.it.code)+" · ":""}${r.isNew?"➕ नया इस खाने में":"ऐप में: <strong>"+(r.app==null?"?":H(Qn(r.app,r.it)))+"</strong>"}${df?` · फ़र्क ${r.cnt-r.app>0?"+":""}${Math.round((r.cnt-r.app)*1000)/1000}`:""}</small>
+    ${r.gone?`<div class="jgone">✕ यहाँ नहीं मिला <button type="button" class="lnk" data-jback="${id}">↩ वापस</button></div>`:`<div class="jcnt"><button type="button" data-jn="${id}" data-d="-1" aria-label="एक कम">−</button><input inputmode="decimal" data-jcn="${id}" value="${r.cnt==null?"":H(r.cnt)}" placeholder="गिनें" aria-label="${H(NM(r.it))} कितने"><button type="button" data-jn="${id}" data-d="1" aria-label="एक और">+</button>${r.app!=null&&r.cnt==null?`<button type="button" class="jsame" data-jsame="${id}">= ${H(r.app)}</button>`:""}</div>`}</div>
+    ${r.gone?"":`<button type="button" class="rx-x jx" data-jgone="${id}" aria-label="यहाँ नहीं है">✕</button>`}</div>`}).join(""):`<p class="rx-none">✨ इस खाने में ऐप के हिसाब से कुछ नहीं — सामान स्कैन करें, यहीं जुड़ जाएगा</p>`}</div>
+  <div class="jfoot" id="rxJf">${jFootHTML()}</div>${jLogHTML()}`}
+function jLogHTML(){const L=JLOG.slice(0,8);if(!L.length)return "";return `<h4 class="rx-h">🕘 आज की जाँच</h4><div class="rx-card rx-log">${L.map(e=>{const df=(e.rows||[]).filter(r=>r.st!=="ok").length;return `<div class="rx-li"><span><b>📍 ${H(e.k)}</b><small>${(e.rows||[]).length} सामान${df?" · "+df+" में फ़र्क/बदलाव":" · ✓ सब मिला"} · ${H(e.byName||"")} · ${new Date(e.ts).toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})}</small></span></div>`}).join("")}</div>`}
+async function jDone(){const k=V.jk,R=jRows(k).filter(r=>r.cnt!=null||r.gone);if(!R.length)return;
+  const rows=R.map(r=>({id:r.it.id,name:r.it.name,app:r.app,cnt:r.gone?0:r.cnt,st:r.gone?"gone":r.isNew?"new":r.app!=null&&Math.abs(r.cnt-r.app)>1e-9?"diff":"ok"}));
+  const e={ts:Date.now(),k,by:S.uid||"",byName:who(),rows};
+  for(const r of rows.filter(x=>x.st==="new"))try{await SRX.addAt(r.id,k,r.cnt)}catch(x){}
+  if(!S.demo&&S.db){try{await S.db.doc("days/"+today()+"/meta/rkchk").set({log:firebase.firestore.FieldValue.arrayUnion(e),ts:e.ts},{merge:true})}catch(x){toast("सेव नहीं हुआ — इंटरनेट देखें");return}}
+  JLOG.unshift(e);delete JD[k];jSave();try{if(navigator.vibrate)navigator.vibrate([30,40,60])}catch(x){}try{beep(true)}catch(x){}
+  const df=rows.filter(r=>r.st!=="ok").length;toast(`✓ ${k} की जाँच विक्रम जी को गई — ${rows.length} सामान${df?", "+df+" में फ़र्क":", सब मिला"}`);
+  /* अगला खाना अपने-आप */const x=RL().find(v=>v.r===rkN(k));const nk=x?rkN(k)+"-"+(+String(k).split("-")[1]+1):"";V.jk=x&&+String(k).split("-")[1]<x.n?nk:"";V.jlast="";draw(1)}
+async function jchClick(e,g){let b;
+  if((b=g("[data-jr]"))){V.jr=+b.dataset.jr||0;V.jk="";draw(1);return true}
+  if((b=g("[data-jk]"))){if(V.pend){const it=item(V.pend);V.pend="";V.jk=b.dataset.jk;V.jr=rkN(V.jk);if(it){jScanItem(it);return true}}V.jk=b.dataset.jk;V.jr=rkN(V.jk);V.jlast="";draw(1);return true}
+  if(g("[data-jpend0]")){V.pend="";draw();return true}
+  if((b=g("[data-jpick]"))){const it=item(b.dataset.jpick);if(it)jScanItem(it);return true}
+  if((b=g("[data-jn]"))){const id=b.dataset.jn,d=jOf(V.jk);jSet(id,Math.max(0,(+d.c[id]||0)+(+b.dataset.d)));V.jlast=id;draw();return true}
+  if((b=g("[data-jsame]"))){const r=jRows(V.jk).find(x=>x.it.id===b.dataset.jsame);if(r)jSet(r.it.id,r.app);draw();return true}
+  if((b=g("[data-jgone]"))){const d=jOf(V.jk),id=b.dataset.jgone;if(d.a.includes(id)&&!SRX.at(V.jk).some(i=>i.id===id)){d.a=d.a.filter(x=>x!==id);delete d.c[id]}else{if(!d.g.includes(id))d.g.push(id);delete d.c[id]}jSave();draw();return true}
+  if((b=g("[data-jback]"))){const d=jOf(V.jk);d.g=d.g.filter(x=>x!==b.dataset.jback);jSave();draw();return true}
+  if(g("[data-jdone]")){await jDone();return true}
+  return false}
+/* 📈 मालिक की रिपोर्ट: पहले (ऐप) बनाम गिना */
+SRX.chkCount=()=>{if(!JT&&!S.demo)SRX.jLoad().then(()=>{try{if(S.tab==="report"&&JLOG.length&&typeof renderReport==="function")renderReport()}catch(e){}});return JLOG.length?JLOG.length+" खाने":""};
+SRX.chkRepHTML=function(){const L=JLOG;if(!L.length)return `<div class="card2"><h3>📍 रैक जाँच</h3><p class="note">आज अभी कोई जाँच नहीं हुई — औज़ार → 📍 रैक जाँच में साथी स्कैन करके गिनते हैं।</p></div>`;
+  return `<div class="card2"><h3>📍 रैक जाँच — विक्रम जी, पहले ऐप में यह था, अब गिनती में यह है</h3>${L.map(e=>{const R=(e.rows||[]),bad=R.filter(r=>r.st!=="ok"),ap=JAP[e.ts];
+    return `<div class="jrep"><div class="jrh"><b>📍 ${H(e.k)}</b><span>${H(e.byName||"")} · ${new Date(e.ts).toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})} · ${R.length} सामान</span>${bad.length?"":"<em>✓ सब मिला</em>"}</div>
+    ${bad.map(r=>{const it=item(r.id);const u=it?Qn(r.cnt,it):r.cnt;return `<div class="jrr ${r.st}">${it?tileHTML(it):""}<span><b>${H(it?NM(it):r.name)}</b><small>${r.st==="new"?"➕ नया इस खाने में मिला · "+H(u):r.st==="gone"?"✕ यहाँ नहीं मिला (ऐप में "+H(r.app==null?"?":r.app)+")":"पहले "+H(r.app)+" → अब "+H(r.cnt)+" ("+(r.cnt-r.app>0?"+":"")+Math.round((r.cnt-r.app)*1000)/1000+")"}</small></span></div>`}).join("")}
+    ${S.isOwner&&bad.some(r=>r.st==="diff")?(ap?`<p class="note">✓ स्टॉक में लग चुका</p>`:`<button type="button" class="big ghost" data-japply="${e.ts}">✓ गिनती सही है — स्टॉक में लगाएँ</button>`):""}</div>`}).join("")}</div>`};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-japply]");if(!b||!S.isOwner)return;const ts=+b.dataset.japply,en=JLOG.find(x=>x.ts===ts);if(!en)return;b.disabled=true;
+  const pairs=(en.rows||[]).filter(r=>r.st==="diff"&&r.app!=null).map(r=>[r.id,Math.round((r.cnt-r.app)*1000)/1000]).filter(p=>p[1]);
+  try{if(typeof adjStock==="function"&&pairs.length)await adjStock(pairs,"रैक जाँच "+en.k);if(!S.demo&&S.db)await S.db.doc("days/"+today()+"/meta/rkchk").set({ap:{[ts]:Date.now()}},{merge:true});JAP[ts]=Date.now();toast("✓ "+en.k+" की गिनती स्टॉक में लगी");if(typeof renderReport==="function")renderReport()}catch(x){b.disabled=false;toast("नहीं लगा — इंटरनेट देखें")}});
 function fit(){const b=$("#srxSheet .rx-bar");if(b)document.documentElement.style.setProperty("--rxh",Math.round(b.getBoundingClientRect().height)+"px")}
 function draw(top){if(!V.open)return;let s=$("#srxSheet");
   if(!s){s=document.createElement("div");s.id="srxSheet";s.setAttribute("role","dialog");s.setAttribute("aria-label","रैक बदलें");s.innerHTML=`<div class="rx-bar"></div><div class="rx-main" id="rxMain"></div>`;document.body.appendChild(s);bind(s)}
   document.documentElement.classList.add("srxon");
-  s.querySelector(".rx-bar").innerHTML=barHTML();const m=$("#rxMain");m.innerHTML=V.tab==="idea"?ideaHTML():V.tab==="rack"?rackHTML():moveHTML();
+  s.querySelector(".rx-bar").innerHTML=barHTML();const m=$("#rxMain");m.innerHTML=V.tab==="jch"?jchHTML():V.tab==="idea"?ideaHTML():V.tab==="rack"?rackHTML():moveHTML();
   if(top)m.scrollTop=0;fit()}
 SRX.draw=draw;
 function live(){/* कितने / कहाँ लिखते समय सिर्फ़ बटन, रास्ता और खाने की जानकारी ताज़ा (की-बोर्ड न हटे, टैप न छूटे) */
@@ -246,16 +326,20 @@ function focusQ(){setTimeout(()=>{const q=$("#srxQ");if(q&&!camOnNow())q.focus()
 function bind(s){
   s.addEventListener("input",e=>{const t=e.target;
     if(t.id==="srxQ"){V.q=t.value;V.kh="";const h=$("#rxHits");if(h)h.innerHTML=hitsHTML()}
+    else if(t.id==="srxJq"){V.jq=t.value;const h=$("#rxJh");if(h)h.innerHTML=jHitsHTML()}
+    else if(t.dataset&&t.dataset.jcn!=null){jSet(t.dataset.jcn,t.value===""?null:+String(t.value).replace(",","."),true)}
     else if(t.id==="srxN"){V.n=t.value;live()}
     else if(t.id==="srxTo"){V.to=can(t.value);live()}});
   s.addEventListener("change",e=>{if(e.target.id==="srxMk")V.mk=e.target.checked});
   s.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const t=e.target;
+    if(t.id==="srxJq"){e.preventDefault();jGo(t.value.trim());return}
     if(t.id==="srxQ"){e.preventDefault();const c=t.value.trim();if(!c)return;if(/^R?\d{1,2}-\d{1,2}$/i.test(c)){V.q="";SRX.scan(/^R/i.test(c)?c:"R"+c);return}
       const L=hits(c),bc=typeof findByCode==="function"?findByCode(c):null;if(bc||L.length===1){V.q="";pick((bc||L[0]).id,V.kh?{from:V.kh}:null);draw(1)}}
     else if(t.id==="srxTo"){e.preventDefault();V.to=can(t.value);t.blur();draw()}
     else if(t.id==="srxN"){e.preventDefault();t.blur();const x=$("#srxTo");if(x&&!V.to)x.focus()}});
   s.addEventListener("click",async e=>{const g=x=>e.target.closest(x);let b;
-    if(g("[data-rxback]")){if(V.tab==="move"&&V.id){V.id="";V.q="";draw(1)}else if(V.tab==="rack"&&V.rk){V.rk=0;V.rkh="";draw(1)}else SRX.close();return}
+    if(V.tab==="jch"&&await jchClick(e,g))return;
+    if(g("[data-rxback]")){if(V.tab==="jch"&&(V.jk||V.jr)){if(V.jk){V.jk="";}else V.jr=0;draw(1);return}if(V.tab==="move"&&V.id){V.id="";V.q="";draw(1)}else if(V.tab==="rack"&&V.rk){V.rk=0;V.rkh="";draw(1)}else SRX.close();return}
     if((b=g("[data-rxtab]"))){V.tab=b.dataset.rxtab;V.more=0;draw(1);return}
     if(g("[data-rxcam]")){try{if(camOnNow()){if(typeof camOff==="function")await camOff(true)}else if(typeof camOn==="function")await camOn()}catch(x){}draw();return}
     if((b=g("[data-rxpick]"))){pick(b.dataset.rxpick,b.dataset.f?{from:b.dataset.f}:V.kh?{from:V.kh}:null);V.tab="move";V.q="";draw(1);return}
@@ -283,7 +367,7 @@ function bind(s){
 try{new MutationObserver(()=>{if(!V.open)return;const c=camOnNow();if(c!==V._cam){V._cam=c;const a=document.activeElement;if(!(a&&/^srx/.test(a.id||"")))draw();else fit()}}).observe(document.documentElement,{attributes:true,attributeFilter:["class"]})}catch(e){}
 
 /* स्कैन (गन/कैमरा) — स्क्रीन खुली हो तभी: खाने का स्टिकर = "कहाँ" (सामान न चुना हो तो उस खाने का सामान), सामान = चुनो */
-SRX.scan=function(code){if(!SRX.isOpen())return false;const c=String(code||"").trim().toUpperCase(),m=/^R(\d{1,2}-\d{1,2})$/.exec(c);
+SRX.scan=function(code){if(!SRX.isOpen())return false;if(V.tab==="jch")return jScan(code);const c=String(code||"").trim().toUpperCase(),m=/^R(\d{1,2}-\d{1,2})$/.exec(c);
   if(m){const k=can(m[1]);beep(true);if(typeof camFlash==="function")camFlash(true);
     if(V.tab==="move"&&V.id){if(k===V.from){toast("यह तो वही खाना है जहाँ से उठा रहे हैं — नया खाना स्कैन करें");return true}V.to=k}
     else{V.tab="move";V.q="";V.done=null;const L=SRX.at(k);if(L.length===1)pick(L[0].id,{from:k});else V.kh=k}
@@ -296,6 +380,20 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-rkxopen]")){e.s
 
 const css=document.createElement("style");css.textContent=`
 html.srxon header{visibility:hidden}
+.jr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.jr{display:grid;grid-template-columns:auto 1fr;gap:0 8px;text-align:left;align-items:center;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);border-radius:14px;padding:9px}
+.jr .rx-rn{grid-row:1/3}.jr b{font-size:14px}.jr small{font-size:12px;color:var(--muted)}
+.jk-row{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.jk{flex:none;display:grid;justify-items:center;min-width:64px;border:1.5px solid var(--line);background:var(--surface,#fff);color:var(--ink);border-radius:12px;padding:6px 8px}
+.jk b{font:900 15px ui-monospace,monospace}.jk small{font-size:11px;color:var(--muted)}.jk.on{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border-color:#ea580c}.jk.on small{color:#fff}.jk.ok:not(.on){border-color:#14b8a6;background:#f0fdfa}
+.jl{display:grid;gap:7px}.jrow{display:grid;grid-template-columns:64px 1fr 34px;gap:9px;align-items:center;background:var(--surface,#fff);border:1.5px solid var(--line);border-radius:14px;padding:7px}
+.jrow .tile{width:64px;border-radius:12px;aspect-ratio:1/1!important}.jrow.last{border-color:#f97316;box-shadow:0 0 0 3px #ffedd5}.jrow.df{border-color:#f59e0b}.jrow.nw{border-color:#2563eb;background:#eff6ff}.jrow.gone{opacity:.55}
+.jrow.hl{animation:ctrhl 1.4s ease}.jm{display:grid;gap:4px;min-width:0}.jm b{font-size:14.5px;line-height:1.2}.jm small{font-size:12px;color:var(--muted)}.jm small strong{color:var(--ink)}
+.jcnt{display:flex;align-items:center;gap:5px}.jcnt button{border:0;background:#eef2ff;color:#1e3a8a;width:40px;height:40px;border-radius:11px;font-size:20px;font-weight:900}
+.jcnt input{width:70px;height:40px;border:1.5px solid var(--line);border-radius:11px;text-align:center;font-size:17px;font-weight:800;background:var(--surface,#fff);color:var(--ink)}
+.jcnt .jsame{width:auto;padding:0 9px;font-size:13px;background:#f0fdfa;color:#0f766e}.jgone{font-size:13px;font-weight:800;color:#b91c1c}
+.jfoot{position:sticky;bottom:0;margin:10px -2px 0;padding:10px;background:var(--bg,#f2f2f7);display:grid;gap:6px;box-shadow:0 -8px 16px -10px rgba(0,0,0,.25)}
+.jf-s{font-size:13.5px;text-align:center}.jf-s em{font-style:normal;color:#b45309;font-weight:800}
+.jrep{border-top:1px dashed var(--line);padding:8px 0}.jrh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.jrh span{font-size:12.5px;color:var(--muted)}.jrh em{font-style:normal;color:#0f766e;font-weight:800;margin-left:auto}
+.jrr{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:center;margin-top:5px}.jrr .tile{width:40px;border-radius:9px}.jrr span{display:grid}.jrr small{font-size:12.5px}.jrr.diff small{color:#b45309;font-weight:700}.jrr.new small{color:#1d4ed8;font-weight:700}.jrr.gone small{color:#b91c1c;font-weight:700}
 html.srxon.camon #camwin{top:var(--rxh,104px)!important;z-index:61}
 html.srxon .cartbar{display:none!important}
 html.srxon .toast{z-index:80;bottom:calc(110px + env(safe-area-inset-bottom,0px))}
@@ -306,7 +404,7 @@ html.srxon .toast{z-index:80;bottom:calc(110px + env(safe-area-inset-bottom,0px)
 .rx-ttl{flex:1;min-width:0}.rx-ttl b{display:block;font-size:18px;letter-spacing:-.01em}.rx-ttl span{display:block;font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rx-camb{border:0;border-radius:14px;background:var(--grad,linear-gradient(135deg,#ff9a4d,#e04a00));color:#fff;font-size:20px;padding:5px 12px;display:grid;justify-items:center;line-height:1.1;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .rx-camb small{font-size:10.5px;font-weight:800}.rx-camb.on{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
-.rx-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px;background:rgba(255,255,255,.1);border-radius:14px;padding:4px}
+.rx-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;background:rgba(255,255,255,.1);border-radius:14px;padding:4px}
 .rx-seg button{border:0;background:transparent;color:#fff;opacity:.75;border-radius:11px;padding:8px 4px;font-weight:800;font-size:14px;white-space:nowrap}
 .rx-seg button i{font-style:normal}.rx-seg button[aria-selected="true"]{opacity:1;background:#fff;color:#13264a;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 #srxSheet .rx-main{position:fixed;left:0;right:0;bottom:0;top:var(--rxh,104px);z-index:60;background:var(--bg,#f2f2f7);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px calc(24px + env(safe-area-inset-bottom,0px))}

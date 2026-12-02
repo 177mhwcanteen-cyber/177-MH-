@@ -35,11 +35,14 @@ service cloud.firestore {
       // कर्मचारी किसी भी सामान का बिक्री भाव बदल सकते हैं — किसने, कब, पुराना भाव सब दर्ज, मालिक की रिपोर्ट में
       allow update: if isOwner() || (active() && onlyKeys(['sale', 'rateTs', 'rateBy', 'rateByName', 'ratePrev']) && request.resource.data.rateBy == request.auth.uid)
         // 177 MH: रैक-वार गिनती में कर्मचारी सिर्फ़ रैक लिख सकते हैं
-        || (active() && onlyKeys(['rack']));
+        || (active() && onlyKeys(['rack']))
+        // 🛠️ 02-12 सुधार: साथी MRP/खरीद भाव/हिंदी नाम/रैक/फोटो ठीक कर सकें — हर बदलाव पर अपना नाम (fixBy = खुद), मालिक की रिपोर्ट में
+        || (active() && onlyKeys(['mrp', 'cost', 'hi', 'rack', 'photo', 'photoBad', 'photoOk', 'photoSrc', 'fixTs', 'fixBy', 'fixByName']) && request.resource.data.fixBy == request.auth.uid);
       allow delete: if isOwner();
     }
     match /settings/{id} { allow read: if active(); allow write: if isOwner(); }
-    match /photos/{id}   { allow read: if active(); allow write: if isOwner(); }
+    // 🛠️ 02-12: साथी भी फोटो लगा/बदल सकें (≤20 KB, ऐप छोटा करता है); मिटाना सिर्फ़ मालिक
+    match /photos/{id}   { allow read: if active(); allow create, update: if active() && request.resource.data.d is string && request.resource.data.d.size() < 60000; allow delete: if isOwner(); }
     match /priceLog/{id} { allow read: if isOwner(); allow create: if isOwner() || (active() && request.resource.data.by == request.auth.uid); }
 
     match /days/{date}/bills/{no} {

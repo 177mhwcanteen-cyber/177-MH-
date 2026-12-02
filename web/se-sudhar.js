@@ -1,0 +1,160 @@
+/* 🛠️ SUD — सुधार (177 MH, 02-12-2026, विक्रम जी) · पूरा नियम: docs/सुधार-और-रैक-जाँच-प्रॉम्प्ट-02-12.txt
+   "औज़ार में सुधार — जहाँ-जहाँ कमी है (MRP नहीं, बिक्री भाव नहीं, खरीद भाव नहीं, फोटो नहीं/धुंधली, रैक नहीं, बारकोड नहीं…) फ़िल्टर से छँटे;
+    साथी जब फ्री हो वहीं ठीक करे → उसी पल ऐप + ऑनलाइन में लगे, सूची से हटे, विक्रम जी की रिपोर्ट में 'यह सुधार हुआ'।"
+   • सीधे items/<id> में (मालिक हमेशा; साथी नए नियम चिपकने के बाद) — नियम न हो तो days/<d>/meta/fixq में कतार, मालिक का फोन अपने-आप लगाता है।
+   • हर सुधार days/<d>/meta/fixlog.log (arrayUnion) → रिपोर्ट "🛠️ आज के सुधार" + Claude का दिन-पैक।
+   • फोटो: SPH.compress (≤20 KB) → मालिक photos/<id>; साथी: नियम हो तो वहीं, वरना meta/fixph_<id> → मालिक का फोन लगाता है। */
+(function(){
+"use strict";
+if(window.SUD)return;
+const SUD=window.SUD={f:"all",q:"",open:false,log:[],logT:0};
+const H=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite(n)?n:0};
+const who=()=>typeof biller==="function"?biller():"",NM=it=>SE&&SE.capNm?SE.capNm(it.short||it.name):(it.short||it.name);
+const mc=it=>typeof mcat==="function"?mcat(it):it.cat;
+const tob=it=>typeof isTob==="function"&&isTob(it);
+const base=()=>(S.items||[]).filter(i=>i.active!==false&&!i.virtual&&!i.sx&&i.id!=="xyz");
+const packed=it=>(it.unit==="pc"||it.unit==="pk")&&!["fast","mithai","mela","sabzi"].includes(mc(it));
+const cost=it=>{try{return window.SF&&SF.costOf?num(SF.costOf(it)):num(it.cost)}catch(e){return num(it.cost)}};
+/* ---------- कमियों के फ़िल्टर (नया फ़िल्टर = एक पंक्ति) ---------- */
+SUD.FL=[
+ {k:"sale",t:"💰 बिक्री भाव नहीं",fx:"num",f:"sale",test:it=>!(num(it.sale)>0)},
+ {k:"mrp",t:"🏷️ MRP नहीं",fx:"num",f:"mrp",test:it=>packed(it)&&!(num(it.mrp)>0)},
+ {k:"cost",t:"🛒 खरीद भाव नहीं",fx:"num",f:"cost",test:it=>!(cost(it)>0)},
+ {k:"photo",t:"📸 फोटो नहीं",fx:"photo",test:it=>!it.photo&&!tob(it)},
+ {k:"blur",t:"🌫️ धुंधली / खराब फोटो",fx:"photo",test:it=>!!(window.SPH&&SPH.isBad&&SPH.isBad(it))},
+ {k:"rack",t:"📍 रैक नहीं",fx:"rack",f:"rack",test:it=>!String(it.rack||"").trim()&&!["fast","mela"].includes(mc(it))},
+ {k:"bc",t:"🔖 बारकोड नहीं (लेबल छापें)",fx:"label",test:it=>!!(window.SBC&&SBC.need&&SBC.need(it))},
+ {k:"hi",t:"✍️ हिंदी नाम नहीं",fx:"text",f:"hi",test:it=>!String(it.hi||"").trim()&&!tob(it)},
+ {k:"overmrp",t:"⚠ भाव MRP से ज़्यादा",fx:"num",f:"sale",test:it=>num(it.mrp)>0&&num(it.sale)>num(it.mrp)},
+ {k:"loss",t:"📉 बिक्री भाव खरीद से कम",fx:"num",f:"sale",own:1,test:it=>num(it.sale)>0&&cost(it)>0&&num(it.sale)<cost(it)},
+ {k:"pend",t:"⏳ मंज़ूरी बाकी (साथी ने जोड़ा)",fx:"ok",own:1,test:it=>!!it.pending}
+];
+const vis=()=>SUD.FL.filter(x=>!x.own||S.isOwner);
+SUD.list=k=>{const F=SUD.FL.find(x=>x.k===k);return F?base().filter(F.test):[]};
+SUD.counts=()=>{const o={};vis().forEach(F=>o[F.k]=base().filter(F.test).length);return o};
+/* चिप पर गिनती — हर बिलिंग-रेंडर पर नहीं, 45 से. में एक बार (खरीद-भाव जाँच भारी है) */
+SUD.total=()=>{const k=(S.items||[]).length;if(SUD._tc&&SUD._tc.k===k&&Date.now()-SUD._tc.t<45000)return SUD._tc.n;const c=SUD.counts(),n=Object.values(c).reduce((a,b)=>a+b,0);SUD._tc={k,t:Date.now(),n};return n};
+SUD.chipHTML=()=>`<button class="chip toolchip sudchip" data-sudopen>🛠️ सुधार${(()=>{try{const n=SUD.total();return n?` <i>${n>999?"999+":n}</i>`:""}catch(e){return ""}})()}</button>`;
+
+/* ---------- लगाना: सीधे items में, नहीं तो कतार ---------- */
+const META=n=>"days/"+today()+"/meta/"+n;
+const AU=v=>firebase.firestore.FieldValue.arrayUnion(v);
+SUD.logFix=function(e){e={ts:Date.now(),by:S.uid||"",byName:who(),...e};SUD.log.unshift(e);
+  if(!S.demo&&S.db)S.db.doc(META("fixlog")).set({log:AU(e),ts:e.ts},{merge:true}).catch(()=>{});return e};
+SUD.apply=async function(it,patch,lbl){if(!it)return false;const id=it.id,old={};Object.keys(patch).forEach(k=>old[k]=it[k]);
+  let how="ok";
+  if(!S.demo&&S.db){const meta={fixTs:Date.now(),fixBy:S.uid||"",fixByName:who()};
+    try{if(!S.isOwner&&Object.keys(patch).length===1&&"sale"in patch){await S.db.doc("items/"+id).update({sale:patch.sale,rateTs:Date.now(),rateBy:S.uid||"",rateByName:who(),ratePrev:num(old.sale)})}
+      else if(!S.isOwner&&Object.keys(patch).length===1&&"rack"in patch){await S.db.doc("items/"+id).update({rack:patch.rack})}
+      else await S.db.doc("items/"+id).update({...patch,...(S.isOwner?{}:meta)})}
+    catch(err){if(S.isOwner){toast("सेव नहीं हुआ — इंटरनेट देखें");return false}
+      /* साथी — नियम अभी नहीं चिपके: कतार में, मालिक का फोन लगाएगा */
+      try{await S.db.doc(META("fixq")).set({log:AU({id,patch,ts:Date.now(),by:S.uid||"",byName:who()})},{merge:true});how="q"}catch(e2){toast("सेव नहीं हुआ — इंटरनेट देखें");return false}}
+    if("sale"in patch&&typeof logPrice==="function"&&num(old.sale)!==num(patch.sale))try{logPrice(id,"sale",num(old.sale),num(patch.sale))}catch(e){}
+    if("cost"in patch&&typeof logPrice==="function"&&S.isOwner&&num(old.cost)!==num(patch.cost))try{logPrice(id,"cost",num(old.cost),num(patch.cost))}catch(e){}}
+  Object.assign(it,patch);/* ऐप में उसी पल */
+  Object.keys(patch).filter(k=>!/^photo(Bad|Ok|Src)$/.test(k)).forEach(k=>SUD.logFix({id,name:it.name,k:lbl||k,from:k==="photo"?"":old[k]??"",to:k==="photo"?"📸 नई फोटो":patch[k],q:how==="q"?1:0}));
+  return how};
+SUD.photo=async function(it,blob){if(!it||!blob||!window.SPH)return false;let url;try{url=await SPH.compress(blob)}catch(e){toast("फोटो नहीं बनी");return false}
+  SE.photos[it.id]=url;const was=it.photo?"replace":"new";
+  try{const q=JSON.parse(localStorage.getItem("sph_q")||"{}");delete q[it.id];localStorage.setItem("sph_q",JSON.stringify(q))}catch(e){}
+  if(S.demo||!S.db){Object.assign(it,{photo:"fs"+Date.now(),photoBad:0,photoOk:0});SUD.logFix({id:it.id,name:it.name,k:"photo",to:was==="new"?"📸 नई फोटो":"📸 फोटो बदली"});return true}
+  const tag="fs"+Date.now(),kb=Math.round(url.length*.75/1024);
+  try{await S.db.doc("photos/"+it.id).set({d:url,ts:Date.now(),kb});await SUD.apply(it,{photo:tag,photoBad:0,photoOk:0,photoSrc:"shop"},"photo");return true}
+  catch(e){/* साथी: नियम नहीं — फोटो कतार */
+    try{await S.db.doc(META("fixph_"+it.id)).set({d:url,id:it.id,ts:Date.now(),by:S.uid||"",byName:who(),kb});Object.assign(it,{photo:tag,photoBad:0});
+      SUD.logFix({id:it.id,name:it.name,k:"photo",to:was==="new"?"📸 नई फोटो":"📸 फोटो बदली",q:1});return true}catch(e2){toast("फोटो सेव नहीं हुई — इंटरनेट देखें");return false}}};
+/* मालिक का फोन: साथियों की कतार (कल + आज) items/photos में लगाओ */
+SUD.applyQueue=async function(){if(!S.isOwner||S.demo||!S.db)return 0;let n=0;const ds=[today(),(()=>{const x=new Date();x.setDate(x.getDate()-1);return today(x)})()];
+  for(const d of ds){try{const g=await S.db.doc("days/"+d+"/meta/fixq").get();const D=g.exists?g.data():{},done=D.done||{};
+      for(const e of (D.log||[])){const k=e.ts+"_"+e.id;if(done[k])continue;const it=item(e.id);if(it){try{await S.db.doc("items/"+e.id).update({...e.patch,fixTs:e.ts,fixBy:e.by||"",fixByName:e.byName||""});n++}catch(x){continue}}
+        await S.db.doc("days/"+d+"/meta/fixq").set({done:{[k]:Date.now()}},{merge:true})}}catch(e){}
+    try{const q=await S.db.collection("days/"+d+"/meta").get();for(const doc of q.docs){if(!/^fixph_/.test(doc.id))continue;const x=doc.data();if(x.applied||!x.d||!item(x.id))continue;
+        await S.db.doc("photos/"+x.id).set({d:x.d,ts:x.ts,kb:x.kb||0});await S.db.doc("items/"+x.id).update({photo:"fs"+x.ts,photoBad:0,photoOk:0,photoSrc:"shop"});SE.photos[x.id]=x.d;
+        await doc.ref.set({applied:Date.now()},{merge:true});n++}}catch(e){}}
+  if(n&&typeof toast==="function")toast("🛠️ साथियों के "+n+" सुधार ऐप में लग गए");return n};
+SUD.loadLog=async function(d){d=d||S.billsDate||today();if(S.demo||!S.db)return SUD.log;if(Date.now()-SUD.logT<60000&&SUD._ld===d)return SUD.log;
+  try{const g=await S.db.doc("days/"+d+"/meta/fixlog").get();SUD.log=((g.exists&&g.data().log)||[]).slice().sort((a,b)=>b.ts-a.ts);SUD.logT=Date.now();SUD._ld=d}catch(e){}return SUD.log};
+
+/* ---------- 🛠️ सुधार की स्क्रीन ---------- */
+const fixUI=(F,it)=>{const id=H(it.id);
+  if(F.fx==="num")return `<div class="sd-fx"><span>₹</span><input class="inp" data-sdin="${id}" inputmode="decimal" placeholder="${F.k==="mrp"?"MRP":F.k==="cost"?"खरीद":"भाव"}" value="${F.k==="overmrp"||F.k==="loss"?H(it.sale):""}" aria-label="${H(F.t)}"><button type="button" data-sdok="${id}">✓</button></div>`;
+  if(F.fx==="text"||F.fx==="rack")return `<div class="sd-fx"><input class="inp" data-sdin="${id}" placeholder="${F.fx==="rack"?"जैसे 7-4":"हिंदी नाम"}" ${F.fx==="rack"?'autocapitalize="characters"':""} aria-label="${H(F.t)}"><button type="button" data-sdok="${id}">✓</button></div>`;
+  if(F.fx==="photo")return `<div class="sd-fx"><button type="button" class="sd-cam" data-sdph="${id}">📷 ${it.photo?"नई फोटो":"फोटो लगाएँ"}</button>${F.k==="blur"&&S.isOwner?`<button type="button" class="sd-ok2" data-sdpok="${id}">✓ ठीक है</button>`:""}</div>`;
+  if(F.fx==="label"){const inQ=window.SL&&SL.list&&SL.list().some(r=>r.id===it.id);return `<div class="sd-fx"><button type="button" class="sd-cam${inQ?" on":""}" data-sdlbl="${id}">${inQ?"✓ लेबल-सूची में":"🏷️ लेबल में जोड़ें"}</button></div>`}
+  if(F.fx==="ok")return `<div class="sd-fx"><button type="button" class="sd-ok2" data-sdapp="${id}">✓ मंज़ूर</button></div>`;return ""};
+SUD.html=function(){const C=SUD.counts(),F=vis(),cur=F.find(x=>x.k===SUD.f)||null,q=SUD.q.trim().toLowerCase();
+  const fq=it=>!q||((it.name||"")+" "+(it.short||"")+" "+(it.hi||"")+" "+(it.code||"")+" "+(it.rack||"")).toLowerCase().includes(q);
+  let rows="";
+  if(cur){const L=base().filter(cur.test).filter(fq).sort((a,b)=>String(a.rack||"~").localeCompare(String(b.rack||"~"))||String(a.name).localeCompare(String(b.name)));
+    rows=L.slice(0,SUD.more?400:60).map(it=>`<div class="sd-row" data-sdrow="${H(it.id)}">${typeof tileHTML==="function"?tileHTML(it):""}<div class="sd-mid"><b>${H(NM(it))}</b><small>${it.code?"#"+H(it.code)+" · ":""}${it.rack?"📍"+H(it.rack)+" · ":""}${num(it.sale)>0?"₹"+H(it.sale):"भाव नहीं"}${num(it.mrp)>0?" · MRP ₹"+H(it.mrp):""}</small>${fixUI(cur,it)}</div></div>`).join("")
+      +(L.length>60&&!SUD.more?`<button type="button" class="big ghost" data-sdmore>और ${L.length-60} दिखाएँ</button>`:"")
+      +(!L.length?`<div class="sd-done">🎉 इस फ़िल्टर में कोई कमी नहीं बची</div>`:"")}
+  const tot=Object.values(C).reduce((a,b)=>a+b,0);
+  return `<div class="sd-top"><button type="button" class="sd-back" data-sdclose aria-label="बंद">‹</button><div><b>🛠️ सुधार</b><span>${tot?tot+" कमियाँ बाकी — फ्री हों तो एक-एक ठीक करें":"🎉 सब ठीक है"}</span></div><button type="button" class="sd-back" data-sdclose aria-label="बंद करें">✕</button></div>
+  <div class="sd-grid">${F.map(x=>`<button type="button" class="sd-f${SUD.f===x.k?" on":""}${C[x.k]?"":" zero"}" data-sdf="${x.k}" aria-pressed="${SUD.f===x.k}"><span>${H(x.t)}</span><b>${C[x.k]}</b></button>`).join("")}</div>
+  ${cur?`<div class="sd-tools"><input class="inp" id="sdQ" type="search" placeholder="🔍 इस सूची में खोजें (नाम / कोड / रैक)" value="${H(SUD.q)}" autocomplete="off">
+    ${cur.k==="blur"?`<button type="button" class="chip" data-sdscan>🔍 सारी फोटो जाँचें</button>`:""}${cur.k==="bc"?`<button type="button" class="chip" data-sdprint>🖨️ लेबल छापें (${window.SL&&SL.count?SL.count():0})</button>`:""}</div>
+    <div class="sd-list">${rows}</div>`:`<p class="sd-lead">ऊपर कोई कमी चुनें — उसकी सूची नीचे खुलेगी। वहीं भाव/MRP/रैक लिखें, फोटो लगाएँ या लेबल-सूची में डालें। ठीक होते ही सामान सूची से हट जाएगा और विक्रम जी को रिपोर्ट में दिखेगा।</p>`}
+  ${SUD.log.length?`<h4 class="sd-h">✅ आज के सुधार (${SUD.log.length})</h4><div class="sd-log">${SUD.log.slice(0,12).map(e=>`<div><b>${H(e.name||"")}</b><span>${H(lblK(e.k))}: ${e.from!==""&&e.from!=null?H(e.from)+" → ":""}${H(e.to)} · ${H(e.byName||"")}${e.q?" · ⏳ विक्रम जी के फोन पर लगेगा":""}</span></div>`).join("")}</div>`:""}`};
+const lblK=k=>({sale:"भाव",mrp:"MRP",cost:"खरीद भाव",rack:"रैक",hi:"हिंदी नाम",photo:"फोटो",pending:"मंज़ूरी"})[k]||k;
+SUD.render=function(){let s=document.getElementById("sudSheet");if(!SUD.open){if(s)s.remove();return}
+  if(!s){s=document.createElement("div");s.id="sudSheet";s.setAttribute("role","dialog");s.setAttribute("aria-label","सुधार");document.body.appendChild(s)}
+  const y=s.scrollTop,a=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.sdin:null;s.innerHTML=SUD.html();s.scrollTop=y};
+SUD.openSheet=function(k){SUD.open=true;if(k)SUD.f=k;SUD.render();SUD.loadLog(today()).then(()=>{if(SUD.open)SUD.render()})};
+const rowDone=id=>{SUD._tc=null;const r=document.querySelector(`#sudSheet [data-sdrow="${CSS.escape(id)}"]`);if(r){r.classList.add("gone");setTimeout(SUD.render,380)}else SUD.render()};
+async function okRow(id){const it=item(id),F=SUD.FL.find(x=>x.k===SUD.f);if(!it||!F)return;const inp=document.querySelector(`#sudSheet [data-sdin="${CSS.escape(id)}"]`);let v=inp?String(inp.value).trim():"";
+  if(F.fx==="num"){const n=num(v);if(!(n>0)){toast("रकम लिखें");inp&&inp.focus();return}
+    if(F.f==="sale"&&num(it.mrp)>0&&n>num(it.mrp)){toast("भाव MRP (₹"+it.mrp+") से ज़्यादा नहीं");return}
+    if(F.f==="mrp"&&num(it.sale)>0&&n<num(it.sale)&&!confirm("MRP ₹"+n+" बिक्री भाव ₹"+it.sale+" से कम है — फिर भी लगाएँ?"))return;v=n}
+  else if(F.fx==="rack"){v=window.SRK&&SRK.canon?SRK.canon(v):v.toUpperCase();if(!v){toast("खाना लिखें, जैसे 7-4");return}}
+  else if(!v){toast("लिखें");return}
+  const r=await SUD.apply(it,{[F.f]:v});if(r){toast(r==="q"?"✓ लग गया — विक्रम जी के फोन पर पक्का होगा":"✓ ठीक हुआ — ऐप में लग गया");try{if(navigator.vibrate)navigator.vibrate(25)}catch(e){}rowDone(id)}}
+document.addEventListener("click",async e=>{const t=e.target;if(!t||!t.closest)return;let b;
+  if(t.closest("[data-sudopen]")){e.stopPropagation();SUD.openSheet();return}
+  if(!t.closest("#sudSheet"))return;
+  if(t.closest("[data-sdclose]")){SUD.open=false;SUD.render();try{if(S.tab==="bill"&&typeof renderBill==="function")renderBill()}catch(x){}return}
+  if((b=t.closest("[data-sdf]"))){SUD.f=SUD.f===b.dataset.sdf?"all":b.dataset.sdf;SUD.q="";SUD.more=0;SUD.render();return}
+  if(t.closest("[data-sdmore]")){SUD.more=1;SUD.render();return}
+  if((b=t.closest("[data-sdok]"))){okRow(b.dataset.sdok);return}
+  if((b=t.closest("[data-sdph]"))){const it=item(b.dataset.sdph);const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.capture="environment";
+    fi.onchange=async()=>{const f=fi.files&&fi.files[0];if(!f)return;toast("📸 फोटो छोटी करके लग रही है…");if(await SUD.photo(it,f)){toast("✓ फोटो लग गई");rowDone(it.id)}};fi.click();return}
+  if((b=t.closest("[data-sdpok]"))){const it=item(b.dataset.sdpok);if(await SUD.apply(it,{photoOk:1},"photo")){rowDone(it.id)}return}
+  if((b=t.closest("[data-sdapp]"))){const it=item(b.dataset.sdapp);if(await SUD.apply(it,{pending:false},"pending")){rowDone(it.id)}return}
+  if((b=t.closest("[data-sdlbl]"))){const it=item(b.dataset.sdlbl);if(it&&window.SL){SL.add(it.id,SL.defN?SL.defN(it):1);toast("🏷️ "+NM(it)+" लेबल-सूची में");SUD.render()}return}
+  if(t.closest("[data-sdprint]")){SUD.open=false;SUD.render();if(!S.lblMode){const c=document.querySelector("[data-lblmode]");if(c)c.click();else{S.lblMode=true;if(typeof renderBill==="function")renderBill()}}return}
+  if(t.closest("[data-sdscan]")){if(window.SPH&&SPH.scan){toast("🔍 फोटो जाँच रहे हैं…");await SPH.scan();SUD.render()}return}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.sdin){e.preventDefault();okRow(e.target.dataset.sdin)}});
+document.addEventListener("input",e=>{if(e.target.id!=="sdQ")return;SUD.q=e.target.value;clearTimeout(SUD._t);SUD._t=setTimeout(()=>{const p=e.target.selectionStart;SUD.render();const x=document.getElementById("sdQ");if(x){x.focus();try{x.setSelectionRange(p,p)}catch(y){}}},250)});
+
+/* ---------- 📈 मालिक की रिपोर्ट + Claude का दिन-पैक ---------- */
+SUD.repHTML=function(){if(SUD._ld!==(S.billsDate||today())||Date.now()-SUD.logT>60000)SUD.loadLog(S.billsDate).then(()=>{try{if(S.tab==="report"&&typeof renderReport==="function")renderReport()}catch(e){}});
+  const L=SUD.log,C=SUD.counts();
+  return `<div class="card2"><h3>🛠️ आज के सुधार (${L.length})</h3>${L.length?`<div class="sd-log">${L.map(e=>{const ph=e.k==="photo"&&SE.photos&&SE.photos[e.id];return `<div class="sd-lr">${ph?`<img src="${H(ph)}" alt="">`:""}<span><b>${H(e.name||"")}</b><small>${H(lblK(e.k))}: ${e.from!==""&&e.from!=null?H(e.from)+" → ":""}<strong>${H(e.to)}</strong> · ${H(e.byName||"")} · ${new Date(e.ts).toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})}${e.q?" · ⏳ कतार":""}</small></span></div>`}).join("")}</div>`:'<p class="note">आज अभी कोई सुधार नहीं हुआ</p>'}
+  <h4 class="sd-h">बाकी कमियाँ</h4><div class="sd-grid">${vis().map(x=>`<button type="button" class="sd-f${C[x.k]?"":" zero"}" data-sudgo="${x.k}"><span>${H(x.t)}</span><b>${C[x.k]}</b></button>`).join("")}</div></div>`};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sudgo]");if(b){SUD.openSheet(b.dataset.sudgo)}});
+SUD.auditText=function(){try{const C=SUD.counts(),L=SUD.log;return "\n\n### 🛠️ सुधार (ऐप की कमियाँ)\n"+vis().map(x=>"- "+x.t+": "+C[x.k]).join("\n")+(L.length?"\n#### आज के सुधार\n"+L.slice(0,80).map(e=>"- "+new Date(e.ts).toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})+" · "+(e.name||"")+" · "+lblK(e.k)+": "+(e.from!==""&&e.from!=null?e.from+" → ":"")+e.to+" · "+(e.byName||"")).join("\n"):"")}catch(e){return ""}};
+setTimeout(()=>{try{SUD.applyQueue()}catch(e){}},12000);setInterval(()=>{try{SUD.applyQueue()}catch(e){}},10*60000);
+
+const st=document.createElement("style");st.textContent=`
+#sudSheet{position:fixed;inset:0;z-index:60;background:var(--bg,#f3f4f6);overflow:auto;padding:0 10px calc(20px + env(safe-area-inset-bottom,0px));color:var(--ink,#111827)}
+.sd-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0 -10px 8px;padding:10px;background:linear-gradient(135deg,#1e3a8a,#172554);color:#fff}
+.sd-top div{flex:1;display:grid}.sd-top b{font-size:18px}.sd-top span{font-size:12.5px;opacity:.85}
+.sd-back{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:12px;min-width:44px;height:44px;font-size:22px;font-weight:800}
+.sd-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:0 0 10px}
+.sd-f{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;border:1.5px solid #fed7aa;background:#fff7ed;color:#7c2d12;border-radius:12px;padding:9px 10px;min-height:48px;font-weight:700;font-size:13px}
+.sd-f b{background:#ea580c;color:#fff;border-radius:99px;padding:1px 9px;font-size:13px}.sd-f.on{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border-color:#ea580c}.sd-f.on b{background:#fff;color:#c2410c}
+.sd-f.zero{background:#f0fdfa;border-color:#99f6e4;color:#115e59}.sd-f.zero b{background:#14b8a6}
+.sd-tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.sd-tools .inp{flex:1;min-width:180px}
+.sd-list{display:grid;gap:7px}.sd-row{display:grid;grid-template-columns:72px 1fr;gap:9px;align-items:center;background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);border-radius:14px;padding:7px;transition:opacity .35s,transform .35s}
+.sd-row.gone{opacity:0;transform:translateX(40px)}.sd-row .tile{width:72px;border-radius:12px;aspect-ratio:1/1!important}
+.sd-mid{display:grid;gap:3px;min-width:0}.sd-mid b{font-size:14.5px;line-height:1.2}.sd-mid small{font-size:12px;opacity:.75}
+.sd-fx{display:flex;gap:6px;align-items:center}.sd-fx span{font-weight:800}.sd-fx .inp{flex:1;min-height:42px;font-size:16px;padding:6px 10px;min-width:0}
+.sd-fx button{border:0;border-radius:12px;min-height:42px;min-width:48px;font-weight:800;font-size:15px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;padding:0 12px}
+.sd-fx .sd-cam{flex:1;background:#eef2ff;color:#1e3a8a;border:1.5px solid #c7d2fe}.sd-fx .sd-cam.on{background:#ccfbf1;color:#115e59;border-color:#5eead4}.sd-fx .sd-ok2{background:#0f766e}
+.sd-lead{font-size:14px;opacity:.85;background:var(--surface,#fff);border-radius:12px;padding:10px}.sd-done{text-align:center;padding:24px;font-weight:800;color:#0f766e}
+.sd-h{margin:14px 2px 6px;font-size:14px}.sd-log{display:grid;gap:4px}.sd-log>div{display:grid;font-size:12.5px;background:var(--surface,#fff);border-radius:10px;padding:6px 9px}
+.sd-lr{display:flex!important;gap:8px;align-items:center}.sd-lr img{width:38px;height:38px;border-radius:8px;object-fit:cover}.sd-lr span{display:grid}
+.toolchip.sudchip i{font-style:normal;background:#ea580c;color:#fff;border-radius:99px;padding:0 6px;margin-left:3px;font-size:11px}`;document.head.appendChild(st);
+})();

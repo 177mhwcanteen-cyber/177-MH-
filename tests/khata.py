@@ -33,10 +33,11 @@ async def main():
     # 🔝 ट्रे: नया जोड़ा ऊपर बड़ा
     await pg.evaluate("S.cat='all';renderBill();const L=S.items.filter(i=>!i.sx&&!i.virtual&&i.active!==false&&isPc(i.unit)).slice(0,2);L.forEach(i=>{if(!(+i.sale>0))i.sale=10});quickAdd(L[0],1);window._t=L")
     await pg.wait_for_timeout(200);await pg.evaluate("quickAdd(_t[1],1)");await pg.wait_for_timeout(250)
-    t=await pg.evaluate("[...document.querySelectorAll('#ctray .ctr')].map(x=>[x.classList.contains('big'),S.cart[+x.dataset.cti].id])")
+    t=await pg.evaluate("[...document.querySelectorAll('#ctray .ctr')].map(x=>[x.classList.contains('ctbig'),S.cart[+x.dataset.cti].id])")
     ok(len(t)==2 and t[0][0] and t[0][1]==await pg.evaluate("_t[1].id") and not t[1][0],"ट्रे: आख़िरी जोड़ा सबसे ऊपर बड़ा, पहला नीचे छोटा")
     await pg.evaluate("quickAdd(_t[0],1)");await pg.wait_for_timeout(250)
-    ok(await pg.evaluate("S.cart[+document.querySelector('#ctray .ctr.big').dataset.cti].id===_t[0].id"),"ट्रे: पुराना सामान फिर बढ़ाया तो वही ऊपर बड़ा")
+    ok(await pg.evaluate("S.cart[+document.querySelector('#ctray .ctr.ctbig').dataset.cti].id===_t[1].id"),"ट्रे: पुराना सामान बढ़ाया तो वह ऊपर नहीं कूदता (अपनी जगह)")
+    c=await pg.evaluate("getComputedStyle(document.querySelector('#ctray .ctr.ctbig .ctn b')).color");ok(c in ("rgb(17, 24, 39)",),"बड़ी पंक्ति की लिखावट गहरी "+c)
     await pg.screenshot(path=SH+"/k1-tray.png")
     await pg.evaluate("S.cart=[];refreshAfterCart()")
     # 📒🏢 रजिस्टर: आज 1 उधार + 1 संस्था, कल (कैश) 1 संस्था, जमा

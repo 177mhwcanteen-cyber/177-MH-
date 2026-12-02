@@ -33,7 +33,7 @@ SCL.ok=()=>typeof S!=="undefined"&&S.isOwner&&!S.demo&&S.db&&cs();
 /* भेजो: अभी चुने दिन (S.billsDate) का पूरा पैक */
 SCL.send=async function(loud){
   if(!SCL.ok()||!window.SF||!SF.auditPack)return false;
-  try{const d=S.billsDate,t=await SF.auditPack(),P=await SCL.getPub(),o=await SCL.pack(t,P);
+  try{const d=S.billsDate,t=(await SF.auditPack())+(window.SUD&&SUD.auditText?SUD.auditText():""),P=await SCL.getPub(),o=await SCL.pack(t,P);
     const h=P.kid+"|"+t.length+"|"+t.slice(-400);if(!loud&&LS("mh_cxh_"+d)===h)return true;
     o.ts=Date.now();o.d=d;o.ver=(window.SE&&SE.version)||"";
     await S.db.doc("pub/cx_"+d).set(o);
