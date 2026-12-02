@@ -21,7 +21,7 @@ SUD.FL=[
  {k:"sale",t:"💰 बिक्री भाव नहीं",fx:"num",f:"sale",test:it=>!(num(it.sale)>0)},
  {k:"mrp",t:"🏷️ MRP नहीं",fx:"num",f:"mrp",test:it=>packed(it)&&!(num(it.mrp)>0)},
  {k:"cost",t:"🛒 खरीद भाव नहीं",fx:"num",f:"cost",test:it=>!(cost(it)>0)},
- {k:"photo",t:"📸 फोटो नहीं",fx:"photo",test:it=>!it.photo&&!tob(it)},
+ {k:"photo",t:"📸 फोटो नहीं",fx:"photo",test:it=>!(window.SPH&&SPH.has?SPH.has(it):it.photo)&&!tob(it)},
  {k:"blur",t:"🌫️ धुंधली / खराब फोटो",fx:"photo",test:it=>!!(window.SPH&&SPH.isBad&&SPH.isBad(it))},
  {k:"rack",t:"📍 रैक नहीं",fx:"rack",f:"rack",test:it=>!String(it.rack||"").trim()&&!["fast","mela"].includes(mc(it))},
  {k:"bc",t:"🔖 बारकोड नहीं (लेबल छापें)",fx:"label",test:it=>!!(window.SBC&&SBC.need&&SBC.need(it))},
@@ -57,7 +57,7 @@ SUD.apply=async function(it,patch,lbl){if(!it)return false;const id=it.id,old={}
   Object.keys(patch).filter(k=>!/^photo(Bad|Ok|Src)$/.test(k)).forEach(k=>SUD.logFix({id,name:it.name,k:lbl||k,from:k==="photo"?"":old[k]??"",to:k==="photo"?"📸 नई फोटो":patch[k],q:how==="q"?1:0}));
   return how};
 SUD.photo=async function(it,blob){if(!it||!blob||!window.SPH)return false;let url;try{url=await SPH.compress(blob)}catch(e){toast("फोटो नहीं बनी");return false}
-  SE.photos[it.id]=url;const was=it.photo?"replace":"new";
+  const was=(window.SPH&&SPH.has?SPH.has(it):it.photo)?"replace":"new";SE.photos[it.id]=url;
   try{const q=JSON.parse(localStorage.getItem("sph_q")||"{}");delete q[it.id];localStorage.setItem("sph_q",JSON.stringify(q))}catch(e){}
   if(S.demo||!S.db){Object.assign(it,{photo:"fs"+Date.now(),photoBad:0,photoOk:0});SUD.logFix({id:it.id,name:it.name,k:"photo",to:was==="new"?"📸 नई फोटो":"📸 फोटो बदली"});return true}
   const tag="fs"+Date.now(),kb=Math.round(url.length*.75/1024);
@@ -81,7 +81,7 @@ SUD.loadLog=async function(d){d=d||S.billsDate||today();if(S.demo||!S.db)return 
 const fixUI=(F,it)=>{const id=H(it.id);
   if(F.fx==="num")return `<div class="sd-fx"><span>₹</span><input class="inp" data-sdin="${id}" inputmode="decimal" placeholder="${F.k==="mrp"?"MRP":F.k==="cost"?"खरीद":"भाव"}" value="${F.k==="overmrp"||F.k==="loss"?H(it.sale):""}" aria-label="${H(F.t)}"><button type="button" data-sdok="${id}">✓</button></div>`;
   if(F.fx==="text"||F.fx==="rack")return `<div class="sd-fx"><input class="inp" data-sdin="${id}" placeholder="${F.fx==="rack"?"जैसे 7-4":"हिंदी नाम"}" ${F.fx==="rack"?'autocapitalize="characters"':""} aria-label="${H(F.t)}"><button type="button" data-sdok="${id}">✓</button></div>`;
-  if(F.fx==="photo")return `<div class="sd-fx"><button type="button" class="sd-cam" data-sdph="${id}">📷 ${it.photo?"नई फोटो":"फोटो लगाएँ"}</button>${F.k==="blur"&&S.isOwner?`<button type="button" class="sd-ok2" data-sdpok="${id}">✓ ठीक है</button>`:""}</div>`;
+  if(F.fx==="photo")return `<div class="sd-fx"><button type="button" class="sd-cam" data-sdph="${id}">📷 ${(window.SPH&&SPH.has?SPH.has(it):it.photo)?"नई फोटो":"फोटो लगाएँ"}</button>${F.k==="blur"&&S.isOwner?`<button type="button" class="sd-ok2" data-sdpok="${id}">✓ ठीक है</button>`:""}</div>`;
   if(F.fx==="label"){const inQ=window.SL&&SL.list&&SL.list().some(r=>r.id===it.id);return `<div class="sd-fx"><button type="button" class="sd-cam${inQ?" on":""}" data-sdlbl="${id}">${inQ?"✓ लेबल-सूची में":"🏷️ लेबल में जोड़ें"}</button></div>`}
   if(F.fx==="ok")return `<div class="sd-fx"><button type="button" class="sd-ok2" data-sdapp="${id}">✓ मंज़ूर</button></div>`;return ""};
 SUD.html=function(){const C=SUD.counts(),F=vis(),cur=F.find(x=>x.k===SUD.f)||null,q=SUD.q.trim().toLowerCase();

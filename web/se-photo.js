@@ -12,7 +12,7 @@ try{const st=document.createElement("style");st.textContent=`.sphg{display:grid;
 .sphc i{position:absolute;top:4px;left:4px;font-style:normal;background:var(--chili,#dc2626);color:#fff;border-radius:8px;padding:1px 5px;font-size:10px}
 #sphCard .son-k{grid-template-columns:repeat(4,1fr)}`;document.head.appendChild(st)}catch(e){}
 const LSx={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const loadImg=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src});
+const loadImg=src=>new Promise((res,rej)=>{const im=new Image();if(/^https?:/.test(src))im.crossOrigin="anonymous";im.onload=()=>res(im);im.onerror=rej;im.src=src});
 /* ---------- छोटा + साफ़: किनारा काटो, चौकोर, ≤20 KB ---------- */
 SPH.compress=async function(blob){const u=URL.createObjectURL(blob);let im;try{im=await loadImg(u)}finally{setTimeout(()=>URL.revokeObjectURL(u),2000)}
   /* खाली किनारा ढूँढो (कोनों का रंग = पृष्ठभूमि) — छोटे canvas पर, तेज़ */
@@ -37,7 +37,9 @@ SE.savePhoto=function(id,blob){return SPH.save(id,blob)};
 
 /* ---------- 📋 10/15/20 सामान का प्रॉम्प्ट ---------- */
 const pub=i=>i.active!==false&&!i.virtual&&!(typeof isTob==="function"&&isTob(i));
-SPH.missing=()=>S.items.filter(i=>pub(i)&&!i.photo);
+/* 02-12: फोटो है या नहीं = दिखने वाली फोटो (SE.photoSrc: GitHub खेप p/*, ऐप की फोटो, img/) — सिर्फ़ it.photo देखने से खेप वाली फोटो "नहीं" गिनी जाती थीं */
+SPH.has=i=>!!(i&&window.SE&&SE.photoSrc&&SE.photoSrc(i));
+SPH.missing=()=>S.items.filter(i=>pub(i)&&!SPH.has(i));
 /* 🔍 फोटो की जाँच: धुंधली / अंधेरी / खाली — छोटे canvas पर (तेज़), नतीजा इसी फोन में याद (sph_q) */
 const QK="sph_q",qGet=()=>{try{return JSON.parse(LSx.get(QK)||"{}")}catch(e){return {}}};
 SPH.LIMIT=150;/* इससे कम तेज़ी = धुंधली */
@@ -48,12 +50,12 @@ SPH.score=async function(url){const im=await loadImg(url),N=128,c=document.creat
     const L=4*g[i]-g[i-1]-g[i+1]-g[i-N]-g[i+N];n++;m+=L;m2+=L*L}
   const sharp=n?Math.round(m2/n-(m/n)*(m/n)):0,fill=cont/((N-2)*(N-2));
   const why=fill<.03?"खाली":lum<55?"अंधेरी":sharp<SPH.LIMIT?"धुंधली":(im.width<120?"बहुत छोटी":"");return {sharp,fill:Math.round(fill*100),lum:Math.round(lum),why}};
-SPH.isBad=i=>!!i.photo&&!i.photoOk&&(!!i.photoBad||!!((qGet()[i.id]||{}).why));
-SPH.isShop=i=>!!i.photo&&i.photoSrc==="shop"&&!i.photoOk&&!["mithai","fast"].includes(i.cat);/* पैकेट वाला सामान, फोटो दुकान में खींची — असली पैकेट फोटो से बदलो */
+SPH.isBad=i=>SPH.has(i)&&!i.photoOk&&(!!i.photoBad||!!((qGet()[i.id]||{}).why));
+SPH.isShop=i=>SPH.has(i)&&i.photoSrc==="shop"&&!i.photoOk&&!["mithai","fast"].includes(i.cat);/* पैकेट वाला सामान, फोटो दुकान में खींची — असली पैकेट फोटो से बदलो */
 /* जिनकी असली फोटो चाहिए: ① फोटो नहीं ② खराब/धुंधली ③ दुकान में खींची (पैकेट) */
-SPH.need=()=>{const A=S.items.filter(pub),r=[];A.forEach(i=>{if(!i.photo)r.push({i,w:0});else if(SPH.isBad(i))r.push({i,w:1});else if(SPH.isShop(i))r.push({i,w:2})});return r};
-SPH.scan=async function(){const A=S.items.filter(i=>pub(i)&&i.photo&&SE.photos&&SE.photos[i.id]),q=qGet();let k=0,bad=0;
-  for(const i of A){const u=SE.photos[i.id];const v=String(u).length;if(!(q[i.id]&&q[i.id].v===v)){try{const r=await SPH.score(u);q[i.id]={v,why:r.why,s:r.sharp}}catch(e){}}
+SPH.need=()=>{const A=S.items.filter(pub),r=[];A.forEach(i=>{if(!SPH.has(i))r.push({i,w:0});else if(SPH.isBad(i))r.push({i,w:1});else if(SPH.isShop(i))r.push({i,w:2})});return r};
+SPH.scan=async function(){const A=S.items.filter(i=>pub(i)&&SPH.has(i)),q=qGet();let k=0,bad=0;
+  for(const i of A){const u=SE.photoSrc(i);const v=/^data:/.test(u)?String(u).length:String(u).split("?")[1]||u;if(!(q[i.id]&&q[i.id].v===v)){try{const r=await SPH.score(u);q[i.id]={v,why:r.why,s:r.sharp}}catch(e){}}
     if(q[i.id]&&q[i.id].why)bad++;if(++k%25===0){toast(`🔍 ${k}/${A.length} जाँची…`);await new Promise(r=>setTimeout(r,0))}}
   LSx.set(QK,JSON.stringify(q));return {n:A.length,bad}};
 async function mark(id,p){const it=item(id);if(!it)return;Object.assign(it,p);if(!S.demo&&S.db)try{await S.db.doc("items/"+id).update(p)}catch(e){toast("सेव नहीं हुआ")}}
@@ -75,10 +77,10 @@ HOW TO GIVE THEM (very important):
 - If you CANNOT make a ZIP or files: just SHOW each image in the chat, one by one, and write its "file:" name above it. I will save them myself. Never stop because ZIP is not possible.
 
 Dishes (${L.length}):
-${L.map((i,k)=>`${k+1}. file: ${i.id}.jpg | dish: ${SE.capNm(i.name)}${i.hi?` | Hindi: ${i.hi}`:""}${i.photo&&SPH.isBad(i)?" | NOTE: our current photo is blurry/bad — make a better one":""}`).join("\n")}`};
+${L.map((i,k)=>`${k+1}. file: ${i.id}.jpg | dish: ${SE.capNm(i.name)}${i.hi?` | Hindi: ${i.hi}`:""}${SPH.isBad(i)?" | NOTE: our current photo is blurry/bad — make a better one":""}`).join("\n")}`};
 SPH.prompt=function(L){if(L.length&&L.every(isFood))return SPH.foodPrompt(L);const shop="177 Wet Canteen, Barmer (India)";
   const rows=L.map((i,k)=>{const br=i.brand?` | brand: ${i.brand}`:"";const bc=String(i.barcode||"").split(",")[0].trim();
-    const why=i.photo?(SPH.isBad(i)?" | NOTE: our current photo is blurry/bad — replace it":" | NOTE: our current photo is a shop snapshot — need the original pack photo"):"";
+    const why=SPH.has(i)?(SPH.isBad(i)?" | NOTE: our current photo is blurry/bad — replace it":" | NOTE: our current photo is a shop snapshot — need the original pack photo"):"";
     return `${k+1}. file: ${i.id}.jpg${why} | product: ${SE.capNm(i.name)}${br}${i.size?` | size: ${i.size}`:""}${bc?` | barcode (EAN): ${bc}`:""}${+i.mrp?` | MRP ₹${i.mrp}`:""}${i.hi?` | Hindi: ${i.hi}`:""} | type: ${["mithai","fast"].includes(i.cat)?"loose food (sweet/snack) made in our shop":"packaged product"}`}).join("\n");
   return `You are helping ${shop} put REAL product photos in its billing & online-order app.
 
@@ -143,7 +145,7 @@ SPH.promptList=function(){const N=SPH.need().map(x=>x.i);
   $("#sheet").innerHTML=`<div class="qscrim" data-close></div><div class="qpop" style="top:50px;max-height:86vh;overflow:auto" role="dialog" aria-label="फोटो प्रॉम्प्ट">
     <div class="sl-ah"><b>🎨 ${N.length} सामान के फोटो-प्रॉम्प्ट</b><span></span><button class="x" data-close aria-label="बंद करें">✕</button></div>
     <p class="note" style="margin:0">📷 = Gemini में <b>अपनी खींची फोटो के साथ</b> चिपकाएँ (असली पैकेट साफ़ बनेगा) · ✨ = बिना फोटो, Gemini खुद बनाएगा। बनी फोटो "📥 ZIP / फोटो डालें" से लगाएँ।</p>
-    <div class="list">${N.map(i=>{const k=i.imgKind||(isFood(i)||i.cat==="sabzi"?"make":"ref");return `<div class="li" style="align-items:flex-start;gap:8px">${SE.photos&&SE.photos[i.id]?`<img src="${SE.photos[i.id]}" alt="" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;flex:none">`:`<span style="font-size:26px;flex:none">${esc(i.emoji||"📦")}</span>`}<div class="mid"><b>${k==="make"?"✨":"📷"} ${esc(SE.capNm(i.short||i.name))}</b><span style="white-space:normal;font-size:11.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(SPH.itemPrompt(i).slice(0,120))}</span></div><button class="lnk" data-sphpc="${esc(i.id)}" style="flex:none">📋 कॉपी</button></div>`}).join("")||'<p class="note">सबकी अच्छी फोटो लग चुकी है 🎉</p>'}</div></div>`;
+    <div class="list">${N.map(i=>{const k=i.imgKind||(isFood(i)||i.cat==="sabzi"?"make":"ref");return `<div class="li" style="align-items:flex-start;gap:8px">${SPH.has(i)?`<img src="${esc(SE.photoSrc(i))}" alt="" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;flex:none">`:`<span style="font-size:26px;flex:none">${esc(i.emoji||"📦")}</span>`}<div class="mid"><b>${k==="make"?"✨":"📷"} ${esc(SE.capNm(i.short||i.name))}</b><span style="white-space:normal;font-size:11.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(SPH.itemPrompt(i).slice(0,120))}</span></div><button class="lnk" data-sphpc="${esc(i.id)}" style="flex:none">📋 कॉपी</button></div>`}).join("")||'<p class="note">सबकी अच्छी फोटो लग चुकी है 🎉</p>'}</div></div>`;
   $("#sheet").onclick=async e=>{if(e.target.closest("[data-close]")){closeSheet();return}const b=e.target.closest("[data-sphpc]");if(!b)return;const it=item(b.dataset.sphpc);if(!it)return;
     SPH._lastIds=[it.id];if(await SPH.copy(SPH.itemPrompt(it))){b.textContent="✓ कॉपी";toast("📋 प्रॉम्प्ट कॉपी — Gemini में चिपकाएँ")}else toast("कॉपी नहीं हुआ")}};
 /* 🖐️ नाम न मिला (गैलरी में सेव की फोटो): फोटो दिखाओ, नीचे सामान चुनो — पिछले प्रॉम्प्ट वाले पहले */
@@ -180,13 +182,13 @@ SPH.settingsHTML=function(){if(!S.isOwner&&!S.demo)return "";const N=SPH.need(),
   <button class="big ghost" data-sphpl>🎨 हर सामान का अपना फोटो-प्रॉम्प्ट (Gemini) — ${N.length} बाकी</button>
   <p class="note" style="margin:0">हर फोटो अपने-आप साफ़ कटकर ≤20 KB की बनती है। खराब फोटो पर "👀 फोटो देखें" में टैप करें — वह सूची में आ जाएगी।</p></div>`};
 /* 👀 सब फोटो एक जाली में — टैप: 🔁 बदलवानी है ⇄ ✓ ठीक है */
-SPH.view=function(f){f=f||"all";const q=qGet(),A=S.items.filter(i=>pub(i)&&i.photo&&SE.photos&&SE.photos[i.id]);
+SPH.view=function(f){f=f||"all";const q=qGet(),A=S.items.filter(i=>pub(i)&&SPH.has(i));
   const L=f==="bad"?A.filter(SPH.isBad):A;
   $("#sheet").innerHTML=`<div class="qscrim" data-close></div><div class="qpop" style="top:56px;max-height:84vh;overflow:auto" role="dialog" aria-label="फोटो देखें">
     <div class="sl-ah"><b>👀 ${L.length} फोटो</b><span></span><button class="x" data-close aria-label="बंद करें">✕</button></div>
     <div class="row2" style="margin:0"><button class="big ${f==="all"?"":"ghost"}" data-sphvf="all">सब</button><button class="big ${f==="bad"?"":"ghost"}" data-sphvf="bad">🔁 खराब (${A.filter(SPH.isBad).length})</button></div>
     <p class="note" style="margin:0">फोटो पर टैप करें: लाल = बदलवानी है (अगले प्रॉम्प्ट में आएगी), फिर टैप = ठीक है।</p>
-    <div class="sphg">${L.map(i=>{const b=SPH.isBad(i),w=(q[i.id]||{}).why||"";return `<button type="button" class="sphc ${b?"bad":""}" data-sphmk="${esc(i.id)}"><img src="${SE.photos[i.id]}" alt="" loading="lazy"><span>${esc(SE.capNm(i.short||i.name).slice(0,18))}</span>${b?`<i>🔁 ${esc(i.photoBad?"बदलो":w)}</i>`:""}</button>`}).join("")||'<p class="note">कोई फोटो नहीं</p>'}</div></div>`;
+    <div class="sphg">${L.map(i=>{const b=SPH.isBad(i),w=(q[i.id]||{}).why||"";return `<button type="button" class="sphc ${b?"bad":""}" data-sphmk="${esc(i.id)}"><img src="${esc(SE.photoSrc(i))}" alt="" loading="lazy"><span>${esc(SE.capNm(i.short||i.name).slice(0,18))}</span>${b?`<i>🔁 ${esc(i.photoBad?"बदलो":w)}</i>`:""}</button>`}).join("")||'<p class="note">कोई फोटो नहीं</p>'}</div></div>`;
   $("#sheet").onclick=async e=>{if(e.target.closest("[data-close]")){closeSheet();try{renderSettings()}catch(x){}return}const v=e.target.closest("[data-sphvf]");if(v){SPH.view(v.dataset.sphvf);return}
     const m=e.target.closest("[data-sphmk]");if(m){const it=item(m.dataset.sphmk);if(!it)return;await mark(it.id,SPH.isBad(it)?{photoBad:0,photoOk:1}:{photoBad:1,photoOk:0});SPH.view(f)}}};
 /* 📝 STEP 2 का सुधार: {"app":"mh177","mode":"fix","items":[{"barcode"|"id","name","hi","brand","size",...}]} — सिर्फ़ नाम-जानकारी, स्टॉक/भाव नहीं */

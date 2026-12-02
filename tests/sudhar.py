@@ -73,6 +73,8 @@ async def main():
       await pg.click("#ctray [data-ctamt]");await pg.wait_for_timeout(300)
       ok(await pg.evaluate("document.activeElement&&document.activeElement.id")=="aIn","₹ बटन = रुपये वाला खाना खुला")
       await pg.evaluate("closeSheet()")
+    r=await pg.evaluate("""(()=>{const F=SUD.FL.find(f=>f.k==='photo');const it=S.items.find(i=>!i.virtual&&!SE.photoSrc(i));if(!it)return null;const was=F.test(it);it.ph='abc12345';it.photo='';const now=F.test(it);delete it.ph;return [was,now]})()""")
+    if r: ok(r==[True,False],"GitHub खेप वाली फोटो (ph) = फोटो है — 'फोटो नहीं' में नहीं "+str(r))
     ok(not errs,"JS error नहीं "+str(errs[:2]))
   print("✅ सुधार + रैक जाँच टेस्ट पास")
 asyncio.run(main())
