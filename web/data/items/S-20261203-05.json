@@ -1,0 +1,77 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261203-05",
+ "date": "2026-12-03",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई चैट 03-12 (14:37–14:49): सरप्राइज़ एग पर बारकोड (जार से हटाकर एक पीस पर) ₹15, अमूल राजभोग कप ₹35, क्लिनिक प्लस पाउच ₹1 × 50",
+ "items": [
+  {
+   "id": "b8908005285014",
+   "name": "KRUSHERZ DODO SURPRISE EGG JAR (30 PC)",
+   "short": "KRUSHERZ DODO SURPRISE E",
+   "upd": {
+    "barcode": {
+     "from": [
+      "8908005285014"
+     ],
+     "to": ""
+    }
+   }
+  },
+  {
+   "id": "g-krusherz-dodo-surprise-egg-choco-toy-jar-pc",
+   "name": "KRUSHERZ DODO SURPRISE EGG (CHOCO + TOY) 1 PC",
+   "short": "KRUSHERZ DODO SURPRISE E",
+   "barcode": "8908005285014",
+   "upd": {
+    "sale": {
+     "from": [
+      10
+     ],
+     "to": 15
+    },
+    "mrp": {
+     "from": [
+      10
+     ],
+     "to": 15
+    }
+   }
+  },
+  {
+   "id": "b8901262175845",
+   "name": "AMUL RAJBHOG ICE CREAM CUP 125 ML",
+   "short": "AMUL RAJBHOG ICE CREAM C",
+   "upd": {
+    "sale": {
+     "from": [
+      40
+     ],
+     "to": 35
+    }
+   }
+  },
+  {
+   "id": "b8909106046351",
+   "name": "CLINIC PLUS STRONG & LONG SHAMPOO SACHET ₹1",
+   "short": "CLINIC PLUS SACHET ₹1",
+   "hi": "क्लिनिक प्लस शैम्पू पाउच ₹1",
+   "brand": "CLINIC PLUS",
+   "size": "6ML",
+   "alias": "clinic plus shampoo sachet pouch 1 rupee shampoo पाउच",
+   "cat": "kirana",
+   "sub": "cosmetic",
+   "unit": "pc",
+   "barcode": "8909106046351",
+   "mrp": 1,
+   "sale": 1,
+   "cost": 0,
+   "ph": "f6c51ef5",
+   "open": {
+    "qty": 50
+   }
+  }
+ ]
+}
