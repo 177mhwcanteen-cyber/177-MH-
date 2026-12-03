@@ -1,0 +1,79 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261203-02",
+ "date": "2026-12-03",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई चैट 03-12: लोटस ऑन&ऑन बारकोड, सच्चामोती साबूदाना नया बारकोड, नए — तूफ़ान चाय ₹80, फाल्कन फ्राइज़ ₹350, SRK जीरा 1kg ₹360",
+ "items": [
+  {
+   "id": "g-lotus-on-on-16-5-g-pc",
+   "name": "LOTUS ON & ON CHOCO GEMS 16.5 G",
+   "short": "LOTUS ON & ON CHOCO GEMS",
+   "barcode": "8904132992061"
+  },
+  {
+   "id": "b8908002879148",
+   "name": "ROYAL RATAN SACHAMOTI SABUDANA 500G",
+   "short": "ROYAL RATAN SACHAMOTI SA",
+   "upd": {
+    "barcode": {
+     "from": [
+      "8908002879148"
+     ],
+     "to": "8908002879148,8908027649023"
+    }
+   }
+  },
+  {
+   "id": "b8939119455666",
+   "name": "555 TOOFAN CHAI ₹80",
+   "short": "555 TOOFAN CHAI ₹80",
+   "hi": "555 तूफ़ान चाय ₹80 पैकेट",
+   "brand": "555 TOOFAN",
+   "alias": "toofan chai tea 555 तूफान चाय patti",
+   "cat": "kirana",
+   "sub": "drinks",
+   "unit": "pc",
+   "barcode": "8939119455666",
+   "mrp": 80,
+   "sale": 80,
+   "cost": 0,
+   "ph": "739ae62d"
+  },
+  {
+   "id": "b8906187421497",
+   "name": "FALCON JUST FRIES 9MM FRENCH FRIES",
+   "short": "FALCON JUST FRIES 9MM",
+   "hi": "फाल्कन जस्ट फ्राइज़ (फ्रेंच फ्राइज़)",
+   "brand": "FALCON",
+   "alias": "french fries frozen falcon just fries finger chips फ्रेंच फ्राइज़",
+   "cat": "kirana",
+   "sub": "ice",
+   "unit": "pc",
+   "barcode": "8906187421497",
+   "mrp": 350,
+   "sale": 350,
+   "cost": 0,
+   "ph": "72c4b0fe"
+  },
+  {
+   "id": "b8906138860108",
+   "name": "SRK CLASSIC JEERA 1 KG",
+   "short": "SRK JEERA 1KG",
+   "hi": "SRK क्लासिक जीरा 1 किलो",
+   "brand": "SRK SPICES",
+   "size": "1KG",
+   "alias": "jeera cumin srk spices classic 1kg जीरा",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8906138860108",
+   "mrp": 360,
+   "sale": 360,
+   "cost": 0,
+   "ph": "2f015be8"
+  }
+ ]
+}
