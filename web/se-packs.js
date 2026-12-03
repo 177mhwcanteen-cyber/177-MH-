@@ -118,7 +118,8 @@ SPK.apply=async function(force){
       const R={add:0,fill:0,same:0,cnt:0,co:0,lbl:0,bad:0,inq:0,upd:0};
       for(const c of (Array.isArray(pk.companies)?pk.companies:[]))try{await company(c,P.id,R)}catch(e){R.bad++}
       /* पहले पीस वाले, फिर पैकेट (packOf को पीस मिल जाए) */
-      const L=[...pk.items].sort((a,b)=>(a.packOf?1:0)-(b.packOf?1:0));
+      /* 03-12: जिस सामान से बारकोड हटाना है (upd.barcode) वह सबसे पहले — वरना दूसरे सामान पर वही बारकोड जोड़ते समय "पहले से किसी और का" मानकर छूट जाता था (सरप्राइज़ एग: जार से हटा, एक पीस पर लगा ही नहीं) */
+      const L=[...pk.items].sort((a,b)=>((a.upd&&a.upd.barcode)?0:1)-((b.upd&&b.upd.barcode)?0:1)||(a.packOf?1:0)-(b.packOf?1:0));
       for(const x of L)try{await one(x,P.id,R)}catch(e){R.bad++}
       /* 22-11: किसी सामान में गलती हो तो खेप "चढ़ गई" मत लिखो — अगली बार फिर आज़माओ (हर कदम दोहराने पर सुरक्षित: नया नहीं बनता, माल/गिनती का निशान) */
       if(R.bad){say("⚠ खेप "+P.id+": "+R.bad+" सामान नहीं चढ़े"+(R.miss?" ("+R.miss.join(", ")+")":"")+" — अगली बार फिर कोशिश");out.packs++;for(const k in R)if(typeof R[k]==="number")out[k]+=R[k];continue}
