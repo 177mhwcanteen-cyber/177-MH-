@@ -8,14 +8,29 @@
 const SFF=window.SFF={};
 SFF.LIST=[{id:"ff-chowmein",half:"ff-chowmein-h",en:"CHOWMEIN",hi:"चाउमीन"},{id:"ff-momos",half:"ff-momos-h",en:"MOMOS",hi:"मोमोज़"},
   {id:"ff-pav-bhaji",en:"PAV BHAJI",hi:"पाव भाजी"},{id:"ff-extra-pav",en:"EXTRA PAV",hi:"एक्स्ट्रा पाव",extra:true}];
-SFF.OFF=["ff-dosa-plain","ff-dosa-masala","ff-dosa-mix","ff-dosa-paneer","ff-pizza-marg","ff-pizza-onion","ff-pizza-paneer","ff-momos-fried","ff-dabeli","ff-sandwich"];
-const IDS=new Set(SFF.LIST.flatMap(f=>[f.id,f.half].filter(Boolean))),HALF=new Set(SFF.LIST.map(f=>f.half).filter(Boolean));
+/* 🍽️ 03-12 (विक्रम जी, नया मेन्यू-बोर्ड): पूरा फास्ट फूड हिस्सों में — डोसा · उत्तपम · चाइनीज़ & पाव भाजी · पिज़्ज़ा · स्नैक्स।
+   Swiggy/Zomato/Petpooja जैसा: ऊपर हिस्सों की पट्टी (टैप = वहीं), हर हिस्से में फोटो-टाइल, सबसे ज़्यादा बिकने वाले पर 🔥।
+   [id, खोज-पैटर्न] — id न मिले तो नाम से (जैसे ऐप में बना BURGER), नया सामान नहीं बनता। योजना: docs/फास्ट-फूड-मेन्यू-प्रॉम्प्ट-03-12.txt */
+SFF.MENU=[
+  {k:"dosa",t:"डोसा",e:"🥞",ids:[["ff-dosa-masala"],["ff-dosa-plain"],["ff-dosa-paneer"],["ff-dosa-mix"],["ff-dosa-onion"],["ff-dosa-cheese"]]},
+  {k:"uttapam",t:"उत्तपम",e:"🫓",ids:[["ff-uttapam-onion"],["ff-uttapam-ot"],["ff-uttapam-otc"]]},
+  {k:"chinese",t:"चाइनीज़ · पाव भाजी",e:"🍜",ids:[["ff-chowmein"],["ff-momos"],["ff-momos-fried"],["ff-pav-bhaji"],["ff-extra-pav"]]},
+  {k:"pizza",t:"पिज़्ज़ा",e:"🍕",ids:[["ff-pizza-paneer"],["ff-pizza-onion"],["ff-pizza-marg"]]},
+  {k:"snacks",t:"स्नैक्स",e:"🥪",ids:[["ff-sandwich"],["ff-burger",/\bburger\b|बर्गर/i]]}];
+/* मेन्यू से बाहर (बिलिंग-ग्रिड से छिपे, खोज में मिलते हैं) */
+SFF.OFF=["ff-dabeli"];
+const HALF=new Set(SFF.LIST.map(f=>f.half).filter(Boolean));
+const IDS=new Set([...SFF.LIST.flatMap(f=>[f.id,f.half].filter(Boolean)),...SFF.MENU.flatMap(m=>m.ids.map(x=>x[0]))]);
+/* हिस्से का असली सामान (id या नाम से) — सिर्फ़ चालू वाले */
+SFF.secItems=function(m){const L=[];m.ids.forEach(([id,re])=>{let x=it(id);if(!x&&re)x=(S.items||[]).find(i=>i.active!==false&&!i.virtual&&re.test(String(i.name||"")+" "+String(i.hi||"")+" "+String(i.alias||"")));
+  if(x&&x.active!==false&&!L.includes(x))L.push(x)});return L};
+let _mk="",_ms=null;SFF.menuSet=function(){const k=(S.items||[]).length;if(!_ms||_mk!==k){_mk=k;_ms=new Set(SFF.MENU.flatMap(m=>SFF.secItems(m).map(i=>i.id)))}return _ms};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const it=id=>typeof item==="function"?item(id):null;
 const price=i=>i?(typeof priceOf==="function"?priceOf(i):+i.sale||0):0;
 const rsf=n=>"₹"+(Math.round((+n||0)*100)/100).toLocaleString("en-IN");
-SFF.isKot=l=>!!l&&(IDS.has(l.id)||!!(it(l.id)||{}).kot);
+SFF.isKot=l=>!!l&&(IDS.has(l.id)||SFF.menuSet().has(l.id)||!!(it(l.id)||{}).kot);
 SFF.isHalf=l=>!!l&&HALF.has(l.id||l);
 SFF.plateTag=l=>{if(!l)return "";if(HALF.has(l.id))return "HALF PLATE";const i=it(l.id);const f=SFF.LIST.find(x=>x.id===l.id);if(f&&!f.extra&&(!i||i.unit==="pl"))return "FULL PLATE";return ""};
 /* बिलिंग-ग्रिड से छिपाना: बंद फास्ट फूड हमेशा; हाफ प्लेट सिर्फ़ बिना खोज */
@@ -54,20 +69,25 @@ SFF.stats=function(){const r={amt:0,plates:0,full:0,half:0,bills:0,toks:0,by:{}}
     const q=+l.qty||0;if(SFF.plateTag(l)){r.plates+=q;HALF.has(l.id)?r.half+=q:r.full+=q}r.by[l.id]=(r.by[l.id]||0)+q});if(has){r.bills++;if(b.tok)r.toks++}});
   r.amt=Math.round(r.amt);return r};
 const inCart=id=>(S.cart||[]).filter(l=>l.id===id).reduce((a,l)=>a+(+l.qty||0),0);
-SFF.html=function(){const st=SFF.stats(),fp=st.plates?Math.round(st.full/st.plates*100):0;
-  const tiles=SFF.LIST.map(f=>{const i=it(f.id);if(!i||i.active===false)return "";const h=f.half&&it(f.half),ph=window.SE&&SE.photoSrc?SE.photoSrc(i):"",n=inCart(f.id),nh=f.half?inCart(f.half):0;
-    return `<div class="ff-t${f.extra?" ex":""}"><button type="button" class="ff-full" data-ffadd="${f.id}" aria-label="${esc(f.en)} फुल प्लेट जोड़ें">
-      ${ph?`<img src="${esc(ph)}" alt="" loading="lazy">`:`<i>${esc(i.emoji||"🍜")}</i>`}${n?`<em class="ff-n">${n}</em>`:""}
-      <b>${esc(f.en)}</b><small>${esc(f.hi)}</small><span class="ff-p">${f.extra?"1 पाव":"⭐ FULL"} · ${rsf(price(i))}</span></button>
-      ${h&&h.active!==false?`<button type="button" class="ff-half" data-ffadd="${f.half}">½ हाफ ${rsf(price(h))}${nh?` · ${nh}`:""}</button>`:""}</div>`}).join("");
+SFF.html=function(){const st=SFF.stats(),fp=st.plates?Math.round(st.full/st.plates*100):0,t7=(typeof S!=="undefined"&&S.top7)||{};
+  const tile=i=>{const f=SFF.LIST.find(x=>x.id===i.id),h=f&&f.half&&it(f.half),ph=window.SE&&SE.photoSrc?SE.photoSrc(i):"",n=inCart(i.id),nh=h?inCart(h.id):0;
+    const nm=String(i.short||i.name||"").replace(/\s*PLATE\s*\(8PC\)/i," (8 PC)");
+    return `<div class="ff-t${f&&f.extra?" ex":""}"><button type="button" class="ff-full" data-ffadd="${esc(i.id)}" aria-label="${esc(nm)} जोड़ें">
+      <span class="ff-ph">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc(i.emoji||"🍽️")}</i></span>${n?`<em class="ff-n">${n}</em>`:""}${i._hot?`<em class="ff-hot">🔥 सबसे ज़्यादा</em>`:""}
+      <b>${esc(nm)}</b>${i.hi?`<small>${esc(i.hi)}</small>`:""}<span class="ff-p">${f&&f.half?"⭐ FULL · ":""}${rsf(price(i))}</span></button>
+      ${h&&h.active!==false?`<button type="button" class="ff-half" data-ffadd="${esc(h.id)}">½ हाफ ${rsf(price(h))}${nh?` · ${nh}`:""}</button>`:""}</div>`};
+  const secs=SFF.MENU.map(m=>{const L=SFF.secItems(m);if(!L.length)return "";let top=null;L.forEach(i=>{i._hot=false;if((t7[i.id]||0)>0&&(!top||(t7[i.id]||0)>(t7[top.id]||0)))top=i});if(top&&L.length>2)top._hot=true;
+    const sel=L.reduce((a,i)=>a+inCart(i.id)+(SFF.LIST.find(x=>x.id===i.id&&x.half)?inCart(SFF.LIST.find(x=>x.id===i.id).half):0),0);
+    return `<section class="ff-sec" id="ffs-${m.k}"><h4><span aria-hidden="true">${m.e}</span>${esc(m.t)}<small>${L.length} चीज़ें${sel?` · बिल में ${sel}`:""}</small></h4><div class="ff-grid">${L.map(tile).join("")}</div></section>`}).join("");
+  const nav=SFF.MENU.filter(m=>SFF.secItems(m).length).map(m=>`<button type="button" class="ff-nv" data-ffnav="${m.k}">${m.e} ${esc(m.t)}</button>`).join("")+`<button type="button" class="ff-nv mt" data-ffnav="mt">🍬 मिठाई</button>`;
   const cartN=(S.cart||[]).length,cartT=(S.cart||[]).reduce((a,l)=>a+(+l.amt||0),0);
   return `<div class="ff-stat"><div><b>${rsf(st.amt)}</b><span>आज फास्ट फूड</span></div><div><b>${Math.round(st.plates)}</b><span>प्लेट</span></div><div><b>${st.bills}</b><span>बिल / टोकन</span></div><div><b>${fp}%</b><span>फुल प्लेट</span></div></div>
   ${st.plates?`<div class="ff-bar" aria-label="फुल बनाम हाफ"><i style="width:${fp}%"></i></div><p class="ff-cheer">${fp>=80?"🔥 शाबाश! ज़्यादातर फुल प्लेट बिक रही है":"💡 ग्राहक को पहले फुल प्लेट बताइए — स्वाद भी पूरा, पेट भी भरा"}</p>`:`<p class="ff-cheer">🚀 आज की पहली प्लेट का इंतज़ार — टक से बेचिए!</p>`}
-  <div class="ff-grid">${tiles}</div>
-  <button type="button" class="big ff-go" data-ffgo ${cartN?"":"disabled"}>🧾 बिल बनाएँ + 🎟️ टोकन${cartN?` · ${cartN} सामान · ${rsf(cartT)}`:""}</button>
+  <nav class="ff-nav" aria-label="मेन्यू के हिस्से">${nav}</nav>${secs}
+  <div class="ff-foot"><button type="button" class="big ff-go" data-ffgo ${cartN?"":"disabled"}>🧾 बिल बनाएँ + 🎟️ टोकन${cartN?` · ${cartN} सामान · ${rsf(cartT)}`:""}</button></div>
   <div class="row2" style="margin:8px 0 0"><button type="button" class="big ghost" data-ffcodes>🏷️ बारकोड छापें</button><button type="button" class="big ghost" data-prnsheet>🖨️ प्रिंटर</button></div>
-  ${S.isOwner?`<div class="seg" style="margin-top:8px"><span class="note" style="align-self:center">बाकी फास्ट फूड (डोसा, पिज़्ज़ा, फ्राई मोमोज़, दाबेली, सैंडविच)</span><button class="chip" data-ffoff="1" aria-pressed="${SFF.offOn()}">छिपे</button><button class="chip" data-ffoff="0" aria-pressed="${!SFF.offOn()}">दिखें</button></div>
-  <p class="note" style="margin:4px 0 0">भाव बदलना: ✏️ भाव बदलें से (हाफ प्लेट भी) — हर बदलाव priceLog में।</p>`:""}`};
+  ${S.isOwner?`<div class="seg" style="margin-top:8px"><span class="note" style="align-self:center">मेन्यू से बाहर वाले (दाबेली)</span><button class="chip" data-ffoff="1" aria-pressed="${SFF.offOn()}">छिपे</button><button class="chip" data-ffoff="0" aria-pressed="${!SFF.offOn()}">दिखें</button></div>
+  <p class="note" style="margin:4px 0 0">भाव बदलना: ✏️ भाव बदलें से (हाफ प्लेट भी) — हर बदलाव priceLog में। फोटो: सुधार → 📸 फोटो नहीं।</p>`:""}`};
 /* 🍬 मिठाई काउंटर का हिस्सा — फास्ट फूड के नीचे (स्क्रॉल) और 🍬 बटन से सीधा यहीं */
 SFF.edit=false;SFF.eq="";
 const unitT=i=>i.unit==="kg"?"/kg":i.unit==="pl"?"/प्लेट":"/पीस";
@@ -102,7 +122,7 @@ SFF.codesCanvas=function(){const W=(window.SE&&SE.printer&&SE.printer.width)||38
   x.fillStyle="#fff";x.fillRect(0,0,W,c.height);x.fillStyle="#000";x.textBaseline="top";let y=px(8);const F='"Baloo 2","Mukta",sans-serif';
   const C=(t,sz,w)=>{x.font=`${w||800} ${sz}px ${F}`;const tw=x.measureText(t).width;x.fillText(t,(W-tw)/2,y);y+=Math.round(sz*1.2)};
   C("177 MH · FAST FOOD CODES",px(18));y+=px(4);
-  SFF.LIST.flatMap(f=>[f.id,f.half].filter(Boolean)).map(it).filter(i=>i&&i.active!==false&&String(i.code||"").trim()).forEach(i=>{
+  [...new Set([...SFF.MENU.flatMap(m=>SFF.secItems(m).flatMap(i=>{const f=SFF.LIST.find(x=>x.id===i.id);return [i.id,f&&f.half].filter(Boolean)}))])].map(it).filter(i=>i&&i.active!==false&&String(i.code||"").trim()).forEach(i=>{
     x.fillRect(px(10),y,W-px(20),px(2));y+=px(8);C(String(i.short||i.name).toUpperCase()+(HALF.has(i.id)?" · HALF":""),px(20));C(rsf(price(i)),px(16),700);
     if(window.JsBarcode){try{const bc=document.createElement("canvas");JsBarcode(bc,String(i.code),{format:"CODE128",width:3,height:px(60),displayValue:true,fontSize:px(18),margin:0,background:"#fff",lineColor:"#000"});x.imageSmoothingEnabled=false;x.drawImage(bc,Math.round((W-bc.width)/2),y);y+=bc.height+px(10)}catch(e){}}});
   y+=px(14);const out=document.createElement("canvas");out.width=W;out.height=y;out.getContext("2d").drawImage(c,0,0);return out};
@@ -118,6 +138,7 @@ document.addEventListener("click",e=>{const t=e.target;let b;
   if((b=t.closest("[data-mtrm]"))&&S.isOwner){SFF.saveCtr(SFF.ctrIds().filter(x=>x!==b.dataset.mtrm));redrawMt();try{renderBill()}catch(x){}return}
   if((b=t.closest("[data-mtput]"))&&S.isOwner){SFF.saveCtr([...SFF.ctrIds(),b.dataset.mtput]);SFF.eq="";redrawMt();try{renderBill()}catch(x){}return}
   if((b=t.closest("[data-ffadd]"))){SFF.add(b.dataset.ffadd);return}
+  if((b=t.closest("[data-ffnav]"))){const el=document.getElementById(b.dataset.ffnav==="mt"?"mtSec":"ffs-"+b.dataset.ffnav);if(el)el.scrollIntoView({block:"start",behavior:"smooth"});return}
   if(t.closest("[data-ffgo]")){if(typeof closeSheet==="function")closeSheet();try{openCheckout()}catch(x){}return}
   if(t.closest("[data-ffcodes]")){SFF.printCodes();return}
   if((b=t.closest("[data-ffoff]"))&&S.isOwner){try{saveSetting({ffOffOn:b.dataset.ffoff==="1"})}catch(x){}setTimeout(()=>{redraw();try{renderBill()}catch(x){}},400);return}});
@@ -139,14 +160,23 @@ const st=document.createElement("style");st.textContent=`
 .ff-stat div{display:flex;flex-direction:column;align-items:center}.ff-stat b{font-size:19px}.ff-stat span{font-size:11px;opacity:.85}
 .ff-bar{height:8px;border-radius:99px;background:#fde68a;margin:8px 2px 0;overflow:hidden}.ff-bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e)}
 .ff-cheer{margin:6px 2px 8px;font-size:13.5px;font-weight:700;color:#9a3412}
-.ff-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,148px),1fr));gap:10px}
+.ff-nav{position:sticky;top:-2px;z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:6px -2px 2px;padding:8px 2px;background:var(--card,#fff)}
+.ff-nav::-webkit-scrollbar{display:none}.ff-nv{flex:none;border:1.5px solid #fdba74;background:#fff7ed;color:#9a3412;border-radius:99px;padding:7px 12px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.ff-nv.mt{border-color:#f0abfc;background:#fdf4ff;color:#86198f}
+.ff-sec{scroll-margin-top:52px;margin-top:12px}.ff-sec h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:linear-gradient(135deg,#c2410c,#9a3412);color:#fff;font-size:17px}
+.ff-sec h4 small{margin-left:auto;font-size:12px;font-weight:600;opacity:.9}
+.ff-ph{position:relative;display:block;width:100%;height:96px;background:#fff7ed;overflow:hidden}.ff-ph img{position:absolute;inset:0;z-index:1}
+.ff-hot{position:absolute;left:6px;top:6px;z-index:2;background:#dc2626;color:#fff;font-style:normal;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ff-foot{position:sticky;bottom:-2px;z-index:3;background:var(--card,#fff);padding:6px 0 4px;margin-top:8px}
 .ff-t{display:flex;flex-direction:column;gap:6px}.ff-full{position:relative;display:flex;flex-direction:column;align-items:stretch;border:2px solid #fdba74;border-radius:16px;overflow:hidden;background:#fff;padding:0 0 8px;cursor:pointer;color:inherit;font:inherit;text-align:center}
 .ff-full img,.ff-full i{width:100%;height:96px;object-fit:cover;font-size:52px;font-style:normal;display:flex;align-items:center;justify-content:center;background:#fff7ed}
+.ff-full b{line-height:1.2;padding:0 6px}.ff-n{z-index:2}
 .ff-full b{font-size:16px;margin-top:6px}.ff-full small{font-size:12px;color:var(--muted,#64748b)}
 .ff-p{margin:6px 8px 0;border-radius:10px;background:linear-gradient(135deg,#ea580c,#dc2626);color:#fff;font-weight:900;font-size:15px;padding:6px 4px}
 .ff-n{position:absolute;top:6px;right:6px;min-width:28px;height:28px;border-radius:99px;background:#16a34a;color:#fff;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .ff-half{border:1.5px dashed #cbd5e1;background:#f8fafc;border-radius:10px;padding:5px;font-size:12.5px;font-weight:700;color:#64748b;cursor:pointer}
-.ff-t.ex .ff-full img,.ff-t.ex .ff-full i{height:64px}.ff-go{margin-top:12px;font-size:18px}
+.ff-t.ex .ff-ph,.ff-t.ex .ff-full img,.ff-t.ex .ff-full i{height:64px}.ff-go{margin-top:0;font-size:18px;width:100%}
 #sbar .ffbtn.mt{background:linear-gradient(160deg,#db2777,#9333ea);box-shadow:0 4px 12px rgba(147,51,234,.35)}
 .brand .hdrcam{flex:none;width:40px;height:36px;padding:0;border:0;border-radius:12px;font-size:19px;display:flex;align-items:center;justify-content:center;background:var(--grad,linear-gradient(135deg,#fb923c,#ea580c));color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
 .brand .hdrcam[aria-pressed="true"]{background:#22c55e}

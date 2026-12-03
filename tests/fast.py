@@ -11,9 +11,9 @@ srv.RequestHandlerClass.log_message = lambda *a: None
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 MOCK = open(os.path.join(H, "mock-firebase.js"), encoding="utf8").read() + "\n" + open(os.path.join(H, "..", "node_modules/jsbarcode/dist/JsBarcode.all.min.js"), encoding="utf8").read()
 errs = []
-HALF = """{[['ff-chowmein','Chowmein',70,'pl','2115'],['ff-momos','Momos Plate (8pc)',50,'pl','2113'],['ff-pav-bhaji','Pav Bhaji',80,'pl','2116'],['ff-extra-pav','Extra Pav',10,'pc','2117'],['ff-dosa-masala','Masala Dosa',100,'pc','2107']]
+HALF = """{[['ff-chowmein','Chowmein',70,'pl','2115'],['ff-momos','Momos Plate (8pc)',50,'pl','2113'],['ff-pav-bhaji','Pav Bhaji',80,'pl','2116'],['ff-extra-pav','Extra Pav',10,'pc','2117'],['ff-dosa-masala','Masala Dosa',100,'pc','2107'],['ff-dabeli','Dabeli',50,'pc','2118'],['ff-uttapam-onion','ONION UTTAPAM',120,'pc','2166']]
   .forEach(([id,name,sale,unit,code])=>{if(!item(id))S.items.push({id,name,cat:'fast',unit,sale,code,active:true})});if(!item('ff-chowmein-h'))S.items.push({id:'ff-chowmein-h',name:'CHOWMEIN HALF PLATE',short:'CHOWMEIN HALF',cat:'fast',unit:'pl',sale:40,code:'2161',active:true});
-  if(!item('ff-momos-h'))S.items.push({id:'ff-momos-h',name:'MOMOS HALF PLATE (4PC)',cat:'fast',unit:'pl',sale:30,code:'2162',active:true})}"""
+  if(!item('x7008'))S.items.push({id:'x7008',name:'BURGER',cat:'fast',unit:'pc',sale:60,code:'7008',active:true});if(!item('ff-momos-h'))S.items.push({id:'ff-momos-h',name:'MOMOS HALF PLATE (4PC)',cat:'fast',unit:'pl',sale:30,code:'2162',active:true})}"""
 
 
 async def main():
@@ -53,12 +53,18 @@ async def main():
         # बंद फास्ट फूड ग्रिड/खोज में नहीं; हाफ खोज में दिखे, ग्रिड में नहीं
         await pg.evaluate("S.cat='all';S.q='';renderBill()")
         ids = await pg.evaluate("billList().list.map(i=>i.id)")
-        assert "ff-dosa-masala" not in ids and "ff-chowmein-h" not in ids and "ff-chowmein" in ids, [i for i in ids if i.startswith("ff")]
-        await pg.evaluate("S.q='dosa';renderBill()"); assert "ff-dosa-masala" not in await pg.evaluate("billList().list.map(i=>i.id)")
+        # 03-12: नया मेन्यू — डोसा/उत्तपम दिखें, सिर्फ़ मेन्यू से बाहर (दाबेली) छिपे
+        assert "ff-dabeli" not in ids and "ff-chowmein-h" not in ids and "ff-chowmein" in ids and "ff-dosa-masala" in ids, [i for i in ids if i.startswith("ff")]
+        await pg.evaluate("S.q='dosa';renderBill()"); assert "ff-dosa-masala" in await pg.evaluate("billList().list.map(i=>i.id)")
         await pg.evaluate("S.q='chowmein half';renderBill()"); assert "ff-chowmein-h" in await pg.evaluate("billList().list.map(i=>i.id)")
         await pg.evaluate("S.q='';clearSearch();renderBill()")
         await pg.click("#ffBtn"); await pg.wait_for_timeout(300)
-        assert await pg.locator(".ff-sh .ff-full").count() == 4 and await pg.locator(".ff-sh #mtSec").count() == 1
+        assert await pg.locator(".ff-sh .ff-full").count() >= 7 and await pg.locator(".ff-sh #mtSec").count() == 1
+        sec = await pg.evaluate("[...document.querySelectorAll('.ff-sec')].map(s=>s.id+':'+[...s.querySelectorAll('[data-ffadd].ff-full')].map(b=>b.dataset.ffadd).join(','))")
+        assert sec[0].startswith("ffs-dosa:ff-dosa-masala") and any(x.startswith("ffs-uttapam:ff-uttapam-onion") for x in sec) and any("x7008" in x and x.startswith("ffs-snacks") for x in sec), sec
+        assert await pg.locator(".ff-sh [data-ffnav]").count() >= 5, "हिस्सों की पट्टी"
+        assert await pg.evaluate("SFF.isKot({id:'ff-uttapam-onion'})&&SFF.isKot({id:'x7008'})&&!SFF.isKot({id:'ff-kachori'})"), "डोसा/उत्तपम/बर्गर पर टोकन"
+        await pg.screenshot(path=os.path.join(SHOTS, "ff-menu.png"))
         await pg.click('[data-ffadd="ff-chowmein"]'); await pg.click('[data-ffadd="ff-chowmein"]'); await pg.click('[data-ffadd="ff-momos-h"]'); await pg.wait_for_timeout(200)
         cart = await pg.evaluate("S.cart.map(l=>[l.id,l.qty])")
         assert ["ff-chowmein", 2] in cart and ["ff-momos-h", 1] in cart, cart

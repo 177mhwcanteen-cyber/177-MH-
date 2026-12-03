@@ -1,0 +1,177 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261203-01",
+ "date": "2026-12-03",
+ "by": "विक्रम जी",
+ "note": "🍽️ नया फास्ट फूड मेन्यू-बोर्ड (03-12): नए — प्याज़ डोसा ₹90, मसाला चीज़ डोसा ₹130, उत्तपम ×3 (₹120/130/140); भाव — फ्राई मोमोज़ 70→80, पाव भाजी 80→70, एक्स्ट्रा पाव 10→20, पनीर टंडूरी पिज़्ज़ा 180→170, सैंडविच 70→90; मिक्स डोसा का नाम। फोटो बाकी (विक्रम जी भेजेंगे)",
+ "items": [
+  {
+   "id": "ff-dosa-onion",
+   "name": "ONION DOSA",
+   "short": "ONION DOSA",
+   "hi": "प्याज़ डोसा",
+   "alias": "onion dosa pyaz dosa प्याज डोसा",
+   "emoji": "🥞",
+   "cat": "fast",
+   "sub": "dosa",
+   "unit": "pc",
+   "code": "2164",
+   "mrp": 0,
+   "sale": 90,
+   "cost": 0,
+   "track": false
+  },
+  {
+   "id": "ff-dosa-cheese",
+   "name": "MASALA CHEESE DOSA",
+   "short": "MASALA CHEESE DOSA",
+   "hi": "मसाला चीज़ डोसा",
+   "alias": "masala cheese dosa चीज़ डोसा",
+   "emoji": "🧀",
+   "cat": "fast",
+   "sub": "dosa",
+   "unit": "pc",
+   "code": "2165",
+   "mrp": 0,
+   "sale": 130,
+   "cost": 0,
+   "track": false
+  },
+  {
+   "id": "ff-uttapam-onion",
+   "name": "ONION UTTAPAM",
+   "short": "ONION UTTAPAM",
+   "hi": "प्याज़ उत्तपम",
+   "alias": "onion uttapam utapam uthappam प्याज उत्तपम",
+   "emoji": "🫓",
+   "cat": "fast",
+   "sub": "uttapam",
+   "unit": "pc",
+   "code": "2166",
+   "mrp": 0,
+   "sale": 120,
+   "cost": 0,
+   "track": false
+  },
+  {
+   "id": "ff-uttapam-ot",
+   "name": "ONION TOMATO UTTAPAM",
+   "short": "ONION TOMATO UTTAPAM",
+   "hi": "प्याज़ टमाटर उत्तपम",
+   "alias": "onion tomato uttapam utapam टमाटर उत्तपम",
+   "emoji": "🫓",
+   "cat": "fast",
+   "sub": "uttapam",
+   "unit": "pc",
+   "code": "2167",
+   "mrp": 0,
+   "sale": 130,
+   "cost": 0,
+   "track": false
+  },
+  {
+   "id": "ff-uttapam-otc",
+   "name": "ONION TOMATO CAPSICUM UTTAPAM",
+   "short": "ONION TOM CAPSICUM UTTAP",
+   "hi": "प्याज़ टमाटर शिमला मिर्च उत्तपम",
+   "alias": "onion tomato capsicum uttapam utapam शिमला मिर्च उत्तपम",
+   "emoji": "🫓",
+   "cat": "fast",
+   "sub": "uttapam",
+   "unit": "pc",
+   "code": "2168",
+   "mrp": 0,
+   "sale": 140,
+   "cost": 0,
+   "track": false
+  },
+  {
+   "id": "ff-dosa-mix",
+   "name": "MIX DOSA",
+   "short": "MIX DOSA",
+   "upd": {
+    "name": {
+     "from": [
+      "Mix Dosa (Aloo/Paneer)",
+      "MIX DOSA (ALOO/PANEER)"
+     ],
+     "to": "MIX DOSA (PANEER+ALOO+MATAR)"
+    }
+   }
+  },
+  {
+   "id": "ff-momos-fried",
+   "name": "FRIED MOMOS",
+   "short": "FRIED MOMOS",
+   "upd": {
+    "sale": {
+     "from": [
+      70
+     ],
+     "to": 80
+    }
+   }
+  },
+  {
+   "id": "ff-pav-bhaji",
+   "name": "PAV BHAJI",
+   "short": "PAV BHAJI",
+   "upd": {
+    "sale": {
+     "from": [
+      80
+     ],
+     "to": 70
+    },
+    "name": {
+     "from": [
+      "Pav Bhaji",
+      "PAV BHAJI"
+     ],
+     "to": "PAV BHAJI (1 PLATE, 2 PAV)"
+    }
+   }
+  },
+  {
+   "id": "ff-extra-pav",
+   "name": "EXTRA PAV",
+   "short": "EXTRA PAV",
+   "upd": {
+    "sale": {
+     "from": [
+      10
+     ],
+     "to": 20
+    }
+   }
+  },
+  {
+   "id": "ff-pizza-paneer",
+   "name": "PANEER TANDOORI PIZZA",
+   "short": "PANEER TANDOORI PIZZA",
+   "upd": {
+    "sale": {
+     "from": [
+      180
+     ],
+     "to": 170
+    }
+   }
+  },
+  {
+   "id": "ff-sandwich",
+   "name": "SANDWICH",
+   "short": "SANDWICH",
+   "upd": {
+    "sale": {
+     "from": [
+      70
+     ],
+     "to": 90
+    }
+   }
+  }
+ ]
+}
