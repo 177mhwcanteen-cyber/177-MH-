@@ -949,6 +949,8 @@ html .ob-g>div{background:var(--surface2)}
 #ctray .cth span{flex:1}#ctray .cth button{border:0;background:#fed7aa;color:#7c2d12;border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px}
 #ctray .ctl{max-height:min(46vh,368px);overflow:auto;overscroll-behavior:contain}
 #ctray.min .ctl{display:none}
+/* 🔍 03-12: खोज चालू हो तो ट्रे की सूची छिपी, पतली पट्टी नीली — नतीजे कभी न ढकें */
+#ctray.qmin .ctl{display:none}#ctray.qmin .cth{background:linear-gradient(90deg,#dbeafe,#eff6ff);color:#1e3a8a}#ctray.qmin .cth span{font-weight:800}
 .ctr{display:grid;grid-template-columns:40px 1fr auto auto 30px;gap:8px;align-items:center;padding:5px 8px;border-bottom:1px solid var(--line,#f1f5f9);min-height:46px}
 .ctr:last-child{border-bottom:0}.ctr.hl{animation:ctrhl 1.6s ease}
 @keyframes ctrhl{0%{background:#bbf7d0}100%{background:transparent}}
@@ -1376,7 +1378,7 @@ function priceAsk(it){const o=+it.oldSale||0;
     closeSheet();toast("✓ "+it.name+" · "+rs(v));renderBill()};
   $("#sheet").onclick=e=>{if(e.target.matches("[data-close]")){closeSheet();return}if(e.target.closest("[data-pakeep]"))done(o);if(e.target.closest("[data-paok]"))done(parseFloat($("#paV").value)||0)};
   setTimeout(()=>{try{$("#paV").focus()}catch(e){}},50)}
-function renderBill(){setTimeout(qOverlay,0);setTimeout(()=>{try{window.SSX&&SSX.syncBar()}catch(e){}},0);
+function renderBill(){setTimeout(qOverlay,0);setTimeout(()=>{try{const t=$("#ctray");if(t&&S.tab==="bill"&&S.cart.length&&t.classList.contains("qmin")!==!!(S.q&&S.q.trim()&&!S._ctQShow))ctray(true)}catch(e){}},0);setTimeout(()=>{try{window.SSX&&SSX.syncBar()}catch(e){}},0);
   $("#demo").hidden=!S.demo;syncTab();renderBillTabs();
   $("#modes").innerHTML=[["walk","⭐ VIP ग्राहक",""],["udhar","उधार / क्रेडिट","ud"],["inst","अपनी संस्था","inst"]]
     .map(([k,v,c])=>`<button class="chip ${c}" aria-pressed="${S.mode===k}" data-mode="${k}">${v}</button>`).join("");
@@ -1590,7 +1592,11 @@ function ctray(show){let t=$("#ctray");
   /* 🔝 02-12 (विक्रम जी): जो अभी जोड़ा/बढ़ाया वह सबसे ऊपर बड़ी फोटो के साथ (पहचान के लिए) — पहले वाले नीचे छोटे */
   /* 02-12 (2): सिर्फ़ नया सामान ऊपर जाता है — मात्रा बढ़ाने पर पंक्ति अपनी जगह रहती है (आँखों के सामने से न हटे) */
   if(nw)S._ctTop=nw;if(S._ctTop&&!(S._ctTop in now))S._ctTop="";const L=S.cart.map((l,i)=>({l,i})).reverse();{const ti=L.findIndex(x=>(x.l.key||x.l.id)===S._ctTop);if(ti>0)L.unshift(L.splice(ti,1)[0])}
-  t.innerHTML=`<div class="cth"><span>🧾 चालू बिल · ${S.cart.length} सामान · ${rs(cartTotal())}</span><button type="button" data-ctmin>${t.classList.contains("min")?"▴ दिखाएँ":"▾ छोटा"}</button></div>
+  /* 🔍 03-12 (विक्रम जी): खोज लिखते समय ट्रे खोज के नतीजे ढक रही थी ("लिख क्या रहा हूँ, आ क्या रहा है") —
+     खोज में कुछ लिखा हो तो सामान-सूची अपने-आप छिपे, सिर्फ़ ऊपर की पतली पट्टी (कुल) रहे; खोज साफ़ होते ही ट्रे वापस। "▴ दिखाएँ" से उसी खोज में खोल सकते हैं। */
+  const qOn=!!(S.q&&S.q.trim());if(!qOn)S._ctQShow=0;const qmin=qOn&&!S._ctQShow;t.classList.toggle("qmin",qmin);
+  const minNow=t.classList.contains("min")||qmin;
+  t.innerHTML=`<div class="cth"><span>${qmin?`🔍 खोज चालू · बिल छिपा · ${S.cart.length} सामान · ${rs(cartTotal())}`:`🧾 चालू बिल · ${S.cart.length} सामान · ${rs(cartTotal())}`}</span><button type="button" data-ctmin>${minNow?"▴ दिखाएँ":"▾ छोटा"}</button></div>
   <div class="ctl">${L.map(({l,i},n)=>{const it=item(l.id),pc=isPc(l.unit),ps=it&&(SE.photoSrc(it)||it.sxImg);const kgL=!pc&&!l.changed&&!l.free&&l.rate>0;return `<div class="ctr${n===0?" ctbig":""}${(l.key||l.id)===hl?" hl":""}" data-cti="${i}">
     <span class="cti">${ps?`<img src="${esc(ps)}" alt="" loading="lazy" onerror="this.remove()">`:esc(l.emoji||"🛒")}</span>
     <span class="ctn"><b>${esc(appNm(l))}</b><small>₹${l.rate}${pc?"":"/"+(UNITS[l.unit]||l.unit)}${kgL?` · <i>₹${r2(l.amt)} = ${fq(l.qty,l.unit)}</i>`:""}${rkOf(l.id)?" · 📍"+esc(rkOf(l.id)):""}</small></span>
@@ -1602,7 +1608,7 @@ function ctray(show){let t=$("#ctray");
 function rmLog(l){try{if(S.isOwner||S.demo||!S.db||!l)return;const k=Date.now().toString(36)+Math.random().toString(36).slice(2,5);
   S.db.collection("days/"+today()+"/meta").doc("cartrm").set({e:{[k]:{ts:Date.now(),by:S.uid||"",byName:biller(),id:l.id,name:l.realName||l.name,qty:l.qty,unit:l.unit,amt:l.amt}}},{merge:true}).catch(()=>{})}catch(e){}}
 document.addEventListener("click",e=>{const t=e.target.closest("#ctray");if(!t)return;
-  if(e.target.closest("[data-ctmin]")){t.classList.toggle("min");lsSet("se_ctmin",t.classList.contains("min")?"1":"0");ctray(true);return}
+  if(e.target.closest("[data-ctmin]")){if(t.classList.contains("qmin")){S._ctQShow=1;t.classList.remove("min");lsSet("se_ctmin","0");ctray(true);return}if(S.q&&S.q.trim()&&!t.classList.contains("min")){S._ctQShow=0}t.classList.toggle("min");lsSet("se_ctmin",t.classList.contains("min")?"1":"0");ctray(true);return}
   const d=e.target.closest("[data-ctdec]");if(d){const l=S.cart.find(x=>x.id===d.dataset.ctdec&&!x.changed&&!x.free);if(l&&l.qty<=1)rmLog({...l});decItem(d.dataset.ctdec);return}
   const i=e.target.closest("[data-ctinc]");if(i){const x=item(i.dataset.ctinc);if(x)quickAdd(x,1);return}
   const am=e.target.closest("[data-ctamt]");if(am){const l=S.cart[+am.dataset.ctamt],x=l&&item(l.id);if(x){openQty(x,+am.dataset.ctamt);setTimeout(()=>{const a=$("#aIn");if(a){a.focus();a.select()}},60)}return}
