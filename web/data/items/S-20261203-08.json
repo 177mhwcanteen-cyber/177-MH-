@@ -1,0 +1,26 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261203-08",
+ "date": "2026-12-03",
+ "by": "विक्रम जी (3600)",
+ "note": "डिस्पोज़ल पेपर गिलास (छपा डिज़ाइन) पैकेट ₹60, स्टोर — गिनती बाकी",
+ "items": [
+  {
+   "id": "g-paper-glass-printed-pkt-60",
+   "name": "DISPOSABLE PAPER GLASS PRINTED PACKET",
+   "short": "PAPER GLASS PRINTED PKT",
+   "hi": "डिस्पोज़ल पेपर गिलास छपा पैकेट",
+   "alias": "disposable paper glass cup printed packet gilas डिस्पोजल गिलास कप स्टोर",
+   "cat": "kirana",
+   "sub": "disposal",
+   "unit": "pc",
+   "mrp": 60,
+   "sale": 60,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "e4d5b584"
+  }
+ ]
+}
