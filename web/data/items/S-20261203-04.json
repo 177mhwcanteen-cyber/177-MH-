@@ -1,0 +1,106 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261203-04",
+ "date": "2026-12-03",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई चैट 03-12 (11:54–12:36): टाटा सोडा ₹20, वंडर मिस्ट ₹130, रोस्टेड मूंगफली 500g ₹120 / 250g ₹60 (नए); टूथपिक ₹40 × 50; मलाई मावा रोल ₹560 (फोटो से अंदाज़ा — विक्रम जी से पक्का करना)",
+ "items": [
+  {
+   "id": "b8904043922027",
+   "name": "TATA I-SHAKTI A1 COOKING SODA 100 G",
+   "short": "TATA COOKING SODA 100G",
+   "hi": "टाटा आई-शक्ति खाने का सोडा 100 ग्राम",
+   "brand": "TATA",
+   "size": "100G",
+   "alias": "cooking soda khane ka soda meetha soda baking soda tata",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8904043922027",
+   "mrp": 20,
+   "sale": 20,
+   "cost": 0,
+   "ph": "67a770ba"
+  },
+  {
+   "id": "b8906004130168",
+   "name": "WONDER MIST LAVENDER AIR FRESHENER 100 G",
+   "short": "WONDER MIST LAVENDER",
+   "hi": "वंडर मिस्ट लैवेंडर एयर फ्रेशनर",
+   "brand": "WONDER MIST",
+   "size": "100G",
+   "alias": "air freshener room freshener lavender wonder mist toilet",
+   "cat": "kirana",
+   "sub": "pooja",
+   "unit": "pc",
+   "barcode": "8906004130168",
+   "mrp": 130,
+   "sale": 130,
+   "cost": 0,
+   "ph": "fdb35c4c"
+  },
+  {
+   "id": "g-roasted-peanuts-500g",
+   "name": "ROASTED PEANUTS 500 G",
+   "short": "ROASTED PEANUTS 500G",
+   "hi": "भुनी मूंगफली (रोस्टेड) 500 ग्राम",
+   "alias": "roasted peanuts moongfali bhuni mungfali salted peanut मूंगफली दाना",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "mrp": 0,
+   "sale": 120,
+   "cost": 0,
+   "ph": "b5ffadaf"
+  },
+  {
+   "id": "g-roasted-peanuts-250g",
+   "name": "ROASTED PEANUTS 250 G",
+   "short": "ROASTED PEANUTS 250G",
+   "hi": "भुनी मूंगफली (रोस्टेड) 250 ग्राम",
+   "alias": "roasted peanuts moongfali bhuni mungfali salted peanut मूंगफली दाना",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "mrp": 0,
+   "sale": 60,
+   "cost": 0,
+   "ph": "e6406461"
+  },
+  {
+   "id": "g-rony-large-tooth-picks-dibbi",
+   "name": "RONY LARGE TOOTH PICKS (DIBBI)",
+   "short": "RONY LARGE TOOTH PICKS (",
+   "mrp": 45,
+   "ph": "2c5f27d3",
+   "open": {
+    "qty": 50
+   },
+   "upd": {
+    "sale": {
+     "from": [
+      45,
+      42
+     ],
+     "to": 40
+    }
+   }
+  },
+  {
+   "id": "ms-mawa-roll",
+   "name": "MALAI MAWA ROLL",
+   "short": "MALAI MAWA ROLL",
+   "ph": "e541a4b9",
+   "upd": {
+    "sale": {
+     "from": [
+      480
+     ],
+     "to": 560
+    }
+   }
+  }
+ ]
+}
