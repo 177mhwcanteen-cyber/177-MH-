@@ -201,5 +201,28 @@ html .ff-sh .ff-half{font-size:11.5px;padding:3px 2px;border-radius:8px}html .ff
 html .ff-sh .ff-hot{font-size:10px;padding:1px 6px;left:4px;top:4px}html .ff-sh .ff-n{min-width:24px;height:24px;top:4px;right:4px;font-size:13px}
 html .ff-sh .ff-sec{margin-top:8px}html .ff-sh .ff-sec h4{padding:5px 10px;font-size:15px;margin:0 0 6px;border-radius:10px}
 html .ff-sh .ff-nv{padding:5px 10px;font-size:13px}html .ff-sh .ff-t.ex .ff-ph,html .ff-sh .ff-t.ex .ff-full img,html .ff-sh .ff-t.ex .ff-full i{height:62px}
+
+/* 🎨 03-12 (3, विक्रम जी: "सब लाल-लाल अच्छा नहीं") — शांत मेन्यू-कार्ड: सफ़ेद कार्ड, गहरी स्याही, नेवी मुख्य, केसरिया सिर्फ़ छोटे निशान।
+   Swiggy/Zomato/Toast जैसा: फोटो ही रंग दे, बाकी सब हल्का; भाव सादा + नेवी "+" बटन; चुना सामान नेवी किनारी। */
+html .ff-sh .ff-stat{padding:8px 4px;border-radius:14px;background:linear-gradient(135deg,#1e3a8a,#172554)}html .ff-sh .ff-stat b{font-size:17px}
+html .ff-sh .ff-bar{height:5px;background:#e2e8f0}html .ff-sh .ff-cheer{font-size:12.5px;color:#334155;font-weight:700}
+html .ff-sh .ff-nv,html .ff-sh .ff-nv.mt{background:#fff;border:1px solid #e2e8f0;color:#1e293b;font-weight:700;font-size:13px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+html .ff-sh .ff-nv:active{background:#eff6ff;border-color:#1e3a8a}
+html .ff-sh .ff-sec h4,html .ff-sh .mt-h{background:none;color:#0f172a;padding:2px 2px 6px;border-radius:0;border-bottom:2px solid #f1f5f9;font-size:16px;font-weight:800;margin:0 0 8px}
+html .ff-sh .ff-sec h4 small,html .ff-sh .mt-h span{color:#64748b;opacity:1;font-weight:600}html .ff-sh .mt-h b{font-size:16px}
+html .ff-sh .mt-h .chip{background:#f1f5f9;color:#1e293b}
+html .ff-sh .ff-full,html .ff-sh .mt-b{border:1px solid #e5e9f0;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.07);transition:transform .12s}
+html .ff-sh .ff-full:active,html .ff-sh .mt-b:active{transform:scale(.97)}
+html .ff-sh .ff-full:has(.ff-n){border-color:#1e3a8a;box-shadow:0 0 0 2px rgba(30,58,138,.18)}
+html .ff-sh .ff-ph,html .ff-sh .ff-full i,html .ff-sh .mt-b i{background:#f8fafc}
+html .ff-sh .ff-full b,html .ff-sh .mt-b b{color:#0f172a;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.2px}
+html .ff-sh .ff-p{position:relative;background:none;color:#0f172a;text-align:left;font-weight:800;font-size:14px;padding:2px 30px 0 7px;margin:3px 0 0}
+html .ff-sh .ff-p::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-45%);width:22px;height:22px;border-radius:50%;background:#1e3a8a;color:#fff;font-size:17px;line-height:22px;text-align:center;font-weight:700}
+html .ff-sh .mt-b span{color:#0f172a}
+html .ff-sh .ff-n{background:#ea580c;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+html .ff-sh .ff-hot{background:#fef3c7;color:#92400e;box-shadow:none;border:1px solid #fcd34d}
+html .ff-sh .ff-half{border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-weight:700}
+html .ff-sh .ff-go{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;border-radius:14px;box-shadow:0 6px 16px rgba(30,58,138,.28)}
+html .ff-sh .ff-go:disabled{background:#e2e8f0;color:#64748b;box-shadow:none;opacity:1}
 `;document.head.appendChild(st);
 })();
