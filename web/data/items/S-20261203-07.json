@@ -1,0 +1,335 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261203-07",
+ "date": "2026-12-03",
+ "by": "विक्रम जी (3600)",
+ "note": "13 नए: गरम मसाला, पानी पूरी मसाला, निंबू पानी ₹15, मावा रोल्स, बुश के 4 कलर, बटन मशरूम, 4 डिस्पोज़ल (स्टोर) · कोका-कोला ₹40 बारकोड+8 · सिल्वर दोना 10 · सरप्राइज़ एग कुल 10",
+ "items": [
+  {
+   "id": "b8906020730779",
+   "name": "SAVOUR SPICE VALLEY GARAM MASALA (SABUT) ₹10",
+   "short": "SPICEVALLEY GARAM MSL 10",
+   "hi": "स्पाइस वैली गरम मसाला साबुत ₹10",
+   "brand": "SAVOUR",
+   "alias": "savour spice valley garam masala sabut whole गरम मसाला साबुत",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8906020730779",
+   "mrp": 10,
+   "sale": 10,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "f7447f3b",
+   "open": {
+    "qty": 50,
+    "exp": "2027-09",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8906003511470",
+   "name": "JALANI PANI PURI MASALA ₹10",
+   "short": "JALANI PANI PURI MSL 10",
+   "hi": "जलानी पानी पूरी मसाला",
+   "brand": "JALANI",
+   "alias": "jalani pani puri golgappa masala पानी पूरी गोलगप्पा मसाला",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8906003511470",
+   "mrp": 10,
+   "sale": 10,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "d33e1172",
+   "open": {
+    "qty": 15,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8906003511869",
+   "name": "JALANI NIMBU PANI 30 G",
+   "short": "JALANI NIMBU PANI 30G",
+   "hi": "जलानी निंबू पानी 30 ग्राम",
+   "brand": "JALANI",
+   "size": "30g",
+   "alias": "jalani nimbu pani lemon drink powder निंबू पानी",
+   "cat": "kirana",
+   "sub": "drinks",
+   "unit": "pc",
+   "barcode": "8906003511869",
+   "mrp": 18,
+   "sale": 15,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "5c9a7f54",
+   "open": {
+    "qty": 20,
+    "exp": "2027-01",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8906060951004",
+   "name": "PELICAN MAWA ROLLS BOX",
+   "short": "PELICAN MAWA ROLLS BOX",
+   "hi": "पेलिकन मावा रोल्स डिब्बा",
+   "brand": "PELICAN",
+   "alias": "pelican mawa rolls toffee candy box मावा रोल टॉफी",
+   "cat": "kirana",
+   "sub": "sweet",
+   "unit": "pc",
+   "barcode": "8906060951004",
+   "mrp": 120,
+   "sale": 120,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "10-3",
+   "ph": "d7766db7",
+   "open": {
+    "qty": 1,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8907885002131",
+   "name": "BUSH ORANGE RED FOOD COLOUR 100G",
+   "short": "BUSH ORANGE RED 100G",
+   "hi": "बुश फूड कलर ऑरेंज रेड 100 ग्राम",
+   "brand": "BUSH",
+   "size": "100g",
+   "alias": "bush permicol orange red food colour powder रंग कलर",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8907885002131",
+   "mrp": 97,
+   "sale": 95,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "11-38",
+   "ph": "99bb9be6",
+   "open": {
+    "qty": 5,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8907885001332",
+   "name": "BUSH KESARI FOOD COLOUR 100G",
+   "short": "BUSH KESARI 100G",
+   "hi": "बुश फूड कलर केसरी 100 ग्राम",
+   "brand": "BUSH",
+   "size": "100g",
+   "alias": "bush permicol kesari food colour powder केसरी रंग कलर",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8907885001332",
+   "mrp": 120,
+   "sale": 120,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "11-37",
+   "ph": "d069e0f5",
+   "open": {
+    "qty": 6,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8907885001912",
+   "name": "BUSH RASPBERRY RED FOOD COLOUR 100G",
+   "short": "BUSH RASPBERRY RED 100G",
+   "hi": "बुश फूड कलर रास्पबेरी रेड 100 ग्राम",
+   "brand": "BUSH",
+   "size": "100g",
+   "alias": "bush permicol raspberry red food colour powder लाल रंग कलर",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8907885001912",
+   "mrp": 90,
+   "sale": 82,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "11-37",
+   "ph": "928d1444",
+   "open": {
+    "qty": 4,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8907885002025",
+   "name": "BUSH APPLE GREEN FOOD COLOUR 100G",
+   "short": "BUSH APPLE GREEN 100G",
+   "hi": "बुश फूड कलर एप्पल ग्रीन 100 ग्राम",
+   "brand": "BUSH",
+   "size": "100g",
+   "alias": "bush permicol apple green food colour powder हरा रंग कलर",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8907885002025",
+   "mrp": 125,
+   "sale": 120,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "11-37",
+   "ph": "bdc7d511",
+   "open": {
+    "qty": 8,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8906135520012",
+   "name": "DR. SMITH BUTTON MUSHROOM 800 G TIN",
+   "short": "DR SMITH MUSHROOM 800G",
+   "hi": "डॉ. स्मिथ बटन मशरूम 800 ग्राम टिन",
+   "brand": "DR. SMITH",
+   "size": "800g",
+   "alias": "dr smith button mushroom tin can मशरूम खुम्बी",
+   "cat": "kirana",
+   "sub": "achar",
+   "unit": "pc",
+   "barcode": "8906135520012",
+   "mrp": 200,
+   "sale": 160,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "15-4",
+   "ph": "b55a1ad9",
+   "open": {
+    "qty": 17,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "g-disposable-chini-katori-golden",
+   "name": "DISPOSABLE CHINI KATORI (GOLDEN) PACKET",
+   "short": "CHINI KATORI GOLDEN PKT",
+   "hi": "डिस्पोज़ल चीनी कटोरी सुनहरी पैकेट",
+   "alias": "disposable chini katori golden bowl डिस्पोजल कटोरी चीनी स्टोर",
+   "cat": "kirana",
+   "sub": "disposal",
+   "unit": "pc",
+   "mrp": 40,
+   "sale": 40,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "39cf8aeb",
+   "open": {
+    "qty": 15,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "g-ecodine-disposable-katori",
+   "name": "ECODINE DISPOSABLE KATORI PACKET",
+   "short": "ECODINE KATORI PKT",
+   "hi": "इकोडाइन डिस्पोज़ल कटोरी पैकेट",
+   "brand": "ECODINE",
+   "alias": "ecodine eco disposable katori bowl cane fiber इको कटोरी स्टोर",
+   "cat": "kirana",
+   "sub": "disposal",
+   "unit": "pc",
+   "mrp": 140,
+   "sale": 140,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "467c6bda",
+   "open": {
+    "qty": 13,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "g-greenvale-9-round-plate-25",
+   "name": "GREENVALE 9 INCH ROUND PLATE (25 PC)",
+   "short": "GREENVALE 9IN PLATE 25PC",
+   "hi": "ग्रीनवेल 9 इंच गोल प्लेट (25 पीस)",
+   "brand": "GREENVALE",
+   "size": "25pc",
+   "alias": "greenvale eco disposable round plate 9 inch 220mm प्लेट स्टोर",
+   "cat": "kirana",
+   "sub": "disposal",
+   "unit": "pc",
+   "mrp": 170,
+   "sale": 140,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "0467c9d1",
+   "open": {
+    "qty": 30,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "g-vip-disposable-katori",
+   "name": "VIP DISPOSABLE KATORI PACKET",
+   "short": "VIP KATORI PKT",
+   "hi": "VIP डिस्पोज़ल कटोरी पैकेट",
+   "brand": "VIP",
+   "alias": "vip disposable katori bowl thermocol कटोरी स्टोर",
+   "cat": "kirana",
+   "sub": "disposal",
+   "unit": "pc",
+   "mrp": 160,
+   "sale": 160,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "3f4df5bd",
+   "open": {
+    "qty": 16,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "g-coca-cola-medium",
+   "name": "COCA-COLA MEDIUM BOTTLE",
+   "barcode": "8901764012273",
+   "rack": "20-1",
+   "open": {
+    "qty": 8,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "g-silver-dona-pack-40",
+   "name": "SILVER FOIL DONA BOWL PACKET (40 PC)",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "g-krusherz-dodo-surprise-egg-choco-toy-jar-pc",
+   "name": "KRUSHERZ DODO SURPRISE EGG (CHOCO + TOY) 1 PC",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  }
+ ],
+ "min": "1.221"
+}
