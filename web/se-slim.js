@@ -13,8 +13,8 @@ R.SLIM_SHOW=[["vip","★ VIP CUSTOMER पट्टी"],["tag","टैगला�
 /* 🎟️ 02-12: टोकन पर क्या छपे · 📄 2 इंच चालान (संस्था) पर क्या छपे — विक्रम जी: "हर चीज़ के बटन" */
 R.TOK_SHOW=[["shop","🏪 दुकान · FAST FOOD"],["rate","₹ भाव / रकम"],["plates","🍽️ कुल प्लेट"],["no","🧾 बिल नंबर"],["time","🕐 समय"],["cut","✂ काटने की लाइन"]];
 R.CH_SHOW=[["party","🏢 संस्था का नाम (बड़ा)"],["time","📅 तारीख-समय"],["by","🚚 माल लाए"],["sr","🔢 क्र."],["rate","₹ मात्रा × खरीद भाव"],["count","सामान गिनती"],["note","📝 खरीद भाव पर · मुनाफ़ा नहीं"],["barcode","🔢 चालान का बारकोड"],["sign","✍️ लेने वाले के हस्ताक्षर"]];
-R.TOK_THEMES=[["box","1 मोटा बॉर्डर"],["double","2 दोहरा बॉर्डर"],["ticket","3 सिनेमा टिकट"],["band","4 काली पट्टी"],["circle","5 गोल नंबर"],["coupon","6 कूपन (डैश)"],["vip","7 VIP ★"]];
-const SDEF={theme:"classic",tok:"box",shop:"177 MH CANTEEN",show:{vip:1,tag:0,addr:0,sr:0,count:1,saved:1,pay:1,points:0,biller:0,phone:0,barcode:0,lines:1,thanks:1},lines:["","",""],
+R.TOK_THEMES=[["hi","⭐ हिंदी · गोल नंबर · तारीख (नया)"],["box","1 मोटा बॉर्डर"],["double","2 दोहरा बॉर्डर"],["ticket","3 सिनेमा टिकट"],["band","4 काली पट्टी"],["circle","5 गोल नंबर"],["coupon","6 कूपन (डैश)"],["vip","7 VIP ★"]];
+const SDEF={theme:"classic",tok:"box",tok2:"hi",shop:"177 MH CANTEEN",show:{vip:1,tag:0,addr:0,sr:0,count:1,saved:1,pay:1,points:0,biller:0,phone:0,barcode:0,lines:1,thanks:1},lines:["","",""],
   tk:{shop:1,rate:1,plates:1,no:1,time:1,cut:1},ch:{on:1,party:1,time:1,by:1,sr:1,rate:1,count:1,note:1,barcode:0,sign:1}};
 R.slimCfg=function(){let c={};try{c=(R.cfg().slim)||{}}catch(e){}return {...SDEF,...c,show:{...SDEF.show,...(c.show||{})},tk:{...SDEF.tk,...(c.tk||{})},ch:{...SDEF.ch,...(c.ch||{})},lines:[...(c.lines||SDEF.lines),"","",""].slice(0,3)}};
 R.saveSlim=function(patch){const cur=R.slimCfg();R.save({slim:{...cur,...patch,show:{...cur.show,...(patch.show||{})},tk:{...cur.tk,...(patch.tk||{})},ch:{...cur.ch,...(patch.ch||{})}}})};
@@ -100,7 +100,7 @@ R.slim=function(b,o,widthPx,sc){o=o||{};sc=sc||R.slimCfg();const th=sc.theme||"c
 /* ================= 🎟️ टोकन (KOT) — 7 डिज़ाइन ================= */
 /* lines = फास्ट फूड वाली पंक्तियाँ; ऊपर ✂ काटने की लाइन, चारों ओर बॉर्डर, बड़ा टोकन नंबर, सामान + फुल/हाफ + भाव */
 R.kot=function(b,o,widthPx,theme,tkc){o=o||{};const L=(b.lines||[]).filter(l=>window.SFF&&SFF.isKot(l));if(!L.length||!b.tok)return null;const tk=tkc||R.slimCfg().tk;
-  const th=theme||R.slimCfg().tok||"box",W=widthPx||SE.printer.width,k=W/384,px=n=>Math.round(n*k),P=Math.round(W*.05),MID=W/2;
+  const th=theme||R.slimCfg().tok2||"hi";if(th==="hi")return R.kotHi(b,o,widthPx,tkc);const W=widthPx||SE.printer.width,k=W/384,px=n=>Math.round(n*k),P=Math.round(W*.05),MID=W/2;
   const {c,x}=canvasKit(W);let y=px(6);
   const font=(sz,w,fam)=>{x.font=`${w||700} ${sz}px ${fam||F}`};
   /* ✂ काटने की लाइन */
@@ -129,6 +129,52 @@ R.kot=function(b,o,widthPx,theme,tkc){o=o||{};const L=(b.lines||[]).filter(l=>wi
   else if(th==="ticket"){const r=px(14),mid=(y0+y1)/2;x.lineWidth=Math.max(2,px(3));x.beginPath();x.moveTo(bx,y0);x.lineTo(bx+bw,y0);x.lineTo(bx+bw,mid-r);x.arc(bx+bw,mid,r,-Math.PI/2,Math.PI/2,true);x.lineTo(bx+bw,y1);x.lineTo(bx,y1);x.lineTo(bx,mid+r);x.arc(bx,mid,r,Math.PI/2,-Math.PI/2,true);x.closePath();x.stroke()}
   y=y1+px(14);
   return crop(c,y)};
+
+
+/* 🎟️ 03-12 (विक्रम जी): हिंदी टोकन — रसोई वाले अंग्रेज़ी नहीं पढ़ते। पूरा ब्योरा docs/हिंदी-टोकन-प्रॉम्प्ट-03-12.txt
+   बाएँ: टोकन · बड़ी तारीख + समय (पुराना टोकन दोबारा न चले) | दाएँ: गोले में नंबर · हर सामान: बड़ा हिंदी नाम, नीचे छोटा अंग्रेज़ी,
+   मात्रा × भाव = रकम · कुल प्लेट + कुल ₹ · चारों कोनों पर ✂ + कटिंग की डैश-लाइन */
+const HIW={BURGER:"बर्गर",CHOWMEIN:"चाउमीन",MOMOS:"मोमोज़",DOSA:"डोसा",PIZZA:"पिज़्ज़ा",SANDWICH:"सैंडविच",PAV:"पाव",BHAJI:"भाजी",UTTAPAM:"उत्तपम",SAMOSA:"समोसा",KACHORI:"कचौरी",DHOKLA:"ढोकला",DABELI:"दाबेली",PATTIES:"पैटीज़",TEA:"चाय",CHAI:"चाय",COFFEE:"कॉफ़ी",MAGGI:"मैगी",FRIES:"फ्राइज़",PANEER:"पनीर",MASALA:"मसाला",ONION:"प्याज़",CHEESE:"चीज़",VEG:"वेज",HALF:"हाफ",FULL:"फुल",PLATE:"प्लेट",FRIED:"फ्राई",FRY:"फ्राई",EXTRA:"एक्स्ट्रा"};
+R.hiName=function(l){const i=typeof item==="function"?item(l.id):null;let h=String((i&&i.hi)||l.hi||"").trim();
+  if(!h){const w=String(l.name||"").toUpperCase().replace(/[^A-Z ]/g," ").split(/\s+/).filter(Boolean);const t=w.map(x=>HIW[x]).filter(Boolean);if(t.length&&t.length>=Math.ceil(w.length/2))h=t.join(" ")}
+  return h};
+R.kotHi=function(b,o,widthPx,tkc){const L=(b.lines||[]).filter(l=>window.SFF&&SFF.isKot(l));if(!L.length||!b.tok)return null;const tk=tkc||R.slimCfg().tk;
+  const W=widthPx||SE.printer.width,k=W/384,px=n=>Math.round(n*k),P=Math.round(W*.045),MID=W/2;const {c,x}=canvasKit(W,2400);
+  const font=(sz,w,fam)=>{x.font=`${w||700} ${sz}px ${fam||F}`};const tw=t=>x.measureText(t).width;
+  const ox=P,ow=W-2*P,oy=px(14),bx=ox+px(10),bw=ow-px(20);let y=oy+px(14);const y0=y;
+  /* ऊपर: बाएँ तारीख-समय, दाएँ गोला */
+  const d=new Date(b.ts||Date.now()),dd=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear(),
+    tm=d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true}).toUpperCase();
+  const r=px(46),cx=bx+bw-r-px(8),cy=y+r+px(4);x.lineWidth=Math.max(3,px(5));x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
+  const num=String(b.tok).padStart(2,"0");font(px(num.length>2?36:46),800,FB);x.fillText(num,cx-tw(num)/2,cy-px(num.length>2?20:26));
+  font(px(12),800);const tl="टोकन",tlw=tw(tl);x.fillStyle="#fff";x.fillRect(cx-tlw/2-px(5),cy+r-px(9),tlw+px(10),px(18));x.fillStyle="#000";x.fillText(tl,cx-tlw/2,cy+r-px(10));
+  const lx=bx+px(6);font(px(17),800);x.fillText("टोकन नं. "+num,lx,y);y+=px(24);
+  if(tk.time!==0){font(px(30),800,FB);x.fillText(dd,lx,y);y+=px(34);font(px(30),800,FB);x.fillText(tm,lx,y);y+=px(36)}
+  y=Math.max(y,cy+r+px(14));
+  const dash=yy=>{for(let i=bx+px(6);i<bx+bw-px(6);i+=px(9))x.fillRect(i,yy,px(5),Math.max(2,px(2)))};
+  dash(y);y+=px(10);
+  /* हर सामान */
+  let plates=0;L.forEach((l,ix)=>{const q=Math.round(+l.qty*100)/100;plates+=+l.qty||0;
+    const pl=SFF.plateTag(l),plH=pl==="HALF PLATE"?"हाफ प्लेट":pl==="FULL PLATE"?"फुल प्लेट":"";
+    let hn=R.hiName(l);if(hn&&plH&&!/प्लेट/.test(hn))hn+=" · "+plH;const en=R.slimName(l.name);
+    if(hn){font(px(27),800,FB);for(const t of wrap(x,hn,bw-px(16)).slice(0,2)){x.fillText(t,lx,y);y+=px(31)}
+      font(px(13),700);x.fillText(en,lx,y);y+=px(19)}
+    else{font(px(24),800,FB);for(const t of wrap(x,en+(plH?" · "+pl:""),bw-px(16)).slice(0,2)){x.fillText(t,lx,y);y+=px(28)}}
+    font(px(20),800);const qt=q+" "+(plH||/प्लेट|plate/i.test(hn+en)?"प्लेट":"नग");x.fillText("×  "+qt+(tk.rate?"   @ "+money(+l.rate||(+l.amt/(+l.qty||1))):""),lx,y);
+    if(tk.rate){const a=money(l.amt);font(px(22),800,FB);x.fillText(a,bx+bw-px(6)-tw(a),y-px(2))}y+=px(30);
+    if(ix<L.length-1){x.globalAlpha=.35;dash(y-px(4));x.globalAlpha=1;y+=px(6)}});
+  /* कुल */
+  y+=px(2);x.fillRect(bx+px(6),y,bw-px(12),Math.max(2,px(3)));y+=px(10);
+  font(px(22),800,FB);const pt="कुल: "+(Math.round(plates*100)/100)+(L.length>1?" ("+L.length+" चीज़ें)":"");if(tk.plates!==0)x.fillText(pt,lx,y);
+  if(tk.rate){const tot=money(L.reduce((a,l)=>a+(+l.amt||0),0));font(px(28),800,FB);x.fillText(tot,bx+bw-px(6)-tw(tot),y-px(4))}y+=px(36);
+  {const parts=[tk.no?"बिल "+(b.no||""):"",tk.shop?(String(R.slimCfg().shop||"177 MH").replace(/\s*CANTEEN\s*$/i,"")||"177 MH")+" · फास्ट फूड":""].filter(Boolean);
+   if(parts.length){font(px(13),700);const t=parts.join("  ·  ");x.fillText(t,MID-tw(t)/2,y);y+=px(22)}}
+  const y1=y+px(4);x.lineWidth=Math.max(3,px(4));x.strokeRect(bx,y0-px(8),bw,y1-y0+px(8));
+  /* बाहर कटिंग की डैश-लाइन + चारों कोनों पर ✂ */
+  const oy1=y1+px(12);if(tk.cut!==0){x.lineWidth=Math.max(1,px(1.6));x.setLineDash([px(7),px(5)]);x.strokeRect(ox,oy,ow,oy1-oy);x.setLineDash([]);
+    font(px(26),800,"Noto Sans Symbols 2","Segoe UI Symbol",F);font(px(26),800,'"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans",sans-serif');[[ox,oy],[ox+ow,oy],[ox,oy1],[ox+ow,oy1]].forEach(([a,bb])=>{const s="✂",sw=tw(s);x.fillStyle="#fff";x.fillRect(a-sw/2-px(2),bb-px(14),sw+px(4),px(28));x.fillStyle="#000";x.fillText(s,a-sw/2,bb-px(14))})}
+  return crop(c,oy1+px(16))};
+
 /* बिल + नीचे टोकन एक ही तस्वीर (एक ही छपाई — दो छपाई आपस में न मिलें) */
 const BASE=SE.receiptCanvas;
 SE.receiptCanvas=function(b,o,w){if(o&&o.slim&&b&&b.mode==="inst"&&R.slimCh){try{return R.slimCh(b,o,w)}catch(e){console.warn("slimCh",e)}}const cv=BASE(b,o,w);try{if(o&&o.kot&&b&&b.tok&&b.mode!=="inst"&&window.SFF){const t=R.kot(b,o,cv.width);if(t){const out=document.createElement("canvas");out.width=cv.width;out.height=cv.height+t.height;const g=out.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,out.width,out.height);g.drawImage(cv,0,0);g.drawImage(t,0,cv.height);return out}}}catch(e){console.warn("kot",e)}return cv};
@@ -194,7 +240,7 @@ R.slimSettingsHTML=function(){if(typeof S==="undefined"||!S.isOwner)return "";co
   <div data-slpane="tok" ${T!=="tok"?"hidden":""}>
   <p class="note" style="margin:0">⚡ फास्ट फूड (चाउमीन, मोमोज़, पाव भाजी) वाले बिल के नीचे यह टोकन अपने-आप छपता है — ✂ लाइन से काटकर रसोई में दें।</p>
   <b class="sl-t">1️⃣ टोकन का डिज़ाइन (7) — टैप करके चुनें</b>
-  <div class="sl2-grid">${R.TOK_THEMES.map(([kk,v])=>`<button type="button" class="sl2-c${sc.tok===kk?" on":""}" data-sltok="${kk}" aria-pressed="${sc.tok===kk}"><canvas data-stp="${kk}"></canvas><span>${v}</span></button>`).join("")}</div>
+  <div class="sl2-grid">${R.TOK_THEMES.map(([kk,v])=>`<button type="button" class="sl2-c${sc.tok2===kk?" on":""}" data-sltok="${kk}" aria-pressed="${sc.tok2===kk}"><canvas data-stp="${kk}"></canvas><span>${v}</span></button>`).join("")}</div>
   <b class="sl-t">2️⃣ टोकन पर क्या-क्या छपे</b>${tg(R.TOK_SHOW,sc.tk,"tkshow")}
   <b class="sl-t">3️⃣ असल में ऐसा छपेगा <small class="note">(बिल + नीचे टोकन, एक ही पर्ची)</small></b><div class="slimprev" style="max-height:none"><canvas id="slTkPrev" aria-label="बिल और टोकन की झलक"></canvas></div></div>
   <button type="button" class="big ghost" data-prnsheet>🖨️ प्रिंटर · 🧾 टेस्ट पर्ची</button></div>`};
@@ -208,7 +254,7 @@ document.addEventListener("click",e=>{let t;
     document.querySelectorAll("[data-slpane]").forEach(p=>{p.hidden=p.dataset.slpane!==R._slTab});setTimeout(R.drawSlimPrevs,0);return}
   if((t=e.target.closest("[data-chon]"))){R.saveSlim({ch:{on:t.dataset.chon==="1"?1:0}});document.querySelectorAll("[data-chon]").forEach(z=>z.setAttribute("aria-pressed",String(z===t)));return}
   if((t=e.target.closest("[data-slth]"))){R.saveSlim({theme:t.dataset.slth});document.querySelectorAll("[data-slth]").forEach(z=>{z.classList.toggle("on",z===t);z.setAttribute("aria-pressed",String(z===t))});setTimeout(R.drawSlimPrevs,0);return}
-  if((t=e.target.closest("[data-sltok]"))){R.saveSlim({tok:t.dataset.sltok});document.querySelectorAll("[data-sltok]").forEach(z=>{z.classList.toggle("on",z===t);z.setAttribute("aria-pressed",String(z===t))});setTimeout(R.drawSlimPrevs,0);return}
+  if((t=e.target.closest("[data-sltok]"))){R.saveSlim({tok2:t.dataset.sltok});document.querySelectorAll("[data-sltok]").forEach(z=>{z.classList.toggle("on",z===t);z.setAttribute("aria-pressed",String(z===t))});setTimeout(R.drawSlimPrevs,0);return}
   if(e.target.closest("[data-prnsheet]")){R.prnSheet();return}});
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset)return;const sw=on=>{const l=t.closest(".sl-sw");if(l)l.classList.toggle("on",on);setTimeout(R.drawSlimPrevs,0)};
   if(t.dataset.slshow){R.saveSlim({show:{[t.dataset.slshow]:t.checked?1:0}});sw(t.checked);return}
