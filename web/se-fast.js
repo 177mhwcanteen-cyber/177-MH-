@@ -189,5 +189,17 @@ html .brand .who{flex:none;width:36px;height:36px;max-width:36px;padding:0;borde
 .mt-b b{font-size:12.5px;line-height:1.15;margin:4px 4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
 .mt-b span{font-size:12px;font-weight:900;color:#9d174d}
 .mt-x{position:absolute;top:-6px;left:-6px;width:28px;height:28px;border-radius:50%;border:0;background:#dc2626;color:#fff;font-weight:900;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.mt-add{display:grid;gap:6px;margin:0 0 8px}.mt-r{text-align:left;border:1.5px dashed #c084fc;background:#faf5ff;border-radius:10px;padding:8px 10px;font-weight:700;cursor:pointer;color:inherit}.mt-r small{color:#6b21a8}`;document.head.appendChild(st);
+.mt-add{display:grid;gap:6px;margin:0 0 8px}.mt-r{text-align:left;border:1.5px dashed #c084fc;background:#faf5ff;border-radius:10px;padding:8px 10px;font-weight:700;cursor:pointer;color:inherit}.mt-r small{color:#6b21a8}
+/* 📏 03-12 (2, विक्रम जी: "फोटो बहुत बड़े, जगह ज़्यादा, स्क्रॉल करना पड़ता है") — छोटी टाइलें, एक लाइन में 3, एक नज़र में पूरा हिस्सा */
+html .ff-sh .ff-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,100px),1fr));gap:6px}
+html .ff-sh .ff-full{border-width:1.5px;border-radius:12px;padding:0 0 5px}
+html .ff-sh .ff-ph,html .ff-sh .ff-full img,html .ff-sh .ff-full i{height:62px}html .ff-sh .ff-full i{font-size:30px}
+html .ff-sh .ff-full b{font-size:12.5px;line-height:1.15;margin-top:4px;padding:0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
+html .ff-sh .ff-full small{display:none}
+html .ff-sh .ff-p{margin:4px 5px 0;border-radius:8px;font-size:13.5px;padding:3px 2px}
+html .ff-sh .ff-half{font-size:11.5px;padding:3px 2px;border-radius:8px}html .ff-sh .ff-t{gap:4px}
+html .ff-sh .ff-hot{font-size:10px;padding:1px 6px;left:4px;top:4px}html .ff-sh .ff-n{min-width:24px;height:24px;top:4px;right:4px;font-size:13px}
+html .ff-sh .ff-sec{margin-top:8px}html .ff-sh .ff-sec h4{padding:5px 10px;font-size:15px;margin:0 0 6px;border-radius:10px}
+html .ff-sh .ff-nv{padding:5px 10px;font-size:13px}html .ff-sh .ff-t.ex .ff-ph,html .ff-sh .ff-t.ex .ff-full img,html .ff-sh .ff-t.ex .ff-full i{height:62px}
+`;document.head.appendChild(st);
 })();

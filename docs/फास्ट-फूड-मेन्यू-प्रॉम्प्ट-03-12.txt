@@ -19,3 +19,9 @@
 • फोटो: नए 5 की बाकी — विक्रम जी AI फोटो भेजेंगे → `scripts/pack.py` से उसी id पर photo (ff-dosa-onion, ff-dosa-cheese,
   ff-uttapam-onion, ff-uttapam-ot, ff-uttapam-otc) → `scripts/photo_fix.py`। तब तक इमोजी।
 == जाँच == tests/fast.py (हिस्सों का क्रम, उत्तपम, बर्गर नाम से, टोकन) + a11y + chaar + packs।
+
+== 03-12 (2) 📏 छोटी टाइलें (विक्रम जी: "फोटो बहुत बड़े, स्क्रॉल करना पड़ता है") ==
+• एक लाइन में 3 टाइल (minmax 100px), फोटो 62px, नाम 2 लाइन तक, हिंदी नाम छिपा (खोज में मिलता है), छोटा भाव-बटन, छोटे हिस्सा-सिर।
+• CSS: se-fast.js के आख़िर में `html .ff-sh …` नियम।
+== फोटो बाकी (AI फोटो के प्रॉम्प्ट विक्रम जी को दिए, सब्ज़ी वाले ढंग से: plain light grey background, square, realistic, no text) ==
+ff-dosa-onion · ff-dosa-cheese · ff-uttapam-onion · ff-uttapam-ot · ff-uttapam-otc · ms-white-peda · BURGER (ऐप में बना, id ऐप से)
