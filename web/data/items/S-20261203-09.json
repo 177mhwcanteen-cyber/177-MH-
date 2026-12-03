@@ -1,0 +1,34 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261203-09",
+ "date": "2026-12-03",
+ "by": "विक्रम जी (3600)",
+ "note": "एम-सील फटाफट ₹10 ×13, काउंटर 22-2",
+ "items": [
+  {
+   "id": "b8901860020516",
+   "name": "PIDILITE M-SEAL PHATAPHAT EPOXY ₹10",
+   "short": "M-SEAL PHATAPHAT 10",
+   "hi": "एम-सील फटाफट ₹10",
+   "brand": "PIDILITE",
+   "alias": "m-seal mseal phataphat epoxy putty pidilite एम सील फटाफट",
+   "cat": "daily",
+   "sub": "tools",
+   "unit": "pc",
+   "barcode": "8901860020516",
+   "mrp": 10,
+   "sale": 10,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "22-2",
+   "ph": "6fe4e654",
+   "open": {
+    "qty": 13,
+    "exp": "",
+    "batchNo": ""
+   }
+  }
+ ]
+}
