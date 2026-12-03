@@ -949,6 +949,10 @@ html .ob-g>div{background:var(--surface2)}
 #ctray .cth span{flex:1}#ctray .cth button{border:0;background:#fed7aa;color:#7c2d12;border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px}
 #ctray .ctl{max-height:min(46vh,368px);overflow:auto;overscroll-behavior:contain}
 #ctray.min .ctl{display:none}
+/* 👆 03-12: ट्रे की फोटो = टैप से +1 — कोने में छोटा "＋1" निशान, दबाते ही हल्का दबाव */
+#ctray .cti{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s}#ctray .cti:active{transform:scale(.92)}
+#ctray .cti .ctplus{position:absolute;right:1px;bottom:1px;z-index:2;font-style:normal;font-size:10px;font-weight:900;line-height:1;padding:3px 4px;border-radius:8px;background:#16a34a;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);pointer-events:none}
+#ctray .ctr.ctbig .cti .ctplus{font-size:13px;padding:4px 6px;right:2px;bottom:2px}
 /* 🔍 03-12: खोज चालू हो तो ट्रे की सूची छिपी, पतली पट्टी नीली — नतीजे कभी न ढकें */
 #ctray.qmin .ctl{display:none}#ctray.qmin .cth{background:linear-gradient(90deg,#dbeafe,#eff6ff);color:#1e3a8a}#ctray.qmin .cth span{font-weight:800}
 .ctr{display:grid;grid-template-columns:40px 1fr auto auto 30px;gap:8px;align-items:center;padding:5px 8px;border-bottom:1px solid var(--line,#f1f5f9);min-height:46px}
@@ -1187,6 +1191,19 @@ function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function toast(m,ms){if(document.documentElement.classList.contains("camon")){const c=$("#camlast");if(c)c.textContent=m;if(/^[✓📦]/.test(m))return}const t=$("#toast");t.textContent=m;t.classList.toggle("xw",!!ms);t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,ms||2200)}
 function insts(){return (S.settings.insts&&S.settings.insts.length)?S.settings.insts:["177 वेट कैंटीन","मारवाड़ रसोई (होटल)","रामविनायक डोसा पॉइंट","सब्ज़ी एक्सप्रेस"]}
 function item(id){return S.items.find(i=>i.id===id)}
+/* 🗂️ 03-12 (विक्रम जी): बिल के हिस्से — किराना·दुकान, सब्ज़ी-फल, मिठाई, दूध-दही·बेकरी·अन्य (पनीर/लस्सी मिठाई में न दिखें), फास्ट फूड (आख़िर में, टोकन के ठीक ऊपर)।
+   छपा बिल (3 इंच + 2 इंच), फास्ट फूड शीट की नीचे वाली पट्टी — सब यही इस्तेमाल करते हैं। ब्योरा docs/बिल-हिस्से-और-फास्ट-फूड-पट्टी-प्रॉम्प्ट-03-12.txt */
+const BSEG=[["shop","🛒","किराना · दुकान","GROCERY"],["sabzi","🥬","सब्ज़ी-फल","VEGETABLES"],["mithai","🍬","मिठाई","SWEETS"],["other","🥛","दूध-दही · बेकरी · अन्य","DAIRY & BAKERY"],["ff","⚡","फास्ट फूड","FAST FOOD"]];
+const BSEG_DAIRY=/PANEER|LASSI|DAHI|CURD|CHHACH|CHAAS|BUTTER ?MILK|SHRIKHAND|RAITA|MILK\b|पनीर|लस्सी|दही|छाछ|श्रीखंड|दूध/i,BSEG_SWEET=/CHEW|CANDY|TOFFEE|CHOCO|BISCUIT|POWDER|CAKE|BARFI|BURFI|PEDA|LADDU|LADOO|KATLI|ROLL|HALWA|RABRI|KALAKAND|RASGULLA|GULAB|JALEBI|SOAN|बर्फी|पेड़ा|लड्डू|कतली|हलवा|रबड़ी|कलाकंद|रसगुल्ला|जलेबी/i;
+function billSeg(l){try{if(!l)return "shop";const id=String(l.id||"");if(l.sx||id.startsWith("sx-"))return "sabzi";const it=item(id);if(!it)return "shop";if(it.sx)return "sabzi";const c=mcat(it);
+  if(c==="sabzi")return "sabzi";if(c==="fast"||c==="mela"||(window.SFF&&SFF.menuSet&&SFF.menuSet().has(id)))return "ff";
+  const nm=String(it.name||"")+" "+String(it.hi||"");
+  if(BSEG_DAIRY.test(nm)&&!BSEG_SWEET.test(nm))return "other";
+  if(c==="mithai")return it.sub==="bakery"?"other":"mithai";
+  if(it.sub==="dairy")return "other";return "shop"}catch(e){return "shop"}}
+function billSegs(lines){const G={};(lines||[]).forEach(l=>{const k=billSeg(l);(G[k]=G[k]||[]).push(l)});
+  return BSEG.filter(([k])=>G[k]).map(([k,e,t,en])=>({k,e,t,en,lines:G[k],sum:Math.round(G[k].reduce((a,l)=>a+(+l.amt||0),0)*100)/100}))}
+window.billSeg=billSeg;window.billSegs=billSegs;
 function priceOf(it){return +it.sale||0} /* संस्था: चुनते समय बिक्री भाव, सेव होते ही खरीद भाव (SB.instReprice) */
 /* 🎨 हर सामान की अपने-आप सुंदर टाइल — नया सामान जुड़ते ही बिना फोटो के भी रंग, चिह्न और ब्रांड नाम (art() नाम से तय, हर अपडेट में अपने-आप) */
 const BRAND_ART=[[/vimal|विमल/i,4,"🌿","विमल"],[/rajni|रजनी/i,198,"🌸","रजनीगंधा"],[/tansen|तानसेन/i,228,"🎵","तानसेन"],[/sigg|signature|सिग्नेचर/i,200,"✒️","Siggnature"],[/nevla|नेवला/i,288,"🍂","नेवला"],[/ganesh|गणेश/i,42,"🍂","गणेश 701"],[/\b502\b|pataka|पटाका/i,262,"🎆","502 पटाका"],[/gold flake|गोल्ड फ्लेक/i,38,"🚬","Gold Flake"],[/classic|क्लासिक/i,214,"🚬","Classic"],[/amul|अमूल/i,212,"🥛","Amul"],[/haldiram|हल्दीराम/i,352,"🥨","Haldiram"],[/bikaji|बीकाजी/i,18,"🥨","Bikaji"],[/cadbury|dairy milk|5 star|perk/i,280,"🍫","Cadbury"],[/parle/i,48,"🍪","Parle"],[/britannia/i,356,"🍪","Britannia"],[/pepsi|coca|coke|thums|sprite|fanta|7up|mirinda|limca|maaza|frooti|slice/i,0,"🥤",""],[/lays|kurkure|bingo|uncle chips/i,30,"🍟",""],[/maggi|yippee|noodle/i,50,"🍜",""]];
@@ -1598,7 +1615,7 @@ function ctray(show){let t=$("#ctray");
   const minNow=t.classList.contains("min")||qmin;
   t.innerHTML=`<div class="cth"><span>${qmin?`🔍 खोज चालू · बिल छिपा · ${S.cart.length} सामान · ${rs(cartTotal())}`:`🧾 चालू बिल · ${S.cart.length} सामान · ${rs(cartTotal())}`}</span><button type="button" data-ctmin>${minNow?"▴ दिखाएँ":"▾ छोटा"}</button></div>
   <div class="ctl">${L.map(({l,i},n)=>{const it=item(l.id),pc=isPc(l.unit),ps=it&&(SE.photoSrc(it)||it.sxImg);const kgL=!pc&&!l.changed&&!l.free&&l.rate>0;return `<div class="ctr${n===0?" ctbig":""}${(l.key||l.id)===hl?" hl":""}" data-cti="${i}">
-    <span class="cti">${ps?`<img src="${esc(ps)}" alt="" loading="lazy" onerror="this.remove()">`:esc(l.emoji||"🛒")}</span>
+    <span class="cti" role="button" tabindex="0" aria-label="${pc&&!l.changed&&!l.free?"फोटो दबाएँ = एक और":"फोटो दबाएँ = वज़न बदलें"}">${ps?`<img src="${esc(ps)}" alt="" loading="lazy" onerror="this.remove()">`:esc(l.emoji||"🛒")}<em class="ctplus">${pc&&!l.changed&&!l.free?"＋1":"⚖️"}</em></span>
     <span class="ctn"><b>${esc(appNm(l))}</b><small>₹${l.rate}${pc?"":"/"+(UNITS[l.unit]||l.unit)}${kgL?` · <i>₹${r2(l.amt)} = ${fq(l.qty,l.unit)}</i>`:""}${rkOf(l.id)?" · 📍"+esc(rkOf(l.id)):""}</small></span>
     <span class="ctq">${pc&&!l.changed&&!l.free?`<button type="button" data-ctdec="${esc(l.id)}" aria-label="एक कम">−</button><b>${l.qty}</b><button type="button" data-ctinc="${esc(l.id)}" aria-label="एक और">+</button>`:`<button type="button" class="w" data-ctedit="${i}" aria-label="वज़न बदलें">⚖️ ${fq(l.qty,l.unit)}</button>`}</span>
     ${kgL?`<button type="button" class="cta ctab" data-ctamt="${i}" aria-label="रुपये से बदलें">₹${l.amt}</button>`:`<span class="cta">₹${l.amt}</span>`}<button type="button" class="ctx" data-ctdel="${i}" aria-label="${esc(appNm(l))} हटाएँ">✕</button></div>`}).join("")}</div>`;
@@ -1609,6 +1626,8 @@ function rmLog(l){try{if(S.isOwner||S.demo||!S.db||!l)return;const k=Date.now().
   S.db.collection("days/"+today()+"/meta").doc("cartrm").set({e:{[k]:{ts:Date.now(),by:S.uid||"",byName:biller(),id:l.id,name:l.realName||l.name,qty:l.qty,unit:l.unit,amt:l.amt}}},{merge:true}).catch(()=>{})}catch(e){}}
 document.addEventListener("click",e=>{const t=e.target.closest("#ctray");if(!t)return;
   if(e.target.closest("[data-ctmin]")){if(t.classList.contains("qmin")){S._ctQShow=1;t.classList.remove("min");lsSet("se_ctmin","0");ctray(true);return}if(S.q&&S.q.trim()&&!t.classList.contains("min")){S._ctQShow=0}t.classList.toggle("min");lsSet("se_ctmin",t.classList.contains("min")?"1":"0");ctray(true);return}
+  /* 👆 03-12 (विक्रम जी): ट्रे की फोटो पर टिक-टिक = हर टैप पर एक और (4 पैकेट = 4 टैप); किलो वाले पर फोटो = वज़न बदलें */
+  const ph=e.target.closest(".cti");if(ph){const r=ph.closest("[data-cti]"),l=r&&S.cart[+r.dataset.cti],x=l&&item(l.id);if(x){if(isPc(l.unit)&&!l.changed&&!l.free){quickAdd(x,1);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}else openQty(x,+r.dataset.cti)}return}
   const d=e.target.closest("[data-ctdec]");if(d){const l=S.cart.find(x=>x.id===d.dataset.ctdec&&!x.changed&&!x.free);if(l&&l.qty<=1)rmLog({...l});decItem(d.dataset.ctdec);return}
   const i=e.target.closest("[data-ctinc]");if(i){const x=item(i.dataset.ctinc);if(x)quickAdd(x,1);return}
   const am=e.target.closest("[data-ctamt]");if(am){const l=S.cart[+am.dataset.ctamt],x=l&&item(l.id);if(x){openQty(x,+am.dataset.ctamt);setTimeout(()=>{const a=$("#aIn");if(a){a.focus();a.select()}},60)}return}

@@ -71,6 +71,35 @@ async def main():
         assert "फुल प्लेट सिर्फ़" in await pg.text_content("#toast")
         assert "2" in await pg.inner_text('[data-ffadd="ff-chowmein"] .ff-n')
         await pg.screenshot(path=f"{SHOTS}/2-fastfood-sheet.png")
+        # 🧾 03-12 (4): नीचे की पट्टी में जुड़ा सामान + टाइल पर − + पट्टी में −/+/✕
+        assert await pg.locator("#ffFoot .ffc-ff .ffc-r").count() == 2, "नीचे की पट्टी: फास्ट फूड हिस्सा 2 पंक्ति"
+        assert await pg.locator('.ff-sh [data-ffdec="ff-chowmein"]').count() >= 2, "टाइल और पट्टी पर −"
+        await pg.click('.ff-t [data-ffdec="ff-chowmein"]'); await pg.wait_for_timeout(150)
+        assert ["ff-chowmein", 1] in await pg.evaluate("S.cart.map(l=>[l.id,l.qty])"), "− से एक कम"
+        await pg.click('#ffFoot [data-ffinc="ff-chowmein"]'); await pg.wait_for_timeout(150)
+        assert ["ff-chowmein", 2] in await pg.evaluate("S.cart.map(l=>[l.id,l.qty])"), "पट्टी + से एक और"
+        n0 = await pg.evaluate("S.cart.length")
+        await pg.click('#ffFoot .ffc-r:last-child .ffc-x'); await pg.wait_for_timeout(150)
+        assert await pg.evaluate("S.cart.length") == n0-1, "✕ से हटा"
+        await pg.evaluate("(()=>{S.cart=S.cart.filter(l=>['ff-chowmein','ff-momos-h'].includes(l.id));if(!S.cart.some(l=>l.id==='ff-momos-h'))quickAdd(item('ff-momos-h'),1);S.cart.forEach(l=>{if(l.id==='ff-chowmein'){l.qty=2;l.amt=l.qty*l.rate}});SFF.redraw()})()")
+        await pg.screenshot(path=f"{SHOTS}/2b-ff-foot.png")
+        # 🗂️ बिल के हिस्से: किराना / मिठाई / अन्य (पनीर) / फास्ट फूड आख़िर
+        sg = await pg.evaluate("""(()=>{const add=(id,name,cat,sub,unit)=>{if(!item(id))S.items.push({id,name,cat,sub,unit,sale:50,active:true})};add('t-pan','FRESH PANEER','mithai','mithai','kg');add('t-lassi','KULHAD LASSI','mithai','mithai','pc');add('t-barfi','KAJU BARFI','mithai','mithai','kg');add('t-ata','AASHIRVAAD ATTA','kirana','rashan','pc');
+          return billSegs([{id:'ff-chowmein',amt:70},{id:'t-pan',amt:50},{id:'t-ata',amt:250},{id:'t-barfi',amt:100},{id:'t-lassi',amt:40},{id:'sx-aloo',sx:true,amt:30}]).map(g=>g.k+':'+g.lines.map(l=>l.id).join('|'))})()""")
+        assert sg == ["shop:t-ata","sabzi:sx-aloo","mithai:t-barfi","other:t-pan|t-lassi","ff:ff-chowmein"], sg
+        im = await pg.evaluate("""(()=>{const L=[{id:'t-ata',name:'AASHIRVAAD ATTA 5KG',qty:1,unit:'pc',rate:250,amt:250},{id:'t-barfi',name:'KAJU BARFI',qty:0.25,unit:'kg',rate:400,amt:100},{id:'t-pan',name:'FRESH PANEER',qty:0.25,unit:'kg',rate:200,amt:50},{id:'ff-chowmein',name:'CHOWMEIN',qty:2,unit:'pl',rate:70,amt:140}];
+          const b={no:'L03-9',lines:L,total:540,sub:540,tok:5,pay:{cash:540}},o={date:'03-12-2026'};const toU=c=>c&&(c.toDataURL?c.toDataURL():c.src||'');
+          const a=SRc.draw(b,o,384),z=SRc.slim(b,o,384);return [toU(a),toU(z),(a&&a.height)||0]})()""")
+        import base64
+        for nm,u in (("rc-3inch-seg.png",im[0]),("rc-2inch-seg.png",im[1])):
+            if u and u.startswith("data:image"): open(os.path.join(SHOTS,nm),"wb").write(base64.b64decode(u.split(",",1)[1]))
+        assert im[0] and im[1], "हिस्सों वाला बिल बना"
+        # 👆 ट्रे की फोटो = +1
+        await pg.evaluate("closeSheet&&closeSheet();S.cart=[];quickAdd(item('t-ata'),1)"); await pg.wait_for_timeout(250)
+        for _ in range(3): await pg.click("#ctray .ctr .cti"); await pg.wait_for_timeout(80)
+        assert ["t-ata", 4] in await pg.evaluate("S.cart.map(l=>[l.id,l.qty])"), "फोटो 3 टैप = 4"
+        await pg.evaluate("S.cart=[];refreshAfterCart()"); await pg.click("#ffBtn"); await pg.wait_for_timeout(300)
+        await pg.click('[data-ffadd="ff-chowmein"]'); await pg.click('[data-ffadd="ff-chowmein"]'); await pg.click('[data-ffadd="ff-momos-h"]'); await pg.wait_for_timeout(200)
         # कोका-कोला भी उसी बिल में (कोई आम सामान)
         await pg.evaluate("(()=>{if(!item('t-cola'))S.items.push({id:'t-cola',name:'COCA COLA 750ML',cat:'kirana',unit:'pc',sale:40,active:true});quickAdd(item('t-cola'),1)})()")
         # बिल: टोकन नंबर
@@ -153,7 +182,7 @@ async def main():
         assert ch[0] == 384 and ch[1] and ch[2], ch
         await pg.locator("#tmpSet").screenshot(path=f"{SHOTS}/5-challan-tab.png")
         await pg.click('#tmpSet [data-sltab="bill"]'); await pg.wait_for_timeout(200)
-        assert await pg.locator("#tmpSet [data-slshow]").count() == 13
+        assert await pg.locator("#tmpSet [data-slshow]").count() == 14
         sc = await pg.evaluate("SRc.slimCfg()"); assert sc["theme"] == "vip" and sc["tok2"] == "ticket", sc
         await pg.locator("#tmpSet").screenshot(path=f"{SHOTS}/5-design-card.png"); await pg.evaluate("document.getElementById('tmpSet').remove()")
         print("✓ 7+7 डिज़ाइन")

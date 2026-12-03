@@ -9,12 +9,12 @@ const R=window.SRc;if(!R)return;
 const money=R.money,wrap=R.wrap,LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 R.SLIM_THEMES=[["classic","1 क्लासिक"],["bold","2 बोल्ड काली पट्टी"],["frame","3 प्रीमियम फ्रेम"],["mart","4 सुपरमार्केट (D-Mart)"],["vip","5 VIP गोल्ड ★"],["mini","6 कम कागज़"],["bigqr","7 बड़ा टोटल + QR"]];
-R.SLIM_SHOW=[["vip","★ VIP CUSTOMER पट्टी"],["tag","टैगलाइन"],["addr","📍 पता"],["sr","🔢 क्र. (1, 2, 3…)"],["count","सामान / पीस गिनती"],["saved","🎉 MRP से बचत"],["pay","💳 भुगतान का तरीका (PAID · UPI/Cash)"],["points","🎁 ग्राहक के पॉइंट"],["biller","🧑 बिलर का नाम"],["phone","📞 ऑर्डर नंबर (घर बैठे)"],["barcode","🔢 बिल नंबर का बारकोड"],["lines","💬 अपनी लाइनें"],["thanks","🙏 Thank you"]];
+R.SLIM_SHOW=[["vip","★ VIP CUSTOMER पट्टी"],["tag","टैगलाइन"],["addr","📍 पता"],["sr","🔢 क्र. (1, 2, 3…)"],["count","सामान / पीस गिनती"],["seg","🗂️ हिस्से (GROCERY · SWEETS · FAST FOOD…)"],["saved","🎉 MRP से बचत"],["pay","💳 भुगतान का तरीका (PAID · UPI/Cash)"],["points","🎁 ग्राहक के पॉइंट"],["biller","🧑 बिलर का नाम"],["phone","📞 ऑर्डर नंबर (घर बैठे)"],["barcode","🔢 बिल नंबर का बारकोड"],["lines","💬 अपनी लाइनें"],["thanks","🙏 Thank you"]];
 /* 🎟️ 02-12: टोकन पर क्या छपे · 📄 2 इंच चालान (संस्था) पर क्या छपे — विक्रम जी: "हर चीज़ के बटन" */
 R.TOK_SHOW=[["shop","🏪 दुकान · FAST FOOD"],["rate","₹ भाव / रकम"],["plates","🍽️ कुल प्लेट"],["no","🧾 बिल नंबर"],["time","🕐 समय"],["cut","✂ काटने की लाइन"]];
 R.CH_SHOW=[["party","🏢 संस्था का नाम (बड़ा)"],["time","📅 तारीख-समय"],["by","🚚 माल लाए"],["sr","🔢 क्र."],["rate","₹ मात्रा × खरीद भाव"],["count","सामान गिनती"],["note","📝 खरीद भाव पर · मुनाफ़ा नहीं"],["barcode","🔢 चालान का बारकोड"],["sign","✍️ लेने वाले के हस्ताक्षर"]];
 R.TOK_THEMES=[["hi","⭐ हिंदी · गोल नंबर · तारीख (नया)"],["box","1 मोटा बॉर्डर"],["double","2 दोहरा बॉर्डर"],["ticket","3 सिनेमा टिकट"],["band","4 काली पट्टी"],["circle","5 गोल नंबर"],["coupon","6 कूपन (डैश)"],["vip","7 VIP ★"]];
-const SDEF={theme:"classic",tok:"box",tok2:"hi",shop:"177 MH CANTEEN",show:{vip:1,tag:0,addr:0,sr:0,count:1,saved:1,pay:1,points:0,biller:0,phone:0,barcode:0,lines:1,thanks:1},lines:["","",""],
+const SDEF={theme:"classic",tok:"box",tok2:"hi",shop:"177 MH CANTEEN",show:{vip:1,seg:1,tag:0,addr:0,sr:0,count:1,saved:1,pay:1,points:0,biller:0,phone:0,barcode:0,lines:1,thanks:1},lines:["","",""],
   tk:{shop:1,rate:1,plates:1,no:1,time:1,cut:1},ch:{on:1,party:1,time:1,by:1,sr:1,rate:1,count:1,note:1,barcode:0,sign:1}};
 R.slimCfg=function(){let c={};try{c=(R.cfg().slim)||{}}catch(e){}return {...SDEF,...c,show:{...SDEF.show,...(c.show||{})},tk:{...SDEF.tk,...(c.tk||{})},ch:{...SDEF.ch,...(c.ch||{})},lines:[...(c.lines||SDEF.lines),"","",""].slice(0,3)}};
 R.saveSlim=function(patch){const cur=R.slimCfg();R.save({slim:{...cur,...patch,show:{...cur.show,...(patch.show||{})},tk:{...cur.tk,...(patch.tk||{})},ch:{...cur.ch,...(patch.ch||{})}}})};
@@ -59,14 +59,17 @@ R.slim=function(b,o,widthPx,sc){o=o||{};sc=sc||R.slimCfg();const th=sc.theme||"c
   /* ---- सामान ---- */
   const L=b.lines||[],qf=l=>l.unit==="pl"?String(Math.round(+l.qty*100)/100):R.en((o.fq?o.fq(l.qty,l.unit):String(l.qty)).replace(" कि.ग्रा"," kg")).replace(/\s+/g,"");
   const plate=l=>{const t=window.SFF&&SFF.plateTag?SFF.plateTag(l):"";return t&&!/\b(HALF|FULL)\b/i.test(String(l.name||""))?t:""};
+  /* 🗂️ 03-12: हिस्से (2+ हों तभी) — काली पट्टी "GROCERY ₹x", फास्ट फूड आख़िर; क्र. लगातार */
+  const SG=(sh.seg!==0&&typeof billSegs==="function")?billSegs(L):null,SEGON=!!(SG&&SG.length>1);const SEQ=[];{let n=0;(SEGON?SG:[{lines:L}]).forEach(g=>{if(SEGON)SEQ.push({h:g});g.lines.forEach(l=>SEQ.push({l,i:n++}))})}
+  const segH=g=>{const h=fs(24);y+=px(2);x.save();x.fillStyle="#000";x.fillRect(P,y,W-2*P,h);x.fillStyle="#fff";font(fs(14),800);const ty=y+(h-fs(14)*1.15)/2;x.fillText(g.en,P+px(6),ty);const t=money(g.sum),tw=x.measureText(t).width;x.fillText(t,W-P-px(6)-tw,ty);x.restore();y+=h+px(6)};
   if(th==="mart"){font(fs(13),800);x.fillText("ITEM",P,y);{const t="AMOUNT";x.fillText(t,W-P-x.measureText(t).width,y)}y+=fs(18);
-    L.forEach((l,i)=>{font(fs(17),700);const nm=(i+1)+". "+R.slimName(l.name)+(plate(l)?" ("+plate(l)+")":"");wrap(x,nm,CW).slice(0,2).forEach(t=>{x.fillText(t,P,y);y+=fs(21)});
+    SEQ.forEach(sq=>{if(sq.h){segH(sq.h);return}const l=sq.l,i=sq.i;font(fs(17),700);const nm=(i+1)+". "+R.slimName(l.name)+(plate(l)?" ("+plate(l)+")":"");wrap(x,nm,CW).slice(0,2).forEach(t=>{x.fillText(t,P,y);y+=fs(21)});
       font(fs(15),600);const q="   "+qf(l)+(l.free?"  FREE":" x "+money(l.rate).replace("₹","")),am=money(l.amt);const qw=x.measureText(q).width;x.fillText(q,P,y);
       font(fs(17),800);const aw=x.measureText(am).width;x.fillText(am,W-P-aw,y);
       font(fs(13),600);for(let d=P+qw+px(6);d<W-P-aw-px(6);d+=px(7))x.fillRect(d,y+fs(11),px(2),px(2));y+=fs(24)})}
   else{const sz=fs(18),c3=W-P;font(sz,800);const amW=Math.max(x.measureText("₹0000").width,...L.map(l=>x.measureText(money(l.amt)).width)),c2=c3-amW-px(10);
     if(th!=="mini"){font(fs(13),800);x.fillText("ITEM",P,y);{const t="QTY × RATE";x.fillText(t,c2-x.measureText(t).width,y)}{const t="AMT";x.fillText(t,c3-x.measureText(t).width,y)}y+=fs(19)}
-    L.forEach((l,li)=>{const am=money(l.amt),q=qf(l)+(l.free?" FREE":"×"+money(l.rate).replace("₹",""));font(sz,800);x.fillText(am,c3-x.measureText(am).width,y);
+    SEQ.forEach(sq=>{if(sq.h){segH(sq.h);return}const l=sq.l,li=sq.i;const am=money(l.amt),q=qf(l)+(l.free?" FREE":"×"+money(l.rate).replace("₹",""));font(sz,800);x.fillText(am,c3-x.measureText(am).width,y);
       font(fs(15),600);const qw=x.measureText(q).width,room=c2-qw-P-px(8),nm=(sh.sr?(li+1)+". ":"")+R.slimName(l.name)+(plate(l)?" · "+plate(l):"");font(sz,700);
       const nl=wrap(x,nm,Math.max(room,CW*.45));let yy=y;nl.slice(0,3).forEach((t,j)=>{font(sz,700);x.fillText(j===2&&nl.length>3?fit(t+"…",room):t,P,yy);if(j<Math.min(nl.length,3)-1)yy+=Math.round(sz*1.2)});
       font(fs(15),600);x.fillText(q,c2-qw,yy+px(2));y=yy+Math.round(sz*1.36)})}

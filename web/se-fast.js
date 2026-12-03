@@ -75,19 +75,31 @@ SFF.html=function(){const st=SFF.stats(),fp=st.plates?Math.round(st.full/st.plat
     return `<div class="ff-t${f&&f.extra?" ex":""}"><button type="button" class="ff-full" data-ffadd="${esc(i.id)}" aria-label="${esc(nm)} जोड़ें">
       <span class="ff-ph">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc(i.emoji||"🍽️")}</i></span>${n?`<em class="ff-n">${n}</em>`:""}${i._hot?`<em class="ff-hot">🔥 सबसे ज़्यादा</em>`:""}
       <b>${esc(nm)}</b>${i.hi?`<small>${esc(i.hi)}</small>`:""}<span class="ff-p">${f&&f.half?"⭐ FULL · ":""}${rsf(price(i))}</span></button>
+      ${n?`<button type="button" class="ff-dec" data-ffdec="${esc(i.id)}" aria-label="${esc(nm)} एक कम">−</button>`:""}
       ${h&&h.active!==false?`<button type="button" class="ff-half" data-ffadd="${esc(h.id)}">½ हाफ ${rsf(price(h))}${nh?` · ${nh}`:""}</button>`:""}</div>`};
   const secs=SFF.MENU.map(m=>{const L=SFF.secItems(m);if(!L.length)return "";let top=null;L.forEach(i=>{i._hot=false;if((t7[i.id]||0)>0&&(!top||(t7[i.id]||0)>(t7[top.id]||0)))top=i});if(top&&L.length>2)top._hot=true;
     const sel=L.reduce((a,i)=>a+inCart(i.id)+(SFF.LIST.find(x=>x.id===i.id&&x.half)?inCart(SFF.LIST.find(x=>x.id===i.id).half):0),0);
     return `<section class="ff-sec" id="ffs-${m.k}"><h4><span aria-hidden="true">${m.e}</span>${esc(m.t)}<small>${L.length} चीज़ें${sel?` · बिल में ${sel}`:""}</small></h4><div class="ff-grid">${L.map(tile).join("")}</div></section>`}).join("");
   const nav=SFF.MENU.filter(m=>SFF.secItems(m).length).map(m=>`<button type="button" class="ff-nv" data-ffnav="${m.k}">${m.e} ${esc(m.t)}</button>`).join("")+`<button type="button" class="ff-nv mt" data-ffnav="mt">🍬 मिठाई</button>`;
   const cartN=(S.cart||[]).length,cartT=(S.cart||[]).reduce((a,l)=>a+(+l.amt||0),0);
-  return `<div class="ff-stat"><div><b>${rsf(st.amt)}</b><span>आज फास्ट फूड</span></div><div><b>${Math.round(st.plates)}</b><span>प्लेट</span></div><div><b>${st.bills}</b><span>बिल / टोकन</span></div><div><b>${fp}%</b><span>फुल प्लेट</span></div></div>
-  ${st.plates?`<div class="ff-bar" aria-label="फुल बनाम हाफ"><i style="width:${fp}%"></i></div><p class="ff-cheer">${fp>=80?"🔥 शाबाश! ज़्यादातर फुल प्लेट बिक रही है":"💡 ग्राहक को पहले फुल प्लेट बताइए — स्वाद भी पूरा, पेट भी भरा"}</p>`:`<p class="ff-cheer">🚀 आज की पहली प्लेट का इंतज़ार — टक से बेचिए!</p>`}
-  <nav class="ff-nav" aria-label="मेन्यू के हिस्से">${nav}</nav>${secs}
-  <div class="ff-foot"><button type="button" class="big ff-go" data-ffgo ${cartN?"":"disabled"}>🧾 बिल बनाएँ + 🎟️ टोकन${cartN?` · ${cartN} सामान · ${rsf(cartT)}`:""}</button></div>
-  <div class="row2" style="margin:8px 0 0"><button type="button" class="big ghost" data-ffcodes>🏷️ बारकोड छापें</button><button type="button" class="big ghost" data-prnsheet>🖨️ प्रिंटर</button></div>
+  /* 📏 03-12 (4) (विक्रम जी: "थोड़ा छोटा, ज़्यादा तामझाम ना हो") — आँकड़े एक पतली पट्टी में, शाबाश-लाइन हटी; बिल-बटन + जुड़े सामान की पट्टी नीचे #ffFoot में */
+  void cartN;void cartT;
+  return `<div class="ff-stat ff-mini" title="${fp>=80?"शाबाश! ज़्यादातर फुल प्लेट":"ग्राहक को पहले फुल प्लेट बताइए"}"><span>आज <b>${rsf(st.amt)}</b></span><span><b>${Math.round(st.plates)}</b> प्लेट</span><span><b>${st.bills}</b> टोकन</span><span><b>${fp}%</b> फुल</span></div>
+  <nav class="ff-nav" aria-label="मेन्यू के हिस्से">${nav}</nav>${secs}`};
+SFF.moreHTML=function(){return `<div class="row2" style="margin:8px 0 0"><button type="button" class="big ghost" data-ffcodes>🏷️ बारकोड छापें</button><button type="button" class="big ghost" data-prnsheet>🖨️ प्रिंटर</button></div>
   ${S.isOwner?`<div class="seg" style="margin-top:8px"><span class="note" style="align-self:center">मेन्यू से बाहर वाले (दाबेली)</span><button class="chip" data-ffoff="1" aria-pressed="${SFF.offOn()}">छिपे</button><button class="chip" data-ffoff="0" aria-pressed="${!SFF.offOn()}">दिखें</button></div>
   <p class="note" style="margin:4px 0 0">भाव बदलना: ✏️ भाव बदलें से (हाफ प्लेट भी) — हर बदलाव priceLog में। फोटो: सुधार → 📸 फोटो नहीं।</p>`:""}`};
+/* 🧾 03-12 (4) (विक्रम जी): "ऐड होते ही नीचे दिखे… कम करने / हटाने का भी ऑप्शन" — शीट के नीचे चिपकी पट्टी:
+   बिल का हर सामान हिस्सों में (⚡ फास्ट फूड / 🍬 मिठाई / 🥛 दूध-दही·अन्य / 🛒 किराना / 🥬 सब्ज़ी — billSegs, index.html), हर पंक्ति पर − गिनती + और ✕; नीचे "बिल बनाएँ" */
+SFF.footHTML=function(){const C=(S.cart||[]).map((l,i)=>({...l,_i:i}));const N=C.length,T=C.reduce((a,l)=>a+(+l.amt||0),0);
+  const G=N?(typeof billSegs==="function"?billSegs(C):[{k:"all",e:"🧾",t:"बिल",lines:C,sum:T}]):[];
+  const nmOf=l=>String(typeof appNm==="function"?appNm(l):l.name||"").replace(/\s*PLATE\s*\(8PC\)/i," (8)");
+  const row=l=>{const pc=l.unit!=="kg"&&!l.changed&&!l.free,i=it(l.id),ph=i&&window.SE&&SE.photoSrc?SE.photoSrc(i):"";
+    return `<div class="ffc-r"><span class="ffc-i">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:esc(l.emoji||"🍽️")}</span><b>${esc(nmOf(l))}</b>
+      ${pc?`<span class="ffc-q"><button type="button" data-ffdec="${esc(l.id)}" aria-label="एक कम">−</button><em>${l.qty}</em><button type="button" data-ffinc="${esc(l.id)}" aria-label="एक और">+</button></span>`:`<em class="ffc-w">${esc(typeof fq==="function"?fq(l.qty,l.unit):String(l.qty))}</em>`}
+      <span class="ffc-a">${rsf(l.amt)}</span><button type="button" class="ffc-x" data-ffdel="${l._i}" aria-label="${esc(nmOf(l))} हटाएँ">✕</button></div>`};
+  return `${N?`<div class="ff-cart" aria-label="बिल में जुड़ा सामान">${G.map(g=>`<div class="ffc-g ffc-${g.k}"><span class="ffc-h">${g.e} ${esc(g.t)} <small>${g.lines.length} · ${rsf(g.sum)}</small></span>${g.lines.map(row).join("")}</div>`).join("")}</div>`:""}
+  <button type="button" class="big ff-go" data-ffgo ${N?"":"disabled"}>🧾 बिल बनाएँ${C.some(l=>SFF.isKot&&SFF.isKot(l))?" + 🎟️ टोकन":""}${N?` · ${N} सामान · ${rsf(T)}`:""}</button>`};
 /* 🍬 मिठाई काउंटर का हिस्सा — फास्ट फूड के नीचे (स्क्रॉल) और 🍬 बटन से सीधा यहीं */
 SFF.edit=false;SFF.eq="";
 const unitT=i=>i.unit==="kg"?"/kg":i.unit==="pl"?"/प्लेट":"/पीस";
@@ -106,13 +118,15 @@ SFF.mtHTML=function(){const ids=SFF.ctrSorted();
 SFF.saveCtr=function(ids){try{saveSetting({counter:ids})}catch(e){}if(S.settings)S.settings.counter=ids;_cs=null};
 SFF.sheet=function(to){const sh=document.getElementById("sheet");if(!sh)return;if(S.tab!=="bill"){S.tab="bill";try{showTab()}catch(e){}}
   sh.innerHTML=`<div class="scrim" data-close><div class="sheet px ff-sh" role="dialog" aria-label="फास्ट फूड और मिठाई"><div class="grab"></div>
-  <div class="sh-head"><h3>⚡ फास्ट फूड · 🍬 मिठाई <small class="note">टैप = जोड़ें</small></h3><button class="x" data-close aria-label="बंद करें">✕</button></div><div id="ffBody">${SFF.html()}</div><div id="mtBody">${SFF.mtHTML()}</div></div></div>`;
+  <div class="sh-head"><h3>⚡ फास्ट फूड · 🍬 मिठाई <small class="note">टैप = जोड़ें</small></h3><button class="x" data-close aria-label="बंद करें">✕</button></div><div id="ffBody">${SFF.html()}</div><div id="mtBody">${SFF.mtHTML()}</div><div id="ffMore">${SFF.moreHTML()}</div><div id="ffFoot" class="ff-foot">${SFF.footHTML()}</div></div></div>`;
   /* ✕ / बाहर दबाने पर बंद (01-12: पहले यह शीट बंद नहीं होती थी — onclick नहीं लगा था) */
   sh.onclick=e=>{if(e.target.matches("[data-close]")||e.target.closest(".x[data-close]")){closeSheet();return}};
   sh.oninput=e=>{if(e.target&&e.target.id==="mtQ"){SFF.eq=e.target.value;const pos=e.target.selectionStart;redrawMt();const q=document.getElementById("mtQ");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}}};
   if(to==="mt")setTimeout(()=>{const m=document.getElementById("mtSec");if(m)m.scrollIntoView({block:"start",behavior:"smooth"})},60)};
 const redrawMt=()=>{const b=document.getElementById("mtBody");if(b)b.innerHTML=SFF.mtHTML()};
-const redraw=()=>{const b=document.getElementById("ffBody");if(b)b.innerHTML=SFF.html();redrawMt()};
+const redrawFoot=()=>{const f=document.getElementById("ffFoot");if(f){const L=f.querySelector(".ff-cart"),st=L?L.scrollTop:0;f.innerHTML=SFF.footHTML();const L2=f.querySelector(".ff-cart");if(L2)L2.scrollTop=st}};
+const redraw=()=>{const b=document.getElementById("ffBody");if(b)b.innerHTML=SFF.html();redrawMt();redrawFoot();const m=document.getElementById("ffMore");if(m)m.innerHTML=SFF.moreHTML()};
+SFF.redraw=()=>redraw();
 SFF.add=function(id){const i=it(id);if(!i){toast&&toast("यह सामान अभी ऐप में नहीं आया — विक्रम जी एक बार ऐप अपडेट करें");return}
   try{quickAdd(i,1)}catch(e){}try{beep(true)}catch(e){}
   if(HALF.has(id)){const f=SFF.LIST.find(x=>x.half===id),fi=f&&it(f.id),d=fi?price(fi)-price(i):0;if(d>0&&typeof toast==="function")toast(`💡 फुल प्लेट सिर्फ़ ${rsf(d)} और — ग्राहक को फुल बताइए`)}
@@ -138,6 +152,10 @@ document.addEventListener("click",e=>{const t=e.target;let b;
   if((b=t.closest("[data-mtrm]"))&&S.isOwner){SFF.saveCtr(SFF.ctrIds().filter(x=>x!==b.dataset.mtrm));redrawMt();try{renderBill()}catch(x){}return}
   if((b=t.closest("[data-mtput]"))&&S.isOwner){SFF.saveCtr([...SFF.ctrIds(),b.dataset.mtput]);SFF.eq="";redrawMt();try{renderBill()}catch(x){}return}
   if((b=t.closest("[data-ffadd]"))){SFF.add(b.dataset.ffadd);return}
+  /* − / + / ✕ (03-12 (4)) — टाइल पर − और नीचे की पट्टी; हटाया = मालिक की मंज़ूरी (rmLog) */
+  if((b=t.closest("[data-ffdec]"))){const id=b.dataset.ffdec,l=(S.cart||[]).find(x=>x.id===id&&!x.changed&&!x.free);if(l&&l.qty<=1&&typeof rmLog==="function")rmLog({...l});try{decItem(id)}catch(x){}redraw();return}
+  if((b=t.closest("[data-ffinc]"))){SFF.add(b.dataset.ffinc);return}
+  if((b=t.closest("[data-ffdel]"))){const k=+b.dataset.ffdel,l=(S.cart||[])[k];if(l){if(typeof rmLog==="function")rmLog({...l});S.cart.splice(k,1);try{refreshAfterCart()}catch(x){}try{toast("✕ "+(l.name||"")+" बिल से हटाया")}catch(x){}}redraw();return}
   if((b=t.closest("[data-ffnav]"))){const el=document.getElementById(b.dataset.ffnav==="mt"?"mtSec":"ffs-"+b.dataset.ffnav);if(el)el.scrollIntoView({block:"start",behavior:"smooth"});return}
   if(t.closest("[data-ffgo]")){if(typeof closeSheet==="function")closeSheet();try{openCheckout()}catch(x){}return}
   if(t.closest("[data-ffcodes]")){SFF.printCodes();return}
@@ -224,5 +242,33 @@ html .ff-sh .ff-hot{background:#fef3c7;color:#92400e;box-shadow:none;border:1px 
 html .ff-sh .ff-half{border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-weight:700}
 html .ff-sh .ff-go{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;border-radius:14px;box-shadow:0 6px 16px rgba(30,58,138,.28)}
 html .ff-sh .ff-go:disabled{background:#e2e8f0;color:#64748b;box-shadow:none;opacity:1}
+
+/* 📏🧾 03-12 (4, विक्रम जी: "थोड़ा छोटा… हर छोटी जगह का सही इस्तेमाल… ऐड होते ही नीचे दिखे, − और ✕ भी") */
+html .ff-sh .sh-head h3{font-size:17px}html .ff-sh .sh-head h3 small{display:none}
+html .ff-sh .ff-stat.ff-mini{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:6px 10px;border-radius:10px;font-size:12px;color:#e0e7ff}
+html .ff-sh .ff-stat.ff-mini span{display:inline;font-size:12px;opacity:1}html .ff-sh .ff-stat.ff-mini b{font-size:14px;color:#fff}
+html .ff-sh .ff-nav{padding:5px 2px;margin:4px -2px 0}html .ff-sh .ff-nv,html .ff-sh .ff-nv.mt{padding:4px 9px;font-size:12px}
+html .ff-sh .ff-sec{margin-top:6px;scroll-margin-top:44px}html .ff-sh .ff-sec h4{font-size:13.5px;padding:0 2px 4px;margin:0 0 5px}html .ff-sh .ff-sec h4 small{font-size:11px}
+html .ff-sh .ff-grid{gap:5px}html .ff-sh .ff-ph,html .ff-sh .ff-full img,html .ff-sh .ff-full i{height:54px}
+html .ff-sh .ff-full b{font-size:11px;margin-top:3px}html .ff-sh .ff-p{font-size:13px;padding:1px 28px 0 6px}html .ff-sh .ff-p::after{width:20px;height:20px;line-height:20px;font-size:15px;right:5px}
+html .ff-sh .ff-t{position:relative}
+html .ff-sh .ff-dec{position:absolute;left:3px;top:3px;z-index:4;width:28px;height:28px;border-radius:50%;border:0;background:#fff;color:#b91c1c;font-size:20px;font-weight:900;line-height:26px;padding:0;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer}
+html .ff-sh .ff-dec:active{transform:scale(.9)}html .ff-sh .ff-t:has(.ff-dec) .ff-hot{display:none}
+html .ff-sh #ffFoot{position:sticky;bottom:-2px;z-index:5;background:var(--card,#fff);margin:6px -4px 0;padding:6px 4px 4px;border-top:1px solid #e2e8f0;box-shadow:0 -8px 16px rgba(15,23,42,.10);border-radius:14px 14px 0 0}
+html .ff-sh .ff-cart{max-height:min(30vh,210px);overflow:auto;overscroll-behavior:contain;margin:0 0 6px;display:flex;flex-direction:column;gap:4px}
+html .ff-sh .ffc-g{border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#fff}
+html .ff-sh .ffc-h{display:flex;gap:6px;align-items:center;padding:3px 8px;font-size:12px;font-weight:800;color:#0f172a;background:#f1f5f9}html .ff-sh .ffc-h small{margin-left:auto;color:#475569;font-weight:700}
+html .ff-sh .ffc-ff .ffc-h{background:#eff6ff;color:#1e3a8a}html .ff-sh .ffc-mithai .ffc-h{background:#fdf4ff;color:#86198f}html .ff-sh .ffc-other .ffc-h{background:#f0fdfa;color:#115e59}html .ff-sh .ffc-sabzi .ffc-h{background:#f0fdf4;color:#166534}html .ff-sh .ffc-shop .ffc-h{background:#fff7ed;color:#9a3412}
+html .ff-sh .ffc-r{display:grid;grid-template-columns:30px 1fr auto auto 26px;align-items:center;gap:6px;padding:3px 6px;border-top:1px solid #f1f5f9}
+html .ff-sh .ffc-i{width:30px;height:30px;border-radius:7px;overflow:hidden;background:#f8fafc;display:grid;place-items:center;font-size:16px}html .ff-sh .ffc-i img{width:100%;height:100%;object-fit:cover}
+html .ff-sh .ffc-r b{font-size:11.5px;line-height:1.15;color:#0f172a;text-transform:uppercase;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html .ff-sh .ffc-q{display:flex;align-items:center;border:1px solid #cbd5e1;border-radius:9px;overflow:hidden}
+html .ff-sh .ffc-q button{width:28px;height:28px;border:0;background:#f8fafc;font-size:17px;font-weight:900;color:#1e3a8a;padding:0;cursor:pointer}html .ff-sh .ffc-q button:first-child{color:#b91c1c}
+html .ff-sh .ffc-q em{min-width:22px;text-align:center;font-style:normal;font-weight:900;font-size:13px;color:#0f172a}
+html .ff-sh .ffc-w{font-style:normal;font-size:12px;font-weight:800;color:#334155}
+html .ff-sh .ffc-a{font-weight:900;font-size:13px;color:#0f172a;min-width:40px;text-align:right}
+html .ff-sh .ffc-x{width:26px;height:26px;border:0;border-radius:50%;background:#fee2e2;color:#b91c1c;font-weight:900;font-size:13px;padding:0;cursor:pointer}
+html .ff-sh .ff-go{min-height:44px;padding:8px 10px;font-size:15px;border-radius:12px}
+html .ff-sh #ffMore .row2 .big{min-height:40px;font-size:13.5px}
 `;document.head.appendChild(st);
 })();

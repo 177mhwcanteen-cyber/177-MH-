@@ -13,12 +13,12 @@ const THEMES=[["classic","क्लासिक"],["modern","मॉडर्न 
 const SHOW=[
   ["logo","🛒 लोगो"],["tag","टैगलाइन"],["addr","📍 पता"],["phone","📞 ऑर्डर नंबर (ऊपर)"],["gst","GSTIN"],
   ["custTag","⭐ ग्राहक टैग (VIP/उधार)"],["billno","बिल नंबर"],["date","तारीख-समय"],["cust","ग्राहक का नाम/नंबर"],
-  ["sr","क्र. कॉलम"],["en","अंग्रेज़ी नाम भी"],["rate","भाव कॉलम"],["count","कुल सामान/मात्रा"],["saved","🎉 MRP से बचत"],
+  ["sr","क्र. कॉलम"],["en","अंग्रेज़ी नाम भी"],["rate","भाव कॉलम"],["count","कुल सामान/मात्रा"],["seg","🗂️ हिस्से (किराना · सब्ज़ी · मिठाई · अन्य · फास्ट फूड)"],["saved","🎉 MRP से बचत"],
   ["pay","भुगतान का तरीका"],["balance","खाते में बाकी"],["qr","UPI QR"],["stampPay","✅ PAID ठप्पा"],["stampBy","🧑 बिलर का ठप्पा (नाम+समय)"],
   ["points","🎁 ग्राहक के पॉइंट"],["delivery","📲 घर बैठे मँगाएँ डिब्बा"],["nutri","🥗 सेहत का हिसाब"],["note","💬 अपनी लाइन"],["barcode","🔢 बिल नंबर का बारकोड"],
   ["foot","🙏 धन्यवाद लाइन"],["biller","बिलर का नाम"]];
 const DEF={theme:"classic",size:"m",lang:"en",shop:"177 WET CANTEEN",tag:"Sweets · Snacks · Grocery · Daily Needs",addr:"Barmer",gst:"",note:"",foot:"🙏 Thank you! Visit again",
-  show:{logo:1,tag:1,addr:1,phone:1,gst:0,custTag:1,billno:1,date:1,cust:1,sr:1,en:1,rate:1,count:1,saved:1,pay:1,balance:1,qr:1,stamps:1,stampPay:1,stampBy:1,delivery:1,points:1,nutri:0,note:0,barcode:1,foot:1,biller:1}};
+  show:{seg:1,logo:1,tag:1,addr:1,phone:1,gst:0,custTag:1,billno:1,date:1,cust:1,sr:1,en:1,rate:1,count:1,saved:1,pay:1,balance:1,qr:1,stamps:1,stampPay:1,stampBy:1,delivery:1,points:1,nutri:0,note:0,barcode:1,foot:1,biller:1}};
 SRc.THEMES=THEMES;SRc.SHOW=SHOW;
 SRc.cfg=function(){let s={};try{s=(S.settings&&S.settings.rcpt)||{}}catch(e){}const sh={...DEF.show,...(s.show||{})};
   if(s.show&&s.show.stamps===0&&s.show.stampPay==null&&s.show.stampBy==null){sh.stampPay=0;sh.stampBy=0}/* पुरानी "दोनों ठप्पे बंद" सेटिंग */
@@ -103,8 +103,12 @@ SRc.draw=function(b,o,widthPx,cfg){
   /* ---------- सामान ---------- */
   const L=b.lines||[];const nm=l=>SE.capNm(sh.en&&window.SN?SN.withEn(String(l.name||"")):String(l.name||""));/* 🔠 पुराने बिल भी CAPITAL में छपें */const qf=l=>(o.fq?o.fq(l.qty,l.unit):String(l.qty)).replace(" कि.ग्रा"," kg");
   const rateT=l=>l.free?"मुफ्त":money(l.rate);
+  /* 🗂️ 03-12 (विक्रम जी): सामान हिस्सों में — किराना·दुकान / सब्ज़ी-फल / मिठाई / दूध-दही·बेकरी·अन्य / फास्ट फूड (आख़िर, टोकन के ठीक ऊपर)।
+     सिर्फ़ तब जब बिल में 2+ हिस्से हों; हर हिस्से की काली पट्टी पर नाम + उस हिस्से का जोड़। क्र. पूरे बिल में लगातार। billSegs = index.html */
+  const SG=(sh.seg!==0&&typeof billSegs==="function")?billSegs(L):null,SEGON=!!(SG&&SG.length>1);const SEQ=[];{let n=0;(SEGON?SG:[{lines:L}]).forEach(g=>{if(SEGON)SEQ.push({h:g});g.lines.forEach(l=>SEQ.push({l,i:n++}))})}
+  const segH=g=>{const h=fs(25);y+=px(2);x.save();x.fillStyle="#000";x.fillRect(P,y,W-2*P,h);x.fillStyle="#fff";font(fs(15),800);const ty=y+(h-fs(15)*1.15)/2;x.fillText(g.en,P+px(8),ty);const t=money(g.sum),tw=x.measureText(t).width;x.fillText(t,W-P-px(8)-tw,ty);x.restore();y+=h+px(5)};
   if(th==="modern"){/* दो लाइन: नाम … रकम / नीचे छोटा "2 × ₹40" — Swiggy/Amazon जैसा साफ़ */
-    L.forEach((l,i)=>{const sz=fs(17);font(sz,700);const am=money(l.amt),aw=x.measureText(am).width;const pre=sh.sr?(i+1)+". ":"";
+    SEQ.forEach(q=>{if(q.h){segH(q.h);return}const l=q.l,i=q.i;const sz=fs(17);font(sz,700);const am=money(l.amt),aw=x.measureText(am).width;const pre=sh.sr?(i+1)+". ":"";
       const nl=wrap(x,pre+nm(l),W-2*P-aw-px(12));x.fillText(am,W-P-aw,y);nl.forEach((t,j)=>x.fillText(t,P,y+j*Math.round(sz*1.28)));y+=Math.round(sz*1.28)*nl.length;
       font(fs(14),500);x.fillText(qf(l)+(sh.rate?" × "+rateT(l):""),P+(sh.sr?x.measureText(pre).width:0),y);y+=Math.round(fs(14)*1.45)});
   }else{
@@ -114,7 +118,7 @@ SRc.draw=function(b,o,widthPx,cfg){
       if(sr)x.fillText(a,cS,y);ls.forEach((ln,i)=>x.fillText(ln,cN,y+i*h));
       const R=(t,xr)=>{const w=x.measureText(t).width;x.fillText(t,xr-w,y)};R(q,cQ+px(18));if(rt)R(r,cR+px(14));R(am,cA);y+=h*ls.length+px(3)};
     row("क्र.","सामान","मात्रा","भाव","रकम",true);th==="premium"?LINE(1):DASH();
-    L.forEach((l,i)=>row(String(i+1),nm(l),qf(l),rateT(l),money(l.amt)));
+    SEQ.forEach(q=>q.h?segH(q.h):row(String(q.i+1),nm(q.l),qf(q.l),rateT(q.l),money(q.l.amt)));
   }
   SEP();
   /* 🧮 superstore जैसा: कितनी किस्म, कितने नग (मुफ़्त भी गिने), वज़न अलग — गिनकर देने के लिए */
