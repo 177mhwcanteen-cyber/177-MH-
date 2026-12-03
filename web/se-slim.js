@@ -145,15 +145,16 @@ R.kotHi=function(b,o,widthPx,tkc){const L=(b.lines||[]).filter(l=>window.SFF&&SF
   const W=widthPx||SE.printer.width,k=W/384,px=n=>Math.round(n*k),P=Math.round(W*.045),MID=W/2;const {c,x}=canvasKit(W,2400);
   const font=(sz,w,fam)=>{x.font=`${w||700} ${sz}px ${fam||F}`};const tw=t=>x.measureText(t).width;
   const ox=P,ow=W-2*P,oy=px(14),bx=ox+px(10),bw=ow-px(20);let y=oy+px(14);const y0=y;
-  /* ऊपर: बाएँ तारीख-समय, दाएँ गोला */
+  /* ऊपर (03-12 (2), विक्रम जी: "टोकन का लेआउट सही करो") — बीच में "KITCHEN TOKEN", पूरी चौड़ाई की काली पट्टी में बड़ा "#07",
+     नीचे एक लाइन में तारीख (बाएँ) · समय (दाएँ)। गोला हटा — वह किनारी से टकराता था। McDonald's/Domino's KOT जैसा साफ़। */
   const d=new Date(b.ts||Date.now()),dd=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear(),
     tm=d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true}).toUpperCase();
-  const r=px(46),cx=bx+bw-r-px(8),cy=y+r+px(4);x.lineWidth=Math.max(3,px(5));x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
-  const num=String(b.tok).padStart(2,"0");font(px(num.length>2?36:46),800,FB);x.fillText(num,cx-tw(num)/2,cy-px(num.length>2?20:26));
-  font(px(12),800);const tl="टोकन",tlw=tw(tl);x.fillStyle="#fff";x.fillRect(cx-tlw/2-px(5),cy+r-px(9),tlw+px(10),px(18));x.fillStyle="#000";x.fillText(tl,cx-tlw/2,cy+r-px(10));
-  const lx=bx+px(6);font(px(17),800);x.fillText("टोकन नं. "+num,lx,y);y+=px(24);
-  if(tk.time!==0){font(px(30),800,FB);x.fillText(dd,lx,y);y+=px(34);font(px(30),800,FB);x.fillText(tm,lx,y);y+=px(36)}
-  y=Math.max(y,cy+r+px(14));
+  const num=String(b.tok).padStart(2,"0"),lx=bx+px(6);
+  font(px(14),800);{const t="KITCHEN TOKEN · किचन टोकन";x.fillText(t,MID-tw(t)/2,y)}y+=px(22);
+  {const h=px(78),rx=px(12),X=bx+px(10),Wd=bw-px(20);x.beginPath();x.moveTo(X+rx,y);x.arcTo(X+Wd,y,X+Wd,y+h,rx);x.arcTo(X+Wd,y+h,X,y+h,rx);x.arcTo(X,y+h,X,y,rx);x.arcTo(X,y,X+Wd,y,rx);x.closePath();x.fill();
+    x.fillStyle="#fff";font(px(18),800);const l1="टोकन",l1w=tw(l1);font(px(num.length>2?50:62),800,FB);const nw=tw("#"+num),gap=px(12),tot=l1w+gap+nw,sx=MID-tot/2;
+    font(px(18),800);x.fillText(l1,sx,y+h/2-px(12));font(px(num.length>2?50:62),800,FB);x.fillText("#"+num,sx+l1w+gap,y+(h-px(num.length>2?56:70))/2);x.fillStyle="#000";y+=h+px(10)}
+  if(tk.time!==0){font(px(22),800,FB);x.fillText(dd,lx,y);x.fillText(tm,bx+bw-px(6)-tw(tm),y);y+=px(32)}
   const dash=yy=>{for(let i=bx+px(6);i<bx+bw-px(6);i+=px(9))x.fillRect(i,yy,px(5),Math.max(2,px(2)))};
   dash(y);y+=px(10);
   /* हर सामान */
@@ -163,14 +164,14 @@ R.kotHi=function(b,o,widthPx,tkc){const L=(b.lines||[]).filter(l=>window.SFF&&SF
     if(hn){font(px(27),800,FB);for(const t of wrap(x,hn,bw-px(16)).slice(0,2)){x.fillText(t,lx,y);y+=px(31)}
       font(px(13),700);x.fillText(en,lx,y);y+=px(19)}
     else{font(px(24),800,FB);for(const t of wrap(x,en+(plH?" · "+pl:""),bw-px(16)).slice(0,2)){x.fillText(t,lx,y);y+=px(28)}}
-    font(px(20),800);const qt=q+" "+(plH||/प्लेट|plate/i.test(hn+en)?"प्लेट":"नग");x.fillText("×  "+qt+(tk.rate?"   @ "+money(+l.rate||(+l.amt/(+l.qty||1))):""),lx,y);
+    font(px(20),800);const qt=q+" "+(plH||/प्लेट|plate/i.test(hn+en)?"प्लेट":"नग");x.fillText(qt+(tk.rate?"  ×  "+money(+l.rate||(+l.amt/(+l.qty||1))):""),lx,y);
     if(tk.rate){const a=money(l.amt);font(px(22),800,FB);x.fillText(a,bx+bw-px(6)-tw(a),y-px(2))}y+=px(30);
     if(ix<L.length-1){x.globalAlpha=.35;dash(y-px(4));x.globalAlpha=1;y+=px(6)}});
   /* कुल */
   y+=px(2);x.fillRect(bx+px(6),y,bw-px(12),Math.max(2,px(3)));y+=px(10);
   font(px(22),800,FB);const pt="कुल: "+(Math.round(plates*100)/100)+(L.length>1?" ("+L.length+" चीज़ें)":"");if(tk.plates!==0)x.fillText(pt,lx,y);
   if(tk.rate){const tot=money(L.reduce((a,l)=>a+(+l.amt||0),0));font(px(28),800,FB);x.fillText(tot,bx+bw-px(6)-tw(tot),y-px(4))}y+=px(36);
-  {const parts=[tk.no?"बिल "+(b.no||""):"",tk.shop?(String(R.slimCfg().shop||"177 MH").replace(/\s*CANTEEN\s*$/i,"")||"177 MH")+" · फास्ट फूड":""].filter(Boolean);
+  {const parts=[tk.no?"बिल "+(b.no||""):"",tk.shop?(String(R.slimCfg().shop||"177 MH").replace(/\s*CANTEEN\s*$/i,"")||"177 MH")+" · FAST FOOD":""].filter(Boolean);
    if(parts.length){font(px(13),700);const t=parts.join("  ·  ");x.fillText(t,MID-tw(t)/2,y);y+=px(22)}}
   const y1=y+px(4);x.lineWidth=Math.max(3,px(4));x.strokeRect(bx,y0-px(8),bw,y1-y0+px(8));
   /* बाहर कटिंग की डैश-लाइन + चारों कोनों पर ✂ */

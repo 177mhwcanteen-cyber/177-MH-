@@ -949,6 +949,10 @@ html .ob-g>div{background:var(--surface2)}
 #ctray .cth span{flex:1}#ctray .cth button{border:0;background:#fed7aa;color:#7c2d12;border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px}
 #ctray .ctl{max-height:min(46vh,368px);overflow:auto;overscroll-behavior:contain}
 #ctray.min .ctl{display:none}
+/* ✨ 03-12 जुड़ने का निशान (toast की जगह) */
+#cartbtn{position:relative}#cartbtn.bump{animation:cbump .35s ease}@keyframes cbump{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+#cartbtn .addfx{position:absolute;right:18px;top:-6px;z-index:5;background:#16a34a;color:#fff;font-weight:900;font-size:14px;padding:3px 10px;border-radius:99px;box-shadow:0 3px 10px rgba(22,163,74,.45);pointer-events:none;animation:addfx .9s ease forwards}
+@keyframes addfx{0%{opacity:0;transform:translateY(6px) scale(.8)}20%{opacity:1;transform:translateY(-6px) scale(1)}80%{opacity:1;transform:translateY(-18px)}100%{opacity:0;transform:translateY(-26px)}}
 /* 👆 03-12: ट्रे की फोटो = टैप से +1 — कोने में छोटा "＋1" निशान, दबाते ही हल्का दबाव */
 #ctray .cti{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s}#ctray .cti:active{transform:scale(.92)}
 #ctray .cti .ctplus{position:absolute;right:1px;bottom:1px;z-index:2;font-style:normal;font-size:10px;font-weight:900;line-height:1;padding:3px 4px;border-radius:8px;background:#16a34a;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);pointer-events:none}
@@ -1514,6 +1518,9 @@ function restoreHeld(i){
 $("#q").addEventListener("input",e=>{S.q=e.target.value;renderBill()});
 $("#q").addEventListener("focus",()=>{if(S.tab!=="bill"){S.tab="bill";showTab()}window.scrollTo(0,0)});
 $("#q").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.defaultPrevented)return;const bl=billList();if(bl.list.length!==1)return;e.preventDefault();const x=bl.list[0];if(!(priceOf(x)>0)){toast("इसका रेट नहीं डाला गया");return}if(bl.qq>0)quickAdd(x,bl.qq);else if(isPc(x.unit))quickAdd(x,1);else{clearSearch();renderBill();openQty(x)}});
+/* ✨ 03-12: जुड़ते ही "बिल बनाएँ" पट्टी हल्की उछले + ऊपर छोटा हरा "+₹x" बुलबुला (काले संदेश की जगह) */
+function addFx(amt){try{const b=$("#cartbtn");if(!b)return;b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");
+  if(amt>0){const f=document.createElement("span");f.className="addfx";f.textContent="+"+rs(amt);b.appendChild(f);setTimeout(()=>f.remove(),900)}}catch(e){}}
 function quickAdd(it,q){if(it&&S.tab==="bill"&&!it.virtual){/* ✏️/🏷️ मोड में कोई भी रास्ता (खोज-Enter, पैकेट, + बटन) बिल न बनाए (22-11) */
   if(S.rateMode&&window.SR&&SR.rateSheet){SR.rateSheet(it);return}if(S.lblMode&&window.SL&&SL.tap){SL.tap(it,+q||1);return}}
   if(it&&it.id==="xyz"&&window.SR)return SR.xyzSheet(q);
@@ -1521,7 +1528,7 @@ function quickAdd(it,q){if(it&&S.tab==="bill"&&!it.virtual){/* ✏️/🏷️ �
   const ex=S.cart.find(l=>l.id===it.id&&!l.changed&&!l.free);
   if(ex){ex.qty=Math.round((ex.qty+q)*1000)/1000;ex.amt=r2(ex.qty*ex.rate)}
   else S.cart.push({key:Math.random().toString(36).slice(2),id:it.id,name:billNm(it),realName:it.name,emoji:it.emoji,unit:it.unit,qty:q,rate:p,board:p,cost:(window.SF?SF.costOf(it):(+it.cost||0)),changed:false,free:false,amt:r2(q*p)});
-  const wasQ=!!S.q;clearSearch();if(wasQ)refreshAfterCart();else cartTouched(it.id);popItem(it.id);beep(true);const xn=expNote(it);toast((xn?xn+" — ":"✓ ")+it.name+" "+fq(q,it.unit)+" · "+rs(r2(q*p)),xn?4500:0);
+  const wasQ=!!S.q;clearSearch();if(wasQ)refreshAfterCart();else cartTouched(it.id);popItem(it.id);beep(true);const xn=expNote(it);/* 03-12 (विक्रम जी): हर जोड़ पर काला संदेश ट्रे ढकता था — अब सिर्फ़ एक्सपायरी वाली बात पर संदेश; बाकी में नीचे की पट्टी हल्का उछले (addFx) */if(xn)toast(xn+" — "+it.name,4500);else addFx(r2(q*p));
 }
 function setMode(m){
   if(m===S.mode)return;S.mode=m;
@@ -1549,7 +1556,7 @@ function openQty(it,lineIdx){if(it&&it.id==="xyz"&&window.SR)return SR.xyzSheet(
   const add=()=>{if(!(st.qty>0))return;const byAmt=kg&&st.amt>0&&rate>0,q=byAmt?Math.round(st.amt/rate*100000)/100000:Math.round(st.qty*1000)/1000;
     const line={key:ln?ln.key:Math.random().toString(36).slice(2),id:it.id,name:billNm(it),realName:it.name,emoji:it.emoji,unit:it.unit,qty:q,rate:r2(rate),board:r2(board),cost:(window.SF?SF.costOf(it):(+it.cost||0)),changed:r2(rate)!==r2(board),free:false,amt:byAmt?r2(st.amt):r2(q*rate)};
     if(ln)S.cart[lineIdx]=line;else{const ex=S.cart.findIndex(l=>l.id===it.id&&!l.changed&&!l.free);if(ex>-1){S.cart[ex].qty=Math.round((S.cart[ex].qty+q)*100000)/100000;S.cart[ex].amt=r2(S.cart[ex].amt+line.amt)}else S.cart.push(line)}
-    closeSheet();clearSearch();refreshAfterCart();beep(true);toast("✓ "+it.name+" "+fq(q,it.unit)+" · "+rs(line.amt));
+    closeSheet();clearSearch();refreshAfterCart();beep(true);addFx(line.amt);
     if(lineIdx!=null&&S.chk&&S.cart.length)drawCheckout();};
   upd();try{qi.focus();qi.select()}catch(e){}setTimeout(()=>{try{if(document.activeElement!==qi&&document.activeElement!==ai)qi.focus()}catch(e){}},30);
   sh.oninput=e=>{
@@ -2915,6 +2922,7 @@ boot();
 <script src="se-claude.js"></script>
 <script src="se-slim.js"></script>
 <script src="se-fast.js"></script>
+<script src="se-disp.js"></script>
 <script>renderBills=ownOnly(renderBills);renderDay=ownOnly(renderDay);if(window.SK)SK.bind();if(window.SI)SI.bind();if(window.SM)SM.bind();</script>
 
 </body></html>

@@ -125,7 +125,7 @@ SFF.sheet=function(to){const sh=document.getElementById("sheet");if(!sh)return;i
   if(to==="mt")setTimeout(()=>{const m=document.getElementById("mtSec");if(m)m.scrollIntoView({block:"start",behavior:"smooth"})},60)};
 const redrawMt=()=>{const b=document.getElementById("mtBody");if(b)b.innerHTML=SFF.mtHTML()};
 const redrawFoot=()=>{const f=document.getElementById("ffFoot");if(f){const L=f.querySelector(".ff-cart"),st=L?L.scrollTop:0;f.innerHTML=SFF.footHTML();const L2=f.querySelector(".ff-cart");if(L2)L2.scrollTop=st}};
-const redraw=()=>{const b=document.getElementById("ffBody");if(b)b.innerHTML=SFF.html();redrawMt();redrawFoot();const m=document.getElementById("ffMore");if(m)m.innerHTML=SFF.moreHTML()};
+const redraw=()=>{const b=document.getElementById("ffBody");if(b)b.innerHTML=SFF.html();redrawMt();redrawFoot();try{window.SDP&&SDP.redraw()}catch(e){}const m=document.getElementById("ffMore");if(m)m.innerHTML=SFF.moreHTML()};
 SFF.redraw=()=>redraw();
 SFF.add=function(id){const i=it(id);if(!i){toast&&toast("यह सामान अभी ऐप में नहीं आया — विक्रम जी एक बार ऐप अपडेट करें");return}
   try{quickAdd(i,1)}catch(e){}try{beep(true)}catch(e){}
