@@ -106,7 +106,16 @@ async def main():
         await pg.click('.dp-sh .ff-t [data-ffdec="td1"]'); await pg.wait_for_timeout(150)
         assert ["td1", 1] in await pg.evaluate("S.cart.map(l=>[l.id,l.qty])"), "− से कम"
         assert "1" in await pg.inner_text('.dp-sh [data-dpadd="td1"] .ff-n'), "टाइल पर गिनती ताज़ा"
+        # 🎨 03-12 रात: डिस्पोज़ल का अपना रूप — रंगीन हिस्सा-पट्टी सफ़ेद लिखाई, फोटो की धुंधली भराई, खाली बिल पर नीचे की पट्टी छिपी
+        st = await pg.evaluate("""(()=>{const h=document.querySelector('.dp-sh .dp-h'),c=getComputedStyle(h);return [c.color,c.backgroundImage.includes('gradient'),!!document.querySelector('.dp-sh .dp-c'),document.querySelectorAll('.dp-sh .dp-t').length]})()""")
+        assert st[0] == "rgb(255, 255, 255)" and st[1] and st[2] and st[3] >= 5, st
         await pg.screenshot(path=f"{SHOTS}/2c-disposal.png")
+        await pg.evaluate("S.cart=[];refreshAfterCart();SDP.redraw()"); await pg.wait_for_timeout(100)
+        assert await pg.evaluate("getComputedStyle(document.querySelector('.dp-sh #ffFoot')).display") == "none", "खाली बिल = नीचे की पट्टी छिपी"
+        await pg.emulate_media(color_scheme="dark"); await pg.wait_for_timeout(100)
+        dk = await pg.evaluate("[getComputedStyle(document.querySelector('.dp-sh')).backgroundColor,getComputedStyle(document.querySelector('.dp-sh .dp-b b')).color]")
+        assert dk[0] != "rgb(255, 255, 255)" and dk[1] != "rgb(15, 23, 42)", ("अँधेरे में डिस्पोज़ल पढ़ने लायक", dk)
+        await pg.screenshot(path=f"{SHOTS}/2c-disposal-dark.png"); await pg.emulate_media(color_scheme="light")
         await pg.evaluate("closeSheet&&closeSheet();S.cart=[];refreshAfterCart()")
         # 👆 ट्रे की फोटो = +1
         await pg.evaluate("closeSheet&&closeSheet();S.cart=[];quickAdd(item('t-ata'),1)"); await pg.wait_for_timeout(250)
