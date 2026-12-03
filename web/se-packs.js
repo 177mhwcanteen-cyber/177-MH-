@@ -11,7 +11,7 @@ const own=()=>typeof S!=="undefined"&&S&&S.isOwner&&!S.demo&&S.db;
 const base=()=>{const u=(window.SE&&SE.cfg&&SE.cfg.updateUrl)||"";return (window.SE&&SE.isNative&&u)?u.replace(/\/?$/,"/"):""};
 SPK.url=p=>base()+p;
 const empty=v=>v==null||v===""||v===0||v==="0";
-const FILL=["offer","packMrp","subtitle","mfr","ctn","rack","mrp","sale","cost","barcode","ph","hi","brand","size","alias","emoji","sub","secret","perPack","packOf","unit"];
+const FILL=["offer","packMrp","subtitle","mfr","ctn","rack","mrp","sale","cost","barcode","ph","hi","brand","size","alias","emoji","sub","secret","perPack","packOf","unit","phid"];
 const PRICE=["mrp","sale","cost"];
 /* ⏰ 23-11: खेप की एक्सपायरी (open.exp) → सामान का pexp ("खेप की तारीख" — सिर्फ़ जानकारी/चेतावनी, बिल कभी नहीं रोकती)।
    "2027-12" (सिर्फ़ महीना) = उस महीने का आख़िरी दिन। ⚠ exp में मत डालना: exp निकलते ही बिल रुक जाता है — दूध/दही/ब्रेड की
@@ -23,6 +23,8 @@ function nextPkCode(){return String(Math.max(10000,...(S.items||[]).map(i=>+i.co
 function match(x){
   let it=(S.items||[]).find(i=>i.id===x.id);if(it)return it;
   if(x.barcode&&typeof findByCode==="function"){it=findByCode(String(x.barcode));if(it)return it}
+  /* 03-12: ऐप में बना सामान (id पता नहीं) — 4 अंक कोड + नाम दोनों मिलें तभी {find:{code:"7008",name:"BURGER"}} */
+  if(x.find&&x.find.code&&x.find.name){const nm=String(x.find.name).toUpperCase();it=(S.items||[]).find(i=>String(i.code||"")===String(x.find.code)&&String(i.name||"").toUpperCase().includes(nm));if(it)return it}
   return null}
 /* एक सामान: नया बनाओ या खाली खाने भरो */
 /* 📍 वही सामान दूसरे खाने में भी (विक्रम जी, 10-11-2026: "रोकिए मत, यह अलग खाने में है") — खेप में {id/appId, xloc:{"6-15":10}}:
@@ -55,6 +57,7 @@ async function one(x,pk,R){
   const name=window.SE&&SE.capNm?SE.capNm(x.name):String(x.name).toUpperCase();
   const ex=match(x),ts=Date.now();
   if(ex&&x.xloc&&typeof x.xloc==="object"){await xloc(ex,x.xloc,pk,R);return}
+  if(!ex&&x.find){R.bad=(R.bad||0)+1;return}/* find वाला सामान न मिले तो नया मत बनाओ */
   /* 22-11: सिर्फ़ बदलाव वाली पंक्ति (माल/भाव/रैक) का सामान ऐप में न मिले तो नया ₹0 वाला सामान मत बनाओ — गलती गिनो, खेप दोबारा आज़माई जाए */
   if(!ex&&(x.inq||x.upd||x.xloc)&&!(+x.sale||+x.mrp)){R.bad++;R.miss=(R.miss||[]).concat(x.id);return}
   if(!ex){

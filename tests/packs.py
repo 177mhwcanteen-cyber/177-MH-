@@ -89,6 +89,14 @@ async def main():
         # दोबारा चलाने पर कुछ नहीं
         r2 = await pg.evaluate("SPK.apply()")
         assert r2["packs"] == 0 and r2["stock"] == 0, r2
+        # 03-12: ऐप में बना सामान (id पता नहीं) — कोड+नाम से मिले, फोटो phid से; न मिले तो नया न बने
+        await pg.evaluate("S.items.push({id:'x7008',name:'BURGER',cat:'fast',unit:'pc',sale:60,code:'7008',active:true})")
+        json.dump({"app": "mh177-pack", "v": 5, "id": "S-TEST-02", "items": [{"id": "ff-burger", "name": "BURGER", "find": {"code": "7008", "name": "BURGER"}, "phid": "ff-burger", "ph": "bb12"},
+            {"id": "ff-ghost", "name": "GHOST", "find": {"code": "9999", "name": "GHOST"}, "phid": "ff-ghost", "ph": "cc12"}]}, open(os.path.join(WWW, "data/items/S-TEST-02.json"), "w"), ensure_ascii=False)
+        json.dump({"app": "mh177-packs", "v": 5, "packs": [{"id": "S-TEST-01", "n": 4, "sha": "x1"}, {"id": "S-TEST-02", "n": 2, "sha": "x2"}]}, open(os.path.join(WWW, "data/items/index.json"), "w"))
+        r3 = await pg.evaluate("SPK.apply()")
+        b = await pg.evaluate("(()=>{const i=item('x7008');return [i.ph,i.phid,SE.photoSrc(i),!!item('ff-burger'),!!item('ff-ghost')]})()")
+        assert b[0] == "bb12" and b[1] == "ff-burger" and "p/ff-burger.jpg" in b[2] and not b[3] and not b[4], (r3, b)
         # जिसका स्टॉक पहले से है: गिनती रुकी रहे, ▶ "चालू" से ही बदले
         await pg.evaluate("window.__MOCK__['openings']=window.__MOCK__['openings']||{};window.__MOCK__['openings']['cnt_b8901786140503']={kind:'count',itemId:'b8901786140503',qty:7,done:false,pack:'X',ts:Date.now()+1000}")
         assert await pg.evaluate("SPK.autoStock()") == 0
