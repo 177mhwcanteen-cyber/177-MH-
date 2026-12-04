@@ -273,11 +273,9 @@ SB.chipsHTML=function(U){const ow=S.isOwner;
   const chip=(b,i)=>`<span style="display:inline-flex;gap:2px"><button data-sbopen="${esc(b.no)}"><i>${i+1}</i>${esc(b.partyName&&b.partyName!=="VIP ग्राहक"?b.partyName:b.no)} · ${rs(b.total)}</button>${ow?`<button class="spx" data-sbx="${esc(b.no)}" aria-label="बिल ${esc(b.no)} नकद सेटल">✕</button>`:""}</span>`;
   return U.map(chip).join("")};
 SB.whoBoxHTML=function(){const U=unpaid(),L=S.isOwner?SB.rmOpen():[];
-  const tools=`<button type="button" class="big ghost" data-sbtools>🧰 औज़ार · भाव · लेबल · रैक</button>`;
-  if(!U.length&&!L.length)return `<div class="sb-who"><p class="note" style="margin:0 0 6px">🔔 कोई सूचना नहीं</p>${tools}</div>`;
+  if(!U.length&&!L.length)return `<div class="sb-who"><p class="note" style="margin:0">🔔 कोई सूचना नहीं</p></div>`;
   return `<div class="sb-who"><h4>🔔 सूचनाएँ</h4>${U.length?`<div class="sb-pend sm sb-pin"><b>⏳ ${U.length} बिल का भुगतान बाकी · ${rs(U.reduce((a,b)=>a+num(b.total),0))}</b><div>${SB.chipsHTML(U)}</div>${S.isOwner?`<p class="note" style="margin:4px 0 0">✕ दो बार दबाएँ = पूरा नकद मिला मानकर सेटल</p>`:""}</div>`:""}
-    ${L.length?`<button class="sb-rmchip" data-sbrm style="border:0;background:#fee2e2;color:#991b1b;font-weight:800;border-radius:999px;padding:6px 12px;margin:6px 0;font-size:13px">🗑️ आज ${L.length} सामान साथी ने बिल से हटाए — देखें</button>`:""}${tools}</div>`};
-document.addEventListener("click",e=>{if(e.target.closest("[data-sbtools]")){S.toolsOpen=true;try{closeSheet()}catch(x){}S.tab="bill";try{showTab()}catch(x){}try{renderBill()}catch(x){}}});
+    ${L.length?`<button class="sb-rmchip" data-sbrm style="border:0;background:#fee2e2;color:#991b1b;font-weight:800;border-radius:999px;padding:6px 12px;margin:6px 0;font-size:13px">🗑️ आज ${L.length} सामान साथी ने बिल से हटाए — देखें</button>`:""}</div>`};
 /* हर 30 s: नए→पुराने हुए तो बिलिंग दोबारा (लिखते/खोजते समय नहीं), गोले की गिनती हमेशा */
 SB._sig="";SB.tick=function(){try{const n=SB.whoCount(),w=document.getElementById("who");if(w){if(n)w.dataset.n=n>99?"99+":String(n);else delete w.dataset.n}
   const sig=unpaid().filter(SB.isFresh).map(b=>b.no).join(",")+"|"+(SB.rmFresh()?1:0);if(sig===SB._sig)return;SB._sig=sig;
