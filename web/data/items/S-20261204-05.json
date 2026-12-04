@@ -5,7 +5,7 @@
  "id": "S-20261204-05",
  "date": "2026-12-04",
  "by": "विक्रम जी",
- "note": "मनजीत भाई की चैट (04-12 शाम): 3 साबुन ₹10, लाइफबॉय ₹30, ओडोनिल, नवरत्न ठंडा तेल",
+ "note": "मनजीत भाई की चैट (04-12): 3 साबुन ₹10, लाइफबॉय ₹30, ओडोनिल, नवरत्न ठंडा तेल, ओट्स, ENO, चेरी, गुलाब जल",
  "items": [
   {
    "id": "b8909106036758",
@@ -128,6 +128,96 @@
     "qty": 10,
     "exp": "2029-08",
     "batchNo": ""
+   }
+  },
+  {
+   "id": "b8906020730458",
+   "name": "SAVOUR WHITE OATS",
+   "short": "SAVOUR WHITE OATS",
+   "hi": "सेवर व्हाइट ओट्स",
+   "brand": "SAVOUR",
+   "alias": "savour white oats daliya ओट्स",
+   "cat": "kirana",
+   "sub": "rashan",
+   "unit": "pc",
+   "barcode": "8906020730458",
+   "mrp": 50,
+   "sale": 50,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "c961d53c",
+   "open": {
+    "qty": 5,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8901571011063",
+   "name": "ENO FRUIT SALT ORANGE 100G",
+   "short": "ENO ORANGE 100G",
+   "hi": "ईनो फ्रूट सॉल्ट ऑरेंज 100 ग्राम",
+   "brand": "ENO",
+   "size": "100G",
+   "alias": "eno fruit salt orange acidity ईनो",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "8901571011063",
+   "mrp": 175,
+   "sale": 175,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "b0a2dfce",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8906030060057",
+   "name": "FRUTINS RED CHERRIES IN HEAVY SYRUP 830G",
+   "short": "FRUTINS RED CHERRY 830G",
+   "hi": "फ्रूटिन्स लाल चेरी 830 ग्राम",
+   "brand": "FRUTINS",
+   "size": "830G",
+   "alias": "frutins red cherries cherry tin syrup चेरी",
+   "cat": "kirana",
+   "sub": "sweet",
+   "unit": "pc",
+   "barcode": "8906030060057",
+   "mrp": 300,
+   "sale": 180,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "105ff52e",
+   "open": {
+    "qty": 3,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "g-mythic-gulab-jal-500ml",
+   "name": "MYTHIC GULAB JAL 500ML",
+   "short": "MYTHIC GULAB JAL 500ML",
+   "hi": "मिथिक गुलाब जल 500 ml",
+   "brand": "MYTHIC",
+   "size": "500ML",
+   "alias": "mythic gulab jal rose water गुलाब जल",
+   "cat": "kirana",
+   "sub": "pooja",
+   "unit": "pc",
+   "mrp": 80,
+   "sale": 70,
+   "cost": 0,
+   "perPack": 0,
+   "ph": "9957010c",
+   "open": {
+    "qty": 12,
+    "exp": "2027-06",
+    "batchNo": "36"
    }
   }
  ]
