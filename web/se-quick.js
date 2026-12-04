@@ -33,7 +33,7 @@ async function load7(){if(W7.busy||S.demo||!S.db||Date.now()-W7.at<10*60000)retu
 function sumBills(B){const L=B.filter(b=>!b.cancelled&&!b.pending&&b.mode!=="inst");const s={n:L.length,tot:0,cash:0,upi:0,ud:0,cost:0};
   L.forEach(b=>{s.tot+=num(b.total);const p=b.pay||{};s.cash+=num(p.cash);s.upi+=num(p.upi);s.ud+=num(p.udhar);s.cost+=num(b.cost)});Object.keys(s).forEach(k=>s[k]=r2(s[k]));return s}
 SA.dashHTML=function(){if(!S.isOwner&&!S.demo)return "";load7();
-  const d=S.repDate||today(),isT=d===today(),T=sumBills(S.dayBills||[]),avg=T.n?Math.round(T.tot/T.n):0,profit=r2(T.tot-T.cost);
+  const d=S.repDate||today(),isT=d===today(),T=sumBills(S.dayBills||[]),avg=T.n?Math.round(T.tot/T.n):0;/* 04-12: खरीद भाव न हो तो बिक्री मुनाफ़ा नहीं */let profit=r2(T.tot-T.cost),pMiss=0;try{if(window.SF&&SF.billProfit){profit=0;(S.dayBills||[]).filter(b=>!b.cancelled&&!b.pending&&b.mode!=="inst").forEach(b=>{const x=SF.billProfit(b);if(x){profit+=x.p;pMiss+=x.miss}});profit=r2(profit)}}catch(e){}
   const by={};(S.dayBills||[]).filter(b=>!b.cancelled&&!b.pending&&b.mode!=="inst").forEach(b=>(b.lines||[]).forEach(l=>{const k=l.id||l.name;const o=by[k]||(by[k]={n:(item(l.id)||{}).name||l.realName||l.name,amt:0,q:0,u:l.unit});o.amt+=num(l.amt);o.q+=num(l.qty)}));
   const top=Object.values(by).sort((a,b)=>b.amt-a.amt).slice(0,5),mx=top.length?top[0].amt:1;
   const act=S.items.filter(i=>i.active!==false&&!i.virtual),low=typeof isLow==="function"?act.filter(isLow).length:0,exp=typeof expInfo==="function"?act.filter(i=>expInfo(i)).length:0;
@@ -47,7 +47,7 @@ SA.dashHTML=function(){if(!S.isOwner&&!S.demo)return "";load7();
     return `<g><rect x="${i*44+8}" y="${68-h}" width="28" height="${h}" rx="5" class="${i===6?"td":""}"></rect><text x="${i*44+22}" y="82">${lbl}</text>${x.v?`<text class="v" x="${i*44+22}" y="${64-h}">${x.v>=1000?(x.v/1000).toFixed(1)+"k":Math.round(x.v)}</text>`:""}</g>`}).join("");
   const seg=(v,c)=>T.tot>0&&v>0?`<i class="${c}" style="flex:${v}"></i>`:"";
   return `<div class="card2 dash"><div class="dh"><b>📊 ${isT?"आज":fdate(d)} एक नज़र में</b>${ch!=null?`<span class="${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${Math.abs(ch)}% कल से</span>`:""}</div>
-    <div class="dk"><div><span>बिक्री</span><b>${rs(T.tot)}</b></div><div><span>बिल</span><b>${T.n}</b></div><div><span>औसत बिल</span><b>${rs(avg)}</b></div><div><span>मुनाफ़ा</span><b class="${profit>=0?"pos":"neg"}">${rs(profit)}</b></div></div>
+    <div class="dk"><div><span>बिक्री</span><b>${rs(T.tot)}</b></div><div><span>बिल</span><b>${T.n}</b></div><div><span>औसत बिल</span><b>${rs(avg)}</b></div><div><span>मुनाफ़ा${pMiss?" *":""}</span><b class="${profit>=0?"pos":"neg"}">${rs(profit)}</b></div></div>
     ${T.tot>0?`<div class="dbar">${seg(T.cash,"c")}${seg(T.upi,"u")}${seg(T.ud,"d")}</div><div class="dleg"><span><i class="c"></i>नकद ${rs(T.cash)}</span><span><i class="u"></i>UPI ${rs(T.upi)}</span><span><i class="d"></i>उधार ${rs(T.ud)}</span></div>`:""}
     <svg class="d7" viewBox="0 0 308 86" role="img" aria-label="पिछले 7 दिन की बिक्री">${bars}</svg>
     ${top.length?`<div class="dtop">${top.map(t=>`<div><span>${esc(t.n)}</span><i style="width:${Math.max(6,Math.round(t.amt/mx*100))}%"></i><b>${rs(r2(t.amt))}</b></div>`).join("")}</div>`:""}

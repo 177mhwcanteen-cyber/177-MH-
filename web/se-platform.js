@@ -63,7 +63,7 @@ function drawLogin(st){
       <button class="big" data-lg="owner-go">${st.busy?"रुकिए…":st.create?"खाता बनाएँ":"लॉगिन करें"}</button>
       <button class="lnk" data-lg="owner-toggle">${st.create?"पहले से खाता है? लॉगिन करें":"पहली बार? नया खाता बनाएँ"}</button>
       ${st.create?"":`<button class="lnk" data-lg="owner-reset">पासवर्ड भूल गए?</button>`}
-      <button class="lnk" data-lg="to-staff">← कर्मचारी लॉगिन</button></div>`;
+      <button class="lnk" data-lg="to-staff">← साथी लॉगिन</button></div>`;
     return}
   if(st.mode==="verify"){
     L.innerHTML=`<div style="font-size:44px">📧</div><h2>ईमेल पक्का करें</h2>
@@ -147,7 +147,7 @@ function loginFlow(){
   });
 }
 
-/* लॉगिन के बाद तय करें: मालिक या कर्मचारी */
+/* लॉगिन के बाद तय करें: मालिक या साथी */
 async function resolveRole(u){
   const isOwner=!!(u.email&&u.emailVerified&&await isOwnerMail(u.email));
   if(isOwner){
@@ -158,7 +158,7 @@ async function resolveRole(u){
   try{const x=await db.doc("staff/"+u.uid).get({source:"default"});d=x.exists?x.data():null}catch(e){
     try{const x=await db.doc("staff/"+u.uid).get({source:"cache"});d=x.exists?x.data():null}catch(e2){}}
   if(!d||d.active===false){await auth.signOut();return null}
-  return {uid:u.uid,name:d.name||"कर्मचारी",phone:d.phone||"",isOwner:false};
+  return {uid:u.uid,name:d.name||"साथी",phone:d.phone||"",isOwner:false};
 }
 
 SE.start=async function(){
@@ -178,7 +178,7 @@ SE.start=async function(){
       auth.onAuthStateChanged(x=>{if(!x&&SE.me){SE.me=null;location.reload()}});
       return {db,...who}}
     const L=lockEl();L.hidden=false;
-    L.innerHTML=`<div style="font-size:44px">⛔</div><h2>खाता चालू नहीं है</h2><p class="note">यह नंबर अभी चालू नहीं है। विक्रम जी से कहें कि "रेट व सेटिंग" में आपका नाम जोड़ें।</p><button class="big" onclick="location.reload()">दोबारा कोशिश करें</button>`;
+    L.innerHTML=`<div style="font-size:44px">⛔</div><h2>खाता चालू नहीं है</h2><p class="note">यह नंबर अभी चालू नहीं है। विक्रम जी से कहें कि "सेटिंग" में आपका नाम जोड़ें।</p><button class="big" onclick="location.reload()">दोबारा कोशिश करें</button>`;
     await new Promise(()=>{});
   }
 };
@@ -192,7 +192,7 @@ SE.ownerDiag=async function(){
 SE.pinHash=async(ph,pin)=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("se|"+ph+"|"+pin));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
 SE.logout=async()=>{try{localStorage.removeItem("se_pinh")}catch(e){}try{await auth.signOut()}catch(e){}location.reload()};
 
-/* मालिक नया कर्मचारी जोड़े — मोबाइल + 6 अंक PIN (आसान PIN जैसे 111111 / 123456 नहीं) */
+/* मालिक नया साथी जोड़े — मोबाइल + 6 अंक PIN (आसान PIN जैसे 111111 / 123456 नहीं) */
 SE.weakPin=p=>/^(\d)\1+$/.test(p)||"0123456789".includes(p)||"9876543210".includes(p);
 SE.addStaff=async function(name,phone,pin){
   phone=String(phone).replace(/\D/g,"").slice(-10);

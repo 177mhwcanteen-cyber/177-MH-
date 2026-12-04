@@ -1,0 +1,202 @@
+/* 177 MH — ✨ पूरे ऐप का सुधार (04-12-2026, विक्रम जी: "हर छोटी जगह का सही इस्तेमाल, 100 गलतियाँ ठीक करो, बेस्ट आउटपुट")
+   सूची: docs/सुधार-103-गलतियाँ-04-12.txt · ब्योरा: docs/पूरा-सुधार-प्रॉम्प्ट-04-12.txt · जाँच: tests/polish.py
+   नियम: यह फ़ाइल सबसे आख़िर में लोड होती है — रंग/नाप यहीं ठीक होते हैं ("html body …" ताकि पुरानी परतें न जीतें)।
+   डेटा कभी नहीं छूती; सिर्फ़ दिखावट + कुछ छोटे लिखे शब्द। window.SPL */
+(function(){"use strict";
+const SPL=window.SPL={v:"04-12"};
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+
+/* ===================== 1) CSS परत ===================== */
+const css=`
+/* ── ऊपर की पट्टी ── टैब: सिर्फ़ चुने टैब का नाम, बाकी साफ़ चिह्न (आधे कटे शब्द नहीं) */
+html body .tabs{gap:2px;align-items:center;scroll-snap-type:x proximity;scroll-padding:0 6px}
+html body .tabs button{flex:none;min-height:40px;min-width:40px;border-radius:12px;white-space:nowrap;scroll-snap-align:center}
+html body .tabs button[aria-selected="false"]{width:40px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;font-size:19px}
+html body .tabs button[aria-selected="false"] .tn{display:none}
+html body .tabs button[aria-selected="false"] .ti{margin:0}
+html body .tabs button[aria-selected="true"]{padding:0 12px!important;font-size:15px;font-weight:800}
+/* नाम का गोला — साफ़ "खाता" जैसा: सफ़ेद किनारी, नीचे छोटा ▾ */
+html body #who{position:relative;min-width:40px;height:40px;border-radius:99px;font-weight:800;font-size:17px;box-shadow:0 0 0 2px rgba(255,255,255,.55) inset}
+html body #who::after{content:"▾";position:absolute;right:-1px;bottom:-1px;width:15px;height:15px;border-radius:99px;background:#ff7a1a;color:#2a1200;font-size:9px;line-height:15px;text-align:center}
+/* बिल-चिप एक लाइन */
+html body .btab>div{display:flex!important;align-items:baseline;gap:5px;white-space:nowrap}
+html body .btab span{font-size:13px;font-weight:800}html body .btab small{font-size:13px!important;font-weight:800;opacity:.95}
+/* फास्ट / मिठाई / डिस्पोज़ल — एक जैसे बटन (एक रूप, एक नाप) */
+html body #sbar .ffbtn,html body #btabs #dpBtn{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.28)!important;box-shadow:none!important;border-radius:12px!important}
+html body #sbar .ffbtn small,html body #btabs #dpBtn small{font-size:11px!important;font-weight:800;color:#fff!important;letter-spacing:0}
+html body #sbar .ffbtn span,html body #btabs #dpBtn span{font-size:19px!important}
+/* ग्राहक के खाने: लिखा पूरा दिखे */
+html body .bcust input{font-size:14px;min-width:0;text-overflow:ellipsis}
+html body .bcust input::placeholder{opacity:.8}
+
+/* ── बिलिंग: चिप और टाइल ── चिप कम से कम 36px */
+html body #p-bill .cats button,html body #p-bill .cats [data-cat],html body #p-bill .cats [data-flt],html body #p-bill .cats [data-tools]{min-height:36px}
+/* VIP/उधार/संस्था पूरी चौड़ाई */
+html body #p-bill .modes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;box-sizing:border-box}
+html body #p-bill .modes>button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* टाइल की पट्टी कंपनी का नाम न ढके — नीचे बाएँ, 11px */
+html body .grid .card .stk,html body .grid .card .xp{font-size:11px!important;line-height:15px;padding:1px 6px!important;font-weight:800}
+html body .grid:not(.rows) .card>.stk{top:auto!important;bottom:auto}
+html body .grid .tile.art .tbr{top:auto!important;bottom:7px}
+/* नाम 2 लाइन, कटे नहीं — थोड़ा छोटा अक्षर, पूरी चौड़ाई */
+html body .grid .card .nm{font-size:12.5px;line-height:14.5px;-webkit-line-clamp:3;overflow-wrap:anywhere}
+/* कोड/वज़न पढ़ने लायक */
+html body .grid .card .sz{color:var(--muted);opacity:1;font-size:11px}
+/* "खरीद भाव नहीं" — लाल शोर की जगह शांत स्लेटी */
+html body .grid .card .mg.none,html body .grid .card .mg.nocost{color:var(--muted)!important;background:none!important;font-weight:600}
+/* भाव + काटा MRP + छूट एक पंक्ति */
+html body .grid .card .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 4px}
+html body .grid .card .off{font-size:11px!important;padding:0 5px!important;line-height:16px}
+/* खाली डैश टाइल — साफ़ "＋ नया सामान" */
+html body .grid .card.addnew,html body .grid .newit{min-height:120px}
+
+/* ── चालू बिल की ट्रे ── आधी स्क्रीन नहीं — ज़्यादा से ज़्यादा 36% */
+html body #ctray .ctl{max-height:min(36vh,300px)!important;overflow:auto}
+html body #ctray .ctn b{text-transform:uppercase}
+/* "+1" फोटो के ऊपर नहीं — कोने में छोटा */
+html body #ctray .ctplus{font-size:10px!important;padding:0 4px!important;right:-3px!important;bottom:-3px!important;top:auto!important;left:auto!important}
+
+
+/* बिलिंग पर दो स्कैन बटन नहीं — बायाँ स्कैनर-लोगो सिर्फ़ दूसरे टैब पर (वहाँ "बिलिंग + स्कैनर" का काम) */
+html[data-tab="bill"] body #lgBtn{display:none!important}
+/* मोबाइल/नाम के खाने: अंदर का लिखा पूरा */
+html body #bcust{gap:4px!important;flex:1;min-width:0}
+html body #bcust label{flex:1.45 1 0!important;min-width:0;padding:0 7px!important;gap:3px!important}
+html body #bcust label+label{flex:1 1 0!important}
+html body #bcust .ic{font-size:13px!important;flex:none}
+html body #bcust input{width:100%!important;min-width:0}
+/* दो पट्टियाँ (स्टॉक + तारीख) एक-दूसरे पर नहीं — तारीख वाली फोटो के नीचे छोटी पंक्ति */
+html body .grid:not(.rows) .card>.xp{position:static!important;align-self:flex-start;margin:3px 6px 0;display:inline-block;width:max-content;border-radius:6px}
+/* ── भुगतान शीट ── मुख्य बटन हमेशा नीचे दिखे */
+html body .sheet .sb-bot{position:sticky;bottom:0;z-index:3;background:var(--surface,#fff);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));margin-top:6px;box-shadow:0 -8px 16px -10px rgba(0,0,0,.18)}
+/* रद्द — ऊपर रहे पर शांत (गलती से न दबे) */
+html body .sheet .sb-cx{background:transparent!important;color:var(--muted)!important;border:1.5px solid var(--line)!important;font-size:12.5px!important;font-weight:700;padding:4px 10px!important;min-height:32px;border-radius:99px!important}
+/* QR के पास के ठप्पे छोटे, सीधे */
+html body .ppc-row3 .stmp{transform:none!important;font-size:10.5px!important;padding:4px 6px!important;opacity:.85;max-width:72px}
+html body .ppc-row3 .stmp b{font-size:11px!important}
+/* टैप-निर्देश छोटा */
+html body .ppc-by .note{font-size:11px!important;margin:0!important}
+/* कुल रकम + बचत एक पंक्ति */
+html body .ppc-sum{flex-wrap:nowrap!important;gap:6px;align-items:center}
+html body .ppc-sum .save,html body .ppc-sum small{white-space:nowrap;font-size:11.5px!important}
+
+
+/* ── स्टॉक ── */
+html body .skstats span{font-size:11px!important;line-height:13px}
+html body #p-stock>.note{font-size:12px!important;line-height:16px}
+html body #p-stock [data-skstart]{padding:11px!important;font-size:16px!important}
+html body #p-stock .li .rt small{color:var(--muted)!important;opacity:1;font-weight:600}
+html body details.spl-more>summary{list-style:none;cursor:pointer;padding:10px 12px;font-weight:800;color:var(--leaf);text-align:center;border-top:1px solid var(--line)}
+html body details.spl-more>summary::-webkit-details-marker{display:none}
+/* ── उधार ── ₹0 पर बड़ा नारंगी कार्ड नहीं · छाँटने का डिब्बा पूरा */
+html body #p-udhar .kpi.hero{padding:10px 14px!important}
+html body #p-udhar .kpi.hero b{font-size:26px!important}
+html body #p-udhar select.bf-w,html body #ufS{min-width:128px;font-size:14px;padding-right:22px;text-overflow:ellipsis}
+/* ── आज के बिल ── लाइव कार्ड छोटा */
+html body #p-bills .live{padding:8px 12px!important;gap:2px}
+html body #p-bills .live h3{font-size:14px!important}html body #p-bills .live .note{font-size:12px!important}
+/* ── माल आया ── एक रंग · 0 वाले बटन छोटे */
+html body .sicard{background:linear-gradient(135deg,var(--hdr2,#4338ca),var(--hdr3,#7c3aed))!important}
+html body .sp-btns{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}
+html body .sp-btns .big{padding:10px 8px!important;font-size:14px!important;margin:0!important;min-height:44px}
+/* ── बाज़ार खरीद ── खाली स्क्रीन */
+html body .mk-list .empty{padding:18px 8px!important}
+/* ── रिपोर्ट ── चार्ट के अक्षर बड़े */
+html body svg.d7 text{font-size:11.5px!important;font-weight:700}html body svg.d7 text.v{font-size:10.5px!important}
+/* ── लेबल ── फीका लिखा */
+html body #p-label .note,html body #p-label small,html body #p-label label{color:var(--ink);opacity:.82}
+html body #p-label button{min-height:32px}
+/* ── सेटिंग ── दोहरा शीर्षक · UPI चिपका लिखा · टाइपराइटर अक्षर · चिप */
+html body #p-set:has(.smn-bar) h2.sec[data-smn]{display:none}
+html body #p-set .lock>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body #p-set .lock b{word-break:break-all;font-size:17px}
+html body textarea.inp,html body textarea{font-family:inherit!important;line-height:1.45}
+html body #p-set .setnav button,html body #p-set .snav button{min-height:36px}
+/* ── सब काम (मेन्यू) ── मतलब-लाइन 2 लाइन तक */
+html body .smn-t small,html body .hm-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* ── लॉगिन ── */
+html body #lock .lgsub,html body #lock .lghint{font-size:15px!important}
+
+
+/* ── दिन का हिसाब ── सार में खाली जगह नहीं: आख़िरी अकेला खाना पूरी चौड़ाई */
+html body .obrief .ob-g>div:last-child:nth-child(odd){grid-column:1/-1}
+/* उधार की खाली हालत छोटी · ₹0 का नारंगी कार्ड शांत */
+html body #p-udhar .empty{padding:14px 10px!important}
+html body #p-udhar .kpi.hero.spl-z{background:var(--surface)!important;color:var(--ink)!important;box-shadow:var(--shadow)}
+html body #p-udhar .kpi.hero.spl-z span,html body #p-udhar .kpi.hero.spl-z b{color:var(--ink)!important}
+/* मोबाइल/नाम खाली हों तो चिह्न छिपे — लिखा पूरा दिखे */
+html body #bcust label:has(input:placeholder-shown) .ic{display:none!important}
+
+
+/* ── खोज में न मिला ── "नया सामान जोड़ें" पूरी चौड़ाई, साफ़ */
+html body #grid:has(>.empty) .card.addnew{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:10px;min-height:64px;padding:8px 12px}
+html body #grid:has(>.empty) .card.addnew .tile{width:48px;height:48px;flex:none;border-radius:12px}
+/* ── लॉगिन ── "मालिक लॉगिन" साफ़ बटन */
+html body #lock [data-lg="to-owner"]{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);text-decoration:none;font-weight:700;font-size:14px}
+
+
+/* ── ट्रे दोनों थीम में पढ़ने लायक ── अँधेरी थीम में सफ़ेद पंक्ति पर सफ़ेद लिखा था */
+html body #ctray{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html body #ctray .cth{background:color-mix(in srgb,var(--haldi,#ff7a1a) 12%,var(--surface))!important;color:var(--ink)!important}
+html body #ctray .ctr{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+
+html body #ctray .ctn b,html body #ctray .ctq b,html body #ctray .cta{color:var(--ink)!important}
+html body #ctray .ctn small{color:var(--muted)!important}
+html body #ctray .ctq{background:var(--surface)!important;border-color:var(--line)!important}
+html body #ctray .ctq button{color:var(--leaf)!important;background:transparent!important}
+html[data-theme="dark"] body #ctray .ctr.ctbig{background:color-mix(in srgb,var(--leaf,#4f46e5) 10%,var(--surface))!important}
+html[data-theme="dark"] body #ctray .ctr.ctbig,html[data-theme="dark"] body #ctray .ctr.ctbig .ctn b,html[data-theme="dark"] body #ctray .ctr.ctbig .cta,html[data-theme="dark"] body #ctray .ctr.ctbig .ctq b{color:var(--ink)!important}
+html[data-theme="dark"] body #ctray .ctr.ctbig .ctn small{color:var(--warn-ink,#ffb35c)!important}
+@media (prefers-color-scheme:dark){
+html:not([data-theme="light"]) body #ctray .ctr.ctbig{background:color-mix(in srgb,var(--leaf,#8b85ff) 10%,var(--surface))!important}
+html:not([data-theme="light"]) body #ctray .ctr.ctbig,html:not([data-theme="light"]) body #ctray .ctr.ctbig .ctn b,html:not([data-theme="light"]) body #ctray .ctr.ctbig .cta,html:not([data-theme="light"]) body #ctray .ctr.ctbig .ctq b{color:var(--ink)!important}
+html:not([data-theme="light"]) body #ctray .ctr.ctbig .ctn small{color:var(--warn-ink,#ffb35c)!important}}
+/* उजली थीम में बड़ी पंक्ति वैसी ही (गहरी #111827 लिखावट, नारंगी-सफ़ेद पट्टी — 02-12 का नियम) */
+
+
+/* ── टाइल का मालिक-वाला लिखा ── "खरीद भाव नहीं" शांत स्लेटी, "रेट बाकी" साफ़ पीला निशान */
+html body .grid .card .mg[class="mg"]{color:var(--muted)!important;font-weight:600;font-size:11px}
+html body .grid .card .pr:not(:has(b)){display:inline-block;width:max-content;margin-top:2px;padding:1px 8px;border-radius:6px;background:var(--warn-bg,#fff4e0);color:var(--warn-ink,#9a4d00)!important;font-size:12px;font-weight:800}
+/* ── श्रेणी-पट्टी: श्रेणियाँ और काम के बटन (कम स्टॉक, एक्सपायरी, टॉप, लिस्ट) के बीच साफ़ लकीर ── */
+html body #cats [data-flt="low"]{margin-left:12px;position:relative;overflow:visible}
+html body #cats [data-flt="low"]::before{content:"";position:absolute;left:-8px;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--line)}
+/* ── दिन का हिसाब: रास्ते का नक्शा छोटा ── */
+html body #p-day .mmap .dmini{max-height:110px}
+/* ── लोकेशन: सवाल और दोनों बटन एक पंक्ति ── */
+html body #p-route .seg{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}
+html body #p-route .seg .note{flex:1 1 160px}
+html body #p-route .rctl button,html body #p-route button.lnk{min-height:32px;min-width:32px}
+/* ── आज के बिल: तारीख के खाने छोटे, पंक्ति में ── */
+html body .bf-d{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+html body .bf-d input{max-width:136px;font-size:13px!important;padding:4px 6px!important;min-height:34px}
+
+/* ── संदेश (toast) ── ट्रे/बटन न ढके: ऊपर, हेडर के नीचे; छोटा */
+html body .toast{top:calc(var(--hdrH,150px) + 8px)!important;bottom:auto!important;width:max-content;max-width:min(92vw,460px)!important;font-size:13.5px!important;padding:8px 14px!important;border-radius:14px!important;pointer-events:none}
+
+/* ── तैरता "बिलिंग" गोला ── छोटा, कम ढके */
+html body #bfab{width:56px!important;height:56px!important;right:12px!important;opacity:.96}
+html body #bfab svg{width:24px;height:24px}html body #bfab span{font-size:10px!important}
+html body:has(input:focus,textarea:focus,select:focus) #bfab{display:none!important}
+
+/* ── छोटे लिखे को पढ़ने लायक ── */
+html body .pill,html body .note small{font-size:max(11px,1em)}
+`;
+function addCss(){if($("#spl-css"))return;const st=document.createElement("style");st.id="spl-css";st.textContent=css;document.head.appendChild(st)}
+
+/* ===================== 2) छोटे लिखे शब्द ===================== */
+function words(){
+  const q=$("#q");if(q&&!q.dataset.spl){q.dataset.spl=1;q.placeholder="🔍 नाम · कोड · बारकोड"}   /* */
+  const ph=$("#custPh");if(ph&&ph.placeholder!=="मोबाइल")ph.placeholder="मोबाइल";const nm=$("#custNm");if(nm&&nm.placeholder!=="नाम")nm.placeholder="नाम";   /* */
+}
+/* हेडर की ऊँचाई → toast उसके नीचे */
+function hdrH(){const h=$("header");if(h)document.documentElement.style.setProperty("--hdrH",Math.round(h.getBoundingClientRect().height)+"px")}
+
+function tabMark(){try{if(typeof S!=="undefined"&&S&&document.documentElement.dataset.tab!==S.tab)document.documentElement.dataset.tab=S.tab}catch(e){}}
+function zeroMarks(){$$("#p-udhar .kpi.hero").forEach(k=>{const b=k.querySelector("b");k.classList.toggle("spl-z",!!b&&/^₹\s*0(\.0+)?$/.test(b.textContent.trim()))})}
+function boot(){tabMark();addCss();words();hdrH()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+window.addEventListener("resize",hdrH);
+/* हल्का: बहुत सारे बदलाव हों तो भी एक फ्रेम में एक बार */
+let raf=0;const tick=()=>{raf=0;tabMark();words();zeroMarks();hdrH();if(SPL.after)try{SPL.after()}catch(e){}};
+new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(tick)}).observe(document.body||document.documentElement,{childList:true,subtree:true});
+})();

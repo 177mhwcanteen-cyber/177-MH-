@@ -1,5 +1,5 @@
 /* 177 वेट कैंटीन — 📦 स्टॉक: कम स्टॉक, एक्सपायरी (खेप-वार), गिनती, खराब माल
-   गिनती में कर्मचारी को ऐप वाला स्टॉक नहीं दिखता — वो सिर्फ़ गिनकर लिखते हैं; फर्क की रिपोर्ट सिर्फ़ मालिक को। */
+   गिनती में साथी को ऐप वाला स्टॉक नहीं दिखता — वो सिर्फ़ गिनकर लिखते हैं; फर्क की रिपोर्ट सिर्फ़ मालिक को। */
 (function(){
 "use strict";
 const SK=window.SK={};
@@ -35,14 +35,15 @@ SK.render=function(){
   el.innerHTML=`<h2 class="sec">📦 स्टॉक</h2>
   <div class="skstats"><div><i class="ic">📦</i><b>${T.length}</b><span>सामान</span></div><div class="${low.length?"bad":""}"><i class="ic">⚠️</i><b>${low.length}</b><span>कम स्टॉक</span></div><div class="${xp.length?"warn":""}"><i class="ic">⏰</i><b>${xp.length}</b><span>एक्सपायरी</span></div>
   ${S.isOwner?`<div><i class="ic">💰</i><b style="font-size:clamp(13px,4.2vw,18px)">${rs(Math.round(val))}</b><span>माल की लागत</span></div>`:""}</div>
-  ${S.isOwner&&T.some(it=>qOf(it)>0&&!costOf(it))?`<p class="note" style="margin:-4px 0 6px;color:var(--chili)">⚠ ${T.filter(it=>qOf(it)>0&&!costOf(it)).length} सामान का खरीद भाव नहीं भरा — "रेट व सेटिंग" में "खरीद ₹" भरें, या अगली बार "माल आया" में भाव लिखें</p>`:""}
+  ${S.isOwner&&T.some(it=>qOf(it)>0&&!costOf(it))?`<p class="note" style="margin:-4px 0 6px;color:var(--chili)">⚠ ${T.filter(it=>qOf(it)>0&&!costOf(it)).length} सामान का खरीद भाव नहीं भरा — "सेटिंग" में "खरीद ₹" भरें, या अगली बार "माल आया" में भाव लिखें</p>`:""}
   ${S.isOwner&&mrpVal>0?`<p class="note" style="margin:-4px 0 10px">इसी माल की MRP कीमत ${rs(mrpVal)} · बिकने पर लगभग फायदा ${rs(r2(T.reduce((a,it)=>a+Math.max(0,qOf(it))*((+it.sale||0)-costOf(it)),0)))}</p>`:""}
   <button class="big" data-skstart>🔢 गिनती शुरू करें</button>
   ${window.SO?SO.btnHTML():""}
   <div class="row2" style="margin:8px 0 0"><button class="big ghost" data-skwaste>🗑️ खराब / एक्सपायर हटाएँ</button><button class="big ghost" data-skin>📦 माल आया</button></div>
   ${S.isOwner&&S.counts.length?`<div class="card2"><h3>📋 गिनती की रिपोर्ट ${fresh?`<span class="pill red">${fresh} नई</span>`:""}</h3><div class="list" style="margin:0">${S.counts.slice(0,6).map(c=>`<button class="li" data-skview="${esc(c.id)}"><div class="mid"><b>${fdate(c.date)} · ${esc(c.byName||"")}</b><span>${c.n} सामान गिने · ${c.nDiff?c.nDiff+" में फर्क":"सब मिला 👍"}</span></div><div class="rt" style="color:${c.nDiff?"var(--chili)":"var(--leaf)"}">${c.short>0?"−"+rs(c.short):c.nDiff?"फर्क":"✓"}<small>${c.extra>0?"ज़्यादा "+rs(c.extra):""}</small></div></button>`).join("")}</div></div>`:""}
   <div class="card2"><h3>⚠ कम स्टॉक — मँगाना है (${low.length})</h3>
-  ${low.length?`<div class="list" style="margin:0">${low.map(it=>`<div class="li"><div class="mid"><b>${esc(SE.capNm(it.name))}</b><span>#${esc(it.code||"")}${it.supplier?" · "+esc(it.supplier):""}</span></div><div class="rt" style="color:var(--chili)">${qOf(it)<=0?"खत्म":"बचे "+fq(qOf(it),it.unit)}<small>मँगाएँ ~${need(it)}</small></div></div>`).join("")}</div>
+  ${low.length?`${(()=>{/* 04-12 (#52): 27 पंक्तियाँ एक साथ नहीं — पहले 8, बाकी "देखें" से */const row=it=>`<div class="li"><div class="mid"><b>${esc(SE.capNm(it.name))}</b><span>#${esc(it.code||"")}${it.supplier?" · "+esc(it.supplier):""}</span></div><div class="rt" style="color:var(--chili)">${qOf(it)<=0?"खत्म":"बचे "+fq(qOf(it),it.unit)}<small>मँगाएँ ~${need(it)}</small></div></div>`;
+    return `<div class="list" style="margin:0">${low.slice(0,8).map(row).join("")}${low.length>8?`<details class="spl-more"><summary>▾ बाकी ${low.length-8} सामान देखें</summary>${low.slice(8).map(row).join("")}</details>`:""}</div>`})()}
   <button class="big" style="margin-top:8px" data-sodopen>🏪 दुकान-वार ऑर्डर — हर दुकान को उसकी सूची</button>
   <a class="big ghost" style="text-align:center;text-decoration:none;display:block;margin-top:8px" target="_blank" rel="noopener" href="${waLink(orderText(low),ownerPh())}">🟢 पूरी लिस्ट विक्रम जी को</a>`:'<p class="note" style="margin:0">सब सामान पूरा है 👍</p>'}</div>
   <div class="card2"><h3>⏰ एक्सपायरी पास / जाँचना है (${xp.length})</h3>

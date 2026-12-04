@@ -1,5 +1,5 @@
 /* 177 वेट कैंटीन — नए काम (04-11-2026): खरीद सूची, भाव सलाह, समय-जगह, खराबी, हिसाब-लिंक, ऑर्डर, भाव-पोस्टर, बैकअप, महीने का A4, Vyapar फ़ाइल
-   नियम: हर हिसाब तभी जब डिब्बा खोला जाए; पुराने दिन का जोड़ फ़ोन में याद (localStorage); कर्मचारी को बिक्री/मुनाफ़ा नहीं */
+   नियम: हर हिसाब तभी जब डिब्बा खोला जाए; पुराने दिन का जोड़ फ़ोन में याद (localStorage); साथी को बिक्री/मुनाफ़ा नहीं */
 (function(){
 const SX=window.SX={};
 const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite(n)?n:0};
@@ -265,7 +265,7 @@ SX.monthA4=async function(ym){if(!S.isOwner)return;toast("📄 "+ym+" का ह
   <h3>दिन-वार</h3><table><thead><tr><th>दिन</th><th class="r">बिल</th><th class="r">बिक्री</th><th class="r">नकद</th><th class="r">UPI</th><th class="r">उधार</th><th class="r">संस्था</th><th class="r">फायदा</th><th class="r">खर्च</th></tr></thead><tbody>
   ${D.map(d=>{const o=days[d];return `<tr><td>${fdate(d).slice(0,5)}</td><td class="r">${o.n}</td>${td(o.sale)}${td(o.cash)}${td(o.upi)}${td(o.ud)}${td(o.inst)}${td(o.pf)}${td(num(o.kh))}</tr>`}).join("")}
   <tr class="tot"><td>कुल</td><td class="r">${T.n}</td>${td(T.sale)}${td(T.cash)}${td(T.upi)}${td(T.ud)}${td(T.inst)}${td(T.pf)}${td(kh)}</tr></tbody></table>
-  <h3>कर्मचारी-वार</h3><table><tbody>${Object.entries(per).map(([k,o])=>`<tr><td>${esc(k)}</td><td class="r">${o.n} बिल</td>${td(o.sale)}</tr>`).join("")}</tbody></table>`;
+  <h3>साथी-वार</h3><table><tbody>${Object.entries(per).map(([k,o])=>`<tr><td>${esc(k)}</td><td class="r">${o.n} बिल</td>${td(o.sale)}</tr>`).join("")}</tbody></table>`;
   await SE.printA4(mName+" का हिसाब","<style>body{font-size:17px}td,th{font-size:16px}h2{font-size:24px}</style>"+body)};
 
 /* ======================= 16) Vyapar के लिए फ़ाइल (CSV) ======================= */

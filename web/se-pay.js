@@ -84,12 +84,12 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid 
 </div>
 
 <h2>🧾 जिन भुगतानों का मिलान करना है</h2>
-<table><thead><tr><th>#</th><th>ref</th><th>बिल</th><th>तारीख</th><th>समय</th><th>किस्म</th><th>दुकान (कर्मचारी ने लिखा)</th><th>मोबाइल</th><th>सामान</th><th class="r">रकम ₹</th><th>किसने दिया</th><th>एंट्री</th></tr></thead><tbody>
+<table><thead><tr><th>#</th><th>ref</th><th>बिल</th><th>तारीख</th><th>समय</th><th>किस्म</th><th>दुकान (साथी ने लिखा)</th><th>मोबाइल</th><th>सामान</th><th class="r">रकम ₹</th><th>किसने दिया</th><th>एंट्री</th></tr></thead><tbody>
 ${rows.map(r=>`<tr><td>${r.n}</td><td><code>${e(r.ref)}</code></td><td>${e(r.bill)}</td><td>${e(r.date)}</td><td>${e(r.time)}</td><td>${e(r.kind)}</td><td>${e(r.shop_typed)}</td><td>${e(r.phone_typed)}</td><td>${e(r.items)}</td><td class="r"><b>${r.amount}</b></td><td>${e(r.paid_by)}</td><td>${e(r.entered_by)}</td></tr>`).join("")||'<tr><td colspan="12">अभी कोई भुगतान बाकी नहीं</td></tr>'}
 </tbody></table>
 
 <h2>👥 पहले से पहचाने दुकानदार</h2>
-<table><thead><tr><th>नाम</th><th>UPI</th><th>मोबाइल</th><th>दुकान के नाम (कर्मचारी ने लिखे)</th></tr></thead><tbody>
+<table><thead><tr><th>नाम</th><th>UPI</th><th>मोबाइल</th><th>दुकान के नाम (साथी ने लिखे)</th></tr></thead><tbody>
 ${ST.payees.map(p=>`<tr><td>${e(p.name)}</td><td>${e((p.upiIds||[]).join(", "))}</td><td>${e((p.phones||[]).join(", "))}</td><td>${e((p.shops||[]).join(", "))}</td></tr>`).join("")||'<tr><td colspan="4">अभी कोई नहीं</td></tr>'}</tbody></table>
 
 <h2>🏦 विक्रम जी के खाते</h2>

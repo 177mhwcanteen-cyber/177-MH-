@@ -20,7 +20,7 @@ SR.places=[];
 function placeAt(p){if(!p||p.lat==null)return null;let best=null,bd=1e9;SR.places.forEach(x=>{const d=dist(p,x);if(d<=(+x.r||150)&&d<bd){bd=d;best=x}});return best}
 SR.placeAt=placeAt;
 
-/* ======================= 📍 कर्मचारी के फोन से लोकेशन ======================= */
+/* ======================= 📍 साथी के फोन से लोकेशन ======================= */
 SR.st={native:!!NAT.isNative,unsupported:false,perm:null,gps:null,running:null,err:""};
 SR.last=null;SR.lastGood=null;
 const GOOD=60;/* मीटर — इससे ज़्यादा "±" वाली जगह (नेटवर्क/टावर से) अंदाज़ा है, पक्की नहीं */
@@ -100,11 +100,11 @@ SR.gate=function(){let el=document.getElementById("locgate");const on=SR.gateOn(
     <p class="note">चालू करते ही ऐप अपने-आप खुल जाएगा</p></div>`;
   el.hidden=false;try{if(document.activeElement)document.activeElement.blur()}catch(e){}
 };
-/* मालिक: किसी कर्मचारी के फोन में लोकेशन बंद/अनुमति नहीं → तुरंत सूचना (हर बदलाव पर एक बार) */
+/* मालिक: किसी साथी के फोन में लोकेशन बंद/अनुमति नहीं → तुरंत सूचना (हर बदलाव पर एक बार) */
 const liveSeen={};let liveInit=false;
 function liveAlerts(L){
   (L||[]).forEach(v=>{const bad=v.perm===false?"perm":v.gps===false?"gps":"";const k=bad+"|"+(v.seen?Math.floor(v.seen/36e5):0);const was=liveSeen[v.id];liveSeen[v.id]=bad;
-    if(liveInit&&bad&&was!==bad&&Date.now()-(+v.seen||0)<15*60000){toast("📍 "+(v.name||"कर्मचारी")+" के फोन में "+(bad==="perm"?"ऐप की लोकेशन अनुमति बंद है":"लोकेशन (GPS) बंद है")+" — उनकी बिलिंग रुकी है");try{beep(false)}catch(e){}}});
+    if(liveInit&&bad&&was!==bad&&Date.now()-(+v.seen||0)<15*60000){toast("📍 "+(v.name||"साथी")+" के फोन में "+(bad==="perm"?"ऐप की लोकेशन अनुमति बंद है":"लोकेशन (GPS) बंद है")+" — उनकी बिलिंग रुकी है");try{beep(false)}catch(e){}}});
   liveInit=true}
 SR.fixLoc=async function(){
   const s=SR.st;
@@ -211,7 +211,7 @@ SR.addVirtual=function(){
   try{rateAlerts()}catch(e){}
   if(S.isOwner){const P=S.items.filter(i=>i.pending&&!i.virtual);
     const fresh=P.filter(i=>!seenPending.has(i.id));P.forEach(i=>seenPending.add(i.id));
-    if(fresh.length&&pendInit)toast("🆕 "+(fresh[0].addedByName||"कर्मचारी")+" ने नया सामान जोड़ा: "+fresh.map(i=>i.name).join(", ")+" — रिपोर्ट में देखें");
+    if(fresh.length&&pendInit)toast("🆕 "+(fresh[0].addedByName||"साथी")+" ने नया सामान जोड़ा: "+fresh.map(i=>i.name).join(", ")+" — रिपोर्ट में देखें");
     else if(P.length&&!pendInit)setTimeout(()=>toast("🆕 "+P.length+" नया सामान आपकी मंज़ूरी का इंतज़ार कर रहा है — रिपोर्ट में देखें"),2500);
     pendInit=true;if(fresh.length){try{renderTabs()}catch(e){}}}
 };
@@ -235,7 +235,7 @@ SR.xyzSheet=function(amt,idx){
   setTimeout(()=>{const x=$("#xyAmt");if(x)x.focus()},120);
 };
 
-/* ======================= ➕ नया सामान (कर्मचारी भी) ======================= */
+/* ======================= ➕ नया सामान (साथी भी) ======================= */
 SR.addCardHTML=function(q){return `<button class="card addnew" data-newitem="${esc(q||"")}"><span class="tile"><span class="em">➕</span></span><span class="nm">नया सामान जोड़ें<small class="en">Add new item</small></span><span class="pr">लिस्ट में नहीं है?</span></button>`};
 SR.newItemSheet=function(q){
   $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="नया सामान"><div class="grab"></div>
@@ -267,7 +267,7 @@ SR.saveNewItem=async function(){
 };
 SR.pendingItemsHTML=function(){
   if(!S.isOwner)return "";const L=S.items.filter(i=>i.pending&&!i.virtual);if(!L.length)return "";
-  return `<div class="card2" style="border:2px solid #f59e0b"><h3>🆕 कर्मचारी ने नया सामान जोड़ा (${L.length})</h3><p class="note" style="margin:0 0 6px">भाव देखकर पास करें। बंद करने पर यह बिलिंग से हट जाएगा (पुराने बिल वैसे ही रहेंगे)।</p>
+  return `<div class="card2" style="border:2px solid #f59e0b"><h3>🆕 साथी ने नया सामान जोड़ा (${L.length})</h3><p class="note" style="margin:0 0 6px">भाव देखकर पास करें। बंद करने पर यह बिलिंग से हट जाएगा (पुराने बिल वैसे ही रहेंगे)।</p>
   ${L.map(i=>`<div class="creq-row"><div><b>${esc(i.name)}${i.en?" ("+esc(i.en)+")":""} · ${rs(i.sale)}/${UNITS[i.unit]||i.unit}</b><span class="note">${esc(i.addedByName||"")} ने जोड़ा · ${i.addedTs?fdate(dOf(i.addedTs))+" "+ftime(i.addedTs):""}</span></div>
     <div class="row3" style="margin:0"><input class="inp" data-nprate="${esc(i.id)}" inputmode="decimal" value="${+i.sale||""}" aria-label="${esc(i.name)} का भाव"><button class="big" data-npok="${esc(i.id)}">✓ पास</button><button class="big ghost" data-npoff="${esc(i.id)}" style="color:var(--chili)">बंद करें</button></div></div>`).join("")}</div>`;
 };
@@ -363,8 +363,8 @@ SR.routeText=async function(date){
   }catch(e){return "रूट नहीं पढ़ा जा सका: "+(e.code||e.message||"")}
 };
 function liveHTML(){
-  if(!R.live.length)return `<h3 style="margin:0">📍 कर्मचारी अभी कहाँ हैं</h3><p class="note" style="margin:0">अभी किसी फोन से लोकेशन नहीं आई। कर्मचारी के फोन में नई APK डालकर लॉगिन करवाएँ और लोकेशन की अनुमति दें।</p>`;
-  return `<h3 style="margin:0 0 4px">📍 कर्मचारी अभी कहाँ हैं</h3>`+[...R.live].sort((a,b)=>(b.seen||0)-(a.seen||0)).map(v=>{
+  if(!R.live.length)return `<h3 style="margin:0">📍 साथी अभी कहाँ हैं</h3><p class="note" style="margin:0">अभी किसी फोन से लोकेशन नहीं आई। साथी के फोन में नई APK डालकर लॉगिन करवाएँ और लोकेशन की अनुमति दें।</p>`;
+  return `<h3 style="margin:0 0 4px">📍 साथी अभी कहाँ हैं</h3>`+[...R.live].sort((a,b)=>(b.seen||0)-(a.seen||0)).map(v=>{
     const fresh=v.ts&&Date.now()-v.ts<6*60000;const pl=v.lat!=null?placeAt(v):null;
     const bad=v.unsupported?"नई APK नहीं डली":v.perm===false?"लोकेशन की अनुमति नहीं दी":v.gps===false?"फोन की लोकेशन बंद":v.running===false?"लोकेशन रुकी":"";
     return `<div class="livep"><span class="dot ${fresh&&!bad?"on":""}"></span><div class="mid"><b>${esc(v.name||"")}</b><span>${v.ts?(pl?"📍 "+esc(pl.name)+" · ":"")+"आखिरी जगह "+agoTxt(v.ts):"अभी जगह नहीं मिली"}${bad?` · <b style="color:var(--chili)">⚠ ${bad}</b>`:""}${v.seen?" · ऐप "+agoTxt(v.seen):""}${v.bg&&Date.now()-v.bg<8*60000&&v.bg>=(+v.seen||0)-2000?` · <b style="color:var(--leaf)">📴 ऐप बंद है, फिर भी जगह आ रही</b>`:""}</span></div>${v.lat!=null?`<a class="lnk" href="https://maps.google.com/?q=${v.lat},${v.lng}" target="_blank" rel="noopener">नक्शा ↗</a>`:""}</div>`}).join("");
@@ -381,12 +381,12 @@ function dayHTML(d){
   if(d.err)return `<div class="warn">रूट नहीं पढ़ा जा सका: ${esc(d.err)}</div>`;
   const all=d.bills,withLoc=all.filter(b=>b.loc).length,stopMin=d.stops.reduce((a,s)=>a+mins(s.end-s.start),0);
   const sale=r2(all.filter(b=>b.mode!=="inst").reduce((a,b)=>a+(+b.total||0),0));
-  if(!d.pts.length)return `<div class="empty"><b>${fdate(d.date)} की लोकेशन नहीं आई</b>कर्मचारी के फोन में नई APK, लॉगिन और लोकेशन चालू होनी चाहिए। (इस दिन ${all.length} बिल · ${rs(sale)})</div>`;
+  if(!d.pts.length)return `<div class="empty"><b>${fdate(d.date)} की लोकेशन नहीं आई</b>साथी के फोन में नई APK, लॉगिन और लोकेशन चालू होनी चाहिए। (इस दिन ${all.length} बिल · ${rs(sale)})</div>`;
   const freeAmt=r2(d.free.filter(b=>b.mode!=="inst").reduce((a,b)=>a+(+b.total||0),0));
   return `<div class="kpis k3"><div class="kpi"><span>🛣️ दूरी</span><b>${d.km} km</b></div><div class="kpi"><span>🚐 चलती रही</span><b style="font-size:16px">${durTxt(d.moveMin||0)}</b></div><div class="kpi"><span>🛑 रुकी (${d.stops.length} जगह)</span><b style="font-size:16px">${durTxt(stopMin)}</b></div>
    <div class="kpi"><span>🧾 बिक्री</span><b style="font-size:18px">${rs(sale)}</b></div><div class="kpi"><span>⏰ पहली–आख़िरी</span><b style="font-size:15px">${d.first?ftime(d.first)+"–"+ftime(d.last):"—"}</b></div><div class="kpi ${withLoc<all.length?"red":""}"><span>📍 बिल पर जगह</span><b>${withLoc}/${all.length}</b></div></div>
   ${d.gaps.length?`<div class="warn">⚠ लोकेशन में रुकावट: ${d.gaps.map(g=>`<br>• ${esc(g.name)} · ${ftime(g.start)}–${g.end?ftime(g.end):"आखिर तक"} · ${WHY[g.why]||g.why}`).join("")}</div>`:""}
-  <h3 style="margin:10px 0 6px">🛑 कर्मचारी कहाँ-कहाँ रुके</h3>
+  <h3 style="margin:10px 0 6px">🛑 साथी कहाँ-कहाँ रुके</h3>
   <div class="list">${d.stops.map((s,i)=>{const m=mins(s.end-s.start),ph=m>0?r2(s.sales/(m/60)):0;return `<div class="rstop" data-rstop="${i}" role="button" tabindex="0"><span class="rs-no">${i+1}</span>
     <div class="rs-t"><b>${ftime(s.start)}</b><span>${durTxt(m)}</span></div>
     <div class="rs-m"><b>${s.place?"📍 "+esc(s.place.name):"📍 बिना नाम की जगह"}</b><span class="note">${s.bills.length} बिल · ${rs(r2(s.sales))}${s.inst?" · संस्था "+rs(r2(s.inst)):""}${m>=10?" · "+rs(ph)+"/घंटा":""}${d.pts.length>1?" · "+esc(s.name):""}</span></div>
@@ -459,7 +459,7 @@ function placesHTML(){
 function playRange(d){let a=Infinity,b=0;d.pts.forEach(u=>{if(u.P.length){a=Math.min(a,u.P[0].ts);b=Math.max(b,u.P[u.P.length-1].ts)}});return [a,b]}
 function playHTML(d){const [a,b]=playRange(d);const t=R.play.t&&R.play.t>=a&&R.play.t<=b?R.play.t:a;
   return `<div class="rplay"><button class="rp-btn" data-rplay aria-label="रास्ता चलाकर देखें">${R.play.on?"⏸":"▶"}</button>
-  <div class="rp-mid"><input type="range" id="rpT" min="${a}" max="${b}" step="30000" value="${t}" aria-label="समय"><div class="rp-info"><b id="rpTime">${R.play.t?ftime(R.play.t):ftime(a)+" – "+ftime(b)}</b> <span id="rpSt">${R.play.t?"":"▶ दबाएँ — कर्मचारी दिन भर के रास्ते पर चलती दिखेगी"}</span></div></div>
+  <div class="rp-mid"><input type="range" id="rpT" min="${a}" max="${b}" step="30000" value="${t}" aria-label="समय"><div class="rp-info"><b id="rpTime">${R.play.t?ftime(R.play.t):ftime(a)+" – "+ftime(b)}</b> <span id="rpSt">${R.play.t?"":"▶ दबाएँ — साथी दिन भर के रास्ते पर चलती दिखेगी"}</span></div></div>
   <div class="rp-spd" role="group" aria-label="तेज़ी">${[[1,"1 मि/से"],[5,"5 मि/से"],[15,"15 मि/से"]].map(([v,l])=>`<button data-rspd="${v}" aria-pressed="${R.play.spd===v}">${l}</button>`).join("")}</div></div>`}
 /* 🚪 ऐप कब-कहाँ खुला — हर बार ऐप खोलने पर (20 मिनट में एक बार) जगह के साथ दर्ज; सिर्फ़ मालिक देखें */
 SR.logOpen=async function(what){if(S.isOwner||S.demo||!S.db||!S.uid)return;SR._lo=Date.now();const l=SR.last&&Date.now()-SR.last.ts<10*60000?SR.last:null;
@@ -502,8 +502,8 @@ SR.renderRoute=function(){
   <div class="rt-f"><div class="rt-chips">${[[today(),"आज"],[yd,"कल"]].map(([v,t])=>`<button class="chip" data-rday="${v}" aria-pressed="${R.date===v}">${t}</button>`).join("")}<input class="inp" type="date" id="rDate" value="${R.date}" aria-label="तारीख"></div>
     ${P.length?`<div class="rt-chips"><button class="chip" data-rwho="" aria-pressed="${!R.who}">👥 सब</button>${P.map(([u,n])=>`<button class="chip" data-rwho="${esc(u)}" aria-pressed="${R.who===u}"><i class="rdot" style="background:${colorOf(u)}"></i>${esc(n||"फोन")}</button>`).join("")}</div>`:""}</div>
   <div class="card2 rlive" id="rLive">${liveHTML()}</div>${delivHTML()}${opensHTML()}
-  <div class="seg" style="margin:0 0 10px"><span class="note" style="align-self:center">लोकेशन बंद हो तो कर्मचारी की बिलिंग रोकें:</span><button class="chip" data-locreq="1" aria-pressed="${locReq()}">✅ हाँ, रोकें</button><button class="chip" data-locreq="0" aria-pressed="${!locReq()}">नहीं</button></div>
-  <div class="rmapw${R.big?" big":""}" id="rmapw"><div id="rmap" class="rmap" role="img" aria-label="कर्मचारी का रास्ता नक्शे पर"></div>
+  <div class="seg" style="margin:0 0 10px"><span class="note" style="align-self:center">लोकेशन बंद हो तो साथी की बिलिंग रोकें:</span><button class="chip" data-locreq="1" aria-pressed="${locReq()}">✅ हाँ, रोकें</button><button class="chip" data-locreq="0" aria-pressed="${!locReq()}">नहीं</button></div>
+  <div class="rmapw${R.big?" big":""}" id="rmapw"><div id="rmap" class="rmap" role="img" aria-label="साथी का रास्ता नक्शे पर"></div>
     <div class="rctl"><button data-rsat aria-label="नक्शे का प्रकार बदलें">${{osm:"🗺️ नक्शा",clean:"🧭 साफ़",sat:"🛰️ सैटेलाइट"}[R.sty]} ▾</button><button data-rlbl aria-pressed="${R.lbl}">🏷️ नाम</button><button data-rme>📍 मैं</button><button data-rbig>${R.big?"✕ छोटा":"⛶ बड़ा"}</button></div></div>
   ${d&&d.pts.some(u=>u.P.length>1)?playHTML(d):""}
   <button class="big" data-plhere style="margin:8px 0">📍 मैं यहाँ हूँ — फोन की असली जगह से जगह जोड़ें</button>
@@ -866,7 +866,7 @@ SR.wasteSheet=function(id,why0){
   };
   setTimeout(()=>{const x=$("#wQ");if(x)x.focus()},60);
 };
-/* ✏️ भाव बदलना — कर्मचारी भी; मालिक को खबर */
+/* ✏️ भाव बदलना — साथी भी; मालिक को खबर */
 SR.rateChipHTML=function(){return S.rateMode?`<button class="chip ratechip on" data-ratemode>✏️ भाव बदलने का मोड — सामान दबाएँ · बंद ✕</button>`:`<button class="chip ratechip" data-ratemode>✏️ भाव बदलें</button>`};
 SR.rateSheet=function(it){
   if(it&&it.sx){toast("🥬 "+it.name+" का भाव सब्ज़ी एक्सप्रेस से आता है — वहीं बदलें, यहाँ अपने-आप आ जाएगा");return}
@@ -901,7 +901,7 @@ const rateSeen={};let rateInit=false;
 function rateAlerts(){
   if(!S.isOwner)return;
   S.items.forEach(i=>{if(!i.rateTs)return;const was=rateSeen[i.id];rateSeen[i.id]=i.rateTs;
-    if(rateInit&&i.rateTs!==was&&i.rateBy&&i.rateBy!==S.uid)toast("✏️ "+(i.rateByName||"कर्मचारी")+" ने "+i.name+" का भाव "+rs(i.ratePrev||0)+" → "+rs(i.sale)+" किया")});
+    if(rateInit&&i.rateTs!==was&&i.rateBy&&i.rateBy!==S.uid)toast("✏️ "+(i.rateByName||"साथी")+" ने "+i.name+" का भाव "+rs(i.ratePrev||0)+" → "+rs(i.sale)+" किया")});
   rateInit=true;
 }
 document.addEventListener("click",e=>{
@@ -912,7 +912,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-qrate]")){S.rateMode=true;S.tab="bill";try{showTab()}catch(x){}try{renderBill()}catch(x){}toast("✏️ अब जिस सामान का भाव बदलना है, उसे दबाएँ");return}
 });
 
-/* ======================= 🔒 1 घंटे से ज़्यादा बंद रहा तो PIN (कर्मचारी) ======================= */
+/* ======================= 🔒 1 घंटे से ज़्यादा बंद रहा तो PIN (साथी) ======================= */
 const IDLE=60*60000;const PL=()=>+LSx.get("se_pinlen")===6?6:4;let lastMark=0;
 function markAct(){const n=Date.now();if(n-lastMark<30000)return;lastMark=n;LSx.set("se_act",String(n))}
 SR.lockCheck=function(){
@@ -978,7 +978,7 @@ SR.saveOpening=async function(p){
   try{if(S.demo)S.ledger.push({id,...ent});else await S.db.collection("ledger").doc(id).set(ent);if(!S.ledger.find(x=>x.id===id))S.ledger.push({id,...ent});toast("📜 "+p.name+" का पुराना बाकी "+rs(amt)+" जुड़ा");return true}catch(e){toast("नहीं जुड़ा: "+(e.code||""));return false}
 };
 document.addEventListener("click",e=>{if(e.target.closest("[data-remindall]"))SR.remindAll()});
-/* 🔑 मालिक: कर्मचारी का PIN देखें/बदलें */
+/* 🔑 मालिक: साथी का PIN देखें/बदलें */
 SR.pinHTML=function(x){const old=x.pin&&String(x.pin).length<6;return ` <span class="note">🔑 PIN ${x.pin?esc(x.pin):"—"}</span> <button class="lnk" data-pinch="${esc(x.id)}">PIN बदलें</button>${old?`<div class="warn" style="margin:6px 0 0">🔐 ${esc(x.name)} का PIN अभी 4 अंक का है — सुरक्षा के लिए "PIN बदलें" दबाकर 6 अंक का नया PIN दें</div>`:""}`};
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-pinch]");if(!b||!S.isOwner)return;const x=(S.staffDocs||[]).find(y=>y.id===b.dataset.pinch);if(!x)return;
   const pin=(prompt(x.name+" का नया 6 अंक का PIN","")||"").trim();if(!pin)return;if(!/^\d{6}$/.test(pin)){toast("PIN 6 अंक का होना चाहिए");return}if(SE.weakPin(pin)){toast("यह PIN बहुत आसान है — दूसरा चुनें");return}
@@ -1301,7 +1301,7 @@ document.addEventListener("click",async e=>{
   if(u&&S.isOwner){const p=(S.partiesDel||[]).find(x=>x.id===u.dataset.pundel);if(!p)return;
     try{if(!S.demo)await S.db.collection("parties").doc(p.id).set({deleted:false,restoredTs:Date.now(),restoredBy:S.uid||""},{merge:true});p.deleted=false;S.partiesDel=S.partiesDel.filter(x=>x.id!==p.id);S.parties=[...S.parties,p];toast("↩ "+p.name+" का खाता वापस");try{renderPane()}catch(x){}}catch(err){toast("नहीं हुआ: "+(err.code||""))}}
 });
-/* एक बार (मालिक के फोन पर): कर्मचारी के बनाए "अपनी संस्था" वाले उधार खाते → उनके बिल संस्था चालान में, खाता हटाया (नीचे "हटाए गए" में) */
+/* एक बार (मालिक के फोन पर): साथी के बनाए "अपनी संस्था" वाले उधार खाते → उनके बिल संस्था चालान में, खाता हटाया (नीचे "हटाए गए" में) */
 SR.autoInst2=async function(db){
   if(!S.isOwner||S.demo||!db||SR._inst2)return;SR._inst2=1;
   try{

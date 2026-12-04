@@ -1,5 +1,5 @@
 /* 💵 SG — गल्ला: सुबह खोलना, हर 2-3 घंटे नोट गिनती, पैसा देना/निकालना, रात को बंद करना
-   कर्मचारी सिर्फ़ गिनकर लिखते हैं — "होना चाहिए" कभी नहीं दिखता।
+   साथी सिर्फ़ गिनकर लिखते हैं — "होना चाहिए" कभी नहीं दिखता।
    मालिक को हर गिनती पर उसी समय का "होना चाहिए" और फर्क दिखता है। डेटा: days/{date}/galla/{id} */
 (function(){
 "use strict";
@@ -198,7 +198,7 @@ SG.dayHTML=function(){
     ${SG.graphHTML(true)}${window.GTK?GTK.cardHTML(S.billsDate,true):""}${advH}${(()=>{const u=st.outs.filter(o=>!o.ok);return u.length?`<div class="warn">📤 क्लियर बाकी: ${u.map(o=>esc(o.person||o.to||"")+" "+rs(o.total)).join(" · ")}</div>`:""})()}${rows?`<div class="list" style="margin:8px 0">${rows}</div>`:""}
     ${btns}${kh}
     <button type="button" class="lnk" data-sgwho style="margin-top:8px">📤 किसने कितना ले गया (30 दिन) ›</button>
-    <div class="seg" style="margin-top:8px"><span class="note" style="align-self:center">कर्मचारी को गिनती की याद हर</span>${[1,2,3].map(h=>`<button class="chip" data-sghrs="${h}" aria-pressed="${SG.hrs()===h}">${h} घंटे</button>`).join("")}</div>
+    <div class="seg" style="margin-top:8px"><span class="note" style="align-self:center">साथी को गिनती की याद हर</span>${[1,2,3].map(h=>`<button class="chip" data-sghrs="${h}" aria-pressed="${SG.hrs()===h}">${h} घंटे</button>`).join("")}</div>
     <div class="seg" style="margin-top:6px"><span class="note" style="align-self:center">⏰ फोन पर घंटी (${hh(SG.win()[0])}–${hh(SG.win()[1])})</span><button class="chip" data-sgal="1" aria-pressed="${(S.settings||{}).gallaAlarm!==false}">चालू</button><button class="chip" data-sgal="0" aria-pressed="${(S.settings||{}).gallaAlarm===false}">बंद</button></div>
     ${(S.settings||{}).gallaAlarm!==false&&SG.hrs()>1?`<div class="warn">🔕 फोन की घंटी सिर्फ़ "1 घंटे" चुनने पर बजती है — अभी ${SG.hrs()} घंटे चुना है, इसलिए साथी के फोन पर घंटी नहीं बजेगी</div>`:""}
     ${window.SRG&&SRG.teamHTML?SRG.teamHTML():""}
@@ -293,7 +293,7 @@ SG.ownerMiss=function(){if(!S.isOwner||S.demo||S.billsDate!==today()||document.g
   el.innerHTML=`<b>⏰ ${hh(c.h)} की गल्ला गिनती अभी तक नहीं हुई${st.last?" · आख़िरी: "+ftime(st.last.ts)+" ("+esc(st.last.byName||"")+")":""}</b><div><button class="nag-go" data-sgping="day">गल्ला देखें</button><button data-sgping="x" onclick="this.closest('.sgnag').remove()">ठीक</button></div>`;
   try{if(typeof beep==='function'){beep(true);setTimeout(()=>beep(true),700);setTimeout(()=>beep(true),1400)}}catch(e){}
   const m=document.getElementById("main");if(m)m.prepend(el);return true};
-/* ---------- कर्मचारी को याद (बिलिंग पर छोटी पट्टी) ---------- */
+/* ---------- साथी को याद (बिलिंग पर छोटी पट्टी) ---------- */
 SG.nag=function(force){
   if(S.isOwner||S.demo&&!force||!biller()||S.billsDate!==today())return false;
   if(document.getElementById("sgNag"))return false;

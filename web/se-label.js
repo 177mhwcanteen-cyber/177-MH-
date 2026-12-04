@@ -344,7 +344,7 @@ SL.render=function(force){
   ${SF.batchHTML?SF.batchHTML():""}${S.isOwner&&SF.kNewHTML?SF.kNewHTML():""}`;
   V.flash="";SL.drawPrev();
 };
-/* 🖨️ इस फोन के प्रिंटर — हर साथी के लिए (19-11-2026; पहले सिर्फ़ मालिक की "रेट व सेटिंग" में) */
+/* 🖨️ इस फोन के प्रिंटर — हर साथी के लिए (19-11-2026; पहले सिर्फ़ मालिक की "सेटिंग" में) */
 document.addEventListener("toggle",e=>{if(e.target&&e.target.classList&&e.target.classList.contains("sl-prn"))SL._po=e.target.open},true);
 SL.prnHTML=function(){const pr=SF.labelPrinter,bp=SE.printer||{},fl=localStorage.getItem("se_prnopen")==="1";if(fl){SL._po=true;try{localStorage.removeItem("se_prnopen")}catch(e){}}const op=SL._po!=null?SL._po:(SE.isNative&&!pr.addr);
   return `<details class="card2 sl-prn"${op?" open":""}><summary><b>🖨️ इस फोन के प्रिंटर</b> <span class="note">${pr.addr?"🏷️ "+esc(pr.name||"लेबल")+" ✓":"🏷️ लेबल प्रिंटर नहीं चुना ⚠"} · ${bp.addr?"🧾 "+esc(bp.name||"बिल")+" ✓":"🧾 बिल प्रिंटर नहीं चुना"}</span></summary>

@@ -157,7 +157,7 @@ async function doSettle(b,st){
   }catch(err){toast("सेटल नहीं हुआ: "+(err.code||err.message||""))}
 }
 
-/* ================= 🚫 बिल रद्द — कर्मचारी: अर्ज़ी (मालिक की हाँ पर); मालिक: सीधे · माल स्टॉक में वापस, उधार खाते से हटे, बिल कभी नहीं मिटता ================= */
+/* ================= 🚫 बिल रद्द — साथी: अर्ज़ी (मालिक की हाँ पर); मालिक: सीधे · माल स्टॉक में वापस, उधार खाते से हटे, बिल कभी नहीं मिटता ================= */
 SB.cancelSheet=function(b){
   const own=S.isOwner&&!S.demo;
   $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="बिल रद्द"><div class="grab"></div>

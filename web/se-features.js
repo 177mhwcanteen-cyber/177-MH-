@@ -39,7 +39,7 @@ SF.onDate=function(d){
   },()=>{});
   if(S.isOwner){SF._rev=null;if(SF._unRev)try{SF._unRev()}catch(e){}SF._unRev=S.db.doc("ownerCfg/rev_"+d).onSnapshot(x=>{SF._rev=x.exists?x.data():null;if(S.tab==="day")renderDay()},()=>{});
     if(SF._unN)try{SF._unN()}catch(e){}SF._nt=undefined;
-    if(d===today())SF._unN=S.db.doc("days/"+d+"/meta/stock").onSnapshot(x=>{const v=x.exists?x.data():null;const nt=v&&v.nightTs;if(SF._nt!==undefined&&nt&&nt!==SF._nt&&v.by!==S.uid)setTimeout(()=>{const D=nightDiffs(),tot=r2(D.filter(y=>y.r.short>0).reduce((a,y)=>a+y.val,0));toast("🌙 "+(v.nightBy||"कर्मचारी")+" ने रात का स्टॉक लिखा"+(D.length?" · "+D.length+" में फर्क"+(tot>0?" · लगभग "+rs(tot):"")+" — दिन का हिसाब देखें":" · हिसाब मिल गया 👍"))},900);SF._nt=nt||null},()=>{})}
+    if(d===today())SF._unN=S.db.doc("days/"+d+"/meta/stock").onSnapshot(x=>{const v=x.exists?x.data():null;const nt=v&&v.nightTs;if(SF._nt!==undefined&&nt&&nt!==SF._nt&&v.by!==S.uid)setTimeout(()=>{const D=nightDiffs(),tot=r2(D.filter(y=>y.r.short>0).reduce((a,y)=>a+y.val,0));toast("🌙 "+(v.nightBy||"साथी")+" ने रात का स्टॉक लिखा"+(D.length?" · "+D.length+" में फर्क"+(tot>0?" · लगभग "+rs(tot):"")+" — दिन का हिसाब देखें":" · हिसाब मिल गया 👍"))},900);SF._nt=nt||null},()=>{})}
   S.prevStock={};SF.loadCopy(d);SF.loadGpay(d);SF.watchClose(d);SF.loadNobuy(d);
   S.db.doc("days/"+dayAdd(d,-1)+"/meta/stock").get().then(x=>{S.prevStock=(x.exists&&x.data().items)||{};if(S.tab==="day")renderDay()}).catch(()=>{});
 };
@@ -461,9 +461,9 @@ function dayRows(){
   });
 }
 /* 🛒 खरीद बाकी? — जो सामान (कल रात बचा + आज की खरीद) से ज़्यादा बिक गई, उसकी खरीद अभी नहीं जुड़ी */
-SF.missingBuy=function(){if(!S.isOwner)return [];/* सिर्फ़ मालिक — कर्मचारी को बिक्री की मात्रा नहीं दिखती */return dayRows().filter(r=>r.active&&(r.saleQ+r.instQ)>0&&r.avail-(r.saleQ+r.instQ)<-(r.it.unit==="kg"?0.2:0.99)).map(r=>({it:r.it,need:r2((r.saleQ+r.instQ-r.avail)*1000)/1000,avail:r.avail}))};
+SF.missingBuy=function(){if(!S.isOwner)return [];/* सिर्फ़ मालिक — साथी को बिक्री की मात्रा नहीं दिखती */return dayRows().filter(r=>r.active&&(r.saleQ+r.instQ)>0&&r.avail-(r.saleQ+r.instQ)<-(r.it.unit==="kg"?0.2:0.99)).map(r=>({it:r.it,need:r2((r.saleQ+r.instQ-r.avail)*1000)/1000,avail:r.avail}))};
 SF.missingBuyHTML=function(){const M=SF.missingBuy();if(!M.length)return "";
-  return `<div class="card2 mbuy"><h3>🛒 खरीद की एंट्री छूटी? (${M.length})</h3><p class="note" style="margin:0 0 6px">ये सब्ज़ियाँ (कल रात बचा + आज दर्ज खरीद) से ज़्यादा बिकीं — या तो खरीद की एंट्री छूटी है, या कल रात का स्टॉक कम लिखा गया। कर्मचारी को यह नहीं दिखता; पूछना हो तो सिर्फ़ "आज की खरीद पूरी डालें" कहें।</p>
+  return `<div class="card2 mbuy"><h3>🛒 खरीद की एंट्री छूटी? (${M.length})</h3><p class="note" style="margin:0 0 6px">ये सब्ज़ियाँ (कल रात बचा + आज दर्ज खरीद) से ज़्यादा बिकीं — या तो खरीद की एंट्री छूटी है, या कल रात का स्टॉक कम लिखा गया। साथी को यह नहीं दिखता; पूछना हो तो सिर्फ़ "आज की खरीद पूरी डालें" कहें।</p>
   <div class="mbuy-l">${M.map(x=>`<span>${esc(SE.capNm(x.it.name))} <b>+${fq(x.need,x.it.unit)}</b></span>`).join("")}</div></div>`};
 /* 📊 विक्रम जी, आज का सार — खरीद कितनी दर्ज, बिक्री कितनी, रात का स्टॉक भरा या नहीं (सिर्फ़ मालिक) */
 SF.ownerBriefHTML=function(){
@@ -517,7 +517,9 @@ function dayMoney(rows){
   const allClosed=rows.length&&rows.every(r=>r.close!=null);
   const closeVal=r2(rows.reduce((a,r)=>a+(r.close!=null?r.close:Math.max(0,r.expect))*r.rate,0));
   const cogs=r2(openVal+buyAll-instVal-closeVal);
-  const sales=sum(sale,b=>b.total),profit=r2(sales-cogs);
+  const sales=sum(sale,b=>b.total);let profit=r2(sales-cogs),noCostAmt=0;
+  /* 04-12 (#79): दुकान का माल (रोज़ की गिनती वाली पंक्तियाँ नहीं) — मुनाफ़ा बिल-पंक्तियों के खरीद भाव से; जिसका खरीद भाव नहीं, उसकी बिक्री नहीं गिनी */
+  const byBills=!rows.length&&SF.billProfit;if(byBills){profit=0;sale.forEach(b=>{const x=SF.billProfit(b);if(x){profit+=x.p;noCostAmt+=x.missAmt||0}});profit=r2(profit);noCostAmt=r2(noCostAmt)}
   const expSale=r2(rows.reduce((a,r)=>{const used=r.avail-r.instQ-(r.close!=null?r.close:Math.max(0,r.expect))-r.waste;return a+Math.max(0,used)*(+r.it.sale||0)},0));
   const gap=r2(expSale-sales);
   const html=`<div class="card2"><h3>📊 आज का पूरा हिसाब ${allClosed?"":'<span class="pill blue">रात का स्टॉक बाकी — अभी अंदाज़ा</span>'}</h3>
@@ -525,16 +527,17 @@ function dayMoney(rows){
     <div class="stkmeta"><span>+ आज की खरीद (${livePurch().length} बिल)</span><b>${rs(buyAll)}</b></div>
     <div class="stkmeta"><span>− संस्थाओं को दिया</span><b>${rs(instVal)}</b></div>
     <div class="stkmeta"><span>− आज रात बचा माल</span><b>${rs(closeVal)}</b></div>
-    <div class="amtline" style="margin:0"><span>= ग्राहकों को बिका माल (लागत)</span><b>${rs(cogs)}</b></div>
+    <div class="amtline" style="margin:0"><span>= ग्राहकों को बिका माल (लागत)</span><b>${rs(byBills?r2(sales-noCostAmt-profit):cogs)}</b></div>
     <div class="stkmeta"><span>ग्राहकों से बिक्री</span><b>${rs(sales)}</b></div>
     <div class="amtline" style="margin:0;background:${profit>=0?"var(--leaf-bg,#e7f5ec)":"var(--chili-bg)"}"><span>असली मुनाफ़ा</span><b style="color:${profit>=0?"var(--leaf)":"var(--chili)"}">${rs(profit)}</b></div>
+    ${noCostAmt>0?`<div class="warn" style="margin:0">⚠ ${rs(noCostAmt)} की बिक्री के सामान का खरीद भाव नहीं भरा — वह मुनाफ़े में नहीं गिनी। सेटिंग → सामान और भाव में "खरीद ₹" भरें।</div>`:""}
     <div class="stkmeta"><span>मैनेजर के भाव पर बिक्री होनी चाहिए थी</span><b>${rs(expSale)}</b></div>
     ${Math.abs(gap)>=20?`<div class="${gap>0?"warn":"note"}" style="margin:0">${gap>0?`⚠ ${rs(gap)} की बिक्री कम आई — कम भाव, मुफ्त, खराब या माल कम`:`बोर्ड भाव से ${rs(-gap)} ज़्यादा बिका`}</div>`:'<span class="pill green">✓ बिक्री भाव के हिसाब से ठीक</span>'}
   </div>`;
   return {html,openVal,buyAll,instVal,closeVal,cogs,sales,profit,expSale,gap};
 }
 SF.dayKpi=()=>{const rows=dayRows().filter(r=>r.active);return {buy:dayMoney(rows).buyAll,short:r2(rows.reduce((a,r)=>a+(r.flag?r.short*(+r.it.sale||0):0),0))}};
-/* 🌙 रात का स्टॉक — कर्मचारी एक बार लिखे (बिना "होना चाहिए" देखे); फर्क की जानकारी सिर्फ़ मालिक को, फैसला मालिक का */
+/* 🌙 रात का स्टॉक — साथी एक बार लिखे (बिना "होना चाहिए" देखे); फर्क की जानकारी सिर्फ़ मालिक को, फैसला मालिक का */
 const nTol=r=>r.it.unit==="kg"?Math.max(0.2,r2(r.avail*0.03)):0.99;
 /* =============== 🌙 रात का बचा माल — बिलिंग जैसा (खोजें/टाइल → मात्रा) =============== */
 const HARDY=new Set(["aloo","pyaj","lahsun","adrak","nariyal","kaddu","lalaloo","shakarkand","arbi","haldi","kinnu","malta","mausami"]);
@@ -614,7 +617,7 @@ function nightSheet(){
     }
   };
 }
-/* सेव के बाद: कितने रुपए का माल बचा + कल की खरीद की सलाह (कर्मचारी को बिना बिक्री के आँकड़े) */
+/* सेव के बाद: कितने रुपए का माल बचा + कल की खरीद की सलाह (साथी को बिना बिक्री के आँकड़े) */
 SF.nightDoneSheet=async function(){
   const own=S.isOwner,I=S.stock.items||{};
   $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="रात का स्टॉक सेव"><div class="grab"></div>
@@ -633,7 +636,7 @@ SF.adviceHTML=function(V,own,staff){
   const body=sec("hi","🔴 ज़्यादा है — कल मत खरीदें","hi")+sec("mid","🟡 थोड़ा ही लें","mid")+sec("lo","🟢 खरीदना है","lo");
   return body?`<h4 style="margin:8px 0 4px">🛒 कल की खरीद की सलाह</h4>${body}<p class="note" style="margin:4px 0 0">पिछले 7 दिन की बिक्री और सब्ज़ी कितने दिन टिकती है, इसके हिसाब से।</p>`:'<p class="note">सलाह के लिए अभी बिक्री का पूरा आँकड़ा नहीं है।</p>';
 };
-/* 🌅 सुबह: कल रात कर्मचारी ने जो लिखा, वही आज की शुरुआत */
+/* 🌅 सुबह: कल रात साथी ने जो लिखा, वही आज की शुरुआत */
 SF.morningHTML=function(){
   if(S.billsDate!==today())return "";const ps=S.prevStock||{};
   const L=Object.entries(ps).filter(([id,o])=>o&&o.close!=null&&o.close!==""&&num(o.close)>0).map(([id,o])=>{const it=item(id);return it?`${esc(SE.capNm(it.name))} ${fq(num(o.close),it.unit)}`:""}).filter(Boolean);
@@ -675,7 +678,7 @@ SF._nightReviewCore=function(){
   <p class="note" style="margin:0 0 6px">${esc(who)} ने ${ftime(S.stock.nightTs)} पर लिखा · ${D.length} ${D.length>1?"सामानों":"सामान"} में फर्क${tot>0?` · कमी लगभग <b style="color:var(--chili)">${rs(tot)}</b>`:""} · यह सिर्फ़ आपको दिखता है</p>
   <div class="list" style="margin:0">${D.map(({r,val})=>`<div class="li"><div class="mid"><b>${esc(SE.capNm(r.it.name))}</b><span>होना चाहिए ${fq(Math.max(0,r.expect),r.it.unit)} · लिखा ${fq(r.close,r.it.unit)}</span></div><div class="rt" style="color:${r.short>0?"var(--chili)":"var(--leaf)"}">${r.short>0?"कम "+fq(r.short,r.it.unit):"ज़्यादा "+fq(-r.short,r.it.unit)}<small>${rs(Math.abs(val))}</small></div></div>`).join("")}</div>
   ${rev?`<p class="pill green" style="margin:8px 0 0;display:inline-block">✓ आपने देख लिया · ${ftime(rev.ts)}${rev.note?" · "+esc(rev.note):""}</p>`:""}
-  <div class="sp-btns" style="margin-top:8px">${ph?`<a class="big ghost" style="text-align:center;text-decoration:none" href="tel:+91${ph}">📞 कॉल करें</a><a class="big ghost" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLink(msg,ph)}">🟢 प्यार से पूछें</a>`:`<span class="note">कर्मचारी का नंबर सेटिंग में नहीं मिला</span><span></span>`}
+  <div class="sp-btns" style="margin-top:8px">${ph?`<a class="big ghost" style="text-align:center;text-decoration:none" href="tel:+91${ph}">📞 कॉल करें</a><a class="big ghost" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLink(msg,ph)}">🟢 प्यार से पूछें</a>`:`<span class="note">साथी का नंबर सेटिंग में नहीं मिला</span><span></span>`}
   <button class="big" data-nrevok>✓ ठीक है, समझ गया</button><button class="big ghost" data-nrevnote>📝 नोट लिखें</button></div></div>`;
 };
 SF.saveReview=async function(note){
@@ -717,14 +720,14 @@ SF.auditPack=async function(){
 2. **पैसे का मिलान**: गल्ले में होना चाहिए (सुबह खुला + नकद बिक्री + नकद वसूली − नकद खर्च − गल्ले से खरीद) बनाम गिना हुआ। UPI और उधार अलग देखें। ₹5 से ज़्यादा का फर्क लिखें।
 3. **खरीद की जाँच**: भाव पिछली खरीद से 5% से ज़्यादा ऊपर? एक ही सामान दो बार? बिल की फोटो नहीं? गल्ले से भुगतान हुआ तो गल्ले के हिसाब में घटा या नहीं? खरीद ज़्यादा पर बिक्री कम?
 4. **बिक्री की जाँच (exceptions)**: भाव बदले/कम किए, मुफ्त, छूट, 🅧 XYZ (अन्य पैसा — हर एक को ध्यान से), रद्द बिल, बिल नंबर का क्रम टूटा, संस्था को ज़्यादा या बार-बार माल, उधार किसके नाम, बहुत छोटे-छोटे बिल एक साथ, गोल रकमें।
-5. **रूट/लोकेशन**: कर्मचारी कहाँ कितनी देर रुका, कहाँ बिक्री कम, लोकेशन कब बंद रही, बिना जगह वाले बिल। लोकेशन बंद रहने के समय बिक्री कम है तो शक लिखें।
+5. **रूट/लोकेशन**: साथी कहाँ कितनी देर रुका, कहाँ बिक्री कम, लोकेशन कब बंद रही, बिना जगह वाले बिल। लोकेशन बंद रहने के समय बिक्री कम है तो शक लिखें।
 6. **मुनाफ़ा**: असली मुनाफ़ा = ग्राहकों से बिक्री − (कल रात का माल + आज खरीद − संस्था − आज रात का माल, सब खरीद भाव पर) − खर्च। जोड़ दिखाएँ।
 
 जवाब इसी क्रम में दें:
 A. **एक लाइन फैसला** — जैसे "आज ₹___ का हिसाब नहीं मिला" या "हिसाब ठीक है"।
 B. **🚨 गड़बड़ी तालिका** — | क्रम | क्या गड़बड़ | सबूत (आँकड़े) | रकम ₹ | पक्का / शक | — सबसे बड़ी रकम ऊपर।
 C. **असली मुनाफ़ा** — पूरा जोड़ दिखाकर।
-D. **कर्मचारी से पूछने वाले सवाल** — WhatsApp पर सीधे भेजने लायक, क्रम नंबर के साथ, विनम्र भाषा में।
+D. **साथी से पूछने वाले सवाल** — WhatsApp पर सीधे भेजने लायक, क्रम नंबर के साथ, विनम्र भाषा में।
 E. **कल के लिए 3 सुझाव** — कमाई बढ़ाने / चोरी रोकने के लिए (कौन सी जगह, कौन सा समय, कौन सा सामान)।
 F. **कौन सा आँकड़ा अधूरा है** — जो ऐप में भरना रह गया।
 
@@ -770,7 +773,7 @@ ${SF.gpAuditText()}
 ## 5. खर्च
 ${S.kharch&&S.kharch.length?TH(["क्या","₹","कैसे","किसने"])+"\n"+T(S.kharch.map(k=>[k.what||k.note||k.name||"",num(k.amt),k.mode==="upi"?"UPI":"नकद",k.byName||""])):"कोई खर्च नहीं लिखा"}
 
-## 5b. खराबी (कर्मचारी ने लिखी)
+## 5b. खराबी (साथी ने लिखी)
 ${(()=>{const W=(S.stock&&S.stock.wlog)||[];return W.length?TH(["समय","सामान","मात्रा","वजह","किसने"])+"\n"+T(W.map(w=>[ftime(w.ts),w.name,fq(w.qty,w.unit),w.reason||"",w.byName||""])):"कोई खराबी नहीं लिखी"})()}
 
 ## 5c. रात की गिनती
@@ -807,14 +810,14 @@ ${(()=>{const L=(S.ledger||[]).filter(l=>l.date===d);return L.length?TH(["कि
     if(b.mode==="inst")o.inst+=num(b.total);else{o.sale+=num(b.total);o.cash+=num(b.pay&&b.pay.cash);o.upi+=num(b.pay&&b.pay.upi);o.ud+=num(b.pay&&b.pay.udhar)}});
   t+=`
 
-## 8. कर्मचारी-वार
-${TH(["कर्मचारी","बिल","पहला","आखिरी","बिक्री ₹","नकद","UPI","उधार","संस्था ₹"])}
+## 8. साथी-वार
+${TH(["साथी","बिल","पहला","आखिरी","बिक्री ₹","नकद","UPI","उधार","संस्था ₹"])}
 ${T(Object.entries(staff).map(([k,o])=>[k,o.n,ftime(o.first),ftime(o.last),r2(o.sale),r2(o.cash),r2(o.upi),r2(o.ud),r2(o.inst)]))}
 
 ## 9. घंटे के हिसाब से बिक्री
 ${(()=>{const H={};sale.forEach(b=>{const h=new Date(b.ts).getHours();const o=H[h]||(H[h]={n:0,a:0});o.n++;o.a+=num(b.total)});return TH(["समय","बिल","₹"])+"\n"+T(Object.keys(H).sort((a,b)=>a-b).map(h=>[h+"–"+(+h+1)+" बजे",H[h].n,r2(H[h].a)]))})()}
 
-## 10. कर्मचारी का रूट और जगह
+## 10. साथी का रूट और जगह
 ${window.SR?await SR.routeText(d):"—"}
 
 ## 11. सभी बिल
@@ -1007,7 +1010,7 @@ SF.renderLabel=function(force){
   el.innerHTML=head+`<div class="card2"><div class="supsel">${tileHTML(it)}<b>${esc(SE.capNm(it.name))}</b><span class="note">${it.code?"#"+esc(it.code)+" · ":""}${ownBar(it)?"अपना बारकोड":it.barcode?"कंपनी बारकोड":"कोड "+(it.plu||"—")} · ${rs(+it.sale||0)}${kir?"":"/"+(UNITS[it.unit]||it.unit)}</span><button class="lnk" data-lpick="">बदलें</button></div>
     ${kir?`<div class="row2" style="margin:0"><label class="fld">पैकेट की मात्रा<input class="inp" id="lPack" value="${esc(L.pack||it.pack||"")}" placeholder="जैसे 500 ग्राम"></label><label class="fld">कीमत ₹<input class="inp" id="lPrice" inputmode="decimal" value="${esc(L.price||it.sale||"")}"></label></div>
     <div class="row2" style="margin:0"><label class="fld">पैक तारीख (ज़रूरी नहीं)<input class="inp" id="lMfg" type="date" value="${esc(L.mfg)}"></label><label class="fld">एक्सपायरी<input class="inp" id="lExp" type="date" value="${esc(L.exp)}"></label></div>`
-    :`<p class="note" style="margin:0">भाव "रेट व सेटिंग" वाला ही छपेगा। भाव बदले तो नया लेबल छापकर पुराने के ऊपर चिपका दें — बारकोड वही रहेगा।</p>`}
+    :`<p class="note" style="margin:0">भाव "सेटिंग" वाला ही छपेगा। भाव बदले तो नया लेबल छापकर पुराने के ऊपर चिपका दें — बारकोड वही रहेगा।</p>`}
     <div class="row2" style="margin:0"><label class="fld">कितने लेबल<input class="inp" id="lCopies" inputmode="numeric" value="${esc(L.copies)}"></label><span></span></div>
     <div class="seg" style="margin:0">${Object.keys(SIZES).map(k=>`<button class="chip" data-lsize="${k}" aria-pressed="${L.size===k}">${k.replace("x","×")} mm</button>`).join("")}</div>
     <div class="lprev"><canvas id="lPrev"></canvas></div>
@@ -1357,7 +1360,7 @@ SF.cancelReqHTML=function(b,fresh){
     <p class="note" style="margin:4px 0 0">अर्ज़ी विक्रम जी के पास जाएगी — वे मंज़ूर करें तो बिल रद्द होगा और माल स्टॉक में वापस।</p>
     <button class="big ghost" data-creq style="margin-top:8px;color:var(--chili)">📩 रद्द की अर्ज़ी भेजें</button></details>`;
 };
-/* 🚫 कर्मचारी वजह लिखकर रद्द करे → बिल तुरंत रद्द (माल स्टॉक में वापस, उधार खाते से हटे), मालिक को सिर्फ़ सूचना (ऐप + चाहें तो WhatsApp) */
+/* 🚫 साथी वजह लिखकर रद्द करे → बिल तुरंत रद्द (माल स्टॉक में वापस, उधार खाते से हटे), मालिक को सिर्फ़ सूचना (ऐप + चाहें तो WhatsApp) */
 /* 23-11: रद्द होने पर स्टॉक में वही लौटे जो ग्राहक के पास था — पहले "माल वापसी" में लौट चुका माल दोबारा नहीं जुड़ता */
 SF.cancelLines=function(b){const ret={};try{if(window.SV&&SV.ofBill)SV.ofBill(b.no).forEach(r=>(r.lines||[]).forEach(l=>{ret[l.k]=(ret[l.k]||0)+num(l.qty)}))}catch(e){}
   return (b.lines||[]).map((l,i)=>({...l,qty:Math.max(0,r2(num(l.qty)-(ret[i+"|"+l.id]||0)))})).filter(l=>l.qty>0)};
@@ -1446,9 +1449,9 @@ SF.profitKpiHTML=function(L){const P=L.map(SF.billProfit).filter(Boolean);const 
   const lowN=P.filter(x=>!x.inst&&x.pct<20).length,miss=P.some(x=>x.miss);
   return `<div class="pfk"><span>💹 इन बिलों पर कुल फायदा <small>(सिर्फ़ आपको दिखता है)</small></span><b>${rs(Math.round(p))}</b><small>बिक्री ${rs(t)} · औसत ${t>0?Math.round(p/t*100):0}%${lowN?` · ${lowN} बिल में 20% से कम`:""}${miss?" · * कुछ सामान का खरीद भाव नहीं मिला":""}</small></div>`};
 
-/* =============== 🤖 कर्मचारी की कॉपी → AI → ऐप (सिर्फ़ मालिक) =============== */
+/* =============== 🤖 साथी की कॉपी → AI → ऐप (सिर्फ़ मालिक) =============== */
 SF.PROMPT_DAY=`तुम 177 वेट कैंटीन (कैंटीन, बाड़मेर) के हिसाब-किताब के मुंशी हो।
-मैं कर्मचारी (दिनेश जी) की हाथ से लिखी कॉपी के पन्नों की फोटो दे रहा हूँ। इनमें ये हो सकता है:
+मैं साथी (दिनेश जी) की हाथ से लिखी कॉपी के पन्नों की फोटो दे रहा हूँ। इनमें ये हो सकता है:
 (1) माल की खरीद — सामान, किलो/नग × भाव = रकम, और कई लाइनों के ब्रैकेट वाले जोड़
 (2) होटल/संस्था को दिया माल (मारवाड़ रसोई, 177 वेट कैंटीन, डोसा पॉइंट, 177 वेट कैंटीन) — सामान, मात्रा, रकम
 (3) "अवेलेबल माल" = रात को दुकान में बचा माल, और "बेकार/खराब" वाला माल
@@ -1473,7 +1476,7 @@ SF.PROMPT_DAY=`तुम 177 वेट कैंटीन (कैंटीन, �
  "sale":{"online":0,"cash":0,"udhar":[{"name":"अफसर मेस","amount":500,"items":""}],"totalWritten":0,"bachatWritten":0},
  "kharch":[{"what":"टैक्सी किराया","amount":250}],
  "unclear":["जो पढ़ा न गया या जोड़ न मिला — साफ़ लिखो"]}`;
-SF.PROMPT_NIGHT=`तुम 177 वेट कैंटीन के स्टॉक मुंशी हो। फोटो में कर्मचारी की कॉपी का "अवेलेबल माल" (रात को दुकान में बचा माल) वाला पन्ना है, और साथ में "बेकार/खराब" वाला हिस्सा भी हो सकता है।
+SF.PROMPT_NIGHT=`तुम 177 वेट कैंटीन के स्टॉक मुंशी हो। फोटो में साथी की कॉपी का "अवेलेबल माल" (रात को दुकान में बचा माल) वाला पन्ना है, और साथ में "बेकार/खराब" वाला हिस्सा भी हो सकता है।
 नियम:
 • हर सामान जैसा लिखा है वैसे ही, उसकी मात्रा के साथ — अपनी तरफ़ से कुछ मत जोड़ो।
 • ग्राम को किलो में: 500 gm = 0.5, 300 gm = 0.3, 700 gm = 0.7; "1½" = 1.5। नग/पीस/Pac/Nos = unit "pc"। जहाँ सिर्फ़ गिनती है (नारियल, कीवी, मक्का) वहाँ "pc"।
@@ -1493,7 +1496,7 @@ SF.loadCopy=function(d){SF.copyDoc=null;if(!S.isOwner||S.demo||!S.db)return;S.db
 SF.copyCardHTML=function(){
   if(!S.isOwner)return "";const C=SF.copyDoc&&SF.copyDoc.day,N=SF.copyDoc&&SF.copyDoc.night;
   const yd=dayAdd(today(),-1),d=S.billsDate;
-  return `<div class="card2 cpy"><h3>🤖 कर्मचारी की कॉपी → AI → ऐप</h3>
+  return `<div class="card2 cpy"><h3>🤖 साथी की कॉपी → AI → ऐप</h3>
   <div class="cpd"><span>📅 पन्ना किस दिन का है?</span><div class="rt-chips">${[[today(),"आज"],[yd,"कल"]].map(([v,t])=>`<button class="chip" data-cpday="${v}" aria-pressed="${d===v}">${t} · ${fdate(v).slice(0,5)}</button>`).join("")}<input class="inp" type="date" id="cpyDate" value="${d}" aria-label="पन्ने की तारीख"></div>
   <b class="cpd-now">अभी चुनी तारीख: ${fdate(d)}</b></div>
   <p class="note" style="margin:6px 0">① ऊपर पन्ने की तारीख चुनें ② प्रॉम्प्ट कॉपी करें — उसमें यही तारीख अपने-आप लिखी होगी ③ AI (Claude / ChatGPT / Gemini) में पन्नों की फोटो + प्रॉम्प्ट ④ AI का JSON यहाँ चिपकाएँ — यह इसी तारीख में सेव होगा, पन्ने पर लिखी गलत तारीख से फर्क नहीं पड़ेगा। यह सिर्फ़ आपको दिखता है।</p>
@@ -1556,7 +1559,7 @@ document.addEventListener("click",async e=>{
   if(e.target.closest("[data-cpnight]")){SF.copyApplyNight();return}
 });
 SF.copyAuditText=function(){const C=SF.copyDoc;if(!C)return "";const D=C.day||{},N=C.night||{};const cs=D.sale||{};
-  return `\n## 12. कर्मचारी की कॉपी (AI से पढ़ी — मिलान के लिए)\n- बिक्री (कॉपी): ऑनलाइन ₹${num(cs.online)} · नकद ₹${num(cs.cash)} · उधार ${(cs.udhar||[]).map(x=>x.name+" ₹"+num(x.amount)).join(", ")||"—"} · लिखा कुल ₹${num(cs.totalWritten)}\n- खरीद (कॉपी): ${(D.kharid||[]).map(x=>x.name+" "+x.qty+"×"+x.rate+"="+x.amount).join("; ")||"—"} · लिखा कुल ₹${num(D.kharidTotalWritten)}\n- संस्था (कॉपी): ${(D.sanstha||[]).map(x=>(x.to||"")+" "+x.name+" ₹"+x.amount).join("; ")||"—"}\n- रात का बचा (कॉपी): ${((N.night)||D.night||[]).map(x=>x.name+" "+x.qty+(x.unit==="pc"?"नग":"kg")).join(", ")||"—"}\n- खराब (कॉपी): ${((N.kharab)||D.kharab||[]).map(x=>x.name+" "+x.qty).join(", ")||"—"}\n- खर्च (कॉपी): ${(D.kharch||[]).map(x=>x.what+" ₹"+x.amount).join(", ")||"—"}\n- AI को साफ़ नहीं: ${(D.unclear||[]).concat(N.unclear||[]).join("; ")||"—"}\n`};
+  return `\n## 12. साथी की कॉपी (AI से पढ़ी — मिलान के लिए)\n- बिक्री (कॉपी): ऑनलाइन ₹${num(cs.online)} · नकद ₹${num(cs.cash)} · उधार ${(cs.udhar||[]).map(x=>x.name+" ₹"+num(x.amount)).join(", ")||"—"} · लिखा कुल ₹${num(cs.totalWritten)}\n- खरीद (कॉपी): ${(D.kharid||[]).map(x=>x.name+" "+x.qty+"×"+x.rate+"="+x.amount).join("; ")||"—"} · लिखा कुल ₹${num(D.kharidTotalWritten)}\n- संस्था (कॉपी): ${(D.sanstha||[]).map(x=>(x.to||"")+" "+x.name+" ₹"+x.amount).join("; ")||"—"}\n- रात का बचा (कॉपी): ${((N.night)||D.night||[]).map(x=>x.name+" "+x.qty+(x.unit==="pc"?"नग":"kg")).join(", ")||"—"}\n- खराब (कॉपी): ${((N.kharab)||D.kharab||[]).map(x=>x.name+" "+x.qty).join(", ")||"—"}\n- खर्च (कॉपी): ${(D.kharch||[]).map(x=>x.what+" ₹"+x.amount).join(", ")||"—"}\n- AI को साफ़ नहीं: ${(D.unclear||[]).concat(N.unclear||[]).join("; ")||"—"}\n`};
 /* =============== 📱 Google Pay मिलान (सिर्फ़ मालिक) — GPay Business की CSV फ़ाइल → हर पेमेंट किस बिल का =============== */
 /* 1) नोट में बिल नंबर (बिल वाला QR) 2) वही रकम, बिल से 15 मिनट पहले से 25 मिनट बाद तक 3) ₹1 से कम का फर्क = "लगभग" */
 SF.gp=null;
@@ -1600,7 +1603,7 @@ SF.gpayCardHTML=function(){
   const last=M.rows.reduce((a,o)=>Math.max(a,o.p.ts),0),df=r2(M.gp-M.upiApp);
   return head+`<div class="gp-sum"><div><span>Google Pay में आया</span><b>${rs(M.gp)}</b><small>${M.rows.length} पेमेंट · ${ftime(last)} तक</small></div><div><span>बिलों में UPI</span><b>${rs(M.upiApp)}</b><small>फर्क ${df>=0?"+":"−"}${rs(Math.abs(df))}</small></div><div><span>✅ बिल से मिले</span><b>${ok.length}</b><small>${near.length?near.length+" लगभग":"सब पक्के"}</small></div></div>
   ${M.free.length?`<div class="gp-l bad"><b>⚠ पैसा आया, पर बिल नहीं मिला — ${M.free.length} · ${rs(fr)}</b>${M.free.map(o=>`<span>${ftime(o.p.ts)} · ${esc(o.p.name)} · <b>${rs(o.p.amt)}</b>${o.p.bill?" · नोट में बिल "+esc(o.p.bill):""}</span>`).join("")}<small>पूछें: किस चीज़ का पैसा है? (पुरानी उधारी, बिना बिल की बिक्री?)</small></div>`:""}
-  ${M.miss.length?`<div class="gp-l bad"><b>🚨 बिल में UPI लिखा, पर पैसा नहीं आया — ${M.miss.length} · ${rs(ms)}</b>${M.miss.map(b=>`<span>${ftime(b.ts)} · ${esc(b.no)} · ${esc(b.byName||"")} · <b>${rs(b.pay.upi)}</b>${b.ts>last?" · (फ़ाइल के बाद का बिल)":""}</span>`).join("")}<small>या तो नकद लिया गया, या पैसा आया ही नहीं — कर्मचारी से पूछें।</small></div>`:""}
+  ${M.miss.length?`<div class="gp-l bad"><b>🚨 बिल में UPI लिखा, पर पैसा नहीं आया — ${M.miss.length} · ${rs(ms)}</b>${M.miss.map(b=>`<span>${ftime(b.ts)} · ${esc(b.no)} · ${esc(b.byName||"")} · <b>${rs(b.pay.upi)}</b>${b.ts>last?" · (फ़ाइल के बाद का बिल)":""}</span>`).join("")}<small>या तो नकद लिया गया, या पैसा आया ही नहीं — साथी से पूछें।</small></div>`:""}
   ${near.length?`<div class="gp-l"><b>≈ लगभग मिले (रकम में थोड़ा फर्क)</b>${near.map(o=>`<span>${esc(o.b.no)} बिल ${rs(o.b.pay.upi)} · आया ${rs(o.p.amt)} · ${esc(o.p.name)}</span>`).join("")}</div>`:""}
   ${!M.free.length&&!M.miss.length?`<p class="ok" style="margin:6px 0 0">✅ हर UPI बिल का पैसा आया, हर पेमेंट का बिल मिला</p>`:""}</div>`;
 };
@@ -1632,15 +1635,15 @@ SF.importGpay=async function(text){
   toast("📱 "+P.length+" पेमेंट पढ़े · "+named+" बिलों पर नाम जुड़ा"+(M&&(M.free.length||M.miss.length)?" · ⚠ "+(M.free.length+M.miss.length)+" बेमेल":""));
 };
 document.addEventListener("change",e=>{if(e.target.id!=="gpFile")return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>SF.importGpay(String(r.result||""));r.readAsText(f);e.target.value=""});
-/* 💵 रात की गल्ला गिनती — मालिक को अपने-आप नतीजा (कर्मचारी को "होना चाहिए" कभी नहीं दिखता) */
+/* 💵 रात की गल्ला गिनती — मालिक को अपने-आप नतीजा (साथी को "होना चाहिए" कभी नहीं दिखता) */
 SF.watchClose=function(d){if(SF._unC)try{SF._unC()}catch(e){}SF._ct=undefined;if(!S.isOwner||S.demo||!S.db||d!==today())return;
   SF._unC=S.db.doc("days/"+d+"/meta/close").onSnapshot(x=>{const v=x.exists?x.data():null;const k=v&&v.counted!=null&&v.counted!==""?String(v.counted)+"|"+(v.ts||""):"";
     if(SF._ct!==undefined&&k&&k!==SF._ct&&v.by!==S.uid)setTimeout(()=>{S.close=v;const c=cashCalc(d);const bad=c.diff!=null&&c.diff<-5;
-      toast((bad?"🚨 ":"💵 ")+(v.byName||"कर्मचारी")+" ने ₹"+c.counted+" गिना · होना चाहिए ₹"+c.expected+" → "+(c.diff===0?"ठीक":(c.diff>0?"+₹"+c.diff+" ज़्यादा":"₹"+Math.abs(c.diff)+" कम")));if(bad)try{beep(false)}catch(e){}},900);
+      toast((bad?"🚨 ":"💵 ")+(v.byName||"साथी")+" ने ₹"+c.counted+" गिना · होना चाहिए ₹"+c.expected+" → "+(c.diff===0?"ठीक":(c.diff>0?"+₹"+c.diff+" ज़्यादा":"₹"+Math.abs(c.diff)+" कम")));if(bad)try{beep(false)}catch(e){}},900);
     SF._ct=k},()=>{})};
 SF.gallaTileHTML=function(){if(!S.isOwner)return "";const c=cashCalc(S.billsDate);
   return `<div><span>💵 गल्ला गिनती</span><b>${c.counted==null?"— अभी नहीं":rs(c.counted)}</b><small>होना चाहिए ${rs(c.expected)}${c.diff!=null?" · "+(c.diff===0?"✅ ठीक":c.diff>0?"+"+rs(c.diff):"🚨 "+rs(Math.abs(c.diff))+" कम"):""}${S.close&&S.close.byName&&c.counted!=null?" · "+esc(S.close.byName):""}</small></div>`};
-/* 🛒 कर्मचारी को छोटी याद: आज की माल खरीद ऐप में नहीं डली (पहली 15 मिनट बाद, फिर हर 45 मिनट; 9 से 10 बजे रात तक) */
+/* 🛒 साथी को छोटी याद: आज की माल खरीद ऐप में नहीं डली (पहली 15 मिनट बाद, फिर हर 45 मिनट; 9 से 10 बजे रात तक) */
 SF.nobuy=null;
 SF.loadNobuy=function(d){SF.nobuy=null;if(S.demo||!S.db)return;S.db.doc("days/"+d+"/meta/nobuy").get().then(x=>{SF.nobuy=x.exists?x.data():null}).catch(()=>{})};
 SF.buyNag=function(force){
@@ -1700,7 +1703,7 @@ SF.renderBills=function(){
     <div class="bf-r">${qk.map(([a,b,t])=>`<button class="chip" data-bfq="${a}|${b}" aria-pressed="${from===a&&to===b}">${t}</button>`).join("")}
       <label class="bf-d">से<input type="date" id="bfFrom" value="${from}"></label><label class="bf-d">तक<input type="date" id="bfTo" value="${to}"></label></div>
     <div class="bf-r">${BF.map(([k,t])=>{const n=base.filter(bfOk[k]).length;return k!=="all"&&!n?"":`<button class="chip" data-bfm="${k}" aria-pressed="${f.mode===k}">${t} <small>${n}</small></button>`}).join("")}</div>
-    <div class="bf-r"><input class="inp bf-q" id="bfQ" type="search" value="${esc(f.q)}" placeholder="🔍 बिल नं / ग्राहक / नंबर / सामान" autocomplete="off">${who.length>1?`<select class="inp bf-w" id="bfW" aria-label="कर्मचारी"><option value="">👥 सब</option>${who.map(w=>`<option ${w===f.who?"selected":""}>${esc(w)}</option>`).join("")}</select>`:""}</div>
+    <div class="bf-r"><input class="inp bf-q" id="bfQ" type="search" value="${esc(f.q)}" placeholder="🔍 बिल नं / ग्राहक / नंबर / सामान" autocomplete="off">${who.length>1?`<select class="inp bf-w" id="bfW" aria-label="साथी"><option value="">👥 सब</option>${who.map(w=>`<option ${w===f.who?"selected":""}>${esc(w)}</option>`).join("")}</select>`:""}</div>
   </div>
   ${multi&&SF.rng.loading?'<p class="note">⏳ '+fdate(from)+' से '+fdate(to)+' तक के बिल आ रहे हैं…</p>':""}
   <div class="kpis k4"><div class="kpi"><span>बिल</span><b>${live.length}</b></div><div class="kpi"><span>बिक्री</span><b>${rs(saleT)}</b></div><div class="kpi"><span>नकद</span><b>${rs(sum("cash"))}</b></div><div class="kpi blue"><span>UPI</span><b>${rs(sum("upi"))}</b></div><div class="kpi red"><span>उधार</span><b>${rs(sum("udhar"))}</b></div><div class="kpi"><span>संस्था</span><b>${rs(instT)}</b></div></div>
@@ -1739,7 +1742,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-rropen]")){SF.r
   const q=e.target.closest("[data-rrq]");if(q){const [a,b]=q.dataset.rrq.split("|");SF.rr.from=a;SF.rr.to=b;renderReport()}});
 document.addEventListener("change",e=>{if(e.target.id==="rrFrom"||e.target.id==="rrTo"){SF.rr[e.target.id==="rrFrom"?"from":"to"]=e.target.value;if(SF.rr.from&&SF.rr.to&&SF.rr.from>SF.rr.to){const t=SF.rr.from;SF.rr.from=SF.rr.to;SF.rr.to=t}renderReport()}});
 
-/* 📒 उधार खाता — खोज + फिल्टर + क्रम (मालिक को रकम वाले फिल्टर; कर्मचारी को सिर्फ़ खोज) */
+/* 📒 उधार खाता — खोज + फिल्टर + क्रम (मालिक को रकम वाले फिल्टर; साथी को सिर्फ़ खोज) */
 SF.uf={q:"",mode:"all",sort:"bal"};
 SF.udBarHTML=function(){const f=SF.uf;const M=[["all","सब"],["due","बाकी वाले"],["old","15+ दिन पुराने"],["clear","साफ़"],["hide","🔒 छिपे"]];
   return `<div class="bfbar udbar"><div class="bf-r"><input class="inp bf-q" id="ufQ" type="search" value="${esc(f.q)}" placeholder="🔍 नाम / नंबर / क्वार्टर" autocomplete="off">${S.isOwner?`<select class="inp bf-w" id="ufS" aria-label="क्रम"><option value="bal" ${f.sort==="bal"?"selected":""}>ज़्यादा बाकी ऊपर</option><option value="age" ${f.sort==="age"?"selected":""}>सबसे पुराना ऊपर</option><option value="name" ${f.sort==="name"?"selected":""}>नाम से</option></select>`:""}</div>

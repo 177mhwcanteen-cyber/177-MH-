@@ -1,0 +1,77 @@
+"""✨ 04-12 पूरा सुधार (se-polish.js + मुनाफ़ा/नाम/स्टॉक सुधार) — python3 tests/polish.py www <shots>
+जाँच: टैब (सिर्फ़ चुने का नाम) · बिलिंग पर एक स्कैन बटन · मोबाइल/नाम का लिखा पूरा · 🔒 सिर्फ़ असली कोड वाले नाम पर ·
+ट्रे अँधेरी थीम में पढ़ने लायक · खरीद भाव न हो तो मुनाफ़ा ₹0 (बिक्री नहीं) · सेटिंग में एक शीर्षक · UPI अलग पंक्तियाँ ·
+कम स्टॉक पहले 8 · 360px पर दाएँ-बाएँ खिसकन नहीं · कोई JS गलती नहीं"""
+import asyncio, os, sys, threading, http.server, functools, json
+from playwright.async_api import async_playwright
+WWW = os.path.abspath(sys.argv[1]); SH = sys.argv[2] if len(sys.argv) > 2 else "/tmp/shots"; os.makedirs(SH, exist_ok=True)
+H = os.path.dirname(os.path.abspath(__file__)); MOCK = open(H + "/mock-firebase.js", encoding="utf8").read()
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8823), functools.partial(http.server.SimpleHTTPRequestHandler, directory=WWW))
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv.RequestHandlerClass = functools.partial(Q, directory=WWW)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+CFG = """window.SE_CONFIG={firebase:{apiKey:"TEST",projectId:"t"},ownerHash:"465bf0ff70fca5f4025f1dab7dd7a1ad8298b39f1635f64b0ad3cfa0bb78c334",ownerName:"विक्रम जी",updateUrl:""};"""
+def ok(c, m):
+    if not c: print("❌", m); sys.exit(1)
+    print("✓", m)
+LUM = """(c)=>{let m=c.replace(/^color\\(srgb/,'').match(/[\\d.]+/g).map(Number);if(c.startsWith('color('))m=m.map(v=>v*255);const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(m[0])+.7152*f(m[1])+.0722*f(m[2])}"""
+async def main():
+    errs = []
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for theme in ("light", "dark"):
+            ctx = await b.new_context(viewport={"width": 360, "height": 780}, service_workers="block", color_scheme=theme)
+            pg = await ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            await pg.add_init_script("window.__MOCK__={};window.__SET_FLAT__=false;window.__USERS__=%s;localStorage.clear();" % json.dumps({"sabziexpress3600@gmail.com": {"uid": "own", "pw": "secret123"}}))
+            await pg.route("**/lib/vendor.js", lambda r: r.fulfill(body=MOCK, content_type="application/javascript"))
+            await pg.route("**/config.js", lambda r: r.fulfill(body=CFG, content_type="application/javascript"))
+            await pg.route("**/migrate.json", lambda r: r.fulfill(body=open(H + "/fixture-migrate.json", encoding="utf8").read(), content_type="application/json"))
+            await pg.route("**/data/items/index.json*", lambda r: r.fulfill(body="[]", content_type="application/json"))
+            await pg.route("https://**", lambda r: r.fulfill(status=204, body=b""))
+            await pg.goto("http://127.0.0.1:8823/index.html"); await pg.wait_for_selector("#lock:not([hidden])")
+            await pg.click('[data-lg="to-owner"]'); await pg.fill("#lgEmail", "sabziexpress3600@gmail.com"); await pg.fill("#lgPass", "secret123")
+            await pg.click('[data-lg="owner-go"]'); await pg.wait_for_selector("#lock", state="hidden"); await pg.wait_for_timeout(500)
+            await pg.evaluate("S.tab='set';showTab()"); await pg.wait_for_timeout(300)
+            await pg.evaluate("document.querySelector('[data-migrate]').click()"); await pg.wait_for_timeout(2500)
+            await pg.evaluate("S.tab='bill';showTab()"); await pg.wait_for_timeout(400)
+            r = await pg.evaluate("""()=>{const v=e=>e&&e.getBoundingClientRect().width>0&&getComputedStyle(e).display!=='none';
+              const tabs=[...document.querySelectorAll('#tabs [data-tab]')];
+              return {sel:tabs.filter(t=>t.getAttribute('aria-selected')==='true').every(t=>v(t.querySelector('.tn'))),
+                other:tabs.filter(t=>t.getAttribute('aria-selected')!=='true').every(t=>!v(t.querySelector('.tn'))&&t.getAttribute('aria-label')),
+                lg:v(document.getElementById('lgBtn')),ph:document.getElementById('custPh').getBoundingClientRect().width,nm:document.getElementById('custNm').getBoundingClientRect().width,
+                wide:document.documentElement.scrollWidth<=innerWidth+1,css:!!document.getElementById('spl-css'),tab:document.documentElement.dataset.tab}}""")
+            ok(r["sel"] and r["other"], f"[{theme}] टैब: चुने का नाम, बाकी साफ़ चिह्न (नाम aria-label में)")
+            ok(not r["lg"] and r["tab"] == "bill", f"[{theme}] बिलिंग पर एक ही स्कैन बटन")
+            ok(r["ph"] >= 42 and r["nm"] >= 30, f"[{theme}] मोबाइल/नाम खाने पढ़ने लायक {r['ph']:.0f}/{r['nm']:.0f}px")
+            ok(r["wide"] and r["css"], f"[{theme}] 360px पर खिसकन नहीं")
+            # 🔒 सिर्फ़ असली कोड वाले नाम पर; नाम CAPITAL
+            n = await pg.evaluate("[appNm({name:'LAYS WAVY C&O 25',realName:'Lays Wavy C&O 25'}),appNm({name:'Misc Item 7',realName:'Gold Flake'})]")
+            ok(n[0] == "LAYS WAVY C&O 25" and n[1].endswith("🔒") and "GOLD" in n[1], f"[{theme}] 🔒 सिर्फ़ कोड वाले पर: {n}")
+            # ट्रे पढ़ने लायक
+            for c in ["8908013982899", "8901491981682"]:
+                await pg.evaluate(f"handleScan('{c}')"); await pg.wait_for_timeout(150)
+            await pg.wait_for_timeout(2000)  # .hl की चमक (1.6s) खत्म होने दें
+            cr = await pg.evaluate("""()=>{const L=%s;const rows=[...document.querySelectorAll('#ctray .ctr')];return rows.map(r=>{const b=r.querySelector('.ctn b');const fg=L(getComputedStyle(b).color),bg=L(getComputedStyle(r).backgroundColor.startsWith('rgba(0, 0, 0, 0)')?getComputedStyle(document.querySelector('#ctray')).backgroundColor:getComputedStyle(r).backgroundColor);return +((Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)).toFixed(1)})}""" % LUM)
+            ok(cr and min(cr) >= 4.5, f"[{theme}] ट्रे का लिखा साफ़ (contrast {cr})")
+            # मुनाफ़ा: खरीद भाव न हो तो बिक्री मुनाफ़ा नहीं
+            pr = await pg.evaluate("""()=>{const b={no:'T1',total:100,lines:[{id:'zz-nocost',name:'X',qty:1,rate:100,amt:100}],pay:{cash:100}};
+              const x=SF.billProfit(b);const save=S.dayBills;S.dayBills=[b];const d=document.createElement('div');d.innerHTML=SA.dashHTML();S.dayBills=save;
+              const k=[...d.querySelectorAll('.dk>div')].find(e=>/मुनाफ़ा/.test(e.textContent));return [x.p,x.missAmt,k?k.querySelector('b').textContent:'?']}""")
+            ok(pr[0] == 0 and pr[1] == 100 and pr[2].replace(",", "") in ("₹0", "₹0.00"), f"[{theme}] खरीद भाव नहीं → मुनाफ़ा ₹0 (बिक्री नहीं) {pr}")
+            # स्टॉक: कम स्टॉक पहले 8
+            await pg.evaluate("S.tab='stock';showTab()"); await pg.wait_for_timeout(400)
+            st = await pg.evaluate("(()=>{const d=document.querySelector('#p-stock details.spl-more');return [!!d,d?d.querySelectorAll('.li').length:0]})()")
+            ok(st[0] and st[1] > 0, f"[{theme}] कम स्टॉक: पहले 8, बाकी 'देखें' में ({st[1]})")
+            # सेटिंग: एक शीर्षक, UPI अलग पंक्तियाँ
+            await pg.evaluate("S.tab='set';showTab();SMN.openSet('shop')"); await pg.wait_for_timeout(400)
+            s = await pg.evaluate("""()=>{const h=document.querySelector('#p-set h2.sec[data-smn]');const l=document.querySelector('#p-set .lock>div');return [!h||getComputedStyle(h).display==='none',l?getComputedStyle(l).flexDirection:'?',getComputedStyle(document.querySelector('#s-insts')).fontFamily.includes('mono')]}""")
+            ok(s[0] and s[1] == "column" and not s[2], f"[{theme}] सेटिंग: एक शीर्षक · UPI अलग पंक्तियाँ · सादे अक्षर {s}")
+            await pg.evaluate("S.tab='bill';showTab()"); await pg.wait_for_timeout(300)
+            await pg.screenshot(path=f"{SH}/polish-{theme}.png")
+            await ctx.close()
+        await b.close()
+    ok(not errs, "JS error नहीं " + str(errs[:2]))
+    print("✅ पूरा-सुधार टेस्ट पास")
+asyncio.run(main())
