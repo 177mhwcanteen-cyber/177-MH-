@@ -54,7 +54,7 @@ async def main():
         await pg.evaluate("renderBill()")
 
         # ---------- 1) बिलिंग: 🏷️ चिप, भाव बदलें के पास ----------
-        await pg.click("#cats [data-tools]"); await pg.wait_for_timeout(150)  # चरण 4: औज़ार पहले खोलो
+        await pg.evaluate("S.toolsOpen=true;renderBill()"); await pg.wait_for_timeout(150)  # 04-12: औज़ार 👤 शीट में
         chips = await pg.evaluate("[...document.querySelectorAll('#cats .chip')].slice(1,3).map(x=>x.textContent.trim())")
         assert "भाव" in chips[0] and "बारकोड" in chips[1], chips
         await pg.click("[data-lblmode]")

@@ -17,7 +17,7 @@ html body .tabs button[aria-selected="true"]{font-weight:800;background:rgba(255
 /* बायाँ स्कैनर-लोगो छिपा — टैब के नामों को जगह (📷 और "बिलिंग" गोला वही काम करते हैं) */
 html body #lgBtn{display:none!important}
 /* नाम का गोला — साफ़ "खाता" जैसा: सफ़ेद किनारी, नीचे छोटा ▾ */
-html body #who{position:relative;min-width:40px;height:40px;border-radius:99px;font-weight:800;font-size:17px;box-shadow:0 0 0 2px rgba(255,255,255,.55) inset}
+html body #who{position:relative;overflow:visible;min-width:40px;height:40px;border-radius:99px;font-weight:800;font-size:17px;box-shadow:0 0 0 2px rgba(255,255,255,.55) inset}
 html body #who::after{content:"▾";position:absolute;right:-1px;bottom:-1px;width:15px;height:15px;border-radius:99px;background:#ff7a1a;color:#2a1200;font-size:9px;line-height:15px;text-align:center}
 /* बिल-चिप एक लाइन */
 html body .btab>div{display:flex!important;align-items:baseline;gap:5px;white-space:nowrap}
@@ -262,6 +262,13 @@ html body .spl-sug button{border:1.5px solid var(--line);background:var(--surfac
 /* भुगतान शीट (अँधेरी थीम): बिल का कागज़ चमके नहीं — हल्की छाया */
 html[data-theme="dark"] body .paper.pp-c{box-shadow:0 0 0 1px #2a2d43}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .paper.pp-c{box-shadow:0 0 0 1px #2a2d43;filter:brightness(.96)}}
+
+
+/* ── 🔔 नाम-गोले पर लाल गिनती (पुराने बाकी बिल / हटाए सामान) · शीट में सूचनाएँ ── */
+html body #who[data-n]::before{content:attr(data-n);position:absolute;left:-4px;top:-4px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:#e11d48;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--hdr1,#1e1b4b);z-index:2}
+html body .sb-who{margin:4px 0 10px;padding:10px;border-radius:16px;background:var(--surface2,#f2f3ee);display:grid;gap:4px}
+html body .sb-who h4{margin:0 0 4px;font-size:15px}
+html body .sb-who .sb-pend{margin:0}
 
 /* ── संदेश (toast) ── ट्रे/बटन न ढके: ऊपर, हेडर के नीचे; छोटा */
 html body .toast{top:calc(var(--hdrH,150px) + 8px)!important;bottom:auto!important;width:max-content;max-width:min(92vw,460px)!important;font-size:13.5px!important;padding:8px 14px!important;border-radius:14px!important;pointer-events:none}

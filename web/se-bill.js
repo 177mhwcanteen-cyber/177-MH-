@@ -262,8 +262,29 @@ SB.rateLine=function(bills){const B=(bills||[]).filter(b=>!b.cancelled&&b.rateCh
   let d=0;B.forEach(b=>(b.lines||[]).forEach(l=>{if(l.changed)d+=(num(l.board)-num(l.rate))*num(l.qty)}));
   return "✏️ भाव बदले: "+B.length+" बिल"+(d>0?" · ग्राहक को कुल ₹"+r2(d)+" कम":d<0?" · ₹"+r2(-d)+" ज़्यादा लिए":"")+"\n"+B.slice(0,5).map(b=>"   "+b.no+" ("+(b.byName||"")+"): "+(b.lines||[]).filter(l=>l.changed).map(l=>l.name+" ₹"+l.board+"→₹"+l.rate+(l.why?" "+l.why:"")).join(", ")).join("\n")+"\n"};
 /* ================= जगह-जगह जुड़ाव ================= */
-SB.pendingHTML=function(){/* 27-11 (विक्रम जी): छोटी पट्टी, नंबर 1,2,3…; मालिक ✕ (दो बार) = सीधा नकद सेटल */
-  const U=unpaid();if(!U.length)return "";const ow=S.isOwner;
+/* 04-12 शाम (विक्रम जी): सूचनाएँ 5 मिनट बिलिंग में, फिर 👤 गोले में — docs/सूचना-घंटी-प्रॉम्प्ट-04-12.txt */
+SB.FRESH=5*60*1000;
+const tsMs=b=>{const t=b&&b.ts;return typeof t==="number"?t:t&&t.toMillis?t.toMillis():t&&t.seconds?t.seconds*1000:0};
+SB.isFresh=b=>{const t=tsMs(b);return !!t&&Date.now()-t<SB.FRESH};
+SB.oldPend=()=>unpaid().filter(b=>!SB.isFresh(b));
+SB.rmFresh=()=>{const L=SB.rmOpen();return L.length&&Date.now()-(+(L[0][1]||{}).ts||0)<SB.FRESH};
+SB.whoCount=()=>SB.oldPend().length+(S.isOwner&&SB.rmOpen().length&&!SB.rmFresh()?1:0);
+SB.chipsHTML=function(U){const ow=S.isOwner;
+  const chip=(b,i)=>`<span style="display:inline-flex;gap:2px"><button data-sbopen="${esc(b.no)}"><i>${i+1}</i>${esc(b.partyName&&b.partyName!=="VIP ग्राहक"?b.partyName:b.no)} · ${rs(b.total)}</button>${ow?`<button class="spx" data-sbx="${esc(b.no)}" aria-label="बिल ${esc(b.no)} नकद सेटल">✕</button>`:""}</span>`;
+  return U.map(chip).join("")};
+SB.whoBoxHTML=function(){const U=unpaid(),L=S.isOwner?SB.rmOpen():[];
+  const tools=`<button type="button" class="big ghost" data-sbtools>🧰 औज़ार · भाव · लेबल · रैक</button>`;
+  if(!U.length&&!L.length)return `<div class="sb-who"><p class="note" style="margin:0 0 6px">🔔 कोई सूचना नहीं</p>${tools}</div>`;
+  return `<div class="sb-who"><h4>🔔 सूचनाएँ</h4>${U.length?`<div class="sb-pend sm sb-pin"><b>⏳ ${U.length} बिल का भुगतान बाकी · ${rs(U.reduce((a,b)=>a+num(b.total),0))}</b><div>${SB.chipsHTML(U)}</div>${S.isOwner?`<p class="note" style="margin:4px 0 0">✕ दो बार दबाएँ = पूरा नकद मिला मानकर सेटल</p>`:""}</div>`:""}
+    ${L.length?`<button class="sb-rmchip" data-sbrm style="border:0;background:#fee2e2;color:#991b1b;font-weight:800;border-radius:999px;padding:6px 12px;margin:6px 0;font-size:13px">🗑️ आज ${L.length} सामान साथी ने बिल से हटाए — देखें</button>`:""}${tools}</div>`};
+document.addEventListener("click",e=>{if(e.target.closest("[data-sbtools]")){S.toolsOpen=true;try{closeSheet()}catch(x){}S.tab="bill";try{showTab()}catch(x){}try{renderBill()}catch(x){}}});
+/* हर 30 s: नए→पुराने हुए तो बिलिंग दोबारा (लिखते/खोजते समय नहीं), गोले की गिनती हमेशा */
+SB._sig="";SB.tick=function(){try{const n=SB.whoCount(),w=document.getElementById("who");if(w){if(n)w.dataset.n=n>99?"99+":String(n);else delete w.dataset.n}
+  const sig=unpaid().filter(SB.isFresh).map(b=>b.no).join(",")+"|"+(SB.rmFresh()?1:0);if(sig===SB._sig)return;SB._sig=sig;
+  const a=document.activeElement;if(S.tab!=="bill"||S.q||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||document.querySelector("#sheet .scrim"))return;renderBill()}catch(e){}};
+setInterval(SB.tick,30000);
+SB.pendingHTML=function(){/* 27-11 (विक्रम जी): छोटी पट्टी, नंबर 1,2,3…; मालिक ✕ (दो बार) = सीधा नकद सेटल · 04-12: सिर्फ़ 5 मिनट से नए */
+  const U=unpaid().filter(SB.isFresh);setTimeout(SB.tick,0);if(!U.length)return "";const ow=S.isOwner;
   const chip=(b,i)=>`<span style="display:inline-flex;gap:2px"><button data-sbopen="${esc(b.no)}"><i>${i+1}</i>${esc(b.partyName&&b.partyName!=="VIP ग्राहक"?b.partyName:b.no)} · ${rs(b.total)}</button>${ow?`<button class="spx" data-sbx="${esc(b.no)}" aria-label="बिल ${esc(b.no)} नकद सेटल">✕</button>`:""}</span>`;
   return `<details class="sb-pend sm"${SB._pOpen?" open":""}><summary>⏳ ${U.length} बिल का भुगतान बाकी · ${rs(U.reduce((a,b)=>a+num(b.total),0))} <small class="note">▾ खोलें</small></summary><div>${U.map(chip).join("")}</div>${ow?`<p class="note" style="margin:4px 0 0">✕ दो बार दबाएँ = पूरा नकद मिला मानकर सेटल</p>`:""}</details>`;
 };
@@ -273,7 +294,7 @@ SB._rm={e:{},ok:{}};SB._rmT=0;
 SB.rmLoad=function(force){if(!S.isOwner||S.demo||!S.db)return;if(!force&&Date.now()-SB._rmT<60000)return;SB._rmT=Date.now();
   S.db.doc("days/"+today()+"/meta/cartrm").get().then(d=>{const v=(d&&d.exists&&d.data())||{};const old=SB.rmOpen().length;SB._rm={e:v.e||{},ok:v.ok||{}};if(SB.rmOpen().length!==old)try{renderBill()}catch(x){}}).catch(()=>{})};
 SB.rmOpen=function(){return Object.entries(SB._rm.e||{}).filter(([k])=>!(SB._rm.ok||{})[k]).sort((a,b)=>b[1].ts-a[1].ts)};
-SB.rmHTML=function(){if(!S.isOwner)return "";SB.rmLoad();const L=SB.rmOpen();if(!L.length)return "";
+SB.rmHTML=function(){if(!S.isOwner)return "";SB.rmLoad();const L=SB.rmOpen();if(!L.length||!SB.rmFresh())return "";
   return `<button class="sb-rmchip" data-sbrm style="border:0;background:#fee2e2;color:#991b1b;font-weight:800;border-radius:999px;padding:5px 12px;margin:0 0 6px;font-size:13px">🗑️ आज ${L.length} सामान साथी ने बिल से हटाए — देखें</button>`};
 SB.rmLine=function(){SB.rmLoad();const A=Object.values(SB._rm.e||{});if(!A.length)return "";const n=SB.rmOpen().length;
   return `🗑️ बिल बनने से पहले हटाए: ${A.length} सामान · ${rs(A.reduce((a,x)=>a+num(x.amt),0))}${n?` (⚠ ${n} पर आपका ✓ बाकी)`:""} — ${A.slice(0,6).map(x=>(x.name||x.id)+" ("+(x.byName||"")+")").join(", ")}\n`};

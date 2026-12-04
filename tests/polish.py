@@ -120,6 +120,23 @@ async def main():
             await pg.evaluate("S.tab='set';showTab();SMN.openSet('shop')"); await pg.wait_for_timeout(400)
             s = await pg.evaluate("""()=>{const h=document.querySelector('#p-set h2.sec[data-smn]');const l=document.querySelector('#p-set .lock>div');return [!h||getComputedStyle(h).display==='none',l?getComputedStyle(l).flexDirection:'?',getComputedStyle(document.querySelector('#s-insts')).fontFamily.includes('mono')]}""")
             ok(s[0] and s[1] == "column" and not s[2], f"[{theme}] सेटिंग: एक शीर्षक · UPI अलग पंक्तियाँ · सादे अक्षर {s}")
+            # 🔔 04-12 शाम: बाकी बिल 5 मिनट बिलिंग में, फिर 👤 गोले में · 🧰 औज़ार शीट में
+            await pg.evaluate("""S.toolsOpen=false;S.tab='bill';showTab();S.dayBills=(S.dayBills||[]).concat([
+              {no:'TNEW1',ts:Date.now()-60000,date:today(),settled:false,total:140,lines:[],partyName:'VIP ग्राहक'},
+              {no:'TOLD1',ts:Date.now()-9*60000,date:today(),settled:false,total:90,lines:[],partyName:'VIP ग्राहक'}]);renderBill();SB.tick()""")
+            await pg.wait_for_timeout(300)
+            nt = await pg.evaluate("""(()=>{const p=document.querySelector('#custbox .sb-pend');return [p?p.textContent:'',document.getElementById('who').dataset.n||'',
+              !!document.querySelector('#cats [data-tools]'),getComputedStyle(document.getElementById('who'),'::before').content]})()""")
+            ok("TNEW1" in nt[0] and "TOLD1" not in nt[0] and nt[1] == "1" and not nt[2] and "1" in nt[3], f"[{theme}] बिलिंग में सिर्फ़ नया बाकी बिल · गोले पर 1 · औज़ार पट्टी में नहीं {nt}")
+            await pg.screenshot(path=f"{SH}/polish-badge-{theme}.png", clip={"x":240,"y":0,"width":120,"height":60})
+            await pg.click("#who"); await pg.wait_for_timeout(300)
+            ws = await pg.evaluate("(()=>{const w=document.querySelector('#sheet .sb-who');return [w?w.textContent:'',!!document.querySelector('#sheet [data-sbopen=\"TOLD1\"]'),!!document.querySelector('#sheet [data-sbtools]')]})()")
+            ok("सूचनाएँ" in ws[0] and ws[1] and ws[2], f"[{theme}] 👤 शीट: सूचनाएँ + पुराना बिल + 🧰 औज़ार")
+            await pg.screenshot(path=f"{SH}/polish-who-{theme}.png")
+            await pg.click("#sheet [data-sbtools]"); await pg.wait_for_timeout(300)
+            tl = await pg.evaluate("[!!document.querySelector('#cats [data-tools]'),!document.querySelector('#sheet .scrim')]")
+            ok(tl[0] and tl[1], f"[{theme}] 🧰 दबाया → शीट बंद, औज़ार पट्टी में खुले")
+            await pg.evaluate("S.toolsOpen=false;S.dayBills=S.dayBills.filter(b=>!/^T(NEW|OLD)1$/.test(b.no));renderBill();SB.tick()")
             await pg.evaluate("S.tab='bill';showTab()"); await pg.wait_for_timeout(300)
             await pg.screenshot(path=f"{SH}/polish-{theme}.png")
             await ctx.close()
