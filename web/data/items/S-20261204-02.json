@@ -1,0 +1,32 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261204-02",
+ "date": "2026-12-04",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 04-12: गैस लाइटर ₹10 एक पीस, कुल 150, काउंटर",
+ "items": [
+  {
+   "id": "g-gas-lighter-10",
+   "name": "GAS LIGHTER ₹10",
+   "short": "GAS LIGHTER 10",
+   "hi": "गैस लाइटर ₹10",
+   "alias": "lighter laiter gas lighter लाइटर गैस लाइटर",
+   "cat": "daily",
+   "sub": "home",
+   "unit": "pc",
+   "mrp": 10,
+   "sale": 10,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "22-2",
+   "ph": "20d20630",
+   "open": {
+    "qty": 150,
+    "exp": "",
+    "batchNo": ""
+   }
+  }
+ ]
+}
