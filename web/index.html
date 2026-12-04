@@ -2046,7 +2046,9 @@ function billNm(it){return !it?"":it.secret?"Misc Item "+it.secret:isTob(it)?"Mi
 function niSubFill(){const c=$("#ni-cat"),u=$("#ni-sub");if(!c||!u)return;u.innerHTML=`<option value="">— उप-श्रेणी —</option>`+(SUBS[c.value]||[]).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}
 function appNm(l){if(!l)return "";const r=l.realName,n=l.name,cap=x=>{try{return window.SE&&SE.capNm?SE.capNm(x):String(x||"")}catch(e){return String(x||"")}};
   /* 04-12 (#27 #29): 🔒 सिर्फ़ तब जब छपे बिल का नाम सच में अलग हो (तम्बाकू/Misc) — सिर्फ़ छोटे-बड़े अक्षर का फ़र्क नहीं; नाम CAPITAL में */
-  return r&&String(r).toUpperCase()!==String(n||"").toUpperCase()?cap(r)+" 🔒":cap(n||r||"")}
+  /* 04-12 (2): छोटा नाम (billNm = short) अलग होना ताले की वजह नहीं — 🔒 सिर्फ़ तम्बाकू/कोड वाले सामान पर (isTob) */
+  let tob=false;try{const it=typeof item==="function"?item(l.id):null;tob=!!(it&&typeof isTob==="function"&&isTob(it))}catch(e){}
+  return tob&&r&&String(r).toUpperCase()!==String(n||"").toUpperCase()?cap(r)+" 🔒":cap(r||n||"")}
 /* 🔗 नया (कंपनी) बारकोड किस सामान का — सबसे पहले वे जिन पर दुकान का अपना लेबल छपा/लगा (उन्हीं पर बाद में कंपनी का बारकोड मिलता है) */
 function nbHits(q){q=String(q||"").trim().toLowerCase();const own=c=>/^2[01]\d{11}$/.test(c);
   const noCo=i=>!codes(i).some(c=>/^\d{8,14}$/.test(c)&&!own(c));

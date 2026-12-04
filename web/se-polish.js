@@ -8,13 +8,14 @@ const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).queryS
 
 /* ===================== 1) CSS परत ===================== */
 const css=`
-/* ── ऊपर की पट्टी ── टैब: सिर्फ़ चुने टैब का नाम, बाकी साफ़ चिह्न (आधे कटे शब्द नहीं) */
-html body .tabs{gap:2px;align-items:center;scroll-snap-type:x proximity;scroll-padding:0 6px}
-html body .tabs button{flex:none;min-height:40px;min-width:40px;border-radius:12px;white-space:nowrap;scroll-snap-align:center}
-html body .tabs button[aria-selected="false"]{width:40px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;font-size:19px}
-html body .tabs button[aria-selected="false"] .tn{display:none}
-html body .tabs button[aria-selected="false"] .ti{margin:0}
-html body .tabs button[aria-selected="true"]{padding:0 12px!important;font-size:15px;font-weight:800}
+/* ── ऊपर की पट्टी ── टैब = छोटा चिह्न + साफ़ नाम (04-12 दोपहर, विक्रम जी: "आइकन से कुछ पता नहीं चलता") */
+html body .tabs{gap:3px;align-items:center;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent);padding-right:18px}
+html body .tabs button{flex:none;min-height:38px;border-radius:12px;white-space:nowrap;scroll-snap-align:start;padding:0 10px!important;font-size:13.5px!important;font-weight:700;display:inline-flex;align-items:center;gap:3px;width:auto}
+html body .tabs button .tn{display:inline!important}
+html body .tabs button .ti{font-size:14px;margin:0}
+html body .tabs button[aria-selected="true"]{font-weight:800;background:rgba(255,255,255,.18)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+/* बायाँ स्कैनर-लोगो छिपा — टैब के नामों को जगह (📷 और "बिलिंग" गोला वही काम करते हैं) */
+html body #lgBtn{display:none!important}
 /* नाम का गोला — साफ़ "खाता" जैसा: सफ़ेद किनारी, नीचे छोटा ▾ */
 html body #who{position:relative;min-width:40px;height:40px;border-radius:99px;font-weight:800;font-size:17px;box-shadow:0 0 0 2px rgba(255,255,255,.55) inset}
 html body #who::after{content:"▾";position:absolute;right:-1px;bottom:-1px;width:15px;height:15px;border-radius:99px;background:#ff7a1a;color:#2a1200;font-size:9px;line-height:15px;text-align:center}
@@ -57,8 +58,6 @@ html body #ctray .ctn b{text-transform:uppercase}
 html body #ctray .ctplus{font-size:10px!important;padding:0 4px!important;right:-3px!important;bottom:-3px!important;top:auto!important;left:auto!important}
 
 
-/* बिलिंग पर दो स्कैन बटन नहीं — बायाँ स्कैनर-लोगो सिर्फ़ दूसरे टैब पर (वहाँ "बिलिंग + स्कैनर" का काम) */
-html[data-tab="bill"] body #lgBtn{display:none!important}
 /* मोबाइल/नाम के खाने: अंदर का लिखा पूरा */
 html body #bcust{gap:4px!important;flex:1;min-width:0}
 html body #bcust label{flex:1.45 1 0!important;min-width:0;padding:0 7px!important;gap:3px!important}
@@ -170,6 +169,61 @@ html body #p-route .rctl button,html body #p-route button.lnk{min-height:32px;mi
 html body .bf-d{display:inline-flex;align-items:center;gap:4px;font-size:12px}
 html body .bf-d input{max-width:136px;font-size:13px!important;padding:4px 6px!important;min-height:34px}
 
+
+/* ══ बिलिंग v2 (docs/बिलिंग-स्क्रीन-v2-प्रॉम्प्ट-04-12.txt) ══ */
+/* ट्रे छोटी: बड़ी पंक्ति 56px फोटो, बाकी 44px, सूची ≤28% */
+html body #ctray .ctl{max-height:min(28vh,230px)!important;transition:max-height .2s ease,opacity .2s ease}
+html body #ctray .cth{min-height:0;padding:5px 10px!important;font-size:13px}
+html body #ctray .cth button{min-height:28px;padding:2px 10px;font-size:12px}
+html body #ctray .ctr{min-height:44px;padding:3px 8px!important;column-gap:8px}
+html body #ctray .ctr .cti{width:40px!important;height:40px!important;font-size:20px!important;border-radius:10px}
+html body #ctray .ctr.ctbig{grid-template-columns:56px 1fr auto 30px!important;min-height:0!important;padding:6px 8px!important;row-gap:2px!important}
+html body #ctray .ctr.ctbig .cti{width:56px!important;height:56px!important;font-size:26px!important;border-radius:12px}
+html body #ctray .ctr.ctbig .ctn b{font-size:13.5px!important;line-height:17px}
+html body #ctray .ctr.ctbig .ctn small{font-size:12px!important}
+html body #ctray .ctr.ctbig .ctq button{width:32px!important;height:30px!important;font-size:18px!important}
+html body #ctray .ctr.ctbig .cta{font-size:15px!important}
+html body #ctray .ctr .ctq button{min-width:30px;min-height:30px}
+html body #ctray .ctx{width:30px;height:30px;min-height:30px}
+/* स्क्रॉल करते समय ट्रे सिमटे — सिर्फ़ ऊपर की पट्टी; रुकते ही लौटे */
+html.spl-scr body #ctray .ctl{max-height:0!important;opacity:0;overflow:hidden}
+/* नीचे का "बिल बनाएँ" पतला, एक पंक्ति */
+html body #cartbar .cartbtn{padding:8px 16px!important;min-height:54px;border-radius:16px}
+html body #cartbar .cartbtn .t{font-size:22px!important}
+html body #cartbar .cartbtn .c{font-size:12px!important;line-height:14px}
+html body #cartbar{padding-top:6px!important;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+
+/* खोज-पॉपअप: नतीजे छोटी टाइलों में, 4 कॉलम, सफ़ेद पट्टी */
+html.spl-q body #p-bill .modes,html.spl-q body #p-bill .greet,html.spl-q body #p-bill #cats,html.spl-q body #p-bill #cats2{display:none!important}
+html.spl-q body #p-bill #grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;background:var(--surface);border-radius:18px;padding:6px;margin-top:6px;box-shadow:0 10px 30px rgba(20,22,43,.14),0 0 0 1px var(--line);animation:splpop .16s ease}
+@keyframes splpop{from{opacity:.4;transform:translateY(-6px)}to{opacity:1;transform:none}}
+html.spl-q body #p-bill #qtip{margin:6px 2px 0;font-size:12.5px;font-weight:700}
+html.spl-q body #grid .card{border-radius:12px!important;box-shadow:none!important;border:1px solid var(--line);min-height:0!important;padding-bottom:4px}
+html.spl-q body #grid .card .tile{height:62px!important;min-height:0!important;aspect-ratio:auto!important;border-radius:11px 11px 0 0}
+html.spl-q body #grid .card .tile img{object-fit:cover}
+html.spl-q body #grid .card .tile .em{font-size:26px!important}
+html.spl-q body #grid .card .tbr{display:none!important}
+html.spl-q body #grid .card .nm{font-size:10.5px!important;line-height:13px!important;-webkit-line-clamp:2!important;margin:3px 5px 0!important;padding:0!important}
+html.spl-q body #grid .card .pr{font-size:12.5px!important;margin:1px 5px 0!important;padding:0!important}
+html.spl-q body #grid .card .pr b{font-size:13px!important}
+html.spl-q body #grid .card .sz,html.spl-q body #grid .card .mg,html.spl-q body #grid .card .stk,html.spl-q body #grid .card .xp,html.spl-q body #grid .card .addb,html.spl-q body #grid .card .en,html.spl-q body #grid .card .off,html.spl-q body #grid .card s{display:none!important}
+html.spl-q body #grid .card .plus,html.spl-q body #grid .card .qbadge{transform:scale(.8);transform-origin:top right}
+html.spl-q body #grid .card.addnew{grid-column:1/-1;flex-direction:row;min-height:52px!important}
+html.spl-q body #grid .card.addnew .tile{width:44px;height:44px!important;border-radius:10px}
+
+
+/* ── भुगतान शीट (2) ── एडिट/फोटो/WhatsApp/प्रिंट एक पतली पंक्ति · UPI पता साफ़ */
+html body .sheet .sb-act4{gap:5px!important}
+html body .sheet .sb-act4 button{min-height:46px!important;padding:4px 2px!important;font-size:12px!important;border-radius:12px!important}
+html body .sheet .sb-act4 button i{font-size:17px!important;font-style:normal}
+html body .ppc-upi{font-size:12.5px!important;color:var(--ink)!important;opacity:.85;word-break:break-all}
+/* ── बाज़ार खरीद ── मुख्य बटन ऐप के मुख्य रंग में */
+html body .mk-new{background:linear-gradient(135deg,var(--hdr2,#4338ca),var(--hdr3,#7c3aed))!important;color:#fff!important;box-shadow:0 6px 18px rgba(67,56,202,.28)!important}
+html body .mk-new small{color:rgba(255,255,255,.85)!important}
+/* ── आज के बिल ── ₹0 वाले आँकड़े फीके, असली आँकड़े उभरें */
+html body #p-bills .spl-z0 b{color:var(--muted)!important;font-weight:600}
+html body #p-bills .spl-z0{opacity:.75}
+
 /* ── संदेश (toast) ── ट्रे/बटन न ढके: ऊपर, हेडर के नीचे; छोटा */
 html body .toast{top:calc(var(--hdrH,150px) + 8px)!important;bottom:auto!important;width:max-content;max-width:min(92vw,460px)!important;font-size:13.5px!important;padding:8px 14px!important;border-radius:14px!important;pointer-events:none}
 
@@ -191,12 +245,15 @@ function words(){
 /* हेडर की ऊँचाई → toast उसके नीचे */
 function hdrH(){const h=$("header");if(h)document.documentElement.style.setProperty("--hdrH",Math.round(h.getBoundingClientRect().height)+"px")}
 
+function qMark(){try{const on=typeof S!=="undefined"&&S&&S.tab==="bill"&&!!String(S.q||"").trim();document.documentElement.classList.toggle("spl-q",on)}catch(e){}}
+/* स्क्रॉल करते समय ट्रे सिमटे */
+let scrT=0;window.addEventListener("scroll",()=>{const h=document.documentElement;if(!h.classList.contains("spl-scr"))h.classList.add("spl-scr");clearTimeout(scrT);scrT=setTimeout(()=>h.classList.remove("spl-scr"),700)},{passive:true});
 function tabMark(){try{if(typeof S!=="undefined"&&S&&document.documentElement.dataset.tab!==S.tab)document.documentElement.dataset.tab=S.tab}catch(e){}}
-function zeroMarks(){$$("#p-udhar .kpi.hero").forEach(k=>{const b=k.querySelector("b");k.classList.toggle("spl-z",!!b&&/^₹\s*0(\.0+)?$/.test(b.textContent.trim()))})}
-function boot(){tabMark();addCss();words();hdrH()}
+function zeroMarks(){$$("#p-bills .kpis>div,#p-bills .kpi").forEach(k=>{const b=k.querySelector("b");k.classList.toggle("spl-z0",!!b&&/^₹?\s*0(\.0+)?$/.test(b.textContent.trim()))});$$("#p-udhar .kpi.hero").forEach(k=>{const b=k.querySelector("b");k.classList.toggle("spl-z",!!b&&/^₹\s*0(\.0+)?$/.test(b.textContent.trim()))})}
+function boot(){tabMark();qMark();addCss();words();hdrH()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 window.addEventListener("resize",hdrH);
 /* हल्का: बहुत सारे बदलाव हों तो भी एक फ्रेम में एक बार */
-let raf=0;const tick=()=>{raf=0;tabMark();words();zeroMarks();hdrH();if(SPL.after)try{SPL.after()}catch(e){}};
+let raf=0;const tick=()=>{raf=0;tabMark();qMark();words();zeroMarks();hdrH();if(SPL.after)try{SPL.after()}catch(e){}};
 new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(tick)}).observe(document.body||document.documentElement,{childList:true,subtree:true});
 })();

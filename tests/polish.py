@@ -39,22 +39,39 @@ async def main():
             r = await pg.evaluate("""()=>{const v=e=>e&&e.getBoundingClientRect().width>0&&getComputedStyle(e).display!=='none';
               const tabs=[...document.querySelectorAll('#tabs [data-tab]')];
               return {sel:tabs.filter(t=>t.getAttribute('aria-selected')==='true').every(t=>v(t.querySelector('.tn'))),
-                other:tabs.filter(t=>t.getAttribute('aria-selected')!=='true').every(t=>!v(t.querySelector('.tn'))&&t.getAttribute('aria-label')),
+                other:tabs.filter(t=>t.getAttribute('aria-selected')!=='true').every(t=>v(t.querySelector('.tn'))&&t.getAttribute('aria-label')),
                 lg:v(document.getElementById('lgBtn')),ph:document.getElementById('custPh').getBoundingClientRect().width,nm:document.getElementById('custNm').getBoundingClientRect().width,
                 wide:document.documentElement.scrollWidth<=innerWidth+1,css:!!document.getElementById('spl-css'),tab:document.documentElement.dataset.tab}}""")
-            ok(r["sel"] and r["other"], f"[{theme}] टैब: चुने का नाम, बाकी साफ़ चिह्न (नाम aria-label में)")
-            ok(not r["lg"] and r["tab"] == "bill", f"[{theme}] बिलिंग पर एक ही स्कैन बटन")
+            ok(r["sel"] and r["other"], f"[{theme}] टैब: हर टैब पर चिह्न + नाम (04-12 दोपहर)")
+            ok(not r["lg"] and r["tab"] == "bill", f"[{theme}] स्कैनर-लोगो छिपा, टैब को जगह")
             ok(r["ph"] >= 42 and r["nm"] >= 30, f"[{theme}] मोबाइल/नाम खाने पढ़ने लायक {r['ph']:.0f}/{r['nm']:.0f}px")
             ok(r["wide"] and r["css"], f"[{theme}] 360px पर खिसकन नहीं")
+            # 🔍 खोज-पॉपअप: 4 कॉलम छोटी टाइलें, VIP पट्टी छिपी; खोज हटाते ही वापस
+            await pg.fill("#q", "bikaji"); await pg.wait_for_timeout(400)
+            sq = await pg.evaluate("""()=>{const g=document.getElementById('grid');return [document.documentElement.classList.contains('spl-q'),getComputedStyle(g).gridTemplateColumns.split(' ').length,getComputedStyle(document.getElementById('modes')).display,document.querySelector('#grid .card .tile').getBoundingClientRect().height]}""")
+            ok(sq[0] and sq[1] == 4 and sq[2] == "none" and sq[3] <= 64, f"[{theme}] खोज-पॉपअप: 4 कॉलम, छोटी टाइल {sq}")
+            await pg.click('#grid [data-item="k1001"] .tile'); await pg.wait_for_timeout(300)
+            ok(await pg.evaluate("S.cart.some(l=>l.id==='k1001')"), f"[{theme}] खोज-पॉपअप में दबाते ही बिल में")
+            await pg.evaluate("S.cart=[];refreshAfterCart()")
+            await pg.fill("#q", ""); await pg.wait_for_timeout(300)
+            ok(not await pg.evaluate("document.documentElement.classList.contains('spl-q')"), f"[{theme}] खोज हटाई = पुरानी जाली")
             # 🔒 सिर्फ़ असली कोड वाले नाम पर; नाम CAPITAL
-            n = await pg.evaluate("[appNm({name:'LAYS WAVY C&O 25',realName:'Lays Wavy C&O 25'}),appNm({name:'Misc Item 7',realName:'Gold Flake'})]")
-            ok(n[0] == "LAYS WAVY C&O 25" and n[1].endswith("🔒") and "GOLD" in n[1], f"[{theme}] 🔒 सिर्फ़ कोड वाले पर: {n}")
+            n = await pg.evaluate("[appNm({id:'k1009',name:'LAYS WAVY C&O 25',realName:'Lays Wavy C&O 25'}),appNm({id:'zz',name:'PAV BHAJI',realName:'Pav Bhaji (1 Plate, 2 Pav)'}),(S.items.push({id:'tb1',name:'GOLD FLAKE KINGS',sub:'tob'}),appNm({id:'tb1',name:'Misc Item 7',realName:'Gold Flake Kings'}))]")
+            ok(n[0] == "LAYS WAVY C&O 25" and n[1] == "PAV BHAJI (1 PLATE, 2 PAV)" and n[2].endswith("🔒") and "GOLD" in n[2], f"[{theme}] 🔒 सिर्फ़ तम्बाकू पर, पूरा नाम CAPITAL: {n}")
+            await pg.evaluate("S.items=S.items.filter(i=>i.id!=='tb1')")
             # ट्रे पढ़ने लायक
             for c in ["8908013982899", "8901491981682"]:
                 await pg.evaluate(f"handleScan('{c}')"); await pg.wait_for_timeout(150)
             await pg.wait_for_timeout(2000)  # .hl की चमक (1.6s) खत्म होने दें
             cr = await pg.evaluate("""()=>{const L=%s;const rows=[...document.querySelectorAll('#ctray .ctr')];return rows.map(r=>{const b=r.querySelector('.ctn b');const fg=L(getComputedStyle(b).color),bg=L(getComputedStyle(r).backgroundColor.startsWith('rgba(0, 0, 0, 0)')?getComputedStyle(document.querySelector('#ctray')).backgroundColor:getComputedStyle(r).backgroundColor);return +((Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)).toFixed(1)})}""" % LUM)
             ok(cr and min(cr) >= 4.5, f"[{theme}] ट्रे का लिखा साफ़ (contrast {cr})")
+            th = await pg.evaluate("[...document.querySelectorAll('#ctray .ctr .cti')].map(e=>Math.round(e.getBoundingClientRect().height))")
+            ok(th and max(th) <= 58, f"[{theme}] ट्रे छोटी: फोटो {th}px")
+            await pg.evaluate("window.dispatchEvent(new Event('scroll'))"); await pg.wait_for_timeout(250)
+            col = await pg.evaluate("document.querySelector('#ctray .ctl').getBoundingClientRect().height")
+            await pg.wait_for_timeout(900)
+            back = await pg.evaluate("document.querySelector('#ctray .ctl').getBoundingClientRect().height")
+            ok(col < 5 and back > 40, f"[{theme}] स्क्रॉल पर ट्रे सिमटे ({col:.0f}px) और लौटे ({back:.0f}px)")
             # मुनाफ़ा: खरीद भाव न हो तो बिक्री मुनाफ़ा नहीं
             pr = await pg.evaluate("""()=>{const b={no:'T1',total:100,lines:[{id:'zz-nocost',name:'X',qty:1,rate:100,amt:100}],pay:{cash:100}};
               const x=SF.billProfit(b);const save=S.dayBills;S.dayBills=[b];const d=document.createElement('div');d.innerHTML=SA.dashHTML();S.dayBills=save;
