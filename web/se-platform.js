@@ -441,7 +441,7 @@ SE.receiptCanvas=function(b,o,widthPx){
   if(o.balance!=null)LR("खाते में कुल बाकी",`₹${o.balance}`,fs(18),true);
   if(o.qr||o.stampL){DASH();if(o.qr)T(o.qrLabel||"स्कैन करके भुगतान करें",fs(17),"c",true);
     const s=o.qr?Math.round(W*0.44):0,pad=fs(8),y0=y+pad,sideW=Math.round((W-2*P-s)/2)-fs(12);
-    if(o.qr){x.imageSmoothingEnabled=false;x.drawImage(o.qr,(W-s)/2,y0,s,s);
+    if(o.qr){x.imageSmoothingEnabled=false;const sq=SE.qrFit(o.qr,s);x.drawImage(o.qr,Math.round((W-sq)/2),Math.round(y0+(s-sq)/2),sq,sq);
       const bx=(W-s)/2-pad,by=y0-pad,bw=s+2*pad,r=fs(12);x.lineWidth=Math.max(3,fs(3.5));x.strokeStyle="#000";x.beginPath();x.moveTo(bx+r,by);x.arcTo(bx+bw,by,bx+bw,by+bw,r);x.arcTo(bx+bw,by+bw,bx,by+bw,r);x.arcTo(bx,by+bw,bx,by,r);x.arcTo(bx,by,bx+bw,by,r);x.closePath();x.stroke();
       x.font=`800 ${fs(13)}px ${F}`;const tg="UPI · स्कैन करें",tw=x.measureText(tg).width+fs(14);x.fillStyle="#000";x.fillRect((W-tw)/2,by-fs(9),tw,fs(18));x.fillStyle="#fff";x.fillText(tg,(W-tw)/2+fs(7),by-fs(8));x.fillStyle="#000"}
     const stamp=(st,x0,col)=>{if(!st)return;const L=[[st.l1,fs(19),800],[st.l2,fs(16),700],[st.l3,fs(13),500]].filter(l=>l[0]);
@@ -511,7 +511,12 @@ SE.tspl=function(cv,opt){
 SE.escpos=canvasToEscPos;
 /* 💻 21-11: सीधी छपाई — फोन में ब्लूटूथ (APK), लैपटॉप में Web Serial (se-desk.js SDK) */
 SE.canDirect=r=>SE.isNative||!!(window.SDK&&SDK.has(r));
-SE.rawPrint=async function(addr,data,r){if(SE.isNative)return N.BtPrinter.print({address:addr,data});return SDK.send(r||"label",data)};
+/* 04-12: धीमी, पक्की छपाई — टुकड़ा/विराम (नया APK इन्हें मानता है; पुराना अनदेखा करता है) · docs/पर्ची-छपाई-मज़बूत-प्रॉम्प्ट-04-12.txt */
+SE.PACE={safe:[128,25],slow:[96,40],fast:[256,15]};
+SE.prnPace=function(){const k=ls.get("se_prnPace")||"safe";return SE.PACE[k]||SE.PACE.safe};
+SE.rawPrint=async function(addr,data,r){if(SE.isNative){const [chunk,delay]=SE.prnPace();return N.BtPrinter.print({address:addr,data,chunk,delay})}return SDK.send(r||"label",data)};
+/* QR का नाप = मॉड्यूल-गिनती का पूरा गुणज — हर मॉड्यूल बराबर डॉट (धूसर/आधा डॉट नहीं) */
+SE.qrFit=function(qr,s){const n=qr&&qr.width||0;if(!n||!qr.dataset||!qr.dataset.crisp)return s;const m=Math.max(1,Math.floor(s/n));return m*n};
 /* 01-12 (सब्ज़ी एक्सप्रेस से): छपाई की कतार — एक पूरी हो तब अगली; वही बिल (उसी भुगतान-हाल में) 10 सेकंड में दोबारा (अपने-आप + 🖨️ साथ) तो दूसरी नहीं।
    दो छपाई आपस में मिलें तो प्रिंटर कचरा (उल्टे-सीधे अक्षर) छापता है। */
 SE._prnQ=Promise.resolve();SE._prnLast={};

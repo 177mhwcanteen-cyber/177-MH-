@@ -94,6 +94,8 @@ public class BtPrinterPlugin extends Plugin {
         call.resolve(r);
     }
 
+    private static final Object PRINT_LOCK = new Object();
+
     @PluginMethod
     public void print(PluginCall call) {
         if (needPerm()) { requestPermissionForAlias("bt", call, "afterPermPrint"); return; }
@@ -129,13 +131,18 @@ public class BtPrinterPlugin extends Plugin {
                     s.connect();
                 }
                 OutputStream out = s.getOutputStream();
-                int chunk = 512;
-                for (int i = 0; i < bytes.length; i += chunk) {
-                    out.write(bytes, i, Math.min(chunk, bytes.length - i));
-                    out.flush();
-                    Thread.sleep(12);
+                // 04-12-2026: पहले 512 B / 12 ms (≈42 KB/s) — थर्मल प्रिंटर का बफ़र भरकर बीच की पट्टी गिरती थी (आधी लाइन, QR में लकीरें)।
+                // अब JS से chunk/delay (पहले से 128 B / 25 ms ≈ 5 KB/s, छपाई की रफ़्तार से धीमा) + एक समय में एक छपाई।
+                int chunk = Math.max(32, Math.min(1024, call.getInt("chunk", 128)));
+                int delay = Math.max(5, Math.min(200, call.getInt("delay", 25)));
+                synchronized (PRINT_LOCK) {
+                    for (int i = 0; i < bytes.length; i += chunk) {
+                        out.write(bytes, i, Math.min(chunk, bytes.length - i));
+                        out.flush();
+                        Thread.sleep(delay);
+                    }
+                    Thread.sleep(Math.max(600, Math.min(3000, bytes.length / 20)));
                 }
-                Thread.sleep(400);
                 call.resolve();
             } catch (Exception e) {
                 call.reject("प्रिंटर से जुड़ नहीं पाए — प्रिंटर चालू है? " + e.getMessage());

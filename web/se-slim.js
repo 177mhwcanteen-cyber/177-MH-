@@ -86,7 +86,7 @@ R.slim=function(b,o,widthPx,sc){o=o||{};sc=sc||R.slimCfg();const th=sc.theme||"c
   if(sh.pay&&p&&o.paid!==false){const parts=[p.upi?"UPI "+money(p.upi):"",p.cash?"Cash "+money(p.cash):"",p.udhar?"Credit "+money(p.udhar):""].filter(Boolean);if(parts.length)C((p.udhar&&!p.upi&&!p.cash?"":"✔ PAID · ")+parts.join(" · "),fs(16),800)}
   /* ---- QR ---- */
   if(o.qr){th==="vip"?DBL():LINE(th==="mini"?2:3);C(o.qrLabel||"SCAN & PAY",fs(th==="bigqr"?22:19),800);y+=px(6);
-    const s=Math.round(W*({bigqr:.8,mini:.5,frame:.6,vip:.6}[th]||.66));x.imageSmoothingEnabled=false;x.drawImage(o.qr,Math.round(MID-s/2),y,s,s);y+=s+px(6);if(o.upi)C("UPI: "+o.upi,fs(13),600)}
+    const s0=Math.round(W*({bigqr:.8,mini:.5,frame:.6,vip:.6}[th]||.66)),s=window.SE&&SE.qrFit?SE.qrFit(o.qr,s0):s0;x.imageSmoothingEnabled=false;x.drawImage(o.qr,Math.round(MID-s/2),y,s,s);y+=s+px(6);if(o.upi)C("UPI: "+o.upi,fs(13),600)}
   else if(th!=="mini")DASH();
   /* ---- नीचे ---- */
   if(sh.phone&&o.phone)C("📞 Order on WhatsApp: "+o.phone,fs(15),700);

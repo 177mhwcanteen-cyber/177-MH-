@@ -2,7 +2,8 @@
 जाँच: टैब (सिर्फ़ चुने का नाम) · बिलिंग पर एक स्कैन बटन · मोबाइल/नाम का लिखा पूरा · 🔒 सिर्फ़ असली कोड वाले नाम पर ·
 ट्रे अँधेरी थीम में पढ़ने लायक · खरीद भाव न हो तो मुनाफ़ा ₹0 (बिक्री नहीं) · सेटिंग में एक शीर्षक · UPI अलग पंक्तियाँ ·
 कम स्टॉक पहले 8 · 360px पर दाएँ-बाएँ खिसकन नहीं · कोई JS गलती नहीं"""
-import asyncio, os, sys, threading, http.server, functools, json
+import asyncio, os, sys, threading, http.server, functools, json, base64
+import cv2, numpy as np
 from playwright.async_api import async_playwright
 WWW = os.path.abspath(sys.argv[1]); SH = sys.argv[2] if len(sys.argv) > 2 else "/tmp/shots"; os.makedirs(SH, exist_ok=True)
 H = os.path.dirname(os.path.abspath(__file__)); MOCK = open(H + "/mock-firebase.js", encoding="utf8").read()
@@ -66,6 +67,19 @@ async def main():
             await pg.evaluate("SFF.sheet()"); await pg.wait_for_timeout(500)
             ok(await pg.evaluate("(()=>{const e=document.querySelector('.ff-stat');return !e||getComputedStyle(e).display==='none'})()"), f"[{theme}] फास्ट फूड: ₹0 पट्टी छिपी")
             await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+            if theme == "light":
+                # 🖨️ मज़बूत QR: H स्तर, पूरे पिक्सल; बीच से आड़ी पट्टियाँ कटें (प्रिंटर की गलती जैसा) तब भी पढ़ा जाए
+                q = await pg.evaluate("""()=>{const c=SF.qrCanvas(134,'L04-7');if(!c)return null;const W=384,s=SE.qrFit(c,Math.round(W*.66));const o=document.createElement('canvas');o.width=W;o.height=s+40;const x=o.getContext('2d');
+                  x.fillStyle='#fff';x.fillRect(0,0,W,o.height);x.imageSmoothingEnabled=false;x.drawImage(c,(W-s)/2,20,s,s);const m=s/c.width;
+                  x.fillStyle='#fff';[0.47,0.63].forEach(f=>x.fillRect(0,20+Math.round(s*f),W,Math.round(m*1.2)));
+                  return {crisp:c.dataset.crisp,mods:+c.dataset.mods,s,m,text:c.dataset.text,png:o.toDataURL('image/png').split(',')[1]}}""")
+                ok(q and q["crisp"] == "1" and q["s"] % (q["mods"] + 8) == 0, f"QR साफ़ पिक्सल में, नाप पूरा गुणज ({q and q['mods']} मॉड्यूल, {q and q['m']}px/मॉड्यूल)")
+                g = cv2.imdecode(np.frombuffer(base64.b64decode(q["png"]), np.uint8), cv2.IMREAD_GRAYSCALE)
+                g = cv2.resize(g, None, fx=2, fy=2, interpolation=cv2.INTER_NEAREST)
+                v, _, _ = cv2.QRCodeDetector().detectAndDecode(g)
+                ok(v == q["text"] and "am=134.00" in v and "Bill%20L04-7" in v, f"कटा QR भी पढ़ा गया: {v[:60]}")
+                pc = await pg.evaluate("[SE.prnPace(),SE.rawPrint.toString().includes('chunk,delay')]")
+                ok(pc[0] == [128, 25] and pc[1], f"छपाई धीमी-पक्की (टुकड़ा 128 B, विराम 25 ms): {pc}")
             # 🔒 सिर्फ़ असली कोड वाले नाम पर; नाम CAPITAL
             n = await pg.evaluate("[appNm({id:'k1009',name:'LAYS WAVY C&O 25',realName:'Lays Wavy C&O 25'}),appNm({id:'zz',name:'PAV BHAJI',realName:'Pav Bhaji (1 Plate, 2 Pav)'}),(S.items.push({id:'tb1',name:'GOLD FLAKE KINGS',sub:'tob'}),appNm({id:'tb1',name:'Misc Item 7',realName:'Gold Flake Kings'}))]")
             ok(n[0] == "LAYS WAVY C&O 25" and n[1] == "PAV BHAJI (1 PLATE, 2 PAV)" and n[2].endswith("🔒") and "GOLD" in n[2], f"[{theme}] 🔒 सिर्फ़ तम्बाकू पर, पूरा नाम CAPITAL: {n}")

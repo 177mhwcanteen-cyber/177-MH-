@@ -142,7 +142,7 @@ SRc.draw=function(b,o,widthPx,cfg){
   const qrOn=sh.qr&&o.qr,stL=sh.stampPay?o.stampL:null,stR=sh.stampBy?o.stampR:null;
   if(qrOn||stL){SEP();if(qrOn)T(o.qrLabel||"स्कैन करके भुगतान करें",fs(16),"c",800);
     const s=qrOn?Math.round(W*(th==="compact"?0.36:0.44)):0,pad=px(8),y0=y+pad+(qrOn?px(12):0),sideW=Math.round((W-2*P-s)/2)-px(12);
-    if(qrOn){x.imageSmoothingEnabled=false;x.drawImage(o.qr,(W-s)/2,y0,s,s);
+    if(qrOn){x.imageSmoothingEnabled=false;{const sq=window.SE&&SE.qrFit?SE.qrFit(o.qr,s):s;x.drawImage(o.qr,Math.round((W-sq)/2),Math.round(y0+(s-sq)/2),sq,sq)}
       const bx=(W-s)/2-pad,by=y0-pad,bw=s+2*pad;x.lineWidth=Math.max(3,px(3.5));rr(bx,by,bw,bw,px(12));x.stroke();
       font(px(13),800);const tg="UPI · स्कैन करें",tw=x.measureText(tg).width+px(14);x.fillRect((W-tw)/2,by-px(9),tw,px(18));x.fillStyle="#fff";x.fillText(tg,(W-tw)/2+px(7),by-px(8));x.fillStyle="#000"}
     const stamp=(st,x0,side)=>{if(!st||sideW<px(60))return 0;

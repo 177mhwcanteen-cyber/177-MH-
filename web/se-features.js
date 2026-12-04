@@ -1191,7 +1191,14 @@ SF.reserveBillNo=async function(){
 SF.qrCanvas=function(amount,no){
   if(!window.QRCode||!upiId())return null;const box=document.createElement("div");
   const upi=`upi://pay?pa=${encodeURIComponent(upiId())}&pn=${encodeURIComponent(UPI_FIXED.payee)}${amount>0?"&am="+(+amount).toFixed(2):""}&cu=INR&tn=${encodeURIComponent("177 Wet Canteen | Bill No "+no)}`;
-  try{new QRCode(box,{text:upi,width:240,height:240,correctLevel:QRCode.CorrectLevel.M})}catch(e){return null}
+  /* 04-12: मज़बूत QR — Error-Correction Q (25% कटा/धुँधला भी पढ़ा जाए; H से मॉड्यूल 3 डॉट रह जाते, Q में 4 डॉट — थर्मल पर साफ़), 4 मॉड्यूल खाली किनारा, हर मॉड्यूल पूरा पिक्सल (धूसर लकीरें नहीं),
+     छोटा नोट = कम मॉड्यूल। qrcodejs सिर्फ़ नक्शा देता है; खींचना यहाँ। कुछ गड़बड़ हो तो पुराना तरीका — बिल कभी न अटके */
+  try{const txt=`upi://pay?pa=${encodeURIComponent(upiId())}&pn=${encodeURIComponent(UPI_FIXED.payee)}${amount>0?"&am="+(+amount).toFixed(2):""}&cu=INR&tn=${encodeURIComponent("Bill "+no)}`;
+    const q=new QRCode(box,{text:txt,width:64,height:64,correctLevel:QRCode.CorrectLevel.Q}),m=q&&q._oQRCode;
+    if(m&&m.getModuleCount){const n=m.getModuleCount(),Z=4,N=n+2*Z,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d");
+      x.fillStyle="#fff";x.fillRect(0,0,N,N);x.fillStyle="#000";for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(m.isDark(r,k))x.fillRect(k+Z,r+Z,1,1);
+      c.dataset.crisp="1";c.dataset.mods=String(n);c.dataset.text=txt;return c}}catch(e){}
+  try{box.innerHTML="";new QRCode(box,{text:upi,width:240,height:240,correctLevel:QRCode.CorrectLevel.M})}catch(e){return null}
   return box.querySelector("canvas");
 };
 /* ग्राहक पर छपने वाला निशान + घर बैठे ऑर्डर नंबर */
