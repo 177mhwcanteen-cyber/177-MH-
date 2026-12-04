@@ -55,6 +55,17 @@ async def main():
             await pg.evaluate("S.cart=[];refreshAfterCart()")
             await pg.fill("#q", ""); await pg.wait_for_timeout(300)
             ok(not await pg.evaluate("document.documentElement.classList.contains('spl-q')"), f"[{theme}] खोज हटाई = पुरानी जाली")
+            # "क्या आपका मतलब…" — गलत लिखा (bikjai) तो BIKAJI सुझाव, दबाते ही वही खोज
+            await pg.fill("#q", "bikjai"); await pg.wait_for_timeout(500)
+            sg = await pg.evaluate("[...document.querySelectorAll('.spl-sug [data-splq]')].map(b=>b.textContent)")
+            ok(any("BIKAJI" in x for x in sg), f"[{theme}] सुझाव: {sg[:3]}")
+            await pg.click(".spl-sug [data-splq]"); await pg.wait_for_timeout(400)
+            ok(await pg.evaluate("document.querySelectorAll('#grid [data-item]').length>0"), f"[{theme}] सुझाव दबाया = नतीजे")
+            await pg.fill("#q", ""); await pg.wait_for_timeout(300)
+            # फास्ट फूड शीट: ₹0 वाली पट्टी छिपी
+            await pg.evaluate("SFF.sheet()"); await pg.wait_for_timeout(500)
+            ok(await pg.evaluate("(()=>{const e=document.querySelector('.ff-stat');return !e||getComputedStyle(e).display==='none'})()"), f"[{theme}] फास्ट फूड: ₹0 पट्टी छिपी")
+            await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
             # 🔒 सिर्फ़ असली कोड वाले नाम पर; नाम CAPITAL
             n = await pg.evaluate("[appNm({id:'k1009',name:'LAYS WAVY C&O 25',realName:'Lays Wavy C&O 25'}),appNm({id:'zz',name:'PAV BHAJI',realName:'Pav Bhaji (1 Plate, 2 Pav)'}),(S.items.push({id:'tb1',name:'GOLD FLAKE KINGS',sub:'tob'}),appNm({id:'tb1',name:'Misc Item 7',realName:'Gold Flake Kings'}))]")
             ok(n[0] == "LAYS WAVY C&O 25" and n[1] == "PAV BHAJI (1 PLATE, 2 PAV)" and n[2].endswith("🔒") and "GOLD" in n[2], f"[{theme}] 🔒 सिर्फ़ तम्बाकू पर, पूरा नाम CAPITAL: {n}")

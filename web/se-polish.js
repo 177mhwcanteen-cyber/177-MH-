@@ -224,6 +224,45 @@ html body .mk-new small{color:rgba(255,255,255,.85)!important}
 html body #p-bills .spl-z0 b{color:var(--muted)!important;font-weight:600}
 html body #p-bills .spl-z0{opacity:.75}
 
+
+/* ══ तीसरा दौर (04-12 दोपहर) ══ */
+/* श्रेणी-पट्टी का आख़िरी चिप आधा न दिखे — किनारे पर धुंधलापन */
+html body #p-bill #cats,html body #p-bill #cats2{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);padding-right:22px}
+/* अँधेरी थीम में टाइल का रंगीन हिस्सा कम चटक */
+html[data-theme="dark"] body .grid .tile.art:not(.hasimg){filter:saturate(.78) brightness(.9)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .grid .tile.art:not(.hasimg){filter:saturate(.78) brightness(.9)}}
+/* फास्ट फूड शीट: ₹0 वाली पट्टी छिपे · लंबे निर्देश छोटे · खाली बिल पर नीचे का बटन नहीं */
+html body .ff-stat.spl-z{display:none!important}
+html body #mtBody>p.note,html body #ffMore>p.note{font-size:11.5px!important;line-height:15px;opacity:.85}
+html body .ff-sh #ffFoot:has(.ff-go[disabled]){display:none!important}
+/* डिस्पोज़ल: खाली हालत साफ़ और बीच में */
+html body #dpBody>p.note{text-align:center;padding:22px 10px;border:1.5px dashed var(--line);border-radius:16px;margin:8px 0;font-size:14px}
+html body .dp-top>span{font-size:12px}
+/* माल आया: "पिछली ₹100 /पीस" एक पंक्ति */
+html body #p-kharid .card .pr{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* रिपोर्ट: भुगतान-बाकी कार्ड का किनारा पीला-नारंगी, बिल-चिप गहरे अक्षर */
+html body .card2[style*="7c3aed"]{border-color:var(--haldi,#ff7a1a)!important}
+html body .sb-pend button{background:var(--warn-bg,#fff4e0)!important;color:var(--warn-ink,#9a4d00)!important;border:1.5px solid color-mix(in srgb,var(--haldi,#ff7a1a) 45%,transparent)!important;font-weight:800}
+/* लोकेशन: नक्शे के बटन + − से न टकराएँ (दाएँ ऊपर, छोटे) · लंबे तकनीकी संदेश छोटे */
+html body .rctl{top:8px!important;right:8px!important;gap:4px!important}
+html body .rctl button{padding:5px 8px!important;font-size:11.5px!important;min-height:30px}
+html body #p-route .card2>.note{font-size:12px!important;line-height:16px}
+/* हर टैब की खाली हालत एक जैसी: बीच में, फीका, ऊपर चिह्न */
+html body .empty{text-align:center;color:var(--muted);padding:18px 10px!important;font-size:14px;line-height:20px}
+html body .mk-list .empty::before{content:"🛍️";display:block;font-size:34px;line-height:1.2;margin-bottom:4px}
+/* खाता-शीट: तकनीकी लाइनें छोटी */
+html body .updmsg{font-size:11.5px!important}
+html body .sheet p.note:has(+ [data-prngo]){font-size:11px!important;opacity:.7}
+/* लॉगिन: अंक-पैड थोड़ा छोटा, सब ऊपर की खाली जगह में ठीक */
+html body #lock .pad button,html body #lock .pad [data-k]{min-height:58px}
+/* खोज में न मिला: "क्या आपका मतलब…" */
+html body .spl-sug{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 8px}
+html body .spl-sug b{width:100%;text-align:center;font-size:13px;color:var(--muted);font-weight:700}
+html body .spl-sug button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:700;min-height:36px}
+/* भुगतान शीट (अँधेरी थीम): बिल का कागज़ चमके नहीं — हल्की छाया */
+html[data-theme="dark"] body .paper.pp-c{box-shadow:0 0 0 1px #2a2d43}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .paper.pp-c{box-shadow:0 0 0 1px #2a2d43;filter:brightness(.96)}}
+
 /* ── संदेश (toast) ── ट्रे/बटन न ढके: ऊपर, हेडर के नीचे; छोटा */
 html body .toast{top:calc(var(--hdrH,150px) + 8px)!important;bottom:auto!important;width:max-content;max-width:min(92vw,460px)!important;font-size:13.5px!important;padding:8px 14px!important;border-radius:14px!important;pointer-events:none}
 
@@ -249,11 +288,30 @@ function qMark(){try{const on=typeof S!=="undefined"&&S&&S.tab==="bill"&&!!Strin
 /* स्क्रॉल करते समय ट्रे सिमटे */
 let scrT=0;window.addEventListener("scroll",()=>{const h=document.documentElement;if(!h.classList.contains("spl-scr"))h.classList.add("spl-scr");clearTimeout(scrT);scrT=setTimeout(()=>h.classList.remove("spl-scr"),700)},{passive:true});
 function tabMark(){try{if(typeof S!=="undefined"&&S&&document.documentElement.dataset.tab!==S.tab)document.documentElement.dataset.tab=S.tab}catch(e){}}
-function zeroMarks(){$$("#p-bills .kpis>div,#p-bills .kpi").forEach(k=>{const b=k.querySelector("b");k.classList.toggle("spl-z0",!!b&&/^₹?\s*0(\.0+)?$/.test(b.textContent.trim()))});$$("#p-udhar .kpi.hero").forEach(k=>{const b=k.querySelector("b");k.classList.toggle("spl-z",!!b&&/^₹\s*0(\.0+)?$/.test(b.textContent.trim()))})}
+function zeroMarks(){$$(".ff-stat").forEach(k=>{const B=[...k.querySelectorAll("b")];k.classList.toggle("spl-z",B.length>0&&B.every(b=>/^[₹\s]*0(\.0+)?%?$/.test(b.textContent.trim())))});$$("#p-bills .kpis>div,#p-bills .kpi").forEach(k=>{const b=k.querySelector("b");k.classList.toggle("spl-z0",!!b&&/^₹?\s*0(\.0+)?$/.test(b.textContent.trim()))});$$("#p-udhar .kpi.hero").forEach(k=>{const b=k.querySelector("b");k.classList.toggle("spl-z",!!b&&/^₹\s*0(\.0+)?$/.test(b.textContent.trim()))})}
+
+/* "क्या आपका मतलब…" — खोज में कुछ न मिले तो मिलते-जुलते नाम (छोटी गलती/आधा शब्द) */
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function sugg(){try{
+  if(typeof S==="undefined"||S.tab!=="bill")return;const q=String(S.q||"").trim().toLowerCase();const g=$("#grid");if(!g)return;
+  const em=g.querySelector(":scope>.empty");const old=g.querySelector(".spl-sug");
+  if(!q||!em||q.length<2){if(old)old.remove();return}
+  if(old&&old.dataset.q===q)return;
+  const w=q.split(/\s+/).filter(x=>x.length>=2);const sc=[];
+  (S.items||[]).forEach(it=>{if(it.active===false)return;const nm=String(it.name||"").toLowerCase();const hi=String(it.hi||"");const words=nm.split(/[^a-z0-9]+/).filter(Boolean);
+    let best=9;w.forEach(x=>words.forEach(y=>{const d=lev(x,y.slice(0,Math.max(x.length,y.length>x.length+1?x.length+1:y.length)));if(d<best)best=d}));
+    if(hi&&w.some(x=>hi.includes(x)))best=0;if(best<=1||(best<=2&&q.length>=5))sc.push([best,it])});
+  sc.sort((a,b)=>a[0]-b[0]);const top=sc.slice(0,6);if(old)old.remove();if(!top.length)return;
+  const d=document.createElement("div");d.className="spl-sug";d.dataset.q=q;
+  d.innerHTML="<b>क्या आपका मतलब…</b>"+top.map(([,it])=>`<button type="button" data-splq="${String(it.name).replace(/"/g,"&quot;")}">${(window.SE&&SE.capNm?SE.capNm(it.short||it.name):it.name).replace(/</g,"&lt;")}</button>`).join("");
+  em.after(d)}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-splq]");if(!b)return;const q=$("#q");if(!q)return;q.value=b.dataset.splq;q.dispatchEvent(new Event("input",{bubbles:true}))});
+
 function boot(){tabMark();qMark();addCss();words();hdrH()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 window.addEventListener("resize",hdrH);
 /* हल्का: बहुत सारे बदलाव हों तो भी एक फ्रेम में एक बार */
-let raf=0;const tick=()=>{raf=0;tabMark();qMark();words();zeroMarks();hdrH();if(SPL.after)try{SPL.after()}catch(e){}};
+let raf=0;const tick=()=>{raf=0;tabMark();qMark();sugg();words();zeroMarks();hdrH();if(SPL.after)try{SPL.after()}catch(e){}};
 new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(tick)}).observe(document.body||document.documentElement,{childList:true,subtree:true});
 })();

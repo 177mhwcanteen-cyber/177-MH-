@@ -1501,7 +1501,7 @@ function repeatLast(){
   if(!src||!src.lastCart)return;let n=0;
   const xn=[];src.lastCart.forEach(lc=>{const it=item(lc.id);if(!it||it.active===false)return;const p=priceOf(it);if(!(p>0))return;if(expNote(it))xn.push(SE.capNm(it.short||it.name));/* 24-11: एक्सपायरी से कोई सामान नहीं छूटता — सिर्फ़ संदेश */
     S.cart.push({key:Math.random().toString(36).slice(2),id:it.id,name:billNm(it),realName:it.name,emoji:it.emoji,unit:it.unit,qty:lc.qty,rate:p,board:p,cost:(window.SF?SF.costOf(it):(+it.cost||0)),changed:false,amt:r2(lc.qty*p)});n++});
-  refreshAfterCart();toast(n+" चीज़ें आज के रेट पर जुड़ीं"+(xn.length?" · ⚠ "+xn.slice(0,3).join(", ")+" — एक बार एक्सपायरी डेट चेक कर लें":""),xn.length?4500:0);
+  refreshAfterCart();toast(n+" चीज़ें आज के रेट पर जुड़ीं"+(xn.length?" · ⚠ "+xn.slice(0,3).join(", ")+" — एक बार एक्सपायरी डेट चेक कर लें":""),xn.length?3200:0);
 }
 function holdCurrent(){newTab()}
 function holdCurrentOld(){
@@ -2013,7 +2013,7 @@ async function handleScan(code){
   else S.cart.push({key:Math.random().toString(36).slice(2),id:it.id,name:billNm(it),realName:it.name,emoji:it.emoji,unit:it.unit,qty:1,rate:p,board:p,cost:(window.SF?SF.costOf(it):(+it.cost||0)),changed:false,free:false,amt:p,sc:1});
   clearSearch();refreshAfterCart();popItem(it.id);
   const inCart=S.cart.filter(l=>l.id===it.id).reduce((a,l)=>a+l.qty,0),left=it.track?r2((+(S.pstock[it.id]?.qty)||0)-inCart):null;
-  const xn=expNote(it);toast((xn?xn+" — ":"✓ ")+it.name+" · "+rs(p)+(inCart>1?" · कुल "+inCart:"")+(left!=null&&left<0?" · ⚠ स्टॉक में इतना नहीं दिखता":""),xn?4500:0);
+  const xn=expNote(it);toast((xn?xn+" — ":"✓ ")+it.name+" · "+rs(p)+(inCart>1?" · कुल "+inCart:"")+(left!=null&&left<0?" · ⚠ स्टॉक में इतना नहीं दिखता":""),xn?3200:0);
 }
 /* 🗂️ पहचान सूची (पुराने Vyapar के 657 सामान) — सिर्फ़ नाम/कंपनी/पिछला भाव भरने के लिए; स्टॉक नहीं */
 let PEH=null;async function pehchan(){if(PEH)return PEH;try{const r=await fetch("pehchan.json");const j=await r.json();PEH=new Map();j.items.forEach(x=>x.barcodes.forEach(b=>PEH.set(b.code,x)))}catch(e){PEH=new Map()}return PEH}
