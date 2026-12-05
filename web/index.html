@@ -1744,9 +1744,11 @@ async function saveBill(){
   if(bigLines.length&&S.bigOk!==wkey){S.bigOk=wkey;toast("⚠️ "+bigLines[0]+" — सही है तो दोबारा सेव दबाएँ");return}S.bigOk="";
   const cph=S.mode==="walk"?S.cust.phone:"",cnm=S.mode==="walk"?S.cust.name:"";
   const cost=r2(lines.reduce((a,l)=>a+l.cost*l.qty,0));
+  /* ⚡ 05-12 (मनजीत भाई: "बिल निकालते समय फोन धीमा"): टोकन नंबर बिल नंबर के साथ-साथ माँगो, एक के बाद एक नहीं */
+  const _tokP=S.mode!=="inst"&&window.SFF&&lines.some(SFF.isKot)?SFF.reserveTok().catch(()=>0):null;
   if(c.no==="…"&&window.SF){S.saving=true;drawCheckout();try{c.no=await SF.reserveBillNo()}finally{S.saving=false}}
   /* 🎟️ 01-12: फास्ट फूड वाले बिल का टोकन नंबर (KOT) — छपाई में बिल के नीचे */
-  let _tok=0;if(S.mode!=="inst"&&window.SFF&&lines.some(SFF.isKot)){try{_tok=await SFF.reserveTok()}catch(e){}}
+  let _tok=0;if(_tokP){try{_tok=await _tokP}catch(e){}}
   const _l=window.SR&&SR.last&&Date.now()-SR.last.ts<15*60000?SR.last:null;
   const bill={...(_l?{loc:{lat:_l.lat,lng:_l.lng,acc:_l.acc||0}}:{}),no:c.no,ts:now,date,by:S.uid||"",byName:biller(),mode:S.mode,partyId:S.mode==="udhar"?S.partyId:"",partyName:S.mode==="udhar"?(party?.name||""):S.mode==="inst"?S.inst:(cnm||"VIP ग्राहक"),custPhone:cph,custName:cnm,
     lines,sub:cartTotal(),disc:+c.disc||0,total:S.mode==="inst"?cartTotal():tot,pay,payMode:c.pay,cost,
@@ -1754,8 +1756,10 @@ async function saveBill(){
   if(c.photo){const ph={d:c.photo,no:c.no,date,ts:now,by:S.uid||"",byName:biller()};S.billPhotos=S.billPhotos||{};S.billPhotos[c.no]=c.photo;if(!S.demo)S.db.collection("billPhotos").doc(c.no).set(ph).catch(()=>{})}
   S.saving=true;drawCheckout();
   if(S.demo){S.dayBills=[bill,...S.dayBills];if(pay.udhar>0)S.ledger.push({id:c.no,ts:now,date,partyId:bill.partyId,partyName:bill.partyName,type:"udhar",amt:pay.udhar,billNo:c.no,byName:biller()});await adjStock(trackedPairs(lines,-1),"बिल "+c.no);S.saving=false;closeCurTab();refreshAfterCart();if(bill.settled===false&&window.SB)SB.settleSheet(bill);else quickDone(bill,false);autoPrint(bill);return}
-  const item={bill,done:{}};let offline=false;
-  try{if(navigator.onLine===false)throw {code:"offline"};await commitBill(item)}
+  const item={bill,done:{}};let offline=false,_bg=null;
+  /* ⚡ 05-12: नेट धीमा हो तो 1.5 सेकंड से ज़्यादा इंतज़ार नहीं — बिल फोन की कतार (outbox) में सुरक्षित, बाकी भेजना पीछे चलता रहे (bgCommit) */
+  try{if(navigator.onLine===false)throw {code:"offline"};const _run=commitBill(item);
+    if(await Promise.race([_run.then(()=>0),new Promise(r=>setTimeout(()=>r(1),1500))]))_bg=_run}
   catch(err){
     if(err&&(err.code==="invalid_argument"||err.code==="permission-denied")){S.saving=false;drawCheckout();toast("बिल सेव करने की अनुमति नहीं है — विक्रम जी से खाता चालू करवाएँ");return}
     offline=true;bill.pending=true;item.localStock=true;
@@ -1764,6 +1768,7 @@ async function saveBill(){
     if(pay.udhar>0)S.ledger.push({id:c.no,ts:now,date,partyId:bill.partyId,partyName:bill.partyName,type:"udhar",amt:pay.udhar,billNo:c.no,byName:biller()});
     if(!S.dayBills.find(x=>x.no===bill.no))S.dayBills=[bill,...S.dayBills];
   }
+  if(_bg)bgCommit(item,_bg);
   rasoiPush(bill);
   if(window.SR&&bill.custPhone)SR.custHist(bill,bill.custPhone);S.saving=false;closeCurTab();refreshAfterCart();if(bill.settled===false&&window.SB)SB.settleSheet(bill,offline);else quickDone(bill,offline);autoPrint(bill);netbar();beat();
 }
@@ -2243,19 +2248,28 @@ setTimeout(async()=>{try{if(lsGet("se_outbox"))return;/* सिर्फ़ त�
 function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:"timeout"}),ms))])}
 async function commitBill(item){
   const bill=item.bill,date=bill.date,f=item.done||(item.done={});
-  if(!f.b){await withTimeout(S.db.collection("days/"+date+"/bills").doc(bill.no).set({...bill,pending:false}),9000);f.b=1}
-  if(!f.l&&bill.pay.udhar>0){await withTimeout(S.db.collection("ledger").doc(bill.no).set({ts:bill.ts,date,partyId:bill.partyId,partyName:bill.partyName,type:"udhar",amt:bill.pay.udhar,billNo:bill.no,by:bill.by,byName:bill.byName}),9000)}f.l=1;
+  /* पीछे चल रहे बिल की हर पूरी हुई सीढ़ी कतार में भी लिखो — ऐप बंद हो जाए तो बचा काम ही दोबारा हो, दोहरा नहीं */
+  const sv=()=>{if(!item._ob)return;try{const cur=outbox(),i=cur.findIndex(x=>x.bill.no===bill.no);if(i>-1){cur[i].done={...f};saveOutbox(cur)}}catch(e){}};
+  if(!f.b){await withTimeout(S.db.collection("days/"+date+"/bills").doc(bill.no).set({...bill,pending:false}),9000);f.b=1;sv()}
+  if(!f.l&&bill.pay.udhar>0){await withTimeout(S.db.collection("ledger").doc(bill.no).set({ts:bill.ts,date,partyId:bill.partyId,partyName:bill.partyName,type:"udhar",amt:bill.pay.udhar,billNo:bill.no,by:bill.by,byName:bill.byName}),9000)}if(!f.l){f.l=1;sv()}
   if(!f.c){const lastCart=bill.lines.filter(l=>!l.free).map(l=>({id:l.id,qty:l.qty})),lastItems=bill.lines.map(l=>l.name).slice(0,5).join(", ");
     try{if((bill.custPhone||"").length===10){const ref=S.db.collection("customers").doc(bill.custPhone);const g=await ref.get();const o=g.exists?g.data():{};await ref.set({...(bill.loc?{lastLoc:bill.loc}:{}),name:bill.custName||o.name||"",phone:bill.custPhone,visits:(o.visits||0)+1,spent:r2((o.spent||0)+bill.total),firstTs:o.firstTs||bill.ts,lastTs:bill.ts,lastItems,lastCart},{merge:true})/* merge: पॉइंट वगैरह पुराने खेत कभी न मिटें */}
-      else if(bill.mode==="udhar"&&bill.partyId)await S.db.collection("parties").doc(bill.partyId).update({lastCart,lastTs:bill.ts})}catch(e){}f.c=1}
-  if(!f.s){if(!item.localStock)await adjStock(trackedPairs(bill.lines,-1),"बिल "+bill.no);else{for(const [id,d] of trackedPairs(bill.lines,-1)){try{await S.db.collection("pstock").doc(id).set({qty:SE.inc(r2(d)),ts:Date.now(),byName:bill.byName,last:"बिल "+bill.no},{merge:true})}catch(e){}}}f.s=1}
+      else if(bill.mode==="udhar"&&bill.partyId)await S.db.collection("parties").doc(bill.partyId).update({lastCart,lastTs:bill.ts})}catch(e){}f.c=1;sv()}
+  if(!f.s){if(!item.localStock)await adjStock(trackedPairs(bill.lines,-1),"बिल "+bill.no);else{for(const [id,d] of trackedPairs(bill.lines,-1)){try{await S.db.collection("pstock").doc(id).set({qty:SE.inc(r2(d)),ts:Date.now(),byName:bill.byName,last:"बिल "+bill.no},{merge:true})}catch(e){}}}f.s=1;sv()}
+}
+/* ⚡ 05-12: धीमे नेट पर बिल पीछे भेजो — पहले कतार में (ऐप बंद हो तो flushOutbox पूरा करे), भेज दिया तो कतार से हटाओ */
+function bgCommit(item,run){
+  S._inflight=S._inflight||{};const no=item.bill.no;S._inflight[no]=1;item._ob=1;
+  try{const o=outbox();if(!o.find(x=>x.bill.no===no)){o.push({...item,done:{...item.done}});saveOutbox(o)}}catch(e){}netbar();
+  run.then(()=>{saveOutbox(outbox().filter(x=>x.bill.no!==no))},()=>{const cur=outbox(),i=cur.findIndex(x=>x.bill.no===no);if(i>-1){cur[i].done={...item.done};saveOutbox(cur)}})
+    .finally(()=>{delete S._inflight[no];netbar()});
 }
 let flushing=false;
 async function flushOutbox(){
   if(flushing||S.demo||!S.db)return;let o=outbox();if(!o.length){netbar();return}
   if(navigator.onLine===false){netbar();return}
   flushing=true;netbar("sync");let sent=0;
-  for(const item of [...o]){try{await commitBill(item);o=outbox().filter(x=>x.bill.no!==item.bill.no);saveOutbox(o);sent++}catch(e){const cur=outbox();const i=cur.findIndex(x=>x.bill.no===item.bill.no);if(i>-1){cur[i].done=item.done;saveOutbox(cur)}break}}
+  for(const item of [...o]){if(S._inflight&&S._inflight[item.bill.no])continue;/* ⚡ पीछे पहले से भेजा जा रहा — दोबारा नहीं (स्टॉक दोहरा न कटे) */try{await commitBill(item);o=outbox().filter(x=>x.bill.no!==item.bill.no);saveOutbox(o);sent++}catch(e){const cur=outbox();const i=cur.findIndex(x=>x.bill.no===item.bill.no);if(i>-1){cur[i].done=item.done;saveOutbox(cur)}break}}
   flushing=false;netbar();if(sent){toast("✅ "+sent+" बिल सर्वर पर भेज दिए");beat()}
 }
 function netbar(mode){
