@@ -299,7 +299,7 @@ SL.print=async function(rows){
 /* ================= 🏷️ टैब: लिस्ट ================= */
 function hits(q){q=String(q||"").trim().toLowerCase();if(!q)return [];
   const byCode=findByCode(q);
-  const L=S.items.filter(i=>i.active!==false&&!i.virtual&&(((i.name||"")+" "+(i.hi||"")+" "+(i.alias||"")+" "+(i.short||"")).toLowerCase().includes(q)||String(i.code||"")===q));
+  const L=S.items.filter(i=>i.active!==false&&SL.okIt(i)&&(((i.name||"")+" "+(i.hi||"")+" "+(i.alias||"")+" "+(i.short||"")).toLowerCase().includes(q)||String(i.code||"")===q));
   if(byCode&&!L.includes(byCode))L.unshift(byCode);return L.slice(0,12)}
 const hitsHTML=()=>hits(V.q).map(i=>`<button type="button" data-sladd="${esc(i.id)}">${tileHTML(i)}<span><b>${esc(SL.dataOf(i).name)}</b><small>${+i.sale>0?rs(+i.sale):"भाव नहीं"}${i.code?" · #"+esc(i.code):""}${doneTag(i)}${i.rack&&typeof rkOf==="function"?` · 📍${esc(rkOf(i))}`:""}</small></span><em>＋</em></button>`).join("")||(V.q.trim()?`<p class="note" style="margin:4px 0">"${esc(V.q)}" नहीं मिला</p>`:"");
 function rowHTML(r){const it=item(r.id);if(!it)return "";const d=SL.dataOf(it,r),sh=SL.cfg().show,id=esc(r.id);
@@ -408,11 +408,17 @@ SL.scan=function(code){
 SL.chipHTML=function(){const n=SL.count();setTimeout(()=>{SL.syncBar(1);SL.marks()},0);
   return `<button class="chip lblchip${S.lblMode?" on":""}" data-lblmode>${S.lblMode?"🏷️ बारकोड मोड · बंद ✕":"🏷️ बारकोड छापें"}${n&&!S.lblMode?` <i>${n}</i>`:""}</button>`};
 /* 📦 27-11 (विक्रम जी): पहली बार जोड़ें तो लेबल-संख्या = ऐप में जितना स्टॉक (पीस); फिर −/+ से कम-ज़्यादा। किलो/बिना स्टॉक = 1 */
-SL.stockN=function(it){try{if(!it)return null;let s=null;if(it.packOf&&+it.perPack>0){const b=typeof stockLeft==="function"?stockLeft(it.packOf):null;s=b==null?null:Math.floor(b/ +it.perPack)}
+SL.stockN=function(it){try{if(!it||it.virtual)return null;let s=null;if(it.packOf&&+it.perPack>0){const b=typeof stockLeft==="function"?stockLeft(it.packOf):null;s=b==null?null:Math.floor(b/ +it.perPack)}
   else if(typeof isPc!=="function"||isPc(it.unit)){s=typeof stockLeft==="function"?stockLeft(it.id):null}return s==null?null:Math.max(0,Math.floor(+s||0))}catch(e){return null}};
 SL.defN=it=>{const s=SL.stockN(it);return s>0?Math.min(500,s):1};
 SL.firstN=(it,n)=>(!n||+n===1)&&it&&!Q.some(x=>x.id===it.id)?SL.defN(it):(n||1);
-SL.tap=function(it,n){if(!it||it.virtual)return;n=SL.firstN(it,n);SL.add(it.id,n);V.last=it.id;try{if(navigator.vibrate)navigator.vibrate(20)}catch(e){}SL.syncBar(1);SL.marks()};
+/* 🥬 05-12 (विक्रम जी: "मशरूम पैकेट का बारकोड नहीं छपता"): सब्ज़ी एक्सप्रेस के आभासी सामान (sx-) पहले चुपचाप छूट जाते थे।
+   अब जिसका बारकोड pub/rates `b` में है (पैकेट/पीस) उसका लेबल यहीं छपे — स्कैन = वही सामान, सब्ज़ी एक्सप्रेस के भाव पर।
+   177 का स्टॉक/बारकोड-पहरा नहीं छूता (SBC.cand में virtual बाहर)। बारकोड न हो तो साफ़ संदेश। */
+SL.sxOk=it=>!!(it&&it.virtual&&it.sx&&String(it.barcode||"").trim());
+SL.okIt=it=>!!it&&(!it.virtual||SL.sxOk(it));
+SL.sxWhy=it=>{if(it&&it.virtual&&it.sx&&!SL.sxOk(it)&&typeof toast==="function")toast("🥬 "+(it.short||it.name)+": सब्ज़ी एक्सप्रेस में इसका बारकोड अभी नहीं बना — वहाँ 🏷️ लेबल → 📦 पैकेट/पीस से एक बार बनाएँ, फिर यहाँ भी छपेगा")};
+SL.tap=function(it,n){if(!SL.okIt(it)){SL.sxWhy(it);return}n=SL.firstN(it,n);SL.add(it.id,n);V.last=it.id;try{if(navigator.vibrate)navigator.vibrate(20)}catch(e){}SL.syncBar(1);SL.marks()};
 /* कार्ड पर 🏷️ गिनती */
 SL.marks=function(){const g=$("#grid");if(!g)return;g.querySelectorAll(".lbub").forEach(x=>x.remove());if(!(S.tab==="bill"&&S.lblMode))return;
   Q.forEach(r=>{const c=g.querySelector(`[data-item="${CSS.escape(r.id)}"]`);if(c&&r.n>0){const s=document.createElement("span");s.className="lbub";s.textContent="🏷️"+r.n;c.appendChild(s)}})};
@@ -478,7 +484,7 @@ function bindTray(t){
   t.addEventListener("focusout",e=>{if(e.target.dataset&&e.target.dataset.ltn)setTimeout(()=>SL.syncBar(),0)});
 }
 /* छोटा पॉपअप (सेटिंग/कहीं से एक सामान): नाम · [− n ＋] · 1/5/10/20 · अभी छापें / जोड़ें — कोई बड़ी तस्वीर नहीं */
-SL.ask=function(it){if(!it||it.virtual)return;
+SL.ask=function(it){if(!SL.okIt(it)){SL.sxWhy(it);return}
   const d=SL.dataOf(it,{}),hd=$("header"),top=hd?Math.max(8,Math.round(hd.getBoundingClientRect().bottom)+6):60;
   const inQ=(Q.find(r=>r.id===it.id)||{}).n||0;
   $("#sheet").innerHTML=`<div class="qscrim" data-close></div><div class="qpop sl-ask" style="top:${Math.min(top,140)}px" role="dialog" aria-label="${esc(it.name)} के बारकोड लेबल">

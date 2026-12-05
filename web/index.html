@@ -1521,7 +1521,8 @@ $("#q").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.defaultPrevented)re
 /* ✨ 03-12: जुड़ते ही "बिल बनाएँ" पट्टी हल्की उछले + ऊपर छोटा हरा "+₹x" बुलबुला (काले संदेश की जगह) */
 function addFx(amt){try{const b=$("#cartbtn");if(!b)return;b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");
   if(amt>0){const f=document.createElement("span");f.className="addfx";f.textContent="+"+rs(amt);b.appendChild(f);setTimeout(()=>f.remove(),900)}}catch(e){}}
-function quickAdd(it,q){if(it&&S.tab==="bill"&&!it.virtual){/* ✏️/🏷️ मोड में कोई भी रास्ता (खोज-Enter, पैकेट, + बटन) बिल न बनाए (22-11) */
+function quickAdd(it,q){if(it&&it.virtual&&S.tab==="bill"&&S.lblMode&&window.SL&&SL.tap){SL.tap(it,+q||1);return}/* 🥬 05-12: सब्ज़ी पैकेट का लेबल */
+  if(it&&S.tab==="bill"&&!it.virtual){/* ✏️/🏷️ मोड में कोई भी रास्ता (खोज-Enter, पैकेट, + बटन) बिल न बनाए (22-11) */
   if(S.rateMode&&window.SR&&SR.rateSheet){SR.rateSheet(it);return}if(S.lblMode&&window.SL&&SL.tap){SL.tap(it,+q||1);return}}
   if(it&&it.id==="xyz"&&window.SR)return SR.xyzSheet(q);
   const p=priceOf(it);if(!(p>0))return;
