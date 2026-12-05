@@ -92,6 +92,7 @@ SFP.build=function(b,o){o=o||{};const R=window.SRc,sc=R&&R.slimCfg?R.slimCfg():{
   if(o.kot&&b.tok&&b.mode!=="inst"&&window.SFF&&R&&R.kot){try{const t=R.kot(b,o,W);if(t){parts.push(new Uint8Array([ESC,0x40,...rasterBytes(t,0),ESC,0x64,4,GS,0x56,0x42,0]))}}catch(e){}}
   return parts.length===1?parts[0]:Object.assign(parts[0],{more:parts.slice(1)})};
 SFP.parts=u=>[u,...(u.more||[])];
+SFP.TOK_WAIT=[1200,1500,2500];   /* टोकन भेजने से पहले रुकना (ms) — हर नाकाम कोशिश के बाद अगला */
 const b64=u8=>{let s="";for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
 SFP.b64=b64;
 
@@ -100,7 +101,10 @@ SFP.use=(b,o)=>!!(SFP.on()&&o&&o.slim&&b&&b.mode!=="inst"&&window.SE&&SE.canDire
 function hook(){if(!window.SE||!SE._printReceipt||SE._printReceipt._sfp)return false;const orig=SE._printReceipt;
   const f=async function(b,o){if(SFP.use(b,o)){let data=null;try{const ps=SFP.parts(SFP.build(b,o));data=ps.map(b64);SFP.last={no:b&&b.no,bytes:ps.map(p=>p.length)}}catch(e){console.warn("fastprint",e);data=null}
       if(data){await SE.rawPrint(SE.printer.addr,data[0],"bill");
-        for(const d of data.slice(1)){await new Promise(r=>setTimeout(r,450));await SE.rawPrint(SE.printer.addr,d,"bill")}   /* टोकन अलग काम */
+        /* 🎟️ टोकन अलग काम। 05-12 (विक्रम जी: "बिल छपता है, टोकन दोबारा दबाने पर"): 0.45 s में प्रिंटर का Bluetooth अभी छूटा नहीं होता
+           → जुड़ना फेल → टोकन चुपचाप गायब। अब 1.2 s रुककर भेजो, न जुड़े तो 3 बार तक फिर (बढ़ते इंतज़ार से); टोकन की गलती से बिल दोबारा नहीं छपता */
+        for(const d of data.slice(1)){let ok=0;for(const w of SFP.TOK_WAIT){await new Promise(r=>setTimeout(r,w));try{await SE.rawPrint(SE.printer.addr,d,"bill");ok=1;break}catch(e){SFP.lastTokErr=String(e&&(e.message||e.msg)||e)}}
+          SFP.lastTok={no:b&&b.no,ok};if(!ok&&typeof toast==="function")setTimeout(()=>toast("🎟️ टोकन नहीं छपा — प्रिंटर देखकर दोबारा 🖨️ दबाएँ"),600)}
         return SE.isNative?"bt":"serial"}}   /* छपाई की गलती (प्रिंटर नहीं जुड़ा) ऊपर जाती है — दोबारा नहीं छापते */
     return orig.call(this,b,o)};f._sfp=1;SE._printReceipt=f;return true}
 
