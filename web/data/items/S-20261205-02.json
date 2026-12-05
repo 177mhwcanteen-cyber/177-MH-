@@ -1,0 +1,46 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261205-02",
+ "date": "2026-12-05",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई की चैट (05-12 सुबह): हरे अंगूर डिब्बा ₹120, प्रोटीन पिज़्ज़ा बेस 200g ₹50",
+ "items": [
+  {
+   "id": "g-green-grapes-box",
+   "name": "GREEN GRAPES BOX",
+   "short": "GREEN GRAPES BOX",
+   "hi": "हरे अंगूर डिब्बा",
+   "alias": "green grapes angoor angur box punnet अंगूर",
+   "cat": "sabzi",
+   "sub": "fruit",
+   "unit": "pc",
+   "mrp": 0,
+   "sale": 120,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "21-2",
+   "ph": "43ce8c81"
+  },
+  {
+   "id": "b8906119620226",
+   "name": "PROTEIN PIZZA BASE 200 G",
+   "short": "PROTEIN PIZZA BASE 200G",
+   "hi": "प्रोटीन पिज़्ज़ा बेस 200 ग्राम",
+   "brand": "PROTEIN",
+   "size": "200G",
+   "alias": "protein pizza base bishnoi foods पिज़्ज़ा बेस",
+   "cat": "mithai",
+   "sub": "bakery",
+   "unit": "pc",
+   "barcode": "8906119620226",
+   "mrp": 50,
+   "sale": 50,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "21-1",
+   "ph": "bd9cfe5a"
+  }
+ ]
+}
