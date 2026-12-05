@@ -1,0 +1,34 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261205-03",
+ "date": "2026-12-05",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई की चैट (05-12 10 बजे): जिलेट गार्ड कार्ट्रिज 1 पीस ₹15, 20 पीस",
+ "items": [
+  {
+   "id": "b4987176280596",
+   "name": "GILLETTE GUARD CARTRIDGE 1 PC",
+   "short": "GILLETTE GUARD CARTRIDGE",
+   "hi": "जिलेट गार्ड ब्लेड कार्ट्रिज",
+   "brand": "GILLETTE",
+   "alias": "gillette guard cartridge blade refill razor जिलेट ब्लेड",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "4987176280596",
+   "mrp": 15,
+   "sale": 15,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "11-53",
+   "ph": "2e511046",
+   "open": {
+    "qty": 20,
+    "exp": "",
+    "batchNo": ""
+   }
+  }
+ ]
+}
