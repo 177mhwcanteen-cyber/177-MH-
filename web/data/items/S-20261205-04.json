@@ -1,0 +1,51 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261205-04",
+ "date": "2026-12-05",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई की चैट (05-12 11:30): नैनी बर्थडे मोमबत्ती ₹10 ×45, टाइगर गुब्बारे पैकेट ₹40",
+ "items": [
+  {
+   "id": "g-nainy-birthday-candles-box",
+   "name": "NAINY PRABHAT BIRTHDAY CANDLES BOX",
+   "short": "NAINY BIRTHDAY CANDLES",
+   "hi": "नैनी बर्थडे मोमबत्ती डिब्बा",
+   "brand": "NAINY",
+   "alias": "nainy prabhat birthday candles mombatti cake candle मोमबत्ती",
+   "cat": "gift",
+   "sub": "party",
+   "unit": "pc",
+   "mrp": 10,
+   "sale": 10,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "11-35",
+   "ph": "ae71c8a1",
+   "open": {
+    "qty": 45,
+    "exp": "",
+    "batchNo": ""
+   }
+  },
+  {
+   "id": "b8939133002648",
+   "name": "TIGER COLOURFUL BALLOONS PACKET",
+   "short": "TIGER BALLOONS PKT",
+   "hi": "टाइगर रंगीन गुब्बारे पैकेट",
+   "brand": "TIGER",
+   "alias": "tiger ck balloons gubbare party balloon गुब्बारे",
+   "cat": "gift",
+   "sub": "party",
+   "unit": "pc",
+   "barcode": "8939133002648",
+   "mrp": 40,
+   "sale": 40,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "11-35",
+   "ph": "9fcb6cc5"
+  }
+ ]
+}
