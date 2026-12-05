@@ -1,0 +1,27 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261205-06",
+ "date": "2026-12-05",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी (05-12 14:48): VIP ड्राई फ्रूट लड्डू ₹1000/किलो",
+ "items": [
+  {
+   "id": "ms-vip-dryfruit-laddu",
+   "name": "VIP DRY FRUIT LADDU",
+   "short": "VIP DRY FRUIT LADDU",
+   "hi": "VIP ड्राई फ्रूट लड्डू",
+   "alias": "vip dry fruit laddu ladoo dryfruit kaju badam nariyal ड्राईफ्रूट लड्डू",
+   "emoji": "🍬",
+   "cat": "mithai",
+   "sub": "mithai",
+   "unit": "kg",
+   "mrp": 0,
+   "sale": 1000,
+   "cost": 0,
+   "track": false,
+   "ph": "665d53f2"
+  }
+ ]
+}
