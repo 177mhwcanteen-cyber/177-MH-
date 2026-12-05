@@ -1,0 +1,43 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261205-05",
+ "date": "2026-12-05",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी (05-12 14:16): बर्थडे गोल्डन बैनर ₹50, फॉयल फ्रिंज पर्दा गोल्डन ₹50",
+ "items": [
+  {
+   "id": "g-birthday-banner-golden",
+   "name": "HAPPY BIRTHDAY BANNER GOLDEN",
+   "short": "BIRTHDAY BANNER GOLDEN",
+   "hi": "हैप्पी बर्थडे बैनर सुनहरा",
+   "alias": "happy birthday banner golden bunting flag party decoration बर्थडे बैनर",
+   "cat": "gift",
+   "sub": "party",
+   "unit": "pc",
+   "mrp": 50,
+   "sale": 50,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "11-35",
+   "ph": "75f0ad02"
+  },
+  {
+   "id": "g-foil-fringe-curtain-golden",
+   "name": "FOIL FRINGE CURTAIN GOLDEN",
+   "short": "FOIL FRINGE CURTAIN GOLD",
+   "hi": "फॉयल फ्रिंज पर्दा सुनहरा",
+   "alias": "foil fringe curtain golden party decoration jhalar पन्नी पर्दा",
+   "cat": "gift",
+   "sub": "party",
+   "unit": "pc",
+   "mrp": 50,
+   "sale": 50,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "11-35",
+   "ph": "55e5b1e8"
+  }
+ ]
+}
