@@ -2408,7 +2408,7 @@ function renderDay(){
   const _k=window.SF?SF.dayKpi():{buy:0,short:0};const buyTot=_k.buy,shortTot=_k.short;
   const quick=["बिजली","गैस सिलेंडर","चाय-नाश्ता","पॉलीथीन / थैली","सफ़ाई","भाड़ा / ऑटो","हम्माली"];
   $("#p-day").innerHTML=`<div class="daterow"><h2 class="sec" style="margin:0;flex:1">दिन का हिसाब</h2><input class="inp" type="date" id="dayDate" value="${d}" aria-label="तारीख"></div>
-  ${S.isOwner&&window.SF&&SF.dsegHTML?SF.dsegHTML():""}<div data-ds="sar">${window.SF&&SF.ownerBriefHTML?SF.ownerBriefHTML():""}</div>
+  ${S.isOwner&&window.SF&&SF.dsegHTML?SF.dsegHTML():""}${S.isOwner&&window.SG&&SG.liveHTML?SG.liveHTML():""}<div data-ds="sar">${window.SF&&SF.ownerBriefHTML?SF.ownerBriefHTML():""}</div>
   <div class="kpis" ${S.isOwner?"hidden":""}><div class="kpi"><span>आज की खरीद (माल)</span><b>${rs(buyTot)}</b></div><div class="kpi red"><span>खर्चा</span><b>${rs(c.khAll)}</b></div>
   ${S.isOwner?`<div class="kpi ${shortTot>0?"red":""}"><span>माल में कमी (बिक्री रेट)</span><b>${rs(shortTot)}</b></div><div class="kpi"><span>गल्ला</span><b style="font-size:16px;padding-top:6px">${diffPill(c.diff)}</b></div>`:""}</div>
 
@@ -2426,6 +2426,7 @@ function renderDay(){
 
   <div data-ds="maal">${pstockHTML()}</div>
   ${window.SF?SF.dayStockHTML():""}`;if(window.SF&&SF.dsegApply)SF.dsegApply();if(S.isOwner&&window.SR&&SR.miniInit)setTimeout(SR.miniInit,60);
+  if(S.isOwner&&window.SG&&SG.liveDraw)setTimeout(SG.liveDraw,40);/* 💹 06-12: गल्ला लाइव चार्ट */
 }
 let kMode="cash";
 async function saveStock(){

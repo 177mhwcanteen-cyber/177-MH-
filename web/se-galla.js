@@ -360,3 +360,97 @@ if(window.GTK){const cnt=L=>L.filter(g=>!g.void&&/^(open|count|close)$/.test(g.k
     counts:d=>d===S.billsDate?cnt(S.galla||[]):(old[d]||[]),
     countsAsync:async d=>{if(d===S.billsDate)return cnt(S.galla||[]);if(old[d])return old[d];if(S.demo||!S.db)return [];
       try{const q=await S.db.collection("days/"+d+"/galla").get();old[d]=cnt(q.docs.map(x=>x.data()))}catch(e){old[d]=[]}return old[d]}})}
+
+/* ======================================================================================================
+   💹 06-12-2026 (विक्रम जी): "गल्ला लाइव" — दिन के हिसाब में सबसे ऊपर (सिर्फ़ मालिक)
+   • चार्ट (Apache ECharts, GTK.ec से): समय-रेखा पर "होना चाहिए" की सीढ़ी-लाइन (नकद बिक्री से ऊपर, पैसा देने/खर्च से नीचे),
+     💵 गिनती के डॉट (हरा = ठीक, लाल = कम, नीला = ज़्यादा), 📤 पैसा ले गए/दिए के लाल डॉट (उसी समय, रकम + किसको),
+     🔁 खरीद का हिसाब मिला (हरा), 🛒 गल्ले से खर्च/खरीद (नारंगी)। डॉट दबाओ = पूरा ब्योरा।
+   • ऊपर 4 आँकड़े: अभी होना चाहिए · आख़िरी गिनती (फ़र्क) · आज नकद बिक्री · आज दिया/निकाला।
+   • अपने-आप जाँच: आख़िरी गिनती कम/ज़्यादा थी तो लाल/नीली पट्टी; गिनती के बाद कितनी नकद बिक्री/कितना दिया → "अब गिनें तो ₹X मिलना चाहिए"।
+   • ठीक नीचे "📤 आज किसने पैसा लिया" — हर पंक्ति दबाओ = चार्ट पर वही डॉट चमके।
+   जाँच: tests/glive.py
+   ====================================================================================================== */
+(function(){
+"use strict";
+if(!window.SG)return;
+const n=v=>{const x=parseFloat(String(v==null?"":v).replace(/[^\d.\-]/g,""));return isFinite(x)?x:0};
+const R=v=>Math.round(v);
+const esc2=s=>typeof esc==="function"?esc(s):String(s==null?"":s);
+const tm=ts=>typeof ftime==="function"?ftime(ts):new Date(ts).toTimeString().slice(0,5);
+const ru=v=>typeof rs==="function"?rs(v):"₹"+R(v);
+/* पूरे दिन का डेटा — चार्ट और आँकड़े दोनों यहीं से (टेस्ट भी इसी को जाँचता है) */
+SG.liveData=function(now){now=now||Date.now();const st=SG.state(),isT=S.billsDate===today();
+  const t0=st.open?st.open.ts:0,tEnd=st.close?st.close.ts:(isT?now:Math.max(t0,...(S.dayBills||[]).map(b=>b.settleTs||b.ts||0)));
+  const cashB=(S.dayBills||[]).filter(b=>!b.cancelled&&b.mode!=="inst"&&n(b.pay&&b.pay.cash)>0).map(b=>b.settleTs||b.ts).filter(t=>t>t0);
+  const ev=[...cashB,...st.L.map(g=>g.ts),...(S.kharch||[]).filter(k=>k.mode!=="upi").map(k=>k.ts),...(S.ledger||[]).filter(l=>l.date===S.billsDate&&l.type==="jama").map(l=>l.ts)]
+    .filter(t=>t&&t>=t0&&t<=tEnd);
+  const T=[...new Set([t0||Math.min(...ev,tEnd),...ev,tEnd])].filter(Boolean).sort((a,b)=>a-b);
+  const line=T.map(t=>[t,R(SG.expAt(t).exp)]);
+  const counts=st.L.filter(g=>g.kind==="count"||g.kind==="close"||g.kind==="open").map(g=>{const e=g.kind==="open"?n(g.total):R(SG.expAt(g.ts).exp);
+    return {ts:g.ts,amt:n(g.total),exp:e,diff:g.kind==="open"?0:R(n(g.total)-e),by:g.byName||"",kind:g.kind}});
+  const outs=st.outs.map(g=>({id:g.id,ts:g.ts,amt:n(g.total),to:g.to||"",person:g.person||"",by:g.byName||"",note:g.note||"",ok:!!g.ok,adv:!!g.adv,y:R(SG.expAt(g.ts).exp)}));
+  const backs=st.L.filter(g=>g.kind==="back").map(g=>({ts:g.ts,amt:n(g.total),person:g.person||"",y:R(SG.expAt(g.ts).exp)}));
+  const spends=[...(S.kharch||[]).filter(k=>k.mode!=="upi"&&k.ts>t0&&k.ts<=tEnd).map(k=>({ts:k.ts,amt:n(k.amt),what:k.what||"खर्चा"})),
+    ...(window.SF&&SF.livePurch?SF.livePurch():[]).filter(p=>p.pay==="galla"&&p.ts>t0&&p.ts<=tEnd).map(p=>({ts:p.ts,amt:n(p.paid),what:"🛒 "+(p.vendor||p.party||"खरीद")}))].map(x=>({...x,y:R(SG.expAt(x.ts).exp)}));
+  const nowE=SG.expAt(tEnd),last=counts.filter(c=>c.kind!=="open").slice(-1)[0]||null;
+  let since=null;if(last&&!st.close){const a=SG.expAt(last.ts);since={cash:R(nowE.cash-a.cash+nowE.jama-a.jama),out:R(nowE.out-a.out+nowE.kh-a.kh+nowE.pu-a.pu),
+    should:R(last.amt+(nowE.exp-a.exp))}}
+  return {isT,open:!!st.open,closed:!!st.close,t0,tEnd,line,counts,outs,backs,spends,now:nowE,last,since,outTot:R(outs.reduce((a,o)=>a+o.amt,0))}};
+SG.liveHTML=function(){if(!S.isOwner)return "";let D;try{D=SG.liveData()}catch(e){return ""}
+  if(!D.open&&!D.counts.length&&!D.outs.length&&!(D.now.cash>0))return "";
+  const L=D.last,df=L?L.diff:null;
+  const alarm=L&&Math.abs(df)>5?`<div class="glv-al ${df<0?"r":"b"}">${df<0?"🚨":"ℹ️"} ${tm(L.ts)} की गिनती में <b>${ru(Math.abs(df))} ${df<0?"कम":"ज़्यादा"}</b> था — होना चाहिए ${ru(L.exp)}, गिना ${ru(L.amt)}${L.by?" ("+esc2(L.by)+")":""}</div>`
+    :L?`<div class="glv-al g">✅ ${tm(L.ts)} की गिनती ठीक थी (${ru(L.amt)})</div>`:D.open?`<div class="glv-al o">⏳ आज अभी तक गिनती नहीं हुई</div>`:"";
+  const sn=D.since&&(D.since.cash||D.since.out)?`<div class="glv-sn">आख़िरी गिनती के बाद: <b>+${ru(D.since.cash)}</b> नकद आया${D.since.out?` · <b>−${ru(D.since.out)}</b> दिया/खर्च`:""} → अब गिनें तो <b>${ru(D.since.should)}</b> मिलना चाहिए${L&&Math.abs(df)>5?` <small>(पिछली ${ru(Math.abs(df))} ${df<0?"कमी":"बढ़त"} अलग — कुल हिसाब से ${ru(D.now.exp)})</small>`:""}</div>`:"";
+  const rows=D.outs.slice().reverse().map(o=>`<button type="button" class="glv-o" data-glvo="${o.ts}"><i>📤</i><span><b>${ru(o.amt)} · ${esc2(o.to||"दिए")}${o.person?" · "+esc2(o.person):""}</b><small>${tm(o.ts)}${o.by?" · "+esc2(o.by):""}${o.note?" · "+esc2(o.note):""}</small></span>${o.ok?'<em class="g">✓ क्लियर</em>':o.adv?'<em class="o">🛒 हिसाब बाकी</em>':'<em class="o">बाकी</em>'}</button>`).join("");
+  return `<section class="glv card2" aria-label="गल्ला लाइव"><div class="glv-h"><b>💹 गल्ला लाइव</b><small>${D.isT?(D.closed?"बंद":"अभी "+tm(Date.now())):"इस दिन"}</small></div>
+    <div class="glv-k"><div class="g1"><span>अभी होना चाहिए</span><b>${ru(D.now.exp)}</b></div>
+      <div class="${df==null?"":Math.abs(df)<=5?"g":df<0?"r":"b"}"><span>आख़िरी गिनती${L?" · "+tm(L.ts):""}</span><b>${L?ru(L.amt):"—"}</b>${L&&Math.abs(df)>5?`<small>${df<0?"−":"+"}${ru(Math.abs(df))}</small>`:""}</div>
+      <div><span>नकद बिक्री</span><b>${ru(D.now.cash)}</b></div><div class="${D.outTot?"o":""}"><span>दिया / निकाला</span><b>${ru(D.outTot)}</b>${D.outs.length?`<small>${D.outs.length} बार</small>`:""}</div></div>
+    ${alarm}${sn}<div class="glv-ch" role="img" aria-label="गल्ला — होना चाहिए, गिनती और पैसा ले जाने का समय"></div>
+    <div class="glv-lg"><span><i class="ln"></i>होना चाहिए</span><span><i style="background:#16a34a"></i>गिनती ठीक</span><span><i style="background:#dc2626"></i>गिनती कम</span><span><i class="tri"></i>📤 पैसा दिया</span><span><i style="background:#f59e0b"></i>गल्ले से खर्च/खरीद</span></div>
+    <h4 class="glv-oh">📤 आज किसने पैसा लिया ${D.outs.length?`<small>${D.outs.length} बार · ${ru(D.outTot)}</small>`:""}</h4>
+    ${rows?`<div class="glv-ol">${rows}</div>`:`<p class="note" style="margin:2px 0">आज गल्ले से अभी तक कोई पैसा नहीं दिया गया</p>`}</section>`};
+SG.liveDraw=async function(){const el=document.querySelector(".glv-ch");if(!el||!window.GTK||!GTK.ec)return;let D;try{D=SG.liveData()}catch(e){return}
+  try{await GTK.ec()}catch(e){el.innerHTML='<p class="note" style="margin:6px">चार्ट लोड नहीं हुआ — ऐप अपडेट करें</p>';return}
+  const e=window.echarts;let c=e.getInstanceByDom(el);if(!c){c=e.init(el,null,{renderer:"canvas"});try{new ResizeObserver(()=>c.resize()).observe(el)}catch(x){}}
+  const dot=(x,col,sym,sz)=>({value:[x.ts,x.y!=null?x.y:x.amt],x,itemStyle:{color:col,borderColor:"#fff",borderWidth:2},symbol:sym||"circle",symbolSize:sz||12});
+  const cnt=D.counts.map(k=>({value:[k.ts,k.amt],x:k,symbolSize:k.kind==="open"?10:14,itemStyle:{color:k.kind==="open"?"#64748b":Math.abs(k.diff)<=5?"#16a34a":k.diff<0?"#dc2626":"#2563eb",borderColor:"#fff",borderWidth:2}}));
+  const tip=p=>{const x=p.data&&p.data.x;if(!x)return `${tm(p.value[0])}<br>होना चाहिए <b>${ru(p.value[1])}</b>`;
+    if(p.seriesName==="📤 पैसा दिया")return `<b>📤 ${ru(x.amt)}</b> · ${esc2(x.to||"दिए")}${x.person?" · "+esc2(x.person):""}<br>${tm(x.ts)}${x.by?" · दर्ज: "+esc2(x.by):""}${x.note?"<br>"+esc2(x.note):""}<br>${x.ok?"✓ क्लियर":x.adv?"🛒 खरीद का हिसाब बाकी":"क्लियर बाकी"}`;
+    if(p.seriesName==="💵 गिनती")return x.kind==="open"?`<b>🌅 गल्ला खुला ${ru(x.amt)}</b><br>${tm(x.ts)} · ${esc2(x.by)}`:`<b>💵 गिना ${ru(x.amt)}</b> · ${tm(x.ts)}<br>होना चाहिए ${ru(x.exp)}<br>${Math.abs(x.diff)<=5?"✅ ठीक":`<b style="color:${x.diff<0?"#dc2626":"#2563eb"}">${x.diff<0?"कम":"ज़्यादा"} ${ru(Math.abs(x.diff))}</b>`}${x.by?"<br>"+esc2(x.by):""}`;
+    if(p.seriesName==="🔁 हिसाब मिला")return `<b>🔁 ${esc2(x.person)}</b> ने ${ru(x.amt)} लौटाए<br>${tm(x.ts)}`;
+    return `<b>${esc2(x.what)}</b> ${ru(x.amt)}<br>${tm(x.ts)}`};
+  try{c.setOption({animationDuration:400,textStyle:{fontFamily:'"Mukta","Baloo 2",sans-serif'},grid:{left:44,right:12,top:14,bottom:52},
+    tooltip:{trigger:"item",confine:true,formatter:tip},
+    dataZoom:[{type:"inside",filterMode:"none"},{type:"slider",height:16,bottom:6,filterMode:"none",showDetail:false}],
+    xAxis:{type:"time",min:D.t0||undefined,max:D.tEnd,axisLabel:{fontSize:10,formatter:v=>{const d=new Date(v);return (d.getHours()%12||12)+(d.getMinutes()?":"+String(d.getMinutes()).padStart(2,"0"):"")+(d.getHours()<12?"a":"p")}},splitLine:{show:true,lineStyle:{color:"#f1f5f9"}}},
+    yAxis:{type:"value",scale:true,axisLabel:{fontSize:10,formatter:v=>v>=1000?Math.round(v/100)/10+"k":v},splitLine:{lineStyle:{type:"dashed",color:"#e5e7eb"}}},
+    series:[{name:"होना चाहिए",type:"line",step:"end",data:D.line,symbol:"none",lineStyle:{width:2.5,color:"#1e3a8a"},areaStyle:{color:"rgba(30,58,138,.07)"},tooltip:{trigger:"axis"},z:1},
+      {name:"💵 गिनती",type:"scatter",data:cnt,z:4,label:{show:true,position:"top",fontSize:10,fontWeight:700,formatter:p=>{const x=p.data.x;return x.kind==="open"||Math.abs(x.diff)<=5?"":(x.diff<0?"−":"+")+Math.abs(x.diff)}}},
+      {name:"📤 पैसा दिया",type:"scatter",data:D.outs.map(o=>dot(o,"#dc2626","triangle",16)),symbolRotate:180,z:5,label:{show:true,position:"bottom",fontSize:10,fontWeight:700,color:"#b91c1c",formatter:p=>"−"+R(p.data.x.amt)}},
+      {name:"🔁 हिसाब मिला",type:"scatter",data:D.backs.map(o=>dot(o,"#0f766e","diamond",13)),z:4},
+      {name:"खर्च/खरीद",type:"scatter",data:D.spends.map(o=>dot(o,"#f59e0b","circle",9)),z:3}]},true)}
+  catch(err){console.warn("glv chart",err);el.innerHTML='<p class="note" style="margin:6px">चार्ट नहीं बना — ऊपर के आँकड़े सही हैं</p>';return}
+  SG._lvc=c};
+/* सूची की पंक्ति दबाओ = चार्ट पर वही 📤 डॉट दिखे */
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-glvo]");if(!b||!SG._lvc)return;const ts=+b.dataset.glvo;
+  try{const D=SG.liveData(),i=D.outs.findIndex(o=>o.ts===ts);if(i<0)return;SG._lvc.dispatchAction({type:"showTip",seriesIndex:2,dataIndex:i});SG._lvc.dispatchAction({type:"highlight",seriesIndex:2,dataIndex:i});
+    const ch=document.querySelector(".glv-ch");if(ch&&ch.scrollIntoView)ch.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}});
+const css=document.createElement("style");css.textContent=`
+.glv{border:2px solid var(--line,#e5e7eb)}.glv-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.glv-h b{font-size:17px}.glv-h small{color:var(--muted)}
+.glv-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.glv-k>div{border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:7px 9px;background:var(--card,#fff);min-width:0}
+.glv-k span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glv-k b{font-size:19px;font-weight:800}.glv-k small{margin-left:5px;font-weight:700;font-size:12px}
+.glv-k .g1{background:#1e3a8a;color:#fff;border-color:#1e3a8a}.glv-k .g1 span{color:#dbeafe}.glv-k .g b,.glv-k .g small{color:#15803d}.glv-k .r b,.glv-k .r small{color:#dc2626}.glv-k .b small{color:#2563eb}.glv-k .o b{color:#c2410c}
+.glv-al{margin:8px 0 0;padding:8px 10px;border-radius:12px;font-size:13.5px;line-height:1.4}.glv-al.r{background:#fee2e2;color:#7f1d1d}.glv-al.b{background:#dbeafe;color:#1e3a8a}.glv-al.g{background:#dcfce7;color:#14532d}.glv-al.o{background:#ffedd5;color:#7c2d12}
+.glv-sn{margin:6px 0 0;font-size:13px;color:var(--ink)}.glv-ch{height:230px;margin:6px -4px 0}
+.glv-lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted)}.glv-lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:-1px}
+.glv-lg i.ln{width:14px;height:3px;border-radius:2px;background:#1e3a8a;vertical-align:2px}.glv-lg i.tri{width:0;height:0;border-radius:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid #dc2626}
+.glv-oh{margin:10px 0 4px;font-size:14.5px}.glv-oh small{color:var(--muted);font-weight:600;margin-left:4px}
+.glv-ol{display:grid;gap:5px}.glv-o{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line,#e5e7eb);background:var(--card,#fff);color:var(--ink);border-radius:12px;padding:8px 10px;font:inherit}
+.glv-o i{font-style:normal;font-size:18px}.glv-o span{flex:1;min-width:0}.glv-o b{display:block;font-size:14.5px}.glv-o small{color:var(--muted);font-size:12px}
+.glv-o em{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}.glv-o em.g{background:#dcfce7;color:#15803d}.glv-o em.o{background:#ffedd5;color:#c2410c}
+@media(min-width:700px){.glv-k{grid-template-columns:repeat(4,minmax(0,1fr))}.glv-ch{height:280px}}`;
+document.head.appendChild(css);
+})();
