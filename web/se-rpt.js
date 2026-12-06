@@ -215,6 +215,36 @@ SRP.speedHTML=function(){const D=SRP.bills();if(!D)return bar()+wait;const L=min
     kpis:[{l:"औसत",v:st.avg,fmt:"ms"},{l:"90% बिल इतने में",v:st.p90,fmt:"ms"},{l:"सबसे धीमा",v:st.max,fmt:"ms",tone:st.max>2000?"r":""},{l:"धीमे (0.8 s+)",v:st.slow,fmt:"n",tone:st.slow?"r":""}],
     chart:SRP.bars(B.map(b=>b.l),[{name:"बिल",data:B.map(b=>({value:b.v,itemStyle:{color:b.c}}))}],{fmt:"n",h:180}),
     body:SRP.table("speed",[{k:"no",l:"बिल"},{k:"nm",l:"साथी"},{k:"ms",l:"समय (ms)",num:1,fmt:"n"},{k:"off",l:"",sort:false},{k:"dl",l:"कब",sort:false}],slowest,{title:"सबसे धीमे बिल",sort:"ms"})})};
+/* ---------- 🔮 कल की तैयारी: मौसम (Open-Meteo, मुफ़्त, बिना चाबी — public-apis सूची से) + त्योहार (06-12, विक्रम जी "हाँ") ----------
+   बाड़मेर का कल का अधिकतम/न्यूनतम तापमान और बारिश की संभावना → स्टॉक का सुझाव; अगले 7 दिन के त्योहार → क्या पहले से मँगवाएँ।
+   मौसम दिन में एक बार (फोन में se_wx); नेट न हो तो यह हिस्सा चुपचाप छूटे। ≈ = चाँद/पंचांग वाली तारीख, एक दिन आगे-पीछे हो सकती है। */
+SRP.LOC={lat:25.75,lng:71.39,nm:"बाड़मेर"};
+SRP.FEST=[["2026-12-16","विजय दिवस","यूनिट में कार्यक्रम — मिठाई के डिब्बे, नमकीन, ठंडा पेय"],["2026-12-25","क्रिसमस","केक, चॉकलेट, गिफ़्ट पैक"],["2026-12-31","नया साल (31 दिसंबर रात)","केक, कोल्ड ड्रिंक, चिप्स-नमकीन, डिस्पोज़ल"],
+  ["2027-01-01","नया साल","मिठाई, केक, गिफ़्ट"],["2027-01-13","लोहड़ी","मूँगफली, रेवड़ी, गजक, पॉपकॉर्न"],["2027-01-14","मकर संक्रांति","तिल-गुड़, गजक, पतंग-डोर (हो तो)"],["2027-01-15","सेना दिवस","यूनिट के ऑर्डर — मिठाई के डिब्बे, नमकीन, ठंडा पेय, डिस्पोज़ल"],
+  ["2027-01-26","गणतंत्र दिवस","मिठाई (लड्डू), तिरंगा सामान, यूनिट के ऑर्डर"],["2027-03-10","ईद-उल-फ़ित्र","सेवइयाँ, सूखे मेवे, खजूर",1],["2027-03-21","होलिका दहन","",1],["2027-03-22","होली","गुलाल-रंग, गुझिया, मिठाई, ठंडाई, नमकीन, पिचकारी",1],
+  ["2027-05-17","ईद-उल-अज़हा","सूखे मेवे, सेवइयाँ",1],["2027-08-15","स्वतंत्रता दिवस","लड्डू, तिरंगा सामान, यूनिट के ऑर्डर"],["2027-08-17","रक्षा बंधन","राखी, मिठाई के डिब्बे, चॉकलेट गिफ़्ट पैक, सूखे मेवे",1],
+  ["2027-08-25","जन्माष्टमी","माखन-मिश्री, पंजीरी, फल, व्रत का सामान",1],["2027-09-04","गणेश चतुर्थी","मोदक, लड्डू",1],["2027-09-30","नवरात्रि शुरू","व्रत का सामान — साबूदाना, कुट्टू/सिंघाड़ा आटा, सेंधा नमक, मूँगफली, फल",1],
+  ["2027-10-09","दशहरा","मिठाई, जलेबी-फाफड़ा, नमकीन",1],["2027-10-27","धनतेरस","बर्तन/स्टील, गिफ़्ट, सूखे मेवे",1],["2027-10-29","दीवाली","मिठाई-सूखे मेवे के डिब्बे, दीये-मोमबत्ती, गिफ़्ट पैक, नमकीन, पूजा का सामान",1],
+  ["2027-10-31","भाई दूज","मिठाई के डिब्बे, गिफ़्ट",1],["2027-12-25","क्रिसमस","केक, चॉकलेट, गिफ़्ट पैक"]];
+SRP.festNext=function(base,days){base=base||T();days=days||7;const to=add(base,days);return SRP.FEST.filter(f=>f[0]>base&&f[0]<=to).map(([d,nm,tip,ap])=>({d,nm,tip,ap:!!ap,in:Math.round((new Date(d+"T12:00:00")-new Date(base+"T12:00:00"))/864e5)}))};
+SRP.wx=function(){try{const o=JSON.parse(localStorage.getItem("se_wx")||"null");return o&&o.d===T()?o:null}catch(e){return null}};
+SRP.wxLoad=async function(){if(SRP.wx()||SRP._wxP)return SRP.wx();if(typeof S!=="undefined"&&S.demo)return null;
+  SRP._wxP=1;try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${SRP.LOC.lat}&longitude=${SRP.LOC.lng}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=3`;
+    const r=await Promise.race([fetch(u),new Promise((_,j)=>setTimeout(()=>j(0),8000))]);const j=await r.json(),D=j&&j.daily;if(!D||!D.time)throw 0;
+    const i=D.time.indexOf(add(T(),1));if(i<0)throw 0;const o={d:T(),day:D.time[i],max:Math.round(D.temperature_2m_max[i]),min:Math.round(D.temperature_2m_min[i]),rain:Math.round(n((D.precipitation_probability_max||[])[i]))};
+    localStorage.setItem("se_wx",JSON.stringify(o));rer();return o}catch(e){return null}finally{SRP._wxP=0}};
+SRP.wxTips=function(w){if(!w)return [];const L=[];
+  if(w.max>=40)L.push("🥵 बहुत गर्मी — ठंडा पेय, पानी की बोतल, छाछ-लस्सी, आइसक्रीम, ग्लूकोज़/ORS ज़्यादा रखें; फ्रिज भरे रखें");
+  else if(w.max>=34)L.push("☀️ गर्मी — ठंडा पेय, पानी, छाछ, आइसक्रीम थोड़ा ज़्यादा");
+  if(w.min<=8)L.push("🥶 ठंड — चाय-कॉफ़ी, दूध, गरम नाश्ता, सूप, ड्राई फ्रूट ज़्यादा; आइसक्रीम कम");
+  else if(w.min<=14)L.push("🧥 सुबह-रात ठंडी — चाय-कॉफ़ी और गरम नाश्ता का माल तैयार");
+  if(w.rain>=50)L.push("🌧️ बारिश की "+w.rain+"% संभावना — पकौड़े/चाय ज़्यादा, ग्राहक कम आ सकते हैं, दूध-ब्रेड ज़्यादा न मँगवाएँ");
+  if(!L.length)L.push("🌤️ मौसम सामान्य — रोज़ जैसी खरीद");return L};
+SRP.prepLines=function(){const w=SRP.wx(),F=SRP.festNext(),L=[];
+  if(w)L.push(`🌡️ कल ${SRP.LOC.nm}: ${w.max}° / ${w.min}°${w.rain?` · बारिश ${w.rain}%`:""}`,...SRP.wxTips(w));
+  F.forEach(f=>L.push(`🎉 ${f.in===1?"कल":f.in+" दिन बाद"} ${f.nm}${f.ap?" (≈)":""} (${fd(f.d)})${f.tip?" — पहले से: "+f.tip:""}`));return L};
+SRP.prepHTML=function(){SRP.wxLoad();const L=SRP.prepLines();if(!L.length)return "";
+  return `<div class="srp-prep"><b>🔮 कल की तैयारी</b>${L.map(x=>`<div>${E(x)}</div>`).join("")}<small>मौसम: Open-Meteo · ≈ = चाँद/पंचांग की तारीख, एक दिन आगे-पीछे</small></div>`};
 /* ---------- R11: रात का एक पन्ना ---------- */
 SRP.night=function(){const d=T(),bills=(S.billsDate===d?S.dayBills:[])||[],a=SRP.stats(bills);const cc=typeof cashCalc==="function"?cashCalc(d):{};
   const rates=window.SBB?SBB.rates(1).filter(r=>T(new Date(r.ts))===d):[];
@@ -222,11 +252,11 @@ SRP.night=function(){const d=T(),bills=(S.billsDate===d?S.dayBills:[])||[],a=SRP
   return {d,a,cc,rates,low,kh:n(cc.khAll),net:a.pf!=null?R2(a.pf-n(cc.khAll)):null}};
 SRP.nightText=function(){const x=SRP.night();return `*177 वेट कैंटीन · रात का सार · ${fd(x.d)}*\n━━━━━━━━━━━━\n🧾 बिक्री: ${RS(x.a.total)} (${x.a.n} बिल, औसत ${RS(x.a.avg)})\n💵 नकद ${RS(x.a.cash)} · UPI ${RS(x.a.upi)} · उधार ${RS(x.a.ud)}\n`+
   (x.a.pf!=null?`💰 मुनाफ़ा (अनुमान): ${RS(x.a.pf)} · खर्चा ${RS(x.kh)} · बचा ${RS(x.net)}\n`:"")+`🪙 गल्ला: ${x.cc.diff==null?"गिना नहीं":Math.abs(x.cc.diff)<=5?"पूरा मिला ✅":"फ़र्क "+RS(x.cc.diff)}\n✏️ भाव बदले: ${x.rates.length}${x.rates.filter(r=>r.bad).length?" (⚠ "+x.rates.filter(r=>r.bad).length+" गड़बड़)":""}\n`+
-  `🚫 रद्द बिल: ${x.a.canc}\n📦 कम स्टॉक: ${x.low.length?x.low.map(i=>i.short||i.name).slice(0,8).join(", "):"कोई नहीं"}`};
+  `🚫 रद्द बिल: ${x.a.canc}\n📦 कम स्टॉक: ${x.low.length?x.low.map(i=>i.short||i.name).slice(0,8).join(", "):"कोई नहीं"}`+(SRP.prepLines().length?"\n━━━━━━━━━━━━\n*🔮 कल की तैयारी*\n"+SRP.prepLines().join("\n"):"")};
 SRP.nightA4=function(){return `<div style="font:12pt sans-serif;white-space:pre-wrap;line-height:1.55">${E(SRP.nightText()).replace(/\*/g,"")}</div>`};
-SRP.nightHTML=function(){const x=SRP.night();return SRP.card({id:"night",ic:"🌙",title:"रात का एक पन्ना · "+fd(x.d),mean:"दिन खत्म होते ही (रात 10 बजे) यही एक पन्ना देखें या WhatsApp/A4 पर भेजें — बिक्री, मुनाफ़ा, गल्ला, भाव बदले, कम स्टॉक सब एक साथ।",
+SRP.nightHTML=function(){const x=SRP.night();return SRP.card({id:"night",ic:"🌙",title:"रात का एक पन्ना · "+fd(x.d),mean:"दिन खत्म होते ही (रात 10 बजे) यही एक पन्ना देखें या WhatsApp/A4 पर भेजें — बिक्री, मुनाफ़ा, गल्ला, भाव बदले, कम स्टॉक + 🔮 कल का मौसम और आने वाले त्योहार की तैयारी।",
   kpis:[{l:"बिक्री",v:x.a.total,sub:x.a.n+" बिल"},...(x.a.pf!=null?[{l:"मुनाफ़ा − खर्चा",v:x.net,tone:x.net>=0?"g":"r"}]:[]),{l:"गल्ला फ़र्क",v:x.cc.diff==null?0:x.cc.diff,sub:x.cc.diff==null?"गिना नहीं":"",tone:x.cc.diff&&Math.abs(x.cc.diff)>5?"r":""},{l:"भाव बदले",v:x.rates.length,fmt:"n",tone:x.rates.some(r=>r.bad)?"r":""}],
-  body:`<pre class="srp-pre">${E(SRP.nightText()).replace(/\*/g,"")}</pre><div class="srp-btns"><button type="button" class="big" data-srpnight>💬 WhatsApp पर भेजें</button><button type="button" class="big ghost" data-srpnighta4>🖨️ A4 / PDF</button></div>`})};
+  body:`${SRP.prepHTML()}<pre class="srp-pre">${E(SRP.nightText()).replace(/\*/g,"")}</pre><div class="srp-btns"><button type="button" class="big" data-srpnight>💬 WhatsApp पर भेजें</button><button type="button" class="big ghost" data-srpnighta4>🖨️ A4 / PDF</button></div>`})};
 /* ---------- 06-12 दोपहर (विक्रम जी: "कर दो"): पूरा हिसाब + गल्ला तारीख से–तक, रैक-सटीकता, रात 10 बजे अपने-आप ----------
    हर पुराने दिन का गल्ला (days/<d>/galla) + खर्चा (days/<d>/kharch) + रैक जाँच (days/<d>/meta/rkchk) एक बार पढ़कर फोन में याद (आज का 2 मिनट)। */
 SRP.D={};
@@ -302,7 +332,7 @@ SRP.nightAuto=function(force){try{if(typeof S==="undefined"||!S.isOwner||S.demo&
     ${SRP.nightHTML()}</div></div>`}
   else{try{toast("🌙 "+txt+" — रिपोर्ट → रात का एक पन्ना")}catch(e){}}
   return true}catch(e){return false}};
-setInterval(()=>SRP.nightAuto(),60000);setTimeout(()=>SRP.nightAuto(),8000);
+setInterval(()=>{try{if(typeof S!=="undefined"&&S.isOwner&&new Date().getHours()>=21)SRP.wxLoad()}catch(e){}SRP.nightAuto()},60000);setTimeout(()=>SRP.nightAuto(),8000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>SRP.nightAuto(),1500)});
 /* ---------- D0: ⚠ ज़रूरी पट्टी ---------- */
 SRP.alerts=function(ctx){ctx=ctx||{};const A=[];const cr=(S.cancelReqs||[]).length;if(cr)A.push(["cancel","🚫",cr+" रद्द अर्ज़ी",""]);
@@ -350,6 +380,7 @@ const css=document.createElement("style");css.textContent=`
 .srp-al{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;padding:8px 10px;border-radius:14px;background:#fef2f2;border:1.5px solid #fca5a5}
 .srp-al b{color:#b91c1c;font-size:13.5px}.srp-al button,.srp-al span{border:0;border-radius:99px;padding:5px 10px;font:700 12.5px inherit;background:#fff;color:#991b1b;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .srp-ok{margin:0 0 10px;padding:7px 10px;border-radius:12px;background:#f0fdf4;color:#15803d;font-weight:700;font-size:13px}
+.srp-prep{display:grid;gap:4px;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#0ea5e9 9%,var(--surface,#fff));border:1px solid color-mix(in srgb,#0ea5e9 25%,transparent);font-size:13.5px;line-height:1.45}.srp-prep b{font-size:14.5px}.srp-prep small{color:var(--muted);font-size:11px}
 .srp-pre{white-space:pre-wrap;font:600 13.5px/1.55 inherit;background:var(--chip-bg,#f8fafc);border-radius:12px;padding:10px;margin:0 0 8px}.srp-btns{display:grid;gap:6px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .srp-al{background:#3b1111;border-color:#7f1d1d}:root:not([data-theme="light"]) .srp-al b{color:#fecaca}:root:not([data-theme="light"]) .srp-ok{background:#052e16;color:#86efac}}
 html[data-theme="dark"] .srp-al{background:#3b1111;border-color:#7f1d1d}html[data-theme="dark"] .srp-al b{color:#fecaca}html[data-theme="dark"] .srp-ok{background:#052e16;color:#86efac}

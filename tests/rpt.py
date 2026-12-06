@@ -99,6 +99,14 @@ async def main():
         assert q["galla"][0] and q["galla"][1]==[500,300,50,750,700,-50], q
         assert q["rk"]==[["7",50],["11",75]] and q["rkCh"]==1, q
         assert q["n1"] and q["ns"], q
+        # 🔮 कल की तैयारी: मौसम (फोन की याद से — टेस्ट में नेट बंद) + त्योहार
+        w=await pg.evaluate("""async()=>{const d=today(),t=(()=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+1);return today(x)})();
+          localStorage.setItem('se_wx',JSON.stringify({d,day:t,max:41,min:24,rain:60}));const o={};o.f=SRP.festNext('2026-12-12').map(f=>[f.nm,f.in]);
+          o.tips=SRP.wxTips({max:20,min:6,rain:0});o.txt=SRP.nightText();S.repSel='night';renderReport();await new Promise(r=>setTimeout(r,150));
+          o.box=(document.querySelector('#p-report .srp-prep')||{}).innerText||'';S.repSel='';renderReport();localStorage.removeItem('se_wx');return o}""")
+        print(w)
+        assert w["f"]==[["विजय दिवस",4]] and "ठंड" in w["tips"][0], w
+        assert "कल की तैयारी" in w["txt"] and "बहुत गर्मी" in w["txt"] and "बारिश" in w["txt"] and "41°" in w["box"], w
         # चार्ट असल में बने (ECharts) + 360px पर बग़ल में खिसकन नहीं, दोनों थीम
         for th in ("light","dark"):
           await pg.set_viewport_size({"width":360,"height":780})
