@@ -1,0 +1,141 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261206-01",
+ "date": "2026-12-06",
+ "by": "विक्रम जी",
+ "note": "इंडिया गेट चावल 06-12 (विक्रम जी, 3600; मैनेजर की पर्ची 'आया | 15% | देना'): 11 चावल का खरीद भाव (cost खाली था) + बिक्री भाव पर्ची वाला — रोज़ाना 5kg 460→545, मिनी मोगरा 5kg 261→345, मिनी मोगरा-II 5kg 214→275, मोगरा 5kg 370→430, मिनी मोगरा 10kg 590→680, दुबार 5kg 750→700, दुबार 1kg 140→145, सोना मसूरी 400→430 (पर्ची 490 पर MRP 430 — MRP से ऊपर नहीं)। तिबार 1/5kg, रोज़ाना 1kg पहले से सही। मोगरा 10kg, मिनी मोगरा-II 10kg ऐप में नहीं।",
+ "items": [
+  {
+   "id": "b690225106467",
+   "name": "INDIA GATE SONA MASOORI RICE 5 KG",
+   "short": "INDIA GATE SONA MASOORI ",
+   "cost": 425,
+   "upd": {
+    "sale": {
+     "from": [
+      400
+     ],
+     "to": 430
+    }
+   }
+  },
+  {
+   "id": "b690225106092",
+   "name": "INDIA GATE MOGRA BASMATI RICE 5 KG",
+   "short": "INDIA GATE MOGRA BASMATI",
+   "cost": 375,
+   "upd": {
+    "sale": {
+     "from": [
+      370
+     ],
+     "to": 430
+    }
+   }
+  },
+  {
+   "id": "b690225106771",
+   "name": "INDIA GATE MINI MOGRA BASMATI RICE 5 KG",
+   "short": "INDIA GATE MINI MOGRA BA",
+   "cost": 300,
+   "upd": {
+    "sale": {
+     "from": [
+      261
+     ],
+     "to": 345
+    }
+   }
+  },
+  {
+   "id": "b690225104197",
+   "name": "INDIA GATE MINI MOGRA BASMATI RICE 10 KG",
+   "short": "INDIA GATE MINI MOGRA BA",
+   "cost": 590,
+   "upd": {
+    "sale": {
+     "from": [
+      590
+     ],
+     "to": 680
+    }
+   }
+  },
+  {
+   "id": "b690225106788",
+   "name": "INDIA GATE MINI MOGRA II BASMATI RICE 5 KG",
+   "short": "INDIA GATE MINI MOGRA II",
+   "cost": 235,
+   "upd": {
+    "sale": {
+     "from": [
+      214
+     ],
+     "to": 275
+    }
+   }
+  },
+  {
+   "id": "b690225103138",
+   "name": "INDIA GATE DUBAR BASMATI RICE 5 KG",
+   "short": "INDIA GATE DUBAR BASMATI",
+   "cost": 610,
+   "upd": {
+    "sale": {
+     "from": [
+      750
+     ],
+     "to": 700
+    }
+   }
+  },
+  {
+   "id": "b690225101134",
+   "name": "INDIA GATE DUBAR BASMATI RICE 1 KG",
+   "short": "INDIA GATE DUBAR BASMATI",
+   "cost": 123,
+   "upd": {
+    "sale": {
+     "from": [
+      140
+     ],
+     "to": 145
+    }
+   }
+  },
+  {
+   "id": "b690225101127",
+   "name": "INDIA GATE TIBAR BASMATI RICE 1 KG",
+   "short": "INDIA GATE TIBAR BASMATI",
+   "cost": 128
+  },
+  {
+   "id": "b690225103121",
+   "name": "INDIA GATE TIBAR BASMATI RICE 5 KG",
+   "short": "INDIA GATE TIBAR BASMATI",
+   "cost": 635
+  },
+  {
+   "id": "b690225103626",
+   "name": "INDIA GATE FEAST ROZZANA BASMATI RICE 1 KG",
+   "short": "INDIA GATE FEAST ROZZANA",
+   "cost": 95
+  },
+  {
+   "id": "b690225103633",
+   "name": "INDIA GATE FEAST ROZZANA BASMATI RICE 5 KG",
+   "short": "INDIA GATE FEAST ROZZANA",
+   "cost": 479.5,
+   "upd": {
+    "sale": {
+     "from": [
+      460
+     ],
+     "to": 545
+    }
+   }
+  }
+ ]
+}
