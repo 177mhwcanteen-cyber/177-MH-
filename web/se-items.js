@@ -9,8 +9,10 @@ const dAdd=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);retu
 const qOf=it=>+(S.pstock[it.id]&&S.pstock[it.id].qty)||0;
 
 SQ.calc=async function(days){
-  SQ.busy=true;const to=today(),from=dAdd(to,-(days-1));
-  const B=(await SF.fetchRange(from,to)).filter(b=>!b.cancelled&&b.mode!=="inst");
+  SQ.busy=true;let to=today(),from=dAdd(to,-(days-1));
+  /* 06-12: 📅 साझा तारीख-पट्टी (se-repx.js SRR) — वित्त वर्ष/से–तक */
+  if(window.SRR){[from,to]=SRR.range();days=SRR.days()}
+  const B=window.SRR?await SRR.fetch(from,to):(await SF.fetchRange(from,to)).filter(b=>!b.cancelled&&b.mode!=="inst");
   const M={};const g=(id,name,unit)=>M[id]||(M[id]={id,name,unit,qty:0,sale:0,cost:0,miss:0,days:new Set(),last:""});
   B.forEach(b=>(b.lines||[]).forEach(l=>{if(!l.id||l.id==="xyz")return;const o=g(l.id,l.name,l.unit);const c=SF.lineCost?SF.lineCost(l,b.date):num(l.cost);
     o.qty+=num(l.qty);o.sale+=l.free?0:num(l.amt);if(c>0)o.cost+=num(l.qty)*c;else o.miss+=l.free?0:num(l.amt);o.days.add(b.date);if(b.date>o.last)o.last=b.date}));
@@ -34,7 +36,7 @@ SQ.calc=async function(days){
 };
 const tbl=(head,rows)=>`<div class="tblwrap"><table class="rrt"><thead><tr>${head.map((h,i)=>`<th${i?' class="r"':""}>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 const td=v=>`<td class="r">${v}</td>`;
-SQ.html=function(){if(!S.isOwner)return "";const R=SQ.res&&SQ.res.days===SQ.days?SQ.res:null;
+SQ.html=function(){if(!S.isOwner)return "";const R=SQ.res&&(window.SRR?SQ.res.from+"|"+SQ.res.to===SRR.range().join("|"):SQ.res.days===SQ.days)?SQ.res:null;
   if(SQ.open&&!R&&!SQ.busy)SQ.calc(SQ.days).then(()=>{if(S.tab==="report"&&typeof renderReport==="function")renderReport()}).catch(()=>{SQ.busy=false});
   let body="";
   if(SQ.open&&!R)body='<p class="note">⏳ बिल गिने जा रहे हैं…</p>';
@@ -53,7 +55,7 @@ SQ.html=function(){if(!S.isOwner)return "";const R=SQ.res&&SQ.res.days===SQ.days
     ${low.length?`<h4 class="sq-h">⚠ बहुत कम मुनाफ़ा (10% से कम)</h4>${tbl(["सामान","खरीद","बिक्री भाव","%"],low.map(r=>`<tr><td>${esc(r.name)}</td>${td(r.it?rs(SF.costOf(r.it)):"—")}${td(r.it?rs(+r.it.sale||0):"—")}${td(`<b style="color:var(--chili)">${r.pct}%</b>`)}</tr>`))}<p class="note" style="margin:4px 0 0">इनका भाव जाँचें — कहीं खरीद भाव गलत तो नहीं भरा, या बिक्री भाव बढ़ाना है</p>`:""}
     <a class="big ghost" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" rel="noopener" href="${waLink(SQ.text(),String((S.settings||{}).ownerPh||"9509553600").replace(/\D/g,"").slice(-10))}">🟢 यह रिपोर्ट WhatsApp पर</a>`}
   return `<div class="card2 rrc"><div class="rr-h"><h3 style="margin:0">🏆 सामान-वार मुनाफ़ा</h3><button class="lnk" data-sqopen>${SQ.open?"बंद करें":"खोलें ›"}</button></div>
-    ${SQ.open?`<div class="bf-r" style="margin:6px 0">${[7,30,90].map(d=>`<button class="chip" data-sqd="${d}" aria-pressed="${SQ.days===d}">${d} दिन</button>`).join("")}</div>${body}`:'<p class="note" style="margin:4px 0 0">किससे सबसे ज़्यादा कमाई · क्या तेज़ बिकता · क्या 30 दिन से नहीं बिका</p>'}</div>`;
+    ${SQ.open?`${window.SRR?SRR.barHTML():`<div class="bf-r" style="margin:6px 0">${[7,30,90].map(d=>`<button class="chip" data-sqd="${d}" aria-pressed="${SQ.days===d}">${d} दिन</button>`).join("")}</div>`}${body}`:'<p class="note" style="margin:4px 0 0">किससे सबसे ज़्यादा कमाई · क्या तेज़ बिकता · क्या 30 दिन से नहीं बिका</p>'}</div>`;
 };
 SQ.text=function(){const R=SQ.res;if(!R)return "";const top=R.rows.filter(r=>r.pct!=null).sort((a,b)=>b.pf-a.pf).slice(0,5),fast=R.rows.slice().sort((a,b)=>b.perDay-a.perDay).slice(0,5);
   return `🏆 *177 वेट कैंटीन — ${R.days} दिन, सामान-वार*\n${fdate(R.from)} से ${fdate(R.to)}\n────────\nबिक्री ${rs(R.tot.sale)} · मुनाफ़ा ${rs(R.tot.pf)}\n\n💰 सबसे ज़्यादा कमाई:\n`+top.map((r,i)=>`${i+1}. ${r.name} — ${rs(r.pf)} (${r.pct}%)`).join("\n")+
