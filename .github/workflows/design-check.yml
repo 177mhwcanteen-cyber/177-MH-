@@ -44,7 +44,7 @@ jobs:
           prep; (python tests/layout.py /tmp/w out/shots --report out/layout.md --strict > out/layout.log 2>&1; echo "layout exit $?" >> out/summary.txt) || true
           prep; (ONLY= python tests/a11y.py /tmp/w out/a11y > out/a11y.log 2>&1; echo "a11y exit $?" >> out/summary.txt) || true
           prep; (ONLY= python tests/e2e.py /tmp/w out/e2e > out/e2e.log 2>&1; echo "e2e exit $?" >> out/summary.txt) || true
-          tail -3 out/*.log >> out/summary.txt
+          tail -n 3 out/*.log >> out/summary.txt
           python - <<'EOF'
           import glob,os
           from PIL import Image
