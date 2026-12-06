@@ -545,4 +545,123 @@ public class BtPrinterPlugin extends Plugin {
         }
         call.resolve(ringState());
     }
+
+    /* ================= 📱 06-12-2026 फोन की सेहत (विक्रम जी: "सस्ता फोन धीमा — कैश सच में साफ़ हो, Google Files से जोड़ो, रीस्टार्ट बटन") =================
+       सच्चाई: दूसरे ऐप्स का कैश आम ऐप नहीं मिटा सकता (Android 8+), फोन खुद रीस्टार्ट नहीं कर सकता — इसलिए:
+       deviceHealth = RAM/जगह/कैश/बैटरी-बचत · clearCache = अपना कैश सच में (WebView HTTP + cache/ + code_cache/ + बाहरी cache) — localStorage/IndexedDB/लॉगिन/OTA बंडल नहीं छूते
+       openCleaner = Google Files का "साफ़ करें" (न हो तो फोन का Storage) · restartApp = ऐप बंद होकर नया · powerMenu = सुलभता सेवा से पावर-मेन्यू */
+    private static long dirSize(File f) {
+        if (f == null || !f.exists()) return 0;
+        if (f.isFile()) return f.length();
+        long n = 0; File[] L = f.listFiles();
+        if (L != null) for (File x : L) n += dirSize(x);
+        return n;
+    }
+    private static long wipe(File f, boolean self) {
+        if (f == null || !f.exists()) return 0;
+        long n = 0;
+        if (f.isDirectory()) { File[] L = f.listFiles(); if (L != null) for (File x : L) n += wipe(x, true); }
+        else n += f.length();
+        if (self) { try { f.delete(); } catch (Exception ignored) {} }
+        return n;
+    }
+    private long cacheBytes() {
+        Context c = getContext();
+        return dirSize(c.getCacheDir()) + dirSize(c.getCodeCacheDir()) + dirSize(c.getExternalCacheDir());
+    }
+    @PluginMethod
+    public void deviceHealth(PluginCall call) {
+        try {
+            Context c = getContext();
+            JSObject r = new JSObject();
+            android.app.ActivityManager am = (android.app.ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+            android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+            if (am != null) { am.getMemoryInfo(mi); r.put("ramFree", mi.availMem); r.put("ramTotal", mi.totalMem); r.put("ramLow", mi.lowMemory); r.put("lowRamDevice", am.isLowRamDevice()); r.put("memClass", am.getMemoryClass()); }
+            android.os.StatFs st = new android.os.StatFs(android.os.Environment.getDataDirectory().getPath());
+            r.put("diskFree", st.getAvailableBytes()); r.put("diskTotal", st.getTotalBytes());
+            r.put("cache", cacheBytes());
+            File wv = new File(c.getApplicationInfo().dataDir, "app_webview");
+            r.put("webData", dirSize(wv));
+            android.os.PowerManager pm = (android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE);
+            if (pm != null) { r.put("powerSave", pm.isPowerSaveMode()); r.put("battOpt", !pm.isIgnoringBatteryOptimizations(c.getPackageName())); }
+            android.os.BatteryManager bm = (android.os.BatteryManager) c.getSystemService(Context.BATTERY_SERVICE);
+            if (bm != null) { int lv = bm.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY); if (lv > 0 && lv <= 100) r.put("battery", lv); }
+            r.put("cores", Runtime.getRuntime().availableProcessors());
+            r.put("model", Build.MANUFACTURER + " " + Build.MODEL); r.put("sdk", Build.VERSION.SDK_INT);
+            r.put("files", c.getPackageManager().getLaunchIntentForPackage("com.google.android.apps.nbu.files") != null);
+            r.put("a11y", PowerA11yService.inst != null);
+            call.resolve(r);
+        } catch (Exception e) { call.reject("health: " + e.getMessage()); }
+    }
+    @PluginMethod
+    public void clearCache(PluginCall call) {
+        final Context c = getContext();
+        final long before = cacheBytes();
+        getActivity().runOnUiThread(() -> {
+            try { WebView w = getBridge().getWebView(); if (w != null) w.clearCache(true); } catch (Exception ignored) {}
+            new Thread(() -> {
+                long gone = 0;
+                try { gone += wipe(c.getCacheDir(), false); gone += wipe(c.getCodeCacheDir(), false); gone += wipe(c.getExternalCacheDir(), false); } catch (Exception ignored) {}
+                try { Runtime.getRuntime().gc(); } catch (Exception ignored) {}
+                JSObject r = new JSObject(); long after = cacheBytes();
+                r.put("before", before); r.put("after", after); r.put("freed", Math.max(gone, before - after));
+                call.resolve(r);
+            }).start();
+        });
+    }
+    @PluginMethod
+    public void openCleaner(PluginCall call) {
+        Context c = getContext(); String how = "";
+        try {
+            if (Build.VERSION.SDK_INT >= 25) {
+                Intent i = new Intent("android.os.storage.action.MANAGE_STORAGE"); i.setPackage("com.google.android.apps.nbu.files"); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                if (i.resolveActivity(c.getPackageManager()) != null) { c.startActivity(i); how = "files-clean"; }
+            }
+            if (how.isEmpty()) { Intent i = c.getPackageManager().getLaunchIntentForPackage("com.google.android.apps.nbu.files"); if (i != null) { i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); c.startActivity(i); how = "files"; } }
+            if (how.isEmpty() && Build.VERSION.SDK_INT >= 25) { Intent i = new Intent("android.os.storage.action.MANAGE_STORAGE"); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); if (i.resolveActivity(c.getPackageManager()) != null) { c.startActivity(i); how = "manage"; } }
+            if (how.isEmpty()) { Intent i = new Intent(android.provider.Settings.ACTION_INTERNAL_STORAGE_SETTINGS); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); c.startActivity(i); how = "settings"; }
+            if (call.getBoolean("store", false) && how.equals("settings")) {
+                Intent p = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.google.android.apps.nbu.files")); p.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); c.startActivity(p); how = "store";
+            }
+            JSObject r = new JSObject(); r.put("how", how); call.resolve(r);
+        } catch (Exception e) { call.reject("cleaner: " + e.getMessage()); }
+    }
+    @PluginMethod
+    public void openSettings(PluginCall call) {
+        String what = call.getString("what", "app"); Context c = getContext();
+        try {
+            Intent i;
+            switch (what) {
+                case "net": i = Build.VERSION.SDK_INT >= 29 ? new Intent(android.provider.Settings.Panel.ACTION_INTERNET_CONNECTIVITY) : new Intent(android.provider.Settings.ACTION_WIRELESS_SETTINGS); break;
+                case "a11y": i = new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS); break;
+                case "battery": i = new Intent(android.provider.Settings.ACTION_BATTERY_SAVER_SETTINGS); break;
+                default: i = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + c.getPackageName()));
+            }
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); c.startActivity(i); call.resolve();
+        } catch (Exception e) { call.reject("settings: " + e.getMessage()); }
+    }
+    @PluginMethod
+    public void restartApp(PluginCall call) {
+        try {
+            Context c = getContext();
+            Intent i = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
+            if (i == null) { call.reject("no launch intent"); return; }
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            android.app.PendingIntent pi = android.app.PendingIntent.getActivity(c, 7712, i, android.app.PendingIntent.FLAG_CANCEL_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE);
+            android.app.AlarmManager al = (android.app.AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+            if (al != null) al.set(android.app.AlarmManager.RTC, System.currentTimeMillis() + 400, pi);
+            call.resolve();
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                try { getActivity().finishAffinity(); } catch (Exception ignored) {}
+                android.os.Process.killProcess(android.os.Process.myPid());
+            }, 150);
+        } catch (Exception e) { call.reject("restart: " + e.getMessage()); }
+    }
+    @PluginMethod
+    public void powerMenu(PluginCall call) {
+        JSObject r = new JSObject();
+        if (PowerA11yService.powerMenu()) { r.put("ok", true); call.resolve(r); return; }
+        try { Intent i = new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); getContext().startActivity(i); } catch (Exception ignored) {}
+        r.put("ok", false); r.put("need", "a11y"); call.resolve(r);
+    }
 }

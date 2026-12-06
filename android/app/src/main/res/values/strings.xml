@@ -4,4 +4,6 @@
     <string name="title_activity_main">177 वेट कैंटीन</string>
     <string name="package_name">in.mh177.canteen</string>
     <string name="custom_url_scheme">in.mh177.canteen</string>
+    <string name="a11y_power_desc">177 MH ऐप: "फोन रीस्टार्ट" दबाने पर सिर्फ़ फोन का पावर-मेन्यू खोलता है। स्क्रीन का कुछ भी पढ़ता या भेजता नहीं।</string>
+    <string name="a11y_power_label">177 MH — फोन रीस्टार्ट बटन</string>
 </resources>

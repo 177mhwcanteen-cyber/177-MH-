@@ -41,6 +41,12 @@
         <service android:name=".OrderRingService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Shop order alarm: rings like a delivery-rider app when a customer places a home-delivery order" />
         </service>
+        <!-- ⏻ 06-12: फोन रीस्टार्ट = पावर-मेन्यू (सुलभता — सिर्फ़ यही काम) -->
+        <service android:name=".PowerA11yService" android:exported="false" android:label="@string/a11y_power_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/a11y_power" />
+        </service>
         <receiver android:name=".OrderRingService$Boot" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -48,6 +54,12 @@
             </intent-filter>
         </receiver>
     </application>
+
+    <!-- 🧹 06-12: फोन की सफ़ाई — Google Files / फोन का Storage पन्ना खोलने के लिए (Android 11+ में दिखना ज़रूरी) -->
+    <queries>
+        <package android:name="com.google.android.apps.nbu.files" />
+        <intent><action android:name="android.os.storage.action.MANAGE_STORAGE" /></intent>
+    </queries>
 
     <!-- Permissions -->
 
