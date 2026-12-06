@@ -67,7 +67,7 @@ async function one(x,pk,R){
       perPack:+x.perPack||0,...(x.packOf?{packOf:x.packOf}:{}),track:x.track!=null?!!x.track:!x.packOf,min:+x.min||(x.packOf?0:2),
       rack:x.rack||"",secret:x.secret||"",ph:x.ph||"",...(normExp((x.open||{}).exp||x.exp)?{pexp:normExp((x.open||{}).exp||x.exp)}:{}),...(x.mfr?{mfr:x.mfr}:{}),...(+x.ctn>1?{ctn:+x.ctn}:{}),hue:Math.floor(Math.random()*360),active:true,
       order:(S.items||[]).length+1,src:"pack:"+pk,addedTs:ts,addedBy:S.uid||""};
-    if(!d.barcode&&typeof ean13==="function")d.barcode=ean13(("200000"+d.code.padStart(5,"0")).slice(0,11)+"0");
+    if(!d.barcode&&typeof ean13==="function")d.barcode=ean13((SE.OWNPFX.slice(0,6)+d.code.padStart(5,"0")).slice(0,11)+"0");
     await S.db.collection("items").doc(x.id).set(d);/* 19-11: set के बाद onSnapshot पहले ही जोड़ देता है → push से टाइल दो बार दिखती थी */if(!item(x.id))S.items.push({id:x.id,...d});R.add++;x._id=x.id;if(!x.barcode&&!x.packOf)R.lbl++}
   else{
     const p={};for(const k of FILL){const v=x[k];if(v==null||v==="")continue;if(empty(ex[k])&&!empty(v))p[k]=k==="perPack"||PRICE.includes(k)?+v:v}
@@ -103,8 +103,18 @@ SPK.cleanTest=async function(){if(!own()||S.demo||!S.db)return 0;try{if(localSto
       if(/^pack:S-TEST/.test(d.src||""))p.active=false;if(Object.keys(p).length){await cr.update(p);n++}}
     const os=await S.db.collection("openings").where("pack","in",["S-TEST-01","S-TEST-02"]).get();for(const d of os.docs)if(!d.data().done){await d.ref.update({done:true,doneTs:Date.now(),testJunk:true});n++}
     try{localStorage.setItem("spk_tclean","1")}catch(e){}if(n)say("🩹 टेस्ट की "+n+" नकली चीज़ें बंद कर दीं (असली डेटा नहीं छुआ)")}catch(e){}return n};
+/* 🆕 नई शुरुआत (06-12-2026, भैरव — विक्रम जी: "पुराने ऐप के सामान पर भरोसा नहीं"): config.js में freshTs हो तो मालिक के फोन पर एक बार —
+   उस समय से पहले के सारे चालू सामान छिपते हैं (active:false + hiddenBy, मिटते नहीं; पुराने बिल/उधार वैसे ही)। उसके बाद जुड़े सामान (खेप/स्कैन) चालू रहते हैं।
+   settings/main.fresh = {id,n,ts} — एक ही बार। 177 MH की config में freshTs नहीं, इसलिए वहाँ कुछ नहीं होता। */
+SPK.fresh=async function(){const F=+((window.SE_CONFIG||{}).freshTs)||0;if(!F||!own()||S.demo||!S.db)return 0;
+  const id="fresh-"+F,st=(S.settings||{}).fresh;if(st&&st.id===id)return 0;if(!(S.items||[]).length)return 0;
+  const L=(S.items||[]).filter(i=>!i.virtual&&i.active!==false&&!(+(i.addedTs||i.createdTs||0)>=F));let n=0;
+  for(let k=0;k<L.length;k+=25){await Promise.all(L.slice(k,k+25).map(i=>S.db.collection("items").doc(i.id).set({active:false,hiddenBy:id,hidTs:Date.now()},{merge:true})));n+=Math.min(25,L.length-k)}
+  L.forEach(i=>{i.active=false;i.hiddenBy=id});
+  await S.db.doc("settings/main").set({fresh:{id,n,ts:Date.now(),by:typeof biller==="function"?biller():""}},{merge:true});S.settings={...(S.settings||{}),fresh:{id,n}};
+  if(n)say("🆕 नई शुरुआत: पुराने "+n+" सामान छिपाए (मिटे नहीं) — अब सिर्फ़ नए चढ़ाए सामान दिखेंगे");return n};
 SPK.apply=async function(force){
-  if(!own()||SPK._busy)return null;SPK._busy=1;try{await SPK.cleanTest()}catch(e){}const out={packs:0,add:0,fill:0,same:0,cnt:0,co:0,lbl:0,bad:0,inq:0,upd:0};
+  if(!own()||SPK._busy)return null;SPK._busy=1;try{await SPK.cleanTest()}catch(e){}try{await SPK.fresh()}catch(e){}const out={packs:0,add:0,fill:0,same:0,cnt:0,co:0,lbl:0,bad:0,inq:0,upd:0};
   try{
     const r=await fetch(SPK.url("data/items/index.json")+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)return null;
     const idx=await r.json();if(idx&&!SE.orgOk(idx.org)){say(SE.orgErr(idx.org));return null}const list=(idx&&idx.packs)||[];if(!list.length){out.stock=await SPK.autoStock();return out}

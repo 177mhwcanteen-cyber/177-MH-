@@ -142,6 +142,14 @@ async def main():
         s0 = await pg.evaluate("item('g-test-pc').sale")
         n = await pg.evaluate(f"applyUpd({{_upd:{{items:{{'g-test-pc':{{sale:{{from:[-5,{s0}],to:{s0}+3}}}}}}}}}})")
         assert n == 1 and await pg.evaluate("item('g-test-pc').sale") == s0 + 3
+        # 🆕 नई शुरुआत (भैरव): freshTs से पहले के सामान छिपें (मिटें नहीं), बाद वाले चालू; दूसरी बार कुछ नहीं; 177 (freshTs नहीं) में कुछ नहीं
+        f = await pg.evaluate("""async()=>{const o={};o.none=await SPK.fresh();const T=Date.now();const A=S.items.filter(i=>!i.virtual&&i.active!==false);
+          const nw=A[0];nw.addedTs=T+1000;const M=(window.__MOCK__.items||{})[nw.id];if(M)M.addedTs=T+1000;
+          window.SE_CONFIG.freshTs=T;o.n=await SPK.fresh();o.exp=A.length-1;o.nwOn=item(nw.id).active!==false;
+          const old=A[1];o.oldDb=(window.__MOCK__.items||{})[old.id];o.oldDb=o.oldDb?[o.oldDb.active,o.oldDb.hiddenBy]:null;o.again=await SPK.fresh();
+          o.set=((window.__MOCK__.settings||{}).main||{}).fresh;delete window.SE_CONFIG.freshTs;return o}""")
+        print("fresh", {k:v for k,v in f.items() if k!="set"}, f.get("set",{}).get("n"))
+        assert f["none"] == 0 and f["n"] == f["exp"] and f["n"] > 3 and f["nwOn"] and f["oldDb"] == [False, "fresh-" + str(f["set"]["id"]).split("-")[1]] and f["again"] == 0, f
         await br.close()
     assert not errs, errs
     print("✅ खेप टेस्ट पास")

@@ -9,6 +9,8 @@ const SE=window.SE={PFIX:"r2",version:window.SE_BUILD||"dev",isNative:!!N.isNati
 /* 🏢 संस्था-पहरा: हर डेटा (migrate.json, GitHub खेप, खरीद-बही का कोड) पर "org" — दूसरी संस्था का डेटा इस ऐप में कभी नहीं चढ़ता।
    177 MH = "mh177" · भैरव = "bhairav" (हर रिपो की config.js में; scripts/org-guard.mjs build से पहले जाँचता है)। org न लिखा हो तो उसे "mh177" का माना जाता है। */
 SE.org=CFG.org||"mh177";
+/* 🏷️ दुकान का अपना बारकोड (कंपनी बारकोड न हो तो): 177 MH = 2000000+कोड+0 · भैरव = 2900000+कोड+0 — दोनों दुकानों के स्टिकर कभी न टकराएँ (भैरव 18-11 की गलती) */
+SE.OWNPFX=SE.org==="bhairav"?"2900000":"2000000";
 SE.ORGNAME={mh177:"177 वेट कैंटीन",bhairav:"भैरव कैंटीन"};
 SE.orgOk=function(o){o=o||"mh177";return o===SE.org};
 SE.orgErr=o=>"⛔ यह "+(SE.ORGNAME[o||"mh177"]||o)+" का डेटा है — "+(SE.ORGNAME[SE.org]||SE.org)+" के ऐप में नहीं चढ़ेगा";
