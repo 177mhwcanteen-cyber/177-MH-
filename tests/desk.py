@@ -16,11 +16,11 @@ async def main():
             await pg.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={};", content_type="application/javascript"))
             await pg.goto("http://localhost:8799/index.html"); await pg.wait_for_timeout(2000)
             assert await pg.evaluate("SDK.ok&&!SDK.has('bill')")
-            # 🖨️ कार्ड प्रिंटर-शीट में (लेबल टैब → इस फोन के प्रिंटर)
+            # 🖨️ कार्ड प्रिंटर-शीट में (04-12 से prnGo = नीचे की प्रिंटर-शीट, se-slim R.prnSheet — लेबल टैब नहीं)
             await pg.evaluate("prnGo()"); await pg.wait_for_timeout(400)
-            assert await pg.locator("#p-label .sdk-c").count() == 1
-            await pg.click('#p-label [data-sdkpick="bill"][data-w="80"]'); await pg.wait_for_timeout(300)
-            await pg.evaluate("__next('usb')"); await pg.click('#p-label [data-sdkpick="label"][data-t="tspl"]'); await pg.wait_for_timeout(300)
+            assert await pg.locator("#sheet .sdk-c").count() == 1
+            await pg.click('#sheet [data-sdkpick="bill"][data-w="80"]'); await pg.wait_for_timeout(300)
+            await pg.evaluate("__next('usb')"); await pg.click('#sheet [data-sdkpick="label"][data-t="tspl"]'); await pg.wait_for_timeout(300)
             st = await pg.evaluate("[SDK.has('bill'),SDK.has('label'),SE.printer.addr,SE.printer.width,SF.labelPrinter.addr,SE.canDirect('bill')]")
             assert st == [True, True, "web-serial", 576, "web-serial", True], st
             await pg.screenshot(path=f"{SHOTS}/desk-card.png")
@@ -33,7 +33,7 @@ async def main():
             await pg.evaluate("window.__w.length=0"); await pg.evaluate("SDK.test('label')")
             w = await pg.evaluate("window.__w"); assert w and w[0][0] == "usb" and bytes(w[0][2][:4]) == b"SIZE", w[:1]
             # ✕ हटाना → फिर पुराना तरीका
-            await pg.click('#p-label [data-sdkx="bill"]'); await pg.wait_for_timeout(200)
+            await pg.click('#sheet [data-sdkx="bill"]'); await pg.wait_for_timeout(200)
             assert await pg.evaluate("[SDK.has('bill'),SE.canDirect('bill'),SE.printer.addr]") == [False, False, ""]
             # ⌨️ F2 = खोज
             await pg.evaluate("S.tab='bill';showTab()"); await pg.keyboard.press("F2"); assert await pg.evaluate("document.activeElement.id") == "q"

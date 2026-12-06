@@ -506,7 +506,7 @@ SL.ask=function(it){if(!SL.okIt(it)){SL.sxWhy(it);return}
 };
 function bindBill(){const pb=$("#p-bill");if(!pb)return;
   pb.addEventListener("click",e=>{
-    if(e.target.closest("[data-lblmode]")){e.stopPropagation();S.lblMode=!S.lblMode;if(S.lblMode)S.rateMode=false;V.last="";renderBill();
+    if(e.target.closest("[data-lblmode]")){e.stopPropagation();S.lblMode=!S.lblMode;if(S.lblMode)S.rateMode=false;V.last="";renderBill();try{SL.syncBar()}catch(x){}/* 06-12: पट्टी उसी पल दिखे (पहले setTimeout से आती थी — धीमे फोन/CI पर देर, tests/label.py "lblbar" फेल) */
       if(S.lblMode)toast("🏷️ सामान दबाएँ — जितना स्टॉक उतने लेबल नीचे लिस्ट में, −/＋ से बदलें, फिर 🖨️ छापें");return}
     if(e.target.closest("[data-ratemode]")){S.lblMode=false;return}
     if(!S.lblMode)return;
