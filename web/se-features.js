@@ -1706,7 +1706,9 @@ SF.renderBills=function(){
   const sum=k=>r2(live.reduce((a,b)=>a+num(b.pay&&b.pay[k]),0)),saleT=r2(live.filter(b=>b.mode!=="inst").reduce((a,b)=>a+num(b.total),0)),instT=r2(live.filter(b=>b.mode==="inst").reduce((a,b)=>a+num(b.total),0));
   const who=[...new Set(all.map(b=>b.byName).filter(Boolean))];
   const y=dayAdd(today(),-1),mStart=today().slice(0,8)+"01";
-  const qk=[[today(),today(),"आज"],[y,y,"कल"],[dayAdd(today(),-6),today(),"7 दिन"],[mStart,today(),"इस महीने"]];
+  /* 06-12 (विक्रम जी: "हर तारीख पर 7 दिन और वित्त वर्ष"): + 30 दिन · पिछला महीना · वित्त वर्ष (1 अप्रैल से) */
+  const pmEnd=dayAdd(mStart,-1),pmStart=pmEnd.slice(0,8)+"01",fy=(+today().slice(5,7)>=4?+today().slice(0,4):+today().slice(0,4)-1)+"-04-01";
+  const qk=[[today(),today(),"आज"],[y,y,"कल"],[dayAdd(today(),-6),today(),"7 दिन"],[dayAdd(today(),-29),today(),"30 दिन"],[mStart,today(),"इस महीने"],[pmStart,pmEnd,"पिछला महीना"],[fy,today(),"📅 वित्त वर्ष"]];
   el.innerHTML=liveHTML()+`<div class="bfbar">
     <div class="bf-r">${qk.map(([a,b,t])=>`<button class="chip" data-bfq="${a}|${b}" aria-pressed="${from===a&&to===b}">${t}</button>`).join("")}
       <label class="bf-d">से<input type="date" id="bfFrom" value="${from}"></label><label class="bf-d">तक<input type="date" id="bfTo" value="${to}"></label></div>
@@ -1716,6 +1718,7 @@ SF.renderBills=function(){
   ${multi&&SF.rng.loading?'<p class="note">⏳ '+fdate(from)+' से '+fdate(to)+' तक के बिल आ रहे हैं…</p>':""}
   <div class="kpis k4"><div class="kpi"><span>बिल</span><b>${live.length}</b></div><div class="kpi"><span>बिक्री</span><b>${rs(saleT)}</b></div><div class="kpi"><span>नकद</span><b>${rs(sum("cash"))}</b></div><div class="kpi blue"><span>UPI</span><b>${rs(sum("upi"))}</b></div><div class="kpi red"><span>उधार</span><b>${rs(sum("udhar"))}</b></div><div class="kpi"><span>संस्था</span><b>${rs(instT)}</b></div></div>
   ${SF.profitKpiHTML?SF.profitKpiHTML(live):""}
+  ${window.SRP&&SRP.billsSpark?SRP.billsSpark(live,from,to):""}
   <div class="list">${list.length?list.map(b=>`<button class="li${b.cancelled?" bcx":""}" data-bill="${esc(b.no)}" data-bdate="${esc(b.date||"")}"><div class="mid"><b>${b.pending?"📴 ":""}${esc(b.partyName)} ${b.rateChanged||b.disc?'<span class="pill red">ध्यान दें</span>':""}${b.cancelled?' <span class="pill red">रद्द</span>':SF.crOf(b.no)?' <span class="pill red">🚫 रद्द-अर्ज़ी</span>':""}</b><span>${multi?fdate(b.date).slice(0,5)+" ":""}${ftime(b.ts)} · ${esc(b.no)} · ${esc(b.byName)} · ${(b.lines||[]).length} चीज़ें${b.custPhone?" · ☎️ "+esc(b.custPhone):""}</span></div><div class="rt">${rs(b.total)}<small>${b.mode==="inst"?"संस्था":b.payMode==="upi"?"UPI":b.payMode==="cash"?"नकद":b.payMode==="split"?"नकद+उधार":b.settled===false?"⏳ बाकी":"उधार"}</small>${!b.cancelled&&SF.billProfitTag?SF.billProfitTag(b):""}${SF.gpTag&&!multi?SF.gpTag(b):""}</div></button>`).join(""):`<div class="empty"><b>इस फिल्टर में कोई बिल नहीं</b>ऊपर फिल्टर बदलें।</div>`}</div>`;
   const h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--hdrh",h.offsetHeight+"px");
 };

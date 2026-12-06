@@ -211,9 +211,10 @@ const pill=df=>Math.abs(df)<=5?'<span class="pill green">✓ ठीक</span>':d
 /* ---------- 📅 24-11 (विक्रम जी): गल्ले में तारीख का फ़िल्टर — आज · कल · 2 दिन · 7 दिन · कोई तारीख ----------
    "आज" = पहले जैसा पूरा लाइव हिसाब। बाकी = उन दिनों की हर एंट्री days/{d}/galla से (सिर्फ़ पढ़ना), दिन-वार सार + किस्म-वार सूची। */
 SG.rng="t";SG.kf="all";SG._rc=null;
-const RNG=[["t","आज"],["y","कल"],["2","2 दिन"],["7","7 दिन"]];
+const RNG=[["t","आज"],["y","कल"],["2","2 दिन"],["7","7 दिन"],["30","30 दिन"],["fy","📅 वित्त वर्ष"]];
 SG.rDays=function(){const t=S.billsDate||today();if(SG.rng==="y")return [dayAdd(t,-1)];if(/^d:/.test(SG.rng))return [SG.rng.slice(2)];
-  const n=+SG.rng||1,L=[];for(let k=0;k<n;k++)L.push(dayAdd(t,-k));return L};
+  const fyN=()=>{const y=+t.slice(0,4),m=+t.slice(5,7),f=(m>=4?y:y-1)+"-04-01";return Math.round((new Date(t+"T12:00:00")-new Date(f+"T12:00:00"))/864e5)+1};
+  const n=SG.rng==="fy"?fyN():(+SG.rng||1),L=[];for(let k=0;k<n;k++)L.push(dayAdd(t,-k));return L};
 SG.fltHTML=function(){const cd=/^d:/.test(SG.rng)?SG.rng.slice(2):"";
   return `<div class="sg-flt" role="group" aria-label="गल्ले की तारीख">${RNG.map(([k,v])=>`<button type="button" class="chip" data-sgr="${k}" aria-pressed="${SG.rng===k}">${v}</button>`).join("")}<label class="chip sg-dt" aria-pressed="${!!cd}">📅<input type="date" data-sgrd value="${cd}" max="${today()}" aria-label="तारीख चुनें"></label></div>`};
 SG.loadRange=async function(){const ds=SG.rDays(),key=SG.rng+"|"+ds.join(",");if(SG._rc&&SG._rc.key===key&&Date.now()-SG._rc.ts<60000)return SG._rc;

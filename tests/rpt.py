@@ -110,6 +110,15 @@ async def main():
         fp=os.path.join(SHOTS,"bill-data.json");open(fp,"w",encoding="utf-8").write(x["txt"])
         import subprocess;out=subprocess.run([sys.executable,os.path.join(R,"scripts","bill_report.py"),fp],capture_output=True,text=True)
         print(out.stdout[:600]);assert out.returncode==0 and "एक नज़र में" in out.stdout and "साथ में क्या बिकता है" in out.stdout, out.stderr[-800:]
+        # 📅 हर तारीख पर 7 दिन / वित्त वर्ष + चार्ट (रिपोर्ट-घर, आज के बिल, उधार रजिस्टर, गल्ला, चार्ट-घर)
+        z=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.tab='report';S.repSel='';showTab();await W(150);
+          o.home=!!document.querySelector('#p-report .srp-home .srr-bar');document.querySelector('#p-report .srp-home [data-srrp="d7"]').click();for(let i=0;i<40&&!document.querySelector('#p-report .srp-home .srp-ks');i++)await W(100);
+          o.homeK=document.querySelectorAll('#p-report .srp-home .srp-k').length;o.homeSp=document.querySelectorAll('#p-report .srp-home .srp-sp rect').length;document.querySelector('#p-report [data-srrp="today"]').click();await W(150);
+          S.tab='bills';showTab();await W(200);o.bfFy=[...document.querySelectorAll('#p-bills [data-bfq]')].some(b=>b.textContent.includes('वित्त वर्ष'));o.bfSp=!!document.querySelector('#p-bills .srp-sp');
+          S.tab='udhar';showTab();await W(100);if(window.SKT){SKT.seg='reg';SKT.render&&SKT.render()}await W(300);o.ktFy=[...document.querySelectorAll('[data-sktq]')].some(b=>b.textContent.includes('वित्त वर्ष'));
+          S.tab='day';showTab();await W(200);o.sgFy=!!document.querySelector('[data-sgr="fy"]');
+          o.sp=SRP.spark([{n:'a',v:[1,2,3],c:'#f00'}],['1','2','3'],{title:'t'}).includes('<rect');S.tab='report';showTab();return o}""")
+        print(z);assert z["home"] and z["homeK"]>=3 and z["homeSp"]>=1 and z["bfFy"] and z["bfSp"] and z["ktFy"] and z["sgFy"] and z["sp"], z
         # 🔮 कल की तैयारी: मौसम (फोन की याद से — टेस्ट में नेट बंद) + त्योहार
         w=await pg.evaluate("""async()=>{const d=today(),t=(()=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+1);return today(x)})();
           localStorage.setItem('se_wx',JSON.stringify({d,day:t,max:41,min:24,rain:60}));const o={};o.f=SRP.festNext('2026-12-12').map(f=>[f.nm,f.in]);

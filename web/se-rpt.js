@@ -384,6 +384,35 @@ document.addEventListener("click",async e=>{let b;
     try{if(window.SX&&SX.shareBlob){await SX.shareBlob(bl,r.name,"json","application/json","177 MH बिल-डेटा "+fd(r.from)+" से "+fd(r.to)+" — Claude, पूरा विश्लेषण करो");return}}catch(x){}
     const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=r.name+".json";document.body.appendChild(a);a.click();a.remove();toast("⬇️ "+r.name+".json");return}
   if(e.target.closest("[data-srpxc]")){const r=SRP.X.res;if(!r)return;try{await navigator.clipboard.writeText(r.txt);toast("📋 कॉपी हो गया — Claude की चैट में चिपकाएँ")}catch(x){toast("कॉपी नहीं हुआ — 📤 भेजें से फ़ाइल भेजें")}}});
+/* ---------- 📈 हल्का चार्ट (SVG, बिना ECharts — हल्के मोड/सस्ते फोन में भी) — हर तारीख वाली जगह (06-12, विक्रम जी) ----------
+   SRP.spark(series,labels,{h,stack,title}) — series=[{n,v:[…],c}] · आज के बिल टैब (SRP.billsSpark), उधार बिल-रजिस्टर (SRP.udSpark), रिपोर्ट-घर (SRP.homeHTML) */
+SRP.spark=function(series,labels,o){o=o||{};const N=labels.length;if(!N)return "";const H=o.h||84,W=Math.max(N*14,300),pad=16,bw=Math.max(3,Math.min(22,(W-8)/N*0.7));
+  const tot=i=>series.reduce((a,s)=>a+Math.max(0,n(s.v[i])),0),mx=Math.max(1,...labels.map((_,i)=>o.stack?tot(i):Math.max(...series.map(s=>n(s.v[i])))));
+  const x=i=>4+(W-8)*(i+0.5)/N;let bars="";
+  labels.forEach((_,i)=>{let base=H-pad;series.forEach((s,k)=>{const v=Math.max(0,n(s.v[i]));if(!v)return;const h=Math.max(1.5,v/mx*(H-pad-10));
+    const bx=o.stack?x(i)-bw/2:x(i)-bw/2+(k-(series.length-1)/2)*(bw/series.length);const w=o.stack?bw:bw/series.length;
+    bars+=`<rect x="${bx.toFixed(1)}" y="${(base-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(3,w/2).toFixed(1)}" fill="${s.c}"><title>${E(labels[i])}: ${E(s.n)} ${RS(Math.round(v))}</title></rect>`;if(o.stack)base-=h})});
+  const step=Math.ceil(N/8);const lbl=labels.map((l,i)=>i%step===0||i===N-1?`<text x="${x(i).toFixed(1)}" y="${H-3}" text-anchor="middle" font-size="9" fill="currentColor" opacity=".7">${E(l)}</text>`:"").join("");
+  return `<div class="srp-sp">${o.title?`<div class="srp-sph"><b>${E(o.title)}</b><span>${series.map(s=>`<i style="background:${s.c}"></i>${E(s.n)}`).join(" ")}</span></div>`:""}
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" width="100%" height="${H}" role="img" aria-label="${E(o.title||"चार्ट")}"><line x1="0" x2="${W}" y1="${H-pad}" y2="${H-pad}" stroke="currentColor" opacity=".15"/>${bars}${lbl}</svg>
+    <small>सबसे ऊँचा: ${RS(Math.round(mx))}</small></div>`};
+const dl=(f,t)=>{const L=[];for(let d=f;d<=t;d=add(d,1))L.push(d);return L};
+const dlab=d=>+d.slice(8)+"/"+(+d.slice(5,7));
+SRP.billsSpark=function(bills,from,to){const sale=(bills||[]).filter(b=>!b.cancelled&&b.mode!=="inst");if(!sale.length)return "";
+  if(from===to){const H={};sale.forEach(b=>{const h=new Date(b.ts||0).getHours();H[h]=(H[h]||0)+n(b.total)});const hs=Object.keys(H).map(Number),a=Math.min(...hs),z=Math.max(...hs),L=[];for(let h=a;h<=z;h++)L.push(h);
+    return SRP.spark([{n:"बिक्री",v:L.map(h=>H[h]||0),c:"#f97316"}],L.map(h=>h+":00"),{title:"⏰ घंटे-वार बिक्री"})}
+  const D=dl(from,to);if(D.length>400)return "";const M={};sale.forEach(b=>{const k=b.date||to,o=M[k]||(M[k]={c:0,u:0,d:0});const p=b.pay||{};o.c+=n(p.cash);o.u+=n(p.upi);o.d+=n(p.udhar)});
+  if(D.length>62){/* वित्त वर्ष: महीने-वार */const MM={};D.forEach(d=>{const m=d.slice(0,7),o=MM[m]||(MM[m]={c:0,u:0,d:0}),x=M[d];if(x){o.c+=x.c;o.u+=x.u;o.d+=x.d}});const ks=Object.keys(MM);
+    return SRP.spark([{n:"नकद",v:ks.map(k=>MM[k].c),c:"#16a34a"},{n:"UPI",v:ks.map(k=>MM[k].u),c:"#2563eb"},{n:"उधार",v:ks.map(k=>MM[k].d),c:"#dc2626"}],ks.map(k=>k.slice(5)+"/"+k.slice(2,4)),{title:"📅 महीने-वार बिक्री",stack:1,h:96})}
+  return SRP.spark([{n:"नकद",v:D.map(d=>(M[d]||{}).c||0),c:"#16a34a"},{n:"UPI",v:D.map(d=>(M[d]||{}).u||0),c:"#2563eb"},{n:"उधार",v:D.map(d=>(M[d]||{}).d||0),c:"#dc2626"}],D.map(dlab),{title:"📈 दिन-वार बिक्री",stack:1,h:96})};
+SRP.udSpark=function(rows,from,to){const D=dl(from,to);if(D.length<2||D.length>400)return "";const M={};(rows||[]).forEach(r=>{const o=M[r.date]||(M[r.date]={ud:0,inst:0,jama:0});o[r.t]=(o[r.t]||0)+n(r.amt)});
+  const keys=D.length>62?[...new Set(D.map(d=>d.slice(0,7)))]:D,get=(k,t)=>D.length>62?D.filter(d=>d.startsWith(k)).reduce((a,d)=>a+((M[d]||{})[t]||0),0):((M[k]||{})[t]||0);
+  return SRP.spark([{n:"उधार दिया",v:keys.map(k=>get(k,"ud")),c:"#dc2626"},{n:"संस्था",v:keys.map(k=>get(k,"inst")),c:"#7c3aed"},{n:"जमा मिला",v:keys.map(k=>get(k,"jama")),c:"#16a34a"}],keys.map(k=>k.length===7?k.slice(5)+"/"+k.slice(2,4):dlab(k)),{title:"📒 उधार बनाम जमा",h:90})};
+/* रिपोर्ट-घर: चुनी अवधि का छोटा सार + चार्ट (आज चुना हो तो नहीं — "आज एक नज़र में" पहले से) */
+SRP.homeHTML=function(){if(!window.SRR)return "";const [f,t]=SRP.range();const bar0=`<div class="srp-home">${SRR.barHTML()}`;
+  if(f===t&&f===(S.repDate||T()))return bar0+`<p class="note" style="margin:0 0 8px">ऊपर से 7 दिन / वित्त वर्ष चुनें — नीचे की हर तारीख वाली रिपोर्ट उसी अवधि की बनेगी।</p></div>`;
+  const D=SRP.bills();if(!D)return bar0+wait+"</div>";const a=SRP.stats(D.cur),p=SRP.stats(D.prev),V=vs();
+  return bar0+`<div class="srp-ks">${[{l:"बिक्री",v:a.total,prev:p.total,vs:V},{l:"बिल",v:a.n,prev:p.n,fmt:"n",vs:V},...(a.pf!=null?[{l:"मुनाफ़ा",v:a.pf,prev:p.pf,vs:V,tone:"g"}]:[]),{l:"उधार",v:a.ud,prev:p.ud,vs:V,good:"down",tone:"r"}].map(SRP.kpi).join("")}</div>${SRP.billsSpark(mineOnly(D.cur),D.f,D.t)}</div>`};
 /* ---------- D0: ⚠ ज़रूरी पट्टी ---------- */
 SRP.alerts=function(ctx){ctx=ctx||{};const A=[];const cr=(S.cancelReqs||[]).length;if(cr)A.push(["cancel","🚫",cr+" रद्द अर्ज़ी",""]);
   const rb=window.SBB?SBB.rates(7).filter(r=>r.bad).length:0;if(rb)A.push(["rates","✏️",rb+" भाव गड़बड़","rates"]);
@@ -411,7 +440,8 @@ SRP.patch=function(REP,R){try{const rep=(id,f)=>{const r=REP.find(x=>x.id===id);
   const ch=REP.findIndex(r=>r.id==="charts");REP.splice(ch+1,0,R("ff","long","🎟️","फास्ट फूड टोकन घंटे-वार","",SRP.ffHTML),...(own()?[R("pvs","long","🔁","खरीद बनाम बिक्री (महीना-वार)","",SRP.pvsHTML)]:[]));
   }catch(e){try{window.SEW&&SEW.report("SRP.patch "+(e&&e.message))}catch(x){}}};
 const _rr=typeof renderReport==="function"?renderReport:null;
-if(_rr){renderReport=function(){const r=_rr.apply(this,arguments);try{const p=document.getElementById("p-report");if(p&&S.repSel)SRP.mount()}catch(e){}return r}}
+if(_rr){renderReport=function(){const r=_rr.apply(this,arguments);try{const p=document.getElementById("p-report");if(p&&S.repSel)SRP.mount();
+    else if(p&&own()){const h=p.querySelector(".daterow");if(h&&!p.querySelector(".srp-home")){h.insertAdjacentHTML("afterend",SRP.homeHTML())}}}catch(e){}return r}}
 const css=document.createElement("style");css.textContent=`
 .srp-c{background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);border-radius:16px;padding:12px;margin:0 0 12px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
 .srp-c.warn{border-color:#fca5a5;box-shadow:0 0 0 2px rgba(220,38,38,.08)}
@@ -431,6 +461,10 @@ const css=document.createElement("style");css.textContent=`
 .srp-al b{color:#b91c1c;font-size:13.5px}.srp-al button,.srp-al span{border:0;border-radius:99px;padding:5px 10px;font:700 12.5px inherit;background:#fff;color:#991b1b;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .srp-ok{margin:0 0 10px;padding:7px 10px;border-radius:12px;background:#f0fdf4;color:#15803d;font-weight:700;font-size:13px}
 .srp-prep{display:grid;gap:4px;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#0ea5e9 9%,var(--surface,#fff));border:1px solid color-mix(in srgb,#0ea5e9 25%,transparent);font-size:13.5px;line-height:1.45}.srp-prep b{font-size:14.5px}.srp-prep small{color:var(--muted);font-size:11px}
+.srp-sp{margin:4px 0 10px;padding:8px 10px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);color:var(--ink)}.srp-sp svg{display:block}
+.srp-sph{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 4px;font-size:13px}.srp-sph span{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.srp-sph i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:2px}.srp-sp small{font-size:11px;color:var(--muted)}
+.srp-home{margin:0 0 10px}
 .srp-steps{margin:0 0 10px;padding-left:22px;display:grid;gap:4px;font-size:14px;line-height:1.45}
 .srp-pre{white-space:pre-wrap;font:600 13.5px/1.55 inherit;background:var(--chip-bg,#f8fafc);border-radius:12px;padding:10px;margin:0 0 8px}.srp-btns{display:grid;gap:6px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .srp-al{background:#3b1111;border-color:#7f1d1d}:root:not([data-theme="light"]) .srp-al b{color:#fecaca}:root:not([data-theme="light"]) .srp-ok{background:#052e16;color:#86efac}}

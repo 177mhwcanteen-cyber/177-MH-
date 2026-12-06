@@ -54,7 +54,7 @@ SCH.staff=function(bills){const M={};bills.forEach(b=>{const k=b.byName||"—",o
 /* ---------- रिपोर्ट का हिस्सा ---------- */
 SCH.html=function(){setTimeout(SCH.draw,30);
   return `<div class="sch"><div class="sch-t" role="tablist">${TABS.map(([k,e,t])=>`<button type="button" role="tab" class="chip" data-scht="${k}" aria-pressed="${SCH.tab===k}">${e} ${t}</button>`).join("")}</div>
-    <div class="sch-n">${[7,14,30].map(n=>`<button type="button" class="chip" data-schn="${n}" aria-pressed="${SCH.n===n}">${n} दिन</button>`).join("")}</div>
+    <div class="sch-n">${[7,14,30,"fy"].map(n=>`<button type="button" class="chip" data-schn="${n}" aria-pressed="${SCH.n===n||(n==="fy"&&SCH.fy)}">${n==="fy"?"📅 वित्त वर्ष":n+" दिन"}</button>`).join("")}</div>
     <div class="sch-i" id="schInfo"><p class="note">लोड हो रहा है…</p></div><div class="sch-c" id="schCh" role="img" aria-label="चार्ट"></div><div id="schList"></div></div>`};
 SCH.draw=async function(){const box=document.getElementById("schCh");if(!box)return;const info=document.getElementById("schInfo"),list=document.getElementById("schList");
   const tab=SCH.tab,n=SCH.n;let bills=[];try{bills=await SCH.load(n)}catch(e){}
@@ -102,7 +102,7 @@ SCH.draw=async function(){const box=document.getElementById("schCh");if(!box)ret
   catch(err){console.warn("sch",err);box.innerHTML='<p class="note" style="margin:6px">चार्ट नहीं बना — ऊपर का हिसाब सही है</p>'}};
 document.addEventListener("click",e=>{let b;
   if((b=e.target.closest("[data-scht]"))){SCH.tab=b.dataset.scht;document.querySelectorAll("[data-scht]").forEach(x=>x.setAttribute("aria-pressed",x===b));const c=document.getElementById("schCh");if(c){c.style.height="";try{const i=window.echarts&&echarts.getInstanceByDom(c);i&&i.dispose()}catch(x){}}SCH.draw();return}
-  if((b=e.target.closest("[data-schn]"))){SCH.n=+b.dataset.schn;document.querySelectorAll("[data-schn]").forEach(x=>x.setAttribute("aria-pressed",x===b));SCH.draw()}});
+  if((b=e.target.closest("[data-schn]"))){const v=b.dataset.schn;SCH.fy=v==="fy";if(SCH.fy){const t=typeof today==="function"?today():new Date().toISOString().slice(0,10),y=+t.slice(0,4),m=+t.slice(5,7);SCH.n=Math.round((new Date(t+"T12:00:00")-new Date(((m>=4?y:y-1)+"-04-01")+"T12:00:00"))/864e5)+1}else SCH.n=+v;document.querySelectorAll("[data-schn]").forEach(x=>x.setAttribute("aria-pressed",x===b));SCH.draw()}});
 const css=document.createElement("style");css.textContent=`
 .sch-t,.sch-n{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.sch-t .chip{font-weight:700}.sch-n .chip{padding:5px 11px;font-size:13px}
 .sch-x{margin:0 0 6px;font-size:14px;line-height:1.45}.sch-x.o{color:#9a3412;background:#fff7ed;border-radius:10px;padding:6px 9px}

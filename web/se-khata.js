@@ -35,7 +35,8 @@ SKT.html=function(){const [a,b]=SKT.rng(),f=SKT.f,multi=true;
   const L=SKT.rows(),all=SKT.billsIn(a,b);const who=[...new Set(all.map(x=>x.byName).filter(Boolean))];
   const insts=[...new Set(all.filter(x=>x.mode==="inst"&&!x.cancelled).map(x=>x.partyName).filter(Boolean))].slice(0,8);
   const sm=k=>r2(L.filter(r=>r.t===k).reduce((s,r)=>s+r.amt,0)),y=D(T(),-1),m1=T().slice(0,8)+"01";
-  const qk=[[T(),T(),"आज"],[y,y,"कल"],[D(T(),-6),T(),"7 दिन"],[m1,T(),"इस महीने"],[D(T(),-29),T(),"30 दिन"]];
+  const fy=(+T().slice(5,7)>=4?+T().slice(0,4):+T().slice(0,4)-1)+"-04-01";
+  const qk=[[T(),T(),"आज"],[y,y,"कल"],[D(T(),-6),T(),"7 दिन"],[D(T(),-29),T(),"30 दिन"],[m1,T(),"इस महीने"],[fy,T(),"📅 वित्त वर्ष"]];
   let lastD="";const body=L.map(r=>{const hd=r.date!==lastD?(lastD=r.date,`<div class="skt-dh">📅 ${fdate(r.date)} · ${wd(r.date)}</div>`):"";
     return hd+`<button type="button" class="li skt-r ${r.t}" ${r.no?`data-skob="${esc(r.no)}" data-skd="${esc(r.date)}"`:`data-sktparty="${esc(r.pid)}"`}>
       <div class="mid"><b>${esc(r.party||"—")} ${PILL[r.t]}</b><span>${ftime(r.ts)}${r.no?" · बिल "+esc(r.no):r.mode?" · "+(r.mode==="upi"?"UPI":"नकद"):""}${r.by?" · "+esc(r.by):""}${r.n?" · "+r.n+" चीज़ें":""}</span>${r.items&&f.q?`<small class="skt-it">${esc(r.items.slice(0,90))}</small>`:""}</div>
@@ -47,6 +48,7 @@ SKT.html=function(){const [a,b]=SKT.rng(),f=SKT.f,multi=true;
     ${insts.length&&(f.kind==="inst"||f.kind==="all")?`<div class="bf-r">${insts.map(n=>`<button type="button" class="chip skt-pn" data-sktp="${esc(n)}" aria-pressed="${f.q===n}">🏢 ${esc(n)}</button>`).join("")}</div>`:""}
     <div class="bf-r"><input class="inp bf-q" id="sktQ" type="search" value="${esc(f.q)}" placeholder="🔍 पार्टी / संस्था / बिल नं / सामान" autocomplete="off">${who.length>1?`<select class="inp bf-w" id="sktW" aria-label="किसने बिल बनाया"><option value="">👥 सब साथी</option>${who.map(w=>`<option ${w===f.who?"selected":""}>${esc(w)}</option>`).join("")}</select>`:""}</div></div>
   ${loading?`<p class="note">⏳ ${fdate(a)} से ${fdate(b)} तक के बिल आ रहे हैं…</p>`:""}
+  ${window.SRP&&SRP.udSpark&&L.length?SRP.udSpark(L,a,b):""}
   ${S.isOwner?`<div class="kpis k4"><div class="kpi red"><span>📒 उधार दिया</span><b>${rs(sm("ud"))}</b></div><div class="kpi blue"><span>🏢 संस्था को माल</span><b>${rs(sm("inst"))}</b></div><div class="kpi"><span>💰 जमा मिला</span><b>${rs(sm("jama"))}</b></div><div class="kpi"><span>एंट्री</span><b>${L.length}</b></div></div>`:""}
   ${L.length&&S.isOwner?`<button type="button" class="big ghost skt-wa" data-sktwa>📲 यह सूची WhatsApp पर भेजें</button>`:""}
   <div class="list">${body||`<div class="empty"><b>इन तारीखों में कोई उधार/संस्था बिल नहीं</b>ऊपर तारीख या फ़िल्टर बदलें</div>`}</div>
