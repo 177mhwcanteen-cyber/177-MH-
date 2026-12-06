@@ -1,0 +1,55 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261206-03",
+ "date": "2026-12-06",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 06-12 16:22: बीकाजी सोया स्टिक्स छोटा पैकेट (8905950003908) ₹10 का है — 02-12 की खेप में ग़लती से ₹60 चढ़ा था → MRP/बिक्री 60→10, नाम ₹10",
+ "items": [
+  {
+   "id": "b8905950003908",
+   "name": "BIKAJI SOYA STICKS MASALA MUNCH ₹10",
+   "short": "BIKAJI SOYA STICKS ₹10",
+   "brand": "BIKAJI",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8905950003908",
+   "mrp": 10,
+   "sale": 10,
+   "upd": {
+    "mrp": {
+     "from": [
+      60
+     ],
+     "to": 10
+    },
+    "sale": {
+     "from": [
+      60
+     ],
+     "to": 10
+    },
+    "name": {
+     "from": [
+      "BIKAJI SOYA STICKS MASALA MUNCH ₹60"
+     ],
+     "to": "BIKAJI SOYA STICKS MASALA MUNCH ₹10"
+    },
+    "short": {
+     "from": [
+      "BIKAJI SOYA STICKS ₹60"
+     ],
+     "to": "BIKAJI SOYA STICKS ₹10"
+    },
+    "hi": {
+     "from": [
+      "बीकाजी सोया स्टिक्स मसाला मंच ₹60 (छोटा पैकेट)"
+     ],
+     "to": "बीकाजी सोया स्टिक्स मसाला मंच ₹10 (छोटा पैकेट)"
+    }
+   }
+  }
+ ]
+}
