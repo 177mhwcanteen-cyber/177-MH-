@@ -16,16 +16,35 @@ const E=s=>typeof esc==="function"?esc(s):String(s==null?"":s);
 const RS=v=>typeof rs==="function"?rs(v):"₹"+v;
 const n=v=>{const x=parseFloat(v);return isFinite(x)?x:0};
 const own=()=>typeof S!=="undefined"&&!!S.isOwner;
-/* ---------- 1) ऊपर की पट्टी ---------- */
-SBB.bcustHTML=function(){const c=S.cust||{},has=(c.phone||"").length===10||c.name;
-  const pc=window.SPC&&SPC.badCount?SPC.badCount():0;
-  return `<button type="button" class="sbb-b sbb-cu${has?" on":""}" data-sbbcust aria-label="ग्राहक का नाम और मोबाइल">${has?"⭐ "+E((c.name||c.phone).slice(0,8)):"👤"}</button>
-    <button type="button" class="sbb-b" data-spcopen aria-label="भाव जाँच">💲 भाव${pc?` <b>${pc}</b>`:""}</button>
-    <button type="button" class="sbb-b" data-sbbrack aria-label="रैक जाँच">📍 रैक</button>`};
+/* ---------- 1) ऊपर की पट्टी — एक ही लाइन (06-12 दोपहर, योजना भाग A; विक्रम जी: "4 ग्राहक पर पट्टी 3 लाइन — ⛔ ऐसा कभी नहीं")
+   [बिल-चिप्स (बग़ल में खिसके)] [＋] [💲 भाव जाँच] [📍 रैक जाँच] [🥡 डिस्पोज़ल] · 👤 ऊपर से हटा (नाम/मोबाइल बिल बनते समय शीट पर)
+   एक से ज़्यादा बिल या चालू बिल में सामान → 💲/📍 छिपें (चिप्स फैलें); एक खाली बिल बचे → वापस। ---------- */
+SBB.busy=()=>typeof S!=="undefined"&&((S.bt||[]).length>1||(S.cart||[]).length>0);
+SBB.chipLabel=function(t,i){const p=(S.parties||[]).find(x=>x.id===t.partyId);
+  if(t.mode==="udhar")return p?"📒 "+p.name:"📒 खाता चुनें";if(t.mode==="inst")return "🏠 "+(t.inst||"संस्था");
+  const c=t.cust||{};return c.name?String(c.name).slice(0,8):c.phone?String(c.phone).slice(-5):"ग्राहक "+(i+1)};
+SBB.chipsHTML=function(){const many=S.bt.length>1;return S.bt.map((t,i)=>{const cart=i===S.ai?S.cart:(t.cart||[]),tot=cart.reduce((a,l)=>a+n(l.amt),0),cn=cart.length;
+  const ago=cn&&many&&window.SA&&SA.ago?SA.ago(t.ts):"";
+  return `<div class="btab sbb-ch" role="button" tabindex="0" data-bt="${i}" aria-pressed="${i===S.ai}" aria-label="${E(SBB.chipLabel(t,i))} ${RS(tot)}"><span>${E(SBB.chipLabel(t,i))}</span><small><b>${RS(Math.round(tot))}</b><i>${cn?cn+" सामान":"खाली"}${ago?" · "+E(ago):""}</i></small>${many?`<button type="button" class="bx" data-btx="${i}" aria-label="यह बिल बंद करें">✕</button>`:""}</div>`}).join("")};
+SBB.bcustHTML=function(){const pc=window.SPC&&SPC.badCount?SPC.badCount():0,hide=SBB.busy();
+  return `<button type="button" class="sbb-t sbb-new" data-btnew aria-label="नया ग्राहक" title="नया ग्राहक"><span aria-hidden="true">＋</span></button>
+    <button type="button" class="sbb-t${hide?" sbb-off":""}" data-spcopen aria-label="भाव जाँच"${hide?' tabindex="-1" aria-hidden="true"':""}><span aria-hidden="true">💲</span><small>भाव जाँच</small>${pc?`<b>${pc}</b>`:""}</button>
+    <button type="button" class="sbb-t${hide?" sbb-off":""}" data-sbbrack aria-label="रैक जाँच"${hide?' tabindex="-1" aria-hidden="true"':""}><span aria-hidden="true">📍</span><small>रैक जाँच</small></button>`};
 const _old=typeof renderBcust==="function"?renderBcust:null;
-if(_old){renderBcust=function(){const b=document.getElementById("bcust");if(!b)return;
-  if(S.mode!=="walk"||b.contains(document.activeElement)){if(S.mode!=="walk")return _old();return}
+if(_old){renderBcust=function(){const b=document.getElementById("bcust");if(!b||b.contains(document.activeElement)&&b.querySelector("input"))return;
   b.className="bcust sbb";b.innerHTML=SBB.bcustHTML()}}
+SBB.barHTML=function(){return SBB.chipsHTML()};
+SBB.shade=function(){const bt=document.getElementById("bts");if(!bt)return;const w=document.getElementById("btabs");if(!w)return;
+  w.classList.toggle("sbb-l",bt.scrollLeft>4);w.classList.toggle("sbb-r",bt.scrollLeft+bt.clientWidth<bt.scrollWidth-4)};
+const _rbt=typeof renderBillTabs==="function"?renderBillTabs:null;
+if(_rbt){renderBillTabs=function(){const el=document.getElementById("btabs");if(!el)return _rbt();
+  el.hidden=S.tab!=="bill";const sb=document.getElementById("sbar");if(sb)sb.hidden=S.tab!=="bill";if(el.hidden)return;
+  el.classList.remove("few");el.classList.add("sbb-bar");el.classList.toggle("sbb-busy",SBB.busy());
+  renderBcust();const bt=document.getElementById("bts");bt.innerHTML=SBB.barHTML();
+  const dp=document.getElementById("dpBtn");if(dp&&dp.parentElement===el&&el.lastElementChild!==dp)el.appendChild(dp);
+  if(!bt._sbb){bt._sbb=1;bt.addEventListener("scroll",SBB.shade,{passive:true})}
+  const a=bt.querySelector('[aria-pressed="true"]');if(a){const L=a.offsetLeft-bt.offsetLeft,R=L+a.offsetWidth;if(L<bt.scrollLeft)bt.scrollLeft=L-4;else if(R>bt.scrollLeft+bt.clientWidth)bt.scrollLeft=R-bt.clientWidth+4}
+  SBB.shade()}}
 SBB.custPop=function(){const sh=document.getElementById("sheet");if(!sh)return;const c=S.cust||{phone:"",name:""};
   sh.innerHTML=`<div class="qscrim" data-close></div><div class="qpop sbb-pop" style="top:80px" role="dialog" aria-label="ग्राहक">
     <div class="qh"><div class="qn"><b>👤 ग्राहक का नाम / मोबाइल</b><span>ज़रूरी नहीं — ग्राहक कहे तो ही। बिल बनाते समय भी भर सकते हैं।</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
@@ -64,6 +83,7 @@ document.addEventListener("input",e=>{const t=e.target;if(t.id!=="sbbPh2"&&t.id!
   else b.custName=t.value.trim();
   const h=document.querySelector(".sbb-st small");if(h)h.textContent=b.custName||b.custPhone||"VIP ग्राहक";
   clearTimeout(stT);stT=setTimeout(async()=>{if(S.demo||!S.db||!b.no||!b.date)return;try{await S.db.doc("days/"+b.date+"/bills/"+b.no).update({custName:b.custName||"",custPhone:b.custPhone||"",...(b.custName?{partyName:b.custName}:{})})}catch(x){}},800)});
+document.addEventListener("click",e=>{if(e.target.closest("#btabs [data-btnew]")&&typeof S!=="undefined"&&S.bt.length>=SBB.MAXT){e.preventDefault();e.stopPropagation();toast("एक साथ "+SBB.MAXT+" बिल — पहले किसी को पूरा करें")}},true);
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-sbbcust]")){e.preventDefault();SBB.custPop();return}
   if(e.target.closest("[data-sbbrack]")){e.preventDefault();if(window.SRX&&SRX.open)SRX.open(null,{tab:"jch"});else toast("ऐप अपडेट करें");return}
@@ -82,18 +102,61 @@ document.addEventListener("touchstart",e=>{if(typeof S==="undefined"||S.tab!=="b
   const t=e.touches[0];T=noSwipe(e.target)?null:{x:t.clientX,y:t.clientY,ts:Date.now()}},{passive:true});
 document.addEventListener("touchend",e=>{if(!T)return;const t=e.changedTouches[0],dx=t.clientX-T.x,dy=t.clientY-T.y,dt=Date.now()-T.ts;T=null;
   if(Math.abs(dx)>80&&Math.abs(dy)<45&&dt<700)SBB.go(dx<0?1:-1)},{passive:true});
-/* टैब पर "1/3" */
-const _rbt=typeof renderBillTabs==="function"?renderBillTabs:null;
-if(_rbt){renderBillTabs=function(){_rbt();try{const el=document.getElementById("bts");if(el&&S.bt.length>1&&!el.querySelector(".sbb-cnt")){const s=document.createElement("span");s.className="sbb-cnt";s.textContent=(S.ai+1)+"/"+S.bt.length;s.title="← → स्वाइप से बिल बदलें";el.prepend(s)}}catch(e){}}}
+/* ---------- 2ख) ⚡ तेज़ बिल-सेव (योजना भाग B, 06-12) ----------
+   पहला सामान जुड़ते ही चालू टैब का बिल नंबर (और फास्ट फूड हो तो टोकन) पीछे से आरक्षित — t.no/t.noDate, t.tok/t.tokDate।
+   ✕ से टैब बंद हो तो नंबर फोन की "बचे नंबर" सूची (se_spare_no) में — अगला बिल वही लेता है (क्रम में खाली नंबर न बने)।
+   बटन दबाने पर नंबर न आया हो तो 800 ms बाद बिना-नेट वाला (SF.offBillNo); देर से आया नंबर फिर "बचे नंबर" में। */
+SBB.WAIT=800;
+const day=()=>typeof today==="function"?today():"";
+const spare=()=>{try{return JSON.parse(localStorage.getItem("se_spare_no")||"[]").filter(x=>x&&x.date===day())}catch(e){return []}};
+const spareSet=L=>{try{localStorage.setItem("se_spare_no",JSON.stringify(L.slice(-20)))}catch(e){}};
+SBB.spare=spare;
+SBB.putSpare=function(no){if(!no)return;const L=spare();if(!L.some(x=>x.no===no)){L.push({no,date:day()});spareSet(L)}};
+const takeSpare=()=>{const L=spare();const x=L.shift();spareSet(L);return x?x.no:""};
+const live=t=>typeof S!=="undefined"&&(S.bt||[]).includes(t);
+const keepTabs=()=>{try{localStorage.setItem("se_tabs",JSON.stringify(S.bt))}catch(e){}};
+SBB.pre=function(){if(typeof S==="undefined"||S.demo||!window.SF||!SF.reserveBillNo)return null;const t=S.bt[S.ai];if(!t)return null;
+  if(t.no&&t.noDate===day())return Promise.resolve(t.no);if(t._noP&&t._noD===day())return t._noP;
+  const sp=takeSpare();if(sp){t.no=sp;t.noDate=day();keepTabs();return Promise.resolve(sp)}
+  t._noD=day();const p=t._noP=SF.reserveBillNo().then(no=>{delete t._noP;
+    if(live(t)&&!t._used&&!t.no){t.no=no;t.noDate=day();keepTabs()}else SBB.putSpare(no);return no},()=>{delete t._noP;return ""});
+  Object.defineProperty(t,"_noP",{value:p,enumerable:false,writable:true,configurable:true});return p};
+SBB.preTok=function(){if(typeof S==="undefined"||S.demo||!window.SFF||!SFF.reserveTok||S.mode==="inst")return;const t=S.bt[S.ai];if(!t||t.tok&&t.tokDate===day()||t._tokP)return;
+  if(!(S.cart||[]).some(l=>SFF.isKot(l)))return;
+  const p=SFF.reserveTok().then(n=>{if(live(t)&&!t._tused&&!t.tok){t.tok=n;t.tokDate=day();keepTabs()}return n},()=>0).finally(()=>{try{delete t._tokP}catch(e){}});
+  Object.defineProperty(t,"_tokP",{value:p,enumerable:false,writable:true,configurable:true})};
+const wait=ms=>new Promise(r=>setTimeout(()=>r(null),ms));
+SBB.noFast=async function(){const t=S.bt[S.ai];if(t&&t.no&&t.noDate===day()){t._used=1;return t.no}
+  const p=SBB.pre()||SF.reserveBillNo();const no=await Promise.race([p,wait(SBB.WAIT)]);
+  if(t){t._used=1;if(no&&t.no===no)return no}if(no){if(t&&t.no&&t.no!==no)SBB.putSpare(t.no);return no}
+  /* देर: बिना-नेट नंबर; आरक्षण बाद में आए तो "बचे नंबर" में (t._used) */
+  try{if(window.SEW&&SEW.crumb)SEW.crumb("bill","नंबर "+SBB.WAIT+"ms में नहीं — बिना-नेट नंबर")}catch(e){}
+  return SF.offBillNo?SF.offBillNo():SF.reserveBillNo()};
+SBB.tokFast=async function(){const t=S.bt[S.ai];if(t&&t.tok&&t.tokDate===day()){t._tused=1;return t.tok}
+  const p=(t&&t._tokP)||SFF.reserveTok();const n=await Promise.race([p,wait(SBB.WAIT)]);if(t)t._tused=1;if(n)return n;
+  const loc=+((window.LS&&LS.get)?LS.get("se_tok_"+day()):localStorage.getItem("se_tok_"+day()))||0,m=Math.max(loc,(S.dayBills||[]).reduce((a,b)=>Math.max(a,+b.tok||0),0))+1;
+  try{if(window.LS&&LS.set)LS.set("se_tok_"+day(),String(m));else localStorage.setItem("se_tok_"+day(),String(m))}catch(e){}return m};
+/* ✕ से बंद टैब का नंबर — बचे नंबर में */
+document.addEventListener("click",e=>{if(!e.target.closest("#btabs [data-btx]")||typeof S==="undefined")return;
+  const before=S.bt.map(t=>t.no&&t.noDate===day()&&!t._used?t.no:"").filter(Boolean);
+  setTimeout(()=>{const now=new Set(S.bt.map(t=>t.no));before.forEach(no=>{if(!now.has(no))SBB.putSpare(no)})},0)},true);
+const _rac=typeof refreshAfterCart==="function"?refreshAfterCart:null;
+if(_rac){refreshAfterCart=function(){const r=_rac.apply(this,arguments);try{if(S.tab==="bill"&&(S.cart||[]).length){SBB.pre();SBB.preTok()}}catch(e){}return r}}
+/* माप: बटन से शीट तक (bill.saveMs) — फोन में आख़िरी 50 + Sentry पगडंडी */
+SBB.speed=function(b,t0){const ms=Date.now()-t0;try{const L=JSON.parse(localStorage.getItem("se_savems")||"[]");L.push([b.no,ms,Date.now()]);localStorage.setItem("se_savems",JSON.stringify(L.slice(-50)))}catch(e){}
+  try{if(window.SEW&&SEW.crumb)SEW.crumb("bill","बिल "+b.no+" · "+ms+" ms"+(b.pending?" · बिना नेट":""))}catch(e){}return ms};
+SBB.speedStats=function(bills){const L=(bills||[]).filter(b=>b&&+b.saveMs>=0&&b.saveMs!=null&&!b.cancelled).map(b=>+b.saveMs);if(!L.length)return null;
+  const s=L.slice().sort((a,b)=>a-b);return {n:L.length,avg:Math.round(L.reduce((a,x)=>a+x,0)/L.length),max:s[s.length-1],p90:s[Math.min(s.length-1,Math.floor(s.length*.9))],slow:L.filter(x=>x>800).length}};
 /* ---------- 3) रिपोर्ट: भाव बदले ---------- */
 SBB.rates=function(days){const since=Date.now()-(days||7)*864e5;
-  return (S.priceLog||[]).filter(l=>(l.field==="sale"||l.field==="mrp")&&l.ts>=since).map(l=>{const it=typeof item==="function"?item(l.itemId):null;
+  return (S.priceLog||[]).filter(l=>(l.field==="sale"||l.field==="mrp"||l.field==="rack")&&l.ts>=since).map(l=>{const it=typeof item==="function"?item(l.itemId):null;
+    if(l.field==="rack")return {...l,it,rk:1,nw:String(l.new||""),od:String(l.old||""),bad:false};
     const mrp=n(it&&it.mrp),cost=it?(window.SF&&SF.costOf?n(SF.costOf(it)):n(it.cost)):0,nw=n(l.new),od=n(l.old);
     const disc=l.field==="sale"&&mrp>0&&nw>0?Math.round((mrp-nw)/mrp*100):null;
     return {...l,it,mrp,cost,nw,od,disc,ch:od>0?Math.round((nw-od)/od*100):null,bad:l.field==="sale"&&((cost>0&&nw<cost)||(disc!=null&&disc>=20)||(mrp>0&&nw>mrp))}}).sort((a,b)=>(b.bad-a.bad)||(b.ts-a.ts))};
 const rowR=r=>{const ph=r.it&&typeof SE!=="undefined"&&SE.photoSrc?SE.photoSrc(r.it):"";
   return `<div class="sbb-rr${r.bad?" bad":""}"><span class="sbb-ri">${ph?`<img src="${E(ph)}" alt="" loading="lazy">`:E((r.it&&r.it.emoji)||"🛒")}</span>
-  <div class="sbb-rm"><b>${E(typeof SE!=="undefined"&&SE.capNm?SE.capNm(r.name||""):r.name)}</b><small>${r.field==="mrp"?"MRP ":""}<s>${RS(r.od)}</s> → <strong>${RS(r.nw)}</strong>${r.ch!=null?` <i class="${r.ch<0?"dn":"up"}">${r.ch>0?"▲":"▼"}${Math.abs(r.ch)}%</i>`:""}</small>
+  <div class="sbb-rm"><b>${E(typeof SE!=="undefined"&&SE.capNm?SE.capNm(r.name||""):r.name)}</b><small><em class="sbb-fc ${r.field}">${r.field==="mrp"?"MRP":r.field==="rack"?"📍 रैक":"बिक्री"}</em> ${r.rk?`<s>${E(r.od||"—")}</s> → <strong>${E(r.nw)}</strong>`:`<s>${RS(r.od)}</s> → <strong>${RS(r.nw)}</strong>${r.ch!=null?` <i class="${r.ch<0?"dn":"up"}">${r.ch>0?"▲":"▼"}${Math.abs(r.ch)}%</i>`:""}`}</small>
   <small>${r.mrp>0&&r.field==="sale"?`MRP ${RS(r.mrp)} · <u class="${r.disc>=20?"r":""}">${r.disc}% छूट</u> · `:""}${r.cost>0&&r.field==="sale"?`खरीद ${RS(r.cost)}${r.nw<r.cost?" · <u class=\"r\">📉 घाटा</u>":""} · `:""}✏️ ${E(r.byName||"")} · ${typeof fdate==="function"&&typeof today==="function"?fdate(today(new Date(r.ts))):""} ${typeof ftime==="function"?ftime(r.ts):""}</small></div>
   ${r.it?`<button type="button" class="sbb-re" data-sbbre="${E(r.itemId)}" aria-label="भाव बदलें">✏️</button>`:""}</div>`};
 SBB.ratesCardHTML=function(){if(!own())return "";const L=SBB.rates(7);if(!L.length)return "";const bad=L.filter(r=>r.bad).length;
@@ -111,14 +174,36 @@ SBB.clip=function(root){if(!root)return;root.querySelectorAll(".list,.tblwrap,.s
   const rows=el.querySelectorAll("tbody tr,.li,.sbb-rr").length;const b=document.createElement("button");b.type="button";b.className="sbb-more";b.textContent="⬇ पूरा खोलें"+(rows?" ("+rows+")":"");
   b.onclick=()=>{const o=w.classList.toggle("open");b.textContent=o?"⬆ छोटा करें":"⬇ पूरा खोलें"+(rows?" ("+rows+")":"")};w.after(b)})};
 const css=document.createElement("style");css.textContent=`
-html body #bcust.sbb{display:flex!important;flex-wrap:nowrap!important;gap:5px!important;background:transparent;box-shadow:none;padding:0}
-.sbb-b{flex:1 1 auto;min-width:0;border:0;border-radius:11px;padding:8px 6px;font:700 13.5px/1.1 inherit;background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sbb-b b{display:inline-block;min-width:18px;padding:0 5px;border-radius:99px;background:#dc2626;color:#fff;font-size:11.5px}
-.sbb-cu{flex:0 1 auto;min-width:40px}.sbb-cu.on{background:color-mix(in srgb,var(--haldi,#f59e0b) 28%,var(--surface))}
+/* भाग A: एक लाइन, 64px — पुराने .few/flex-wrap नियम यहाँ बेअसर */
+html body #btabs.sbb-bar{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:stretch;gap:6px!important;flex-wrap:nowrap!important;height:64px;padding:4px 0 6px!important;position:relative;overflow:visible}
+html body #btabs.sbb-bar[hidden]{display:none!important}
+html body #btabs.sbb-bar #bts{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none;max-width:none!important;min-width:0;flex:none!important;align-items:stretch;padding:6px 3px 2px;scroll-behavior:smooth;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 0,#000 100%,transparent 100%);mask-image:none}
+html body #btabs.sbb-bar #bts::-webkit-scrollbar{display:none}
+html body #btabs.sbb-l #bts{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px);mask-image:linear-gradient(90deg,transparent 0,#000 18px)}
+html body #btabs.sbb-r #bts{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)}
+html body #btabs.sbb-l.sbb-r #bts{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 22px),transparent)}
+html body #btabs.sbb-bar .sbb-ch{position:relative;flex:0 0 78px!important;width:78px;min-width:0!important;max-width:84px;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;padding:3px 7px!important;border-radius:12px!important;border:1.5px solid rgba(255,255,255,.55)!important;background:rgba(255,255,255,.08)!important;color:#fff!important;text-align:left;overflow:visible}
+html body #btabs.sbb-bar .sbb-ch>span{font-size:11.5px!important;font-weight:700!important;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.92}
+html body #btabs.sbb-bar .sbb-ch>small{display:flex!important;flex-direction:column;font-size:inherit!important;line-height:1.05;min-width:0;max-width:100%}
+html body #btabs.sbb-bar .sbb-ch>small b{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body #btabs.sbb-bar .sbb-ch>small i{font-style:normal;font-size:10px;font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #btabs.sbb-bar .sbb-ch[aria-pressed="true"]{background:linear-gradient(160deg,#fb923c,#ea580c)!important;border-color:#fdba74!important;box-shadow:0 3px 10px rgba(234,88,12,.4)}
+html body #btabs.sbb-bar .sbb-ch .bx{position:absolute;top:-6px;right:-5px;width:20px!important;height:20px!important;border-radius:50%;background:#111827!important;color:#fff!important;opacity:1!important;font-size:10px!important;line-height:20px;padding:0;border:1.5px solid #fff!important;z-index:2}
+html body #btabs.sbb-bar #bcust{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;background:transparent!important;box-shadow:none!important;padding:0!important;flex:none!important;min-width:0;border-radius:0}
+html body #btabs.sbb-bar .sbb-t{position:relative;flex:none;width:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:12px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.16);color:#fff;padding:2px;cursor:pointer;
+  transition:opacity .2s,width .25s,margin .25s,padding .25s,border-width .25s}
+html body #btabs.sbb-bar .sbb-t span{font-size:19px;line-height:1.05}
+html body #btabs.sbb-bar .sbb-t small{font-size:11px;font-weight:800;line-height:1.05;text-align:center;white-space:normal}
+html body #btabs.sbb-bar .sbb-t b{position:absolute;top:-6px;right:-4px;min-width:19px;height:19px;padding:0 4px;border-radius:99px;background:#dc2626;color:#fff;font-size:11px;line-height:19px;font-weight:900;border:1.5px solid #fff}
+html body #btabs.sbb-bar .sbb-new{width:40px;border-style:dashed;background:transparent}html body #btabs.sbb-bar .sbb-new span{font-size:24px;font-weight:800}
+html body #btabs.sbb-bar .sbb-t.sbb-off{opacity:0;width:0;padding:0;border-width:0;margin-left:-6px;pointer-events:none;overflow:hidden}
+html body #btabs.sbb-bar .ptsp{align-self:center}
+html body #btabs.sbb-bar #dpBtn{width:58px!important;min-height:0!important;margin:0!important;align-self:stretch}
+html body #btabs.sbb-bar .sbb-t:active,html body #btabs.sbb-bar .sbb-ch:active{transform:scale(.96)}
 .sbb-cf{display:grid;gap:6px;margin:4px 0 8px}.sbb-cf label{display:flex;align-items:center;gap:6px;border:1px solid var(--line,#ddd);border-radius:12px;padding:0 10px;background:var(--surface,#fff)}
 .sbb-cf input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:700 17px inherit;padding:11px 0}
 .sbb-ck{margin:0 0 8px;border:1.5px dashed var(--line,#ccc);border-radius:12px;padding:6px 10px}.sbb-ck summary{cursor:pointer;font-weight:700;list-style:none}.sbb-ck summary em{float:right;font-style:normal;color:var(--muted);font-size:12.5px}
-.sbb-cnt{flex:none;align-self:center;font:800 12px inherit;padding:3px 7px;border-radius:99px;background:#111827;color:#fff}
 #sbbFlash{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;z-index:99;background:rgba(17,24,39,.92);color:#fff;border-radius:18px;padding:14px 22px;font:800 22px inherit;text-align:center;transition:.18s}
 #sbbFlash small{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}#sbbFlash.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .sbb-rc{margin:0 0 10px;border:2px solid #a78bfa}.sbb-rc.bad{border-color:#dc2626}.sbb-rh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:0 0 6px}.sbb-rh span{font-size:12.5px;color:var(--muted)}.sbb-rh em{color:#dc2626;font-style:normal;font-weight:800}
@@ -126,6 +211,7 @@ html body #bcust.sbb{display:flex!important;flex-wrap:nowrap!important;gap:5px!i
 .sbb-ri{width:44px;height:44px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:var(--chip-bg,#f3f4f6);font-size:22px}.sbb-ri img{width:100%;height:100%;object-fit:cover}
 .sbb-rm{display:grid;gap:2px;min-width:0}.sbb-rm b{font-size:13.5px;line-height:1.2}.sbb-rm small{font-size:12px;color:var(--muted)}.sbb-rm strong{color:var(--ink);font-size:14px}.sbb-rm s{opacity:.7}
 .sbb-rm i{font-style:normal;font-weight:800;padding:0 5px;border-radius:6px}.sbb-rm i.dn{background:#fee2e2;color:#b91c1c}.sbb-rm i.up{background:#dcfce7;color:#15803d}.sbb-rm u{text-decoration:none;font-weight:700}.sbb-rm u.r{color:#dc2626}
+.sbb-fc{font-style:normal;font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;margin-right:2px;background:#ede9fe;color:#6d28d9}.sbb-fc.mrp{background:#dbeafe;color:#1d4ed8}.sbb-fc.rack{background:#ccfbf1;color:#0f766e}
 .sbb-re{border:0;border-radius:10px;height:38px;background:var(--chip-bg,#eef2ff);font-size:17px}.sbb-all{margin-top:4px}
 .sbb-clip{max-height:420px;overflow:hidden;position:relative}.sbb-clip:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,var(--bg,#fff));pointer-events:none}
 .sbb-clip.open{max-height:none}.sbb-clip.open:after{display:none}.sbb-more{display:block;width:100%;margin:4px 0 12px;border:1.5px solid var(--line,#ddd);background:var(--surface,#fff);color:var(--ink);border-radius:12px;padding:9px;font:700 14px inherit}`;

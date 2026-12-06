@@ -1182,10 +1182,11 @@ SF.reserveBillNo=async function(){
       if(n>=1&&n<=9999){LS.set(k,String(n));return SF.encodeBill(d,n,0)}
     }catch(e){}
   }
-  // बिना नेट: आगे का क्रम इसी फोन से; फोन-निशान अलग ताकि दो फोन का कोड कभी न टकराए। नेट आने पर सर्वर का क्रम इससे आगे बढ़ेगा।
-  const n=loc+1;LS.set(k,String(n));
-  return SF.encodeBill(d,Math.min(n,9999),devSlot());
+  return SF.offBillNo();
 };
+/* बिना नेट: आगे का क्रम इसी फोन से; फोन-निशान अलग ताकि दो फोन का कोड कभी न टकराए। नेट आने पर सर्वर का क्रम इससे आगे बढ़ेगा।
+   06-12 (योजना भाग B2): नेट धीमा हो तो 800 ms बाद यही — कभी इंतज़ार नहीं (SBB.noFast) */
+SF.offBillNo=function(){const d=today(),k="se_cnt_"+d,n=(+LS.get(k)||0)+1;LS.set(k,String(n));return SF.encodeBill(d,Math.min(n,9999),devSlot())};
 
 /* =============== 🧾 कागज़ जैसी रसीद + सेटल + शेयर =============== */
 SF.qrCanvas=function(amount,no){

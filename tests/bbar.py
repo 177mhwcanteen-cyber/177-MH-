@@ -34,14 +34,14 @@ async def main():
         await pg.evaluate("S.tab='set';showTab()");await pg.wait_for_timeout(300);await pg.click("[data-migrate]");await pg.wait_for_timeout(2500)
         await pg.evaluate("S.tab='bill';showTab()");await pg.wait_for_timeout(400)
         r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};
-          renderBillTabs();o.btns=[...document.querySelectorAll('#bcust .sbb-b')].map(x=>x.textContent.trim().slice(0,6));
-          document.querySelector('[data-sbbcust]').click();await W(100);const ph=document.getElementById('sbbPh');
+          renderBillTabs();o.btns=[...document.querySelectorAll('#bcust .sbb-t')].map(x=>x.textContent.trim().slice(0,6));o.nocust=!document.querySelector('#btabs [data-sbbcust]');
+          SBB.custPop();await W(100);const ph=document.getElementById('sbbPh');
           ph.value='9876543210';ph.dispatchEvent(new Event('input',{bubbles:true}));const nm=document.getElementById('sbbNm');nm.value='RAMESH';nm.dispatchEvent(new Event('input',{bubbles:true}));
-          document.querySelector('.sbb-pop [data-close]').click();await W(100);o.cust=[S.cust.phone,S.cust.name,document.querySelector('[data-sbbcust]').textContent.trim()];
+          document.querySelector('.sbb-pop [data-close]').click();await W(100);o.cust=[S.cust.phone,S.cust.name,document.querySelector('#bts [aria-pressed="true"]').textContent.trim()];
           // कई ग्राहक
           const it=S.items.find(i=>!i.virtual&&i.active!==false&&+i.sale>0&&isPc(i.unit));
           o.empty=SBB.go(1);quickAdd(it,1);await W(50);o.n1=S.bt.length;o.cl=S.cart.length;o.toast=document.getElementById('toast').textContent;o.g1=SBB.go(1);await W(50);o.n2=S.bt.length;o.ai2=S.ai;o.cust2=S.cust.name;
-          o.cnt=(document.querySelector('#bts .sbb-cnt')||{}).textContent;o.flash=(document.getElementById('sbbFlash')||{}).textContent;
+          o.cnt=document.querySelectorAll('#bts .sbb-ch').length+'/'+S.bt.length;o.flash=(document.getElementById('sbbFlash')||{}).textContent;
           o.g0=SBB.go(-1);await W(50);o.ai0=S.ai;o.back=S.cust.name;
           // स्वाइप (असली touch)
           const g=document.getElementById('grid');const T=(x)=>new Touch({identifier:1,target:g,clientX:x,clientY:300});
@@ -50,8 +50,8 @@ async def main():
           // बिल बनाते समय ग्राहक
           switchTab(0);await W(50);if(typeof openCheckout==='function')openCheckout();else document.querySelector('[data-checkout],#ckBtn,.ckbtn')?.click();await W(300);
           o.ck=!!document.querySelector('#sheet .sbb-ck');if(window.SB&&SB.settleSheet){const fb={no:'L06-9',date:today(),mode:'walk',total:50,lines:[],pay:{}};SB.settleSheet(fb);await W(200);const p2=document.getElementById('sbbPh2');o.st=!!p2;if(p2){p2.value='9123456780';p2.dispatchEvent(new Event('input',{bubbles:true}));o.stph=fb.custPhone}}closeSheet();
-          // रैक जाँच
-          document.querySelector('[data-sbbrack]').click();await W(300);o.rack=!!document.getElementById('srxSheet');SRX.close();
+          // रैक जाँच (एक खाली बिल पर ही दिखे)
+          S.bt=[blankTab()];loadTab(0);refreshAfterCart();await W(50);document.querySelector('[data-sbbrack]').click();await W(300);o.rack=!!document.getElementById('srxSheet');SRX.close();
           // रिपोर्ट
           const a=S.items.find(i=>!i.virtual&&+i.sale>0);a.mrp=100;a.cost=80;
           S.priceLog=[{itemId:a.id,name:a.name,field:'sale',old:95,new:68,ts:Date.now()-3600e3,byName:'दिनेश जी'},{itemId:a.id,name:a.name,field:'sale',old:60,new:90,ts:Date.now()-7200e3,byName:'मनजीत भाई'}];
@@ -60,7 +60,7 @@ async def main():
           S.repSel='rates';renderReport();await W(150);o.rl=document.querySelectorAll('#p-report .rp-body .sbb-rr').length;
           S.repSel='';renderReport();return o}""")
         print(r)
-        assert len(r["btns"])==3 and r["btns"][0].startswith("👤"), r
+        assert len(r["btns"])==3 and r["btns"][0].startswith("＋") and r["nocust"], r
         assert r["cust"][0]=="9876543210" and r["cust"][1]=="RAMESH" and "RAMESH" in r["cust"][2], r
         assert r["empty"] is False and r["n1"]==1 and r["g1"] is True and r["n2"]==2 and r["ai2"]==1 and r["cust2"]=="", r
         assert r["cnt"]=="2/2" and "2 / 2" in r["flash"], r
@@ -68,6 +68,27 @@ async def main():
         assert r["rack"] and r["ck"] and r["st"] and r["stph"]=="9123456780", r
         assert r["rc"]==[True,2,True,True] and r["rl"]==2, r
         await pg.screenshot(path=os.path.join(SHOTS,"bbar-rep.png"))
+        # 🅰 भाग A: 1,2,4,6 बिल पर पट्टी एक ही लाइन (≤70px), 💲/📍 सिर्फ़ एक खाली बिल पर
+        for vw in (360,400):
+          await pg.set_viewport_size({"width":vw,"height":800})
+          a=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.tab='bill';showTab();S.bt=[blankTab()];loadTab(0);refreshAfterCart();await W(60);
+            const it=S.items.find(i=>!i.virtual&&i.active!==false&&+i.sale>0&&isPc(i.unit));const vis=s=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.width>8&&getComputedStyle(e).opacity>0.5};
+            const m=()=>{const b=document.getElementById('btabs').getBoundingClientRect(),ch=[...document.querySelectorAll('#bts .sbb-ch,#bcust .sbb-new,#dpBtn')].map(x=>{const r=x.getBoundingClientRect();return Math.round(r.top+r.height/2)});
+              return {h:Math.round(b.height),row:Math.max(...ch)-Math.min(...ch),spc:vis('[data-spcopen]'),rk:vis('[data-sbbrack]'),dp:vis('#dpBtn'),wide:document.documentElement.scrollWidth<=innerWidth+1}};
+            const o={one:m()};quickAdd(it,1);await W(40);o.cart=m();
+            for(let k=2;k<=6;k++){document.querySelector('#btabs [data-btnew]').click();await W(40);quickAdd(it,1);await W(30);if(k===2||k===4||k===6)o['n'+k]=m()}
+            document.querySelector('#btabs [data-btnew]').click();await W(40);o.max=S.bt.length;o.t=document.getElementById('toast').textContent;
+            o.chip=document.querySelector('#bts [aria-pressed="true"]').innerText;
+            S.bt=[blankTab()];loadTab(0);refreshAfterCart();await W(60);o.back=m();return o}""")
+          print(vw,a)
+          for k in ("one","cart","n2","n4","n6","back"):
+            assert a[k]["h"]<=70 and a[k]["row"]<=2 and a[k]["dp"] and a[k]["wide"], (vw,k,a[k])
+          assert a["one"]["spc"] and a["one"]["rk"] and a["back"]["spc"] and a["back"]["rk"], a
+          assert not a["cart"]["spc"] and not a["n4"]["spc"] and not a["n6"]["rk"], a
+          assert a["max"]==6 and "6 बिल" in a["t"] and "₹" in a["chip"] and "सामान" in a["chip"], a
+          await pg.evaluate("(()=>{const it=S.items.find(i=>!i.virtual&&+i.sale>0&&isPc(i.unit));for(let k=0;k<3;k++){quickAdd(it,1);newTab()}quickAdd(it,2)})()");await pg.wait_for_timeout(200)
+          await pg.screenshot(path=os.path.join(SHOTS,f"bbar-A-{vw}.png"),clip={"x":0,"y":0,"width":vw,"height":260})
+          await pg.evaluate("S.bt=[blankTab()];loadTab(0);refreshAfterCart()")
         await pg.evaluate("S.tab='bill';showTab()");await pg.wait_for_timeout(300);await pg.screenshot(path=os.path.join(SHOTS,"bbar-bill.png"))
         assert not [e for e in errs if "404" not in e], errs
         print("✅ बिलिंग पट्टी + कई ग्राहक + भाव-बदलाव टेस्ट पास")

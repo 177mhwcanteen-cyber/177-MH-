@@ -44,7 +44,8 @@ async def main():
         await pg.evaluate("openCheckout()");await pg.wait_for_timeout(900)
         t0=await pg.evaluate("Date.now()");await pg.click("[data-sblater]")
         await pg.wait_for_function("!S.saving&&S.cart.length===0",timeout=6000);t1=await pg.evaluate("Date.now()")
-        ms=t1-t0;print("सेव में लगा (ms):",ms);assert ms<3000,ms
+        ms=t1-t0;print("सेव में लगा (ms):",ms);assert ms<1000,ms  # 06-12 भाग B: 3 s → 1 s
+        pre=await pg.evaluate("JSON.parse(localStorage.getItem('se_savems')||'[]').slice(-1)[0]");print("नंबर पहले से:",pre);assert pre and pre[1]<1000, pre
         ob=await pg.evaluate("outbox().length");inf=await pg.evaluate("Object.keys(S._inflight||{}).length");print("कतार:",ob,"पीछे चल रहे:",inf);assert ob==1 and inf==1
         await pg.evaluate("flushOutbox()")  # पीछे चल रहे बिल को दोबारा न भेजे
         await pg.wait_for_function("outbox().length===0&&!Object.keys(S._inflight||{}).length",timeout=12000)
@@ -52,6 +53,16 @@ async def main():
         st1=await pg.evaluate(f"+(S.pstock['{iid}']||{{}}).qty||0");print("बिल सर्वर पर:",bills,"स्टॉक",st0,"→",st1)
         assert bills>=1
         assert abs((st0-st1))<=1.0001, (st0,st1)  # स्टॉक एक बार ही कटा (या ट्रैक नहीं)
+        # ⚡ भाग B2: बिल-नंबर का transaction भी धीमा (4 s) → 800 ms बाद बिना-नेट नंबर, देर से आया नंबर "बचे नंबर" में
+        await pg.evaluate(r"""(()=>{const o=S.db.runTransaction.bind(S.db);S.db.runTransaction=f=>new Promise(r=>setTimeout(()=>r(o(f)),4000))})()""")
+        await pg.evaluate(f"handleScan('{code}')");await pg.wait_for_timeout(200)
+        await pg.evaluate("openCheckout()");await pg.wait_for_timeout(300)
+        t0=await pg.evaluate("Date.now()");await pg.click("[data-sblater]")
+        await pg.wait_for_function("!S.saving&&S.cart.length===0",timeout=6000);t1=await pg.evaluate("Date.now()")
+        no2=await pg.evaluate("JSON.parse(localStorage.getItem('se_savems')).slice(-1)[0][0]");print("धीमा नंबर: सेव",t1-t0,"ms · नंबर",no2);assert t1-t0<1300 and "-P" in no2,(t1-t0,no2)
+        await pg.wait_for_timeout(4500);sp=await pg.evaluate("SBB.spare().map(x=>x.no)");print("बचे नंबर:",sp);assert len(sp)==1 and sp[0]!=no2, sp
+        await pg.evaluate(f"handleScan('{code}')");await pg.wait_for_timeout(200)
+        tno=await pg.evaluate("S.bt[S.ai].no");assert tno==sp[0], (tno,sp)  # अगला बिल बचा नंबर लेता है
         assert not errs, errs
         print("✅ धीमा-नेट बिल टेस्ट पास")
         await b.close()

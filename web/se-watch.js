@@ -31,5 +31,5 @@ window.addEventListener("unhandledrejection",e=>{const r=e&&e.reason;if(r&&(r.co
 /* टैब/बटन की हल्की पगडंडी — गलती से पहले क्या दबाया */
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("button,[data-tab],a");if(!b)return;
   crumbs.push({timestamp:Date.now()/1000,category:"ui.click",message:clean((b.dataset&&b.dataset.tab)||b.getAttribute("aria-label")||b.textContent).slice(0,40)});if(crumbs.length>40)crumbs.shift()},true);
-window.SEW={report:(msg,extra)=>send("AppReport",msg,new Error(msg).stack,extra),off};
+window.SEW={report:(msg,extra)=>send("AppReport",msg,new Error(msg).stack,extra),off,crumb:(cat,msg)=>{crumbs.push({timestamp:Date.now()/1000,category:String(cat||"app"),message:clean(msg).slice(0,80)});if(crumbs.length>40)crumbs.shift()}};
 })();

@@ -1746,21 +1746,24 @@ async function saveBill(){
   const cph=S.mode==="walk"?S.cust.phone:"",cnm=S.mode==="walk"?S.cust.name:"";
   const cost=r2(lines.reduce((a,l)=>a+l.cost*l.qty,0));
   /* ⚡ 05-12 (मनजीत भाई: "बिल निकालते समय फोन धीमा"): टोकन नंबर बिल नंबर के साथ-साथ माँगो, एक के बाद एक नहीं */
-  const _tokP=S.mode!=="inst"&&window.SFF&&lines.some(SFF.isKot)?SFF.reserveTok().catch(()=>0):null;
-  if(c.no==="…"&&window.SF){S.saving=true;drawCheckout();try{c.no=await SF.reserveBillNo()}finally{S.saving=false}}
+  /* ⚡ 06-12 (योजना भाग B): बिल नंबर + टोकन पहला सामान जुड़ते ही पीछे से आरक्षित (SBB.pre); न आया हो तो 800 ms बाद बिना-नेट वाला — कभी लंबा इंतज़ार नहीं */
+  const _t0=Date.now(),_kot=S.mode!=="inst"&&window.SFF&&lines.some(SFF.isKot);
+  const _tokP=_kot?(window.SBB&&SBB.tokFast?SBB.tokFast():SFF.reserveTok()).catch(()=>0):null;
+  if(c.no==="…"&&window.SF){S.saving=true;drawCheckout();try{c.no=window.SBB&&SBB.noFast?await SBB.noFast():await SF.reserveBillNo()}finally{S.saving=false}}
   /* 🎟️ 01-12: फास्ट फूड वाले बिल का टोकन नंबर (KOT) — छपाई में बिल के नीचे */
   let _tok=0;if(_tokP){try{_tok=await _tokP}catch(e){}}
   const _l=window.SR&&SR.last&&Date.now()-SR.last.ts<15*60000?SR.last:null;
   const bill={...(_l?{loc:{lat:_l.lat,lng:_l.lng,acc:_l.acc||0}}:{}),no:c.no,ts:now,date,by:S.uid||"",byName:biller(),mode:S.mode,partyId:S.mode==="udhar"?S.partyId:"",partyName:S.mode==="udhar"?(party?.name||""):S.mode==="inst"?S.inst:(cnm||"VIP ग्राहक"),custPhone:cph,custName:cnm,
     lines,sub:cartTotal(),disc:+c.disc||0,total:S.mode==="inst"?cartTotal():tot,pay,payMode:c.pay,cost,
-    rateChanged:lines.some(l=>l.changed),cancelled:false,...(_tok?{tok:_tok}:{}),...(warn.length?{warn}:{}),settled:c.pay!=="pending",...(c.photo?{photo:true}:{})};if(window.SR)SR.stamp(bill);if(window.SBC)SBC.onBill(lines);if(bill.mode==="inst"&&window.SB&&SB.instReprice)SB.instReprice(bill);
+    rateChanged:lines.some(l=>l.changed),cancelled:false,saveMs:Date.now()-_t0,...(_tok?{tok:_tok}:{}),...(warn.length?{warn}:{}),settled:c.pay!=="pending",...(c.photo?{photo:true}:{})};if(window.SR)SR.stamp(bill);if(window.SBC)SBC.onBill(lines);if(bill.mode==="inst"&&window.SB&&SB.instReprice)SB.instReprice(bill);
   if(c.photo){const ph={d:c.photo,no:c.no,date,ts:now,by:S.uid||"",byName:biller()};S.billPhotos=S.billPhotos||{};S.billPhotos[c.no]=c.photo;if(!S.demo)S.db.collection("billPhotos").doc(c.no).set(ph).catch(()=>{})}
   S.saving=true;drawCheckout();
   if(S.demo){S.dayBills=[bill,...S.dayBills];if(pay.udhar>0)S.ledger.push({id:c.no,ts:now,date,partyId:bill.partyId,partyName:bill.partyName,type:"udhar",amt:pay.udhar,billNo:c.no,byName:biller()});await adjStock(trackedPairs(lines,-1),"बिल "+c.no);S.saving=false;closeCurTab();refreshAfterCart();if(bill.settled===false&&window.SB)SB.settleSheet(bill);else quickDone(bill,false);autoPrint(bill);return}
   const item={bill,done:{}};let offline=false,_bg=null;
   /* ⚡ 05-12: नेट धीमा हो तो 1.5 सेकंड से ज़्यादा इंतज़ार नहीं — बिल फोन की कतार (outbox) में सुरक्षित, बाकी भेजना पीछे चलता रहे (bgCommit) */
   try{if(navigator.onLine===false)throw {code:"offline"};const _run=commitBill(item);
-    if(await Promise.race([_run.then(()=>0),new Promise(r=>setTimeout(()=>r(1),1500))]))_bg=_run}
+    /* ⚡ 06-12 (भाग B3): 250 ms में सर्वर न माने तो बिल कतार (outbox) में, शीट तुरंत; भेजना पीछे (ऊपर छोटी पट्टी "☁️ भेजा जा रहा…") */
+    if(await Promise.race([_run.then(()=>0),new Promise(r=>setTimeout(()=>r(1),Math.max(0,300-(Date.now()-_t0))))]))_bg=_run}
   catch(err){
     if(err&&(err.code==="invalid_argument"||err.code==="permission-denied")){S.saving=false;drawCheckout();toast("बिल सेव करने की अनुमति नहीं है — विक्रम जी से खाता चालू करवाएँ");return}
     offline=true;bill.pending=true;item.localStock=true;
@@ -1771,6 +1774,7 @@ async function saveBill(){
   }
   if(_bg)bgCommit(item,_bg);
   rasoiPush(bill);
+  try{if(window.SBB&&SBB.speed)SBB.speed(bill,_t0)}catch(e){}
   if(window.SR&&bill.custPhone)SR.custHist(bill,bill.custPhone);S.saving=false;closeCurTab();refreshAfterCart();if(bill.settled===false&&window.SB)SB.settleSheet(bill,offline);else quickDone(bill,offline);autoPrint(bill);netbar();beat();
 }
 /* ⚡ एक टैप वाला बिल: सेव+सेटल के बाद सीधे बिलिंग स्क्रीन (रसीद स्क्रीन नहीं) */
@@ -2276,6 +2280,7 @@ async function flushOutbox(){
 function netbar(mode){
   const el=$("#netbar");if(!el)return;const n=outbox().length,off=navigator.onLine===false;
   if(mode==="sync"&&n){el.className="netbar sync";el.textContent="🔄 "+n+" बिल भेज रहे हैं…";el.hidden=false;return}
+  {const fl=Object.keys(S._inflight||{}).length;if(n&&!off&&fl>=n){el.className="netbar sync";el.textContent="☁️ बिल भेजा जा रहा…";el.hidden=false;return}}
   if(off){el.className="netbar off";el.textContent="📴 इंटरनेट नहीं है — बिलिंग चालू है"+(n?" · "+n+" बिल फोन में सेव":"");el.hidden=false;return}
   if(n){el.className="netbar off";el.textContent="⏳ "+n+" बिल भेजने बाकी — इंटरनेट मिलते ही अपने-आप जाएँगे";el.hidden=false;return}
   el.hidden=true;
@@ -2679,7 +2684,7 @@ function renderSettings(){
     <button class="big" data-additem>जोड़ें</button></div>
   <input type="file" id="photoIn" accept="image/*" hidden>
   <h3 style="margin:0 0 6px">रेट बदलने का रिकॉर्ड</h3><p class="note" style="margin:0 0 8px">किसने, कब, कौन सा रेट बदला — पिछले 30 बदलाव।</p>
-  <div class="list">${S.priceLog.length?S.priceLog.map(l=>`<div class="li"><div class="mid"><b>${esc(l.name)} · ${l.field==="sale"?"बिक्री":"खरीद"} रेट</b><span>${fdate(today(new Date(l.ts)))} ${ftime(l.ts)} · ${esc(l.byName||"")}</span></div><div class="rt">${rs(l.old)} → ${rs(l.new)}</div></div>`).join(""):'<div class="empty">अभी कोई बदलाव दर्ज नहीं</div>'}</div>`;
+  <div class="list">${S.priceLog.length?S.priceLog.map(l=>`<div class="li"><div class="mid"><b>${esc(l.name)} · ${({sale:"बिक्री रेट",mrp:"MRP",cost:"खरीद रेट",rack:"📍 रैक"})[l.field]||l.field}</b><span>${fdate(today(new Date(l.ts)))} ${ftime(l.ts)} · ${esc(l.byName||"")}</span></div><div class="rt">${l.field==="rack"?esc(l.old||"—")+" → "+esc(l.new):rs(l.old)+" → "+rs(l.new)}</div></div>`).join(""):'<div class="empty">अभी कोई बदलाव दर्ज नहीं</div>'}</div>`;
 ;niSubFill();setTimeout(setNav,0);if(window.SPK)setTimeout(SPK.info,60)}
 /* 🧭 सेटिंग लंबी है — ऊपर "सीधे जाएँ" पट्टी: हर हिस्से का चिह्न + 1-2 शब्द, टैप = वहीं पहुँचें (कुछ छिपता नहीं) */
 function setNav(){const P=$("#p-set");if(!P)return;const old=P.querySelector(".snav");if(old)old.remove();
