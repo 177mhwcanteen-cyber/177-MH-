@@ -45,6 +45,12 @@ async def main():
         print(r)
         assert r.get("c1")==2 and r["tok1"]["ok"]==1 and not r.get("err1"), r
         assert r.get("c2")==1 and r["n2"]==4 and r["tok2"]["ok"]==0 and not r.get("err2"), r
+        # 🛡️ 06-12: बिल/टोकन के आगे-पीछे खाली बाइट (Bluetooth बंद होते आख़िरी बाइट न कटें); मालिक के फोन पर गल्ला-बज़र नहीं
+        z=await pg.evaluate("""()=>{const raw=btoa('\x1b@HELLO'),p=atob(SE.padJob(raw));const L=SE.PAD.lead,T=SE.PAD.tail;
+          const own=S.isOwner;S.isOwner=true;const go=SRG.gOpts().gOn;S.isOwner=false;const gs=SRG.gOpts().gOn;S.isOwner=own;
+          return {len:p.length,mid:p.slice(L,L+7)==='\x1b@HELLO',lead:[...p.slice(0,L)].every(c=>c==='\x00'),tail:[...p.slice(L+7)].every(c=>c==='\x00'),T,L,rp:SE.rawPrint.toString().includes('padJob'),go,gs}}""")
+        print(z)
+        assert z["len"]==z["L"]+7+z["T"] and z["mid"] and z["lead"] and z["tail"] and z["rp"] and z["go"] is False, z
         assert not errs, errs
         print("✅ टोकन-छपाई टेस्ट पास")
         await b.close()

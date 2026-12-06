@@ -109,7 +109,7 @@ function alertOwner(g){setTimeout(()=>{try{
   if(g.kind==="back"){toast((Math.abs(g.fark||0)>1?"🚨 ":"🔁 ")+(g.person||"")+" का हिसाब: खरीद "+rs(g.buy)+" + वापस "+rs(g.total)+(Math.abs(g.fark||0)>1?" · "+rs(g.fark)+" फ़र्क!":" · ✅ पूरा"));if(Math.abs(g.fark||0)>1)try{beep(false)}catch(x){}return}
   const e=SG.expAt(g.ts).exp,df=r2(num(g.total)-e),bad=df<-5;
   toast((bad?"🚨 ":"💵 ")+(g.byName||"")+" ने गल्ला "+(g.kind==="close"?"बंद किया":"गिना")+": "+rs(g.total)+" · होना चाहिए "+rs(e)+" → "+(Math.abs(df)<=5?"✅ ठीक":df>0?"+"+rs(df)+" ज़्यादा":rs(-df)+" कम"));
-  if(bad)try{beep(false)}catch(x){}}catch(x){}},900)}
+  /* 06-12: मालिक के फोन पर बीप नहीं — सिर्फ़ संदेश */}catch(x){}},900)}
 
 /* ---------- नोट गिनने वाली शीट ---------- */
 SG.sheet=function(kind){
@@ -292,7 +292,7 @@ SG.ownerMiss=function(){if(!S.isOwner||S.demo||S.billsDate!==today()||document.g
   const k="sg_miss_"+today()+"_"+c.h;if(LSg.get(k))return false;LSg.set(k,"1");
   const el=document.createElement("div");el.id="sgMiss";el.className="sgnag";el.setAttribute("role","alert");
   el.innerHTML=`<b>⏰ ${hh(c.h)} की गल्ला गिनती अभी तक नहीं हुई${st.last?" · आख़िरी: "+ftime(st.last.ts)+" ("+esc(st.last.byName||"")+")":""}</b><div><button class="nag-go" data-sgping="day">गल्ला देखें</button><button data-sgping="x" onclick="this.closest('.sgnag').remove()">ठीक</button></div>`;
-  try{if(typeof beep==='function'){beep(true);setTimeout(()=>beep(true),700);setTimeout(()=>beep(true),1400)}}catch(e){}
+  /* 06-12 (विक्रम जी): मालिक के फोन पर आवाज़ नहीं — सिर्फ़ पट्टी */
   const m=document.getElementById("main");if(m)m.prepend(el);return true};
 /* ---------- साथी को याद (बिलिंग पर छोटी पट्टी) ---------- */
 SG.nag=function(force){

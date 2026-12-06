@@ -30,7 +30,7 @@ SRG.start=async function(ask){if(!SRG.native()||SRG.unsupported)return null;
     const r=await BP().ringStart({rt:u.refreshToken||"",key:fc.apiKey||"",pid:fc.projectId||"",every:20,open:mins(c.open),close:mins(c.close),loud:LS.get("srg_soft")!=="1",tone:SRG.tone(),name:who(),ask:ask!==false,...SRG.gOpts()});
     SRG.st=r;SRG.ok=true;SRG._gk=JSON.stringify(SRG.gOpts())+"|"+who();return r}catch(e){if(isUnimpl(e))SRG.unsupported=true;return null}};
 /* ⏰ हर घंटे गल्ला गिनती की घंटी (APK 20-11-2026 से; पुरानी APK इन्हें अनदेखा करती है) — मालिक को 15 मिनट बाद, साथी को 2 मिनट बाद */
-SRG.gOpts=function(){try{const st=(typeof S!=="undefined"&&S.settings)||{},w=window.SG&&SG.win?SG.win():[7,22],on=st.gallaAlarm!==false&&(!window.SG||SG.hrs()===1);
+SRG.gOpts=function(){try{const st=(typeof S!=="undefined"&&S.settings)||{},w=window.SG&&SG.win?SG.win():[7,22],on=st.gallaAlarm!==false&&(!window.SG||SG.hrs()===1)&&!(typeof S!=="undefined"&&S.isOwner);/* 06-12 (विक्रम जी): मालिक के फोन पर गल्ला-बज़र कभी नहीं — सिर्फ़ साथी; मालिक को ऐप खोलने पर चुप पट्टी */
   return {gOn:!!on,gFrom:w[0],gTo:w[1],gWait:2,gOwner:!!(typeof S!=="undefined"&&S.isOwner)}}catch(e){return {}}};
 SRG.stop=async function(){if(!SRG.native())return;try{SRG.st=await BP().ringStop()}catch(e){}};
 SRG.silence=async function(){if(!SRG.native()||!SRG.ok)return;try{SRG.st=await BP().ringSilence()}catch(e){}};

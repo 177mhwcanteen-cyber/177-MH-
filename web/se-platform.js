@@ -514,7 +514,14 @@ SE.canDirect=r=>SE.isNative||!!(window.SDK&&SDK.has(r));
 /* 04-12: धीमी, पक्की छपाई — टुकड़ा/विराम (नया APK इन्हें मानता है; पुराना अनदेखा करता है) · docs/पर्ची-छपाई-मज़बूत-प्रॉम्प्ट-04-12.txt */
 SE.PACE={safe:[128,25],slow:[96,40],fast:[256,15]};
 SE.prnPace=function(){const k=ls.get("se_prnPace")||"safe";return SE.PACE[k]||SE.PACE.safe};
-SE.rawPrint=async function(addr,data,r){if(SE.isNative){const [chunk,delay]=SE.prnPace();return N.BtPrinter.print({address:addr,data,chunk,delay})}return SDK.send(r||"label",data)};
+/* 🛡️ 06-12 (विक्रम जी: टोकन की जगह उल्टे-सीधे अक्षर, QR का नीचे का हिस्सा बिगड़ा): छपाई ख़त्म होते ही Bluetooth बंद → आख़िरी कुछ बाइट
+   प्रिंटर तक पहुँचे ही नहीं → QR अधूरा → अगले काम (टोकन) की शुरुआत QR में खप गई, बाकी टोकन-तस्वीर अक्षर बनकर छपी।
+   अब बिल/टोकन के हर काम के आगे-पीछे खाली (NUL) बाइट — प्रिंटर इन्हें अनदेखा करता है: पीछे वाले कटें तो असली डेटा बचा रहे,
+   आगे वाले पिछले अधूरे काम को सफ़ेद से पूरा कर दें। लेबल (TSPL) में नहीं। */
+SE.PAD={lead:768,tail:2048};
+SE.padJob=function(data){try{const bin=atob(data),n=bin.length,L=SE.PAD.lead,T=SE.PAD.tail,u=new Uint8Array(L+n+T);for(let i=0;i<n;i++)u[L+i]=bin.charCodeAt(i);
+  let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}catch(e){return data}};
+SE.rawPrint=async function(addr,data,r){if(SE.isNative){const [chunk,delay]=SE.prnPace();if(r==="bill"&&!(SE.printer&&SE.printer.type==="tspl"))data=SE.padJob(data);return N.BtPrinter.print({address:addr,data,chunk,delay})}return SDK.send(r||"label",data)};
 /* QR का नाप = मॉड्यूल-गिनती का पूरा गुणज — हर मॉड्यूल बराबर डॉट (धूसर/आधा डॉट नहीं) */
 SE.qrFit=function(qr,s){const n=qr&&qr.width||0;if(!n||!qr.dataset||!qr.dataset.crisp)return s;const m=Math.max(1,Math.floor(s/n));return m*n};
 /* 01-12 (सब्ज़ी एक्सप्रेस से): छपाई की कतार — एक पूरी हो तब अगली; वही बिल (उसी भुगतान-हाल में) 10 सेकंड में दोबारा (अपने-आप + 🖨️ साथ) तो दूसरी नहीं।
