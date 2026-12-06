@@ -158,7 +158,7 @@ SG.sheet=function(kind){
     try{if(S.demo)S.galla.push({id,...doc});else await S.db.collection("days/"+today()+"/galla").doc(id).set(doc);
       if(!S.galla.some(g=>g.id===id))S.galla.push({id,...doc});
       if(kind!=="out")SG.ghMark(doc);/* ⏰ 01-12: फोन की घंटी-सेवा को "इस घंटे की गिनती हो गई" — इसके बिना घंटी गिनने के बाद भी बजती रहती थी (docs/चार-काम-01-12-प्रॉम्प्ट.txt) */
-      LSg.set("sg_last_"+today(),String(doc.ts));closeSheet();beep(true);
+      LSg.set("sg_last_"+today(),String(doc.ts));if(kind!=="out"){LSg.set("sg_cd","0");SG.cdDraw();if(window.SRG&&SRG.start&&SE.isNative)setTimeout(()=>{try{SRG.start(false)}catch(x){}},300)}closeSheet();beep(true);
       toast(kind==="out"?"✓ "+rs(total)+" दर्ज हुए"+(doc.adv?" — लौटने पर 🔁 हिसाब ज़रूर दर्ज करें":""):"✓ गल्ला "+(kind==="open"?"खुला":kind==="close"?"बंद हुआ":"गिनती सेव")+" · कुल "+rs(total)+" — धन्यवाद 🙏");
       if(kind==="close"&&doc.keep!=null&&S.isOwner)saveSetting({float:doc.keep});
       if(S.tab==="day")renderDay();const nb=document.getElementById("sgNag");if(nb)nb.remove();
@@ -294,6 +294,21 @@ SG.ownerMiss=function(){if(!S.isOwner||S.demo||S.billsDate!==today()||document.g
   el.innerHTML=`<b>⏰ ${hh(c.h)} की गल्ला गिनती अभी तक नहीं हुई${st.last?" · आख़िरी: "+ftime(st.last.ts)+" ("+esc(st.last.byName||"")+")":""}</b><div><button class="nag-go" data-sgping="day">गल्ला देखें</button><button data-sgping="x" onclick="this.closest('.sgnag').remove()">ठीक</button></div>`;
   /* 06-12 (विक्रम जी): मालिक के फोन पर आवाज़ नहीं — सिर्फ़ पट्टी */
   const m=document.getElementById("main");if(m)m.prepend(el);return true};
+/* ---------- ⏳ 06-12 (विक्रम जी): "20 मिनट बाद" दबाया तो नाम-गोले (#who) के पास 20:00 की उल्टी गिनती — सिर्फ़ साथी के फोन पर।
+   APK को भी बताते हैं (gSnz) ताकि वह 20 मिनट चुप रहे और सूचना में उल्टी घड़ी दिखाए; APK की सूचना से टाला तो वहाँ से भी पढ़ते हैं। */
+SG.NAGTOP=["📢 विक्रम जी ने बोला है: गल्ला गिनकर डालना है","🧮 एक मिनट का काम — नोट गिनें, ऐप में लिखें","✅ गिनती लिखते ही यह पट्टी हट जाएगी","🙏 हिसाब साफ़ रहे — अभी गिन लें","⏰ गल्ला गिनती का समय हो गया"];
+SG.CD=20*60000;
+SG.cdUntil=function(){let u=+LSg.get("sg_cd")||0;try{const z=window.SRG&&SRG.st&&+SRG.st.gSnz;if(z>u&&z-Date.now()<=SG.CD+60000)u=z}catch(e){}return u};
+SG.cdStart=function(){const u=Date.now()+SG.CD;LSg.set("sg_cd",String(u));SG.cdDraw();
+  try{if(window.SRG&&SRG.native&&SRG.native()&&!S.isOwner)SRG.start(false)}catch(e){}};
+SG.cdDraw=function(){let el=document.getElementById("sgCd");const u=SG.cdUntil(),left=u-Date.now();
+  if(typeof S==="undefined"||S.isOwner||S.demo||left<=0||left>SG.CD+60000){if(el)el.remove();if(SG._cdOn&&left<=0){SG._cdOn=false;LSg.set("sg_cd","0");try{SG.nag()}catch(e){}}return}
+  SG._cdOn=true;const w=document.getElementById("who");if(!w)return;
+  if(!el){el=document.createElement("button");el.type="button";el.id="sgCd";el.className="sg-cd";el.setAttribute("aria-label","गल्ला गिनती का बचा समय — दबाकर अभी गिनें");el.onclick=()=>{try{SG.sheet("count")}catch(e){}};w.insertAdjacentElement("beforebegin",el)}
+  const m=Math.floor(left/60000),sec=Math.floor(left%60000/1000),p=Math.max(0,Math.min(1,left/SG.CD));
+  el.classList.toggle("hot",left<3*60000);el.style.setProperty("--p",String(p));
+  el.innerHTML=`<i>💵</i><b>${m}:${String(sec).padStart(2,"0")}</b>`};
+setInterval(()=>{try{SG.cdDraw()}catch(e){}},1000);
 /* ---------- साथी को याद (बिलिंग पर छोटी पट्टी) ---------- */
 SG.nag=function(force){
   if(S.isOwner||S.demo&&!force||!biller()||S.billsDate!==today())return false;
@@ -315,8 +330,10 @@ SG.nag=function(force){
   /* 📊 02-12: पहरा-लॉग (se-gtk.js) — घंटी कब बजी, साथी ने कितनी देर में/कितनी बार टालकर गिना → मालिक का चार्ट */
   if((k==="count"||k==="open")&&!force&&window.GTK)try{GTK.log("ring",{h:new Date().getHours(),snd:"sg"})}catch(e){}
   /* 📢 27-11 (विक्रम जी): गल्ला गिनने की याद = ऑर्डर वाली घंटी (छोटी, ~2.5 से.) + कंपन + "विक्रम जी ने बोला है" */
-  if(k==="count"||k==="open"||k==="close"){el.querySelector("b").insertAdjacentHTML("afterbegin",'<span style="display:block;color:#b91c1c">📢 विक्रम जी ने बोला है: गल्ला गिनकर डालना है</span>');
-    try{if(!force){const R=window.SRG;if(R&&R.play){R.play(R.tone()==="sys"?"t1":R.tone());setTimeout(()=>{try{R.hush()}catch(x){}},2500)}else if(typeof beep==='function'){beep(true);setTimeout(()=>beep(true),700);setTimeout(()=>beep(true),1400)}navigator.vibrate&&navigator.vibrate([300,150,300])}}catch(e){}}
+  if(k==="count"||k==="open"||k==="close"){const nn=(+LSg.get("sg_nagn")||0)+1;LSg.set("sg_nagn",String(nn));
+    el.querySelector("b").insertAdjacentHTML("afterbegin",`<span style="display:block;color:#b91c1c">${SG.NAGTOP[nn%SG.NAGTOP.length]}</span>`);
+    /* 06-12 (विक्रम जी): हर बार अलग धुन (t1..t10 घूमे) — एक ही धुन से चिढ़ न हो */
+    try{if(!force){const R=window.SRG;if(R&&R.play){R.play("t"+(1+(nn*3+new Date().getHours())%10));setTimeout(()=>{try{R.hush()}catch(x){}},2500)}else if(typeof beep==='function'){beep(true);setTimeout(()=>beep(true),700);setTimeout(()=>beep(true),1400)}navigator.vibrate&&navigator.vibrate([300,150,300])}}catch(e){}}
   const m=document.getElementById("main");if(m)m.prepend(el);else document.body.appendChild(el);return true;
 };
 document.addEventListener("change",e=>{const d=e.target.closest&&e.target.closest("[data-sgrd]");if(!d)return;
@@ -327,7 +344,7 @@ document.addEventListener("click",e=>{
   const h=e.target.closest("[data-sghrs]");if(h&&S.isOwner){saveSetting({gallaHrs:+h.dataset.sghrs});return}
   const al=e.target.closest("[data-sgal]");if(al&&S.isOwner){saveSetting({gallaAlarm:al.dataset.sgal==="1"});setTimeout(()=>{try{window.SRG&&SRG.start&&SRG.start(false)}catch(x){}},800);return}
   const n=e.target.closest("[data-sgnag]");if(n){const el=document.getElementById("sgNag");const k=el?el.dataset.k:"count";
-    if(el)el.remove();const lg=(k==="count"||k==="open")&&window.GTK;if(n.dataset.sgnag==="later"){LSg.set("sg_snz_"+today()+"_"+k,String(Date.now()));if(lg)try{GTK.log("snz")}catch(x){}return}if(lg)try{GTK.log("go")}catch(x){}if(n.dataset.sgnag==="back"){SG.backSheet();return}SG.sheet(n.dataset.sgnag)}
+    if(el)el.remove();const lg=(k==="count"||k==="open")&&window.GTK;if(n.dataset.sgnag==="later"){LSg.set("sg_snz_"+today()+"_"+k,String(Date.now()));SG.cdStart();if(lg)try{GTK.log("snz")}catch(x){}return}if(lg)try{GTK.log("go")}catch(x){}if(n.dataset.sgnag==="back"){SG.backSheet();return}SG.sheet(n.dataset.sgnag)}
   if(e.target.closest("[data-sgback]")){SG.backSheet();return}
   const ok=e.target.closest("[data-sgok]");if(ok){ok.disabled=true;SG.clear(ok.dataset.sgok,ok.dataset.d).then(()=>{if(document.getElementById("sgWho"))SG.whoSheet();if(SG.rng!=="t"){SG._rc=null;if(typeof renderDay==="function")renderDay()}});return}
   if(e.target.closest("[data-sgwho]")){SG.whoSheet();return}
@@ -351,7 +368,12 @@ html.camon .sgnag{display:none}
 .sg-leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted)}.sg-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:3px;vertical-align:-1px}
 .sgnag{position:relative;margin:8px 0 10px;background:var(--warn-bg,#fff7e6);color:var(--ink);border:2px solid var(--haldi,#f59e0b);border-radius:16px;padding:12px 14px;display:grid;gap:8px;animation:pulse .5s ease}
 .sgnag b{font-size:15px;line-height:1.35}.sgnag div{display:flex;gap:8px}.sgnag button{flex:1;border:0;border-radius:12px;padding:10px;font-weight:700;background:var(--chip-bg,#eee);color:var(--ink)}
-.sgnag .nag-go{background:var(--haldi);color:var(--haldi-ink)}`;
+.sgnag .nag-go{background:var(--haldi);color:var(--haldi-ink)}
+.sg-cd{position:relative;flex:none;display:inline-flex;align-items:center;gap:3px;min-height:36px;padding:0 9px 0 7px;margin-right:6px;border-radius:999px;border:2px solid var(--haldi,#f59e0b);
+  background:conic-gradient(var(--haldi,#f59e0b) calc(var(--p,1)*360deg),var(--warn-bg,#fff7e6) 0);color:var(--ink,#111);font-weight:900;font-size:14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.sg-cd i{font-style:normal;font-size:15px}.sg-cd b{background:var(--surface,#fff);border-radius:999px;padding:1px 6px;color:var(--ink,#111)}
+.sg-cd.hot{border-color:#dc2626;animation:sgcdp 1s ease-in-out infinite}.sg-cd.hot b{color:#dc2626}
+@keyframes sgcdp{50%{transform:scale(1.07)}}@media (prefers-reduced-motion:reduce){.sg-cd.hot{animation:none}}`;
 document.head.appendChild(css);
 })();
 

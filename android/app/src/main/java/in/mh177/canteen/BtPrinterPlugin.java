@@ -387,6 +387,7 @@ public class BtPrinterPlugin extends Plugin {
         JSObject o = new JSObject();
         android.content.SharedPreferences p = OrderRingService.prefs(c);
         o.put("on", p.getBoolean("on", false));
+        o.put("gSnz", (double) p.getLong("gSnz", 0));
         o.put("running", OrderRingService.running);
         o.put("ringing", OrderRingService.ringing);
         o.put("pending", OrderRingService.pending);
@@ -444,6 +445,8 @@ public class BtPrinterPlugin extends Plugin {
         e.putInt("gTo", call.getInt("gTo", 22));
         e.putInt("gWait", call.getInt("gWait", 2));
         e.putBoolean("gOwner", call.getBoolean("gOwner", false));
+        // ⏳ 06-12: साथी ने ऐप में "20 मिनट बाद" दबाया → उतनी देर चुप (उलटी गिनती की सूचना)
+        try { Double gz = call.getDouble("gSnz"); if (gz != null && gz > 0) e.putLong("gSnz", gz.longValue()); } catch (Exception ignore) { }
         e.putBoolean("on", true);
         e.apply();
         Fs.set(getContext(), rt, call.getString("key", ""), call.getString("pid", ""), call.getString("name", null));

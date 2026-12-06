@@ -136,6 +136,25 @@ async def main():
         # घंटी की पट्टी: "20 मिनट बाद" + लॉग में ring/snz
         await pg.evaluate("S.isOwner=false")
         print("gtk chart ok")
+        # ⏳ 06-12: साथी के फोन पर "20 मिनट बाद" = नाम के पास उल्टी गिनती + APK को gSnz; हर बार अलग धुन; मालिक पर कुछ नहीं
+        r = await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const played=[];const kp=SRG.play;SRG.play=t=>played.push(t);
+          document.querySelectorAll('.sgnag').forEach(x=>x.remove());S.demo=false;
+          const ks=Object.keys(localStorage).filter(k=>k.startsWith('sg_snz_'));ks.forEach(k=>localStorage.removeItem(k));
+          const st0=SG.state;SG.state=()=>({open:null,close:null,last:null,L:[]});const bl=window.biller;
+          o.n1=SG.nag();document.getElementById('sgNag')&&document.getElementById('sgNag').remove();ks.forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>k.startsWith('sg_snz_')).forEach(k=>localStorage.removeItem(k));
+          o.n2=SG.nag();o.tones=played.slice();o.top=(document.querySelector('#sgNag span')||{}).textContent||'';
+          document.querySelector('[data-sgnag="later"]').click();await W(1200);const cd=document.getElementById('sgCd');o.cd=cd?cd.textContent:'';
+          o.g=SRG.gOpts();o.gs=o.g.gSnz&&o.g.gSnz>Date.now()+19*60000;
+          localStorage.setItem('sg_cd',String(Date.now()+60000));SG.cdDraw();o.hot=document.getElementById('sgCd').classList.contains('hot');
+          S.isOwner=true;SG.cdDraw();o.own=!!document.getElementById('sgCd');o.ownG=SRG.gOpts().gOn;S.isOwner=false;
+          localStorage.setItem('sg_cd','0');SG._cdOn=false;SG.cdDraw();o.gone=!document.getElementById('sgCd');
+          SG.state=st0;SRG.play=kp;S.demo=false;document.querySelectorAll('.sgnag').forEach(x=>x.remove());return o}""")
+        print(r)
+        assert r["n1"] and r["n2"] and len(r["tones"]) == 2 and r["tones"][0] != r["tones"][1], r
+        assert "19:5" in r["cd"] and r["gs"] and r["hot"] and not r["own"] and r["ownG"] is False and r["gone"], r
+        await pg.evaluate("S.tab='bill';showTab();localStorage.setItem('sg_cd',String(Date.now()+SG.CD-30000));SG.cdDraw()");await pg.wait_for_timeout(600)
+        await pg.screenshot(path=f"{SHOTS}/7-cd.png",clip={"x":0,"y":0,"width":400,"height":140})
+        await pg.evaluate("localStorage.setItem('sg_cd','0');SG._cdOn=false;SG.cdDraw()")
     srv.shutdown()
     assert not errs, errs
     print("✅ गल्ला-प्रबंधन टेस्ट पास")

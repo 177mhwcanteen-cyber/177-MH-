@@ -137,7 +137,7 @@ public class OrderRingService extends Service {
         if (!prefs(this).getBoolean("on", false)) { stopSelf(); return START_NOT_STICKY; }
         String a = intent != null ? intent.getAction() : null;
         if (A_GSIL.equals(a)) {
-            h.post(new Runnable() { public void run() { gSnooze = System.currentTimeMillis() + 600000L; if (pending == 0) stopSound(); gallaOff(); } });
+            h.post(new Runnable() { public void run() { long u = System.currentTimeMillis() + G_SNZ; gSnooze = u; prefs(OrderRingService.this).edit().putLong("gSnz", u).apply(); if (pending == 0) stopSound(); stopGTone(); gallaCd(u); } });
         } else if (A_SILENCE.equals(a)) {
             h.post(new Runnable() { public void run() { silenceAll(); } });
         } else if (A_TEST.equals(a)) {
@@ -253,6 +253,7 @@ public class OrderRingService extends Service {
         int H = k.get(Calendar.HOUR_OF_DAY), M = k.get(Calendar.MINUTE);
         String d = String.format(java.util.Locale.US, "%04d-%02d-%02d", k.get(Calendar.YEAR), k.get(Calendar.MONTH) + 1, k.get(Calendar.DAY_OF_MONTH));
         boolean owner = p.getBoolean("gOwner", false);
+        if (owner) { gallaOff(); return; }   // 06-12 (विक्रम जी): मालिक के फोन पर गल्ला-बज़र/सूचना कभी नहीं
         int wait = owner ? 15 : Math.max(0, p.getInt("gWait", 2));
         if (H < p.getInt("gFrom", 7) || H >= p.getInt("gTo", 22) || M < wait) { gallaOff(); return; }
         if (d.equals(gDoneD) && gDoneH >= H) { gallaOff(); return; }
@@ -268,25 +269,83 @@ public class OrderRingService extends Service {
             }
         }
         if (d.equals(dd) && (closed || lh >= H)) { gDoneD = d; gDoneH = closed ? 99 : lh; gallaOff(); return; }
-        if (t < gSnooze) return;
+        long snz = Math.max(gSnooze, p.getLong("gSnz", 0));
+        if (t < snz) { gallaCd(snz); return; }
+        gN++;
         gallaNote(H, owner, d.equals(dd) && lh >= 0 ? lh : -1, by);
-        if (!ringing && pending == 0 && t - gRang > 270000L) {
-            gRang = t;
-            startSound();
-            h.postDelayed(new Runnable() { public void run() { if (pending == 0) stopSound(); } }, 40000);
-        }
+        // 06-12 (विक्रम जी: "बज़र से परेशानी न हो, धुन बदलती रहे"): एक छोटी धुन (≈5 से., हर बार अलग), हर 10 मिनट में एक बार — लंबा अलार्म नहीं
+        if (!ringing && pending == 0 && t - gRang > 600000L) { gRang = t; playGTone(); }
+    }
+
+    static final long G_SNZ = 20 * 60000L;
+    private int gN = 0;
+    private MediaPlayer gmp;
+    private static final String[][] G_MSG = {
+        {"💵 गल्ला गिनती का समय — %s", "नोट गिनकर ऐप में लिख दें — बस 1 मिनट"},
+        {"🧮 %s की गिनती बाकी", "ऐप खोलें → 💵 अभी गिनें। बिज़ी हों तो ⏰ 20 मिनट बाद"},
+        {"📢 विक्रम जी ने बोला है — %s", "गल्ला गिनकर डालना है, फिर आराम से बिलिंग करें"},
+        {"✅ एक मिनट का काम — %s", "गल्ले के नोट गिनें और ऐप में लिखें"},
+        {"⏰ %s — गल्ला याद है?", "गिनती लिखते ही यह सूचना अपने-आप हट जाएगी"},
+        {"🙏 %s की गल्ला गिनती", "हिसाब साफ़ रहेगा — नोट गिनकर लिख दें"}
+    };
+
+    /** 🎵 हर बार अलग धुन (t1..t10 घूमती), एक बार बजे, फोन की अपनी आवाज़ पर — आवाज़ बढ़ाते नहीं */
+    private synchronized void playGTone() {
+        stopGTone();
+        try {
+            int k = 1 + (int) ((System.currentTimeMillis() / 60000L + gN * 3) % 10);
+            int id = getResources().getIdentifier("order_t" + k, "raw", getPackageName());
+            if (id == 0) return;
+            gmp = new MediaPlayer();
+            gmp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+            gmp.setDataSource(this, Uri.parse("android.resource://" + getPackageName() + "/" + id));
+            gmp.setLooping(false);
+            gmp.prepare();
+            gmp.start();
+            h.postDelayed(new Runnable() { public void run() { stopGTone(); } }, 5000);
+        } catch (Exception e) { stopGTone(); }
+        try {
+            if (vib != null) {
+                long[] pat = new long[]{0, 250, 150, 250};
+                if (Build.VERSION.SDK_INT >= 26) vib.vibrate(VibrationEffect.createWaveform(pat, -1));
+                else vib.vibrate(pat, -1);
+            }
+        } catch (Exception ignore) { }
+    }
+
+    private synchronized void stopGTone() {
+        try { if (gmp != null) { gmp.stop(); gmp.release(); } } catch (Exception ignore) { }
+        gmp = null;
+    }
+
+    /** ⏳ चुप के 20 मिनट: चुपचाप सूचना में उलटी घड़ी (बिना आवाज़) */
+    private long gCdShown = 0;
+    private void gallaCd(long until) {
+        if (gCdShown == until) return;
+        gCdShown = until;
+        try {
+            Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? new Notification.Builder(this, CH_WATCH) : new Notification.Builder(this);
+            b.setContentTitle("⏳ गल्ला गिनती — 20 मिनट का समय चल रहा है").setContentText("समय पूरा होने से पहले नोट गिनकर ऐप में लिख दें")
+                    .setSmallIcon(R.mipmap.ic_launcher).setOnlyAlertOnce(true).setOngoing(false).setAutoCancel(true)
+                    .setContentIntent(openApp(5, false)).setWhen(until).setShowWhen(true);
+            if (Build.VERSION.SDK_INT >= 24) { b.setUsesChronometer(true); b.setChronometerCountDown(true); }
+            if (Build.VERSION.SDK_INT >= 31) b.setTimeoutAfter(Math.max(1000L, until - System.currentTimeMillis()));
+            ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).notify(NID_GALLA, b.build());
+        } catch (Exception ignore) { }
     }
 
     private void gallaOff() {
+        gCdShown = 0;
         try { ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NID_GALLA); } catch (Exception ignore) { }
     }
 
     private void gallaNote(int H, boolean owner, int lastH, String by) {
         int a = H % 12 == 0 ? 12 : H % 12;
         String hh = a + (H < 12 ? " AM" : " PM");
-        String title = owner ? "⏰ " + hh + " की गल्ला गिनती नहीं हुई" : "💵 गल्ला गिनें — " + hh;
-        String txt = owner ? (lastH >= 0 ? "आख़िरी गिनती " + (lastH % 12 == 0 ? 12 : lastH % 12) + (lastH < 12 ? " AM" : " PM") + (by.length() > 0 ? " (" + by + ")" : "") : "आज अभी कोई गिनती नहीं") + " — ऐप खोलकर देखें"
-                : "इस घंटे के नोट गिनकर ऐप में लिखें (1 मिनट) — ऐप खोलें → 💵 अभी गिनें";
+        String[] m = G_MSG[(gN + H) % G_MSG.length];
+        String title = String.format(java.util.Locale.US, m[0], hh);
+        String txt = m[1];
+        gCdShown = 0;
         Intent si = new Intent(this, OrderRingService.class).setAction(A_GSIL);
         int fl = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
         PendingIntent sp = PendingIntent.getService(this, 9, si, fl);
@@ -296,7 +355,7 @@ public class OrderRingService extends Service {
                 .setPriority(Notification.PRIORITY_MAX).setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setOnlyAlertOnce(true).setAutoCancel(true)
                 .setContentIntent(openApp(5, false))
-                .addAction(new Notification.Action.Builder((android.graphics.drawable.Icon) null, "🔕 10 मिनट चुप", sp).build());
+                .addAction(new Notification.Action.Builder((android.graphics.drawable.Icon) null, "⏰ 20 मिनट बाद", sp).build());
         try { ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).notify(NID_GALLA, b.build()); } catch (Exception ignore) { }
     }
 
