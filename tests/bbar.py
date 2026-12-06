@@ -41,7 +41,7 @@ async def main():
           // कई ग्राहक
           const it=S.items.find(i=>!i.virtual&&i.active!==false&&+i.sale>0&&isPc(i.unit));
           o.empty=SBB.go(1);quickAdd(it,1);await W(50);o.n1=S.bt.length;o.cl=S.cart.length;o.toast=document.getElementById('toast').textContent;o.g1=SBB.go(1);await W(50);o.n2=S.bt.length;o.ai2=S.ai;o.cust2=S.cust.name;
-          o.cnt=document.querySelectorAll('#bts .sbb-ch').length+'/'+S.bt.length;o.flash=(document.getElementById('sbbFlash')||{}).textContent;
+          o.cnt=document.querySelectorAll('#bts .sbb-ch').length+'/'+S.bt.length;await W(500);o.hint=(document.getElementById('sbbHint')||{}).className;o.hint2=SBB.hint();o.flash=(document.getElementById('sbbFlash')||{}).textContent;
           o.g0=SBB.go(-1);await W(50);o.ai0=S.ai;o.back=S.cust.name;
           // स्वाइप (असली touch)
           const g=document.getElementById('grid');const T=(x)=>new Touch({identifier:1,target:g,clientX:x,clientY:300});
@@ -63,6 +63,7 @@ async def main():
         assert len(r["btns"])==3 and r["btns"][0].startswith("＋") and r["nocust"], r
         assert r["cust"][0]=="9876543210" and r["cust"][1]=="RAMESH" and "RAMESH" in r["cust"][2], r
         assert r["empty"] is False and r["n1"]==1 and r["g1"] is True and r["n2"]==2 and r["ai2"]==1 and r["cust2"]=="", r
+        assert r["hint"]=="on" and r["hint2"] is False, r  # E3: पहली बार एक ही बार
         assert r["cnt"]=="2/2" and "2 / 2" in r["flash"], r
         assert r["g0"] is True and r["ai0"]==0 and r["back"]=="RAMESH" and r["swipe"]==1, r
         assert r["rack"] and r["ck"] and r["st"] and r["stph"]=="9123456780", r

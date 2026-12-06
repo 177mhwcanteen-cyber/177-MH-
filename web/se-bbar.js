@@ -42,6 +42,7 @@ if(_rbt){renderBillTabs=function(){const el=document.getElementById("btabs");if(
   el.classList.remove("few");el.classList.add("sbb-bar");el.classList.toggle("sbb-busy",SBB.busy());
   renderBcust();const bt=document.getElementById("bts");bt.innerHTML=SBB.barHTML();
   const dp=document.getElementById("dpBtn");if(dp&&dp.parentElement===el&&el.lastElementChild!==dp)el.appendChild(dp);
+  if(S.bt.length>1&&!SBB._hinted){SBB._hinted=1;setTimeout(()=>{try{SBB.hint()}catch(e){}},400)}
   if(!bt._sbb){bt._sbb=1;bt.addEventListener("scroll",SBB.shade,{passive:true})}
   const a=bt.querySelector('[aria-pressed="true"]');if(a){const L=a.offsetLeft-bt.offsetLeft,R=L+a.offsetWidth;if(L<bt.scrollLeft)bt.scrollLeft=L-4;else if(R>bt.scrollLeft+bt.clientWidth)bt.scrollLeft=R-bt.clientWidth+4}
   SBB.shade()}}
@@ -102,6 +103,11 @@ document.addEventListener("touchstart",e=>{if(typeof S==="undefined"||S.tab!=="b
   const t=e.touches[0];T=noSwipe(e.target)?null:{x:t.clientX,y:t.clientY,ts:Date.now()}},{passive:true});
 document.addEventListener("touchend",e=>{if(!T)return;const t=e.changedTouches[0],dx=t.clientX-T.x,dy=t.clientY-T.y,dt=Date.now()-T.ts;T=null;
   if(Math.abs(dx)>80&&Math.abs(dy)<45&&dt<700)SBB.go(dx<0?1:-1)},{passive:true});
+/* E3 (06-12): स्वाइप का पहली बार संकेत — दूसरा बिल खुलते ही एक बार (फोन में se_swhint) */
+SBB.hint=function(){try{if(localStorage.getItem("se_swhint"))return false;localStorage.setItem("se_swhint","1")}catch(e){return false}
+  let h=document.getElementById("sbbHint");if(!h){h=document.createElement("div");h.id="sbbHint";h.setAttribute("role","status");document.body.appendChild(h)}
+  h.innerHTML=`<b>👆 टिप</b> ← उँगली बाएँ खिसकाएँ = अगला / नया ग्राहक · → दाएँ = पिछला बिल<button type="button" aria-label="ठीक है">ठीक है</button>`;h.className="on";
+  h.querySelector("button").onclick=()=>{h.className=""};clearTimeout(SBB._ht);SBB._ht=setTimeout(()=>{h.className=""},6000);return true};
 /* ---------- 2ख) ⚡ तेज़ बिल-सेव (योजना भाग B, 06-12) ----------
    पहला सामान जुड़ते ही चालू टैब का बिल नंबर (और फास्ट फूड हो तो टोकन) पीछे से आरक्षित — t.no/t.noDate, t.tok/t.tokDate।
    ✕ से टैब बंद हो तो नंबर फोन की "बचे नंबर" सूची (se_spare_no) में — अगला बिल वही लेता है (क्रम में खाली नंबर न बने)।
@@ -202,6 +208,8 @@ html body #btabs.sbb-bar .sbb-t.sbb-off{opacity:0;width:0;padding:0;border-width
 html body #btabs.sbb-bar .ptsp{align-self:center}
 html body #btabs.sbb-bar #dpBtn{width:58px!important;min-height:0!important;margin:0!important;align-self:stretch}
 html body #btabs.sbb-bar .sbb-t:active,html body #btabs.sbb-bar .sbb-ch:active{transform:scale(.96)}
+#sbbHint{position:fixed;left:12px;right:12px;bottom:90px;z-index:98;background:#111827;color:#fff;border-radius:16px;padding:12px 14px;font:600 14.5px/1.4 inherit;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;gap:8px;align-items:center}
+#sbbHint.on{display:flex;animation:spcB .3s}#sbbHint b{flex:none;color:#fbbf24}#sbbHint button{margin-left:auto;flex:none;border:0;border-radius:10px;padding:7px 12px;background:#f97316;color:#fff;font:800 13px inherit}
 .sbb-cf{display:grid;gap:6px;margin:4px 0 8px}.sbb-cf label{display:flex;align-items:center;gap:6px;border:1px solid var(--line,#ddd);border-radius:12px;padding:0 10px;background:var(--surface,#fff)}
 .sbb-cf input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:700 17px inherit;padding:11px 0}
 .sbb-ck{margin:0 0 8px;border:1.5px dashed var(--line,#ccc);border-radius:12px;padding:6px 10px}.sbb-ck summary{cursor:pointer;font-weight:700;list-style:none}.sbb-ck summary em{float:right;font-style:normal;color:var(--muted);font-size:12.5px}

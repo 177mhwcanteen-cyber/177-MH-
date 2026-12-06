@@ -74,6 +74,7 @@ const MAP=[
  {key:"new",i:"➕",n:"नया सामान जोड़ें",d:"नाम, भाव, बारकोड, रैक — हाथ से",g:"saman",kw:"new item add"},
  {key:"photo",id:/^sphCard$/,i:"📸",n:"सामान की फोटो",d:"असली फोटो जोड़ें · बाकी फोटो देखें",g:"saman",kw:"photo image"},
  {key:"sbc",id:/^sbcCard$/,i:"🔖",n:"बारकोड पहरा",d:"बिना बारकोड वाले सामान · छपे / लगे",g:"saman",kw:"barcode"},
+ {key:"pchk",id:/^spcSet$/,i:"💲",n:"भाव जाँच",d:"छूट की सीमा % — इससे ज़्यादा पर साथी को दोबारा दबाना",g:"saman",kw:"bhav jaanch discount limit pcmax mrp"},
  {key:"rack",id:/^srkCard$/,i:"📍",n:"रैक और खाने",d:"रैक का नक्शा · खाने के स्टिकर · रैक बदलें",g:"saman",kw:"rack khana sticker"},
  {key:"plog",t:/रेट बदलने का रिकॉर्ड/,i:"📝",n:"भाव बदलने का रिकॉर्ड",d:"किसने, कब, कौन-सा भाव बदला",g:"saman",kw:"price log"},
  {key:"shop",i:"🏪",n:"दुकान की जानकारी",d:"WhatsApp व ऑर्डर नंबर · UPI · संस्थाएँ",g:"dukan",kw:"upi whatsapp number sanstha"},

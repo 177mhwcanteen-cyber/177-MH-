@@ -20,7 +20,7 @@ async def main():
     await pg.route("**/migrate.json",lambda r:r.fulfill(body=open(H+"/fixture-migrate.json").read(),content_type="application/json"))
     await pg.goto("http://127.0.0.1:8814/index.html");await pg.wait_for_timeout(1800)
     await pg.evaluate("""(()=>{S.isOwner=true;S.staff='मुकेश भाई';const P=S.items.filter(i=>!i.virtual&&i.unit==='pc'&&i.id!=='xyz'&&!['fast','mela','mithai'].includes(mcat(i))).slice(0,4);window._P=P;
-      P[0].sale=0;P[1].mrp=0;P[1].sale=20;P[1].cat='kirana';P[2].rack='';P[2].sale=15;P[3].sale=12;P[3].rack='7-4';P[3].code='7777';P[0].rack='7-4';P[0].code='7778';
+      P[0].sale=0;P[0].mrp=50;P[0].cost=10;/* 06-12 E2: सुधार में भी भाव-पहरा — साफ़ MRP/खरीद */P[1].mrp=0;P[1].sale=20;P[1].cat='kirana';P[2].rack='';P[2].sale=15;P[3].sale=12;P[3].rack='7-4';P[3].code='7777';P[0].rack='7-4';P[0].code='7778';
       S.tab='bill';S.toolsOpen=true;showTab()})()""");await pg.wait_for_timeout(300)
     ok(await pg.locator("[data-sudopen]").count()==1,"🧰 औज़ार में 🛠️ सुधार")
     await pg.click("[data-sudopen]");await pg.wait_for_timeout(300)
@@ -30,6 +30,8 @@ async def main():
     await pg.click('[data-sdf="sale"]');await pg.wait_for_timeout(200)
     pid=await pg.evaluate("_P[0].id")
     await pg.fill("#sdQ",await pg.evaluate("_P[0].code"));await pg.wait_for_timeout(500)
+    await pg.fill(f'[data-sdin="{pid}"]',"60");await pg.click(f'[data-sdok="{pid}"]');await pg.wait_for_timeout(500)
+    ok(await pg.evaluate("_P[0].sale")==0 and "MRP" in (await pg.text_content("#toast") or ""),"E2: MRP ₹50 से ऊपर ₹60 — सुधार में भी रुका")
     await pg.fill(f'[data-sdin="{pid}"]',"25");await pg.click(f'[data-sdok="{pid}"]');await pg.wait_for_timeout(600)
     ok(await pg.evaluate("_P[0].sale")==25 and await pg.locator(f'#sudSheet [data-sdrow="{pid}"]').count()==0,"भाव लिखा → सामान में लगा, सूची से हटा")
     # MRP

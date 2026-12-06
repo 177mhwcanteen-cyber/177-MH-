@@ -43,6 +43,10 @@ const AU=v=>firebase.firestore.FieldValue.arrayUnion(v);
 SUD.logFix=function(e){e={ts:Date.now(),by:S.uid||"",byName:who(),...e};SUD.log.unshift(e);
   if(!S.demo&&S.db)S.db.doc(META("fixlog")).set({log:AU(e),ts:e.ts},{merge:true}).catch(()=>{});return e};
 SUD.apply=async function(it,patch,lbl){if(!it)return false;const id=it.id,old={};Object.keys(patch).forEach(k=>old[k]=it[k]);
+  /* E2 (06-12): भाव/MRP बदलने पर भी भाव-पहरा — MRP से ऊपर बंद, साथी खरीद से नीचे बंद, ज़्यादा छूट पर दोबारा दबाना */
+  if(window.SPC&&SPC.guard&&("sale" in patch||"mrp" in patch)){const nm=+("mrp" in patch?patch.mrp:it.mrp)||0,ns=+("sale" in patch?patch.sale:it.sale)||0;
+    if(nm>0&&ns>nm+0.009){toast("⛔ बिक्री ₹"+ns+" MRP ₹"+nm+" से ज़्यादा — पहले भाव ठीक करें");return false}
+    if("sale" in patch){const g=SPC.guard({...it,mrp:nm},ns);if(!g.ok){toast(g.msg);return false}}}
   let how="ok";
   if(!S.demo&&S.db){const meta={fixTs:Date.now(),fixBy:S.uid||"",fixByName:who()};
     try{if(!S.isOwner&&Object.keys(patch).length===1&&"sale"in patch){await S.db.doc("items/"+id).update({sale:patch.sale,rateTs:Date.now(),rateBy:S.uid||"",rateByName:who(),ratePrev:num(old.sale)})}

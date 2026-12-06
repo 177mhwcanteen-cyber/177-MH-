@@ -93,6 +93,12 @@ async def main():
         assert c["pop"] and "पहले बिक्री" in c["t1"] and c["m1"]==100, c
         assert c["pl"]==2 and c["f"]==["mrp","rack"] and c["it"]==[120,"11-3"] and c["db"][0]==120 and c["db"][1]=="11-3" and c["db"][2], c
         assert c["my"]>=2 and c["myList"] and c["ownCost"] and set(c["chips"])>={"mrp","rack","sale"}, c
+        # 🅴 E1 सीमा सेटिंग + E2 सुधार में भाव-पहरा
+        e=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.tab='set';showTab();await W(300);o.card=!!document.getElementById('spcSet');
+          document.querySelector('[data-spcmax="30"]').click();await W(300);o.max=SPC.max();o.db=(window.__MOCK__['settings']||{}).main&&window.__MOCK__['settings'].main.pcMax;
+          const it=S.items.find(i=>!i.virtual&&+i.sale>0);it.mrp=100;it.sale=90;o.sud=window.SUD?await SUD.apply(it,{sale:150},'t'):null;o.sale=it.sale;
+          document.querySelector('[data-spcmax="20"]').click();await W(200);S.tab='bill';showTab();return o}""")
+        print(e); assert e["card"] and e["max"]==30 and e["db"]==30 and e["sud"] is False and e["sale"]==90, e
         assert not [e for e in errs if "404" not in e], errs
         print("✅ भाव जाँच टेस्ट पास")
         await b.close()

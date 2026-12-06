@@ -170,6 +170,14 @@ SPC.saveEdit=async function(it){const $i=id=>document.getElementById(id);if(!$i(
   SPC.last={id:it.id,ch,logs};return true};
 /* "MRP नहीं" से हटते ही हरा ✓ उछाल */
 SPC.pop=function(id){const b=document.getElementById("spcBody");if(!b)return;const d=document.createElement("div");d.className="spc-ok";d.textContent="✓ MRP भरा — सूची से हटा";b.prepend(d);setTimeout(()=>d.remove(),1400)};
+/* ---------- E1: सेटिंग → 💲 भाव जाँच → छूट की सीमा (settings.pcMax, 5-80%, पहले से 20) ---------- */
+SPC.settingsHTML=function(){if(!own())return "";const v=SPC.max();return `<div class="card2" id="spcSet"><h3 style="margin:0 0 4px">💲 भाव जाँच</h3>
+  <p class="note" style="margin:0 0 8px">MRP से इतने % से ज़्यादा छूट पर साथी को दोबारा दबाना पड़ेगा, भाव जाँच में "⚠ गड़बड़" और आपकी रिपोर्ट में लाल। अभी: <b>${v}%</b></p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${[10,15,20,25,30].map(x=>`<button type="button" class="chip" data-spcmax="${x}" aria-pressed="${v===x}">${x}%</button>`).join("")}
+  <input class="inp" id="spcMaxIn" inputmode="numeric" style="width:76px" placeholder="%" aria-label="छूट की सीमा %"><button type="button" class="chip" data-spcmax="in">✓</button></div></div>`};
+SPC.setMax=async function(v){v=Math.round(n(v));if(!(v>=5&&v<=80)){toast("5 से 80 के बीच % लिखें");return false}
+  S.settings=S.settings||{};S.settings.pcMax=v;if(typeof saveSetting==="function")await saveSetting({pcMax:v});const c=document.getElementById("spcSet");if(c)c.outerHTML=SPC.settingsHTML();return true};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-spcmax]");if(!b||!own())return;const v=b.dataset.spcmax==="in"?(document.getElementById("spcMaxIn")||{}).value:b.dataset.spcmax;SPC.setMax(v)});
 if(window.SR){SR._rateSheetOld=SR.rateSheet;SR.rateSheet=function(it){return SPC.editPop(it)}}
 const css=document.createElement("style");css.textContent=`
 .spc-ep .spc-eg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:2px 0 4px}.spc-ep .spc-eg.own{grid-template-columns:1fr 1fr}
