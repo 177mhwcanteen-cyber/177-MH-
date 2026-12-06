@@ -434,7 +434,7 @@ SL.syncBar=function(keep){try{SL.tray(keep)}catch(e){}const sb=$("#sbar");if(!sb
     <button type="button" class="lb-go" data-lblgo ${n?"":"disabled"} aria-label="लेबल की लिस्ट खोलें और छापें">📋 ${Q.length}·${n} ›</button><button type="button" class="lb-x" data-lbloff aria-label="बारकोड मोड बंद करें">✕</button>`};
 function bindBar(b){
   b.addEventListener("click",e=>{const c=s=>e.target.closest(s);
-    if(c("[data-lbloff]")){S.lblMode=false;renderBill();return}
+    if(c("[data-lbloff]")){S.lblMode=false;renderBill();try{SL.syncBar()}catch(x){}return}
     if(c("[data-lblgo]")){S.tab="label";showTab();return}
     const p=c("[data-lbp]"),m=c("[data-lbm]");if(p||m){const r=Q.find(x=>x.id===V.last);if(!r)return;r.n=Math.max(0,Math.min(500,(+r.n||0)+(p?1:-1)));
       if(!r.n){Q=Q.filter(x=>x!==r);V.last=""}saveQ();SL.syncBar();SL.marks()}});
