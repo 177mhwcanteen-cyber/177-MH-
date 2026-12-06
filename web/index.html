@@ -1394,7 +1394,7 @@ function priceAsk(it){const o=+it.oldSale||0;
   <div class="sh-head"><div><h3>💲 ${esc(SE.capNm(it.name))} — भाव पक्का करें</h3><span class="note">${o?`पहले (पुराने ऐप में) ${rs(o)}${it.unit==="kg"?"/किलो":""} में बिका`:"पहले का भाव नहीं मिला"}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
   <label class="fld">अब का भाव ₹${it.unit==="kg"?" / किलो":""}<input class="inp" id="paV" inputmode="decimal" placeholder="${o||""}" style="font-size:22px"></label>
   <div class="row2" style="margin-top:10px">${o?`<button class="big ghost" data-pakeep>✓ ${rs(o)} ही रखें</button>`:""}<button class="big" data-paok>नया भाव लगाएँ</button></div></div></div>`;
-  const done=async v=>{if(!(v>0)){toast("भाव लिखें");return}const old=+it.sale||0;it.sale=v;if(it.cat!=="kirana"||!+it.mrp)it.mrp=v;
+  const done=async v=>{if(!(v>0)){toast("भाव लिखें");return}const old=+it.sale||0;if(window.SPC){const g=SPC.guard(it.cat!=="kirana"||!+it.mrp?{...it,mrp:0}:it,v);if(!g.ok){beep(false);toast(g.msg);return}}it.sale=v;if(it.cat!=="kirana"||!+it.mrp)it.mrp=v;
     try{if(!S.demo){await S.db.collection("items").doc(it.id).update({sale:v,...(S.isOwner?{mrp:it.mrp}:{}),rateTs:Date.now(),rateBy:S.uid||"",rateByName:biller(),ratePrev:old});logPrice(it.id,"sale",old,v)}}catch(e){toast("सेव नहीं हुआ — "+(e.code||e.message||""));return}
     closeSheet();toast("✓ "+it.name+" · "+rs(v));renderBill()};
   $("#sheet").onclick=e=>{if(e.target.matches("[data-close]")){closeSheet();return}if(e.target.closest("[data-pakeep]"))done(o);if(e.target.closest("[data-paok]"))done(parseFloat($("#paV").value)||0)};
@@ -2407,7 +2407,7 @@ function renderDay(){
   const d=S.billsDate,c=cashCalc(d),rows=stockRows();
   const _k=window.SF?SF.dayKpi():{buy:0,short:0};const buyTot=_k.buy,shortTot=_k.short;
   const quick=["बिजली","गैस सिलेंडर","चाय-नाश्ता","पॉलीथीन / थैली","सफ़ाई","भाड़ा / ऑटो","हम्माली"];
-  $("#p-day").innerHTML=`<div class="daterow"><h2 class="sec" style="margin:0;flex:1">दिन का हिसाब</h2><input class="inp" type="date" id="dayDate" value="${d}" aria-label="तारीख"></div>
+  $("#p-day").innerHTML=`<div class="daterow"><h2 class="sec" style="margin:0;flex:1">दिन का हिसाब</h2>${window.SPC?SPC.chipHTML():""}<input class="inp" type="date" id="dayDate" value="${d}" aria-label="तारीख"></div>
   ${S.isOwner&&window.SF&&SF.dsegHTML?SF.dsegHTML():""}${S.isOwner&&window.SG&&SG.liveHTML?SG.liveHTML():""}<div data-ds="sar">${window.SF&&SF.ownerBriefHTML?SF.ownerBriefHTML():""}</div>
   <div class="kpis" ${S.isOwner?"hidden":""}><div class="kpi"><span>आज की खरीद (माल)</span><b>${rs(buyTot)}</b></div><div class="kpi red"><span>खर्चा</span><b>${rs(c.khAll)}</b></div>
   ${S.isOwner?`<div class="kpi ${shortTot>0?"red":""}"><span>माल में कमी (बिक्री रेट)</span><b>${rs(shortTot)}</b></div><div class="kpi"><span>गल्ला</span><b style="font-size:16px;padding-top:6px">${diffPill(c.diff)}</b></div>`:""}</div>
@@ -2922,6 +2922,7 @@ boot();
 <script src="se-sudhar.js"></script>
 <script src="se-galla.js"></script>
 <script src="se-charts.js"></script>
+<script src="se-pchk.js"></script>
 <script src="se-open.js"></script>
 <script src="se-return.js"></script>
 <script src="se-items.js"></script>
