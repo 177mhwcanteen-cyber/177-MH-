@@ -31,6 +31,7 @@ const ACTS=[
  {k:"rkx",i:"📍",t:"रैक बदलें",d:"माल एक खाने से दूसरे खाने में",g:"maal",run:()=>SRX.open(),need:"SRX",kw:"rack transfer khana जगह"},
  {k:"rkv",i:"🗄️",t:"रैक देखें",d:"किस खाने में क्या रखा है",g:"maal",run:()=>SRX.open(null,{tab:"rack"}),need:"SRX",kw:"rack khana kahan कहाँ"},
  {k:"rki",i:"🧠",t:"जमावट के सुझाव",d:"क्या कहाँ रखना ठीक रहेगा",g:"maal",run:()=>SRX.open(null,{tab:"idea"}),need:"SRX",kw:"sujhav idea supermarket"},
+ {k:"mtag",i:"🍬",t:"मिठाई टैग",d:"ट्रे के आगे सुंदर नाम-भाव टैग (बिना बारकोड)",g:"chhap",run:()=>SMT.open(),need:"SMT",kw:"mithai sweet tag tray label mithaai मिठाई टैग ट्रे"},
  {k:"label",i:"🏷️",t:"लेबल छापें",d:"भाव और बारकोड के स्टिकर",g:"chhap",tab:"label",kw:"label barcode sticker print"},
  {k:"prn",i:"🖨️",t:"प्रिंटर जोड़ें",d:"इस फोन में बिल / लेबल प्रिंटर चुनें",g:"chhap",run:()=>prnGo(),need:"prnGo",kw:"printer printar प्रिंटर bluetooth naya नया label bill"},
  {k:"sbc",i:"🔖",t:"बारकोड पहरा",d:"जिन पर बारकोड नहीं — छापें, लगाएँ",g:"chhap",run:()=>SBC.open("need"),need:"SBC",kw:"barcode pehra"},
