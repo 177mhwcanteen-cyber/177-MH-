@@ -268,8 +268,11 @@ async def main():
         await pg.click('[data-tab="bill"]'); await pg.wait_for_timeout(200)
         print("market buy ok", mb[0]["no"], mb[0]["total"])
         # झलक: तम्बाकू टाइलें + मिठाई का छोटा पॉपअप (सिर्फ़ स्क्रीनशॉट)
-        mig = json.load(open(os.path.join(WWW, "migrate.json"), encoding="utf-8"))
-        extra = [dict(v, id=k, sale=(v.get("mrp") or 20)) for k, v in mig["items"].items() if k.startswith("t-")]
+        # नकली (टेस्ट वाले) कोड-सामान — असली सिगरेट-कोड/डेटा टेस्ट में कभी नहीं (भैरव में भी यही टेस्ट चलता है)
+        T = dict(cat="kirana", sub="tob", unit="pc", active=True, emoji="📦", hi="", order=0)
+        extra = [dict(T, id="t-vimal", name="TEST POUCH (1 पाउच)", perPack=22, secret="X-20", mrp=8, sale=8, track=True, code="6020", barcode=""),
+                 dict(T, id="t-vimal-pk", name="TEST POUCH पैकेट (22 पाउच)", packOf="t-vimal", perPack=22, secret="X-21", mrp=176, sale=176, track=False, code="6021", barcode=""),
+                 dict(T, id="t-rajni", name="TEST POUCH ₹20 (1 पाउच)", secret="X-25", mrp=20, sale=20, track=True, code="6025", barcode="")]
         extra.append(dict(id="m-kaju", name="Kaju Katli", hi="काजू कतली", emoji="", cat="mithai", unit="kg", sale=880, active=True, order=0))
         extra.append(dict(id="m-paneer", name="Paneer", hi="पनीर", emoji="", cat="mithai", unit="kg", sale=360, active=True, order=0))
         await pg.evaluate("x=>{S.items.push(...x);S.cat='kirana';S.sub='all';renderBill()}", extra)
