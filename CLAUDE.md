@@ -39,7 +39,7 @@
 - Firebase प्रोजेक्ट `mh177-canteen` (Firestore + Email लॉगिन) · नियम `firestore.rules` (विक्रम जी खुद Firebase में डालते हैं)।
 - CI: `.github/workflows/build.yml` → GitHub Pages (OTA अपडेट) + APK (releases/latest/download/mh-wet-canteen.apk)।
   `.github/check-request` बदलने पर check.yml जाँच करके `checks/report.txt` लिखता है।
-- Sentry: org `vbe-tt`, project `mh177-canteen` — फोन की गलतियाँ यहीं आती हैं (se-watch.js, बिना SDK)।
+- Sentry: org `vbe-46` (vikram7charan@gmail.com, Claude से जुड़ा; 06-12-2026 तक `vbe-tt` था), project `mh177-canteen` — फोन की गलतियाँ यहीं आती हैं (se-watch.js, बिना SDK)।
 - बहन ऐप (इन्हीं की अच्छी चीज़ें यहाँ लाई गई हैं): `177mhwcanteen-cyber/bhairav-canteen-app`, `177mhwcanteen-cyber/sabji-express-app`।
   🥬 सब्ज़ी एक्सप्रेस का कुछ भी छूना हो (यहाँ का `web/order` सब्ज़ी वाला हिस्सा भी) → पहले sabji-express-app की `docs/SHURU-YAHAN-SE.md` (अभी की हालत, 🔒 काम-ताला)।
 

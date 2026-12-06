@@ -4,7 +4,8 @@
    • बिना SDK — सीधे Sentry के envelope पते पर (ऐप हल्का रहे) */
 (function(){
 "use strict";
-const DSN={host:"o4512374822797312.ingest.us.sentry.io",pid:"4512374836559872",key:"43706bc0b739a0a6488a0f0f4b609736"};
+/* 06-12-2026: vbe-tt (177mhwcanteen@gmail.com, पासवर्ड वाला) से vbe-46 (vikram7charan, Claude से जुड़ा) पर — विक्रम जी "3600 Sentry बदलो" */
+const DSN={host:"o4512552656044032.ingest.us.sentry.io",pid:"4512553057648640",key:"b66c9e45bfb30828cb28dde4ffcb3aa5"};
 const off=/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)||/[?&]nowatch/.test(location.search);
 const seen={};let sent=0;const crumbs=[];
 const uid=()=>([1e7]+1e3+4e3+8e3+1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)).replace(/-/g,"");
