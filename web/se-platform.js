@@ -758,7 +758,10 @@ SE.autoUpdateLoop=function(toast){if(SE._loop)return;SE._loop=1;
 SE.applyUpdateNow=async()=>{if(SE._pendingBundle)try{_markTry(SE._pendingBundle.version||"");await N.CapacitorUpdater.set({id:SE._pendingBundle.id})}catch(e){}};
 
 /* वेब (Chrome) के लिए ऑफ़लाइन कैश */
-if(!SE.isNative&&"serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+if(!SE.isNative&&"serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+  /* 07-12: सिर्फ़ "load" पर था — कोई फोटो/फ़ॉन्ट अटके तो load कभी नहीं आता और ऑफ़लाइन कैश बनता ही नहीं (tests/desk.py) → 5 से. बाद भी */
+  const swReg=()=>{if(SE._swReg)return;SE._swReg=1;navigator.serviceWorker.register("sw.js").catch(()=>{})};
+  if(document.readyState==="complete")swReg();else{window.addEventListener("load",swReg);setTimeout(swReg,5000)}}
 })();
 
 /* 🏷️ दुकान का नाम (विक्रम जी, 12-11-2026): हर जगह "177 वेट कैंटीन / 177 WET CANTEEN", पता सिर्फ़ "बाड़मेर" — पुरानी सेटिंग में सेव नाम भी दिखाते समय ऐसे ही (डेटा दोबारा नहीं लिखते) */

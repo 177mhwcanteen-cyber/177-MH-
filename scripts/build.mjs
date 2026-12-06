@@ -73,10 +73,12 @@ self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==R).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||u.pathname.includes("/update/"))return;
 const p=u.pathname;
-if(/\/p\/[^/]+\.(jpe?g|png|webp)$/i.test(p)){e.respondWith(caches.open(R).then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(x=>{if(x.ok){c.put(e.request,x.clone());trim()}return x}))));return}
-if(/\/data\/.+\.json$/i.test(p)){e.respondWith(fetch(e.request).then(x=>{if(x.ok){const y=x.clone();caches.open(R).then(c=>c.put(e.request,y))}return x}).catch(()=>caches.open(R).then(c=>c.match(e.request)).then(r=>r||Response.error())));return}
+if(/\\/p\\/[^/]+\\.(jpe?g|png|webp)$/i.test(p)){e.respondWith(caches.open(R).then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(x=>{if(x.ok){c.put(e.request,x.clone());trim()}return x}))));return}
+if(/\\/data\\/.+\\.json$/i.test(p)){e.respondWith(fetch(e.request).then(x=>{if(x.ok){const y=x.clone();caches.open(R).then(c=>c.put(e.request,y))}return x}).catch(()=>caches.open(R).then(c=>c.match(e.request)).then(r=>r||Response.error())));return}
 e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
 `);
+/* 07-12: sw.js में \/ (template में) बिखरकर // टिप्पणी बन गया था → SW बना ही नहीं, ऑफ़लाइन कैश बंद (tests/desk.py)। अब build ही रुके */
+try { new Function(fs.readFileSync(path.join(OUT, "sw.js"), "utf8")); } catch (e) { console.error("⛔ sw.js में गलती:", e.message); process.exit(1); }
 
 // 6) dist = वेबसाइट (GitHub Pages) + Android अपडेट ज़िप
 cp(OUT, DIST);
