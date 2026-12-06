@@ -26,6 +26,17 @@ async def staff(pg):
 async def owner(pg):
     await pg.click('[data-lg="to-owner"]');await pg.fill("#lgEmail","sabziexpress3600@gmail.com");await pg.fill("#lgPass","secret123")
     await pg.click('[data-lg="owner-go"]');await pg.wait_for_selector("#lock",state="hidden");await pg.wait_for_timeout(1200)
+WHO="""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};let ram=200e6;
+  window.Capacitor={Plugins:{BtPrinter:{deviceHealth:async()=>({ramFree:ram,ramTotal:2e9,diskFree:800e6,diskTotal:16e9,cache:320e6,battery:40,files:true}),
+    clearCache:async()=>({before:320e6,after:5e6,freed:315e6}),openCleaner:async()=>({how:'files-clean'}),restartApp:async()=>({}),powerMenu:async()=>({ok:false,need:'a11y'})}}};SE.isNative=true;
+  if(typeof closeSheet==='function')closeSheet();document.getElementById('who').click();await W(700);
+  const box=document.querySelector('#sheet #shlWho');o.box=!!box;o.rings=box?box.querySelectorAll('.shl-g svg').length:0;o.btn=box?box.querySelectorAll('.shl-mini button').length:0;
+  const all=[...document.querySelectorAll('#sheet button,#sheet .big')].map(x=>x.textContent);o.prn=all.some(t=>t.includes('प्रिंटर'));
+  o.t1=box.innerText;ram=900e6;await W(4600);o.t2=document.querySelector('#shlWhoBody').innerText;o.live=o.t1!==o.t2;
+  SHL.lastClean=null;document.querySelector('#shlWho [data-shl="clean"]').click();await W(50);for(let i=0;i<30&&!document.querySelector('#shlWho .shl-done');i++)await W(100);o.done=(document.querySelector('#shlWho .shl-done')||{}).textContent||'';for(let i=0;i<30&&document.querySelector('#shlWho button:disabled');i++)await W(100);
+  document.querySelector('#shlWho [data-shl="power"]').click();await W(300);const hh=document.querySelector('#shlWho #shlHelp');o.help=hh?(hh.hidden?'HID:':'')+hh.textContent:'NONE';o.nh=document.querySelectorAll('#shlHelp').length;
+  const r=document.querySelector('#shlWho').getBoundingClientRect();o.w=r.width;o.over=document.querySelector('#sheet .sheet').scrollWidth>document.querySelector('#sheet .sheet').clientWidth+1;
+  document.querySelector('#shlWho [data-shl="open"]').click();await W(500);o.full=!!document.querySelector('#sheet .shl');return o}"""
 async def main():
     users={"sabziexpress3600@gmail.com":{"uid":"own","pw":"secret123"}}
     async with async_playwright() as p:
@@ -59,6 +70,19 @@ async def main():
         assert r["kept"]==[True,True,True,True] and r["wx"] is None and r["sw"]==0 and r["srr"]==0, r
         assert "सुलभता" in r["help"] and r["lite"] and not r["lite2"] and r["who"] and r["liteCh"], r
         assert r["calls"].startswith("h") and "c" in r["calls"] and "f" in r["calls"] and "p" in r["calls"], r
+        w=await pg.evaluate(WHO);print("मालिक 👤",{k:v for k,v in w.items() if k not in("t1","t2")})
+        assert w["box"] and w["rings"]==3 and w["btn"]==6 and w["prn"] and w["live"] and "300 MB" in w["done"] and "सुलभता" in w["help"] and not w["over"] and w["full"], w
+        for th in ("light","dark"):
+            await pg.evaluate(f"document.documentElement.dataset.theme='{th}';closeSheet();document.getElementById('who').click()");await pg.wait_for_timeout(700)
+            await pg.screenshot(path=os.path.join(SHOTS,f"health-who-{th}.png"))
+        await pg.evaluate("document.documentElement.dataset.theme='light';closeSheet();S.tab='set';showTab()");await pg.wait_for_timeout(300)
+        await pg.fill("#stName","दिनेश जी");await pg.fill("#stPhone","8209593527");await pg.fill("#stPin","482916");await pg.click("[data-staffadd]");await pg.wait_for_timeout(800)
+        mock=await pg.evaluate("window.__MOCK__");users=await pg.evaluate("window.__USERS__")
+        pg2=await page(b,mock,users);await staff(pg2)
+        w=await pg2.evaluate(WHO);print("साथी 👤",{k:v for k,v in w.items() if k not in("t1","t2")})
+        assert w["box"] and w["rings"]==3 and w["btn"]==6 and w["prn"] and w["live"] and "300 MB" in w["done"] and not w["over"] and w["full"], w
+        await pg2.evaluate("closeSheet();document.getElementById('who').click()");await pg2.wait_for_timeout(700)
+        await pg2.screenshot(path=os.path.join(SHOTS,"health-who-saathi.png"));await pg2.context.close()
         for th in ("light","dark"):
             await pg.evaluate(f"document.documentElement.dataset.theme='{th}';SHL.open()");await pg.wait_for_timeout(600)
             await pg.screenshot(path=os.path.join(SHOTS,f"health-{th}.png"))

@@ -92,7 +92,8 @@ SHL.open=async function(){const sh=document.getElementById("sheet");if(!sh)retur
     <div class="sh-head"><div><h3>📱 फोन की सेहत</h3><span class="note">धीमा लगे तो यहीं से ठीक करें</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
     <div id="shlBody"><p class="note">⏳ फोन की जाँच…</p></div></div></div>`;
   const o=await SHL.info();const b=document.getElementById("shlBody");if(b)b.innerHTML=SHL.bodyHTML(o)};
-const redraw=async()=>{const b=document.getElementById("shlBody");if(!b)return;b.innerHTML=SHL.bodyHTML(await SHL.info())};
+const redraw=async()=>{const b=document.getElementById("shlBody"),w=document.getElementById("shlWhoBody");if(!b&&!w)return;const o=await SHL.info();if(b)b.innerHTML=SHL.bodyHTML(o);if(w)w.innerHTML=SHL.whoBodyHTML(o)};
+SHL.redraw=redraw;
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-shl]");if(!b)return;e.preventDefault();const k=b.dataset.shl;
   if(k==="open"){SHL.open();return}
   b.disabled=true;const sm=b.querySelector("small"),old=sm?sm.textContent:"";if(sm)sm.textContent="⏳ …";
@@ -101,6 +102,26 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-shl]
     else if(k==="power"){await SHL.power()}else if(k==="net"){await SHL.net();await redraw();return}
     else if(k==="lite"){SHL.setLite(!SHL.lite());T(SHL.lite()?"🪶 हल्का मोड चालू":"हल्का मोड बंद");await redraw();return}}
   finally{if(b.isConnected){b.disabled=false;if(sm&&sm.textContent==="⏳ …")sm.textContent=old}}});
+/* 👤 नाम वाली शीट में सीधा (06-12 शाम, विक्रम जी: "साथी के लिए सेटिंग नहीं खुलती — नाम वाले बटन में ही फोन की सेहत ग्राफ़िक्स के साथ, वहीं से सब काम, लाइव दिखे")
+   मालिक और हर साथी — गोले (RAM · जगह · कैश) हर 4 सेकंड ताज़ा जब तक शीट खुली, नीचे 6 बटन; पूरा पन्ना = "पूरा देखें ›" */
+SHL.whoBodyHTML=function(o){o=o||SHL.last||{};const ram=o.ramTotal?Math.round(o.ramFree/o.ramTotal*100):null,disk=o.diskTotal?Math.round(o.diskFree/o.diskTotal*100):null,lc=SHL.lastClean;
+  const bad=o.warn&&o.warn.length;
+  return `<div class="shl-wh${bad?" bad":""}"><b>📱 फोन की सेहत</b><span>${bad?"⚠ "+E(o.warn[0]):o.ramTotal||o.diskTotal?"✅ ठीक":"⏳ जाँच…"}</span><button type="button" class="lnk" data-shl="open">पूरा देखें ›</button></div>
+    <div class="shl-gs sm">${ring(ram,"RAM खाली",o.ramTotal?MB(o.ramFree):o.ramTotalGB?"~"+o.ramTotalGB+" GB":"—","",o.ramLow||(ram!=null&&ram<15))}
+      ${ring(disk,"जगह खाली",o.diskTotal?MB(o.diskFree):"—","",o.diskTotal&&o.diskFree<1073741824)}
+      ${ring(o.cache!=null?Math.max(0,100-Math.min(100,o.cache/(300*1048576)*100)):null,"ऐप कैश",o.cache!=null?MB(o.cache):o.webUsed!=null?MB(o.webUsed):"—",o.battery!=null?"🔋 "+o.battery+"%":"",o.cache>150*1048576)}</div>
+    ${lc&&Date.now()-lc.ts<600000?`<div class="shl-done">✓ अभी साफ़ हुआ: <b>${MB(lc.freed)}</b></div>`:""}
+    <div class="shl-mini">
+      <button type="button" data-shl="clean"><i>🧹</i><small>कैश साफ़</small></button><button type="button" data-shl="files"><i>📂</i><small>फोन का कचरा</small></button>
+      <button type="button" data-shl="restart"><i>🔄</i><small>ऐप दोबारा</small></button><button type="button" data-shl="power"><i>⏻</i><small>फोन रीस्टार्ट</small></button>
+      <button type="button" data-shl="net"><i>🔌</i><small>${o.online===false?"📴 नेट नहीं":"नेट दोबारा"}${o.outbox?" · "+o.outbox:""}</small></button>
+      <button type="button" data-shl="lite" aria-pressed="${SHL.lite()}" class="${SHL.lite()?"on":""}"><i>🪶</i><small>हल्का ${SHL.lite()?"चालू":"मोड"}</small></button></div>
+    <div class="shl-help" id="shlHelp" hidden></div>`};
+SHL.whoBoxHTML=function(){setTimeout(SHL.whoLive,0);return `<div class="shl-who" id="shlWho"><div id="shlWhoBody">${SHL.whoBodyHTML(SHL.last)}</div></div>`};
+SHL.whoLive=async function(){clearInterval(SHL._wt);const tick=async()=>{const w=document.getElementById("shlWhoBody");if(!w){clearInterval(SHL._wt);return}
+    if(w.querySelector("button:disabled")||!document.getElementById("shlHelp")?.hidden)return;/* बटन चल रहा या मदद खुली हो तो नहीं छेड़ो */
+    try{const o=await SHL.info();const w2=document.getElementById("shlWhoBody");if(w2&&!w2.querySelector("button:disabled")&&document.getElementById("shlHelp")?.hidden!==false)w2.innerHTML=SHL.whoBodyHTML(o)}catch(e){}};
+  await tick();SHL._wt=setInterval(tick,4000)};
 SHL.whoBtnHTML=()=>`<button class="big ghost" data-shl="open">📱 फोन की सेहत — कैश साफ़ · रीस्टार्ट${SHL.last&&SHL.last.warn&&SHL.last.warn.length?" ⚠":""}</button>`;
 /* दिन में एक बार चुपचाप जाँच — फोन बहुत भरा/धीमा हो तो एक बार बताओ */
 setTimeout(async()=>{try{const d=new Date().toISOString().slice(0,10);if(localStorage.getItem("se_hchk")===d)return;localStorage.setItem("se_hchk",d);
@@ -111,6 +132,14 @@ if(window.SRP&&SRP.mount){const m=SRP.mount;SRP.mount=function(){if(!SHL.lite())
   document.addEventListener("click",e=>{const b=e.target.closest("[data-shlch]");if(!b)return;const el=b.closest("[data-srpch]");const c=SRP._ch[el.dataset.srpch];el.style.height=(c&&c.h||220)+"px";el.innerHTML="";delete el.dataset.shlok;el.removeAttribute("data-shlok");
     const lite=SHL.lite;SHL.lite=()=>false;try{m()}finally{SHL.lite=lite}})}
 const css=document.createElement("style");css.textContent=`
+.shl-who{margin:8px 0 10px;padding:10px;border-radius:18px;background:var(--surface2,#f2f2f5);border:1px solid var(--line,#e5e7eb)}
+.shl-wh{display:flex;align-items:center;gap:8px;margin:0 0 6px}.shl-wh b{font-size:15px;flex:none}.shl-wh span{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shl-wh.bad span{color:#dc2626}.shl-wh .lnk{flex:none;font-size:12.5px;min-height:32px}
+.shl-gs.sm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}.shl-gs.sm .shl-g{background:var(--surface,#fff);padding:6px 2px}.shl-gs.sm svg{width:54px;height:54px}
+.shl-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.shl-mini button{display:grid;justify-items:center;gap:2px;min-height:58px;border:1.5px solid var(--line);background:var(--surface,#fff);color:var(--ink);border-radius:14px;padding:6px 2px;cursor:pointer}
+.shl-mini button i{font-style:normal;font-size:21px;line-height:1.1}.shl-mini button small{font-size:11.5px;font-weight:800;line-height:1.15;text-align:center}
+.shl-mini button.on{border-color:var(--leaf,#16a34a);background:var(--leaf-bg,#e7f5ec)}.shl-mini button:disabled{opacity:.6}.shl-mini button:active{transform:scale(.96)}
 .shl .shl-gs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
 .shl-g{display:grid;justify-items:center;text-align:center;gap:1px;padding:8px 4px;border-radius:16px;background:var(--surface2,#f2f2f5);color:var(--ink)}
 .shl-g b{font-size:12.5px}.shl-g span{font-size:11.5px;font-weight:700;color:var(--muted)}.shl-g small{font-size:10.5px;color:var(--muted)}
