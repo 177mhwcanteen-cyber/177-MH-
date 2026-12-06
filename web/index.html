@@ -2399,7 +2399,7 @@ function ownerLiveHTML(){const L=liveData(),mx=Math.max(1,...L.cat.map(c=>c[1]))
   return `<div class="card2"><h3>📊 आज की बिक्री — श्रेणी-वार</h3>
   <div class="stkmeta"><span>कुल ${L.n} बिल · बिक्री</span><b>${rs(L.tot)}</b></div><div class="stkmeta"><span>मुनाफ़ा${L.noCost.length?` <small style="color:var(--warn-ink,#9a4d00)">(${L.noCost.length} सामान का खरीद भाव नहीं — उनकी बिक्री नहीं गिनी)</small>`:""}</span><b>${rs(L.profit)}</b></div>
   ${L.cat.map(([k,v])=>`<div style="margin:6px 0"><div class="stkmeta" style="margin:0"><span>${LIVE_CAT[k]||k}</span><b>${rs(r2(v))}</b></div><div style="height:6px;border-radius:4px;background:var(--line,#e5e7f0)"><div style="height:6px;border-radius:4px;width:${Math.round(v/mx*100)}%;background:var(--brand,#5b3df5)"></div></div></div>`).join("")||'<p class="note">आज अभी कोई बिक्री नहीं।</p>'}
-  ${L.top.length?`<h4 style="margin:12px 0 4px">🏆 सबसे ज़्यादा बिके</h4>${L.top.map(([n,t],i)=>`<div class="stkmeta"><span>${i+1}. ${esc(n)} · ${fq(t.q,t.u)}</span><b>${rs(r2(t.a))}</b></div>`).join("")}`:""}
+  ${L.top.length?`<h4 style="margin:12px 0 4px">🏆 सबसे ज़्यादा बिके</h4>${L.top.map(([n,t],i)=>`<div class="stkmeta"><span>${i+1}. ${esc(SE.capNm(n))} · ${fq(t.q,t.u)}</span><b>${rs(r2(t.a))}</b></div>`).join("")}`:""}
   <h4 style="margin:12px 0 4px">📲 Google Pay मिलान</h4>
   <div class="row2" style="margin:0;align-items:center"><label class="fld">Google Pay ऐप में आज आया ₹<input class="inp" id="gpIn" inputmode="decimal" value="${L.gp??""}" placeholder="जैसे 15097"></label><div class="stkmeta" style="margin:0"><span>ऐप के बिलों में UPI</span><b>${rs(L.upi)}</b></div></div>
   ${L.gp!=null?(Math.abs(L.gp-L.upi)<1?'<p class="note" style="color:var(--ok,#1a7f4b)">✓ UPI पूरा मिल गया</p>':`<p class="note" style="color:var(--chili,#d33)">${L.gp>L.upi?`⚠️ ${rs(r2(L.gp-L.upi))} Google Pay में आया पर बिल नहीं बना`:`⚠️ बिलों में ${rs(r2(L.upi-L.gp))} UPI ज़्यादा लिखा — पैसा आया ही नहीं?`}</p>`):""}
@@ -2693,7 +2693,7 @@ function renderSettings(){
 function setNav(){const P=$("#p-set");if(!P)return;const old=P.querySelector(".snav");if(old)old.remove();
   const H=[...P.querySelectorAll(":scope > .card2 > h3, :scope > h3, :scope > details > summary")].filter(h=>h.textContent.trim());
   const seen={};const L=H.map((h,i)=>{const box=h.closest(".card2,details")||h;box.id=box.id||"sset"+i;box.style.scrollMarginTop="150px";
-    let t=h.textContent.replace(/\s+/g," ").trim().split(/[(—·:]/)[0].trim();const m=t.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*/u),ic=m?m[1]:"•";const W=t.slice(m?m[0].length:0).split(" ").filter(w=>!/^(का|की|के|और|व|में|से|को|पर|हाल)$/.test(w));t=W.slice(0,2).join(" ");if(seen[t])t=W.slice(0,3).join(" ");seen[t]=1;
+    let t=h.textContent.replace(/\s+/g," ").trim().split(/[(—·:]/)[0].trim();const m=t.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*/u),ic=m?m[1]:"⚙️";/* 06-12 डिज़ाइन-जाँच: "लैपटॉप /" जैसे अधूरे नाम नहीं, "•" की जगह ⚙️ */const W=t.slice(m?m[0].length:0).split(" ").filter(w=>w&&!/^(का|की|के|और|व|में|से|को|पर|हाल|\/|\||&|-|–)$/.test(w));t=W.slice(0,2).join(" ");if(seen[t])t=W.slice(0,3).join(" ");seen[t]=1;
     return `<button type="button" data-snav="${box.id}">${ic} ${esc(t.slice(0,16))}</button>`});
   if(L.length<3)return;P.insertAdjacentHTML("afterbegin",`<nav class="snav" aria-label="सेटिंग के हिस्से">${L.join("")}</nav>`)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-snav]");if(!b)return;const t=document.getElementById(b.dataset.snav);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});

@@ -101,7 +101,7 @@ SBB.go=function(dir){if(typeof S==="undefined"||S.tab!=="bill")return false;
 const RCPT=`<svg class="sbf-svg" viewBox="0 0 120 96" width="120" height="96" aria-hidden="true"><rect x="14" y="8" width="92" height="30" rx="9" fill="#1e293b"/><rect x="24" y="30" width="72" height="6" rx="3" fill="#0f172a"/>
   <circle cx="92" cy="20" r="4" fill="#22c55e"/><g class="sbf-paper"><path d="M30 33h60v52l-6-4-6 4-6-4-6 4-6-4-6 4-6-4-6 4-6-4z" fill="#fff"/><rect x="38" y="44" width="34" height="5" rx="2.5" fill="#f97316"/>
   <rect x="38" y="54" width="44" height="4" rx="2" fill="#cbd5e1"/><rect x="38" y="62" width="28" height="4" rx="2" fill="#cbd5e1"/><rect x="38" y="71" width="44" height="5" rx="2.5" fill="#0f172a"/></g></svg>`;
-SBB.flash=function(kind){let f=document.getElementById("sbbFlash");if(!f){f=document.createElement("div");f.id="sbbFlash";f.setAttribute("aria-live","polite");document.body.appendChild(f)}
+SBB.flash=function(kind){/* 06-12 डिज़ाइन-जाँच: खोज चालू हो तो कार्ड नहीं (नियम 13 — नतीजे न ढके) */if(typeof S!=="undefined"&&S.q)return;let f=document.getElementById("sbbFlash");if(!f){f=document.createElement("div");f.id="sbbFlash";f.setAttribute("aria-live","polite");document.body.appendChild(f)}
   const t=S.bt[S.ai]||{},cart=S.cart||[],tot=cart.reduce((a,l)=>a+n(l.amt),0),lbl=SBB.chipLabel?SBB.chipLabel(t,S.ai):"";
   const isNew=kind==="new"||(!cart.length&&S.ai===S.bt.length-1&&kind!=="back");
   f.innerHTML=isNew?`${RCPT}<b>${E(lbl)} · नया बिल</b><small>बिल ${S.ai+1} / ${S.bt.length} · सामान स्कैन करें या नाम लिखें</small>`

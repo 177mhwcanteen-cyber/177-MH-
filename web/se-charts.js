@@ -28,7 +28,7 @@ SCH.load=async function(n){const end=typeof today==="function"?today():new Date(
 /* हर चार्ट का हिसाब — शुद्ध फ़ंक्शन (टेस्ट इन्हीं को जाँचता है) */
 SCH.heat=function(bills){const M={},cnt={};let mx=0;
   bills.forEach(b=>{const t=new Date(b.ts||0),k=t.getDay()+"_"+t.getHours();M[k]=(M[k]||0)+num(b.total);cnt[k]=(cnt[k]||0)+1});
-  const hs=Object.keys(M).map(k=>+k.split("_")[1]);const h0=hs.length?Math.min(...hs):7,h1=hs.length?Math.max(...hs):22;
+  const hs=Object.keys(M).map(k=>+k.split("_")[1]);const h0=Math.min(hs.length?Math.min(...hs):7,9),h1=Math.max(hs.length?Math.max(...hs):22,21);/* 06-12 डिज़ाइन-जाँच: कम बिल पर भी सुबह 9–रात 9 पूरा दिखे (एक ही खंभा नहीं) */
   const data=[];for(let d=0;d<7;d++)for(let h=h0;h<=h1;h++){const v=R0(M[d+"_"+h]||0);mx=Math.max(mx,v);data.push([h-h0,d,v,cnt[d+"_"+h]||0])}
   const byH={},byD={};data.forEach(([x,d,v])=>{byH[x+h0]=(byH[x+h0]||0)+v;byD[d]=(byD[d]||0)+v});
   const topH=Object.entries(byH).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>+x[0]).sort((a,b)=>a-b),topD=Object.entries(byD).sort((a,b)=>b[1]-a[1])[0];
@@ -62,10 +62,10 @@ SCH.draw=async function(){const box=document.getElementById("schCh");if(!box)ret
   if(!bills.length){info.innerHTML='<p class="note">इन दिनों का कोई बिल नहीं मिला</p>';box.innerHTML="";list.innerHTML="";return}
   let opt=null;
   if(tab==="heat"){const H=SCH.heat(bills);
-    info.innerHTML=`<p class="sch-x">🔥 सबसे ज़्यादा बिक्री <b>${H.topH.map(hl).join(" और ")}</b> के घंटे में${H.topD!=null?`, और <b>${DN[H.topD]}वार</b> को`:""} — उस समय काउंटर पर पूरा साथी और भरा रैक रखें।${H.lowH!=null?` सबसे सुस्त: ${hl(H.lowH)}.`:""}</p>`;
+    info.innerHTML=`<p class="sch-x">🔥 सबसे ज़्यादा बिक्री <b>${H.topH.map(hl).join(" और ")}</b> के घंटे में${H.topD!=null?`, और <b>${DN[H.topD]}वार</b> को`:""} — उस समय काउंटर पर पूरा साथी और भरा रैक रखें।${bills.length<15?` <small class="note">(अभी सिर्फ़ ${bills.length} बिल — 2-3 दिन बाद तस्वीर साफ़ बनेगी)</small>`:""}${H.lowH!=null?` सबसे सुस्त: ${hl(H.lowH)}.`:""}</p>`;
     const X=[];for(let h=H.h0;h<=H.h1;h++)X.push(hl(h));
     opt={tooltip:{position:"top",confine:true,formatter:p=>`<b>${DN[p.value[1]]} · ${X[p.value[0]]}</b><br>${RS(p.value[2])} · ${p.value[3]} बिल`},grid:{left:44,right:8,top:8,bottom:60},
-      xAxis:{type:"category",data:X,splitArea:{show:true},axisLabel:{fontSize:9,interval:0,rotate:45}},yAxis:{type:"category",data:DN,splitArea:{show:true},axisLabel:{fontSize:11}},
+      xAxis:{type:"category",data:X,splitArea:{show:false},axisLabel:{fontSize:9,interval:0,rotate:45}},yAxis:{type:"category",data:DN,splitArea:{show:false},axisLabel:{fontSize:11}},
       visualMap:{min:0,max:Math.max(1,H.mx),calculable:false,orient:"horizontal",left:"center",bottom:0,itemHeight:120,itemWidth:10,text:["ज़्यादा","कम"],textStyle:{fontSize:10},inRange:{color:["#f8fafc","#fde68a","#f97316","#b91c1c"]}},
       series:[{type:"heatmap",data:H.data,label:{show:false},emphasis:{itemStyle:{borderColor:"#111",borderWidth:1}}}]};list.innerHTML=""}
   else if(tab==="pareto"){const P=SCH.pareto(bills),L=P.L.slice(0,20);

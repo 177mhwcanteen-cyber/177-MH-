@@ -21,6 +21,7 @@
 (अभी कोई नहीं)
 
 ## 1. अभी की हालत (04-12-2026 दोपहर)
+- 06-12 23:00: 🎨 डिज़ाइन-जाँच — 8 गलतियाँ ठीक (बिलिंग-गोला कोने में + स्क्रॉल पर हटे, `--card` बना → अँधेरी थीम की सफ़ेद पट्टियाँ/तारीख-खाने ठीक, ⏻ की जगह SVG, खोज पर नया-बिल कार्ड नहीं, भाव जाँच CAPITAL + जगह, सेटिंग चिप, चार्ट-घर कम बिल)। सूची docs/डिज़ाइन-जाँच-06-12.txt। **नया: GitHub पर पूरी जाँच** `.github/design-request` बदलो → workflow design-check → शाखा `design-jaanch` (summary.txt, tests.txt, फोटो) — यहाँ node_modules न बने तब यही रास्ता। desk.py पहले से फेल।
 - 06-12 22:00: 🛰️ Sentry अब config से — `web/se-watch.js` पहले `SE_CONFIG.sentry` (DSN) लेता है, न हो तो mh177-canteen वाला (बदला नहीं); release/logger = org। भैरव का project vbe-46/bhairav-canteen (DSN भैरव के config.js में)। build/पूरे टेस्ट यहाँ नहीं चले (node_modules नहीं, नेट बंद) — se-watch की अलग playwright जाँच पास।
 - 06-12 18:50: खुली मिठाई = हर जगह टैग (SL.isTag ← SMT.auto; काजू कतली पर बारकोड-लेबल छपा था) + 🛡️ प्रिंटर-पहरा se-prnguard.js (SPG): लेबल का काम बिल-प्रिंटर पर/उलटा → पूछे, चुनते समय भी। जाँच tests/mtag.py।
 - 06-12 18:10: 🍬 मिठाई टैग (se-mtag.js SMT) — ट्रे के आगे बिना बारकोड टैग, 3 डिज़ाइन, लेबल टैब + बिलिंग मिठाई श्रेणी + ☰; नया फ़ॉन्ट @fontsource/cinzel (package.json)। docs/मिठाई-टैग-प्रॉम्प्ट-06-12.txt; जाँच tests/mtag.py।

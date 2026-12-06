@@ -89,7 +89,7 @@ function rowHTML(x){const it=x.it,op=SPC.openId===it.id;
   return `<div class="spc-r${x.over||(own()&&x.loss)?" bad":""}${op?" op":""}" data-spcrow="${E(it.id)}">
     <button type="button" class="spc-t" data-spctap="${E(it.id)}" aria-expanded="${op}" aria-label="${E(it.short||it.name)} — बदलें">
       ${typeof tileHTML==="function"?tileHTML(it):""}
-      <span class="spc-m"><b>${E(it.short||it.name)}</b>
+      <span class="spc-m"><b>${E(SE.capNm(it.short||it.name))}</b>
         <small>${x.rk?`<i class="rk">📍${E(x.rk)}</i>`:""}MRP <strong>${x.mrp>0?RS(x.mrp):"—"}</strong> · बिक्री <strong>${x.sale>0?RS(x.sale):"—"}</strong>${own()&&x.cost>0?` · खरीद ${RS(x.cost)}`:""}</small>
         <span class="spc-tg">${tags(x)}</span></span><i class="spc-cv" aria-hidden="true">›</i></button>
     ${quick}${op?editHTML(x):""}</div>`}
@@ -108,7 +108,7 @@ SPC.bodyHTML=function(){const c=SPC.counts(),L=SPC.list(SPC.f,SPC.q),G=SPC.group
     <datalist id="spcRkL">${SPC.cells().map(c=>`<option value="${c}">`).join("")}</datalist>
     <div class="spc-l">${L.length?body+(L.length>MAXR?`<p class="note">और ${L.length-MAXR} — ऊपर रैक चुनें या खोजें</p>`:""):`<p class="spc-empty">✅ इस फ़िल्टर में कोई सामान नहीं</p>`}</div>`};
 SPC.open=function(f){if(f)SPC.f=f;const sh=document.getElementById("sheet");if(!sh)return;SPC.openId="";
-  sh.innerHTML=`<div class="scrim" data-close><div class="sheet spc" role="dialog" aria-label="भाव जाँच"><div class="grab"></div>
+  sh.innerHTML=`<div class="scrim" data-close><div class="sheet px spc" role="dialog" aria-label="भाव जाँच"><div class="grab"></div>
     <div class="sh-head"><div><h3>💲 भाव जाँच · सुधार</h3><span class="note">रैक-वार — एक रैक पर खड़े होकर सब ठीक करें</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
     <div id="spcBody">${SPC.bodyHTML()}</div></div></div>`;
   sh.oninput=e=>{if(e.target.id==="spcQ"){SPC.q=e.target.value;SPC.openId="";const b=document.getElementById("spcBody");if(b){const pos=e.target.selectionStart;b.innerHTML=SPC.bodyHTML();const q=document.getElementById("spcQ");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}}return}

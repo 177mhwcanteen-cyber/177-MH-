@@ -335,6 +335,18 @@ html:not([data-theme="light"]) body .sb-ok{color:#86efac!important;background:#1
 html:not([data-theme="light"]) body .sb-pend{background:var(--warn-bg)!important;color:var(--warn-ink)!important;border-color:#b45309!important}
 html:not([data-theme="light"]) body .sb-pend .note,html:not([data-theme="light"]) body .sb-pend small{color:var(--warn-ink)!important;opacity:.85}
 html:not([data-theme="light"]) body .sb-who{background:var(--surface2)!important}}
+/* ── 🎨 06-12-2026 डिज़ाइन-जाँच (हर स्क्रीन 360/412, उजली+अँधेरी) ── */
+/* --card कहीं बना ही नहीं था → var(--card,#fff) अँधेरी थीम में सफ़ेद पट्टी (फास्ट फूड शीट, तारीख के खाने, गल्ला…) */
+:root{--card:var(--surface,#fff)}
+/* तारीख के खाने अँधेरी थीम में भी साफ़ */
+html[data-theme="dark"] body input[type=date],html[data-theme="dark"] body input[type=month]{color-scheme:dark}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body input[type=date],html:not([data-theme="light"]) body input[type=month]{color-scheme:dark}}
+/* नारंगी "बिलिंग" गोला: बीच-दाएँ लिखाई/रकम ढकता था → नीचे कोने में, थोड़ा छोटा; नीचे स्क्रॉल करते समय हट जाए, रुकते ही लौटे (iPhone जैसा) */
+html body #bfab{width:52px!important;height:52px!important;right:12px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;transition:transform .25s ease,opacity .25s ease;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+html body #bfab svg{width:22px;height:22px}
+html.spl-fab-away body #bfab{transform:translateY(90px);opacity:0;pointer-events:none}
+/* खोज चालू हो तो "नया बिल" कार्ड नतीजे न ढके (नियम 13) */
+html.spl-q body #sbbFlash{display:none!important}
 `;
 function addCss(){if($("#spl-css"))return;const st=document.createElement("style");st.id="spl-css";st.textContent=css;document.head.appendChild(st)}
 
@@ -347,6 +359,9 @@ function words(){
 function hdrH(){const h=$("header");if(h)document.documentElement.style.setProperty("--hdrH",Math.round(h.getBoundingClientRect().height)+"px")}
 
 function qMark(){try{const on=typeof S!=="undefined"&&S&&S.tab==="bill"&&!!String(S.q||"").trim();document.documentElement.classList.toggle("spl-q",on)}catch(e){}}
+/* 06-12: नीचे स्क्रॉल = "बिलिंग" गोला हटे, ऊपर/रुकते ही लौटे */
+let fabY=window.scrollY||0,fabT=0;window.addEventListener("scroll",()=>{const y=window.scrollY||0,h=document.documentElement;
+  if(y>fabY+6&&y>120)h.classList.add("spl-fab-away");else if(y<fabY-6)h.classList.remove("spl-fab-away");fabY=y;clearTimeout(fabT);fabT=setTimeout(()=>h.classList.remove("spl-fab-away"),900)},{passive:true});
 /* स्क्रॉल करते समय ट्रे सिमटे */
 let scrT=0;window.addEventListener("scroll",()=>{const h=document.documentElement;if(!h.classList.contains("spl-scr"))h.classList.add("spl-scr");clearTimeout(scrT);scrT=setTimeout(()=>h.classList.remove("spl-scr"),700)},{passive:true});
 function tabMark(){try{if(typeof S!=="undefined"&&S&&document.documentElement.dataset.tab!==S.tab)document.documentElement.dataset.tab=S.tab}catch(e){}}

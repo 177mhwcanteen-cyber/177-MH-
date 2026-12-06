@@ -48,7 +48,9 @@ SHL.clean=async function(){const before=await SHL.info();let nat=null;
   try{localStorage.setItem("se_clean",JSON.stringify({ts:Date.now(),freed}))}catch(e){}
   try{if(window.SEW&&SEW.crumb)SEW.crumb("health","कैश साफ़ "+MB(freed))}catch(e){}
   return SHL.lastClean};
-/* ---------- 📂 Google Files / 🔄 / ⏻ / 🔌 ---------- */
+/* ⏻ का अक्षर कई फोन के फ़ॉन्ट में नहीं (☒ दिखता था, 06-12) — इसलिए अपना SVG निशान */
+const PWR='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="vertical-align:-.12em"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg>';
+/* ---------- 📂 Google Files / 🔄 / पावर / 🔌 ---------- */
 SHL.cleaner=async function(){if(has("openCleaner")){try{const r=await P().openCleaner({});
       T(r.how==="files-clean"||r.how==="files"?"📂 Google Files खुला — 'साफ़ करें / Clean' दबाएँ":r.how==="manage"?"📂 फोन का 'जगह खाली करें' खुला":"⚙️ फोन का Storage खुला — 'Free up space' दबाएँ");return r}catch(e){}}
   SHL.help("files");return null};
@@ -61,9 +63,9 @@ SHL.net=async function(){try{if(typeof S!=="undefined"&&S.db&&S.db.disableNetwor
   try{if(typeof flushOutbox==="function")flushOutbox()}catch(e){}try{if(typeof netbar==="function")netbar()}catch(e){}T(navigator.onLine===false?"📴 फोन में नेट नहीं — वाई-फ़ाई/डेटा चालू करें":"🔌 नेट दोबारा जोड़ा — बाकी बिल भेजे जा रहे हैं");return true};
 const HELP={
   files:["📂 पूरे फोन का कचरा साफ़","Play Store से <b>Files by Google</b> (मुफ़्त) डालें → खोलें → नीचे <b>साफ़ करें / Clean</b> → 'कचरा फ़ाइलें / Junk files' पर <b>साफ़ करें</b>।","यह ऐप पुराने ऐप (APK) में यह बटन सीधा नहीं खोल पाता — नया APK डालें।"],
-  a11y:["⏻ फोन रीस्टार्ट — एक बार की अनुमति","अभी सुलभता (Accessibility) की सेटिंग खुली है →<br>1) <b>डाउनलोड किए गए ऐप / Installed apps</b> में <b>177 MH — फोन रीस्टार्ट बटन</b> →<br>2) चालू करें → 'अनुमति दें'।<br>फिर वापस आकर ⏻ दोबारा दबाएँ — पावर-मेन्यू खुलेगा, <b>Restart</b> दबाएँ।",
+  a11y:["📱 फोन रीस्टार्ट — एक बार की अनुमति","अभी सुलभता (Accessibility) की सेटिंग खुली है →<br>1) <b>डाउनलोड किए गए ऐप / Installed apps</b> में <b>177 MH — फोन रीस्टार्ट बटन</b> →<br>2) चालू करें → 'अनुमति दें'।<br>फिर वापस आकर <b>फोन रीस्टार्ट</b> दोबारा दबाएँ — पावर-मेन्यू खुलेगा, <b>Restart</b> दबाएँ।",
     "⚠ Android 13+ में 'प्रतिबंधित सेटिंग / Restricted setting' लिखा आए तो: फोन की सेटिंग → ऐप → <b>177 MH</b> → ऊपर ⋮ → <b>प्रतिबंधित सेटिंग की अनुमति दें</b> → फिर ऊपर वाला तरीका। यह सेवा स्क्रीन का कुछ भी पढ़ती/भेजती नहीं — सिर्फ़ पावर-मेन्यू खोलती है।"],
-  power:["⏻ फोन रीस्टार्ट","फोन का <b>पावर बटन</b> 2-3 सेकंड दबाए रखें → <b>Restart / रीस्टार्ट</b>।","नया APK डालने पर यह बटन सीधे पावर-मेन्यू खोलेगा।"]};
+  power:["📱 फोन रीस्टार्ट","फोन का <b>पावर बटन</b> 2-3 सेकंड दबाए रखें → <b>Restart / रीस्टार्ट</b>।","नया APK डालने पर यह बटन सीधे पावर-मेन्यू खोलेगा।"]};
 SHL.help=function(k){const h=HELP[k];if(!h)return;const b=document.getElementById("shlHelp");if(b){b.innerHTML=`<b>${h[0]}</b><p>${h[1]}</p><small>${h[2]}</small>`;b.hidden=false;b.scrollIntoView({block:"nearest"})}else T(h[0]+" — "+h[1].replace(/<[^>]+>/g,""))};
 /* ---------- शीट ---------- */
 const ring=(pct,lbl,val,sub,bad)=>{const p=Math.max(0,Math.min(100,pct==null?0:pct)),r=26,c=2*Math.PI*r,col=bad?"#dc2626":p>70?"#16a34a":p>35?"#eab308":"#f97316";
@@ -81,7 +83,7 @@ SHL.bodyHTML=function(o){o=o||SHL.last||{};const lc=SHL.lastClean;
       <button type="button" class="shl-a" data-shl="clean"><i>🧹</i><b>ऐप का कैश साफ़</b><small>बिल/लॉगिन सुरक्षित</small></button>
       <button type="button" class="shl-a" data-shl="files"><i>📂</i><b>पूरे फोन का कचरा</b><small>${o.files===false?"Files by Google डालें":"Google Files से"}</small></button>
       <button type="button" class="shl-a" data-shl="restart"><i>🔄</i><b>ऐप दोबारा शुरू</b><small>अटके तो</small></button>
-      <button type="button" class="shl-a" data-shl="power"><i>⏻</i><b>फोन रीस्टार्ट</b><small>${o.a11y?"पावर-मेन्यू":"एक बार अनुमति"}</small></button>
+      <button type="button" class="shl-a" data-shl="power"><i>${PWR}</i><b>फोन रीस्टार्ट</b><small>${o.a11y?"पावर-मेन्यू":"एक बार अनुमति"}</small></button>
       <button type="button" class="shl-a" data-shl="net"><i>🔌</i><b>नेट दोबारा जोड़ें</b><small>${o.online===false?"📴 नेट नहीं":E(o.net||"ऑनलाइन")}${o.outbox?" · "+o.outbox+" बिल बाकी":""}</small></button>
       <button type="button" class="shl-a${SHL.lite()?" on":""}" data-shl="lite" aria-pressed="${SHL.lite()}"><i>🪶</i><b>हल्का मोड</b><small>${SHL.lite()?"चालू — तेज़":"सस्ते फोन के लिए"}</small></button>
     </div>
@@ -113,7 +115,7 @@ SHL.whoBodyHTML=function(o){o=o||SHL.last||{};const ram=o.ramTotal?Math.round(o.
     ${lc&&Date.now()-lc.ts<600000?`<div class="shl-done">✓ अभी साफ़ हुआ: <b>${MB(lc.freed)}</b></div>`:""}
     <div class="shl-mini">
       <button type="button" data-shl="clean"><i>🧹</i><small>कैश साफ़</small></button><button type="button" data-shl="files"><i>📂</i><small>फोन का कचरा</small></button>
-      <button type="button" data-shl="restart"><i>🔄</i><small>ऐप दोबारा</small></button><button type="button" data-shl="power"><i>⏻</i><small>फोन रीस्टार्ट</small></button>
+      <button type="button" data-shl="restart"><i>🔄</i><small>ऐप दोबारा</small></button><button type="button" data-shl="power"><i>${PWR}</i><small>फोन रीस्टार्ट</small></button>
       <button type="button" data-shl="net"><i>🔌</i><small>${o.online===false?"📴 नेट नहीं":"नेट दोबारा"}${o.outbox?" · "+o.outbox:""}</small></button>
       <button type="button" data-shl="lite" aria-pressed="${SHL.lite()}" class="${SHL.lite()?"on":""}"><i>🪶</i><small>हल्का ${SHL.lite()?"चालू":"मोड"}</small></button></div>
     <div class="shl-help" id="shlHelp" hidden></div>`};

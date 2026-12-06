@@ -226,7 +226,7 @@ html .ff-sh .ff-stat{padding:8px 4px;border-radius:14px;background:linear-gradie
 html .ff-sh .ff-bar{height:5px;background:#e2e8f0}html .ff-sh .ff-cheer{font-size:12.5px;color:#334155;font-weight:700}
 html .ff-sh .ff-nv,html .ff-sh .ff-nv.mt{background:#fff;border:1px solid #e2e8f0;color:#1e293b;font-weight:700;font-size:13px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
 html .ff-sh .ff-nv:active{background:#eff6ff;border-color:#1e3a8a}
-html .ff-sh .ff-sec h4,html .ff-sh .mt-h{background:none;color:#0f172a;padding:2px 2px 6px;border-radius:0;border-bottom:2px solid #f1f5f9;font-size:16px;font-weight:800;margin:0 0 8px}
+html .ff-sh .ff-sec h4,html .ff-sh .mt-h{background:none;color:var(--ink,#0f172a);padding:2px 2px 6px;border-radius:0;border-bottom:2px solid var(--line,#f1f5f9);font-size:16px;font-weight:800;margin:0 0 8px}
 html .ff-sh .ff-sec h4 small,html .ff-sh .mt-h span{color:#64748b;opacity:1;font-weight:600}html .ff-sh .mt-h b{font-size:16px}
 html .ff-sh .mt-h .chip{background:#f1f5f9;color:#1e293b}
 html .ff-sh .ff-full,html .ff-sh .mt-b{border:1px solid #e5e9f0;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.07);transition:transform .12s}
@@ -254,7 +254,7 @@ html .ff-sh .ff-full b{font-size:11px;margin-top:3px}html .ff-sh .ff-p{font-size
 html .ff-sh .ff-t{position:relative}
 html .ff-sh .ff-dec{position:absolute;left:3px;top:3px;z-index:4;width:28px;height:28px;border-radius:50%;border:0;background:#fff;color:#b91c1c;font-size:20px;font-weight:900;line-height:26px;padding:0;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer}
 html .ff-sh .ff-dec:active{transform:scale(.9)}html .ff-sh .ff-t:has(.ff-dec) .ff-hot{display:none}
-html .ff-sh #ffFoot{position:sticky;bottom:-2px;z-index:5;background:var(--card,#fff);margin:6px -4px 0;padding:6px 4px 4px;border-top:1px solid #e2e8f0;box-shadow:0 -8px 16px rgba(15,23,42,.10);border-radius:14px 14px 0 0}
+html .ff-sh #ffFoot{position:sticky;bottom:-2px;z-index:5;background:var(--card,#fff);margin:6px -4px 0;padding:6px 4px 4px;border-top:1px solid var(--line,#e2e8f0);box-shadow:0 -8px 16px rgba(15,23,42,.10);border-radius:14px 14px 0 0}
 html .ff-sh .ff-cart{max-height:min(30vh,210px);overflow:auto;overscroll-behavior:contain;margin:0 0 6px;display:flex;flex-direction:column;gap:4px}
 html .ff-sh .ffc-g{border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#fff}
 html .ff-sh .ffc-h{display:flex;gap:6px;align-items:center;padding:3px 8px;font-size:12px;font-weight:800;color:#0f172a;background:#f1f5f9}html .ff-sh .ffc-h small{margin-left:auto;color:#475569;font-weight:700}
@@ -267,7 +267,7 @@ html .ff-sh .ffc-q button{width:28px;height:28px;border:0;background:#f8fafc;fon
 html .ff-sh .ffc-q em{min-width:22px;text-align:center;font-style:normal;font-weight:900;font-size:13px;color:#0f172a}
 html .ff-sh .ffc-w{font-style:normal;font-size:12px;font-weight:800;color:#334155}
 html .ff-sh .ffc-a{font-weight:900;font-size:13px;color:#0f172a;min-width:40px;text-align:right}
-html .ff-sh .ffc-x{width:26px;height:26px;border:0;border-radius:50%;background:#fee2e2;color:#b91c1c;font-weight:900;font-size:13px;padding:0;cursor:pointer}
+html .ff-sh .ffc-x{width:30px;height:30px;border:0;border-radius:50%;background:#fee2e2;color:#b91c1c;font-weight:900;font-size:13px;padding:0;cursor:pointer}
 html .ff-sh .ff-go{min-height:44px;padding:8px 10px;font-size:15px;border-radius:12px}
 html .ff-sh #ffMore .row2 .big{min-height:40px;font-size:13.5px}
 `;document.head.appendChild(st);
