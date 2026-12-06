@@ -436,7 +436,7 @@ const css=document.createElement("style");css.textContent=`
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .srp-al{background:#3b1111;border-color:#7f1d1d}:root:not([data-theme="light"]) .srp-al b{color:#fecaca}:root:not([data-theme="light"]) .srp-ok{background:#052e16;color:#86efac}}
 html[data-theme="dark"] .srp-al{background:#3b1111;border-color:#7f1d1d}html[data-theme="dark"] .srp-al b{color:#fecaca}html[data-theme="dark"] .srp-ok{background:#052e16;color:#86efac}
 /* 360px: तालिका बग़ल में न खिसके — हर पंक्ति एक कार्ड */
-@media (max-width:420px){.srp-t thead{display:none}.srp-t,.srp-t tbody,.srp-t tr,.srp-t td{display:block;width:100%}
+@media (max-width:420px){.srp-t thead{display:none}table.srp-t{min-width:0!important}.srp-t,.srp-t tbody,.srp-t tr,.srp-t td{display:block;width:100%;box-sizing:border-box}
   .srp-t tr{border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:6px 9px;margin:0 0 6px;background:var(--surface,#fff)}
   .srp-t td{display:flex;justify-content:space-between;gap:10px;padding:2px 0!important;border:0!important;text-align:right}.srp-t td:before{content:attr(data-l);color:var(--muted);font-weight:700;font-size:12px;text-align:left}
   .srp-t td:first-child{font-weight:800;font-size:14px}.srp-tw{overflow:visible!important}}`;

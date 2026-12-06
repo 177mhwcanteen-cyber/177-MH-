@@ -207,6 +207,10 @@ html.spl-q body #grid .card .nm{font-size:10.5px!important;line-height:13px!impo
 html.spl-q body #grid .card .pr{font-size:12.5px!important;margin:1px 5px 0!important;padding:0!important}
 html.spl-q body #grid .card .pr b{font-size:13px!important}
 html.spl-q body #grid .card .sz,html.spl-q body #grid .card .mg,html.spl-q body #grid .card .stk,html.spl-q body #grid .card .xp,html.spl-q body #grid .card .addb,html.spl-q body #grid .card .en,html.spl-q body #grid .card .off,html.spl-q body #grid .card s{display:none!important}
+/* 🎨 06-12 डिज़ाइन-जाँच (tests/layout.py): छूने की जगह ≥28-32px */
+html body .sb-who .sb-pend.sm button{min-height:32px!important;padding:5px 10px!important}html body .sb-pend .spx{min-width:30px;min-height:30px!important;justify-content:center}
+html body .ff-sh .ff-nv{min-height:32px;padding:6px 11px!important}
+html.spl-q body #grid .card .cstep{height:32px!important;margin:3px 3px 0!important}html.spl-q body #grid .card .cstep button{width:28px!important;min-width:28px;height:32px!important;font-size:19px!important}html.spl-q body #grid .card .cstep b{min-width:18px;font-size:13px}
 html.spl-q body #grid .card .plus,html.spl-q body #grid .card .qbadge{transform:scale(.8);transform-origin:top right}
 html.spl-q body #grid .card.addnew{grid-column:1/-1;flex-direction:row;min-height:52px!important}
 html.spl-q body #grid .card.addnew .tile{width:44px;height:44px!important;border-radius:10px}
@@ -280,6 +284,57 @@ html body:has(input:focus,textarea:focus,select:focus) #bfab{display:none!import
 
 /* ── छोटे लिखे को पढ़ने लायक ── */
 html body .pill,html body .note small{font-size:max(11px,1em)}
+
+/* 🎨 06-12: खाली हालत — चित्र ऊपर गोले में (पहले 🛒 लिखे पर चढ़ जाता था), हर टैब का अपना चित्र */
+html body .empty{position:relative;padding:16px 12px 14px!important}
+html body .empty::before{content:var(--ei,"🛒");position:static!important;transform:none!important;display:grid;place-items:center;width:56px;height:56px;margin:0 auto 8px;border-radius:50%;
+  background:color-mix(in srgb,var(--accent,#ef5a0a) 12%,var(--surface));font-size:28px;opacity:1}
+html body #p-udhar .empty{--ei:"📒"}html body #p-bills .empty{--ei:"🧾"}html body #p-mkt .empty,html body #p-kharid .empty{--ei:"🛍️"}html body #p-stock .empty{--ei:"📦"}
+html body #p-report .empty{--ei:"📊"}html body #p-day .empty{--ei:"🌙"}html body #p-label .empty{--ei:"🏷️"}html body .sheet .empty{--ei:"🔎"}
+html body .xpb.dead{color:#fff!important}html body .card .tile .em{color:#1e293b}
+/* 🌙 06-12 (tests/layout.py रंग-जाँच): हाथ से चुनी अँधेरी थीम में भी वही अँधेरे रंग जो फोन की अँधेरी थीम में */
+:root[data-theme="dark"]{--accent:#ff8a3d;--accent-2:#ffb067;--accent-bg:#3a2112;--bg:#000000;--chili:#ff6961;--chili-bg:#3a1513;--chip-bg:#2a2a2e;--glass:rgba(0,0,0,.6);--glow:rgba(139,133,255,.3);--grad:linear-gradient(135deg,#ff9a52 0%,#f06418 55%,#d94c06 100%);--haldi:#ff9440;--haldi-ink:#1f0d00;--hdr:linear-gradient(135deg,#070d1a 0%,#13264a 100%);--hdr-solid:#0b1630;--hdr1:#0f0d2e;--hdr2:#2e2a8a;--hdr3:#5b21b6;--ink:#f5f5f7;--leaf:#30d158;--leaf-bg:#11301d;--leaf-ink:#00180a;--line:#38383a;--muted:#9a9aa1;--ok-bg:#0f2e1a;--shadow:0 1px 1px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.55);--sky:#64a8ff;--sky-bg:#10233d;--surface:#1c1c1e;--surface2:#2a2a2e;--tl1:30%;--tl2:20%;--ts:40%;--violet:#c4b0ff;--violet-bg:#261d3d;--warn-bg:#3a2a12;--warn-ink:#ffb35c;color-scheme:dark}
+html[data-theme="dark"] body .xpb.chk{background:#312e81!important;color:#e0e7ff!important}
+html[data-theme="dark"] body .xpb.dead{background:#dc2626!important;color:#fff!important}
+html[data-theme="dark"] body .xpb{background:#3a2a12;color:#fcd34d}
+html[data-theme="dark"] body .ob-g>div{background:color-mix(in srgb,#16a34a 12%,var(--surface))!important}
+html[data-theme="dark"] body .ob-g span,html[data-theme="dark"] body .ob-g small{color:var(--muted)!important}
+html[data-theme="dark"] body .ob-g b{color:var(--ink)!important}
+html[data-theme="dark"] body .ff-sh .mt-h b,html[data-theme="dark"] body .mt-h b{color:#fff!important}
+html[data-theme="dark"] body details summary b[style*="b42318"],html[data-theme="dark"] body .sl-prn summary b{color:#fca5a5!important}
+html[data-theme="dark"] body .srp-e{background:color-mix(in srgb,var(--ink) 7%,var(--surface))!important;color:var(--muted)!important}
+html[data-theme="dark"] body .spc-r{background:var(--surface)!important}
+html[data-theme="dark"] body .spc-r.bad{background:color-mix(in srgb,#dc2626 12%,var(--surface))!important}
+html[data-theme="dark"] body .spc-ed{background:color-mix(in srgb,#6366f1 18%,var(--surface))!important}
+html[data-theme="dark"] body .sb-who{background:var(--surface2)!important}
+html[data-theme="dark"] body .sl2-c{background:var(--surface2)!important}
+html[data-theme="dark"] body .sl2-c.on{background:var(--accent-bg)!important}
+html[data-theme="dark"] body #ltray .lt-h{background:var(--warn-bg)!important;border-color:var(--line)!important}
+html[data-theme="dark"] body .paper .ppc-upi,html[data-theme="dark"] body .paper .note,html[data-theme="dark"] body .paper small{color:#475569!important}
+html[data-theme="dark"] body .sb-ok{color:#86efac!important;background:#14532d!important}
+html[data-theme="dark"] body .sb-pend{background:var(--warn-bg)!important;color:var(--warn-ink)!important;border-color:#b45309!important}
+html[data-theme="dark"] body .sb-pend .note,html[data-theme="dark"] body .sb-pend small{color:var(--warn-ink)!important;opacity:.85}
+@media (prefers-color-scheme:dark){
+html:not([data-theme="light"]) body .xpb.chk{background:#312e81!important;color:#e0e7ff!important}
+html:not([data-theme="light"]) body .xpb.dead{background:#dc2626!important;color:#fff!important}
+html:not([data-theme="light"]) body .xpb{background:#3a2a12;color:#fcd34d}
+html:not([data-theme="light"]) body .ob-g>div{background:color-mix(in srgb,#16a34a 12%,var(--surface))!important}
+html:not([data-theme="light"]) body .ob-g span,html:not([data-theme="light"]) body .ob-g small{color:var(--muted)!important}
+html:not([data-theme="light"]) body .ob-g b{color:var(--ink)!important}
+html:not([data-theme="light"]) body .ff-sh .mt-h b,html:not([data-theme="light"]) body .mt-h b{color:#fff!important}
+html:not([data-theme="light"]) body details summary b[style*="b42318"],html:not([data-theme="light"]) body .sl-prn summary b{color:#fca5a5!important}
+html:not([data-theme="light"]) body .srp-e{background:color-mix(in srgb,var(--ink) 7%,var(--surface))!important;color:var(--muted)!important}
+html:not([data-theme="light"]) body .spc-r{background:var(--surface)!important}
+html:not([data-theme="light"]) body .spc-r.bad{background:color-mix(in srgb,#dc2626 12%,var(--surface))!important}
+html:not([data-theme="light"]) body .spc-ed{background:color-mix(in srgb,#6366f1 18%,var(--surface))!important}
+html:not([data-theme="light"]) body .sl2-c{background:var(--surface2)!important}
+html:not([data-theme="light"]) body .sl2-c.on{background:var(--accent-bg)!important}
+html:not([data-theme="light"]) body #ltray .lt-h{background:var(--warn-bg)!important;border-color:var(--line)!important}
+html:not([data-theme="light"]) body .paper .ppc-upi,html:not([data-theme="light"]) body .paper .note,html:not([data-theme="light"]) body .paper small{color:#475569!important}
+html:not([data-theme="light"]) body .sb-ok{color:#86efac!important;background:#14532d!important}
+html:not([data-theme="light"]) body .sb-pend{background:var(--warn-bg)!important;color:var(--warn-ink)!important;border-color:#b45309!important}
+html:not([data-theme="light"]) body .sb-pend .note,html:not([data-theme="light"]) body .sb-pend small{color:var(--warn-ink)!important;opacity:.85}
+html:not([data-theme="light"]) body .sb-who{background:var(--surface2)!important}}
 `;
 function addCss(){if($("#spl-css"))return;const st=document.createElement("style");st.id="spl-css";st.textContent=css;document.head.appendChild(st)}
 
