@@ -99,12 +99,87 @@ document.addEventListener("click",async e=>{let b;
   if(!e.target.closest(".spc"))return;
   if((b=e.target.closest("[data-spcf]"))){SPC.f=b.dataset.spcf;SPC.redraw();return}
   if((b=e.target.closest("[data-spced]"))){const it=item(b.dataset.spced);if(it&&window.SR&&SR.rateSheet){SPC._back=1;SR.rateSheet(it)}return}
-  if((b=e.target.closest("[data-spcmrpgo]"))){const id=b.dataset.spcmrpgo,i=document.querySelector(`[data-spcmrp="${CSS.escape(id)}"]`);if(await SPC.setMrp(id,i&&i.value))SPC.redraw();return}
+  if((b=e.target.closest("[data-spcmrpgo]"))){const id=b.dataset.spcmrpgo,i=document.querySelector(`[data-spcmrp="${CSS.escape(id)}"]`);if(await SPC.setMrp(id,i&&i.value)){SPC.redraw();SPC.pop(id)}return}
   if(e.target.closest("[data-spcprn]")){await SPC.print();return}});
 /* भाव बदलने के बाद (✏️ से) — भाव जाँच वापस खुले */
-document.addEventListener("click",e=>{if(SPC._back&&e.target.closest("[data-close],[data-rnsave]"))setTimeout(()=>{if(SPC._back&&!document.querySelector(".qpop")){SPC._back=0;SPC.open()}},700)},true);
+document.addEventListener("click",e=>{if(SPC._back&&e.target.closest("[data-close]"))setTimeout(()=>{if(SPC._back&&!document.querySelector(".qpop")){SPC._back=0;SPC.open()}},700)},true);
 
+/* ---------- ✏️ एक पॉपअप में सब: MRP · बिक्री · 📍 रैक (· खरीद सिर्फ़ मालिक) — योजना भाग C, 06-12 ----------
+   भाव जाँच की हर पंक्ति, रिपोर्ट "भाव बदले", बिलिंग का भाव-मोड, पुराना SR.rateSheet — सब यही खोलते हैं।
+   साथी भी MRP/बिक्री/रैक बदल सकें (पहरा SPC.guard वही) · हर बदलाव priceLog (field sale/mrp/cost/rack) · साथी के फोन में "📜 आपके आज के बदलाव" (se_mychg)।
+   Firestore नियम: बिक्री = {sale,rateTs,rateBy,rateByName,ratePrev} · MRP/रैक/खरीद = {mrp,rack,cost,fixTs,fixBy,fixByName} (दोनों पहले से चालू)। */
+const r2=v=>Math.round(n(v)*100)/100;
+const rkCode=it=>{try{return typeof rkOf==="function"?String(rkOf(it)||""):String(it.rack||"")}catch(e){return String(it.rack||"")}};
+const myChg=()=>{try{const d=tdy();return JSON.parse(localStorage.getItem("se_mychg")||"[]").filter(x=>x&&x.d===d)}catch(e){return []}};
+const myAdd=o=>{try{const L=myChg();L.unshift({...o,d:tdy(),ts:Date.now()});localStorage.setItem("se_mychg",JSON.stringify(L.slice(0,40)))}catch(e){}};
+SPC.myChg=myChg;
+const FLD={sale:"बिक्री",mrp:"MRP",cost:"खरीद",rack:"रैक"};
+SPC.cells=function(){const o=[];try{if(window.SRK&&SRK.chk){SRK.chk();(SRK.RL||[]).forEach(r=>{for(let k=1;k<=r.n;k++)o.push(r.r+"-"+k)})}}catch(e){}return o};
+SPC.preview=function(it,mrp,sale,cost){mrp=n(mrp);sale=n(sale);cost=own()?n(cost):0;const P=[];
+  if(mrp>0)P.push("MRP "+RS(mrp));if(sale>0)P.push("बिक्री "+RS(sale));
+  if(mrp>0&&sale>0){if(sale>mrp+0.009)P.push(`<b class="r">⛔ MRP से ${RS(sale-mrp)} ज़्यादा</b>`);else{const d=Math.round((mrp-sale)/mrp*100);P.push(`<b class="${d>=SPC.max()?"r":d>=10?"o":"g"}">→ ${d}% छूट</b>`)}}
+  if(cost>0&&sale>0)P.push(sale<cost-0.009?`खरीद ${RS(cost)} → <b class="r">📉 घाटा</b>`:`खरीद ${RS(cost)} → <b class="g">${Math.round((sale-cost)/cost*100)}% मुनाफ़ा</b>`);
+  return P.join(" · ")};
+SPC.editPop=function(it){if(!it)return;if(it.sx){toast("🥬 "+it.name+" का भाव सब्ज़ी एक्सप्रेस से आता है — वहीं बदलें, यहाँ अपने-आप आ जाएगा");return}if(it.virtual)return;
+  const sh=document.getElementById("sheet");if(!sh)return;const u=(typeof UNITS!=="undefined"&&UNITS[it.unit])||it.unit||"";const rk=rkCode(it),cost=costOf(it);
+  const hd=document.querySelector("header"),top=hd?Math.max(8,Math.round(hd.getBoundingClientRect().bottom)+6):60;const mine=own()?[]:myChg();
+  sh.innerHTML=`<div class="qscrim" data-close></div><div class="qpop spc-ep" style="top:${top}px" role="dialog" aria-label="${E(it.name)} — MRP, भाव, रैक">
+    <div class="qh">${typeof tileHTML==="function"?tileHTML(it):""}<div class="qn"><b>✏️ ${E(it.short||it.name)}</b><span>${it.code?"#"+E(it.code)+" · ":""}अभी ${RS(n(it.sale))}/${E(u)}${n(it.mrp)>0?" · MRP "+RS(n(it.mrp)):""}${rk?" · 📍"+E(rk):""}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    <div class="spc-eg${own()?" own":""}">
+      <label class="qf"><span>MRP ₹</span><input id="rnMrp" inputmode="decimal" autocomplete="off" value="${n(it.mrp)>0?n(it.mrp):""}" placeholder="MRP" aria-label="MRP"></label>
+      <label class="qf"><span>बिक्री ₹</span><input id="rnIn" inputmode="decimal" autocomplete="off" placeholder="${n(it.sale)}" aria-label="नया बिक्री भाव"></label>
+      <label class="qf"><span>📍 रैक</span><input id="rnRk" list="spcRkL" autocomplete="off" value="${E(rk)}" placeholder="11-3" aria-label="रैक का खाना"></label>
+      ${own()?`<label class="qf"><span>खरीद ₹</span><input id="rnCost" inputmode="decimal" autocomplete="off" value="${cost>0?cost:""}" placeholder="खरीद" aria-label="खरीद भाव"></label>`:""}
+    </div><datalist id="spcRkL">${SPC.cells().map(c=>`<option value="${c}">`).join("")}</datalist>
+    <p class="spc-pv" id="rnPv">${SPC.preview(it,it.mrp,it.sale,cost)}</p>
+    <button class="big" data-rnsave>✓ बदलें</button>
+    ${own()?"":`<p class="note" style="margin:0;text-align:center">आपके नाम से विक्रम जी की रिपोर्ट में जाएगा</p>`}
+    ${mine.length?`<details class="spc-my"><summary>📜 आपके आज के बदलाव (${mine.length})</summary>${mine.slice(0,10).map(x=>`<div>${E(x.name)} · ${FLD[x.f]||x.f} ${x.f==="rack"?E(x.o||"—"):RS(x.o)} → <b>${x.f==="rack"?E(x.v):RS(x.v)}</b> <small>${typeof ftime==="function"?ftime(x.ts):""}</small></div>`).join("")}</details>`:""}</div>`;
+  const $i=id=>document.getElementById(id);
+  sh.oninput=()=>{const pv=$i("rnPv");if(pv)pv.innerHTML=SPC.preview(it,$i("rnMrp").value||it.mrp,$i("rnIn").value||it.sale,$i("rnCost")?$i("rnCost").value:cost)};
+  sh.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();SPC.saveEdit(it)}};
+  sh.onclick=e=>{if(e.target.matches("[data-close]")){if(typeof closeSheet==="function")closeSheet();return}if(e.target.closest("[data-rnsave]"))SPC.saveEdit(it)};
+  setTimeout(()=>{const f=$i("rnIn");if(f)f.focus()},50)};
+let SURE2="";
+SPC.saveEdit=async function(it){const $i=id=>document.getElementById(id);if(!$i("rnIn"))return;
+  const ov={sale:n(it.sale),mrp:n(it.mrp),cost:costOf(it),rack:rkCode(it)};
+  const sale=$i("rnIn").value.trim()?r2($i("rnIn").value):ov.sale,mrp=$i("rnMrp").value.trim()?r2($i("rnMrp").value):ov.mrp,
+    rack=window.SRK&&SRK.canon?SRK.canon($i("rnRk").value):String($i("rnRk").value||"").trim().toUpperCase(),cost=$i("rnCost")&&$i("rnCost").value.trim()?r2($i("rnCost").value):ov.cost;
+  const ch={};if(sale>0&&Math.abs(sale-ov.sale)>0.004)ch.sale=sale;if(mrp>0&&Math.abs(mrp-ov.mrp)>0.004)ch.mrp=mrp;if(rack!==ov.rack&&(rack||ov.rack))ch.rack=rack;if(own()&&cost>0&&Math.abs(cost-ov.cost)>0.004)ch.cost=cost;
+  const bad=m=>{try{beep(false)}catch(x){}toast(m);return false};
+  if(!Object.keys(ch).length){if(typeof closeSheet==="function")closeSheet();return true}
+  if(ch.rack&&window.SRK&&SRK.parse){const p=SRK.parse(ch.rack);if(!p||!p.known)return bad("📍 "+ch.rack+" — ऐसा खाना नहीं है (जैसे 11-3)")}
+  /* MRP बदले और बिक्री उससे ऊपर रह जाए → रोक (दोनों साथ ठीक करें तो चलेगा) */
+  if(mrp>0&&sale>mrp+0.009)return bad(ch.mrp&&!ch.sale?"⛔ बिक्री "+RS(sale)+" नए MRP "+RS(mrp)+" से ज़्यादा — पहले बिक्री भाव ठीक करें":"⛔ MRP "+RS(mrp)+" से ज़्यादा भाव नहीं लग सकता");
+  if(ch.sale){const g=SPC.guard({...it,mrp,cost:own()?cost:it.cost},sale);if(!g.ok)return bad(g.msg);
+    if(ov.sale>0&&(sale>ov.sale*3||sale<ov.sale/3)&&SURE2!==it.id+":"+sale){SURE2=it.id+":"+sale;return bad("⚠️ "+RS(ov.sale)+" → "+RS(sale)+" बहुत बड़ा बदलाव है — सही है तो दोबारा दबाएँ")}}
+  SURE2="";const now=Date.now(),by=typeof biller==="function"?biller():"",uid=(S.uid||"");
+  const log=(f,o,v)=>({itemId:it.id,name:it.name,field:f,old:o,new:v,ts:now,by:uid,byName:by});const logs=Object.keys(ch).map(f=>log(f,ov[f],ch[f]));
+  try{if(!S.demo&&S.db){const ref=S.db.collection("items").doc(it.id);
+      if(ch.sale)await ref.update({sale:ch.sale,rateTs:now,rateBy:uid,rateByName:by,ratePrev:ov.sale});
+      const fx={};["mrp","rack","cost"].forEach(f=>{if(f in ch)fx[f]=ch[f]});if(Object.keys(fx).length)await ref.update({...fx,fixTs:now,fixBy:uid,fixByName:by});
+      for(let i=0;i<logs.length;i++)await S.db.collection("priceLog").doc("r"+(now+i).toString(36)+(i?"x"+i:"")).set(logs[i])}
+  }catch(e){return bad("सेव नहीं हुआ — नेट देखें "+(e&&e.code||""))}
+  if(ch.sale){it.sale=ch.sale;it.rateTs=now;it.rateByName=by;it.ratePrev=ov.sale;
+    try{const rp=L=>(L||[]).forEach(l=>{if(l.id===it.id&&!l.changed&&!l.free&&S.mode!=="inst"){l.rate=ch.sale;l.board=ch.sale;l.amt=r2(n(l.qty)*ch.sale)}});rp(S.cart);(S.bt||[]).forEach(b=>{if(b.cart!==S.cart&&b.mode!=="inst")rp(b.cart)});if(typeof syncTab==="function")syncTab()}catch(x){}}
+  ["mrp","rack","cost"].forEach(f=>{if(f in ch)it[f]=ch[f]});if(own()&&S.priceLog)S.priceLog=logs.concat(S.priceLog).slice(0,200);
+  logs.forEach(l=>myAdd({id:it.id,name:it.short||it.name,f:l.field,o:l.old,v:l.new}));
+  const wasNoMrp=!(ov.mrp>0)&&ch.mrp;if(typeof closeSheet==="function")closeSheet();try{refreshAfterCart()}catch(x){}
+  toast("✏️ "+(it.short||it.name)+": "+logs.map(l=>FLD[l.field]+" "+(l.field==="rack"?(l.old||"—")+" → "+l.new:RS(l.old)+" → "+RS(l.new))).join(" · "));
+  if(SPC._back){SPC._back=0;SPC.open();if(wasNoMrp)SPC.pop(it.id)}
+  SPC.last={id:it.id,ch,logs};return true};
+/* "MRP नहीं" से हटते ही हरा ✓ उछाल */
+SPC.pop=function(id){const b=document.getElementById("spcBody");if(!b)return;const d=document.createElement("div");d.className="spc-ok";d.textContent="✓ MRP भरा — सूची से हटा";b.prepend(d);setTimeout(()=>d.remove(),1400)};
+if(window.SR){SR._rateSheetOld=SR.rateSheet;SR.rateSheet=function(it){return SPC.editPop(it)}}
 const css=document.createElement("style");css.textContent=`
+.spc-ep .spc-eg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:2px 0 4px}.spc-ep .spc-eg.own{grid-template-columns:1fr 1fr}
+.spc-ep .spc-eg .qf{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:6px 8px;border:1.5px solid var(--line,#ddd);border-radius:12px;background:var(--surface,#fff);min-width:0}
+.spc-ep .spc-eg .qf span{font-size:12px;font-weight:800;color:var(--muted)}.spc-ep .spc-eg input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:800 19px inherit;padding:2px 0}
+.spc-ep .spc-eg .qf:focus-within{border-color:var(--haldi,#f59e0b)}
+.spc-pv{margin:2px 0 6px;font-size:13px;line-height:1.4;color:var(--muted)}.spc-pv b.r{color:#dc2626}.spc-pv b.o{color:#c2410c}.spc-pv b.g{color:#15803d}
+.spc-my{font-size:12.5px;margin-top:4px}.spc-my summary{cursor:pointer;font-weight:700;color:#7c3aed}.spc-my div{padding:3px 0;border-top:1px solid var(--line,#eee)}.spc-my small{color:var(--muted)}
+.spc-ok{background:#16a34a;color:#fff;font-weight:800;border-radius:12px;padding:8px 12px;margin:0 0 8px;text-align:center;animation:spcB .5s}
+@keyframes spcB{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
 .spc-chip{font-weight:700}.spc-chip b{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:#dc2626;color:#fff;font-size:12px;margin-left:3px}
 .spc-f{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.spc-f .chip{padding:6px 10px;font-size:13px}.spc-f .chip b{opacity:.75;margin-left:2px}
 .spc-q{margin:0 0 8px}.spc-l{display:grid;gap:7px;padding-bottom:10px}

@@ -76,6 +76,23 @@ async def main():
           document.getElementById('rnIn').value='60';document.querySelector('[data-rnsave]').click();await new Promise(r=>setTimeout(r,200));
           const t1=document.getElementById('toast').textContent,s1=it.sale;S.isOwner=true;return [t1,s1]}""" % json.dumps(r["a_id"]))
         print(t); assert "छूट" in t[0] and t[1]==68, t
+        # 🅲 भाग C: एक पॉपअप — साथी MRP+रैक बदले → priceLog 2 (mrp, rack); बिक्री > नया MRP पर रोक; मालिक कार्ड में तीनों चिप
+        c=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const it=S.items.find(i=>i.id===%s);it.cost=50;it.mrp=100;it.sale=90;it.rack='';
+          S.isOwner=false;closeSheet();SR.rateSheet(it);await W(100);o.pop=!!document.querySelector('.spc-ep')&&!!document.getElementById('rnMrp')&&!!document.getElementById('rnRk')&&!document.getElementById('rnCost');
+          document.getElementById('rnMrp').value='80';document.querySelector('[data-rnsave]').click();await W(250);o.t1=document.getElementById('toast').textContent;o.m1=it.mrp;
+          const n0=Object.values(window.__MOCK__['priceLog']||{}).length;
+          document.getElementById('rnMrp').value='120';document.getElementById('rnRk').value='11-3';document.querySelector('[data-rnsave]').click();await W(400);
+          const pl=Object.values(window.__MOCK__['priceLog']||{});o.pl=pl.length-n0;o.f=pl.slice(-2).map(x=>x.field).sort();o.it=[it.mrp,it.rack];
+          const db=(window.__MOCK__['items']||{})[it.id]||{};o.db=[db.mrp,db.rack,db.fixByName];o.my=SPC.myChg().length;
+          SR.rateSheet(it);await W(100);o.myList=!!document.querySelector('.spc-my');closeSheet();
+          S.isOwner=true;S.priceLog=pl.map(x=>({...x})).concat([{itemId:it.id,name:it.name,field:'sale',old:95,new:68,ts:Date.now(),byName:'दिनेश जी'}]);
+          S.tab='report';showTab();S.repSel='';renderReport();await W(200);const rc=document.querySelector('#p-report .sbb-rc');
+          o.chips=rc?[...new Set([...rc.querySelectorAll('.sbb-fc')].map(x=>x.className.split(' ').pop()))].sort():[];
+          SR.rateSheet(it);await W(80);o.ownCost=!!document.getElementById('rnCost');closeSheet();S.tab='bill';showTab();return o}""" % json.dumps(r["a_id"]))
+        print(c)
+        assert c["pop"] and "पहले बिक्री" in c["t1"] and c["m1"]==100, c
+        assert c["pl"]==2 and c["f"]==["mrp","rack"] and c["it"]==[120,"11-3"] and c["db"][0]==120 and c["db"][1]=="11-3" and c["db"][2], c
+        assert c["my"]>=2 and c["myList"] and c["ownCost"] and set(c["chips"])>={"mrp","rack","sale"}, c
         assert not [e for e in errs if "404" not in e], errs
         print("✅ भाव जाँच टेस्ट पास")
         await b.close()
