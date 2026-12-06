@@ -99,6 +99,17 @@ async def main():
         assert q["galla"][0] and q["galla"][1]==[500,300,50,750,700,-50], q
         assert q["rk"]==[["7",50],["11",75]] and q["rkCh"]==1, q
         assert q["n1"] and q["ns"], q
+        # 🤖 Claude के लिए सारा बिल-डेटा: बटन → फ़ाइल → scripts/bill_report.py
+        x=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.repSel='cldx';renderReport();await W(150);const o={};o.btn=!!document.querySelector('[data-srpx="all"]');
+          document.querySelector('[data-srpx="all"]').click();for(let i=0;i<80&&!SRP.X.res;i++)await W(100);const r=SRP.X.res;o.r=r&&{nb:r.nb,nl:r.nl,from:r.from};o.share=!!document.querySelector('[data-srpxs]');
+          o.txt=r&&r.txt;S.repSel='';renderReport();return o}""")
+        d=json.loads(x["txt"]);print({k:v for k,v in x.items() if k!="txt"},len(x["txt"]))
+        assert x["btn"] and x["share"] and x["r"]["nb"]>=3 and x["r"]["nl"]>=4, x["r"]
+        assert all(len(b)==20 for b in d["bills"]) and not any(any(ch.isdigit() and len(str(b[6]))>12 for ch in str(b[6])) for b in d["bills"]), "मोबाइल नंबर फ़ाइल में नहीं"
+        assert "9876543210" not in x["txt"], "पूरा मोबाइल नंबर फ़ाइल में नहीं जाना चाहिए"
+        fp=os.path.join(SHOTS,"bill-data.json");open(fp,"w",encoding="utf-8").write(x["txt"])
+        import subprocess;out=subprocess.run([sys.executable,os.path.join(R,"scripts","bill_report.py"),fp],capture_output=True,text=True)
+        print(out.stdout[:600]);assert out.returncode==0 and "एक नज़र में" in out.stdout and "साथ में क्या बिकता है" in out.stdout, out.stderr[-800:]
         # 🔮 कल की तैयारी: मौसम (फोन की याद से — टेस्ट में नेट बंद) + त्योहार
         w=await pg.evaluate("""async()=>{const d=today(),t=(()=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+1);return today(x)})();
           localStorage.setItem('se_wx',JSON.stringify({d,day:t,max:41,min:24,rain:60}));const o={};o.f=SRP.festNext('2026-12-12').map(f=>[f.nm,f.in]);

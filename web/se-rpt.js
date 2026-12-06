@@ -68,7 +68,7 @@ document.addEventListener("click",async e=>{let b;
   if((b=e.target.closest("[data-srps]"))){const [id,k]=b.dataset.srps.split(":");const st=SRP.T[id];if(!st)return;if(st.sk===k)st.sd=-st.sd;else{st.sk=k;st.sd=-1}
     const w=document.getElementById("srptw-"+id);if(w)w.innerHTML=SRP.tbody(id);b.closest(".srp-tb").querySelectorAll("[data-srps]").forEach(x=>{const kk=x.dataset.srps.split(":")[1],c=st.cols.find(c=>c.k===kk);x.setAttribute("aria-pressed",kk===st.sk);x.textContent=c.l+(kk===st.sk?(st.sd<0?" ↓":" ↑"):"")});return}
   if((b=e.target.closest("[data-srpcsv]"))){const id=b.dataset.srpcsv,txt=SRP.csv(id),nm=(SRP.T[id].title||id).replace(/[^\wऀ-ॿ]+/g,"-")+"-"+T()+".csv";SRP.lastCsv=txt;
-    try{if(window.SE&&SE.shareFile){await SE.shareFile(nm,txt,"text/csv");return}}catch(x){}
+    try{if(window.SX&&SX.shareBlob){await SX.shareBlob(new Blob([txt],{type:"text/csv"}),nm.replace(/\.csv$/,""),"csv","text/csv","");return}}catch(x){}
     try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv"}));a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast("⬇ "+nm)}catch(x){toast("CSV नहीं बनी")}return}
   if((b=e.target.closest("[data-srpwa]"))){const t=SRP.waText(b.dataset.srpwa);SRP.lastWa=t;try{window.open(typeof waLink==="function"?waLink(t,""):"https://wa.me/?text="+encodeURIComponent(t),"_blank")}catch(x){}return}
   if((b=e.target.closest("[data-srpa4]"))){const id=b.dataset.srpa4,st=SRP.T[id];try{await SE.printA4(st.title,`<h2 style="font:800 15pt sans-serif;margin:0 0 2mm">${E(st.title)}</h2><p style="margin:0 0 3mm;font:11pt sans-serif">${E(window.SRR?SRR.label():"")}</p><style>table{border-collapse:collapse;width:100%;font:10.5pt sans-serif}td,th{border:.3mm solid #444;padding:1.2mm 2mm;text-align:left}td.n,th.n{text-align:right}th{background:#eee}</style>`+SRP.tbody(id))}catch(x){toast("प्रिंट नहीं हुआ")}return}
@@ -334,6 +334,56 @@ SRP.nightAuto=function(force){try{if(typeof S==="undefined"||!S.isOwner||S.demo&
   return true}catch(e){return false}};
 setInterval(()=>{try{if(typeof S!=="undefined"&&S.isOwner&&new Date().getHours()>=21)SRP.wxLoad()}catch(e){}SRP.nightAuto()},60000);setTimeout(()=>SRP.nightAuto(),8000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>SRP.nightAuto(),1500)});
+/* ---------- 🤖 Claude के लिए सारा बिल-डेटा — एक फ़ाइल (06-12, विक्रम जी: "हर बिल एक क्लिक में, ताकि आप पूरा रिसर्च करके बताओ") ----------
+   रिपोर्ट → 🤖 → "🟢 बिलिंग शुरू से" (पीछे जाकर पहला बिल वाला दिन; 10 खाली दिन लगातार = वहीं से शुरू) या ऊपर चुनी तारीख →
+   एक JSON फ़ाइल: हर बिल + हर पंक्ति + सामान-सूची + ग्राहक (मोबाइल नहीं — सिर्फ़ आख़िरी 4 अंक + छोटा निशान) + भाव-बदलाव + रोज़ का गल्ला/खर्चा + अभी का स्टॉक।
+   📤 भेजें = फोन का शेयर (Claude ऐप / WhatsApp / Drive) · Claude: scripts/bill_report.py <फ़ाइल> → पूरी रिपोर्ट (docs/बिक्री-विश्लेषण-प्रॉम्प्ट.txt)। सिर्फ़ मालिक। */
+SRP.X={busy:0,res:null,prog:""};
+SRP.firstDay=async function(maxBack){maxBack=maxBack||400;let d=T(),first=null,empty=0;
+  for(let k=0;k<maxBack;k++){const B=await SRR.dayBills(d);if((B||[]).some(b=>b&&!b.cancelled)){first=d;empty=0}else if(first&&++empty>=10)break;
+    if(k%5===0){SRP.X.prog="पीछे के दिन देख रहे हैं: "+fd(d);const p=document.getElementById("srpxProg");if(p)p.textContent="⏳ "+SRP.X.prog}d=add(d,-1)}return first||T()};
+const hh=ts=>{const x=new Date(ts||0);return String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0")};
+SRP.custKey=async function(ph){ph=String(ph||"").replace(/\D/g,"").slice(-10);if(ph.length!==10)return "";
+  try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("mh177|"+ph));return "c"+ph.slice(-4)+"-"+[...new Uint8Array(h)].slice(0,3).map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){return "c"+ph.slice(-4)}};
+SRP.exportData=async function(from,to,onp){const P=x=>{SRP.X.prog=x;if(onp)onp(x)};
+  P("बिल पढ़ रहे हैं…");const bills=(await SRR.fetch(from,to,(d,a)=>P("बिल: "+d+"/"+a+" दिन"))).filter(Boolean).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  P("गल्ला/खर्चा पढ़ रहे हैं…");const days={};for(let d=from;d<=to;d=add(d,1)){const x=await SRP.day(d),B=bills.filter(b=>(b.date||d)===d),g=SRP.gday(d,B,x);
+    if(B.length||x.g.length||x.k.length)days[d]={open:g.open,close:g.cnt,exp:g.exp,diff:g.diff,out:g.out,kharch:g.kh,kh:x.k.map(k=>[hh(k.ts),R2(k.amt),String(k.what||k.note||k.cat||""),k.mode||""])}}
+  const ids=new Set();bills.forEach(b=>(b.lines||[]).forEach(l=>ids.add(l.id)));
+  const ITEM={};(S.items||[]).filter(i=>!i.virtual&&(i.active!==false||ids.has(i.id))).forEach(i=>{ITEM[i.id]=[i.short||i.name||"",i.hi||"",typeof mcat==="function"?mcat(i):i.cat||"",typeof billSeg==="function"?billSeg({id:i.id}):"",i.unit||"pc",n(i.mrp),n(i.sale),n(window.SF&&SF.costOf?SF.costOf(i):i.cost),String(i.rack||""),String(i.brand||""),i.active===false?0:1,(S.pstock&&S.pstock[i.id]&&i.track)?n(S.pstock[i.id].qty):null]});
+  const CK={},CU={};const ck=async ph=>{if(!ph)return "";if(CK[ph]==null)CK[ph]=await SRP.custKey(ph);return CK[ph]};
+  const out=[];for(const b of bills){const p=b.pay||{},k=await ck(b.custPhone);
+    if(k&&!CU[k]){const c=(S.customers||[]).find(x=>x.id===String(b.custPhone).slice(-10))||{};CU[k]=[c.name||b.custName||"",n(c.visits),n(c.spent),c.firstTs||0,c.lastTs||0]}
+    out.push([b.no,b.date,hh(b.ts),b.byName||"",b.mode||"walk",b.mode==="walk"?"":String(b.partyName||""),k,b.custName||"",n(b.sub),n(b.disc),n(b.total),n(p.cash),n(p.upi),n(p.udhar),b.payMode||"",b.settled===false?0:1,b.cancelled?1:0,b.saveMs==null?null:n(b.saveMs),n(b.tok)||0,
+      (b.lines||[]).map(l=>[l.id,l.name||"",n(l.qty),l.unit||"",n(l.rate),n(l.amt),n(l.cost),l.free?1:0,l.changed?1:0,l.ns==null?null:n(l.ns),l.rk||""])])}
+  const f0=new Date(from+"T00:00:00").getTime(),t0=new Date(to+"T23:59:59").getTime();
+  const PL=(SRP.plog()||[]).filter(l=>l.ts>=f0&&l.ts<=t0).map(l=>[l.ts,l.itemId,l.field,l.old,l.new,l.byName||""]);
+  return {_what:"177 MH वेट कैंटीन (बाड़मेर) — बिल-डेटा, Claude के विश्लेषण के लिए",_how:"177-MH- रिपो: python3 scripts/bill_report.py <यह फ़ाइल> · docs/बिक्री-विश्लेषण-प्रॉम्प्ट.txt",
+    v:1,org:"mh177",made:new Date().toISOString(),from,to,
+    cols:{bill:["no","date","time","by","mode","party","cust","custName","sub","disc","total","cash","upi","udhar","payMode","settled","cancelled","saveMs","tok","lines"],
+      line:["id","name","qty","unit","rate","amt","cost","free","changed","noStockHad","rack"],item:["name","hi","cat","seg","unit","mrp","sale","cost","rack","brand","active","stockNow"],
+      cust:["name","visitsAll","spentAll","firstTs","lastTs"],plog:["ts","itemId","field","old","new","by"],day:["open","close","expected","diff","out","kharch","kh:[time,amt,what,mode]"]},
+    items:ITEM,bills:out,cust:CU,plog:PL,days};
+};
+SRP.cldxHTML=function(){if(!own())return `<div class="srp-e">यह सिर्फ़ विक्रम जी के फोन पर</div>`;const X=SRP.X,r=X.res;
+  return bar()+SRP.card({id:"cldx",ic:"🤖",title:"Claude के लिए सारा बिल-डेटा — एक फ़ाइल",
+    mean:"एक दबाव में आज तक का हर बिल, हर सामान, समय, साथी, भुगतान, ग्राहक (नंबर छिपाकर), भाव-बदलाव, गल्ला-खर्चा — एक फ़ाइल में। उसे Claude को भेजें: किस दिन/घंटे क्या बिकता है, कौन-से सामान साथ में बिकते हैं, ग्राहकों की आदत, क्या मँगवाएँ, क्या बंद करें — पूरी योजना बनेगी।",
+    body:`<ol class="srp-steps"><li><b>🟢 बिलिंग शुरू से</b> दबाएँ (या ऊपर तारीख चुनकर 📅)</li><li>फ़ाइल बनते ही <b>📤 भेजें</b> → <b>Claude</b> ऐप चुनें (या WhatsApp/Drive में अपने पास)</li><li>Claude की चैट में लिखें: <i>"यह 177 का बिल-डेटा है, पूरा विश्लेषण करो"</i></li></ol>
+      <div class="srp-btns"><button type="button" class="big" data-srpx="all"${X.busy?" disabled":""}>🟢 बिलिंग शुरू से — फ़ाइल बनाएँ</button><button type="button" class="big ghost" data-srpx="rng"${X.busy?" disabled":""}>📅 ऊपर चुनी तारीख (${E(window.SRR?SRR.label():"")})</button></div>
+      <p class="note" id="srpxProg">${X.busy?"⏳ "+E(X.prog):""}</p>
+      ${r?`<div class="srp-prep"><b>✅ फ़ाइल तैयार — ${E(r.name)}</b><div>${fd(r.from)} से ${fd(r.to)} · ${r.nb} बिल · ${r.nl} पंक्तियाँ · ${r.ni} सामान · ${r.nc} ग्राहक · ${r.kb} KB</div>
+        <div class="srp-btns"><button type="button" class="big" data-srpxs>📤 भेजें (Claude / WhatsApp / Drive)</button>${r.kb<900?`<button type="button" class="big ghost" data-srpxc>📋 कॉपी करें (चैट में चिपकाने के लिए)</button>`:""}</div></div>`:""}`})};
+document.addEventListener("click",async e=>{let b;
+  if((b=e.target.closest("[data-srpx]"))){if(SRP.X.busy||!own())return;SRP.X.busy=1;SRP.X.res=null;rer();
+    try{const all=b.dataset.srpx==="all";let [f,t]=SRP.range();if(all){f=await SRP.firstDay();t=T()}
+      const data=await SRP.exportData(f,t,x=>{const p=document.getElementById("srpxProg");if(p)p.textContent="⏳ "+x});const txt=JSON.stringify(data);
+      SRP.X.res={txt,name:"177MH-bill-data-"+f+"-to-"+t,from:f,to:t,nb:data.bills.length,nl:data.bills.reduce((a,x)=>a+x[19].length,0),ni:Object.keys(data.items).length,nc:Object.keys(data.cust).length,kb:Math.round(txt.length/1024)};
+      try{if(window.SEW&&SEW.crumb)SEW.crumb("export","बिल-डेटा "+SRP.X.res.nb+" बिल")}catch(x){}}
+    catch(x){toast("फ़ाइल नहीं बनी — नेट देखें ("+(x&&x.message||"")+")")}SRP.X.busy=0;rer();return}
+  if(e.target.closest("[data-srpxs]")){const r=SRP.X.res;if(!r)return;const bl=new Blob([r.txt],{type:"application/json"});
+    try{if(window.SX&&SX.shareBlob){await SX.shareBlob(bl,r.name,"json","application/json","177 MH बिल-डेटा "+fd(r.from)+" से "+fd(r.to)+" — Claude, पूरा विश्लेषण करो");return}}catch(x){}
+    const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=r.name+".json";document.body.appendChild(a);a.click();a.remove();toast("⬇️ "+r.name+".json");return}
+  if(e.target.closest("[data-srpxc]")){const r=SRP.X.res;if(!r)return;try{await navigator.clipboard.writeText(r.txt);toast("📋 कॉपी हो गया — Claude की चैट में चिपकाएँ")}catch(x){toast("कॉपी नहीं हुआ — 📤 भेजें से फ़ाइल भेजें")}}});
 /* ---------- D0: ⚠ ज़रूरी पट्टी ---------- */
 SRP.alerts=function(ctx){ctx=ctx||{};const A=[];const cr=(S.cancelReqs||[]).length;if(cr)A.push(["cancel","🚫",cr+" रद्द अर्ज़ी",""]);
   const rb=window.SBB?SBB.rates(7).filter(r=>r.bad).length:0;if(rb)A.push(["rates","✏️",rb+" भाव गड़बड़","rates"]);
@@ -343,7 +393,7 @@ SRP.alertHTML=function(ctx){if(!own())return "";const A=SRP.alerts(ctx);if(!A.le
   return `<div class="srp-al" role="region" aria-label="ज़रूरी"><b>⚠ ज़रूरी</b>${A.map(([k,ic,t,sel])=>sel?`<button type="button" data-rsel="${sel}">${ic} ${E(t)}</button>`:`<span>${ic} ${E(t)}</span>`).join("")}</div>`};
 /* ---------- जुड़ाव: renderReport के REP में ---------- */
 SRP.MEAN={sum:"किसी भी तारीख/महीने/वित्त वर्ष की बिक्री, मुनाफ़ा — पिछली अवधि से तुलना",hour:"कब भीड़ — तारीख से–तक",staff:"हर साथी: बिल, औसत, भाव बदले, रद्द, बिल-समय",flags:"छूट या भाव बदले बिल — तारीख से–तक",rates:"MRP · बिक्री · रैक बदलाव — साथी/किस्म फ़िल्टर",
-  cat:"किराना/मिठाई/फास्ट फूड/सब्ज़ी/दूध — हिस्सा और मुनाफ़ा",cust:"नए बनाम पुराने, बार-बार आने वाले, सोए",aging:"किसका उधार कितने दिन से — पहले किससे वसूलें",ff:"फास्ट फूड टोकन किस घंटे ज़्यादा",pvs:"माल खरीदा बनाम बेचा — महीना-वार",speed:"बटन दबाने से बिल-शीट तक कितना समय",night:"रात 10 बजे एक पन्ने का सार — WhatsApp/A4",rkacc:"हर रैक में कितना माल ऐप से मिला — कहाँ गड़बड़"};
+  cat:"किराना/मिठाई/फास्ट फूड/सब्ज़ी/दूध — हिस्सा और मुनाफ़ा",cust:"नए बनाम पुराने, बार-बार आने वाले, सोए",aging:"किसका उधार कितने दिन से — पहले किससे वसूलें",ff:"फास्ट फूड टोकन किस घंटे ज़्यादा",pvs:"माल खरीदा बनाम बेचा — महीना-वार",speed:"बटन दबाने से बिल-शीट तक कितना समय",cldx:"हर बिल, हर सामान, ग्राहक की आदत — एक दबाव में फ़ाइल, Claude पूरी योजना बनाए",night:"रात 10 बजे एक पन्ने का सार — WhatsApp/A4",rkacc:"हर रैक में कितना माल ऐप से मिला — कहाँ गड़बड़"};
 SRP.patch=function(REP,R){try{const rep=(id,f)=>{const r=REP.find(x=>x.id===id);if(r){f(r)}};
   rep("hour",r=>{r.html=SRP.hourHTML;r.t="घंटे-वार बिक्री (कब भीड़) · तारीख से–तक"});
   rep("staff",r=>{r.html=SRP.staffHTML;r.t="साथी-वार हिसाब (बिल · भाव · रद्द · ⚡)"});
@@ -352,7 +402,7 @@ SRP.patch=function(REP,R){try{const rep=(id,f)=>{const r=REP.find(x=>x.id===id);
   rep("full",r=>{const o=r.html;r.html=()=>isToday()?bar()+o():SRP.fullRangeHTML();r.t="पूरा हिसाब (आज · तारीख से–तक)"});
   rep("galla",r=>{const o=r.html;r.html=()=>isToday()?bar()+o():SRP.gallaRangeHTML();r.t="गल्ला मिलान (आज · तारीख से–तक)"});
   const at=REP.findIndex(r=>r.id==="full");
-  const D=[R("sum","day","📅","बिक्री का सार (तारीख से–तक · तुलना)",window.SRR?SRR.label():"",SRP.sumHTML),R("night","day","🌙","रात का एक पन्ना (WhatsApp / A4)","",SRP.nightHTML),R("speed","day","⚡","बिल कितनी जल्दी बना","",SRP.speedHTML)];
+  const D=[R("cldx","day","🤖","Claude के लिए सारा बिल-डेटा (एक फ़ाइल) — पूरा विश्लेषण","",SRP.cldxHTML),R("sum","day","📅","बिक्री का सार (तारीख से–तक · तुलना)",window.SRR?SRR.label():"",SRP.sumHTML),R("night","day","🌙","रात का एक पन्ना (WhatsApp / A4)","",SRP.nightHTML),R("speed","day","⚡","बिल कितनी जल्दी बना","",SRP.speedHTML)];
   REP.splice(at+1,0,...D);
   const ik=REP.findIndex(r=>r.id==="rkchk");if(ik>=0)REP.splice(ik+1,0,R("rkacc","item","🎯","रैक-सटीकता — रैक जाँच बनाम ऐप (तारीख से–तक)","",SRP.rkHTML));
   const ip=REP.findIndex(r=>r.id==="profit");REP.splice(ip+1,0,R("cat","item","🍩","श्रेणी-वार बिक्री / मुनाफ़ा (डोनट)","",SRP.catHTML));
@@ -381,6 +431,7 @@ const css=document.createElement("style");css.textContent=`
 .srp-al b{color:#b91c1c;font-size:13.5px}.srp-al button,.srp-al span{border:0;border-radius:99px;padding:5px 10px;font:700 12.5px inherit;background:#fff;color:#991b1b;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .srp-ok{margin:0 0 10px;padding:7px 10px;border-radius:12px;background:#f0fdf4;color:#15803d;font-weight:700;font-size:13px}
 .srp-prep{display:grid;gap:4px;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#0ea5e9 9%,var(--surface,#fff));border:1px solid color-mix(in srgb,#0ea5e9 25%,transparent);font-size:13.5px;line-height:1.45}.srp-prep b{font-size:14.5px}.srp-prep small{color:var(--muted);font-size:11px}
+.srp-steps{margin:0 0 10px;padding-left:22px;display:grid;gap:4px;font-size:14px;line-height:1.45}
 .srp-pre{white-space:pre-wrap;font:600 13.5px/1.55 inherit;background:var(--chip-bg,#f8fafc);border-radius:12px;padding:10px;margin:0 0 8px}.srp-btns{display:grid;gap:6px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .srp-al{background:#3b1111;border-color:#7f1d1d}:root:not([data-theme="light"]) .srp-al b{color:#fecaca}:root:not([data-theme="light"]) .srp-ok{background:#052e16;color:#86efac}}
 html[data-theme="dark"] .srp-al{background:#3b1111;border-color:#7f1d1d}html[data-theme="dark"] .srp-al b{color:#fecaca}html[data-theme="dark"] .srp-ok{background:#052e16;color:#86efac}
