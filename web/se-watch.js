@@ -5,7 +5,11 @@
 (function(){
 "use strict";
 /* 06-12-2026: vbe-tt (177mhwcanteen@gmail.com, पासवर्ड वाला) से vbe-46 (vikram7charan, Claude से जुड़ा) पर — विक्रम जी "3600 Sentry बदलो" */
-const DSN={host:"o4512552656044032.ingest.us.sentry.io",pid:"4512553057648640",key:"b66c9e45bfb30828cb28dde4ffcb3aa5"};
+/* 06-12-2026: हर संस्था का अपना Sentry project — config.js में sentry:"https://<key>@<host>/<pid>" (भैरव = vbe-46/bhairav-canteen);
+   न हो तो org mh177 वाला (vbe-46/mh177-canteen) — वह DSN यहीं, कभी न बदलें */
+const ORG=(window.SE_CONFIG||{}).org||"mh177";
+const DSN=(s=>{const m=/^https:\/\/([0-9a-f]+)@([^/]+)\/(\d+)$/.exec(String(s||"").trim());return m?{key:m[1],host:m[2],pid:m[3]}:null})((window.SE_CONFIG||{}).sentry)
+  ||{host:"o4512552656044032.ingest.us.sentry.io",pid:"4512553057648640",key:"b66c9e45bfb30828cb28dde4ffcb3aa5"};
 const off=/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)||/[?&]nowatch/.test(location.search);
 const seen={};let sent=0;const crumbs=[];
 const uid=()=>([1e7]+1e3+4e3+8e3+1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)).replace(/-/g,"");
@@ -15,8 +19,8 @@ function ctx(){const S=window.__S__||{};return {tab:S.tab||"",owner:!!S.isOwner,
 function send(type,value,stack,extra){
   if(off||sent>=15)return;const k=type+"|"+value;if(seen[k])return;seen[k]=1;sent++;
   const id=uid(),c=ctx();if(c.demo)return;
-  const ev={event_id:id,timestamp:Date.now()/1000,platform:"javascript",level:"error",logger:"mh177",
-    release:"mh177@"+(window.SE_BUILD||"dev"),environment:c.native?"android":"web",
+  const ev={event_id:id,timestamp:Date.now()/1000,platform:"javascript",level:"error",logger:ORG,
+    release:ORG+"@"+(window.SE_BUILD||"dev"),environment:c.native?"android":"web",
     tags:{tab:c.tab,owner:String(c.owner),online:String(c.online)},
     user:{id:(()=>{try{let v=localStorage.getItem("se_wid");if(!v){v=uid().slice(0,12);localStorage.setItem("se_wid",v)}return v}catch(e){return "x"}})()},
     request:{url:location.pathname,headers:{"User-Agent":navigator.userAgent}},

@@ -3,7 +3,9 @@
 ══ एक ही पता (कभी न बदलें) ══
 • Sentry खाता: vikram7charan@gmail.com (Google से लॉगिन) · org slug: vbe-46 (नाम "VBE") · region https://us.sentry.io
 • project: mh177-canteen (177 MH ऐप) — DSN web/se-watch.js में (const DSN)।
-• भैरव / सब्ज़ी एक्सप्रेस / बाकी ऐप भी इसी org vbe-46 में अपना-अपना project (mh177-canteen जैसा) — नया org कभी नहीं।
+• भैरव कैंटीन ऐप (org bhairav) = project bhairav-canteen (06-12-2026 बना) — DSN भैरव के web/config.js में sentry:"…"; se-watch.js पहले config.sentry लेता है, न हो तो mh177-canteen वाला।
+  भैरव की गलतियाँ देखना: search_issues(organizationSlug "vbe-46", projectSlugOrId "bhairav-canteen")। release = bhairav@<build>।
+• सब्ज़ी एक्सप्रेस / बाकी ऐप भी इसी org vbe-46 में अपना-अपना project (mh177-canteen जैसा) — नया org कभी नहीं।
 ⛔ पुराना org vbe-tt (177mhwcanteen@gmail.com, पासवर्ड वाला) — 06-12-2026 से बंद, उसमें कुछ नहीं भेजना।
 
 ══ हर Claude खाता (नई चैट) — Sentry देखने से पहले ══

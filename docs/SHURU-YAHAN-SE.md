@@ -21,6 +21,7 @@
 (अभी कोई नहीं)
 
 ## 1. अभी की हालत (04-12-2026 दोपहर)
+- 06-12 22:00: 🛰️ Sentry अब config से — `web/se-watch.js` पहले `SE_CONFIG.sentry` (DSN) लेता है, न हो तो mh177-canteen वाला (बदला नहीं); release/logger = org। भैरव का project vbe-46/bhairav-canteen (DSN भैरव के config.js में)। build/पूरे टेस्ट यहाँ नहीं चले (node_modules नहीं, नेट बंद) — se-watch की अलग playwright जाँच पास।
 - 06-12 18:50: खुली मिठाई = हर जगह टैग (SL.isTag ← SMT.auto; काजू कतली पर बारकोड-लेबल छपा था) + 🛡️ प्रिंटर-पहरा se-prnguard.js (SPG): लेबल का काम बिल-प्रिंटर पर/उलटा → पूछे, चुनते समय भी। जाँच tests/mtag.py।
 - 06-12 18:10: 🍬 मिठाई टैग (se-mtag.js SMT) — ट्रे के आगे बिना बारकोड टैग, 3 डिज़ाइन, लेबल टैब + बिलिंग मिठाई श्रेणी + ☰; नया फ़ॉन्ट @fontsource/cinzel (package.json)। docs/मिठाई-टैग-प्रॉम्प्ट-06-12.txt; जाँच tests/mtag.py।
 - 06-12 17:45: खेप S-20261206-04 — FRUTINS CORN STARCH 1KG ₹140→₹120 (विक्रम जी ने हाँ कहा)। S-20261206-03 — बीकाजी सोया स्टिक्स छोटा ₹60→₹10।
