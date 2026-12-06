@@ -1,0 +1,63 @@
+# 🎨 डिज़ाइन-जाँच (06-12-2026): layout.py --strict + a11y.py + e2e.py GitHub पर चलें — नतीजा + छोटी फोटो शाखा `design-jaanch` पर
+# (Claude के फोन/क्लाउड में node_modules नहीं बनते — इसलिए जाँच यहाँ)। हाथ से: Actions → design-check → Run
+name: design-check
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "सिर्फ़ ये स्क्रीन (जैसे bill,day) — खाली = सब"
+        required: false
+        default: ""
+  push:
+    paths: [".github/design-request"]
+permissions:
+  contents: write
+concurrency:
+  group: design-check
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: playwright + हिंदी फ़ॉन्ट (फोन जैसा दिखे)
+        run: |
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-noto-core fonts-noto-color-emoji > /dev/null
+      - name: जाँच
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          mkdir -p out/shots
+          prep(){ rm -rf /tmp/w && cp -r www /tmp/w && mkdir -p /tmp/w/data/items && [ -f /tmp/w/data/items/index.json ] || echo '[]' > /tmp/w/data/items/index.json; }
+          prep; (python tests/layout.py /tmp/w out/shots --report out/layout.md --strict > out/layout.log 2>&1; echo "layout exit $?" >> out/summary.txt) || true
+          prep; (ONLY= python tests/a11y.py /tmp/w out/a11y > out/a11y.log 2>&1; echo "a11y exit $?" >> out/summary.txt) || true
+          prep; (ONLY= python tests/e2e.py /tmp/w out/e2e > out/e2e.log 2>&1; echo "e2e exit $?" >> out/summary.txt) || true
+          tail -3 out/*.log >> out/summary.txt
+          python - <<'EOF'
+          import glob,os
+          from PIL import Image
+          for p in glob.glob("out/**/*.png",recursive=True):
+              im=Image.open(p).convert("RGB");w,h=im.size
+              if h>2600: im=im.crop((0,0,w,2600))
+              im.save(p[:-4]+".jpg",quality=55,optimize=True);os.remove(p)
+          EOF
+      - name: नतीजा शाखा design-jaanch पर
+        run: |
+          git config user.name "design-bot"; git config user.email "design-bot@users.noreply.github.com"
+          cp -r out /tmp/out
+          git checkout --orphan design-jaanch && git rm -rq --cached . && git clean -fdxq -e node_modules
+          rm -rf node_modules www dist; cp -r /tmp/out/. .
+          echo "${{ github.sha }} $(date -u)" >> summary.txt
+          git add -A && git commit -qm "डिज़ाइन-जाँच का नतीजा [skip ci]" && git push -f origin design-jaanch
