@@ -41,11 +41,11 @@ async def main():
               const tabs=[...document.querySelectorAll('#tabs [data-tab]')];
               return {sel:tabs.filter(t=>t.getAttribute('aria-selected')==='true').every(t=>v(t.querySelector('.tn'))),
                 other:tabs.filter(t=>t.getAttribute('aria-selected')!=='true').every(t=>v(t.querySelector('.tn'))&&t.getAttribute('aria-label')),
-                lg:v(document.getElementById('lgBtn')),ph:document.getElementById('custPh').getBoundingClientRect().width,nm:document.getElementById('custNm').getBoundingClientRect().width,
+                lg:v(document.getElementById('lgBtn')),ph:(document.getElementById('custPh')||document.querySelector('[data-spcopen]')).getBoundingClientRect().width,nm:(document.getElementById('custNm')||document.querySelector('[data-sbbrack]')).getBoundingClientRect().width,
                 wide:document.documentElement.scrollWidth<=innerWidth+1,css:!!document.getElementById('spl-css'),tab:document.documentElement.dataset.tab}}""")
             ok(r["sel"] and r["other"], f"[{theme}] टैब: हर टैब पर चिह्न + नाम (04-12 दोपहर)")
             ok(not r["lg"] and r["tab"] == "bill", f"[{theme}] स्कैनर-लोगो छिपा, टैब को जगह")
-            ok(r["ph"] >= 42 and r["nm"] >= 30, f"[{theme}] मोबाइल/नाम खाने पढ़ने लायक {r['ph']:.0f}/{r['nm']:.0f}px")
+            ok(r["ph"] >= 42 and r["nm"] >= 30, f"[{theme}] (06-12: 💲भाव/📍रैक बटन) पढ़ने लायक {r['ph']:.0f}/{r['nm']:.0f}px")
             ok(r["wide"] and r["css"], f"[{theme}] 360px पर खिसकन नहीं")
             # 🔍 खोज-पॉपअप: 4 कॉलम छोटी टाइलें, VIP पट्टी छिपी; खोज हटाते ही वापस
             await pg.fill("#q", "bikaji"); await pg.wait_for_timeout(400)

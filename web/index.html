@@ -2507,6 +2507,7 @@ function renderReport(){
     R("brief","day","📋","आज का सार (खरीद, स्टॉक)","",()=>window.SF&&SF.ownerBriefHTML?SF.ownerBriefHTML():""),
     R("chart","day","📈","हफ़्ते का चार्ट","",()=>window.SF?SF.chartsHTML():""),
     R("galla","day","💰","गल्ला मिलान",cc.diff==null?"गिना नहीं":Math.abs(cc.diff)<=5?"✓ मिला":rs(cc.diff),()=>`<div class="kpis"><div class="kpi hero" style="background:var(--surface);color:var(--ink)"><span style="color:var(--muted)">होना चाहिए ${rs(cc.expected)}${cc.counted!=null?" · गिना "+rs(cc.counted):""}</span><b>${cc.diff==null?"अभी गिना नहीं":Math.abs(cc.diff)<=5?"✓ पूरा मिला":rs(cc.diff)}</b></div><div class="kpi"><span>साथी के पास नकद होना चाहिए</span><b>${rs(cash+jc)}</b></div><div class="kpi red"><span>खर्चा</span><b>${rs(cc.khAll)}</b></div></div>`,cc.diff!=null&&Math.abs(cc.diff)>5),
+    R("rates","day","✏️","भाव बदले — किसने, कब, पुराना → नया",window.SBB?SBB.rates(30).length+" बदलाव":"",()=>window.SBB?SBB.ratesHTML():"",!!(window.SBB&&SBB.rates(7).some(r=>r.bad))),
     R("flags","day","⚠️","रेट बदले / छूट वाले बिल",flags.length?flags.length+" बिल":"कोई नहीं",()=>`${flags.length?`<h3 style="margin:0 0 6px;color:var(--chili)">⚠ ध्यान दें: ${flags.length} बिल में रेट बदला या छूट दी</h3><div class="list">${flags.map(b=>`<button class="li" data-bill="${esc(b.no)}"><div class="mid"><b>${esc(b.partyName)} · ${esc(b.byName)}</b><span>${ftime(b.ts)} · ${b.lines.filter(l=>l.changed).map(l=>esc(l.name)+" "+rs(l.rate)+" (फिक्स "+rs(l.board)+")").join(", ")}${b.disc?" · छूट "+rs(b.disc):""}</span></div><div class="rt">${rs(b.total)}</div></button>`).join("")}</div>`:`<p class="note" style="margin:0 0 12px">✓ आज सभी बिल फिक्स रेट पर बने, कोई छूट नहीं।</p>`}${flags.length?"":`<div class="empty">आज किसी बिल में रेट नहीं बदला 👍</div>`}`,flags.length>0),
     R("daybook","day","📒","आज के सारे बिल (Day Book)",sale.length+inst.length+" बिल",null),
     R("kharch","day","💸","खर्चा · गल्ला · रात का स्टॉक",rs(cc.khAll),null),
@@ -2924,6 +2925,7 @@ boot();
 <script src="se-charts.js"></script>
 <script src="se-pchk.js"></script>
 <script src="se-repx.js"></script>
+<script src="se-bbar.js"></script>
 <script src="se-open.js"></script>
 <script src="se-return.js"></script>
 <script src="se-items.js"></script>
