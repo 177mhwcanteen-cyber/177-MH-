@@ -2536,6 +2536,7 @@ function renderReport(){
     R("area","party","📍","इलाका-वार बिक्री (बिल की जगह से)","",()=>{const M={};let no=0;sale.forEach(b=>{if(!b.loc){no++;return}const pl=window.SR&&SR.placeAt?SR.placeAt(b.loc):null;const k=pl?pl.name||"जगह":"नाम नहीं रखा (नई जगह)";const o=M[k]||(M[k]={n:0,v:0});o.n++;o.v+=(+b.total||0)});
       const L=Object.entries(M).sort((a,b)=>b[1].v-a[1].v);return `${L.length?`<div class="list">${L.map(([k,o])=>`<div class="li"><div class="mid"><b>📍 ${esc(k)}</b><span>${o.n} बिल</span></div><div class="rt">${rs(o.v)}</div></div>`).join("")}</div>`:`<div class="empty">आज के बिलों में जगह दर्ज नहीं</div>`}${no?`<p class="note">${no} बिल में जगह नहीं (फोन की लोकेशन बंद थी)</p>`:""}<p class="note">जगहों के नाम 📍 लोकेशन टैब में रखें — हर बिल अपने-आप उस इलाके में गिना जाएगा।</p>`}),
     R("inst","party","🏢","संस्थाओं को गया माल",rs(sum(inst,b=>b.total)),()=>`<h3 style="margin:0 0 6px">संस्थाओं को गया माल</h3>`),
+    R("charts","long","📊","चार्ट-घर — भीड़ · मुनाफ़ा · स्टॉक · साथी","",()=>window.SCH?SCH.html():"<p class=\"note\">ऐप अपडेट करें</p>"),
     R("range","long","🗓️","7 / 30 दिन की बिक्री","",()=>`<div class="seg"><button class="chip" data-range="7" aria-pressed="${S.range?.n===7}">पिछले 7 दिन</button><button class="chip" data-range="30" aria-pressed="${S.range?.n===30}">पिछले 30 दिन</button></div>
   <div id="rangeBox">${rangeHTML()}</div>`),
     R("rr","long","📆","तारीख से तारीख तक","",()=>window.SF&&SF.rangeHTML?SF.rangeHTML():""),
@@ -2547,7 +2548,7 @@ function renderReport(){
   const GO={daybook:"bills",kharch:"day",stock:"stock",ledger:"udhar"};REP.forEach(r=>{if(GO[r.id])r.tab=GO[r.id]});
   const sel=REP.find(r=>r.id===S.repSel&&!r.tab);
   /* चरण 3 (12-11-2026): हर रिपोर्ट के नीचे एक लाइन मतलब + समूह मुड़ते हैं (खुला/बंद याद रहता है) */
-  const RD={full:"बिक्री, नकद-UPI-उधार, मुनाफ़ा — सब एक जगह",brief:"आज क्या खरीदा, स्टॉक में क्या बदला",chart:"7 दिन की बिक्री का ग्राफ़",galla:"गल्ले में कितना होना चाहिए, कितना निकला",flags:"किस बिल में भाव बदला या छूट दी गई",daybook:"हर बिल एक-एक करके",kharch:"दिन का खर्चा और रात का बचा माल",hour:"किस घंटे सबसे ज़्यादा ग्राहक",staff:"किस साथी ने कितना बेचा",items:"कौन-सा सामान कितना बिका",nostock:"स्टॉक शून्य था फिर भी बिका — गिनती जाँचें",short:"गिनती में कम निकला माल",stock:"क्या खत्म होने वाला है, क्या एक्सपायर",profit:"किस सामान पर कितनी कमाई",udhar:"आज किसे कितना उधार दिया",ledger:"किसी एक खाते का पूरा लेन-देन",topc:"सबसे ज़्यादा खरीदने वाले ग्राहक",sleep:"जो पहले आते थे, अब नहीं आ रहे",area:"किस इलाके से कितनी बिक्री",inst:"संस्थाओं को खरीद-रेट पर गया माल",range:"पिछले हफ़्ते/महीने का जोड़",rr:"कोई भी दो तारीखों के बीच का हिसाब",tools:"महीने की छपाई, बैकअप, पोस्टर"};
+  const RD={charts:"कब भीड़, किस सामान से मुनाफ़ा, क्या जल्दी खत्म होगा, साथी-वार",full:"बिक्री, नकद-UPI-उधार, मुनाफ़ा — सब एक जगह",brief:"आज क्या खरीदा, स्टॉक में क्या बदला",chart:"7 दिन की बिक्री का ग्राफ़",galla:"गल्ले में कितना होना चाहिए, कितना निकला",flags:"किस बिल में भाव बदला या छूट दी गई",daybook:"हर बिल एक-एक करके",kharch:"दिन का खर्चा और रात का बचा माल",hour:"किस घंटे सबसे ज़्यादा ग्राहक",staff:"किस साथी ने कितना बेचा",items:"कौन-सा सामान कितना बिका",nostock:"स्टॉक शून्य था फिर भी बिका — गिनती जाँचें",short:"गिनती में कम निकला माल",stock:"क्या खत्म होने वाला है, क्या एक्सपायर",profit:"किस सामान पर कितनी कमाई",udhar:"आज किसे कितना उधार दिया",ledger:"किसी एक खाते का पूरा लेन-देन",topc:"सबसे ज़्यादा खरीदने वाले ग्राहक",sleep:"जो पहले आते थे, अब नहीं आ रहे",area:"किस इलाके से कितनी बिक्री",inst:"संस्थाओं को खरीद-रेट पर गया माल",range:"पिछले हफ़्ते/महीने का जोड़",rr:"कोई भी दो तारीखों के बीच का हिसाब",tools:"महीने की छपाई, बैकअप, पोस्टर"};
   let RO=["day"];try{RO=JSON.parse(lsGet("rep_open")||'["day"]')}catch(x){}
   const row=r=>`<div class="rp-r${r.warn?" warn":""}"><button type="button" class="rp-go" ${r.tab?`data-rtab="${r.tab}"`:`data-rsel="${r.id}"`}><i>${r.ic}</i><b>${r.t}${RD[r.id]?`<u>${RD[r.id]}</u>`:""}</b>${r.hint?`<small>${esc(r.hint)}</small>`:""}<em>${r.tab?"↗":"›"}</em></button><button type="button" class="rp-st${fav.includes(r.id)?" on":""}" data-rfav="${r.id}" aria-label="पसंदीदा">${fav.includes(r.id)?"★":"☆"}</button></div>`;
   const head=`<div class="daterow"><h2 class="sec" style="margin:0;flex:1">📊 रिपोर्ट</h2><input class="inp" type="date" id="repDate" value="${date}" aria-label="तारीख"></div>`;
@@ -2920,6 +2921,7 @@ boot();
 <script src="se-khata.js"></script>
 <script src="se-sudhar.js"></script>
 <script src="se-galla.js"></script>
+<script src="se-charts.js"></script>
 <script src="se-open.js"></script>
 <script src="se-return.js"></script>
 <script src="se-items.js"></script>
