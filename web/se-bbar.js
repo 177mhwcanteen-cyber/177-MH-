@@ -93,9 +93,40 @@ document.addEventListener("click",e=>{
 SBB.go=function(dir){if(typeof S==="undefined"||S.tab!=="bill")return false;
   if(dir>0){if(S.ai<S.bt.length-1)switchTab(S.ai+1);else{if(!S.cart.length){toast("यह बिल खाली है — पहले इसमें सामान जोड़ें");return false}if(S.bt.length>=SBB.MAXT){toast("एक साथ "+SBB.MAXT+" बिल — पहले किसी को पूरा करें");return false}newTab()}}
   else{if(S.ai<=0)return false;switchTab(S.ai-1)}
-  SBB.flash();return true};
-SBB.flash=function(){let f=document.getElementById("sbbFlash");if(!f){f=document.createElement("div");f.id="sbbFlash";f.setAttribute("aria-live","polite");document.body.appendChild(f)}
-  const t=S.bt[S.ai]||{};f.innerHTML=`🧾 बिल ${S.ai+1} / ${S.bt.length}<small>${E(typeof tabLabel==="function"?tabLabel(t,S.ai):"")}</small>`;f.className="on";clearTimeout(SBB._ft);SBB._ft=setTimeout(()=>f.className="",900)};
+  SBB.flash(dir>0&&S.ai===S.bt.length-1&&!(S.cart||[]).length?"new":"back");SBB.emptyBar(dir>0&&!(S.cart||[]).length);return true};
+/* 🎨 06-12 (योजना भाग 3, विक्रम जी: "साथी स्वाइप से नया बिल खोले तो ग्राफ़िक्स, कोई फ़ील हो"):
+   नया बिल = बीच में कार्ड — रसीद प्रिंटर से निकलती (SVG), "ग्राहक 3 · नया बिल"; पुराने बिल पर लौटे = "↩ ग्राहक 2 · ₹240 · 3 सामान" झलक;
+   खाली बिल = पतली पट्टी "सामान स्कैन करें / नाम लिखें" (पहला सामान जुड़ते ही गायब; खोज चालू हो तो छिपी — नियम 13);
+   बिल सेव = ✓ गोला + "आज का 12वाँ बिल"। चाल सिर्फ़ prefers-reduced-motion न हो तो (और 🪶 हल्का मोड में नहीं)। */
+const RCPT=`<svg class="sbf-svg" viewBox="0 0 120 96" width="120" height="96" aria-hidden="true"><rect x="14" y="8" width="92" height="30" rx="9" fill="#1e293b"/><rect x="24" y="30" width="72" height="6" rx="3" fill="#0f172a"/>
+  <circle cx="92" cy="20" r="4" fill="#22c55e"/><g class="sbf-paper"><path d="M30 33h60v52l-6-4-6 4-6-4-6 4-6-4-6 4-6-4-6 4-6-4z" fill="#fff"/><rect x="38" y="44" width="34" height="5" rx="2.5" fill="#f97316"/>
+  <rect x="38" y="54" width="44" height="4" rx="2" fill="#cbd5e1"/><rect x="38" y="62" width="28" height="4" rx="2" fill="#cbd5e1"/><rect x="38" y="71" width="44" height="5" rx="2.5" fill="#0f172a"/></g></svg>`;
+SBB.flash=function(kind){let f=document.getElementById("sbbFlash");if(!f){f=document.createElement("div");f.id="sbbFlash";f.setAttribute("aria-live","polite");document.body.appendChild(f)}
+  const t=S.bt[S.ai]||{},cart=S.cart||[],tot=cart.reduce((a,l)=>a+n(l.amt),0),lbl=SBB.chipLabel?SBB.chipLabel(t,S.ai):"";
+  const isNew=kind==="new"||(!cart.length&&S.ai===S.bt.length-1&&kind!=="back");
+  f.innerHTML=isNew?`${RCPT}<b>${E(lbl)} · नया बिल</b><small>बिल ${S.ai+1} / ${S.bt.length} · सामान स्कैन करें या नाम लिखें</small>`
+    :`<span class="sbf-ic">↩</span><b>${E(lbl)}${cart.length?" · "+RS(Math.round(tot)):""}</b><small>बिल ${S.ai+1} / ${S.bt.length}${cart.length?" · "+cart.length+" सामान":" · खाली"}</small>`;
+  f.className="on "+(isNew?"new":"back");clearTimeout(SBB._ft);SBB._ft=setTimeout(()=>f.className="",isNew?1300:900);
+  const a=document.querySelector('#bts [aria-pressed="true"]');if(a){a.classList.remove("sbb-pop");void a.offsetWidth;a.classList.add("sbb-pop")}};
+/* नया बिल: पुराना toast नहीं, कार्ड */
+const _nt=typeof newTab==="function"?newTab:null;
+if(_nt){newTab=function(){const t0=window.toast;try{window.toast=()=>{}}catch(e){}try{_nt.apply(this,arguments)}finally{try{window.toast=t0}catch(e){}}try{SBB.flash("new");SBB.emptyBar(true)}catch(e){}}}
+/* खाली बिल की पतली पट्टी */
+SBB.emptyBar=function(force){const g=document.getElementById("grid");if(!g||typeof S==="undefined")return;let b=document.getElementById("sbbEmpty");
+  const show=S.tab==="bill"&&!(S.cart||[]).length&&!S.q&&S.bt.length>1&&(force||SBB._ebOn);
+  if(!show){if(b)b.remove();SBB._ebOn=false;return}SBB._ebOn=true;
+  if(!b){b=document.createElement("div");b.id="sbbEmpty";b.setAttribute("role","status")}
+  const t=S.bt[S.ai]||{};b.innerHTML=`<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 18v12M17 18v12M22 18v12M27 18v12M32 18v12M37 18v12" stroke="currentColor" stroke-width="2.4"/><path class="sbe-ln" d="M4 24h40" stroke="#ef4444" stroke-width="2.4"/></svg>
+    <span><b>${E(SBB.chipLabel?SBB.chipLabel(t,S.ai):"")} का बिल खाली है</b><small>सामान स्कैन करें, नाम लिखें या नीचे टाइल दबाएँ</small></span>`;
+  if(b.parentElement!==g.parentElement||b.nextElementSibling!==g)g.before(b)};
+const _rac2=typeof refreshAfterCart==="function"?refreshAfterCart:null;
+if(_rac2){refreshAfterCart=function(){const r=_rac2.apply(this,arguments);try{SBB.emptyBar()}catch(e){}return r}}
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="q")try{SBB.emptyBar()}catch(x){}});
+/* बिल सेव: ✓ + "आज का N वाँ बिल" */
+SBB.doneFx=function(b){try{const d=typeof today==="function"?today():"",k="se_bcnt_"+d;let c=(+localStorage.getItem(k)||0)+1;localStorage.setItem(k,String(c));
+  const mine=(S.dayBills||[]).filter(x=>x&&!x.cancelled&&(x.date||d)===d).length;c=Math.max(c,mine);
+  let f=document.getElementById("sbbDone");if(!f){f=document.createElement("div");f.id="sbbDone";f.setAttribute("aria-live","polite");document.body.appendChild(f)}
+  f.innerHTML=`<i>✓</i><b>${RS(Math.round(n(b.total)))}</b><small>आज का ${c===1?"पहला":c+"वाँ"} बिल</small>${b.tok?`<small>🎟️ टोकन #${b.tok}</small>`:""}`;f.className="on";clearTimeout(SBB._dt);SBB._dt=setTimeout(()=>f.className="",1100)}catch(e){}};
 const noSwipe=el=>{for(let x=el;x&&x!==document.body;x=x.parentElement){if(x.matches&&x.matches("input,textarea,select,#sheet *,.cats,#btabs,#ctray,#tabs,.qpop,.ff-sh,.sbb-nosw"))return true;
   if(x.scrollWidth>x.clientWidth+4){const s=getComputedStyle(x).overflowX;if(s==="auto"||s==="scroll")return true}}return false};
 let T=null;
@@ -149,7 +180,7 @@ document.addEventListener("click",e=>{if(!e.target.closest("#btabs [data-btx]")|
 const _rac=typeof refreshAfterCart==="function"?refreshAfterCart:null;
 if(_rac){refreshAfterCart=function(){const r=_rac.apply(this,arguments);try{if(S.tab==="bill"&&(S.cart||[]).length){SBB.pre();SBB.preTok()}}catch(e){}return r}}
 /* माप: बटन से शीट तक (bill.saveMs) — फोन में आख़िरी 50 + Sentry पगडंडी */
-SBB.speed=function(b,t0){const ms=Date.now()-t0;try{const L=JSON.parse(localStorage.getItem("se_savems")||"[]");L.push([b.no,ms,Date.now()]);localStorage.setItem("se_savems",JSON.stringify(L.slice(-50)))}catch(e){}
+SBB.speed=function(b,t0){const ms=Date.now()-t0;setTimeout(()=>SBB.doneFx(b),60);try{const L=JSON.parse(localStorage.getItem("se_savems")||"[]");L.push([b.no,ms,Date.now()]);localStorage.setItem("se_savems",JSON.stringify(L.slice(-50)))}catch(e){}
   try{if(window.SEW&&SEW.crumb)SEW.crumb("bill","बिल "+b.no+" · "+ms+" ms"+(b.pending?" · बिना नेट":""))}catch(e){}return ms};
 SBB.speedStats=function(bills){const L=(bills||[]).filter(b=>b&&+b.saveMs>=0&&b.saveMs!=null&&!b.cancelled).map(b=>+b.saveMs);if(!L.length)return null;
   const s=L.slice().sort((a,b)=>a-b);return {n:L.length,avg:Math.round(L.reduce((a,x)=>a+x,0)/L.length),max:s[s.length-1],p90:s[Math.min(s.length-1,Math.floor(s.length*.9))],slow:L.filter(x=>x>800).length}};
@@ -213,6 +244,18 @@ html body #btabs.sbb-bar .sbb-t:active,html body #btabs.sbb-bar .sbb-ch:active{t
 .sbb-cf{display:grid;gap:6px;margin:4px 0 8px}.sbb-cf label{display:flex;align-items:center;gap:6px;border:1px solid var(--line,#ddd);border-radius:12px;padding:0 10px;background:var(--surface,#fff)}
 .sbb-cf input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:700 17px inherit;padding:11px 0}
 .sbb-ck{margin:0 0 8px;border:1.5px dashed var(--line,#ccc);border-radius:12px;padding:6px 10px}.sbb-ck summary{cursor:pointer;font-weight:700;list-style:none}.sbb-ck summary em{float:right;font-style:normal;color:var(--muted);font-size:12.5px}
+#sbbFlash.new,#sbbFlash.back{display:grid;justify-items:center;gap:2px;min-width:250px;max-width:86vw}#sbbFlash b{font-size:20px}
+#sbbFlash .sbf-svg{margin:-4px 0 2px}#sbbFlash.on.new .sbf-paper{animation:sbfOut .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sbfOut{from{transform:translateY(-34px);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+#sbbFlash .sbf-ic{font-size:30px;line-height:1}
+#bts .sbb-pop{animation:sbbPop .45s ease-out}@keyframes sbbPop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:none}}
+#sbbEmpty{display:flex;align-items:center;gap:10px;margin:6px 0 8px;padding:9px 12px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--accent,#f97316) 55%,transparent);background:color-mix(in srgb,var(--accent,#f97316) 7%,var(--surface,#fff));color:var(--ink)}
+#sbbEmpty svg{flex:none;color:var(--accent,#f97316)}#sbbEmpty b{display:block;font-size:14px}#sbbEmpty small{font-size:12px;color:var(--muted)}
+#sbbEmpty .sbe-ln{animation:sbeScan 1.6s ease-in-out infinite}@keyframes sbeScan{0%,100%{transform:translateY(-9px)}50%{transform:translateY(9px)}}
+#sbbDone{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;z-index:99;display:grid;justify-items:center;gap:2px;background:rgba(22,101,52,.95);color:#fff;border-radius:22px;padding:14px 26px;transition:.2s}
+#sbbDone.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#sbbDone i{font-style:normal;font-size:34px;line-height:1;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#22c55e;animation:sbbPop .5s}
+#sbbDone b{font-size:22px}#sbbDone small{font-size:13px;opacity:.9}
+@media (prefers-reduced-motion:reduce){#sbbFlash .sbf-paper,#sbbEmpty .sbe-ln,#bts .sbb-pop,#sbbDone i{animation:none!important}}
 #sbbFlash{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;z-index:99;background:rgba(17,24,39,.92);color:#fff;border-radius:18px;padding:14px 22px;font:800 22px inherit;text-align:center;transition:.18s}
 #sbbFlash small{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}#sbbFlash.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .sbb-rc{margin:0 0 10px;border:2px solid #a78bfa}.sbb-rc.bad{border-color:#dc2626}.sbb-rh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:0 0 6px}.sbb-rh span{font-size:12.5px;color:var(--muted)}.sbb-rh em{color:#dc2626;font-style:normal;font-weight:800}
