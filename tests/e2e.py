@@ -253,7 +253,7 @@ async def main():
         await pg.click('[data-tab="bill"]'); await pg.wait_for_timeout(150)
         print("web lookup ok")
         # 🎪 मेला स्पेशल + टोकन
-        mig = json.load(open(os.path.join(WWW, "migrate.json"), encoding="utf-8")); mel = [dict(v, id=k) for k, v in mig["items"].items() if v.get("cat") == "mela"]
+        mig = json.load(open(os.path.join(H, "fixture-mela.json"), encoding="utf-8")); mel = [dict(v, id=k) for k, v in mig["items"].items() if v.get("cat") == "mela"]
         await pg.evaluate("x=>{S.items.push(...x);S.cat='all';S.cart=[];renderCart();renderBill()}", mel); await pg.wait_for_timeout(200)
         assert await pg.locator('#grid [data-item="m-pnr-kadhai"]').count() == 0, "मेला बंद: सामान नहीं दिखना चाहिए"
         cats = await pg.evaluate("[...document.querySelectorAll('#cats [data-cat]')].map(x=>x.dataset.cat)"); assert cats[-1] == "mela", cats
