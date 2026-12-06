@@ -5,7 +5,7 @@
 (function(){
 "use strict";
 /* 06-12-2026: vbe-tt (177mhwcanteen@gmail.com, पासवर्ड वाला) से vbe-46 (vikram7charan, Claude से जुड़ा) पर — विक्रम जी "3600 Sentry बदलो" */
-/* 06-12-2026: हर संस्था का अपना Sentry project — config.js में sentry:"https://<key>@<host>/<pid>" (भैरव = vbe-46/bhairav-canteen);
+/* 06-12-2026: हर संस्था का अपना Sentry project — config.js में sentry:"https://<key>@<host>/<pid>" (हर दुकान का अपना project);
    न हो तो org mh177 वाला (vbe-46/mh177-canteen) — वह DSN यहीं, कभी न बदलें */
 const ORG=(window.SE_CONFIG||{}).org||"mh177";
 const DSN=(s=>{const m=/^https:\/\/([0-9a-f]+)@([^/]+)\/(\d+)$/.exec(String(s||"").trim());return m?{key:m[1],host:m[2],pid:m[3]}:null})((window.SE_CONFIG||{}).sentry)
