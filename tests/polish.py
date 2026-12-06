@@ -78,7 +78,7 @@ async def main():
                 g = cv2.resize(g, None, fx=2, fy=2, interpolation=cv2.INTER_NEAREST)
                 v, _, _ = cv2.QRCodeDetector().detectAndDecode(g)
                 ok(v == q["text"] and "am=134.00" in v and "Bill%20L04-7" in v, f"कटा QR भी पढ़ा गया: {v[:60]}")
-                pc = await pg.evaluate("[SE.prnPace(),SE.rawPrint.toString().includes('chunk,delay')]")
+                pc = await pg.evaluate("[SE.prnPace(),(SE.rawPrint._orig||SE.rawPrint).toString().includes('chunk,delay')]")
                 ok(pc[0] == [128, 25] and pc[1], f"छपाई धीमी-पक्की (टुकड़ा 128 B, विराम 25 ms): {pc}")
                 # ⚡ तेज़ पर्ची: प्रिंटर के अक्षर — बिल का डेटा छोटा, टोकन अलग काम, बंद करो तो पुराना तरीका
                 fp = await pg.evaluate("""async()=>{const {b,o}=SRc.slimSample(true);const o2={...SRc.slimOpts(b,o),kot:true};b.no='FP-'+Date.now();

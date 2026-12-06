@@ -11,6 +11,7 @@ errs=[]
 async def page(b,mock,users):
     ctx=await b.new_context(viewport={"width":400,"height":860},service_workers="block")
     pg=await ctx.new_page();pg.on("pageerror",lambda e: errs.append(str(e)))
+    await pg.add_init_script("window.SENative={isNative:false,BtPrinter:{print:async(o)=>{(window.__PR__=window.__PR__||[]).push(o);return {}}}};")
     await pg.add_init_script(f"window.__MOCK__={json.dumps(mock)};window.__USERS__={json.dumps(users)};window.print=()=>{{}};window.confirm=()=>true;window.alert=()=>{{}};window.open=()=>({{}});")
     await pg.route("**/lib/vendor.js",lambda r: r.fulfill(body=MOCK,content_type="application/javascript"))
     await pg.route("**/config.js",lambda r: r.fulfill(body=CFG,content_type="application/javascript"))
@@ -70,6 +71,37 @@ async def main():
         assert r["sheet"] and r["pv"] and r["q"]>=1 and r["q2"]==2 and "टैग छापें" in r["btn"] and r["style"]=="band" and r["db"] and r["db"]["style"]=="band", r2
         assert r["sent"] and r["sent"]["a"]=="LB:01" and r["sent"]["r"]=="label" and r["sent"]["bm"]>=2 and r["log"]>=1, r2
         assert r["ltab"] and r["lhit"] and r["bar"] and not r["bar2"] and r["menu"], r2
+        # 🍬 बारकोड-मोड/लेबल-लिस्ट में खुली मिठाई = टैग (बिना बारकोड); 🛡️ प्रिंटर-पहरा
+        z=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const g=SMT.items().find(i=>i.unit==='kg');g.barcode='';
+          const pc=S.items.find(i=>!i.virtual&&i.unit==='pc'&&!SMT.isMithai(i));o.tag=[SL.isTag(g),SL.isTag(pc)];
+          const a=SL.canvasFor(g,{}),b=SMT.draw(g);o.same=a.toDataURL()===b.toDataURL();
+          let sent=0;const kp=SE.rawPrint,kc=SE.canDirect;SE.canDirect=()=>true;SE.rawPrint=async()=>{sent++};localStorage.setItem('se_lbl','LB:01');localStorage.setItem('se_lbl_t','tspl');
+          o.n=await SL.print([{id:g.id,n:2}]);SE.rawPrint=kp;SE.canDirect=kc;o.sent=sent;
+          // पहरा: नाम से पहचान
+          o.k=[SPG.kind('XP-D4601B'),SPG.kind('POS-58'),SPG.kind('BlueTooth Printer'),SPG.kind('RPP02N'),SPG.kind('Xprinter XP-365B')];
+          // लेबल का काम बिल-प्रिंटर पर (एक ही पता) → पूछे; "नहीं" = कुछ न छपे
+          window.SENative.BtPrinter={print:async(o)=>{(window.__PR__=window.__PR__||[]).push(o);return {}}};SE.isNative=true;localStorage.setItem('se_prn','AA:11');localStorage.setItem('se_prn_n','POS-58');localStorage.setItem('se_lbl','AA:11');localStorage.setItem('se_lbl_n','POS-58');localStorage.removeItem('se_prnok');window.__PR__=[];
+          let p=SE.rawPrint('AA:11',btoa('x'),'label').then(()=>'ok',e=>e.code||'err');await W(150);o.ask1=!!document.getElementById('spgAsk');o.askTxt=(document.querySelector('#spgAsk b')||{}).textContent||'';
+          document.querySelector('[data-spg="0"]').click();o.r1=await p;o.pr1=window.__PR__.length;document.getElementById('sheet').innerHTML='';
+          p=SE.rawPrint('AA:11',btoa('x'),'label').then(()=>'ok',e=>e.code||String(e&&(e.message||e.msg)||e));await W(150);document.querySelector('[data-spg="1"]').click();o.r2=await p.catch?await p:p;o.pr2=window.__PR__.length;
+          p=SE.rawPrint('AA:11',btoa('x'),'label').then(()=>'ok',e=>e.code||'err');await W(150);o.ask3=!!document.getElementById('spgAsk');o.r3=await p;
+          // बिल का काम: लेबल-नाम वाला प्रिंटर
+          localStorage.setItem('se_prn','BB:22');localStorage.setItem('se_prn_n','XP-D4601B');localStorage.setItem('se_lbl','CC:33');localStorage.setItem('se_lbl_n','XP-D4601B');
+          p=SE.rawPrint('BB:22',btoa('x'),'bill').then(()=>'ok',e=>e.code||'err');await W(150);o.askBill=(document.querySelector('#spgAsk b')||{}).textContent||'';document.querySelector('[data-spg="0"]').click();o.r4=await p;
+          // सही जोड़ी पर कोई सवाल नहीं
+          localStorage.setItem('se_prn','BB:22');localStorage.setItem('se_prn_n','POS-58');
+          p=SE.rawPrint('CC:33',btoa('x'),'label').then(()=>'ok',e=>e.code||'err');await W(150);o.ask5=!!document.getElementById('spgAsk');o.r5=await p;
+          // चुनते समय: लेबल प्रिंटर में बिल-प्रिंटर का पता
+          document.body.insertAdjacentHTML('beforeend','<button id="tsel" data-lprnset="BB:22" data-n="POS-58" data-t="tspl">x</button>');
+          document.getElementById('tsel').click();await W(150);o.askSel=!!document.getElementById('spgAsk');document.querySelector('[data-spg="0"]').click();await W(100);o.lbl=localStorage.getItem('se_lbl');
+          document.getElementById('tsel').click();await W(150);document.querySelector('[data-spg="1"]').click();await W(200);o.lbl2=localStorage.getItem('se_lbl');document.getElementById('tsel').remove();
+          SE.isNative=false;return o}""")
+        print(z)
+        assert z["tag"]==[True,False] and z["same"] and z["n"]==2 and z["sent"]==1, z
+        assert z["k"]==["label","bill","","bill","label"], z
+        assert z["ask1"] and "बिल" in z["askTxt"] and z["r1"]=="wrongprn" and z["pr1"]==0 and z["r2"]=="ok" and z["pr2"]==1 and not z["ask3"] and z["r3"]=="ok", z
+        assert "लेबल" in z["askBill"] and z["r4"]=="wrongprn" and not z["ask5"] and z["r5"]=="ok", z
+        assert z["askSel"] and z["lbl"]=="CC:33" and z["lbl2"]=="BB:22", z
         await pg.evaluate("S.cat='mithai';renderBill()");await pg.wait_for_timeout(300);await pg.screenshot(path=os.path.join(SHOTS,"mtag-bill.png"))
         for th in ("light","dark"):
             await pg.evaluate(f"document.documentElement.dataset.theme='{th}';SMT.open()");await pg.wait_for_timeout(800)

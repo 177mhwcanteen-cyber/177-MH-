@@ -24,6 +24,8 @@ SMT.save=async function(p){const c={...SMT.cfg(),...p};S.settings={...(S.setting
 /* ---------- सामान ---------- */
 const mc=it=>typeof mcat==="function"?mcat(it):it.cat;
 SMT.isMithai=it=>!!it&&!it.virtual&&it.active!==false&&mc(it)==="mithai";
+/* खुली मिठाई (किलो/ग्राम) = लेबल की जगह टैग; डिब्बे वाली (पीस, कंपनी बारकोड) पर बारकोड ही */
+SMT.auto=it=>SMT.isMithai(it)&&(it.unit==="kg"||it.unit==="g")&&!it.tagBc;
 SMT.items=()=>(S.items||[]).filter(SMT.isMithai).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
 const SIZE_RE=/\s*[-–(]?\s*(?:\d+(?:[.,]\d+)?\s*(?:ml|ltr|lt|l|gms?|grm|g|kgs?|pcs?|nos)|per\s*kg|loose|खुला)\.?\s*\)?\s*$/i;
 const HI_RE=/\s*[-–(]?\s*(?:\d+(?:[.,]\d+)?\s*(?:ग्राम|किलो|ग्रा\.?|कि\.?\s?ग्रा\.?|पीस)|प्रति\s*किलो|खुला)\s*\)?\s*$/;

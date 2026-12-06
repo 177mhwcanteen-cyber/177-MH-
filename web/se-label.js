@@ -244,7 +244,9 @@ SL.draw=function(d,cfg,sk){
   if(frame){x.lineWidth=3;rr(17,16,W-34,H-32,Math.round(14*U));x.stroke()}/* फ्रेम 2 mm अंदर, पतली पक्की लाइन */
   cv._qr=qrDrawn;return cv;
 };
-SL.canvasFor=(it,o,cfg,sk)=>SL.draw(SL.dataOf(it,o),cfg,sk);
+/* 🍬 06-12 (विक्रम जी: "काजू कतली का बारकोड वाला लेबल क्यों छपा? वादा मिठाई-टैग का था"): खुली (किलो वाली) मिठाई = हमेशा ट्रे-टैग (SMT.draw, बिना बारकोड) — लेबल टैब, बिलिंग का बारकोड-मोड, ट्रे, सब जगह */
+const isTag=it=>!!(window.SMT&&SMT.auto&&SMT.auto(it));SL.isTag=isTag;
+SL.canvasFor=(it,o,cfg,sk)=>isTag(it)?SMT.draw(it,null,sk):SL.draw(SL.dataOf(it,o),cfg,sk);
 /* दिखाने के लिए नमूना सामान */
 SL.sample=function(){const q=Q.map(r=>item(r.id)).find(Boolean);if(q)return q;
   const k=(S.items||[]).find(i=>i.active!==false&&!i.virtual&&+i.sale>0&&String(i.barcode||"").trim());
@@ -275,12 +277,12 @@ SL.clear=()=>{Q=[];V.prev="";V.done=0;saveQ()};
 SL.print=async function(rows){
   rows=(rows||Q).map(r=>({...r,it:item(r.id),n:Math.max(0,Math.round(+r.n)||0)})).filter(r=>r.it&&r.n>0);
   if(!rows.length){toast("पहले लिस्ट में सामान जोड़ें");return 0}
-  const noBc=rows.find(r=>!SL.dataOf(r.it,r).bc);
+  const noBc=rows.find(r=>!isTag(r.it)&&!SL.dataOf(r.it,r).bc);
   if(noBc){toast("⚠ "+noBc.it.name+" का बारकोड नहीं है — सेटिंग में बारकोड डालें या विक्रम जी एक बार ऐप खोलें");return 0}
   const total=rows.reduce((a,r)=>a+r.n,0);if(total>600){toast("एक बार में 600 लेबल तक — संख्या कम करें");return 0}
-  try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}
+  try{if(rows.some(r=>isTag(r.it))&&window.SMT)await new Promise(ok=>SMT.fontsThen(ok));if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}
   const sk=sizeKey(),[w,h]=SZ()[sk],cfg=SL.cfg(),how=LSl.get("se_lout")||"label";
-  const jobs=rows.map(r=>({r,cv:SL.draw(SL.dataOf(r.it,r),cfg,sk)}));
+  const jobs=rows.map(r=>({r,cv:isTag(r.it)?SMT.draw(r.it,null,sk):SL.draw(SL.dataOf(r.it,r),cfg,sk)}));
   try{
     if(how==="a4"||!SE.canDirect("label")){const imgs=[];jobs.forEach(j=>{const u=j.cv.toDataURL("image/png");for(let i=0;i<j.r.n;i++)imgs.push(u)});
       /* 24-11: image-rendering:pixelated — A4/लेज़र पर बड़ा करते समय बार धुंधली-धूसर न हों (Canva बारकोड ऐप वाली "रेज़ोल्यूशन" बात), किनारे धारदार */
@@ -529,7 +531,7 @@ document.addEventListener("click",e=>{let b;
 
 /* ================= ⚙️ सेटिंग: 🎨 लेबल डिज़ाइन ================= */
 SL.settingsHTML=function(){const c=SL.cfg(),sk=sizeKey(),smp=SL.sample();setTimeout(SL.drawSetPrev,0);
-  let thumbs="";try{thumbs=STYLES.map(([k,v])=>{const u=SL.canvasFor(smp,{},{...c,style:k},sk).toDataURL("image/png");return `<button type="button" data-slstyle="${k}" aria-pressed="${c.style===k}"><img src="${u}" alt=""><span>${v}</span></button>`}).join("")}catch(e){}
+  let thumbs="";try{thumbs=STYLES.map(([k,v])=>{const u=SL.draw(SL.dataOf(smp,{}),{...c,style:k},sk).toDataURL("image/png");return `<button type="button" data-slstyle="${k}" aria-pressed="${c.style===k}"><img src="${u}" alt=""><span>${v}</span></button>`}).join("")}catch(e){}
   return `<div class="card2 sl-set" id="slDesign"><h3>🎨 बारकोड लेबल का डिज़ाइन</h3>
   <p class="note" style="margin:0">यहाँ जो चुनेंगे, वही हर फोन से छपेगा। बारकोड हमेशा छपता है — बाकी हर चीज़ आपकी मर्ज़ी।</p>
   <label class="fld">🏪 दुकान का नाम (सबसे ऊपर)<input class="inp" id="slShop" value="${esc(c.shop)}" maxlength="48" placeholder="जैसे 177 वेट कैंटीन · बाड़मेर"></label>
@@ -543,7 +545,7 @@ SL.settingsHTML=function(){const c=SL.cfg(),sk=sizeKey(),smp=SL.sample();setTime
   <p class="note" style="margin:0">💡 तेज़ स्कैन के लिए: "बारकोड के अंक" चालू रखें, 50×25 या बड़ा लेबल, कालापन 8-12। बहुत सारी चीज़ें चालू करने पर लिखाई अपने-आप छोटी होती है — बारकोड की जगह कभी कम नहीं होती।</p>
   </div>`};
 SL.drawSetPrev=function(){const cv=$("#slSetPrev");if(!cv)return;
-  clearTimeout(SL._tt);SL._tt=setTimeout(()=>{const c=SL.cfg(),smp=SL.sample();document.querySelectorAll("#slDesign [data-slstyle] img").forEach(im=>{try{im.src=SL.canvasFor(smp,{},{...c,style:im.parentNode.dataset.slstyle}).toDataURL("image/png")}catch(e){}})},120);const src=SL.canvasFor(SL.sample(),{});cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0)};
+  clearTimeout(SL._tt);SL._tt=setTimeout(()=>{const c=SL.cfg(),smp=SL.sample();document.querySelectorAll("#slDesign [data-slstyle] img").forEach(im=>{try{im.src=SL.draw(SL.dataOf(smp,{}),{...c,style:im.parentNode.dataset.slstyle}).toDataURL("image/png")}catch(e){}})},120);const src=SL.draw(SL.dataOf(SL.sample(),{}));cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0)};
 function bindSettings(){const ps=$("#p-set");if(!ps)return;
   ps.addEventListener("click",e=>{const b=e.target.closest("#slDesign [data-slstyle]");if(!b)return;SL.save({style:b.dataset.slstyle});
     ps.querySelectorAll("#slDesign [data-slstyle]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));SL.drawSetPrev()});
@@ -552,7 +554,7 @@ function bindSettings(){const ps=$("#p-set");if(!ps)return;
     if(t.id==="slShop"){SL.save({shop:t.value.trim()});SL.drawSetPrev();return}
     if(t.id==="slExtra"){SL.save({extra:t.value.trim()});SL.drawSetPrev()}});
   ps.addEventListener("input",e=>{const t=e.target;if(t.id!=="slShop"&&t.id!=="slExtra")return;
-    const c=SL.cfg();const tmp={...c,[t.id==="slShop"?"shop":"extra"]:t.value};const cv=$("#slSetPrev");if(!cv)return;const src=SL.canvasFor(SL.sample(),{},tmp);cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0)});
+    const c=SL.cfg();const tmp={...c,[t.id==="slShop"?"shop":"extra"]:t.value};const cv=$("#slSetPrev");if(!cv)return;const src=SL.draw(SL.dataOf(SL.sample(),{}),tmp);cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0)});
 }
 
 /* ================= रूप-रंग ================= */
