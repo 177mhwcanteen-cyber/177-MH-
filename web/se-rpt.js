@@ -227,6 +227,83 @@ SRP.nightA4=function(){return `<div style="font:12pt sans-serif;white-space:pre-
 SRP.nightHTML=function(){const x=SRP.night();return SRP.card({id:"night",ic:"🌙",title:"रात का एक पन्ना · "+fd(x.d),mean:"दिन खत्म होते ही (रात 10 बजे) यही एक पन्ना देखें या WhatsApp/A4 पर भेजें — बिक्री, मुनाफ़ा, गल्ला, भाव बदले, कम स्टॉक सब एक साथ।",
   kpis:[{l:"बिक्री",v:x.a.total,sub:x.a.n+" बिल"},...(x.a.pf!=null?[{l:"मुनाफ़ा − खर्चा",v:x.net,tone:x.net>=0?"g":"r"}]:[]),{l:"गल्ला फ़र्क",v:x.cc.diff==null?0:x.cc.diff,sub:x.cc.diff==null?"गिना नहीं":"",tone:x.cc.diff&&Math.abs(x.cc.diff)>5?"r":""},{l:"भाव बदले",v:x.rates.length,fmt:"n",tone:x.rates.some(r=>r.bad)?"r":""}],
   body:`<pre class="srp-pre">${E(SRP.nightText()).replace(/\*/g,"")}</pre><div class="srp-btns"><button type="button" class="big" data-srpnight>💬 WhatsApp पर भेजें</button><button type="button" class="big ghost" data-srpnighta4>🖨️ A4 / PDF</button></div>`})};
+/* ---------- 06-12 दोपहर (विक्रम जी: "कर दो"): पूरा हिसाब + गल्ला तारीख से–तक, रैक-सटीकता, रात 10 बजे अपने-आप ----------
+   हर पुराने दिन का गल्ला (days/<d>/galla) + खर्चा (days/<d>/kharch) + रैक जाँच (days/<d>/meta/rkchk) एक बार पढ़कर फोन में याद (आज का 2 मिनट)। */
+SRP.D={};
+SRP.day=async function(d){const c=SRP.D[d];if(c&&(d<T()||Date.now()-c.ts<120000))return c;
+  const o={ts:Date.now(),g:[],k:[],rk:[]};
+  if(typeof S!=="undefined"&&d===S.billsDate){o.g=(S.galla||[]).slice();o.k=(S.kharch||[]).slice()}
+  if(typeof S!=="undefined"&&!S.demo&&S.db){const get=async(f)=>{try{return await f()}catch(e){return null}};
+    const [g,k,r]=await Promise.all([d===S.billsDate?null:get(async()=>(await S.db.collection("days/"+d+"/galla").get()).docs.map(x=>({id:x.id,...x.data()}))),
+      d===S.billsDate?null:get(async()=>(await S.db.collection("days/"+d+"/kharch").get()).docs.map(x=>({id:x.id,...x.data()}))),
+      get(async()=>{const x=await S.db.doc("days/"+d+"/meta/rkchk").get();return x.exists?(x.data().log||[]):[]})]);
+    if(g)o.g=g;if(k)o.k=k;if(r)o.rk=r}
+  o.g=(o.g||[]).filter(x=>!x.void).sort((a,b)=>a.ts-b.ts);SRP.D[d]=o;return o};
+SRP.days=function(){const [f,t]=SRP.range(),key="dx|"+f+"|"+t;
+  return SRP.load(key,async()=>{const L=[];for(let d=f;d<=t;d=add(d,1))L.push(d);const out={};for(let i=0;i<L.length;i+=8){const P=await Promise.all(L.slice(i,i+8).map(SRP.day));P.forEach((v,j)=>out[L[i+j]]=v)}return out})};
+/* एक दिन का गल्ला-हिसाब (शुद्ध): खोला + नकद बिक्री + नकद वसूली − नकद खर्चा − दिया(📤 − 🔁) = होना चाहिए; 🔒 बंद की गिनती से फ़र्क */
+SRP.gday=function(d,bills,x){const sale=(bills||[]).filter(b=>!b.cancelled&&b.mode!=="inst"&&(b.date||d)===d);const G=(x&&x.g)||[];
+  const op=G.find(g=>g.kind==="open"),cl=G.slice().reverse().find(g=>g.kind==="close");
+  const out=G.filter(g=>g.kind==="out").reduce((a,g)=>a+n(g.total),0)-G.filter(g=>g.kind==="back").reduce((a,g)=>a+n(g.total),0);
+  const cash=sum(sale,b=>(b.pay||{}).cash),jama=sum((S.ledger||[]).filter(l=>l.date===d&&l.type==="jama"&&l.mode!=="upi"&&l.mode!=="return"),l=>l.amt);
+  const K=(x&&x.k)||[],khc=sum(K.filter(k=>k.mode!=="upi"),k=>k.amt),kh=sum(K,k=>k.amt);
+  const fl=op?n(op.total):null,exp=R2((fl||0)+cash+jama-khc-out),cnt=cl?n(cl.total):null;
+  return {d,dl:fd(d),open:fl,cash,jama,khc,kh,out:R2(out),exp,cnt,diff:cnt==null||fl==null?null:R2(cnt-exp),by:cl?cl.byName||"":"",n:G.length}};
+const isToday=()=>{const [f,t]=SRP.range();return f===t&&f===(S.repDate||T())};
+/* 🧾 पूरा हिसाब — तारीख से–तक */
+SRP.fullRangeHTML=function(){const D=SRP.bills(),X=SRP.days();if(!D||!X)return bar()+wait;const a=SRP.stats(D.cur),p=SRP.stats(D.prev),V=vs();
+  const ds=[];for(let d=D.f;d<=D.t;d=add(d,1))ds.push(d);
+  const rows=ds.map(d=>{const B=mineOnly(D.cur).filter(b=>(b.date||d)===d),st=SRP.stats(B),g=SRP.gday(d,B,X[d]);
+    const jama=sum((S.ledger||[]).filter(l=>l.date===d&&l.type==="jama"),l=>l.amt);
+    return {d,dl:fd(d),n:st.n,sale:st.total,cash:st.cash,upi:st.upi,ud:st.ud,jama,kh:g.kh,pf:st.pf,net:st.pf==null?null:R2(st.pf-g.kh),diff:g.diff,_cls:g.diff!=null&&Math.abs(g.diff)>5?"flag":"",_s:d}}).filter(r=>r.n||r.kh||r.jama);
+  const kh=sum(rows,r=>r.kh),jama=sum(rows,r=>r.jama),net=a.pf==null?null:R2(a.pf-kh),gd=rows.filter(r=>r.diff!=null),gbad=gd.filter(r=>Math.abs(r.diff)>5);
+  const kp=[{l:"कुल बिक्री",v:a.total,prev:p.total,vs:V,sub:a.n+" बिल"},{l:"नकद",v:a.cash,prev:p.cash,vs:V},{l:"UPI",v:a.upi,prev:p.upi,vs:V},{l:"नई उधारी",v:a.ud,prev:p.ud,vs:V,good:"down",tone:"r"},
+    {l:"उधार वसूली",v:jama,tone:"g"},{l:"खर्चा",v:kh,tone:"r"},...(a.pf!=null?[{l:"मुनाफ़ा (अनुमान)",v:a.pf,prev:p.pf,vs:V,tone:"g"},{l:"खर्चे के बाद",v:net,tone:net>=0?"g":"r"}]:[]),
+    {l:"छूट दी",v:a.disc,good:"down"},{l:"संस्थाओं को",v:a.inst,tone:"v"},{l:"गल्ला फ़र्क वाले दिन",v:gbad.length,fmt:"n",tone:gbad.length?"r":"",sub:gd.length+" दिन गिना"}];
+  return bar()+SRP.card({id:"full",ic:"🧾",title:"पूरा हिसाब · "+(window.SRR?SRR.label():""),warn:gbad.length>0,
+    mean:a.n?`${rows.length} दिन में ${SRP.k(a.total)} बिक्री${net!=null?`, खर्चे के बाद ${SRP.k(net)} बचा`:""}। ${gbad.length?`<b style="color:#dc2626">${gbad.length} दिन गल्ला नहीं मिला</b> — लाल दिन देखें।`:gd.length?"जितने दिन गल्ला गिना, सब मिला 👍":"गल्ला गिना नहीं गया — रोज़ बंद करते समय गिनवाएँ।"}`:"",
+    kpis:kp,chart:rows.length>1?SRP.bars(rows.map(r=>+r.d.slice(8)+"/"+(+r.d.slice(5,7))),[{name:"नकद",data:rows.map(r=>Math.round(r.cash)),stack:"s",color:"#16a34a"},{name:"UPI",data:rows.map(r=>Math.round(r.upi)),stack:"s",color:"#2563eb"},{name:"उधार",data:rows.map(r=>Math.round(r.ud)),stack:"s",color:"#dc2626"},{name:"खर्चा",type:"line",data:rows.map(r=>Math.round(r.kh)),color:"#7c3aed"}],{legend:1}):null,
+    body:rows.length?SRP.table("full",[{k:"dl",l:"तारीख",sort:false},{k:"n",l:"बिल",num:1,fmt:"n"},{k:"sale",l:"बिक्री",num:1,fmt:"rs"},{k:"cash",l:"नकद",num:1,fmt:"rs"},{k:"upi",l:"UPI",num:1,fmt:"rs"},{k:"ud",l:"उधार",num:1,fmt:"rs"},{k:"jama",l:"वसूली",num:1,fmt:"rs"},{k:"kh",l:"खर्चा",num:1,fmt:"rs"},
+      ...(own()?[{k:"net",l:"बचा",num:1,html:r=>r.net==null?"—":RS(r.net)}]:[]),{k:"diff",l:"गल्ला",num:1,html:r=>r.diff==null?"—":Math.abs(r.diff)<=5?"✓":(r.diff<0?"−":"+")+RS(Math.abs(r.diff)),txt:r=>r.diff==null?"":r.diff}],rows,{title:"पूरा हिसाब"}):"",
+    empty:a.n?"":"इस अवधि में कोई बिक्री नहीं — ऊपर से दूसरी तारीख चुनें।"})};
+/* 💰 गल्ला — तारीख से–तक */
+SRP.gallaRangeHTML=function(){const D=SRP.bills(),X=SRP.days();if(!D||!X)return bar()+wait;const ds=[];for(let d=D.f;d<=D.t;d=add(d,1))ds.push(d);
+  const rows=ds.map(d=>{const g=SRP.gday(d,mineOnly(D.cur),X[d]);return {...g,st:g.n?g.diff==null?(g.open==null?"खोला नहीं":"बंद नहीं"):Math.abs(g.diff)<=5?"✓ मिला":g.diff<0?"कम":"ज़्यादा":"एंट्री नहीं",_cls:g.diff!=null&&Math.abs(g.diff)>5?"flag":"",_s:d}});
+  const cnt=rows.filter(r=>r.diff!=null),bad=cnt.filter(r=>Math.abs(r.diff)>5),less=sum(bad.filter(r=>r.diff<0),r=>r.diff),miss=rows.filter(r=>r.diff==null).length;
+  return bar()+SRP.card({id:"galla",ic:"💰",title:"गल्ला मिलान · "+(window.SRR?SRR.label():""),warn:bad.length>0,
+    mean:cnt.length?(bad.length?`${cnt.length} दिन में से <b style="color:#dc2626">${bad.length} दिन फ़र्क</b> (कुल कम ${SRP.k(-less)}) — उस दिन बंद करने वाले से पूछें।`:`${cnt.length} दिन गिना — सब मिला 👍`)+(miss?` ${miss} दिन गल्ला पूरा गिना नहीं।`:""):"इस अवधि में गल्ला खोला/बंद नहीं किया गया।",
+    kpis:[{l:"दिन गिना",v:cnt.length,fmt:"n",sub:"कुल "+rows.length+" दिन"},{l:"फ़र्क वाले दिन",v:bad.length,fmt:"n",tone:bad.length?"r":"g"},{l:"कुल कम",v:-less,tone:less<0?"r":""},{l:"गिना नहीं",v:miss,fmt:"n",tone:miss?"r":""}],
+    chart:cnt.length?SRP.bars(rows.map(r=>+r.d.slice(8)+"/"+(+r.d.slice(5,7))),[{name:"फ़र्क",data:rows.map(r=>r.diff==null?0:{value:Math.round(r.diff),itemStyle:{color:Math.abs(r.diff)<=5?"#16a34a":r.diff<0?"#dc2626":"#2563eb"}})}],{h:190}):null,
+    body:SRP.table("galla",[{k:"dl",l:"तारीख",sort:false},{k:"open",l:"🌅 खोला",num:1,html:r=>r.open==null?"—":RS(r.open)},{k:"cash",l:"नकद बिक्री",num:1,fmt:"rs"},{k:"jama",l:"वसूली",num:1,fmt:"rs"},{k:"khc",l:"खर्चा",num:1,fmt:"rs"},{k:"out",l:"📤 दिया",num:1,fmt:"rs"},
+      {k:"exp",l:"होना चाहिए",num:1,fmt:"rs"},{k:"cnt",l:"🔒 गिना",num:1,html:r=>r.cnt==null?"—":RS(r.cnt)},{k:"diff",l:"फ़र्क",num:1,html:r=>r.diff==null?"—":(r.diff>0?"+":"")+RS(r.diff),txt:r=>r.diff==null?"":r.diff},{k:"st",l:"हाल",sort:false},{k:"by",l:"बंद किया"}],rows,{title:"गल्ला मिलान"})+
+      `<p class="note">होना चाहिए = 🌅 खोला + नकद बिक्री + नकद वसूली − नकद खर्चा − 📤 दिया (+ 🔁 वापस)। आज का पूरा हिसाब (वापसी/खुले का डिब्बा समेत) "आज" चुनकर देखें।</p>`})};
+/* 📍 रैक-सटीकता — रैक जाँच बनाम ऐप */
+SRP.rkRows=function(X){const R={},Dd={};Object.entries(X||{}).forEach(([d,x])=>((x&&x.rk)||[]).forEach(e=>{const rk=String(e.k||"").split("-")[0]||"?";const o=R[rk]||(R[rk]={rk,ok:0,diff:0,gone:0,nw:0,khane:new Set(),last:0});
+  const dd=Dd[d]||(Dd[d]={d,ok:0,all:0});(e.rows||[]).forEach(r=>{const k=r.st==="ok"?"ok":r.st==="gone"?"gone":r.st==="new"?"nw":"diff";o[k]++;dd.all++;if(k==="ok")dd.ok++});o.khane.add(e.k);o.last=Math.max(o.last,e.ts||0)}));
+  const rows=Object.values(R).map(o=>{const all=o.ok+o.diff+o.gone+o.nw;return {rk:o.rk,rkl:"रैक "+o.rk,kh:o.khane.size,all,ok:o.ok,diff:o.diff,gone:o.gone,nw:o.nw,pct:all?Math.round(o.ok/all*100):null,_cls:all&&o.ok/all<0.8?"flag":"",_s:o.rk}}).sort((a,b)=>(a.pct??101)-(b.pct??101));
+  return {rows,days:Object.values(Dd).sort((a,b)=>a.d<b.d?-1:1).map(x=>({...x,pct:x.all?Math.round(x.ok/x.all*100):null}))}};
+SRP.rkHTML=function(){const X=SRP.days();if(!X)return bar()+wait;const {rows,days}=SRP.rkRows(X);
+  if(!rows.length)return bar()+SRP.card({ic:"📍",title:"रैक-सटीकता",empty:"इस अवधि में रैक जाँच नहीं हुई — औज़ार → 📍 रैक जाँच से रोज़ 1-2 रैक गिनवाएँ।"});
+  const all=sum(rows,r=>r.all),ok=sum(rows,r=>r.ok),pct=all?Math.round(ok/all*100):0,worst=rows[0];
+  return bar()+SRP.card({id:"rk",ic:"📍",title:"रैक-सटीकता (रैक जाँच बनाम ऐप)",warn:pct<80,mean:`${all} सामान गिने — <b>${pct}%</b> ऐप से मिले।${worst&&worst.pct<100?` सबसे कम सही: <b>रैक ${E(worst.rk)}</b> (${worst.pct}%) — वहाँ माल गलत खाने में या बिना बिल निकल रहा है।`:" सब रैक सही 👍"}`,
+    kpis:[{l:"सही मिले",v:pct,fmt:"p",tone:pct>=90?"g":pct>=80?"":"r"},{l:"गिने सामान",v:all,fmt:"n",sub:rows.length+" रैक"},{l:"गिनती अलग",v:sum(rows,r=>r.diff),fmt:"n",tone:"r"},{l:"खाने में नहीं",v:sum(rows,r=>r.gone),fmt:"n"}],
+    chart:SRP.bars(rows.map(r=>r.rkl),[{name:"सही %",data:rows.map(r=>({value:r.pct,itemStyle:{color:r.pct>=90?"#16a34a":r.pct>=80?"#eab308":"#dc2626"}})),color:"#16a34a"}],{fmt:"n",h:200}),
+    body:(days.length>1?`<p class="note" style="margin:0 0 6px">दिन-वार: ${days.map(x=>fd(x.d).slice(0,5)+" "+(x.pct==null?"—":x.pct+"%")).join(" · ")}</p>`:"")+
+      SRP.table("rk",[{k:"rkl",l:"रैक"},{k:"kh",l:"खाने",num:1,fmt:"n"},{k:"all",l:"सामान",num:1,fmt:"n"},{k:"pct",l:"सही %",num:1,html:r=>r.pct==null?"—":r.pct+"%"},{k:"diff",l:"गिनती अलग",num:1,fmt:"n"},{k:"gone",l:"नहीं मिला",num:1,fmt:"n"},{k:"nw",l:"नया मिला",num:1,fmt:"n"}],rows,{title:"रैक-सटीकता",sort:"pct"})})};
+/* 🌙 रात 10 बजे अपने-आप (मालिक का फोन, ऐप खुला/पीछे चालू हो तो) — दिन में एक बार सार की शीट + फोन की सूचना */
+SRP.NIGHT_H=22;
+SRP.nightAuto=function(force){try{if(typeof S==="undefined"||!S.isOwner||S.demo&&!force)return false;const d=T(),h=new Date().getHours();
+  if(!force&&(h<SRP.NIGHT_H||localStorage.getItem("se_night")===d))return false;localStorage.setItem("se_night",d);
+  const x=SRP.night(),txt=`बिक्री ${RS(x.a.total)} (${x.a.n} बिल)`+(x.net!=null?` · बचा ${RS(x.net)}`:"")+` · गल्ला ${x.cc.diff==null?"गिना नहीं":Math.abs(x.cc.diff)<=5?"✓":RS(x.cc.diff)}`;
+  try{if(window.Notification&&Notification.permission==="granted")new Notification("🌙 177 MH — आज का सार",{body:txt,tag:"night-"+d})}catch(e){}
+  try{const P=window.Capacitor&&Capacitor.Plugins;if(P&&P.LocalNotifications&&P.LocalNotifications.schedule)P.LocalNotifications.schedule({notifications:[{id:2200,title:"🌙 177 MH — आज का सार",body:txt}]}).catch(()=>{})}catch(e){}
+  const sh=document.getElementById("sheet");if(sh&&!sh.querySelector(".sheet,.qpop")){sh.innerHTML=`<div class="scrim" data-close><div class="sheet srp-ns" role="dialog" aria-label="रात का सार"><div class="grab"></div>
+    <div class="sh-head"><div><h3>🌙 आज का सार — ${fd(d)}</h3><span class="note">रात ${SRP.NIGHT_H} बजे अपने-आप · रिपोर्ट → 🌙 रात का एक पन्ना</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    ${SRP.nightHTML()}</div></div>`}
+  else{try{toast("🌙 "+txt+" — रिपोर्ट → रात का एक पन्ना")}catch(e){}}
+  return true}catch(e){return false}};
+setInterval(()=>SRP.nightAuto(),60000);setTimeout(()=>SRP.nightAuto(),8000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>SRP.nightAuto(),1500)});
 /* ---------- D0: ⚠ ज़रूरी पट्टी ---------- */
 SRP.alerts=function(ctx){ctx=ctx||{};const A=[];const cr=(S.cancelReqs||[]).length;if(cr)A.push(["cancel","🚫",cr+" रद्द अर्ज़ी",""]);
   const rb=window.SBB?SBB.rates(7).filter(r=>r.bad).length:0;if(rb)A.push(["rates","✏️",rb+" भाव गड़बड़","rates"]);
@@ -236,15 +313,18 @@ SRP.alertHTML=function(ctx){if(!own())return "";const A=SRP.alerts(ctx);if(!A.le
   return `<div class="srp-al" role="region" aria-label="ज़रूरी"><b>⚠ ज़रूरी</b>${A.map(([k,ic,t,sel])=>sel?`<button type="button" data-rsel="${sel}">${ic} ${E(t)}</button>`:`<span>${ic} ${E(t)}</span>`).join("")}</div>`};
 /* ---------- जुड़ाव: renderReport के REP में ---------- */
 SRP.MEAN={sum:"किसी भी तारीख/महीने/वित्त वर्ष की बिक्री, मुनाफ़ा — पिछली अवधि से तुलना",hour:"कब भीड़ — तारीख से–तक",staff:"हर साथी: बिल, औसत, भाव बदले, रद्द, बिल-समय",flags:"छूट या भाव बदले बिल — तारीख से–तक",rates:"MRP · बिक्री · रैक बदलाव — साथी/किस्म फ़िल्टर",
-  cat:"किराना/मिठाई/फास्ट फूड/सब्ज़ी/दूध — हिस्सा और मुनाफ़ा",cust:"नए बनाम पुराने, बार-बार आने वाले, सोए",aging:"किसका उधार कितने दिन से — पहले किससे वसूलें",ff:"फास्ट फूड टोकन किस घंटे ज़्यादा",pvs:"माल खरीदा बनाम बेचा — महीना-वार",speed:"बटन दबाने से बिल-शीट तक कितना समय",night:"रात 10 बजे एक पन्ने का सार — WhatsApp/A4"};
+  cat:"किराना/मिठाई/फास्ट फूड/सब्ज़ी/दूध — हिस्सा और मुनाफ़ा",cust:"नए बनाम पुराने, बार-बार आने वाले, सोए",aging:"किसका उधार कितने दिन से — पहले किससे वसूलें",ff:"फास्ट फूड टोकन किस घंटे ज़्यादा",pvs:"माल खरीदा बनाम बेचा — महीना-वार",speed:"बटन दबाने से बिल-शीट तक कितना समय",night:"रात 10 बजे एक पन्ने का सार — WhatsApp/A4",rkacc:"हर रैक में कितना माल ऐप से मिला — कहाँ गड़बड़"};
 SRP.patch=function(REP,R){try{const rep=(id,f)=>{const r=REP.find(x=>x.id===id);if(r){f(r)}};
   rep("hour",r=>{r.html=SRP.hourHTML;r.t="घंटे-वार बिक्री (कब भीड़) · तारीख से–तक"});
   rep("staff",r=>{r.html=SRP.staffHTML;r.t="साथी-वार हिसाब (बिल · भाव · रद्द · ⚡)"});
   rep("flags",r=>{r.html=SRP.flagsHTML});
   rep("rates",r=>{r.html=SRP.ratesHTML});
+  rep("full",r=>{const o=r.html;r.html=()=>isToday()?bar()+o():SRP.fullRangeHTML();r.t="पूरा हिसाब (आज · तारीख से–तक)"});
+  rep("galla",r=>{const o=r.html;r.html=()=>isToday()?bar()+o():SRP.gallaRangeHTML();r.t="गल्ला मिलान (आज · तारीख से–तक)"});
   const at=REP.findIndex(r=>r.id==="full");
   const D=[R("sum","day","📅","बिक्री का सार (तारीख से–तक · तुलना)",window.SRR?SRR.label():"",SRP.sumHTML),R("night","day","🌙","रात का एक पन्ना (WhatsApp / A4)","",SRP.nightHTML),R("speed","day","⚡","बिल कितनी जल्दी बना","",SRP.speedHTML)];
   REP.splice(at+1,0,...D);
+  const ik=REP.findIndex(r=>r.id==="rkchk");if(ik>=0)REP.splice(ik+1,0,R("rkacc","item","🎯","रैक-सटीकता — रैक जाँच बनाम ऐप (तारीख से–तक)","",SRP.rkHTML));
   const ip=REP.findIndex(r=>r.id==="profit");REP.splice(ip+1,0,R("cat","item","🍩","श्रेणी-वार बिक्री / मुनाफ़ा (डोनट)","",SRP.catHTML));
   const ia=REP.findIndex(r=>r.id==="ledger");const ag=SRP.agingRows();REP.splice(ia+1,0,R("aging","party","⏳","उधार कितना पुराना (0-7 / 8-30 / 31-60 / 60+)",ag.B[3].v>0?SRP.k(ag.B[3].v)+" 60+":"",SRP.agingHTML,ag.B[3].v>0));
   const it=REP.findIndex(r=>r.id==="topc");REP.splice(it,0,R("cust","party","👥","ग्राहक — नए · पुराने · बार-बार","",SRP.custHTML));

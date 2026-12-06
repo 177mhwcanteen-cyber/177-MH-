@@ -78,6 +78,27 @@ async def main():
         assert r["r8"]>=3 and r["r8rack"]==1 and r["r8who"]==2, r
         assert r["d7"][0]>=5 and "7 दिन" in r["d7"][1], r
         assert r["speed"]["n"]==2 and r["speed"]["slow"]==1 and r["k"]==["₹1,250","₹1.5L","₹99"] and r["age"]==4, r
+        # 🧾💰🎯🌙 पूरा हिसाब + गल्ला तारीख से–तक, रैक-सटीकता, रात का सार अपने-आप
+        q=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const d=today(),y=(()=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-1);return today(x)})();
+          const it=S.items.find(i=>!i.virtual&&+i.sale>0);
+          await S.db.collection('days/'+y+'/bills').doc('L05-1').set({no:'L05-1',date:y,ts:new Date(y+'T11:00:00').getTime(),by:'own',byName:'दिनेश जी',mode:'walk',lines:[{id:it.id,name:it.name,qty:1,rate:300,amt:300,cost:200}],total:300,pay:{cash:300,upi:0,udhar:0}});
+          await S.db.collection('days/'+y+'/galla').doc('g1').set({kind:'open',total:500,ts:new Date(y+'T08:00:00').getTime(),byName:'दिनेश जी'});
+          await S.db.collection('days/'+y+'/galla').doc('g2').set({kind:'close',total:700,ts:new Date(y+'T22:00:00').getTime(),byName:'दिनेश जी'});
+          await S.db.collection('days/'+y+'/kharch').doc('k1').set({amt:50,what:'चाय',ts:Date.now()});
+          await S.db.doc('days/'+y+'/meta/rkchk').set({log:[{k:'11-3',ts:Date.now(),byName:'मनजीत भाई',rows:[{id:'a',st:'ok'},{id:'b',st:'ok'},{id:'c',st:'diff'},{id:'d',st:'ok'}]},{k:'7-2',ts:Date.now(),rows:[{id:'e',st:'gone'},{id:'f',st:'ok'}]}]});
+          SRP._c={};SRP.D={};SRR.C={};S.repSel='full';renderReport();await W(150);o.fullToday=[!!document.querySelector('#p-report .rp-body .srr-bar'),!!document.querySelector('#p-report .rp-body [data-a4]')];
+          document.querySelector('[data-srrp="d7"]').click();const wt=async()=>{for(let i=0;i<40&&document.querySelector('#p-report .rp-body')?.innerText.includes('⏳');i++)await W(100)};await W(200);await wt();
+          const fr=SRP.T.full;o.full=[!!document.querySelector('#p-report [data-srpc="full"]'),fr&&fr.rows.length,fr&&(fr.rows.find(r=>r.d===y)||{}).kh,fr&&(fr.rows.find(r=>r.d===y)||{}).diff];
+          S.repSel='galla';renderReport();await W(200);await wt();const g=SRP.T.galla;const gy=g&&g.rows.find(r=>r.d===y);o.galla=[!!document.querySelector('#p-report [data-srpc="galla"]'),gy&&[gy.open,gy.cash,gy.khc,gy.exp,gy.cnt,gy.diff]];
+          S.repSel='rkacc';renderReport();await W(200);await wt();const rk=SRP.T.rk;o.rk=rk&&rk.rows.map(r=>[r.rk,r.pct]);o.rkCh=document.querySelectorAll('#p-report [data-srpch]').length;
+          document.querySelector('[data-srrp="today"]').click();await W(200);S.repSel='';renderReport();
+          localStorage.removeItem('se_night');closeSheet();o.n1=SRP.nightAuto(true);await W(150);o.ns=!!document.querySelector('#sheet .srp-ns [data-srpnight]');closeSheet();o.n2=SRP.nightAuto();
+          return o}""")
+        print(q)
+        assert q["fullToday"]==[True,True] and q["full"][0] and q["full"][1]>=1 and q["full"][2]==50 and q["full"][3]==-50, q
+        assert q["galla"][0] and q["galla"][1]==[500,300,50,750,700,-50], q
+        assert q["rk"]==[["7",50],["11",75]] and q["rkCh"]==1, q
+        assert q["n1"] and q["ns"], q
         # चार्ट असल में बने (ECharts) + 360px पर बग़ल में खिसकन नहीं, दोनों थीम
         for th in ("light","dark"):
           await pg.set_viewport_size({"width":360,"height":780})

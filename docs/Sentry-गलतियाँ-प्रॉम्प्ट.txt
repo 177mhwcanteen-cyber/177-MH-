@@ -21,4 +21,4 @@ docs/sentry-log.md में एक लाइन जोड़ो (तारी�
 ══ विक्रम जी कहें "Sentry देखो" ══
 vbe-46/mh177-canteen में पिछले 7 दिन: सबसे ज़्यादा बार आने वाली ऊपर → कारण → ठीक → टेस्ट → push → sentry-log.md → resolve → 3-6 लाइन जवाब।
 
-⚠ 06-12: मारवाड़ रसोई ऐप (marwar-rasoi-app) भी पुराने vbe-tt / mh177-canteen DSN पर भेजता था (TAB is not defined, store.js:129)। उसे vbe-46 में अपना project 'marwar-rasoi' बनाकर ले जाना है — 177 का project उसके साथ साझा नहीं।
+⚠ 06-12: मारवाड़ रसोई ऐप (marwar-rasoi-app) भी पुराने vbe-tt / mh177-canteen DSN पर भेजता था (TAB is not defined, store.js:129)। ✅ 06-12 13:15: vbe-46 में project 'marwar-rasoi' बना (टीम vbe), रसोई के web/watch.js में नया DSN लगा — 177 का project अब सिर्फ़ 177 का।
