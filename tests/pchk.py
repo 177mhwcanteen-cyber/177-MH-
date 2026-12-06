@@ -99,6 +99,38 @@ async def main():
           const it=S.items.find(i=>!i.virtual&&+i.sale>0);it.mrp=100;it.sale=90;o.sud=window.SUD?await SUD.apply(it,{sale:150},'t'):null;o.sale=it.sale;
           document.querySelector('[data-spcmax="20"]').click();await W(200);S.tab='bill';showTab();return o}""")
         print(e); assert e["card"] and e["max"]==30 and e["db"]==30 and e["sud"] is False and e["sale"]==90, e
+        # 💲 v2 (06-12 शाम): रैक-वार समूह ("रैक नहीं" ऊपर), नए फ़िल्टर, टैप = वहीं बदलें, साथी MRP+रैक सेव → सूची से हटे + सुधार-लॉग
+        v=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.isOwner=false;
+          const L=S.items.filter(i=>!i.virtual&&i.active!==false&&i.cat==='kirana').slice(10,16);
+          L.forEach((it,i)=>{const P={mrp:0,sale:20+i,unit:'pc',rack:['11-8','5-4','','11-2','5-1',''][i]};Object.assign(it,P);const M=(window.__MOCK__.items||{})[it.id];if(M)Object.assign(M,P)});
+          SPC.open('nomrp');await W(200);
+          o.chips=[...document.querySelectorAll('.spc-f [data-spcf]')].map(b=>b.dataset.spcf);
+          o.groups=[...document.querySelectorAll('.spc-g h4')].map(h=>h.textContent.trim().slice(0,12));
+          const ids=[...document.querySelectorAll('.spc-l [data-spcrow]')].map(r=>r.dataset.spcrow);
+          o.order=L.map(it=>ids.indexOf(it.id));
+          o.rks=document.querySelectorAll('[data-spcrk]').length;
+          const t=L[2];document.querySelector(`[data-spctap="${t.id}"]`).click();await W(150);
+          o.open=!!document.querySelector(`[data-spcrow="${t.id}"] .spc-x`)&&!!document.getElementById('rnRk')&&!!document.querySelector('[data-spcph]');
+          document.getElementById('rnMrp').value='30';document.getElementById('rnRk').value='11-3';document.querySelector(`[data-spcsave="${t.id}"]`).click();await W(700);
+          o.saved=[t.mrp,t.rack];o.gone=!document.querySelector(`[data-spcrow="${t.id}"]`);o.next=SPC.openId;
+          o.fix=(window.SUD&&SUD.log||[]).filter(e=>e.id===t.id).map(e=>e.k).sort();
+          o.dn=(document.querySelector('.spc-dn')||{}).textContent||'';
+          const q=L[0];const qi=document.querySelector(`[data-spcmrp="${q.id}"]`);o.quick=!!qi;
+          SPC.f='norack';SPC.openId='';SPC.redraw();await W(100);o.norackFirst=(document.querySelector('.spc-g h4')||{}).textContent||'';
+          document.querySelector('[data-spcf="nophoto"]').click();await W(100);o.ph=document.querySelector('[data-spcf="nophoto"]').getAttribute('aria-pressed');
+          SPC.f='nomrp';SPC.redraw();await W(100);return o}""")
+        print(v)
+        assert {"nomrp","norack","nophoto","nosale","nohi","nobc","blur"}<=set(v["chips"]), v
+        assert v["groups"][0].startswith("❔") and v["order"][2]<v["order"][4]<v["order"][1]<v["order"][3]<v["order"][0], v
+        assert v["rks"]>=3 and v["open"] and v["saved"]==[30,"11-3"] and v["gone"] and v["fix"]==["mrp","rack"] and "आज आपने" in v["dn"] and v["quick"], v
+        assert v["norackFirst"].startswith("❔") and v["ph"]=="true", v
+        for th,vw in (("light",360),("dark",412)):
+            await pg.set_viewport_size({"width":vw,"height":820})
+            await pg.evaluate(f"document.documentElement.dataset.theme='{th}';SPC.open('nomrp');SPC.openId=document.querySelector('.spc-l [data-spcrow]').dataset.spcrow;SPC.redraw()");await pg.wait_for_timeout(400)
+            await pg.screenshot(path=os.path.join(SHOTS,f"pchk-v2-{th}.png"))
+            ov=await pg.evaluate("(()=>{const s=document.querySelector('.sheet.spc');if(s.scrollWidth<=s.clientWidth+1)return false;const W=s.getBoundingClientRect().right;return [...s.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>W+1).slice(0,4).map(e=>e.className+'|'+e.tagName+'|'+Math.round(e.getBoundingClientRect().right))})()")
+            assert not ov, ("भाव जाँच चौड़ाई से बाहर",ov)
+        await pg.evaluate("document.documentElement.dataset.theme='light';closeSheet()")
         assert not [e for e in errs if "404" not in e], errs
         print("✅ भाव जाँच टेस्ट पास")
         await b.close()

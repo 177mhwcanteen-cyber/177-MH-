@@ -20,23 +20,40 @@ SPC.max=()=>{const v=n((S.settings||{}).pcMax);return v>0&&v<90?v:20};
 const costOf=it=>{try{return window.SF&&SF.costOf?n(SF.costOf(it)):n(it.cost)}catch(e){return n(it.cost)}};
 const tdy=(d)=>typeof today==="function"?today(d||new Date()):(d||new Date()).toISOString().slice(0,10);
 /* हर सामान का हाल (शुद्ध — टेस्ट इसे जाँचता है) */
+const hasPh=it=>{try{return window.SPH&&SPH.has?SPH.has(it):!!it.photo}catch(e){return !!it.photo}};
+const isTobI=it=>{try{return typeof isTob==="function"&&isTob(it)}catch(e){return false}};
+const NORACK_CAT=new Set(["fast","mela"]);
+const mcOf=it=>typeof mcat==="function"?mcat(it):it.cat;
 SPC.info=function(it){const mrp=n(it.mrp),sale=n(it.sale),cost=costOf(it);
   const disc=mrp>0&&sale>0?Math.round((mrp-sale)/mrp*1000)/10:null;
-  const loose=it.unit==="kg"||NOMRP_CAT.has(typeof mcat==="function"?mcat(it):it.cat);
+  const loose=it.unit==="kg"||NOMRP_CAT.has(mcOf(it));
   return {it,mrp,sale,cost,disc,over:mrp>0&&sale>mrp+0.009,loss:cost>0&&sale>0&&sale<cost-0.009,noMrp:!(mrp>0)&&!loose&&sale>0,
-    margin:cost>0&&sale>0?Math.round((sale-cost)/cost*1000)/10:null,chToday:!!it.rateTs&&tdy()===tdy(new Date(it.rateTs))}};
-SPC.all=()=>(S.items||[]).filter(i=>!i.virtual&&i.active!==false&&n(i.sale)>0).map(SPC.info);
+    margin:cost>0&&sale>0?Math.round((sale-cost)/cost*1000)/10:null,chToday:!!it.rateTs&&tdy()===tdy(new Date(it.rateTs)),rk:rkCode(it)}};
+/* 06-12 शाम (v2): सब चालू सामान (भाव न हो वे भी — "💰 भाव नहीं" फ़िल्टर के लिए); भाव वाले फ़िल्टर खुद sale>0 देखते हैं */
+SPC.all=()=>(S.items||[]).filter(i=>!i.virtual&&!i.sx&&i.active!==false&&i.id!=="xyz").map(SPC.info);
 const F={
   bad:["⚠ सब गड़बड़",x=>x.over||(x.disc!=null&&x.disc>=SPC.max())||(own()&&x.loss)],
+  nomrp:["❓ MRP नहीं",x=>x.noMrp],
+  norack:["📍 रैक नहीं",x=>!x.rk&&!NORACK_CAT.has(mcOf(x.it))],
+  nophoto:["📸 फोटो नहीं",x=>!hasPh(x.it)&&!isTobI(x.it)],
   over:["⛔ MRP से ज़्यादा",x=>x.over],
   d10:["छूट 10%+",x=>x.disc!=null&&x.disc>=10],d20:["छूट 20%+",x=>x.disc!=null&&x.disc>=20],d50:["छूट 50%+",x=>x.disc!=null&&x.disc>=50],
   loss:["📉 खरीद से कम",x=>x.loss,1],
-  nomrp:["❓ MRP नहीं",x=>x.noMrp],
-  today:["✏️ आज भाव बदले",x=>x.chToday]};
+  nosale:["💰 भाव नहीं",x=>!(x.sale>0)],
+  nocost:["🛒 खरीद नहीं",x=>x.sale>0&&!(x.cost>0),1],
+  blur:["🌫️ फोटो खराब",x=>{try{return !!(window.SPH&&SPH.isBad&&SPH.isBad(x.it))}catch(e){return false}}],
+  nohi:["✍️ हिंदी नाम नहीं",x=>!String(x.it.hi||"").trim()&&!isTobI(x.it)],
+  nobc:["🔖 बारकोड नहीं",x=>{try{return !!(window.SBC&&SBC.need&&SBC.need(x.it))}catch(e){return false}}],
+  today:["✏️ आज बदले",x=>x.chToday]};
+SPC.F=F;
 SPC.counts=()=>{const A=SPC.all(),o={};Object.entries(F).forEach(([k,[,fn,ow]])=>{if(!ow||own())o[k]=A.filter(fn).length});return o};
+/* रैक का क्रम: बड़ा रैक (11) फिर खाना (11-8) — "रैक नहीं" सबसे ऊपर (पहले जगह तय हो) */
+const rkKey=rk=>{const m=String(rk||"").match(/^(\d+)(?:-(\d+))?/);return m?[+m[1],+(m[2]||0)]:[1e6,0]};
+SPC.rkMajor=rk=>{const m=String(rk||"").match(/^(\d+)/);return m?m[1]:""};
 SPC.list=function(f,q){const fn=(F[f]||F.bad)[1];q=String(q||"").trim().toLowerCase();
-  return SPC.all().filter(fn).filter(x=>!q||((x.it.name||"")+" "+(x.it.hi||"")+" "+(x.it.alias||"")+" "+(x.it.code||"")+" "+(x.it.barcode||"")).toLowerCase().includes(q))
-    .sort((a,b)=>(b.over-a.over)||(own()?(b.loss-a.loss):0)||((b.disc||0)-(a.disc||0))||String(a.it.name).localeCompare(String(b.it.name)))};
+  return SPC.all().filter(fn).filter(x=>!q||((x.it.name||"")+" "+(x.it.hi||"")+" "+(x.it.alias||"")+" "+(x.it.code||"")+" "+(x.it.barcode||"")+" "+x.rk).toLowerCase().includes(q))
+    .sort((a,b)=>{const A=rkKey(a.rk),B=rkKey(b.rk);if(!a.rk!==!b.rk)return a.rk?1:-1;return (A[0]-B[0])||(A[1]-B[1])||(b.over-a.over)||((b.disc||0)-(a.disc||0))||String(a.it.name).localeCompare(String(b.it.name))})};
+SPC.groups=function(L){const G=[],ix={};L.forEach(x=>{const k=x.rk?SPC.rkMajor(x.rk)||x.rk:"";if(!(k in ix)){ix[k]=G.length;G.push({k,L:[]})}G[ix[k]].L.push(x)});return G};
 SPC.badCount=()=>{try{return SPC.counts().bad||0}catch(e){return 0}};
 
 /* ---------- पहरा: भाव लगाने से पहले ---------- */
@@ -50,56 +67,95 @@ SPC.guard=function(it,v){if(!it||!(v>0))return {ok:true};const mrp=n(it.mrp),cos
 
 /* ---------- शीट ---------- */
 SPC.chipHTML=()=>{const c=SPC.badCount();return `<button type="button" class="chip spc-chip${c?" bad":""}" data-spcopen>💲 भाव जाँच${c?` <b>${c}</b>`:""}</button>`};
-const pill=x=>x.over?`<em class="r">⛔ MRP से ${RS(x.sale-x.mrp)} ज़्यादा</em>`:x.disc!=null&&x.disc>0.05?`<em class="${x.disc>=50?"r":x.disc>=20?"o":x.disc>=10?"y":"g"}">${x.disc}% छूट</em>`:x.mrp>0?`<em class="g">MRP पर</em>`:`<em class="n">MRP नहीं</em>`;
-function rowHTML(x){const it=x.it,rk=typeof rkOf==="function"?rkOf(it):String(it.rack||"");
-  const by=it.rateByName&&it.ratePrev!=null?`<small class="spc-by">✏️ ${E(it.rateByName)} ने ${RS(it.ratePrev)} → ${RS(x.sale)}${it.rateTs?" · "+(typeof fdate==="function"?fdate(tdy(new Date(it.rateTs))):"")+" "+(typeof ftime==="function"?ftime(it.rateTs):""):""}</small>`:"";
-  return `<div class="spc-r${x.over||(own()&&x.loss)?" bad":""}" data-spcrow="${E(it.id)}">${typeof tileHTML==="function"?tileHTML(it):""}
-    <div class="spc-m"><b>${E(it.short||it.name)}</b><small>${rk?"📍"+E(rk)+" · ":""}${it.code?"#"+E(it.code)+" · ":""}MRP <strong>${x.mrp>0?RS(x.mrp):"—"}</strong> · बिक्री <strong>${RS(x.sale)}</strong></small>
-      ${own()&&x.cost>0?`<small>खरीद ${RS(x.cost)} · मुनाफ़ा <strong style="color:${x.loss?"#dc2626":"#15803d"}">${x.margin}%</strong>${x.loss?" · 📉 घाटा":""}</small>`:""}${pill(x)}${by}
-      ${x.noMrp&&own()?`<div class="spc-mrp"><input inputmode="decimal" data-spcmrp="${E(it.id)}" placeholder="MRP ₹" aria-label="MRP"><button type="button" class="chip" data-spcmrpgo="${E(it.id)}">✓ MRP</button></div>`:""}</div>
-    <button type="button" class="spc-ed" data-spced="${E(it.id)}" aria-label="भाव बदलें">✏️</button></div>`}
-SPC.bodyHTML=function(){const c=SPC.counts(),L=SPC.list(SPC.f,SPC.q);
-  return `<div class="spc-f">${Object.entries(F).filter(([k,[,,ow]])=>!ow||own()).map(([k,[t]])=>`<button type="button" class="chip" data-spcf="${k}" aria-pressed="${SPC.f===k}">${t} <b>${c[k]||0}</b></button>`).join("")}</div>
-    <input class="inp spc-q" id="spcQ" placeholder="🔍 नाम / कोड / बारकोड" value="${E(SPC.q)}" autocomplete="off" aria-label="सामान खोजें">
-    ${SPC.f==="nomrp"&&L.length?`<button type="button" class="big ghost" data-spcprn>🖨️ ${L.length} सामान की 2 इंच पर्ची छापें (नाम · रैक · बिक्री · MRP लिखने की जगह)</button>`:""}
-    ${SPC.f==="bad"?`<p class="note" style="margin:4px 0">MRP से ज़्यादा, ${SPC.max()}%+ छूट${own()?", खरीद से कम":""} — ऊपर से ठीक करते जाएँ। ✏️ = नया भाव।</p>`:""}
-    <div class="spc-l">${L.length?L.slice(0,150).map(rowHTML).join("")+(L.length>150?`<p class="note">और ${L.length-150} — खोज से छाँटें</p>`:""):`<p class="note" style="text-align:center;margin:18px 0">✅ इस फ़िल्टर में कोई सामान नहीं</p>`}</div>`};
-SPC.open=function(f){if(f)SPC.f=f;const sh=document.getElementById("sheet");if(!sh)return;
+/* ---------- v2 पंक्ति (iPhone जैसी): फोटो · नाम · 📍 · MRP · बिक्री · कमी के बिल्ले · › — टैप = वहीं खुले ---------- */
+const tags=x=>{const it=x.it,T=[];
+  if(x.over)T.push(["r","⛔ MRP से "+RS(x.sale-x.mrp)+" ज़्यादा"]);else if(x.disc!=null&&x.disc>0.05)T.push([x.disc>=50?"r":x.disc>=20?"o":x.disc>=10?"y":"g",x.disc+"% छूट"]);
+  if(own()&&x.loss)T.push(["r","📉 घाटा"]);if(x.noMrp)T.push(["n","MRP नहीं"]);if(!(x.sale>0))T.push(["r","भाव नहीं"]);
+  if(!x.rk&&!NORACK_CAT.has(mcOf(it)))T.push(["b","रैक नहीं"]);if(!hasPh(it)&&!isTobI(it))T.push(["b","फोटो नहीं"]);
+  return T.slice(0,4).map(([c,t])=>`<em class="${c}">${t}</em>`).join("")};
+function editHTML(x){const it=x.it,cost=x.cost,f=SPC.f;
+  return `<div class="spc-x" data-spcx="${E(it.id)}">
+    <div class="spc-eg${own()?" own":""}">
+      <label class="qf"><span>MRP ₹</span><input id="rnMrp" inputmode="decimal" autocomplete="off" value="${x.mrp>0?x.mrp:""}" placeholder="MRP" aria-label="MRP"></label>
+      <label class="qf"><span>बिक्री ₹</span><input id="rnIn" inputmode="decimal" autocomplete="off" placeholder="${x.sale||"भाव"}" aria-label="नया बिक्री भाव"></label>
+      <label class="qf"><span>📍 रैक</span><input id="rnRk" list="spcRkL" autocomplete="off" value="${E(x.rk)}" placeholder="11-3" aria-label="रैक का खाना"></label>
+      ${own()?`<label class="qf"><span>खरीद ₹</span><input id="rnCost" inputmode="decimal" autocomplete="off" value="${cost>0?cost:""}" placeholder="खरीद" aria-label="खरीद भाव"></label>`:""}</div>
+    <p class="spc-pv" id="rnPv">${SPC.preview(it,it.mrp,it.sale,cost)}</p>
+    <div class="spc-xb"><label class="spc-ph" role="button" tabindex="0">📸 ${hasPh(it)?"फोटो बदलें":"फोटो लें"}<input type="file" accept="image/*" capture="environment" data-spcph="${E(it.id)}" hidden></label>
+      <button type="button" class="big spc-sv" data-spcsave="${E(it.id)}">✓ सेव करें</button></div>
+    ${it.rateByName&&it.ratePrev!=null?`<small class="spc-by">✏️ ${E(it.rateByName)} ने ${RS(it.ratePrev)} → ${RS(x.sale)}${it.rateTs?" · "+(typeof fdate==="function"?fdate(tdy(new Date(it.rateTs))):"")+" "+(typeof ftime==="function"?ftime(it.rateTs):""):""}</small>`:""}</div>`}
+function rowHTML(x){const it=x.it,op=SPC.openId===it.id;
+  const quick=SPC.f==="nomrp"&&x.noMrp&&!op?`<div class="spc-mrp"><input inputmode="decimal" data-spcmrp="${E(it.id)}" placeholder="MRP ₹" aria-label="${E(it.short||it.name)} का MRP"><button type="button" class="chip" data-spcmrpgo="${E(it.id)}">✓</button></div>`:"";
+  return `<div class="spc-r${x.over||(own()&&x.loss)?" bad":""}${op?" op":""}" data-spcrow="${E(it.id)}">
+    <button type="button" class="spc-t" data-spctap="${E(it.id)}" aria-expanded="${op}" aria-label="${E(it.short||it.name)} — बदलें">
+      ${typeof tileHTML==="function"?tileHTML(it):""}
+      <span class="spc-m"><b>${E(it.short||it.name)}</b>
+        <small>${x.rk?`<i class="rk">📍${E(x.rk)}</i>`:""}MRP <strong>${x.mrp>0?RS(x.mrp):"—"}</strong> · बिक्री <strong>${x.sale>0?RS(x.sale):"—"}</strong>${own()&&x.cost>0?` · खरीद ${RS(x.cost)}`:""}</small>
+        <span class="spc-tg">${tags(x)}</span></span><i class="spc-cv" aria-hidden="true">›</i></button>
+    ${quick}${op?editHTML(x):""}</div>`}
+const fdone=()=>{try{return myChg().length+(window.SUD&&SUD.log?SUD.log.filter(e=>e.by===(S.uid||"")&&typeof today==="function"&&tdy(new Date(e.ts))===tdy()).length:0)}catch(e){return 0}};
+SPC.bodyHTML=function(){const c=SPC.counts(),L=SPC.list(SPC.f,SPC.q),G=SPC.groups(L),MAXR=220;let shown=0;
+  const chips=Object.entries(F).filter(([k,[,,ow]])=>!ow||own()).map(([k,[t]])=>`<button type="button" class="chip${c[k]?"":" z"}" data-spcf="${k}" aria-pressed="${SPC.f===k}">${t} <b>${c[k]||0}</b></button>`).join("");
+  const rks=G.length>1?`<div class="spc-rks" role="navigation" aria-label="रैक पर जाएँ">${G.map(g=>`<button type="button" class="chip" data-spcrk="${E(g.k||"none")}">${g.k?"📍"+E(g.k):"❔ बिना रैक"} <b>${g.L.length}</b></button>`).join("")}</div>`:"";
+  const dn=fdone();
+  const body=G.map(g=>{if(shown>=MAXR)return "";const rows=g.L.slice(0,Math.max(0,MAXR-shown));shown+=rows.length;
+    return `<section class="spc-g" id="spcg-${E(g.k||"none")}"><h4 class="spc-gh">${g.k?`📍 रैक ${E(g.k)}`:"❔ रैक नहीं — पहले जगह लिखें"}<span>${g.L.length} सामान</span></h4>${rows.map(rowHTML).join("")}</section>`}).join("");
+  return `<div class="spc-f" role="toolbar" aria-label="फ़िल्टर">${chips}</div>
+    <div class="spc-top"><input class="inp spc-q" id="spcQ" placeholder="🔍 नाम / कोड / बारकोड / रैक" value="${E(SPC.q)}" autocomplete="off" aria-label="सामान खोजें">
+      ${L.length?`<button type="button" class="spc-pr" data-spcprn aria-label="${L.length} सामान की 2 इंच पर्ची छापें">🖨️</button>`:""}</div>
+    ${dn?`<div class="spc-dn">✅ आज आपने <b>${dn}</b> सुधार किए — विक्रम जी की रिपोर्ट में</div>`:""}
+    ${rks}
+    <datalist id="spcRkL">${SPC.cells().map(c=>`<option value="${c}">`).join("")}</datalist>
+    <div class="spc-l">${L.length?body+(L.length>MAXR?`<p class="note">और ${L.length-MAXR} — ऊपर रैक चुनें या खोजें</p>`:""):`<p class="spc-empty">✅ इस फ़िल्टर में कोई सामान नहीं</p>`}</div>`};
+SPC.open=function(f){if(f)SPC.f=f;const sh=document.getElementById("sheet");if(!sh)return;SPC.openId="";
   sh.innerHTML=`<div class="scrim" data-close><div class="sheet spc" role="dialog" aria-label="भाव जाँच"><div class="grab"></div>
-    <div class="sh-head"><div><h3>💲 भाव जाँच</h3><span class="note">MRP, छूट${own()?", खरीद":""} — सब एक जगह</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    <div class="sh-head"><div><h3>💲 भाव जाँच · सुधार</h3><span class="note">रैक-वार — एक रैक पर खड़े होकर सब ठीक करें</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
     <div id="spcBody">${SPC.bodyHTML()}</div></div></div>`;
-  sh.oninput=e=>{if(e.target.id==="spcQ"){SPC.q=e.target.value;const l=document.querySelector(".spc-l"),b=document.getElementById("spcBody");if(b){const pos=e.target.selectionStart;b.innerHTML=SPC.bodyHTML();const q=document.getElementById("spcQ");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}}}}};
-SPC.redraw=()=>{const b=document.getElementById("spcBody");if(b)b.innerHTML=SPC.bodyHTML()};
+  sh.oninput=e=>{if(e.target.id==="spcQ"){SPC.q=e.target.value;SPC.openId="";const b=document.getElementById("spcBody");if(b){const pos=e.target.selectionStart;b.innerHTML=SPC.bodyHTML();const q=document.getElementById("spcQ");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}}return}
+    if(e.target.closest(".spc-x")){const it=item(SPC.openId),$i=id=>document.getElementById(id),pv=$i("rnPv");if(it&&pv)pv.innerHTML=SPC.preview(it,$i("rnMrp").value||it.mrp,$i("rnIn").value||it.sale,$i("rnCost")?$i("rnCost").value:costOf(it))}};
+  sh.onkeydown=e=>{if(e.key==="Enter"&&e.target.closest(".spc-x")){e.preventDefault();const it=item(SPC.openId);if(it)SPC.saveEdit(it,{inline:1})}};
+  sh.onchange=async e=>{const f=e.target.closest("[data-spcph]");if(!f||!f.files||!f.files[0])return;const it=item(f.dataset.spcph);if(!it||!window.SUD){toast("फोटो नहीं लगी");return}
+    toast("📸 फोटो लग रही है…");if(await SUD.photo(it,f.files[0])){toast("📸 "+(it.short||it.name)+" की फोटो लगी");myAdd({id:it.id,name:it.short||it.name,f:"photo",o:"",v:"📸"});SPC.after(it.id)}}};
+/* सेव/फोटो के बाद: पंक्ति उसी फ़िल्टर में अब भी कमी वाली है तो खुली रहे, ठीक हो गई तो हटे और अगली खुले (लगातार काम) */
+SPC.after=function(id){const L=SPC.list(SPC.f,SPC.q),i=L.findIndex(x=>x.it.id===id);
+  if(i<0){const was=document.querySelector(`[data-spcrow="${CSS.escape(id)}"]`);const R=[...document.querySelectorAll(".spc-l [data-spcrow]")].map(r=>r.dataset.spcrow),k=R.indexOf(id);
+    const nx=k>=0&&R.slice(k+1).find(r=>L.some(x=>x.it.id===r));SPC.openId=SPC.openId===id&&nx?nx:"";if(was){was.classList.add("gone")}setTimeout(()=>{SPC.redraw();SPC.pop(id)},was?350:0)}
+  else{SPC.openId="";SPC.redraw()}};
+SPC.redraw=()=>{const b=document.getElementById("spcBody");if(!b)return;const sc=b.closest(".sheet"),y=sc?sc.scrollTop:0;b.innerHTML=SPC.bodyHTML();if(sc)sc.scrollTop=y;
+  if(SPC.openId){const r=document.querySelector(`[data-spcrow="${CSS.escape(SPC.openId)}"]`);if(r){const bx=r.getBoundingClientRect();if(bx.bottom>innerHeight-20||bx.top<60)r.scrollIntoView({block:"center"})}}};
 
 /* ---------- 2 इंच पर्ची: MRP भरवाने की सूची ---------- */
 SPC.slipCanvas=function(L){const W=384,pad=10,lh=26,rows=L.slice(0,60);const c=document.createElement("canvas");c.width=W;c.height=110+rows.length*(lh*3+8)+40;
   const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,c.height);g.fillStyle="#000";g.textBaseline="top";
   const F2=(s,b)=>`${b?"700 ":""}${s}px "Mukta","Noto Sans Devanagari",sans-serif`;
-  g.font=F2(26,1);g.fillText("MRP भरें — "+L.length+" सामान",pad,10);g.font=F2(18);g.fillText((typeof fdate==="function"?fdate(tdy()):tdy())+" · विक्रम जी को लौटाएँ",pad,44);
+  g.font=F2(26,1);g.fillText((SPC.f==="nomrp"?"MRP भरें":(F[SPC.f]||F.bad)[0].replace(/^\S+\s/,""))+" — "+L.length+" सामान",pad,10);g.font=F2(18);g.fillText((typeof fdate==="function"?fdate(tdy()):tdy())+" · विक्रम जी को लौटाएँ",pad,44);
   let y=78;g.fillRect(pad,y,W-2*pad,2);y+=8;
   rows.forEach((x,i)=>{const it=x.it,rk=typeof rkOf==="function"?rkOf(it):String(it.rack||"");
     g.font=F2(21,1);let nm=(i+1)+". "+String(it.short||it.name||"");while(g.measureText(nm).width>W-2*pad&&nm.length>4)nm=nm.slice(0,-2);g.fillText(nm,pad,y);y+=lh;
     g.font=F2(19);g.fillText((rk?"📍 "+rk+"   ":"")+"बिक्री ₹"+Math.round(x.sale*100)/100+(it.code?"   #"+it.code:""),pad,y);y+=lh;
     g.font=F2(21,1);g.fillText("MRP ₹ ____________",pad,y);y+=lh+4;g.fillRect(pad,y,W-2*pad,1);y+=4});
   g.font=F2(16);g.fillText("177 MH · भाव जाँच",pad,y+6);return c};
-SPC.print=async function(){const L=SPC.list("nomrp","");if(!L.length){toast("MRP वाला कोई सामान बाकी नहीं ✅");return}
+SPC.print=async function(){const L=SPC.list(SPC.f,SPC.q);if(!L.length){toast("इस फ़िल्टर में कोई सामान नहीं ✅");return}
   try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}
   const cv=SPC.slipCanvas(L);
   try{if(SE.canDirect&&SE.canDirect("bill")&&SE.printer&&SE.printer.addr&&SE.printer.type!=="tspl"){await SE.rawPrint(SE.printer.addr,SE.escpos(cv),"bill");toast("🖨️ "+Math.min(60,L.length)+" सामान की पर्ची छपी");return}
     await SE.printA4("MRP भरें — "+L.length+" सामान",`<img src="${cv.toDataURL("image/png")}" style="width:58mm">`)}catch(e){toast("🖨️ पर्ची नहीं छपी — "+(e&&(e.msg||e.message)||"प्रिंटर देखें"))}};
 
 /* ---------- MRP भरना (सिर्फ़ मालिक) ---------- */
-SPC.setMrp=async function(id,v){const it=typeof item==="function"?item(id):null;if(!it||!own())return false;v=Math.round(n(v)*100)/100;
+SPC.setMrp=async function(id,v){const it=typeof item==="function"?item(id):null;if(!it)return false;/* v2: साथी भी (fixTs/fixBy के साथ) */v=Math.round(n(v)*100)/100;
   if(!(v>0)){toast("MRP लिखें");return false}if(v<n(it.sale)){toast("⚠ MRP "+RS(v)+" बिक्री भाव "+RS(it.sale)+" से कम — पहले भाव ठीक करें");return false}
-  const old=n(it.mrp);try{if(!S.demo&&S.db)await S.db.collection("items").doc(id).update({mrp:v});if(typeof logPrice==="function")logPrice(id,"mrp",old,v)}catch(e){toast("सेव नहीं हुआ — नेट देखें");return false}
-  it.mrp=v;toast("✓ "+(it.short||it.name)+" MRP "+RS(v));return true};
+  const old=n(it.mrp),now=Date.now(),by=typeof biller==="function"?biller():"";try{if(!S.demo&&S.db)await S.db.collection("items").doc(id).update({mrp:v,fixTs:now,fixBy:S.uid||"",fixByName:by});if(typeof logPrice==="function")logPrice(id,"mrp",old,v)}catch(e){toast("सेव नहीं हुआ — नेट देखें");return false}
+  it.mrp=v;myAdd({id,name:it.short||it.name,f:"mrp",o:old,v});try{window.SUD&&SUD.logFix&&SUD.logFix({id,name:it.name,k:"mrp",from:old||"",to:v})}catch(e){}toast("✓ "+(it.short||it.name)+" MRP "+RS(v));return true};
 
 document.addEventListener("click",async e=>{let b;
   if(e.target.closest("[data-spcopen]")){e.preventDefault();SPC.open();return}
   if(!e.target.closest(".spc"))return;
-  if((b=e.target.closest("[data-spcf]"))){SPC.f=b.dataset.spcf;SPC.redraw();return}
+  if((b=e.target.closest("[data-spcf]"))){SPC.f=b.dataset.spcf;SPC.openId="";SPC.redraw();const sc=document.querySelector(".sheet.spc");if(sc)sc.scrollTop=0;b=document.querySelector(`[data-spcf="${SPC.f}"]`);if(b)b.scrollIntoView({inline:"center",block:"nearest"});return}
+  if((b=e.target.closest("[data-spcrk]"))){const g=document.getElementById("spcg-"+b.dataset.spcrk);try{localStorage.setItem("se_spcrk",b.dataset.spcrk)}catch(x){}if(g)g.scrollIntoView({block:"start",behavior:"smooth"});return}
+  if((b=e.target.closest("[data-spctap]"))){const id=b.dataset.spctap;SPC.openId=SPC.openId===id?"":id;SPC.redraw();if(SPC.openId)setTimeout(()=>{const x=SPC.info(item(id)),f=document.getElementById(x.noMrp?"rnMrp":!x.rk?"rnRk":"rnIn");if(f&&!(SPC.f==="nophoto"||SPC.f==="blur"))f.focus()},60);return}
+  if((b=e.target.closest("[data-spcsave]"))){const it=item(b.dataset.spcsave);if(it)await SPC.saveEdit(it,{inline:1});return}
   if((b=e.target.closest("[data-spced]"))){const it=item(b.dataset.spced);if(it&&window.SR&&SR.rateSheet){SPC._back=1;SR.rateSheet(it)}return}
-  if((b=e.target.closest("[data-spcmrpgo]"))){const id=b.dataset.spcmrpgo,i=document.querySelector(`[data-spcmrp="${CSS.escape(id)}"]`);if(await SPC.setMrp(id,i&&i.value)){SPC.redraw();SPC.pop(id)}return}
+  if((b=e.target.closest("[data-spcmrpgo]"))){const id=b.dataset.spcmrpgo,i=document.querySelector(`[data-spcmrp="${CSS.escape(id)}"]`);if(await SPC.setMrp(id,i&&i.value)){SPC.after(id)}return}
   if(e.target.closest("[data-spcprn]")){await SPC.print();return}});
 /* भाव बदलने के बाद (✏️ से) — भाव जाँच वापस खुले */
 document.addEventListener("click",e=>{if(SPC._back&&e.target.closest("[data-close]"))setTimeout(()=>{if(SPC._back&&!document.querySelector(".qpop")){SPC._back=0;SPC.open()}},700)},true);
@@ -141,13 +197,13 @@ SPC.editPop=function(it){if(!it)return;if(it.sx){toast("🥬 "+it.name+" का 
   sh.onclick=e=>{if(e.target.matches("[data-close]")){if(typeof closeSheet==="function")closeSheet();return}if(e.target.closest("[data-rnsave]"))SPC.saveEdit(it)};
   setTimeout(()=>{const f=$i("rnIn");if(f)f.focus()},50)};
 let SURE2="";
-SPC.saveEdit=async function(it){const $i=id=>document.getElementById(id);if(!$i("rnIn"))return;
+SPC.saveEdit=async function(it,opt){opt=opt||{};const $i=id=>document.getElementById(id);if(!$i("rnIn"))return;
   const ov={sale:n(it.sale),mrp:n(it.mrp),cost:costOf(it),rack:rkCode(it)};
   const sale=$i("rnIn").value.trim()?r2($i("rnIn").value):ov.sale,mrp=$i("rnMrp").value.trim()?r2($i("rnMrp").value):ov.mrp,
     rack=window.SRK&&SRK.canon?SRK.canon($i("rnRk").value):String($i("rnRk").value||"").trim().toUpperCase(),cost=$i("rnCost")&&$i("rnCost").value.trim()?r2($i("rnCost").value):ov.cost;
   const ch={};if(sale>0&&Math.abs(sale-ov.sale)>0.004)ch.sale=sale;if(mrp>0&&Math.abs(mrp-ov.mrp)>0.004)ch.mrp=mrp;if(rack!==ov.rack&&(rack||ov.rack))ch.rack=rack;if(own()&&cost>0&&Math.abs(cost-ov.cost)>0.004)ch.cost=cost;
   const bad=m=>{try{beep(false)}catch(x){}toast(m);return false};
-  if(!Object.keys(ch).length){if(typeof closeSheet==="function")closeSheet();return true}
+  if(!Object.keys(ch).length){if(opt.inline){SPC.openId="";SPC.redraw()}else if(typeof closeSheet==="function")closeSheet();return true}
   if(ch.rack&&window.SRK&&SRK.parse){const p=SRK.parse(ch.rack);if(!p||!p.known)return bad("📍 "+ch.rack+" — ऐसा खाना नहीं है (जैसे 11-3)")}
   /* MRP बदले और बिक्री उससे ऊपर रह जाए → रोक (दोनों साथ ठीक करें तो चलेगा) */
   if(mrp>0&&sale>mrp+0.009)return bad(ch.mrp&&!ch.sale?"⛔ बिक्री "+RS(sale)+" नए MRP "+RS(mrp)+" से ज़्यादा — पहले बिक्री भाव ठीक करें":"⛔ MRP "+RS(mrp)+" से ज़्यादा भाव नहीं लग सकता");
@@ -164,7 +220,11 @@ SPC.saveEdit=async function(it){const $i=id=>document.getElementById(id);if(!$i(
     try{const rp=L=>(L||[]).forEach(l=>{if(l.id===it.id&&!l.changed&&!l.free&&S.mode!=="inst"){l.rate=ch.sale;l.board=ch.sale;l.amt=r2(n(l.qty)*ch.sale)}});rp(S.cart);(S.bt||[]).forEach(b=>{if(b.cart!==S.cart&&b.mode!=="inst")rp(b.cart)});if(typeof syncTab==="function")syncTab()}catch(x){}}
   ["mrp","rack","cost"].forEach(f=>{if(f in ch)it[f]=ch[f]});if(own()&&S.priceLog)S.priceLog=logs.concat(S.priceLog).slice(0,200);
   logs.forEach(l=>myAdd({id:it.id,name:it.short||it.name,f:l.field,o:l.old,v:l.new}));
-  const wasNoMrp=!(ov.mrp>0)&&ch.mrp;if(typeof closeSheet==="function")closeSheet();try{refreshAfterCart()}catch(x){}
+  const wasNoMrp=!(ov.mrp>0)&&ch.mrp;
+  /* v2: MRP/रैक/खरीद "🛠️ आज के सुधार" रिपोर्ट में भी (भाव पहले से "भाव बदले" में) */
+  try{if(window.SUD&&SUD.logFix)logs.filter(l=>l.field!=="sale").forEach(l=>SUD.logFix({id:it.id,name:it.name,k:l.field,from:l.old||"",to:l.new}))}catch(x){}
+  if(opt.inline){try{refreshAfterCart()}catch(x){}toast("✓ "+(it.short||it.name)+": "+logs.map(l=>FLD[l.field]+" "+(l.field==="rack"?(l.old||"—")+" → "+l.new:RS(l.old)+" → "+RS(l.new))).join(" · "));SPC.after(it.id);SPC.last={id:it.id,ch,logs};return true}
+  if(typeof closeSheet==="function")closeSheet();try{refreshAfterCart()}catch(x){}
   toast("✏️ "+(it.short||it.name)+": "+logs.map(l=>FLD[l.field]+" "+(l.field==="rack"?(l.old||"—")+" → "+l.new:RS(l.old)+" → "+RS(l.new))).join(" · "));
   if(SPC._back){SPC._back=0;SPC.open();if(wasNoMrp)SPC.pop(it.id)}
   SPC.last={id:it.id,ch,logs};return true};
@@ -197,6 +257,45 @@ const css=document.createElement("style");css.textContent=`
 .spc-m em{justify-self:start;font-style:normal;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px}
 .spc-m em.r{background:#fee2e2;color:#b91c1c}.spc-m em.o{background:#ffedd5;color:#c2410c}.spc-m em.y{background:#fef9c3;color:#854d0e}.spc-m em.g{background:#dcfce7;color:#15803d}.spc-m em.n{background:#e5e7eb;color:#374151}
 .spc-by{color:#7c3aed!important}.spc-ed{border:0;border-radius:12px;height:44px;font-size:19px;background:var(--chip-bg,#eef2ff)}
-.spc-mrp{display:flex;gap:6px;margin-top:3px}.spc-mrp input{width:96px;padding:7px 8px;border-radius:10px;border:1px solid var(--line,#ddd);font-size:16px;background:var(--card,#fff);color:var(--ink)}`;
+.spc-mrp{display:flex;gap:6px;margin-top:3px}.spc-mrp input{width:96px;padding:7px 8px;border-radius:10px;border:1px solid var(--line,#ddd);font-size:16px;background:var(--card,#fff);color:var(--ink)}
+/* ---- v2 (06-12 शाम): रैक-वार, iPhone जैसी सूची ---- */
+.sheet.spc{padding-top:6px}
+.spc .spc-f{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:2px 0 6px;padding:2px 0;scroll-snap-type:x proximity}.spc .spc-f::-webkit-scrollbar{display:none}
+.spc .spc-f .chip{flex:none;white-space:nowrap;min-height:38px;scroll-snap-align:start}.spc .spc-f .chip.z{opacity:.5}
+.spc .spc-f .chip[aria-pressed="true"]{background:var(--haldi,#f59e0b);color:var(--haldi-ink,#1c1300);border-color:transparent;opacity:1}
+.spc-top{display:flex;gap:6px;align-items:center;margin:0 0 6px}.spc-top .spc-q{flex:1;margin:0;min-width:0}
+.spc-pr{flex:none;width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line,#e5e7eb);background:var(--surface,#fff);font-size:20px;cursor:pointer}
+.spc-dn{font-size:13px;font-weight:700;color:#15803d;background:#dcfce7;border-radius:12px;padding:6px 10px;margin:0 0 6px}
+.spc-rks{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;padding:0}.spc-rks::-webkit-scrollbar{display:none}
+.spc-rks .chip{flex:none;min-height:36px;font-size:13px;padding:4px 10px}.spc-rks .chip b{opacity:.7;margin-left:2px}
+.spc .spc-l{display:block;gap:0;padding-bottom:12px}
+.spc-g{margin:0 0 10px;border-radius:18px;background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);overflow:clip}
+.spc-gh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;margin:0;padding:8px 12px;font-size:14.5px;font-weight:900;
+  background:color-mix(in srgb,var(--surface2,#f2f2f5) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line,#e5e7eb)}
+.spc-gh span{font-size:12px;font-weight:700;color:var(--muted)}
+.spc .spc-r{display:block;border:0;border-radius:0;padding:0;background:transparent;border-bottom:1px solid var(--line,#eceef1);transition:opacity .3s,transform .3s}
+.spc .spc-r:last-child{border-bottom:0}.spc .spc-r.gone{opacity:0;transform:translateX(40px)}
+.spc .spc-r.bad{background:color-mix(in srgb,#dc2626 6%,transparent)}.spc .spc-r.op{background:color-mix(in srgb,var(--haldi,#f59e0b) 9%,transparent)}
+.spc-t{display:grid;grid-template-columns:64px 1fr 18px;gap:10px;align-items:center;width:100%;min-height:76px;padding:7px 10px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.spc-t .tile{width:64px;height:64px;border-radius:14px;aspect-ratio:1/1!important;margin:0;pointer-events:none}
+.spc-t .spc-m{gap:2px}.spc-t .spc-m b{font-size:14.5px;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.spc-t .spc-m small{font-size:12.5px}.spc-t .rk{font-style:normal;font-weight:800;color:var(--ink);margin-right:6px}
+.spc-tg{display:flex;flex-wrap:wrap;gap:4px}.spc-tg em{font-style:normal;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:99px}
+.spc-tg em.r{background:#fee2e2;color:#b91c1c}.spc-tg em.o{background:#ffedd5;color:#c2410c}.spc-tg em.y{background:#fef9c3;color:#854d0e}.spc-tg em.g{background:#dcfce7;color:#15803d}.spc-tg em.n{background:#e5e7eb;color:#374151}.spc-tg em.b{background:#e0e7ff;color:#3730a3}
+.spc-cv{font-style:normal;font-size:24px;color:var(--muted);transition:transform .2s}.spc-r.op .spc-cv{transform:rotate(90deg)}
+.spc .spc-mrp{margin:-4px 10px 8px 84px}.spc .spc-mrp input{flex:1;min-width:0;width:auto;background:var(--surface,#fff);color:var(--ink)}.spc .spc-mrp .chip{min-width:52px;font-size:17px}
+.spc-x{padding:0 10px 10px}.spc-x .spc-eg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.spc-x .spc-eg.own{grid-template-columns:1fr 1fr}
+.spc-x .qf{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border:1.5px solid var(--line,#ddd);border-radius:12px;background:var(--surface,#fff);min-width:0}
+.spc-x .qf span{font-size:12px;font-weight:800;color:var(--muted)}.spc-x .qf input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:800 19px inherit;padding:2px 0}
+.spc-x .qf:focus-within{border-color:var(--haldi,#f59e0b)}
+.spc-xb{display:grid;grid-template-columns:auto 1fr;gap:8px}.spc-ph{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border-radius:14px;border:1.5px dashed var(--line,#cbd5e1);font-weight:800;font-size:14px;cursor:pointer;background:var(--surface,#fff)}
+.spc-xb .spc-sv{margin:0;min-height:48px}
+.spc-empty{text-align:center;margin:30px 0;font-weight:700;color:#15803d}
+html[data-theme="dark"] .spc-dn{background:color-mix(in srgb,#16a34a 22%,var(--surface));color:#86efac}
+html[data-theme="dark"] .spc-tg em.r{background:#7f1d1d;color:#fecaca}html[data-theme="dark"] .spc-tg em.o{background:#7c2d12;color:#fed7aa}html[data-theme="dark"] .spc-tg em.y{background:#713f12;color:#fef08a}
+html[data-theme="dark"] .spc-tg em.g{background:#14532d;color:#bbf7d0}html[data-theme="dark"] .spc-tg em.n{background:#374151;color:#e5e7eb}html[data-theme="dark"] .spc-tg em.b{background:#312e81;color:#c7d2fe}
+html[data-theme="dark"] body .spc .spc-r{background:transparent!important}html[data-theme="dark"] body .spc .spc-r.bad{background:color-mix(in srgb,#dc2626 12%,transparent)!important}
+html[data-theme="dark"] body .spc .spc-r.op{background:color-mix(in srgb,#f59e0b 12%,transparent)!important}
+@media (prefers-reduced-motion:reduce){.spc .spc-r,.spc-cv{transition:none}}`;
 document.head.appendChild(css);
 })();
