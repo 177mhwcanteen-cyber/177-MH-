@@ -148,17 +148,18 @@ SBB.speed=function(b,t0){const ms=Date.now()-t0;try{const L=JSON.parse(localStor
 SBB.speedStats=function(bills){const L=(bills||[]).filter(b=>b&&+b.saveMs>=0&&b.saveMs!=null&&!b.cancelled).map(b=>+b.saveMs);if(!L.length)return null;
   const s=L.slice().sort((a,b)=>a-b);return {n:L.length,avg:Math.round(L.reduce((a,x)=>a+x,0)/L.length),max:s[s.length-1],p90:s[Math.min(s.length-1,Math.floor(s.length*.9))],slow:L.filter(x=>x>800).length}};
 /* ---------- 3) रिपोर्ट: भाव बदले ---------- */
-SBB.rates=function(days){const since=Date.now()-(days||7)*864e5;
-  return (S.priceLog||[]).filter(l=>(l.field==="sale"||l.field==="mrp"||l.field==="rack")&&l.ts>=since).map(l=>{const it=typeof item==="function"?item(l.itemId):null;
+SBB.rates=function(days){return SBB.rateRows(S.priceLog||[],Date.now()-(days||7)*864e5)};
+SBB.rateRows=function(list,since,until){return (list||[]).filter(l=>(l.field==="sale"||l.field==="mrp"||l.field==="rack"||l.field==="cost")&&l.ts>=(since||0)&&(!until||l.ts<=until)).map(l=>{const it=typeof item==="function"?item(l.itemId):null;
     if(l.field==="rack")return {...l,it,rk:1,nw:String(l.new||""),od:String(l.old||""),bad:false};
     const mrp=n(it&&it.mrp),cost=it?(window.SF&&SF.costOf?n(SF.costOf(it)):n(it.cost)):0,nw=n(l.new),od=n(l.old);
     const disc=l.field==="sale"&&mrp>0&&nw>0?Math.round((mrp-nw)/mrp*100):null;
     return {...l,it,mrp,cost,nw,od,disc,ch:od>0?Math.round((nw-od)/od*100):null,bad:l.field==="sale"&&((cost>0&&nw<cost)||(disc!=null&&disc>=20)||(mrp>0&&nw>mrp))}}).sort((a,b)=>(b.bad-a.bad)||(b.ts-a.ts))};
 const rowR=r=>{const ph=r.it&&typeof SE!=="undefined"&&SE.photoSrc?SE.photoSrc(r.it):"";
   return `<div class="sbb-rr${r.bad?" bad":""}"><span class="sbb-ri">${ph?`<img src="${E(ph)}" alt="" loading="lazy">`:E((r.it&&r.it.emoji)||"🛒")}</span>
-  <div class="sbb-rm"><b>${E(typeof SE!=="undefined"&&SE.capNm?SE.capNm(r.name||""):r.name)}</b><small><em class="sbb-fc ${r.field}">${r.field==="mrp"?"MRP":r.field==="rack"?"📍 रैक":"बिक्री"}</em> ${r.rk?`<s>${E(r.od||"—")}</s> → <strong>${E(r.nw)}</strong>`:`<s>${RS(r.od)}</s> → <strong>${RS(r.nw)}</strong>${r.ch!=null?` <i class="${r.ch<0?"dn":"up"}">${r.ch>0?"▲":"▼"}${Math.abs(r.ch)}%</i>`:""}`}</small>
+  <div class="sbb-rm"><b>${E(typeof SE!=="undefined"&&SE.capNm?SE.capNm(r.name||""):r.name)}</b><small><em class="sbb-fc ${r.field}">${r.field==="mrp"?"MRP":r.field==="rack"?"📍 रैक":r.field==="cost"?"खरीद":"बिक्री"}</em> ${r.rk?`<s>${E(r.od||"—")}</s> → <strong>${E(r.nw)}</strong>`:`<s>${RS(r.od)}</s> → <strong>${RS(r.nw)}</strong>${r.ch!=null?` <i class="${r.ch<0?"dn":"up"}">${r.ch>0?"▲":"▼"}${Math.abs(r.ch)}%</i>`:""}`}</small>
   <small>${r.mrp>0&&r.field==="sale"?`MRP ${RS(r.mrp)} · <u class="${r.disc>=20?"r":""}">${r.disc}% छूट</u> · `:""}${r.cost>0&&r.field==="sale"?`खरीद ${RS(r.cost)}${r.nw<r.cost?" · <u class=\"r\">📉 घाटा</u>":""} · `:""}✏️ ${E(r.byName||"")} · ${typeof fdate==="function"&&typeof today==="function"?fdate(today(new Date(r.ts))):""} ${typeof ftime==="function"?ftime(r.ts):""}</small></div>
   ${r.it?`<button type="button" class="sbb-re" data-sbbre="${E(r.itemId)}" aria-label="भाव बदलें">✏️</button>`:""}</div>`};
+SBB.rowHTML=rowR;
 SBB.ratesCardHTML=function(){if(!own())return "";const L=SBB.rates(7);if(!L.length)return "";const bad=L.filter(r=>r.bad).length;
   return `<div class="card2 sbb-rc${bad?" bad":""}"><div class="sbb-rh"><b>✏️ भाव बदले — 7 दिन</b><span>${L.length} बदलाव${bad?` · <em>⚠ ${bad} ध्यान दें</em>`:""}</span></div>
   ${L.slice(0,3).map(rowR).join("")}${L.length>3?`<button type="button" class="lnk sbb-all" data-rsel="rates">सब ${L.length} देखें ›</button>`:""}</div>`};
@@ -211,7 +212,7 @@ html body #btabs.sbb-bar .sbb-t:active,html body #btabs.sbb-bar .sbb-ch:active{t
 .sbb-ri{width:44px;height:44px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:var(--chip-bg,#f3f4f6);font-size:22px}.sbb-ri img{width:100%;height:100%;object-fit:cover}
 .sbb-rm{display:grid;gap:2px;min-width:0}.sbb-rm b{font-size:13.5px;line-height:1.2}.sbb-rm small{font-size:12px;color:var(--muted)}.sbb-rm strong{color:var(--ink);font-size:14px}.sbb-rm s{opacity:.7}
 .sbb-rm i{font-style:normal;font-weight:800;padding:0 5px;border-radius:6px}.sbb-rm i.dn{background:#fee2e2;color:#b91c1c}.sbb-rm i.up{background:#dcfce7;color:#15803d}.sbb-rm u{text-decoration:none;font-weight:700}.sbb-rm u.r{color:#dc2626}
-.sbb-fc{font-style:normal;font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;margin-right:2px;background:#ede9fe;color:#6d28d9}.sbb-fc.mrp{background:#dbeafe;color:#1d4ed8}.sbb-fc.rack{background:#ccfbf1;color:#0f766e}
+.sbb-fc{font-style:normal;font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;margin-right:2px;background:#ede9fe;color:#6d28d9}.sbb-fc.mrp{background:#dbeafe;color:#1d4ed8}.sbb-fc.rack{background:#ccfbf1;color:#0f766e}.sbb-fc.cost{background:#fef3c7;color:#92400e}
 .sbb-re{border:0;border-radius:10px;height:38px;background:var(--chip-bg,#eef2ff);font-size:17px}.sbb-all{margin-top:4px}
 .sbb-clip{max-height:420px;overflow:hidden;position:relative}.sbb-clip:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,var(--bg,#fff));pointer-events:none}
 .sbb-clip.open{max-height:none}.sbb-clip.open:after{display:none}.sbb-more{display:block;width:100%;margin:4px 0 12px;border:1.5px solid var(--line,#ddd);background:var(--surface,#fff);color:var(--ink);border-radius:12px;padding:9px;font:700 14px inherit}`;

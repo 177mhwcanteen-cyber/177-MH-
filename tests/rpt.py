@@ -1,0 +1,93 @@
+"""📊 रिपोर्ट-क्षेत्र कार्ड (06-12-2026, योजना भाग D): SRP.\nउपयोग: python3 tests/rpt.py <www> <shots>"""
+import asyncio, json, os, sys, threading, http.server, functools, re
+from playwright.async_api import async_playwright
+H=os.path.dirname(os.path.abspath(__file__)); R=os.path.join(H,".."); WWW=os.path.abspath(sys.argv[1]); SHOTS=os.path.abspath(sys.argv[2]); os.makedirs(SHOTS,exist_ok=True); PORT=8829
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(s,*a): pass
+srv=http.server.ThreadingHTTPServer(("127.0.0.1",PORT),functools.partial(Q,directory=WWW));threading.Thread(target=srv.serve_forever,daemon=True).start()
+MOCK=open(H+"/mock-firebase.js",encoding="utf8").read()+"\ntry{firebase.firestore.FieldValue.delete=firebase.firestore.FieldValue.delete||(()=>null)}catch(e){}\n"+open(os.path.join(R,"node_modules/jsbarcode/dist/JsBarcode.all.min.js"),encoding="utf8").read()
+CFG="""window.SE_CONFIG={org:"mh177",firebase:{apiKey:"TEST",projectId:"t"},ownerHash:"465bf0ff70fca5f4025f1dab7dd7a1ad8298b39f1635f64b0ad3cfa0bb78c334",ownerName:"विक्रम जी",updateUrl:"",photoUrl:""};"""
+errs=[]
+async def page(b,mock,users):
+    ctx=await b.new_context(viewport={"width":400,"height":860},service_workers="block")
+    pg=await ctx.new_page();pg.on("pageerror",lambda e: errs.append(str(e)))
+    await pg.add_init_script(f"window.__MOCK__={json.dumps(mock)};window.__USERS__={json.dumps(users)};window.print=()=>{{}};window.confirm=()=>true;window.alert=()=>{{}};window.open=()=>({{}});")
+    await pg.route("**/lib/vendor.js",lambda r: r.fulfill(body=MOCK,content_type="application/javascript"))
+    await pg.route("**/config.js",lambda r: r.fulfill(body=CFG,content_type="application/javascript"))
+    await pg.route("**/migrate.json",lambda r: r.fulfill(body=open(os.path.join(H,"fixture-migrate.json"),encoding="utf8").read(),content_type="application/json"))
+    await pg.route(re.compile(r"^(?!http://127\.0\.0\.1).*"),lambda r: r.abort())
+    await pg.goto(f"http://127.0.0.1:{PORT}/index.html");await pg.wait_for_selector("#lock:not([hidden])")
+    return pg
+async def staff(pg):
+    for d in "8209593527": await pg.click(f'#lock [data-k="{d}"]')
+    for d in "482916": await pg.click(f'#lock [data-k="{d}"]')
+    await pg.wait_for_selector("#lock",state="hidden");await pg.wait_for_timeout(1200)
+    await pg.evaluate("document.querySelectorAll('.pinlock,#sgNag,.sgnag').forEach(x=>x.remove())")
+async def owner(pg):
+    await pg.click('[data-lg="to-owner"]');await pg.fill("#lgEmail","sabziexpress3600@gmail.com");await pg.fill("#lgPass","secret123")
+    await pg.click('[data-lg="owner-go"]');await pg.wait_for_selector("#lock",state="hidden");await pg.wait_for_timeout(1200)
+async def main():
+    users={"sabziexpress3600@gmail.com":{"uid":"own","pw":"secret123"}}
+    async with async_playwright() as p:
+        b=await p.chromium.launch()
+        pg=await page(b,{},users);await owner(pg)
+        await pg.evaluate("S.tab='set';showTab()");await pg.wait_for_timeout(300);await pg.click("[data-migrate]");await pg.wait_for_timeout(2500)
+        r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};
+          const L=S.items.filter(i=>!i.virtual&&i.active!==false&&+i.sale>0).slice(0,4);const d=today(),t0=new Date(d+'T10:15:00').getTime();
+          const ln=(it,q,c)=>({id:it.id,name:it.name,unit:it.unit,qty:q,rate:+it.sale,amt:+it.sale*q,cost:c,board:+it.sale});
+          S.dayBills=[{no:'L06-1',date:d,ts:t0,by:'own',byName:'दिनेश जी',mode:'walk',partyName:'VIP',custPhone:'9876543210',custName:'RAMESH',lines:[ln(L[0],2,+L[0].sale*0.8),ln(L[1],1,0)],total:+L[0].sale*2+ +L[1].sale,pay:{cash:+L[0].sale*2+ +L[1].sale,upi:0,udhar:0},saveMs:240,tok:3},
+            {no:'L06-2',date:d,ts:t0+3600e3,by:'own',byName:'मनजीत भाई',mode:'walk',partyName:'VIP',lines:[ln(L[2],3,+L[2].sale*0.9)],total:+L[2].sale*3-5,disc:5,rateChanged:true,pay:{cash:0,upi:+L[2].sale*3-5,udhar:0},saveMs:1900},
+            {no:'L06-3',date:d,ts:t0+7200e3,by:'own',byName:'दिनेश जी',mode:'walk',partyName:'VIP',lines:[ln(L[3],1,0)],total:+L[3].sale,pay:{cash:0,upi:0,udhar:+L[3].sale},cancelled:true}];
+          for(const x of S.dayBills)await S.db.collection('days/'+d+'/bills').doc(x.no).set(x);const keep=S.dayBills;await W(300);if(S.dayBills.length<3)S.dayBills=keep;
+          S.billsDate=d;S.repDate=d;S.customers=[{id:'9876543210',name:'RAMESH',visits:4,spent:900,firstTs:Date.now()-90*864e5,lastTs:Date.now()},{id:'9000000001',name:'SOYA',visits:3,spent:500,firstTs:Date.now()-120*864e5,lastTs:Date.now()-45*864e5}];
+          S.priceLog=[{itemId:L[0].id,name:L[0].name,field:'sale',old:95,new:60,ts:Date.now()-3600e3,byName:'दिनेश जी'},{itemId:L[1].id,name:L[1].name,field:'rack',old:'',new:'11-3',ts:Date.now()-1800e3,byName:'मनजीत भाई'},{itemId:L[1].id,name:L[1].name,field:'mrp',old:0,new:50,ts:Date.now()-900e3,byName:'मनजीत भाई'}];
+          for(const [i,l] of S.priceLog.entries())await S.db.collection('priceLog').doc('t'+i).set({...l,by:'own'});await W(200);
+          L[0].mrp=100;L[0].cost=80;
+          localStorage.setItem('se_srr',JSON.stringify({p:'today'}));
+          S.tab='report';showTab();S.repSel='';renderReport();await W(200);
+          o.alert=!!document.querySelector('#p-report .srp-al,#p-report .srp-ok');o.alertRates=!!document.querySelector('#p-report .srp-al [data-rsel="rates"]');
+          o.rows=['sum','night','speed','cat','aging','cust','ff','pvs'].filter(k=>document.querySelector(`#p-report [data-rsel="${k}"]`));
+          const res={};
+          for(const k of ['sum','hour','staff','flags','rates','cat','cust','aging','ff','pvs','speed','night']){S.repSel=k;renderReport();await W(150);for(let i=0;i<25&&document.querySelector('#p-report .rp-body')?.innerText.includes('⏳');i++)await W(100);
+            const body=document.querySelector('#p-report .rp-body');res[k]={card:!!body.querySelector('.srp-c'),k:body.querySelectorAll('.srp-k').length,tbl:body.querySelectorAll('.srp-t tbody tr').length,mean:!!body.querySelector('.srp-m'),ch:body.querySelectorAll('[data-srpch]').length,bar:!!body.querySelector('.srr-bar'),txt:body.innerText.slice(0,0)}}
+          o.res=res;
+          // R3 औज़ार: साथी-वार में खोज/छाँट/CSV/WA
+          S.repSel='staff';renderReport();await W(300);const st=SRP.T.staff;o.st=st.rows.map(r=>[r.nm,r.n,r.canc,r.rate,r.ms]);
+          o.csv=SRP.csv('staff').split('\\n').length;o.wa=SRP.waText('staff').includes('दिनेश');
+          const sb=document.querySelector('[data-srps="staff:n"]');if(!sb)return {dbg:document.querySelector('#p-report').innerHTML.slice(0,3000),o};sb.click();await W(50);o.sk=SRP.T.staff.sk;
+          // R8 फ़िल्टर
+          S.repSel='rates';renderReport();await W(300);o.r8=document.querySelectorAll('#p-report .rp-body .sbb-rr').length;document.querySelector('[data-srpkind="rack"]').click();await W(200);o.r8rack=document.querySelectorAll('#p-report .rp-body .sbb-rr').length;
+          document.querySelector('[data-srpkind="rack"]').click();await W(150);document.querySelector('[data-srpwho="मनजीत भाई"]').click();await W(200);o.r8who=document.querySelectorAll('#p-report .rp-body .sbb-rr').length;SRP.who='';
+          // 7 दिन — तुलना पट्टी
+          S.repSel='sum';renderReport();await W(100);document.querySelector('[data-srrp="d7"]').click();await W(400);for(let i=0;i<25&&document.querySelector('#p-report .rp-body')?.innerText.includes('⏳');i++)await W(100);
+          o.d7=[document.querySelectorAll('#p-report .rp-body .srp-k').length,document.querySelector('#p-report .rp-body h3').textContent];
+          document.querySelector('[data-srrp="today"]').click();await W(300);
+          o.speed=SBB.speedStats(S.dayBills);o.k=[SRP.k(1250),SRP.k(150000),SRP.k(99)];o.age=SRP.agingRows().B.length;
+          return o}""")
+        print(r)
+        assert r["alert"] and r["alertRates"], r
+        assert len(r["rows"])==8, r
+        for k,v in r["res"].items():
+            assert v["card"], (k,v)
+        for k in ("sum","hour","staff","flags","speed"):
+            assert r["res"][k]["bar"] and r["res"][k]["mean"], (k,r["res"][k])
+        assert r["res"]["sum"]["k"]>=5 and r["res"]["sum"]["ch"]==1, r["res"]["sum"]
+        assert r["res"]["staff"]["tbl"]==2 and r["res"]["flags"]["tbl"]==1 and r["res"]["speed"]["tbl"]==2 and r["res"]["cat"]["ch"]==1, r["res"]
+        st={x[0]:x for x in r["st"]}; assert st["दिनेश जी"][1]==1 and st["दिनेश जी"][2]==1 and st["दिनेश जी"][3]==1 and st["मनजीत भाई"][4]==1900, r["st"]
+        assert r["csv"]==3 and r["wa"] and r["sk"]=="n", r
+        assert r["r8"]>=3 and r["r8rack"]==1 and r["r8who"]==2, r
+        assert r["d7"][0]>=5 and "7 दिन" in r["d7"][1], r
+        assert r["speed"]["n"]==2 and r["speed"]["slow"]==1 and r["k"]==["₹1,250","₹1.5L","₹99"] and r["age"]==4, r
+        # चार्ट असल में बने (ECharts) + 360px पर बग़ल में खिसकन नहीं, दोनों थीम
+        for th in ("light","dark"):
+          await pg.set_viewport_size({"width":360,"height":780})
+          w=await pg.evaluate("""async th=>{document.documentElement.dataset.theme=th;S.repSel='staff';renderReport();await new Promise(r=>setTimeout(r,1500));
+            const c=document.querySelector('#p-report [data-srpch]');return {wide:document.documentElement.scrollWidth<=innerWidth+1,ch:!!(c&&c.querySelector('canvas'))||!!(c&&c.innerText.includes('चार्ट'))}}""",th)
+          print(th,w);assert w["wide"] and w["ch"], (th,w)
+          await pg.screenshot(path=os.path.join(SHOTS,f"rpt-staff-{th}.png"),full_page=False)
+        await pg.evaluate("document.documentElement.dataset.theme='light';S.repSel='sum';renderReport()");await pg.wait_for_timeout(1200);await pg.screenshot(path=os.path.join(SHOTS,"rpt-sum.png"))
+        await pg.evaluate("S.repSel='';renderReport()");await pg.wait_for_timeout(300);await pg.screenshot(path=os.path.join(SHOTS,"rpt-list.png"))
+        assert not [e for e in errs if "404" not in e], errs
+        print("✅ रिपोर्ट-क्षेत्र (कार्ड, तारीख, तालिका-औज़ार, भाव बदले) टेस्ट पास")
+        await b.close()
+asyncio.run(main())

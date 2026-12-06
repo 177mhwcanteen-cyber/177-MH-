@@ -2548,9 +2548,11 @@ function renderReport(){
     R("rr","long","📆","तारीख से तारीख तक","",()=>window.SF&&SF.rangeHTML?SF.rangeHTML():""),
     R("tools","long","🧰","महीने का A4 · बैकअप · पोस्टर","",()=>window.SX&&SX.toolsHTML?SX.toolsHTML():""),
     ...(window.SFM&&SFM.html?[R("firms","long","🏢","सभी फर्म · 177 MH का महीना","",()=>SFM.html())]:[])];
-  const G={day:"📅 आज का हिसाब",item:"📦 सामान और स्टॉक",party:"👥 ग्राहक और पार्टी",long:"🗓️ लंबा समय और औज़ार"};
+  /* 📊 06-12 (योजना भाग D): कार्ड-ढाँचे वाली रिपोर्टें + तारीख से–तक (se-rpt.js = SRP) */
+  if(window.SRP)SRP.patch(REP,R,{cc,sale});
+    const G={day:"📅 आज का हिसाब",item:"📦 सामान और स्टॉक",party:"👥 ग्राहक और पार्टी",long:"🗓️ लंबा समय और औज़ार"};
   let fav=[];try{fav=JSON.parse(lsGet("rep_fav")||(window.SFM?'["full","items","firms"]':'["full","items","galla"]'))}catch(e){}
-  const alerts=(window.SF?SF.cancelReqsHTML():"")+(window.SB?SB.editsHTML():"")+(window.SR?SR.pendingItemsHTML():"")+guardHTML();
+  const alerts=(window.SRP&&!S.repSel?SRP.alertHTML({cc,ns:sale.reduce((a,b)=>a+(b.lines||[]).filter(l=>l.ns!=null).length,0)}):"")+(window.SF?SF.cancelReqsHTML():"")+(window.SB?SB.editsHTML():"")+(window.SR?SR.pendingItemsHTML():"")+guardHTML();
   const GO={daybook:"bills",kharch:"day",stock:"stock",ledger:"udhar"};REP.forEach(r=>{if(GO[r.id])r.tab=GO[r.id]});
   const sel=REP.find(r=>r.id===S.repSel&&!r.tab);
   /* चरण 3 (12-11-2026): हर रिपोर्ट के नीचे एक लाइन मतलब + समूह मुड़ते हैं (खुला/बंद याद रहता है) */
@@ -2931,6 +2933,7 @@ boot();
 <script src="se-pchk.js"></script>
 <script src="se-repx.js"></script>
 <script src="se-bbar.js"></script>
+<script src="se-rpt.js"></script>
 <script src="se-open.js"></script>
 <script src="se-return.js"></script>
 <script src="se-items.js"></script>
