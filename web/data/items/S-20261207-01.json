@@ -1,0 +1,50 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261207-01",
+ "date": "2026-12-07",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 07-12 18:58: अमूल चीज़ क्यूब (खुला) ₹20, 20 पीस आए → स्टॉक +20, बिक्री 0.5→20, MRP 15.25→0 (खुला, डिब्बे की MRP 610 वहीं); 17:59: सूखा नारियल गोला ₹450/kg (490→450)",
+ "items": [
+  {
+   "id": "g-amul-cheese-cubes-40-retail-pack-1-pc-pc",
+   "name": "AMUL CHEESE CUBES 40 (RETAIL PACK) 1 PC",
+   "short": "AMUL CHEESE CUBES 40 (RE",
+   "sale": 20,
+   "inq": 20,
+   "bill": "मनजीत भाई 07-12",
+   "upd": {
+    "sale": {
+     "from": [
+      0.5,
+      0,
+      15.25
+     ],
+     "to": 20
+    },
+    "mrp": {
+     "from": [
+      15.25
+     ],
+     "to": 0
+    }
+   }
+  },
+  {
+   "id": "g-dry-coconut-gola-loose-per-kg",
+   "name": "SUKHA NARIYAL GOLA KG",
+   "short": "SUKHA NARIYAL GOLA KG",
+   "sale": 450,
+   "upd": {
+    "sale": {
+     "from": [
+      490,
+      0
+     ],
+     "to": 450
+    }
+   }
+  }
+ ]
+}
