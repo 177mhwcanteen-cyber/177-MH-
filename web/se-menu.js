@@ -41,6 +41,7 @@ const ACTS=[
  {k:"set",i:"⚙️",t:"सेटिंग",d:"भाव, साथी, प्रिंटर, डिज़ाइन, बैकअप",g:"malik",tab:"set",kw:"setting rate bhav"}
 ];
 const tabsNow=()=>{try{return typeof tabsList==="function"?tabsList().map(x=>x[0]):[]}catch(e){return []}};
+SMN.ACTS=ACTS;/* 07-12: दूसरे मॉड्यूल अपना काम जोड़ सकें (se-transfer चालान) */
 SMN.acts=function(){const T=tabsNow();return ACTS.filter(a=>a.tab?T.includes(a.tab):!!window[a.need])};
 const HV={open:false,q:""};
 function bump(k){const U=LS.get("smn_use",{});U[k]=(U[k]||0)+1;LS.set("smn_use",U)}

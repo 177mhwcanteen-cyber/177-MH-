@@ -17,6 +17,8 @@ window.SE_CONFIG = {
   // मालिक: mhwetcanteen@gmail.com (मुख्य) + भैरव वाली ईमेल (मास्टर ऐप के लिए)
   ownerHash: ["faa61c07b7ccc34cd10502cf475eb852ff0413a045c95108294f12fbe07c2d37", "d05c53d3cdca521782c90e21f807a1add61726965096709cb1ae4f3612b96151"],
   ownerName: "विक्रम जी",
+  // 📦 07-12: चालान (177 MH → भैरव) — भैरव का सिर्फ़ सार्वजनिक pub/trin_* (पावती) पढ़ने के लिए
+  peer: { name: "भैरव कैंटीन", project: "bhairav-canteen", key: "AIzaSyDjDe0x6qL1HNABh9QJs3T4xH1ar07uu3k" },
   photoUrl: "",
   updateUrl: "https://177mhwcanteen-cyber.github.io/177-MH-/",
   // 🛍️ एक ऑर्डर-पेज पर तीन दुकानें (11-11-2026): 🛒 177 MH (यही) · 🥬 सब्ज़ी एक्सप्रेस (उसका सार्वजनिक भाव pub/rates) · 🍛 मारवाड़ रसोई (order/rasoi.json)

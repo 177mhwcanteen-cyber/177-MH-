@@ -45,7 +45,7 @@ export function orgGuard(R) {
   // दूसरी संस्था का Firebase नाम web/ के किसी डेटा/कोड में न हो
   for (const [k, o] of Object.entries(ORGS)) if (k !== org) {
     for (const f of fs.readdirSync(W).filter(f => /\.(js|json|html)$/.test(f)))
-      if (fs.readFileSync(path.join(W, f), "utf8").includes(o.fb)) bad.push(`web/${f} में दूसरी संस्था (${o.name}) का Firebase "${o.fb}"`);
+      if ((f === "config.js" ? fs.readFileSync(path.join(W, f), "utf8").replace(/^\s*peer\s*:.*$/m, "") /* 07-12: चालान के लिए दूसरी दुकान का सिर्फ़ pub पढ़ना */ : fs.readFileSync(path.join(W, f), "utf8")).includes(o.fb)) bad.push(`web/${f} में दूसरी संस्था (${o.name}) का Firebase "${o.fb}"`);
   }
   // 📏 GitHub की सीमा: कोई फ़ाइल 20 MB से बड़ी नहीं, फोटो (web/p) 20 KB तक, कुल web 800 MB तक (Pages 1 GB)
   let tot = 0;

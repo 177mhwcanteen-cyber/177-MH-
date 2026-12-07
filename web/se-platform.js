@@ -313,6 +313,7 @@ const NOCHK=/code_?39|code_?93|itf|codabar|CODE_39|CODE_93|ITF|CODABAR/i;
    true = सामान का कोड हो सकता है · false = फालतू (न बीप, न "अनजान सामान") */
 const JUNK=/^(https?:|www\.|upi:|wifi:|mailto:|tel:|sms:|smsto:|geo:|begin:|mecard:|matmsg:|bitcoin:|market:|intent:|file:|data:)/i;
 SE.scanOk=function(code,fmt){const c=String(code||"");const f=String(fmt||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  if(/^BHC1[|:-]tr_[A-Z0-9_-]{6,40}$/i.test(c))return true;/* 📦 07-12: 177→भैरव चालान का QR */
   if(c.length<4||c.length>30||/\s/.test(c)||JUNK.test(c))return false;
   if(/^\d+$/.test(c)){if([8,12,13,14].includes(c.length))return gtinOk(c)||(c.length===8&&SE.codeVariants(c).slice(1).some(gtinOk));
     if(/itf/.test(f))return c.length%2===0&&c.length>=6;return c.length>=4&&c.length<=14}
