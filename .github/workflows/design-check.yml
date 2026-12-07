@@ -23,6 +23,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    env:
+      TZ: Asia/Kolkata  # 07-12: फोन भारत के समय पर चलते हैं — गल्ला-घंटी (सुबह 7–रात 10) वाला टेस्ट UTC पर सुबह फेल होता था
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
