@@ -221,11 +221,27 @@ async def main():
         h = await pg.evaluate("(()=>{" + HALF + ";return SFF.codesCanvas().height})()"); assert h > 400, h
         print("✓ प्रिंटर-शीट + बारकोड")
         assert not errs, errs
-        # 🎟️ 07-12: नाश्ता/फास्ट श्रेणी का कोई भी सामान (मेन्यू में न हो तब भी) = टोकन; kot:false = नहीं; किराना = नहीं
-        kz = await pg.evaluate("""()=>{const A=S.items.filter(i=>!i.virtual);const f=A.find(i=>mcat(i)!=='fast'&&mcat(i)!=='mela'&&!SFF.isKot({id:i.id}));
+        # 🎟️ 07-12 पक्का नियम: टोकन सिर्फ़ डोसा-पॉइंट मेन्यू पर; दुकान का नाश्ता (कचौरी) नहीं — जब तक मालिक 🎟️ में चालू न करें
+        kz = await pg.evaluate("""()=>{S.settings=S.settings||{};S.settings.kotSel={};
           const x={id:'ff-new-test',name:'MARWARI KACHORI',cat:'fast',unit:'pc',sale:25,active:true};S.items.push(x);
-          const r=[SFF.isKot({id:x.id}),(x.kot=false,SFF.isKot({id:x.id})),SFF.isKot({id:f.id}),billSeg({id:x.id})];S.items.pop();return r}""")
-        print("kot rule", kz); assert kz[0] is True and kz[1] is False and kz[2] is False and kz[3] == "ff", kz
+          const r=[SFF.isKot({id:x.id}),SFF.isKot({id:'ff-dosa-masala'}),SFF.isKot({id:'ff-chowmein-h'}),billSeg({id:x.id})];
+          S.settings.kotSel={'ff-new-test':1,'ff-dosa-masala':0};r.push(SFF.isKot({id:x.id}),SFF.isKot({id:'ff-dosa-masala'}));
+          S.settings.kotSel={};return r}""")
+        print("kot rule", kz); assert kz == [False, True, True, "ff", True, False], kz
+        # मालिक: ⚡ शीट → 🎟️ टोकन → कचौरी पर टैप = चालू, टाइल/सूची में 🎟️ निशान
+        await pg.evaluate("S.isOwner=true;S.uid='own';SFF.sheet()"); await pg.wait_for_timeout(300)
+        assert await pg.locator("#ffBody .ff-kt").count() > 0, "मेन्यू टाइल पर 🎟️ निशान"
+        await pg.click("[data-ffkot]"); await pg.wait_for_timeout(200)
+        assert await pg.locator("[data-kott='ff-new-test']").count() == 1, "चुनने की सूची में कचौरी"
+        assert await pg.get_attribute("[data-kott='ff-new-test']", "aria-checked") == "false"
+        await pg.click("[data-kott='ff-new-test']"); await pg.wait_for_timeout(300)
+        assert await pg.get_attribute("[data-kott='ff-new-test']", "aria-checked") == "true"
+        assert await pg.evaluate("SFF.isKot({id:'ff-new-test'})&&S.settings.kotSel['ff-new-test']===1")
+        await pg.evaluate("S.isOwner=false"); await pg.evaluate("SFF.sheet();SFF.kotMode=true;SFF.redraw()")
+        assert await pg.locator("[data-kott]").count() == 0 and await pg.locator(".kt-r[disabled]").count() > 0, "साथी बदल नहीं सकते"
+        await pg.evaluate("S.items=S.items.filter(i=>i.id!=='ff-new-test');S.settings.kotSel={};closeSheet()")
+        assert not errs, errs
+        print("✓ 🎟️ टोकन का चुनाव")
         print("✅ फास्ट फूड + बिल नंबर टेस्ट पास")
 
 

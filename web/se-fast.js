@@ -33,8 +33,32 @@ const rsf=n=>"₹"+(Math.round((+n||0)*100)/100).toLocaleString("en-IN");
 /* 🎟️ 07-12 (विक्रम जी: "कोई भी एक फास्ट फूड आइटम हो तो नीचे टोकन कटे"): पहले टोकन सिर्फ़ मेन्यू-सूची वाले सामान पर था, पर बिल में
    "FAST FOOD" हिस्सा श्रेणी (नाश्ता/फास्ट/मेला) से बनता था → बाद में जोड़ा FF सामान अकेला हो तो टोकन नहीं। अब वही नियम: मेन्यू या श्रेणी fast/mela
    (या items.kot) = टोकन; किसी सामान पर टोकन न चाहिए तो items.kot=false */
-SFF.isKot=l=>{if(!l)return false;const i=it(l.id)||{};if(i.kot===false)return false;if(IDS.has(l.id)||SFF.menuSet().has(l.id)||i.kot)return true;
-  if(l.sx||String(l.id||"").startsWith("sx-"))return false;const c=typeof mcat==="function"&&i.id?mcat(i):i.cat;return c==="fast"||c==="mela"};
+/* 🎟️ टोकन का पक्का नियम (07-12, विक्रम जी): टोकन सिर्फ़ डोसा-पॉइंट के मेन्यू (SFF.MENU/LIST — डोसा, उत्तपम, चाइनीज़, पिज़्ज़ा, बर्गर, सैंडविच)
+   पर अपने-आप। दुकान का नाश्ता (कचौरी, ढोकला…) श्रेणी से कभी नहीं — सिर्फ़ जब मालिक ⚡ शीट → 🎟️ टोकन में खुद चालू करें।
+   चुनाव settings/main.kotSel {id:1|0} (1 = कटेगा, 0 = नहीं) — मेन्यू वाले को भी बंद कर सकते हैं। ब्योरा docs/टोकन-नियम-प्रॉम्प्ट-07-12.txt */
+SFF.kotSel=()=>{try{return (S.settings&&S.settings.kotSel)||{}}catch(e){return {}}};
+const kBase=id=>{const f=SFF.LIST.find(x=>x.half===id);return f?f.id:id};
+SFF.kotDef=id=>IDS.has(id)||SFF.menuSet().has(id);
+SFF.isKot=l=>{if(!l)return false;const id=kBase(typeof l==="string"?l:l.id);if(!id||String(id).startsWith("sx-")||(typeof l==="object"&&l.sx))return false;
+  const v=SFF.kotSel()[id];if(v===1||v===true)return true;if(v===0||v===false)return false;
+  const i=it(id)||{};if(i.kot===false)return false;if(i.kot===true)return true;return SFF.kotDef(id)};
+/* चुनने की सूची: मेन्यू + दुकान का फास्ट/नाश्ता + जिन पर पहले से चुनाव है */
+SFF.kotList=function(){const seen=new Set(),L=[],m=SFF.kotSel();const push=i=>{if(i&&i.id&&!seen.has(i.id)&&!HALF.has(i.id)){seen.add(i.id);L.push(i)}};
+  SFF.MENU.forEach(x=>SFF.secItems(x).forEach(push));
+  (S.items||[]).forEach(i=>{if(!i||i.active===false||i.virtual||String(i.id).startsWith("sx-"))return;let c=i.cat;try{if(typeof mcat==="function")c=mcat(i)}catch(e){}
+    if(c==="fast"||c==="mela"||m[i.id]!=null||i.kot===true)push(i)});return L};
+SFF.kotMode=false;
+SFF.kotHTML=function(){const L=SFF.kotList(),on=L.filter(i=>SFF.isKot(i)),off=L.filter(i=>!SFF.isKot(i)),own=!!S.isOwner;
+  const row=i=>{const k=SFF.isKot(i),ph=window.SE&&SE.photoSrc?SE.photoSrc(i):"",def=SFF.kotDef(i.id);
+    return `<button type="button" class="kt-r${k?" on":""}" ${own?`data-kott="${esc(i.id)}"`:"disabled"} role="switch" aria-checked="${k}" aria-label="${esc(i.short||i.name)} — टोकन ${k?"कटेगा":"नहीं"}">
+      <span class="kt-i">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:esc(i.emoji||"🍽️")}</span><b>${esc(i.short||i.name)}${i.hi?`<small>${esc(i.hi)}</small>`:""}</b>
+      <em>${def?"मेन्यू":"दुकान"}</em><span class="kt-sw" aria-hidden="true"></span></button>`};
+  return `<div class="kt-h"><b>🎟️ किसका टोकन कटेगा?</b><button type="button" class="chip" data-ffkot>✓ हो गया</button></div>
+  <p class="note kt-n">${own?"टैप करके चालू/बंद करें। हरा 🎟️ = बिल के नीचे रसोई का टोकन छपेगा।":"यह चुनाव सिर्फ़ विक्रम जी बदल सकते हैं।"} दुकान का नाश्ता (कचौरी, ढोकला…) अपने-आप कभी नहीं।</p>
+  <h4 class="kt-g">🎟️ टोकन कटेगा <small>${on.length}</small></h4><div class="kt-l">${on.map(row).join("")||'<p class="note">कोई नहीं</p>'}</div>
+  <h4 class="kt-g">बिना टोकन <small>${off.length}</small></h4><div class="kt-l">${off.map(row).join("")||'<p class="note">कोई नहीं</p>'}</div>`};
+SFF.kotToggle=function(id){if(!S.isOwner||!id)return;const m={...SFF.kotSel()},nv=SFF.isKot(id)?0:1;m[id]=nv;
+  S.settings=S.settings||{};S.settings.kotSel=m;try{saveSetting({kotSel:m,kotAt:Date.now()})}catch(e){}return nv};
 SFF.isHalf=l=>!!l&&HALF.has(l.id||l);
 SFF.plateTag=l=>{if(!l)return "";if(HALF.has(l.id))return "HALF PLATE";const i=it(l.id);const f=SFF.LIST.find(x=>x.id===l.id);if(f&&!f.extra&&(!i||i.unit==="pl"))return "FULL PLATE";return ""};
 /* बिलिंग-ग्रिड से छिपाना: बंद फास्ट फूड हमेशा; हाफ प्लेट सिर्फ़ बिना खोज */
@@ -73,18 +97,18 @@ SFF.stats=function(){const r={amt:0,plates:0,full:0,half:0,bills:0,toks:0,by:{}}
     const q=+l.qty||0;if(SFF.plateTag(l)){r.plates+=q;HALF.has(l.id)?r.half+=q:r.full+=q}r.by[l.id]=(r.by[l.id]||0)+q});if(has){r.bills++;if(b.tok)r.toks++}});
   r.amt=Math.round(r.amt);return r};
 const inCart=id=>(S.cart||[]).filter(l=>l.id===id).reduce((a,l)=>a+(+l.qty||0),0);
-SFF.html=function(){const st=SFF.stats(),fp=st.plates?Math.round(st.full/st.plates*100):0,t7=(typeof S!=="undefined"&&S.top7)||{};
+SFF.html=function(){if(SFF.kotMode)return SFF.kotHTML();const st=SFF.stats(),fp=st.plates?Math.round(st.full/st.plates*100):0,t7=(typeof S!=="undefined"&&S.top7)||{};
   const tile=i=>{const f=SFF.LIST.find(x=>x.id===i.id),h=f&&f.half&&it(f.half),ph=window.SE&&SE.photoSrc?SE.photoSrc(i):"",n=inCart(i.id),nh=h?inCart(h.id):0;
     const nm=String(i.short||i.name||"").replace(/\s*PLATE\s*\(8PC\)/i," (8 PC)");
     return `<div class="ff-t${f&&f.extra?" ex":""}"><button type="button" class="ff-full" data-ffadd="${esc(i.id)}" aria-label="${esc(nm)} जोड़ें">
-      <span class="ff-ph">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc(i.emoji||"🍽️")}</i></span>${n?`<em class="ff-n">${n}</em>`:""}${i._hot?`<em class="ff-hot">🔥 सबसे ज़्यादा</em>`:""}
+      <span class="ff-ph">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc(i.emoji||"🍽️")}</i></span>${n?`<em class="ff-n">${n}</em>`:""}${i._hot?`<em class="ff-hot">🔥 सबसे ज़्यादा</em>`:""}${SFF.isKot(i)?`<em class="ff-kt" title="इसका टोकन कटेगा" aria-label="टोकन">🎟️</em>`:""}
       <b>${esc(nm)}</b>${i.hi?`<small>${esc(i.hi)}</small>`:""}<span class="ff-p">${f&&f.half?"⭐ FULL · ":""}${rsf(price(i))}</span></button>
       ${n?`<button type="button" class="ff-dec" data-ffdec="${esc(i.id)}" aria-label="${esc(nm)} एक कम">−</button>`:""}
       ${h&&h.active!==false?`<button type="button" class="ff-half" data-ffadd="${esc(h.id)}">½ हाफ ${rsf(price(h))}${nh?` · ${nh}`:""}</button>`:""}</div>`};
   const secs=SFF.MENU.map(m=>{const L=SFF.secItems(m);if(!L.length)return "";let top=null;L.forEach(i=>{i._hot=false;if((t7[i.id]||0)>0&&(!top||(t7[i.id]||0)>(t7[top.id]||0)))top=i});if(top&&L.length>2)top._hot=true;
     const sel=L.reduce((a,i)=>a+inCart(i.id)+(SFF.LIST.find(x=>x.id===i.id&&x.half)?inCart(SFF.LIST.find(x=>x.id===i.id).half):0),0);
     return `<section class="ff-sec" id="ffs-${m.k}"><h4><span aria-hidden="true">${m.e}</span>${esc(m.t)}<small>${L.length} चीज़ें${sel?` · बिल में ${sel}`:""}</small></h4><div class="ff-grid">${L.map(tile).join("")}</div></section>`}).join("");
-  const nav=SFF.MENU.filter(m=>SFF.secItems(m).length).map(m=>`<button type="button" class="ff-nv" data-ffnav="${m.k}">${m.e} ${esc(m.t)}</button>`).join("")+`<button type="button" class="ff-nv mt" data-ffnav="mt">🍬 मिठाई</button>`;
+  const nav=SFF.MENU.filter(m=>SFF.secItems(m).length).map(m=>`<button type="button" class="ff-nv" data-ffnav="${m.k}">${m.e} ${esc(m.t)}</button>`).join("")+`<button type="button" class="ff-nv mt" data-ffnav="mt">🍬 मिठाई</button><button type="button" class="ff-nv kt" data-ffkot>🎟️ टोकन</button>`;
   const cartN=(S.cart||[]).length,cartT=(S.cart||[]).reduce((a,l)=>a+(+l.amt||0),0);
   /* 📏 03-12 (4) (विक्रम जी: "थोड़ा छोटा, ज़्यादा तामझाम ना हो") — आँकड़े एक पतली पट्टी में, शाबाश-लाइन हटी; बिल-बटन + जुड़े सामान की पट्टी नीचे #ffFoot में */
   void cartN;void cartT;
@@ -99,7 +123,7 @@ SFF.footHTML=function(){const C=(S.cart||[]).map((l,i)=>({...l,_i:i}));const N=C
   const G=N?(typeof billSegs==="function"?billSegs(C):[{k:"all",e:"🧾",t:"बिल",lines:C,sum:T}]):[];
   const nmOf=l=>String(typeof appNm==="function"?appNm(l):l.name||"").replace(/\s*PLATE\s*\(8PC\)/i," (8)");
   const row=l=>{const pc=l.unit!=="kg"&&!l.changed&&!l.free,i=it(l.id),ph=i&&window.SE&&SE.photoSrc?SE.photoSrc(i):"";
-    return `<div class="ffc-r"><span class="ffc-i">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:esc(l.emoji||"🍽️")}</span><b>${esc(nmOf(l))}</b>
+    return `<div class="ffc-r"><span class="ffc-i">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:esc(l.emoji||"🍽️")}</span><b>${esc(nmOf(l))}${SFF.isKot(l)?` <i class="ff-kt2" title="टोकन कटेगा">🎟️</i>`:""}</b>
       ${pc?`<span class="ffc-q"><button type="button" data-ffdec="${esc(l.id)}" aria-label="एक कम">−</button><em>${l.qty}</em><button type="button" data-ffinc="${esc(l.id)}" aria-label="एक और">+</button></span>`:`<em class="ffc-w">${esc(typeof fq==="function"?fq(l.qty,l.unit):String(l.qty))}</em>`}
       <span class="ffc-a">${rsf(l.amt)}</span><button type="button" class="ffc-x" data-ffdel="${l._i}" aria-label="${esc(nmOf(l))} हटाएँ">✕</button></div>`};
   return `${N?`<div class="ff-cart" aria-label="बिल में जुड़ा सामान">${G.map(g=>`<div class="ffc-g ffc-${g.k}"><span class="ffc-h">${g.e} ${esc(g.t)} <small>${g.lines.length} · ${rsf(g.sum)}</small></span>${g.lines.map(row).join("")}</div>`).join("")}</div>`:""}
@@ -120,7 +144,7 @@ SFF.mtHTML=function(){const ids=SFF.ctrSorted();
   ${add}<div class="mt-grid">${tiles||'<p class="note">काउंटर खाली — ✏️ से मिठाई जोड़ें</p>'}</div>
   <p class="note" style="margin:6px 2px 0">बाकी मिठाई बिलिंग में नहीं दिखती — सर्च में मिलती है (काउंटर वाली सबसे ऊपर)। मिठाई पर टोकन नहीं।</p>`};
 SFF.saveCtr=function(ids){try{saveSetting({counter:ids})}catch(e){}if(S.settings)S.settings.counter=ids;_cs=null};
-SFF.sheet=function(to){const sh=document.getElementById("sheet");if(!sh)return;if(S.tab!=="bill"){S.tab="bill";try{showTab()}catch(e){}}
+SFF.sheet=function(to){SFF.kotMode=false;const sh=document.getElementById("sheet");if(!sh)return;if(S.tab!=="bill"){S.tab="bill";try{showTab()}catch(e){}}
   sh.innerHTML=`<div class="scrim" data-close><div class="sheet px ff-sh" role="dialog" aria-label="फास्ट फूड और मिठाई"><div class="grab"></div>
   <div class="sh-head"><h3>⚡ फास्ट फूड · 🍬 मिठाई <small class="note">टैप = जोड़ें</small></h3><button class="x" data-close aria-label="बंद करें">✕</button></div><div id="ffBody">${SFF.html()}</div><div id="mtBody">${SFF.mtHTML()}</div><div id="ffMore">${SFF.moreHTML()}</div><div id="ffFoot" class="ff-foot">${SFF.footHTML()}</div></div></div>`;
   /* ✕ / बाहर दबाने पर बंद (01-12: पहले यह शीट बंद नहीं होती थी — onclick नहीं लगा था) */
@@ -129,7 +153,7 @@ SFF.sheet=function(to){const sh=document.getElementById("sheet");if(!sh)return;i
   if(to==="mt")setTimeout(()=>{const m=document.getElementById("mtSec");if(m)m.scrollIntoView({block:"start",behavior:"smooth"})},60)};
 const redrawMt=()=>{const b=document.getElementById("mtBody");if(b)b.innerHTML=SFF.mtHTML()};
 const redrawFoot=()=>{const f=document.getElementById("ffFoot");if(f){const L=f.querySelector(".ff-cart"),st=L?L.scrollTop:0;f.innerHTML=SFF.footHTML();const L2=f.querySelector(".ff-cart");if(L2)L2.scrollTop=st}};
-const redraw=()=>{const b=document.getElementById("ffBody");if(b)b.innerHTML=SFF.html();redrawMt();redrawFoot();try{window.SDP&&SDP.redraw()}catch(e){}const m=document.getElementById("ffMore");if(m)m.innerHTML=SFF.moreHTML()};
+const redraw=()=>{const b=document.getElementById("ffBody");if(b)b.innerHTML=SFF.html();["mtBody","ffMore","ffFoot"].forEach(x=>{const e=document.getElementById(x);if(e)e.hidden=!!SFF.kotMode});redrawMt();redrawFoot();try{window.SDP&&SDP.redraw()}catch(e){}const m=document.getElementById("ffMore");if(m)m.innerHTML=SFF.moreHTML()};
 SFF.redraw=()=>redraw();
 SFF.add=function(id){const i=it(id);if(!i){toast&&toast("यह सामान अभी ऐप में नहीं आया — विक्रम जी एक बार ऐप अपडेट करें");return}
   try{quickAdd(i,1)}catch(e){}try{beep(true)}catch(e){}
@@ -162,6 +186,8 @@ document.addEventListener("click",e=>{const t=e.target;let b;
   if((b=t.closest("[data-ffdel]"))){const k=+b.dataset.ffdel,l=(S.cart||[])[k];if(l){if(typeof rmLog==="function")rmLog({...l});S.cart.splice(k,1);try{refreshAfterCart()}catch(x){}try{toast("✕ "+(l.name||"")+" बिल से हटाया")}catch(x){}}redraw();return}
   if((b=t.closest("[data-ffnav]"))){const el=document.getElementById(b.dataset.ffnav==="mt"?"mtSec":"ffs-"+b.dataset.ffnav);if(el)el.scrollIntoView({block:"start",behavior:"smooth"});return}
   if(t.closest("[data-ffgo]")){if(typeof closeSheet==="function")closeSheet();try{openCheckout()}catch(x){}return}
+  if(t.closest("[data-ffkot]")){SFF.kotMode=!SFF.kotMode;redraw();const b2=document.getElementById("ffBody");if(b2)b2.scrollIntoView({block:"start"});return}
+  if((b=t.closest("[data-kott]"))&&S.isOwner){const nv=SFF.kotToggle(b.dataset.kott);try{toast((nv?"🎟️ टोकन चालू — ":"टोकन बंद — ")+((it(b.dataset.kott)||{}).name||""))}catch(x){}redraw();return}
   if(t.closest("[data-ffcodes]")){SFF.printCodes();return}
   if((b=t.closest("[data-ffoff]"))&&S.isOwner){try{saveSetting({ffOffOn:b.dataset.ffoff==="1"})}catch(x){}setTimeout(()=>{redraw();try{renderBill()}catch(x){}},400);return}});
 /* बटन: सर्च और कैमरे के बीच */
@@ -189,6 +215,19 @@ const st=document.createElement("style");st.textContent=`
 .ff-sec{scroll-margin-top:52px;margin-top:12px}.ff-sec h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:linear-gradient(135deg,#c2410c,#9a3412);color:#fff;font-size:17px}
 .ff-sec h4 small{margin-left:auto;font-size:12px;font-weight:600;opacity:.9}
 .ff-ph{position:relative;display:block;width:100%;height:96px;background:#fff7ed;overflow:hidden}.ff-ph img{position:absolute;inset:0;z-index:1}
+html .ff-sh .ff-kt{position:absolute;right:4px;bottom:4px;z-index:2;font-style:normal;font-size:12px;line-height:1;background:#fff;border:1px solid #fcd34d;border-radius:99px;padding:2px 4px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+html .ff-sh .ff-kt2{font-style:normal;font-size:11px}
+.ff-nv.kt{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.kt-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px}.kt-h b{font-size:16px}.kt-n{margin:2px 2px 6px}
+.kt-g{margin:10px 2px 4px;font-size:14px}.kt-g small{color:var(--mut,#64748b);font-weight:600;margin-left:4px}
+.kt-l{display:flex;flex-direction:column;gap:6px}
+.kt-r{display:flex;align-items:center;gap:10px;min-height:48px;width:100%;text-align:left;padding:6px 10px;border-radius:12px;border:1px solid var(--line,#e2e8f0);background:var(--card,#fff);color:inherit;font:inherit}
+.kt-r.on{border-color:#16a34a;background:rgba(22,163,74,.08)}.kt-r[disabled]{opacity:1}
+.kt-i{flex:0 0 38px;width:38px;height:38px;border-radius:8px;overflow:hidden;display:grid;place-items:center;font-size:20px;background:var(--soft,#f1f5f9)}.kt-i img{width:100%;height:100%;object-fit:cover}
+.kt-r b{flex:1;min-width:0;font-size:14px;display:flex;flex-direction:column}.kt-r b small{font-weight:500;color:var(--mut,#64748b)}
+.kt-r em{font-style:normal;font-size:11px;color:var(--mut,#64748b)}
+.kt-sw{flex:0 0 40px;height:24px;border-radius:99px;background:#cbd5e1;position:relative}.kt-sw:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.kt-r.on .kt-sw{background:#16a34a}.kt-r.on .kt-sw:after{left:19px}
 .ff-hot{position:absolute;left:6px;top:6px;z-index:2;background:#dc2626;color:#fff;font-style:normal;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .ff-foot{position:sticky;bottom:-2px;z-index:3;background:var(--card,#fff);padding:6px 0 4px;margin-top:8px}
 .ff-t{display:flex;flex-direction:column;gap:6px}.ff-full{position:relative;display:flex;flex-direction:column;align-items:stretch;border:2px solid #fdba74;border-radius:16px;overflow:hidden;background:#fff;padding:0 0 8px;cursor:pointer;color:inherit;font:inherit;text-align:center}
