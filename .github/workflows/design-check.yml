@@ -8,6 +8,10 @@ on:
         description: "सिर्फ़ ये स्क्रीन (जैसे bill,day) — खाली = सब"
         required: false
         default: ""
+      tests:
+        description: "सिर्फ़ ये टेस्ट (जैसे: galla slow) — खाली = सारे; दिए हों तो layout/a11y/e2e तभी जब नाम में हों"
+        required: false
+        default: ""
   push:
     paths: [".github/design-request"]
 permissions:
@@ -38,14 +42,16 @@ jobs:
       - name: जाँच
         env:
           ONLY: ${{ github.event.inputs.only }}
+          TESTS: ${{ github.event.inputs.tests }}
         run: |
           mkdir -p out/shots
           prep(){ rm -rf /tmp/w && cp -r www /tmp/w && mkdir -p /tmp/w/data/items && [ -f /tmp/w/data/items/index.json ] || echo '[]' > /tmp/w/data/items/index.json; }
-          prep; (python tests/layout.py /tmp/w out/shots --report out/layout.md --strict > out/layout.log 2>&1; echo "layout exit $?" >> out/summary.txt) || true
-          prep; (ONLY= python tests/a11y.py /tmp/w out/a11y > out/a11y.log 2>&1; echo "a11y exit $?" >> out/summary.txt) || true
-          prep; (ONLY= python tests/e2e.py /tmp/w out/e2e > out/e2e.log 2>&1; echo "e2e exit $?" >> out/summary.txt) || true
+          want(){ [ -z "$TESTS" ] || [[ " $TESTS " == *" $1 "* ]]; }
+          want layout && prep && (python tests/layout.py /tmp/w out/shots --report out/layout.md --strict > out/layout.log 2>&1; echo "layout exit $?" >> out/summary.txt) || true
+          want a11y && prep && (ONLY= python tests/a11y.py /tmp/w out/a11y > out/a11y.log 2>&1; echo "a11y exit $?" >> out/summary.txt) || true
+          want e2e && prep && (ONLY= python tests/e2e.py /tmp/w out/e2e > out/e2e.log 2>&1; echo "e2e exit $?" >> out/summary.txt) || true
           # सारे टेस्ट (हर एक नई नकल पर — packs/org नकली खेप लिखते हैं)
-          for f in tests/*.py; do n=$(basename $f .py); case $n in layout|a11y|e2e|audit) continue;; esac
+          for f in tests/*.py; do n=$(basename $f .py); case $n in layout|a11y|e2e|audit) continue;; esac; want $n || continue
             prep; if ONLY= timeout 600 python $f /tmp/w /tmp/tsh-$n > out/t-$n.log 2>&1; then echo "PASS $n" >> out/tests.txt; else echo "FAIL $n — $(tail -n 2 out/t-$n.log | tr '\n' ' ' | cut -c1-200)" >> out/tests.txt; fi
           done
           (grep -c PASS out/tests.txt || true) >> out/summary.txt; grep FAIL out/tests.txt >> out/summary.txt || true
