@@ -104,7 +104,7 @@ function hook(){if(!window.SE||!SE._printReceipt||SE._printReceipt._sfp)return f
         /* 🎟️ टोकन अलग काम। 05-12 (विक्रम जी: "बिल छपता है, टोकन दोबारा दबाने पर"): 0.45 s में प्रिंटर का Bluetooth अभी छूटा नहीं होता
            → जुड़ना फेल → टोकन चुपचाप गायब। अब 1.2 s रुककर भेजो, न जुड़े तो 3 बार तक फिर (बढ़ते इंतज़ार से); टोकन की गलती से बिल दोबारा नहीं छपता */
         for(const d of data.slice(1)){let ok=0;for(const w of SFP.TOK_WAIT){await new Promise(r=>setTimeout(r,w));try{await SE.rawPrint(SE.printer.addr,d,"bill");ok=1;break}catch(e){SFP.lastTokErr=String(e&&(e.message||e.msg)||e)}}
-          SFP.lastTok={no:b&&b.no,ok};if(!ok&&typeof toast==="function")setTimeout(()=>toast("🎟️ टोकन नहीं छपा — प्रिंटर देखकर दोबारा 🖨️ दबाएँ"),600)}
+          SFP.lastTok={no:b&&b.no,ok};if(!ok){if(typeof toast==="function")setTimeout(()=>toast("🎟️ टोकन नहीं छपा — प्रिंटर देखकर दोबारा 🖨️ दबाएँ"),600);try{window.SEW&&SEW.report&&SEW.report("टोकन नहीं छपा: "+(SFP.lastTokErr||""),{bill:b&&b.no})}catch(x){}}}
         return SE.isNative?"bt":"serial"}}   /* छपाई की गलती (प्रिंटर नहीं जुड़ा) ऊपर जाती है — दोबारा नहीं छापते */
     return orig.call(this,b,o)};f._sfp=1;SE._printReceipt=f;return true}
 

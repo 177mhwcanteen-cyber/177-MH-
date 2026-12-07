@@ -221,6 +221,11 @@ async def main():
         h = await pg.evaluate("(()=>{" + HALF + ";return SFF.codesCanvas().height})()"); assert h > 400, h
         print("✓ प्रिंटर-शीट + बारकोड")
         assert not errs, errs
+        # 🎟️ 07-12: नाश्ता/फास्ट श्रेणी का कोई भी सामान (मेन्यू में न हो तब भी) = टोकन; kot:false = नहीं; किराना = नहीं
+        kz = await pg.evaluate("""()=>{const A=S.items.filter(i=>!i.virtual);const f=A.find(i=>mcat(i)!=='fast'&&mcat(i)!=='mela'&&!SFF.isKot({id:i.id}));
+          const x={id:'ff-new-test',name:'MARWARI KACHORI',cat:'fast',unit:'pc',sale:25,active:true};S.items.push(x);
+          const r=[SFF.isKot({id:x.id}),(x.kot=false,SFF.isKot({id:x.id})),SFF.isKot({id:f.id}),billSeg({id:x.id})];S.items.pop();return r}""")
+        print("kot rule", kz); assert kz[0] is True and kz[1] is False and kz[2] is False and kz[3] == "ff", kz
         print("✅ फास्ट फूड + बिल नंबर टेस्ट पास")
 
 

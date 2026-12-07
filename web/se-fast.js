@@ -30,7 +30,11 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 const it=id=>typeof item==="function"?item(id):null;
 const price=i=>i?(typeof priceOf==="function"?priceOf(i):+i.sale||0):0;
 const rsf=n=>"₹"+(Math.round((+n||0)*100)/100).toLocaleString("en-IN");
-SFF.isKot=l=>!!l&&(IDS.has(l.id)||SFF.menuSet().has(l.id)||!!(it(l.id)||{}).kot);
+/* 🎟️ 07-12 (विक्रम जी: "कोई भी एक फास्ट फूड आइटम हो तो नीचे टोकन कटे"): पहले टोकन सिर्फ़ मेन्यू-सूची वाले सामान पर था, पर बिल में
+   "FAST FOOD" हिस्सा श्रेणी (नाश्ता/फास्ट/मेला) से बनता था → बाद में जोड़ा FF सामान अकेला हो तो टोकन नहीं। अब वही नियम: मेन्यू या श्रेणी fast/mela
+   (या items.kot) = टोकन; किसी सामान पर टोकन न चाहिए तो items.kot=false */
+SFF.isKot=l=>{if(!l)return false;const i=it(l.id)||{};if(i.kot===false)return false;if(IDS.has(l.id)||SFF.menuSet().has(l.id)||i.kot)return true;
+  if(l.sx||String(l.id||"").startsWith("sx-"))return false;const c=typeof mcat==="function"&&i.id?mcat(i):i.cat;return c==="fast"||c==="mela"};
 SFF.isHalf=l=>!!l&&HALF.has(l.id||l);
 SFF.plateTag=l=>{if(!l)return "";if(HALF.has(l.id))return "HALF PLATE";const i=it(l.id);const f=SFF.LIST.find(x=>x.id===l.id);if(f&&!f.extra&&(!i||i.unit==="pl"))return "FULL PLATE";return ""};
 /* बिलिंग-ग्रिड से छिपाना: बंद फास्ट फूड हमेशा; हाफ प्लेट सिर्फ़ बिना खोज */
