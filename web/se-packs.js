@@ -122,8 +122,17 @@ SPK.unfresh=async function(){const id=String((window.SE_CONFIG||{}).unfresh||"")
   L.forEach(i=>{i.active=true;i.hiddenBy=""});
   await S.db.doc("settings/main").set({unfresh:{id,n,ts:Date.now(),by:typeof biller==="function"?biller():""}},{merge:true});S.settings={...(S.settings||{}),unfresh:{id,n}};
   if(n){say("♻️ किराना का पुराना "+n+" सामान फिर से दिखने लगा");try{if(typeof renderBill==="function")renderBill()}catch(e){}}return n};
+/* ↩️ फिर छिपाओ (07-12-2026 रात, विक्रम जी: "वह गलती से लिखा था — पहले वाला कर दो"): config.js में rehide:"fresh-…" हो तो
+   मालिक के फोन पर एक बार — SPK.unfresh ने जो सामान वापस खोला था (unhidTs वाला) वह फिर छिपे (active:false, hiddenBy उसी नई शुरुआत का; मिटता नहीं)। settings/main.rehide = {id,n,ts}। */
+SPK.rehide=async function(){const id=String((window.SE_CONFIG||{}).rehide||"");if(!id||!own()||S.demo||!S.db)return 0;
+  const st=(S.settings||{}).rehide;if(st&&st.id===id)return 0;if(!(S.items||[]).length)return 0;
+  const L=(S.items||[]).filter(i=>!i.virtual&&i.active!==false&&+i.unhidTs>0);let n=0;
+  for(let k=0;k<L.length;k+=25){await Promise.all(L.slice(k,k+25).map(i=>S.db.collection("items").doc(i.id).set({active:false,hiddenBy:id,hidTs:Date.now()},{merge:true})));n+=Math.min(25,L.length-k)}
+  L.forEach(i=>{i.active=false;i.hiddenBy=id});
+  await S.db.doc("settings/main").set({rehide:{id,n,ts:Date.now(),by:typeof biller==="function"?biller():""}},{merge:true});S.settings={...(S.settings||{}),rehide:{id,n}};
+  if(n){say("🆕 पुराना "+n+" सामान फिर छिपा (मिटा नहीं) — अब सिर्फ़ नया सामान");try{if(typeof renderBill==="function")renderBill()}catch(e){}}return n};
 SPK.apply=async function(force){
-  if(!own()||SPK._busy)return null;SPK._busy=1;try{await SPK.cleanTest()}catch(e){}try{await SPK.fresh()}catch(e){}try{await SPK.unfresh()}catch(e){}const out={packs:0,add:0,fill:0,same:0,cnt:0,co:0,lbl:0,bad:0,inq:0,upd:0};
+  if(!own()||SPK._busy)return null;SPK._busy=1;try{await SPK.cleanTest()}catch(e){}try{await SPK.fresh()}catch(e){}try{await SPK.unfresh()}catch(e){}try{await SPK.rehide()}catch(e){}const out={packs:0,add:0,fill:0,same:0,cnt:0,co:0,lbl:0,bad:0,inq:0,upd:0};
   try{
     const r=await fetch(SPK.url("data/items/index.json")+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)return null;
     const idx=await r.json();if(idx&&!SE.orgOk(idx.org)){say(SE.orgErr(idx.org));return null}const list=(idx&&idx.packs)||[];if(!list.length){out.stock=await SPK.autoStock();return out}
