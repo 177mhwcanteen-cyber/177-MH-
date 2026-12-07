@@ -16,7 +16,7 @@ window.SNT=(function(){
   /* आज का stockLog (सिर्फ़ मालिक — साथी के लिए नियम नहीं, ज़रूरत भी नहीं) */
   SNT.load=async function(force){const d=T();if(!own()||S.demo||!S.db)return SNT.log;
     if(!force&&SNT.logD===d&&Date.now()-SNT.logTs<60000)return SNT.log;
-    try{const q=await S.db.collection("stockLog").where("date","==",d).get();SNT.log=q.docs.map(x=>x.data());SNT.logD=d;SNT.logTs=Date.now()}catch(e){}
+    try{const q=await S.db.collection("stockLog").where("date","==",d).get();SNT.log=q.docs.map(x=>x.data());SNT.logD=d;SNT.logTs=Date.now()}catch(e){SNT._failTs=Date.now()}
     return SNT.log};
   const pid=(id,q)=>typeof packMap==="function"?packMap(id,q):[id,q];
   const tracked=id=>{const it=typeof item==="function"?item(id):null;return !!(it&&(it.track||(it.packOf&&typeof item==="function"&&(item(it.packOf)||{}).track)))};
@@ -70,7 +70,7 @@ window.SNT=(function(){
     SRP.nightText=function(){return t0()+SNT.text()};
     SRP.nightA4=function(){return a0()+SNT.a4()};
     SRP.nightHTML=function(){const h=h0();return h.replace(/(<div class="srp-btns">)/,SNT.cardHTML()+"$1")};
-    SRP.nightAuto=function(force){if(own()&&!S.demo&&SNT.logD!==T()){SNT.load(true).then(()=>{try{au(force)}catch(e){}});return false}return au(force)}};
+    SRP.nightAuto=function(force){/* 07-12: पढ़ाई फेल हो (कोटा) तो हर मिनट नहीं, 10 मिनट बाद */if(own()&&!S.demo&&SNT.logD!==T()){if(!force&&Date.now()-(SNT._failTs||0)<10*60e3)return false;SNT.load(true).then(()=>{try{au(force)}catch(e){}});return false}return au(force)}};
   hook();setTimeout(hook,500);
   /* 👤 साथी: रात 10 बजे सिर्फ़ अपनी बिक्री (एक बार) */
   SNT.staffAuto=function(){try{if(typeof S==="undefined"||own()||!S.uid||S.demo)return;const d=T(),H=window.SRP&&SRP.NIGHT_H!=null?SRP.NIGHT_H:22;

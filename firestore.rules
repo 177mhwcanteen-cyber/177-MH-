@@ -33,13 +33,15 @@ service cloud.firestore {
       allow read: if active();
       allow create: if isOwner() || (active() && request.resource.data.pending == true && request.resource.data.addedBy == request.auth.uid);
       // कर्मचारी किसी भी सामान का बिक्री भाव बदल सकते हैं — किसने, कब, पुराना भाव सब दर्ज, मालिक की रिपोर्ट में
-      allow update: if isOwner() || (active() && onlyKeys(['sale', 'rateTs', 'rateBy', 'rateByName', 'ratePrev']) && request.resource.data.rateBy == request.auth.uid)
+      allow update: if isOwner() || (active() && onlyKeys(['sale', 'rateTs', 'rateBy', 'rateByName', 'ratePrev', 'uts']) && request.resource.data.rateBy == request.auth.uid)
         // 177 MH: रैक-वार गिनती में कर्मचारी सिर्फ़ रैक लिख सकते हैं
-        || (active() && onlyKeys(['rack']))
+        || (active() && onlyKeys(['rack', 'uts']))
         // 🛠️ 02-12 सुधार: साथी MRP/खरीद भाव/हिंदी नाम/रैक/फोटो ठीक कर सकें — हर बदलाव पर अपना नाम (fixBy = खुद), मालिक की रिपोर्ट में
-        || (active() && onlyKeys(['mrp', 'cost', 'hi', 'rack', 'photo', 'photoBad', 'photoOk', 'photoSrc', 'fixTs', 'fixBy', 'fixByName']) && request.resource.data.fixBy == request.auth.uid);
+        || (active() && onlyKeys(['mrp', 'cost', 'hi', 'rack', 'photo', 'photoBad', 'photoOk', 'photoSrc', 'fixTs', 'fixBy', 'fixByName', 'uts']) && request.resource.data.fixBy == request.auth.uid);
       allow delete: if isOwner();
     }
+    // 🔥 07-12 कोटा-बचाव: uts = हर लिखाई का समय (सिर्फ़ बदला सामान पढ़ने को); rulesv = ऐप देखता है कि नए नियम चढ़े या नहीं
+    match /rulesv/{v}    { allow read: if signedIn(); allow write: if false; }
     match /settings/{id} { allow read: if active(); allow write: if isOwner(); }
     // 🛠️ 02-12: साथी भी फोटो लगा/बदल सकें (≤20 KB, ऐप छोटा करता है); मिटाना सिर्फ़ मालिक
     match /photos/{id}   { allow read: if active(); allow create, update: if active() && request.resource.data.d is string && request.resource.data.d.size() < 60000; allow delete: if isOwner(); }
@@ -60,12 +62,12 @@ service cloud.firestore {
 
     match /ledger/{id} {
       allow read, create: if active();
-      allow update: if isOwner() || (active() && noChange());
+      allow update: if isOwner() || (active() && (noChange() || onlyKeys(['uts'])));
       allow delete: if isOwner();
     }
     match /parties/{id} {
       allow read, create: if active();
-      allow update: if isOwner() || (active() && onlyKeys(['lastCart', 'lastTs', 'phone', 'remindTs']));
+      allow update: if isOwner() || (active() && onlyKeys(['lastCart', 'lastTs', 'phone', 'remindTs', 'uts']));
       allow delete: if false;
     }
     match /customers/{id} { allow read, create, update: if active(); allow delete: if false; }

@@ -10,18 +10,22 @@ function snapDoc(p,id){const c=D[p]||{};const ex=id in c;return {exists:ex,id,re
 /* असली Firestore की तरह: set(…,{merge:true}) में अंदर के map भी मिलते हैं (22-11: पहले पूरा map बदल जाता था → खेप-टेस्ट में "done" खो जाता था) */
 function deepM(old,d){const o=applyInc(old,{});for(const [k,v] of Object.entries(d)){if(v&&typeof v==="object"&&!Array.isArray(v)&&v.__inc==null&&!v.__union&&o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k]))o[k]=deepM(o[k],v);else Object.assign(o,applyInc(o,{[k]:v}))}return o}
 function applyInc(old,d){const o={...(old||{})};for(const [k,v] of Object.entries(d)){if(v&&v.__inc!=null)o[k]=(+o[k]||0)+v.__inc;else if(v&&v.__union)o[k]=(o[k]||[]).concat(v.__union);else o[k]=v}return o}
-function docRef(full){const p=full.split("/");const id=p.pop();const cp=p.join("/");return {id,
- get:async()=>snapDoc(cp,id),
- set:async(d,opt)=>{const c=coll(cp);c[id]=clone(opt&&opt.merge?deepM(c[id],d):applyInc({},d));notify(cp)},
- update:async d=>{if(!(id in coll(cp)))throw {code:"not-found"};coll(cp)[id]=clone(applyInc(coll(cp)[id],d));notify(cp)},
- delete:async()=>{delete coll(cp)[id];notify(cp)},
- onSnapshot:(fn)=>{const s=()=>fn(snapDoc(cp,id));s.p=cp;subs.push(s);setTimeout(s,5);return ()=>{}}}}
+/* 07-12: असली SDK की तरह prototype (DocumentReference/WriteBatch/Transaction/CollectionReference) — ऐप की लिखाई-परतें (capGuard, SDL uts) टेस्ट में भी चलें */
+const DRP={get:async function(){return snapDoc(this._cp,this.id)},
+ set:async function(d,opt){const c=coll(this._cp);c[this.id]=clone(opt&&opt.merge?deepM(c[this.id],d):applyInc({},d));notify(this._cp)},
+ update:async function(d){const id=this.id,cp=this._cp;if(!(id in coll(cp)))throw {code:"not-found"};coll(cp)[id]=clone(applyInc(coll(cp)[id],d));notify(cp)},
+ delete:async function(){delete coll(this._cp)[this.id];notify(this._cp)},
+ onSnapshot:function(fn){const cp=this._cp,id=this.id;const s=()=>fn(snapDoc(cp,id));s.p=cp;subs.push(s);setTimeout(s,5);return ()=>{}}};
+function docRef(full){const p=full.split("/");const id=p.pop();const cp=p.join("/");const r=Object.create(DRP);r.id=id;r._cp=cp;r.path=full;return r}
 const OPS={"==":(a,b)=>a===b,">=":(a,b)=>a>=b,"<=":(a,b)=>a<=b,">":(a,b)=>a>b,"<":(a,b)=>a<b};
-function q(path,filt){const ok=id=>!filt||OPS[filt[1]]((D[path][id]||{})[filt[0]],filt[2]);const o={where:(f,op,v)=>q(path,[f,op,v]),orderBy:()=>o,limit:()=>o,doc:id=>docRef(path+"/"+id),add:async d=>{const id="a"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);await docRef(path+"/"+id).set(d);return docRef(path+"/"+id)},
- get:async()=>({docs:Object.keys(D[path]||{}).filter(ok).map(id=>snapDoc(path,id))}),
- onSnapshot:(fn)=>{const s=()=>fn({docs:Object.keys(D[path]||{}).filter(ok).map(id=>snapDoc(path,id))});s.p=path;subs.push(s);setTimeout(s,5);return ()=>{}}};return o}
-const db={collection:q,doc:docRef,settings(){},enablePersistence:async()=>{},runTransaction:async fn=>{/* 07-12: लिखाई पूरी होने तक रुको (असली transaction की तरह एक चक्कर) — धीमे-नेट टेस्ट इसी पर टिका */const P=[];const r=await fn({get:x=>x.get(),set:(x,d,o)=>{P.push(x.set(d,o))},update:(x,d)=>{P.push(x.update(d))}});await Promise.all(P);return r},
- batch(){const ops=[];const b={set:(r,d,o)=>{ops.push(()=>r.set(d,o));return b},update:(r,d)=>{ops.push(()=>r.update(d));return b},delete:r=>{ops.push(()=>r.delete());return b},commit:async()=>{for(const f of ops)await f()}};return b}};
+const CRP={add:async function(d){const id="a"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);await docRef(this.path+"/"+id).set(d);return docRef(this.path+"/"+id)}};
+function q(path,filt){const ok=id=>!filt||OPS[filt[1]]((D[path][id]||{})[filt[0]],filt[2]);const o=Object.create(CRP);o.path=path;o.id=path.split("/").pop();Object.assign(o,{where:(f,op,v)=>q(path,[f,op,v]),orderBy:()=>o,limit:()=>o,doc:id=>docRef(path+"/"+id),
+ get:async opt=>{if(opt&&opt.source==="cache"&&window.__MOCK_NOCACHE__)return {docs:[]};if(window.__MOCK_READS)window.__MOCK_READS.push([path,opt&&opt.source||"",Object.keys(D[path]||{}).filter(ok).length]);return {docs:Object.keys(D[path]||{}).filter(ok).map(id=>snapDoc(path,id))}},
+ onSnapshot:(fn)=>{const s=()=>{const ids=Object.keys(D[path]||{}).filter(ok);if(window.__MOCK_READS)window.__MOCK_READS.push([path,filt?filt.join(""):"",ids.length]);fn({docs:ids.map(id=>snapDoc(path,id))})};s.p=path;subs.push(s);setTimeout(s,5);return ()=>{}}});return o}
+const WBP={set:function(r,d,o){this._ops.push(()=>r.set(d,o));return this},update:function(r,d){this._ops.push(()=>r.update(d));return this},delete:function(r){this._ops.push(()=>r.delete());return this},commit:async function(){for(const f of this._ops)await f()}};
+const TRP={get:function(x){return x.get()},set:function(x,d,o){this._P.push(x.set(d,o));return this},update:function(x,d){this._P.push(x.update(d));return this},delete:function(x){this._P.push(x.delete());return this}};
+const db={collection:q,doc:docRef,settings(){},enablePersistence:async()=>{},runTransaction:async fn=>{/* 07-12: लिखाई पूरी होने तक रुको (असली transaction की तरह एक चक्कर) — धीमे-नेट टेस्ट इसी पर टिका */const t=Object.create(TRP);t._P=[];const r=await fn(t);await Promise.all(t._P);return r},
+ batch(){const b=Object.create(WBP);b._ops=[];return b}};
 const U=window.__USERS__||{};window.__USERS__=U;
 function mkAuth(){const ls=[];const a={currentUser:null,
  onAuthStateChanged(cb){ls.push(cb);setTimeout(()=>cb(a.currentUser),5);return ()=>{const i=ls.indexOf(cb);if(i>-1)ls.splice(i,1)}},
@@ -31,5 +35,5 @@ function mkAuth(){const ls=[];const a={currentUser:null,
  async signOut(){a.currentUser=null;a._fire()},async sendPasswordResetEmail(){}};return a}
 const main=mkAuth();
 const fb={apps:[],initializeApp(cfg,name){const app={name:name||"[DEFAULT]",auth:name?(()=>{const x=mkAuth();return ()=>x})():()=>main};fb.apps.push(app);return app},
- firestore:Object.assign(()=>db,{FieldValue:{increment:n=>({__inc:n}),arrayUnion:(...a)=>({__union:a})}}),auth:()=>main};
+ firestore:Object.assign(()=>db,{FieldValue:{increment:n=>({__inc:n}),arrayUnion:(...a)=>({__union:a})},DocumentReference:{prototype:DRP},WriteBatch:{prototype:WBP},Transaction:{prototype:TRP},CollectionReference:{prototype:CRP}}),auth:()=>main};
 window.firebase=fb;window.SENative={isNative:false};})();
