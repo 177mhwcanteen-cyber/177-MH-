@@ -175,7 +175,7 @@ async def main():
         await pg.click('[data-tab="mkt"]'); await pg.wait_for_selector("[data-mknew]"); await pg.screenshot(path=f"{SHOTS}/7z-market-home-empty.png")
         await pg.click("[data-mknew]"); await pg.wait_for_timeout(150)
         await pg.evaluate("handleScan('8906079510407')"); await pg.wait_for_timeout(250)
-        assert await pg.evaluate("JSON.parse(localStorage.getItem('mh_mkt_draft')).lines[0].name") == "20-20 Pista 250g"
+        assert (await pg.evaluate("JSON.parse(localStorage.getItem('mh_mkt_draft')).lines[0].name")).upper() == "20-20 PISTA 250G"  # 07-12: capGuard अब टेस्ट में भी (mock prototype) — नाम CAPITAL (पत्थर नियम 6)
         await pg.evaluate("handleScan('8906079510407')"); await pg.wait_for_timeout(100)
         assert await pg.evaluate("JSON.parse(localStorage.getItem('mh_mkt_draft')).lines[0].qty") == 2
         ln = '.mk-ln >> nth=0'

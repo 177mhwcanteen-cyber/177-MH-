@@ -32,7 +32,8 @@ function initFB(){
   if(app)return;
   app=firebase.initializeApp(CFG.firebase);
   db=firebase.firestore();
-  try{db.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
+  /* 🔥 07-12 कोटा-बचाव: फोन की याद 40 MB से 200 MB — पुराना सामान याद से न मिटे (वरना फिर पूरा पढ़ना पड़ता, se-delta.js) */
+  try{db.settings({ignoreUndefinedProperties:true,merge:true,cacheSizeBytes:200*1048576})}catch(e){try{db.settings({ignoreUndefinedProperties:true,merge:true})}catch(x){}}
   // फोन में पक्की कॉपी: इंटरनेट न हो तब भी पुराना डेटा दिखे और नए बिल जुड़ते रहें
   db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
   auth=firebase.auth();

@@ -14,6 +14,15 @@
   छोटे कारण (बाद में देखो): bills के listener (हर फोन हर बिल), रिपोर्ट SRR.fetch (8-8 दिन, लंबी तारीख),
   se-night.js SNT.load (stockLog where date==आज, दिन में एक बार — फेल हो तो हर मिनट दोबारा कोशिश; इसे भी रोकना)।
 
+✅ 07-12 दोपहर बन गया (इसी चैट ने): web/se-delta.js = window.SDL — नीचे का "तरीका" लगभग वैसा ही, फ़र्क:
+   • अपनी IndexedDB नहीं — Firestore का अपना कैश (enablePersistence) `get({source:"cache"})`, cacheSizeBytes 200 MB।
+   • uts = Date.now()+घड़ी-सुधार (SDL.clock: days/<d>/meta/clk_<uid> serverTimestamp, दिन में 1 बार) — serverTimestamp नहीं, ताकि बिना नेट भी अपना बदलाव तुरंत दिखे।
+   • 15 मिनट की छूट, 3 दिन में एक बार पूरा, याद <90% = पूरा।
+   • चालू: मालिक का फोन SDL.tryOn (हर 30 मिनट) — rulesv/uts1 पढ़ा जाए (नए नियम) + presence में पिछले 3 दिन के हर साथी-फोन पर dv:1 + पुराने docs में uts (रोज़ ≤6000) → settings/main.sdl.on। बंद करना: settings/main.sdl.off=true।
+   • मिटाना (सिर्फ़ मालिक): settings/sdlDel (10 दिन)।  • se-night: फेल पर 10 मिनट रुकना।
+   • tests/mock-firebase.js अब prototype वाला (DocumentReference/WriteBatch/Transaction/CollectionReference) — capGuard भी टेस्ट में चलता है।
+   आगे (बाकी): bills के listener, रिपोर्ट SRR.fetch की पढ़ाई; ☰ → 🔥 में "आज पढ़ा" देखकर तय करना।
+
 लक्ष्य: ऐप खुले तो सामान फोन की याद से तुरंत, Firebase से सिर्फ़ बदला हुआ सामान आए। पढ़ाई ≥60% कम।
 ⛔ बिलिंग की गति/सहीपन कभी न बिगड़े। ⛔ पुराना डेटा न मिटे (पत्थर नियम 1)। ⛔ कोई सामान छूटे नहीं।
 
