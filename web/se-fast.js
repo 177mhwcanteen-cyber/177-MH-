@@ -215,7 +215,8 @@ const st=document.createElement("style");st.textContent=`
 .ff-sec{scroll-margin-top:52px;margin-top:12px}.ff-sec h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:linear-gradient(135deg,#c2410c,#9a3412);color:#fff;font-size:17px}
 .ff-sec h4 small{margin-left:auto;font-size:12px;font-weight:600;opacity:.9}
 .ff-ph{position:relative;display:block;width:100%;height:96px;background:#fff7ed;overflow:hidden}.ff-ph img{position:absolute;inset:0;z-index:1}
-html .ff-sh .ff-kt{position:absolute;right:4px;bottom:4px;z-index:2;font-style:normal;font-size:12px;line-height:1;background:#fff;border:1px solid #fcd34d;border-radius:99px;padding:2px 4px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+html .ff-sh .ff-kt{position:absolute;right:4px;top:4px;bottom:auto;z-index:2;font-style:normal;font-size:12px;line-height:1;background:#fff;border:1px solid #fcd34d;border-radius:99px;padding:2px 4px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+html .ff-sh .ff-n~.ff-kt{top:32px}html .ff-sh .ff-kt{font-size:11px;padding:2px 3px;opacity:.95}
 html .ff-sh .ff-kt2{font-style:normal;font-size:11px}
 .ff-nv.kt{background:#fef3c7;color:#92400e;border-color:#fcd34d}
 .kt-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px}.kt-h b{font-size:16px}.kt-n{margin:2px 2px 6px}
