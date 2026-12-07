@@ -252,7 +252,7 @@ SRP.night=function(){const d=T(),bills=(S.billsDate===d?S.dayBills:[])||[],a=SRP
   return {d,a,cc,rates,low,kh:n(cc.khAll),net:a.pf!=null?R2(a.pf-n(cc.khAll)):null}};
 SRP.nightText=function(){const x=SRP.night();return `*177 वेट कैंटीन · रात का सार · ${fd(x.d)}*\n━━━━━━━━━━━━\n🧾 बिक्री: ${RS(x.a.total)} (${x.a.n} बिल, औसत ${RS(x.a.avg)})\n💵 नकद ${RS(x.a.cash)} · UPI ${RS(x.a.upi)} · उधार ${RS(x.a.ud)}\n`+
   (x.a.pf!=null?`💰 मुनाफ़ा (अनुमान): ${RS(x.a.pf)} · खर्चा ${RS(x.kh)} · बचा ${RS(x.net)}\n`:"")+`🪙 गल्ला: ${x.cc.diff==null?"गिना नहीं":Math.abs(x.cc.diff)<=5?"पूरा मिला ✅":"फ़र्क "+RS(x.cc.diff)}\n✏️ भाव बदले: ${x.rates.length}${x.rates.filter(r=>r.bad).length?" (⚠ "+x.rates.filter(r=>r.bad).length+" गड़बड़)":""}\n`+
-  `🚫 रद्द बिल: ${x.a.canc}\n📦 कम स्टॉक: ${x.low.length?x.low.map(i=>i.short||i.name).slice(0,8).join(", "):"कोई नहीं"}`+(SRP.prepLines().length?"\n━━━━━━━━━━━━\n*🔮 कल की तैयारी*\n"+SRP.prepLines().join("\n"):"")};
+  `🚫 रद्द बिल: ${x.a.canc}\n📦 कम स्टॉक: ${x.low.length?x.low.map(i=>window.SE&&SE.capNm?SE.capNm(i.short||i.name):(i.short||i.name)).slice(0,8).join(", "):"कोई नहीं"}`+(SRP.prepLines().length?"\n━━━━━━━━━━━━\n*🔮 कल की तैयारी*\n"+SRP.prepLines().join("\n"):"")};
 SRP.nightA4=function(){return `<div style="font:12pt sans-serif;white-space:pre-wrap;line-height:1.55">${E(SRP.nightText()).replace(/\*/g,"")}</div>`};
 SRP.nightHTML=function(){const x=SRP.night();return SRP.card({id:"night",ic:"🌙",title:"रात का एक पन्ना · "+fd(x.d),mean:"दिन खत्म होते ही (रात 10 बजे) यही एक पन्ना देखें या WhatsApp/A4 पर भेजें — बिक्री, मुनाफ़ा, गल्ला, भाव बदले, कम स्टॉक + 🔮 कल का मौसम और आने वाले त्योहार की तैयारी।",
   kpis:[{l:"बिक्री",v:x.a.total,sub:x.a.n+" बिल"},...(x.a.pf!=null?[{l:"मुनाफ़ा − खर्चा",v:x.net,tone:x.net>=0?"g":"r"}]:[]),{l:"गल्ला फ़र्क",v:x.cc.diff==null?0:x.cc.diff,sub:x.cc.diff==null?"गिना नहीं":"",tone:x.cc.diff&&Math.abs(x.cc.diff)>5?"r":""},{l:"भाव बदले",v:x.rates.length,fmt:"n",tone:x.rates.some(r=>r.bad)?"r":""}],
@@ -327,7 +327,7 @@ SRP.nightAuto=function(force){try{if(typeof S==="undefined"||!S.isOwner||S.demo&
   const x=SRP.night(),txt=`बिक्री ${RS(x.a.total)} (${x.a.n} बिल)`+(x.net!=null?` · बचा ${RS(x.net)}`:"")+` · गल्ला ${x.cc.diff==null?"गिना नहीं":Math.abs(x.cc.diff)<=5?"✓":RS(x.cc.diff)}`;
   try{if(window.Notification&&Notification.permission==="granted")new Notification("🌙 177 MH — आज का सार",{body:txt,tag:"night-"+d})}catch(e){}
   try{const P=window.Capacitor&&Capacitor.Plugins;if(P&&P.LocalNotifications&&P.LocalNotifications.schedule)P.LocalNotifications.schedule({notifications:[{id:2200,title:"🌙 177 MH — आज का सार",body:txt}]}).catch(()=>{})}catch(e){}
-  const sh=document.getElementById("sheet");if(sh&&!sh.querySelector(".sheet,.qpop")){sh.innerHTML=`<div class="scrim" data-close><div class="sheet srp-ns" role="dialog" aria-label="रात का सार"><div class="grab"></div>
+  const sh=document.getElementById("sheet");if(sh&&!sh.querySelector(".sheet,.qpop")){sh.innerHTML=`<div class="scrim" data-close><div class="sheet px srp-ns" role="dialog" aria-label="रात का सार"><div class="grab"></div>
     <div class="sh-head"><div><h3>🌙 आज का सार — ${fd(d)}</h3><span class="note">रात ${SRP.NIGHT_H} बजे अपने-आप · रिपोर्ट → 🌙 रात का एक पन्ना</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
     ${SRP.nightHTML()}</div></div>`}
   else{try{toast("🌙 "+txt+" — रिपोर्ट → रात का एक पन्ना")}catch(e){}}
