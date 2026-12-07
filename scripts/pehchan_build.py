@@ -9,7 +9,7 @@
 फोटो: 177 रिपो की web/p/<id>.jpg → web/data/pehchan/p/<id>.jpg (≤20 KB)।
 उपयोग (भैरव रिपो में): python3 scripts/pehchan_build.py <177 रिपो का रास्ता> [--no-net]
 """
-import json, os, sys, glob, hashlib, shutil, urllib.request, time
+import json, os, sys, glob, hashlib, shutil, urllib.request, urllib.error, time
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(R, "web", "data", "pehchan")
@@ -37,8 +37,14 @@ def fs_val(v):
 
 def fs_doc(path):
     u = f"https://firestore.googleapis.com/v1/projects/{PROJECT}/databases/(default)/documents/{path}?key={API}"
-    with urllib.request.urlopen(u, timeout=30) as r: d = json.load(r)
-    return {k: fs_val(v) for k, v in d.get("fields", {}).items()}
+    for k in range(4):
+        try:
+            with urllib.request.urlopen(u, timeout=30) as r: d = json.load(r)
+            return {k: fs_val(v) for k, v in d.get("fields", {}).items()}
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf8", "replace")[:300]
+            if e.code in (429, 503) and k < 3: print(f"   … {e.code}, {5 * (k + 1)} से. रुककर फिर ({body[:120]})"); time.sleep(5 * (k + 1)); continue
+            raise RuntimeError(f"HTTP {e.code}: {body}")
 
 def from_pub():
     if NONET: return {}
