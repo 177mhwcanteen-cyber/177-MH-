@@ -219,7 +219,7 @@ SRc.settingsHTML=function(){const c=SRc.cfg();setTimeout(SRc.drawPrev,0);
   <div class="sl-tg">${SHOW.map(([k,v])=>`<label class="sl-sw${c.show[k]?" on":""}"><input type="checkbox" data-rcshow="${k}" ${c.show[k]?"checked":""}><span>${v}</span></label>`).join("")}</div>
   <b class="sl-t">3️⃣ ऐसा दिखेगा <small class="note">(नमूना बिल)</small></b>
   <div class="rc-prev"><canvas id="rcPrev"></canvas></div></div>`};
-SRc.drawPrev=function(tmp){const cv=document.getElementById("rcPrev");if(!cv)return;const {b,o}=SRc.sample();const src=SRc.draw(b,o,384,tmp||SRc.cfg());
+SRc.drawPrev=function(tmp){const cv=document.getElementById("rcPrev");if(!cv)return;if(!tmp&&SE.whenVis&&SE.whenVis(cv,()=>SRc.drawPrev()))return;const {b,o}=SRc.sample();const src=SRc.draw(b,o,384,tmp||SRc.cfg());
   cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0)};
 function bindSettings(){const ps=document.getElementById("p-set");if(!ps)return;
   ps.addEventListener("click",e=>{let t;

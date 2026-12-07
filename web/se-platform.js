@@ -51,6 +51,12 @@ function capGuard(){try{const F=firebase.firestore,isI=r=>r&&typeof r.path==="st
   if(F.WriteBatch){wrap(F.WriteBatch.prototype,"set",1);wrap(F.WriteBatch.prototype,"update",1)}
   if(F.Transaction){wrap(F.Transaction.prototype,"set",1);wrap(F.Transaction.prototype,"update",1)}}catch(e){}}
 SE.inc=n=>firebase.firestore.FieldValue.increment(n);
+/* ⚡ 07-12 (पूरी-जाँच ⏳): सेटिंग मेन्यू में छिपे हिस्सों की झलक (लेबल/पर्ची canvas) पहले से न बने — सस्ते फोन पर सेटिंग खुलना धीमा था.
+   SE.whenVis(cv,fn): canvas छिपा है तो fn रुकी रहे (true लौटे); SE.lazyRun(): अब दिखने वाली की झलक बनाओ (se-menu apply के बाद) */
+SE._lz=new Map();
+SE.isHid=cv=>!cv||!cv.isConnected||!!cv.closest(".smn-h,[hidden]")||(cv.offsetParent===null&&getComputedStyle(cv).position!=="fixed");
+SE.whenVis=(cv,fn)=>{try{if(cv&&SE.isHid(cv)){SE._lz.set(cv,fn);return true}}catch(e){}return false};
+SE.lazyRun=()=>{for(const [cv,fn] of [...SE._lz]){if(!cv.isConnected){SE._lz.delete(cv);continue}if(!SE.isHid(cv)){SE._lz.delete(cv);try{fn()}catch(e){}}}};
 
 /* ---------- लॉगिन स्क्रीन ---------- */
 function lockEl(){return $("#lock")}

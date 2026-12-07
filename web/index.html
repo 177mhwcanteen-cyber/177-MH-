@@ -2816,7 +2816,7 @@ function prnOptsHTML(){if(!window.SRc||!SRc.slim)return "";const on=k=>k==="se_s
   <label class="chk"><input type="checkbox" data-prnopt="se_slim" ${on("se_slim")?"checked":""}> 2 इंच की छोटी पर्ची (नाम · सामान · कुल · बड़ा QR)</label>
   ${on("se_slim")?`<div class="slimprev"><canvas id="slimPrev" aria-label="छोटी पर्ची की झलक"></canvas></div>`:""}
   ${SE._prnErr?`<p class="note" style="margin:6px 0 0;color:#b91c1c">🖨️ पिछली पर्ची नहीं छपी: ${esc(SE._prnErr)}</p>`:""}`}
-function prnSlimPrev(){const cv=document.getElementById("slimPrev");if(!cv||!window.SRc||!SRc.sample)return;try{const {b,o}=SRc.sample();b.pay=null;b.settled=false;
+function prnSlimPrev(){const cv=document.getElementById("slimPrev");if(!cv||!window.SRc||!SRc.sample)return;if(SE.whenVis&&SE.whenVis(cv,prnSlimPrev))return;try{const {b,o}=SRc.sample();b.pay=null;b.settled=false;
   const src=SRc.slim(b,SRc.slimOpts(b,{...o,paid:false}),384);cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0)}catch(e){}}
 document.addEventListener("change",e=>{const t=e.target;if(t&&t.matches&&t.matches("[data-prnopt]")){try{localStorage.setItem(t.dataset.prnopt,t.checked?"1":"0")}catch(x){}toast(t.checked?"✓ चालू":"बंद");prnRefresh();
   const c=t.closest(".card2");if(c&&!document.getElementById("slimPrev")&&t.dataset.prnopt==="se_slim"&&t.checked){c.insertAdjacentHTML("beforeend",'<div class="slimprev"><canvas id="slimPrev"></canvas></div>');prnSlimPrev()}else if(t.dataset.prnopt==="se_slim"&&!t.checked){const p=document.querySelector(".slimprev");if(p)p.remove()}}});

@@ -544,7 +544,7 @@ SL.settingsHTML=function(){const c=SL.cfg(),sk=sizeKey(),smp=SL.sample();setTime
   <div class="lprev sl-big"><canvas id="slSetPrev"></canvas></div>
   <p class="note" style="margin:0">💡 तेज़ स्कैन के लिए: "बारकोड के अंक" चालू रखें, 50×25 या बड़ा लेबल, कालापन 8-12। बहुत सारी चीज़ें चालू करने पर लिखाई अपने-आप छोटी होती है — बारकोड की जगह कभी कम नहीं होती।</p>
   </div>`};
-SL.drawSetPrev=function(){const cv=$("#slSetPrev");if(!cv)return;
+SL.drawSetPrev=function(){const cv=$("#slSetPrev");if(!cv)return;if(SE.whenVis&&SE.whenVis(cv,SL.drawSetPrev))return;
   clearTimeout(SL._tt);SL._tt=setTimeout(()=>{const c=SL.cfg(),smp=SL.sample();document.querySelectorAll("#slDesign [data-slstyle] img").forEach(im=>{try{im.src=SL.draw(SL.dataOf(smp,{}),{...c,style:im.parentNode.dataset.slstyle}).toDataURL("image/png")}catch(e){}})},120);const src=SL.draw(SL.dataOf(SL.sample(),{}));cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0)};
 function bindSettings(){const ps=$("#p-set");if(!ps)return;
   ps.addEventListener("click",e=>{const b=e.target.closest("#slDesign [data-slstyle]");if(!b)return;SL.save({style:b.dataset.slstyle});

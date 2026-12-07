@@ -248,7 +248,7 @@ R.slimSettingsHTML=function(){if(typeof S==="undefined"||!S.isOwner)return "";co
   <b class="sl-t">2️⃣ टोकन पर क्या-क्या छपे</b>${tg(R.TOK_SHOW,sc.tk,"tkshow")}
   <b class="sl-t">3️⃣ असल में ऐसा छपेगा <small class="note">(बिल + नीचे टोकन, एक ही पर्ची)</small></b><div class="slimprev" style="max-height:none"><canvas id="slTkPrev" aria-label="बिल और टोकन की झलक"></canvas></div></div>
   <button type="button" class="big ghost" data-prnsheet>🖨️ प्रिंटर · 🧾 टेस्ट पर्ची</button></div>`};
-R.drawSlimPrevs=function(){const sc=R.slimCfg(),{b,o}=R.slimSample(true);const put=(cv,s)=>{if(cv&&s){cv.width=s.width;cv.height=s.height;cv.getContext("2d").drawImage(s,0,0)}};
+R.drawSlimPrevs=function(){const cvs=[...document.querySelectorAll("canvas[data-slp],canvas[data-stp],#slChPrev,#slTkPrev")];if(cvs.length&&window.SE&&SE.whenVis&&cvs.every(c=>SE.isHid(c))){SE.whenVis(cvs[0],R.drawSlimPrevs);return}const sc=R.slimCfg(),{b,o}=R.slimSample(true);const put=(cv,s)=>{if(cv&&s){cv.width=s.width;cv.height=s.height;cv.getContext("2d").drawImage(s,0,0)}};
   document.querySelectorAll("canvas[data-slp]").forEach(cv=>{try{put(cv,R.slim(b,R.slimOpts(b,o),384,{...sc,theme:cv.dataset.slp}))}catch(e){}});
   document.querySelectorAll("canvas[data-stp]").forEach(cv=>{try{put(cv,R.kot(b,o,384,cv.dataset.stp,sc.tk))}catch(e){}});
   try{const ch=R.chSample();put(document.getElementById("slChPrev"),R.slimCh(ch.b,ch.o,384,sc.ch))}catch(e){}

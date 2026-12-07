@@ -125,7 +125,7 @@ function menuHTML(){const q=norm(SV.q);const row=m=>{const b=badge(m);return `<b
   return `<div class="smn-top"><h2>⚙️ सेटिंग</h2><p>जो बदलना है उस पर टैप करें — सिर्फ़ वही खुलेगा</p></div>
     <label class="smn-search"><span aria-hidden="true">🔍</span><input id="smnQ" placeholder="सेटिंग खोजें (जैसे: प्रिंटर, PIN, बैकअप)" value="${H(SV.q)}" autocomplete="off" enterkeyhint="search" aria-label="सेटिंग खोजें"></label>
     <div id="smnBody">${body}</div>`}
-function apply(){const P=$("#p-set");if(!P||busy)return;if(flat()){P.classList.remove("smn-on");return}
+function apply(){const P=$("#p-set");if(!P||busy)return;if(flat()){P.classList.remove("smn-on");setTimeout(()=>{try{if(window.SE&&SE.lazyRun)SE.lazyRun()}catch(e){}},0);return}
   busy=true;try{
     SV.secs=classify(P);if(SV.cur&&!SV.secs.some(m=>m.key===SV.cur))SV.cur="";
     P.classList.add("smn-on");try{if(typeof camLayout==="function")camLayout()}catch(e){}
@@ -139,7 +139,8 @@ function apply(){const P=$("#p-set");if(!P||busy)return;if(flat()){P.classList.r
       else if(typing){const b=menu.querySelector("#smnBody");if(b){const t=document.createElement("div");t.innerHTML=menuHTML();b.innerHTML=t.querySelector("#smnBody").innerHTML}}
       else menu.innerHTML=menuHTML()}
     [...P.children].forEach(el=>{const k=el.dataset.smn;if(!k)return;el.classList.toggle("smn-h",k==="_nav"||k!==SV.cur)});
-  }finally{busy=false}}
+  }finally{busy=false}
+  setTimeout(()=>{try{if(window.SE&&SE.lazyRun)SE.lazyRun()}catch(e){}},0)}
 SMN.apply=apply;
 SMN.openSet=function(key){if(!own())return false;if(S.tab!=="set"){S.tab="set";showTab()}
   if(flat()){const e=document.getElementById(key)||$('#p-set [data-smn="'+key+'"]');if(e&&e.scrollIntoView)e.scrollIntoView({block:"start"});return true}
