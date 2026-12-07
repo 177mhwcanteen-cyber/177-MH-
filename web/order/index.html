@@ -155,7 +155,7 @@ const CATS=[["all","All","🛍️"],["mithai","Sweets","🍬"],["fast","Snacks",
 const EM={mithai:"🍬",fast:"🥟",kirana:"🛒",daily:"🧴",sabzi:"🥬",stationery:"✏️",gift:"🎁",kapde:"👕"};
 let R=null,CF={},L=[],LM=[],LX=[],LR=[],RJ=null,cat="all",qs="",Q=LS.get("mh_cart",{}),me=LS.get("mh_me",{});
 /* 🛍️ तीन दुकानें, एक पेज (11-11-2026): हर दुकान का अलग ऑर्डर/बिल — एक ही बार में ऑर्डर */
-const SC=((window.SE_CONFIG||{}).stores||{}).sabji||{};
+const SC=((window.SE_CONFIG||{}).stores||{}).sabji||{};if(!SC.pid)try{const ft=document.querySelector("footer");if(ft)ft.innerHTML=ft.innerHTML.replace(" · 🥬 Sabji Express","")/* ftNoSx भैरव 07-12 */}catch(e){}
 const STS={mh:{n:"177 Wet Canteen",ic:"🛒",t:"Grocery",d:"Grocery · Dry fruits · Cold drinks · Ice cream · Sweets",bg:"linear-gradient(135deg,#fde68a,#f59e0b)"},
   sabji:{n:"Sabji Express",ic:"🥬",t:"Vegetables",d:"Fresh vegetables & fruits · daily mandi rates",bg:"linear-gradient(135deg,#bbf7d0,#16a34a)"},
   rasoi:{n:"Marwar Rasoi",ic:"🍛",t:"Restaurant",d:"Veg & Non-veg · Tandoor · Biryani",bg:"linear-gradient(135deg,#fecaca,#dc2626)"}};
@@ -200,7 +200,7 @@ const TX={mh:[{s:"Grocery & Kitchen",h:"किराना और रसोई",
 const secs=st=>{const A=TX[st]||TX.mh;return st!=="rasoi"?A:VEG==="veg"?A.filter(x=>!x.nv):[...A.filter(x=>x.nv),...A.filter(x=>!x.nv)]};
 function ocat(i){if(i._oc)return i._oc;for(const S of TX[stOf(i)]||TX.mh)for(const c of S.c)if(c[3](i))return i._oc=c[0];return i._oc="more"}
 const cinfo=k=>{for(const st in TX)for(const S of TX[st])for(const c of S.c)if(c[0]===k)return [c,S];return [["more","More","🛍️"],{s:""}]};
-const stOn=k=>{const o=(CF.stores||{})[k];return k==="mh"?CF.on!==false:!(o&&o.on===false)};
+const stOn=k=>{if(k==="sabji"&&!SC.pid)return false;/* 🚫 भैरव: सब्ज़ी की दुकान नहीं (07-12) */const o=(CF.stores||{})[k];return k==="mh"?CF.on!==false:!(o&&o.on===false)};
 const stOf=i=>i.st||"mh";
 const vegDot=i=>stOf(i)==="rasoi"?`<i class="vd ${i.veg?"v":"nv"}" title="${i.veg?"Veg":"Non-veg"}"></i>`:"";
 /* 🍛 मारवाड़ रसोई का अपना ऐप (13-11-2026): रसोई के ऑर्डर सीधे उसके Firebase में — मैनेजर के फोन पर घंटी, 3 मिनट में न उठे तो मालिक को। हालत भी वहीं से।

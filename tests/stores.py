@@ -30,6 +30,8 @@ MH = {"items": [{"id": "a1", "n": "AMUL KOOL CAFE 200ML", "u": "pc", "s": 30, "c
 SX = {"items": [{"id": "tamatar", "n": "टमाटर", "e": "Tomato", "u": "kg", "s": 30, "c": "sabzi", "p": "img/tamatar.jpg"}, {"id": "palak", "n": "पालक", "e": "Spinach", "u": "kg", "s": 40, "c": "patta"}, {"id": "seb", "n": "सेब", "e": "Apple", "u": "kg", "s": 160, "c": "fal"}]}
 
 
+CFG_SX = lambda r: r.fulfill(body="window.SE_CONFIG={firebase:{projectId:'mh177-canteen',apiKey:'k'},stores:{rasoi:{pid:'marwar-rasoi-24d56',key:'r'},sabji:{pid:'sabji-express-9a8f0',key:'s',base:'https://177mhwcanteen-cyber.github.io/sabji-express-app/'}}};", content_type="application/javascript")
+
 async def main():
     posted = []; posted_urls = []; sxm = []
     async with async_playwright() as p:
@@ -202,6 +204,7 @@ async def main():
                 u = route.request.url
                 if "/projects/sabji-express-9a8f0/" in u and "/pub/rates" in u: return await route.fulfill(json={"fields": {k: fsv(v) for k, v in {**SX, "ts": int(_t.time() * 1000 - age)}.items()}})
                 return await fs(route)
+            await o.route("**/config.js", CFG_SX)  # 07-12: सब्ज़ी वाली config (भैरव की असली config में sabji नहीं)
             await o.route("https://firestore.googleapis.com/**", mk(age)); await o.route("https://177mhwcanteen-cyber.github.io/**", lambda r: r.fulfill(status=404, body=""))
             await o.add_init_script("if(!sessionStorage.getItem('y')){localStorage.clear();sessionStorage.setItem('y','1')}")
             await o.goto("http://127.0.0.1:8793/order/?s=sabji&u=9876543210"); await o.wait_for_timeout(2500)
@@ -216,6 +219,7 @@ async def main():
                 its = [dict(x, o=1) if x["id"] == "palak" else x for x in SX["items"]]
                 return await route.fulfill(json={"fields": {"items": fsv(its), "ts": fsv(int(_t.time() * 1000))}})
             return await fs(route)
+        await o.route("**/config.js", CFG_SX)
         await o.route("https://firestore.googleapis.com/**", fs_out); await o.route("https://177mhwcanteen-cyber.github.io/**", lambda r: r.fulfill(status=404, body=""))
         await o.add_init_script("if(!sessionStorage.getItem('z')){localStorage.clear();sessionStorage.setItem('z','1')}")
         await o.goto("http://127.0.0.1:8793/order/?s=sabji&u=9876543210"); await o.wait_for_timeout(2500)

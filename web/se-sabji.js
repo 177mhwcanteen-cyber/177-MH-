@@ -48,6 +48,7 @@ const st=document.createElement("style");st.textContent=`
 .sxbar.old{background:linear-gradient(90deg,#fef3c7,#fffbeb);border-color:#fcd34d;color:#78350f}.sxbar.old i{color:#92400e;font-weight:700}
 .sxbar button{border:0;background:#16a34a;color:#fff;border-radius:999px;padding:5px 11px;font-weight:800;font-size:13px}`;document.head.appendChild(st);
 /* शुरू: कैश से तुरंत, फिर नेट से; हर 15 मिनट */
-try{const c=LS.get("se_sx",null);if(c&&Array.isArray(c.items))apply(c.items,c.ts)}catch(e){}
+/* 🚫 config में sabji नहीं (भैरव, 07-12) = सब्ज़ी बिल्कुल नहीं — फोन की पुरानी याद भी साफ़ */
+if(!SC.pid||!SC.key){try{localStorage.removeItem("se_sx")}catch(e){}}else try{const c=LS.get("se_sx",null);if(c&&Array.isArray(c.items))apply(c.items,c.ts)}catch(e){}
 setTimeout(()=>SSX.load(true),4000);setInterval(()=>SSX.load(true),15*60e3);
 })();
