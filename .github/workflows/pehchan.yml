@@ -1,0 +1,37 @@
+# 🗂️ 177 MH की पहचान-सूची → भैरव (विक्रम जी 07-12-2026) — सिर्फ़ भैरव रिपो में चलती है (177 में कुछ नहीं करती)
+# रोज़ रात 2 बजे (भारत) + हाथ से (Actions → pehchan → Run): 177 रिपो + 177 का pub/pk_* पढ़कर web/data/pehchan/ बनाती है,
+# बदला हो तो commit + push, फिर build (Pages = फोन पर "ऐप अपडेट करें")। तरीका: scripts/pehchan_build.py
+name: pehchan
+on:
+  schedule:
+    - cron: "37 20 * * *"   # 02:07 भारत
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: pehchan
+  cancel-in-progress: false
+jobs:
+  build:
+    if: contains(github.repository, 'bhairav')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: 177 रिपो लाओ (सार्वजनिक)
+        run: git clone --depth 1 https://github.com/177mhwcanteen-cyber/177-MH-.git /tmp/m177
+      - name: पहचान-सूची बनाओ
+        run: python3 scripts/pehchan_build.py /tmp/m177
+      - name: संस्था-पहरा
+        run: node scripts/org-guard.mjs
+      - name: बदला हो तो push + build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add web/data/pehchan
+          if git diff --cached --quiet; then echo "कुछ नहीं बदला"; exit 0; fi
+          git config user.name "pehchan-bot"; git config user.email "pehchan-bot@users.noreply.github.com"
+          git commit -qm "🗂️ 177 की पहचान-सूची ताज़ा ($(python3 -c "import json;print(json.load(open('web/data/pehchan/index.json'))['n'])") सामान)"
+          git pull -q --rebase && git push -q
+          gh workflow run build.yml --ref main

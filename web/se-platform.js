@@ -217,7 +217,7 @@ SE.bundled=new Set(window.SE_PHOTOS||[]);
 SE.photos={};
 SE.photoSrc=function(it){if(!it)return "";if(it.sx)return it.sxImg||"";/* 🥬 सब्ज़ी एक्सप्रेस की फोटो (se-sabji.js) */if(SE.photos[it.id])return SE.photos[it.id];if(it.photo!=="none"&&SE.bundled.has(it.id))return "img/"+it.id+".jpg";
   /* 📦 GitHub खेप वाली असली फोटो — Pages से (CDN), OTA ज़िप में नहीं */
-  if(it.ph&&it.photo!=="none")return (SE.isNative&&CFG.updateUrl?CFG.updateUrl.replace(/\/?$/,"/"):"")+"p/"+encodeURIComponent(it.phid||it.id)+".jpg?v="+encodeURIComponent(it.ph)+SE.PFIX;/* 02-12: PFIX = सारी फोटो एक साथ साफ़ हुईं (scripts/photo_fix.py) तो पुराना कैश छूटे */return ""};
+  if(it.ph&&it.photo!=="none")return (SE.isNative&&CFG.updateUrl?CFG.updateUrl.replace(/\/?$/,"/"):"")+(it.phdir?it.phdir+"/":"p/")/* 07-12: 177 की पहचान-सूची वाली फोटो data/pehchan/p/ */+encodeURIComponent(it.phid||it.id)+".jpg?v="+encodeURIComponent(it.ph)+SE.PFIX;/* 02-12: PFIX = सारी फोटो एक साथ साफ़ हुईं (scripts/photo_fix.py) तो पुराना कैश छूटे */return ""};
 SE.watchPhotos=function(onChange){if(!db)return;db.collection("photos").onSnapshot(s=>{SE.photos={};s.docs.forEach(d=>{const x=d.data();if(x&&x.d)SE.photos[d.id]=x.d});onChange&&onChange()},()=>{})};
 SE.savePhoto=async function(id,blob,max,q){
   /* ऐप में फोटो छोटी (लगभग 8-12 KB) — ताकि ऐप हल्का रहे */

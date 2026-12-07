@@ -2003,6 +2003,7 @@ function trackedPairs(lines,sign){return lines.filter(l=>{const it=item(l.id);re
 async function handleScan(code){
   code=window.SE&&SE.normCode?SE.normCode(code):String(code||"").trim();if(!code)return;
   if(window.SA&&SA.scan(code))return;/* 🔢 बिल का बारकोड (BW-…) = वही बिल + वापसी */
+  if(window.SPN&&SPN.map)try{await SPN.scan(code)}catch(e){}/* 🗂️ 07-12: भैरव — बारकोड लिस्ट में नहीं पर 177 की पहचान-सूची में → सामान अपने-आप बने, फिर सामान्य स्कैन */
   if(window.SF&&SF.isDup&&!SF._force&&SF.isDup(code)&&SF.dupPick(code))return;/* ⚠️ एक कंपनी-बारकोड दो सामान पर → "कौन सा?" (22-11) */
   if(window.SRX&&SRX.scan(code))return;/* 📍 रैक बदलें शीट खुली: स्कैन = सामान / खाना */
   if(window.SRK&&SRK.scan(code))return;/* 📍 रैक लगाओ: स्कैन = यह सामान इस खाने का */
@@ -2982,6 +2983,7 @@ boot();
 <script src="se-rack.js"></script>
 <script src="se-rkx.js"></script>
 <script src="se-menu.js"></script>
+<script src="se-pehchan.js"></script>
 <script src="se-ring.js"></script>
 <script src="se-kharid.js"></script>
 <script src="se-packs.js"></script>

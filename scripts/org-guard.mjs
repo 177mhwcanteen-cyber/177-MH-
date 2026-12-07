@@ -27,6 +27,21 @@ export function orgGuard(R) {
     const j = JSON.parse(fs.readFileSync(path.join(D, f), "utf8"));
     if ((j.org || "mh177") !== org) bad.push(`data/items/${f} का org ${j.org || "(नहीं)"} ≠ ${org}`);
   }
+  // 🗂️ 07-12-2026 (विक्रम जी की पक्की मंज़ूरी): 177 की "पहचान-सूची" सिर्फ़ भैरव में, सिर्फ़ इन खेतों के साथ —
+  // स्टॉक/खरीद/सप्लायर/रैक/उधार/बिल/तम्बाकू-कोड (secret, cost, rack, qty…) आया तो build रुकेगा
+  const PD = path.join(W, "data", "pehchan");
+  if (fs.existsSync(PD)) {
+    if (org !== "bhairav") bad.push(`data/pehchan सिर्फ़ भैरव में हो सकती है (यहाँ ${org})`);
+    const ix = path.join(PD, "index.json");
+    if (fs.existsSync(ix)) {
+      const j = JSON.parse(fs.readFileSync(ix, "utf8"));
+      if (j._org !== "pehchan-mh177") bad.push(`data/pehchan/index.json का _org "${j._org}" (होना चाहिए pehchan-mh177)`);
+      const OK = new Set(["id", "b", "n", "sh", "hi", "br", "sz", "c", "sb", "u", "em", "m", "s", "pp", "pk", "pm", "ct", "p", "pv", "t"]);
+      const ex = new Set(); for (const it of j.items || []) for (const k of Object.keys(it)) if (!OK.has(k)) ex.add(k);
+      if (ex.size) bad.push(`पहचान-सूची में मना खेत: ${[...ex].join(", ")}`);
+    }
+    for (const f of fs.readdirSync(PD)) if (f !== "index.json" && f !== "p") bad.push(`data/pehchan में अनजानी फ़ाइल: ${f}`);
+  }
   // दूसरी संस्था का Firebase नाम web/ के किसी डेटा/कोड में न हो
   for (const [k, o] of Object.entries(ORGS)) if (k !== org) {
     for (const f of fs.readdirSync(W).filter(f => /\.(js|json|html)$/.test(f)))
