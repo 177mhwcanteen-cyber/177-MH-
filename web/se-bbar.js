@@ -32,7 +32,7 @@ SBB.bcustHTML=function(){const pc=window.SPC&&SPC.badCount?SPC.badCount():0,hide
     <button type="button" class="sbb-t${hide?" sbb-off":""}" data-sbbrack aria-label="रैक जाँच"${hide?' tabindex="-1" aria-hidden="true"':""}><span aria-hidden="true">📍</span><small>रैक जाँच</small></button>`};
 const _old=typeof renderBcust==="function"?renderBcust:null;
 if(_old){renderBcust=function(){const b=document.getElementById("bcust");if(!b||b.contains(document.activeElement)&&b.querySelector("input"))return;
-  b.className="bcust sbb";b.innerHTML=SBB.bcustHTML()}}
+  b.className="bcust sbb";const h=SBB.bcustHTML();if(b._h!==h||!b.innerHTML.length){b._h=h;b.innerHTML=h}}}
 SBB.barHTML=function(){return SBB.chipsHTML()};
 SBB.shade=function(){const bt=document.getElementById("bts");if(!bt)return;const w=document.getElementById("btabs");if(!w)return;
   w.classList.toggle("sbb-l",bt.scrollLeft>4);w.classList.toggle("sbb-r",bt.scrollLeft+bt.clientWidth<bt.scrollWidth-4)};
@@ -40,7 +40,7 @@ const _rbt=typeof renderBillTabs==="function"?renderBillTabs:null;
 if(_rbt){renderBillTabs=function(){const el=document.getElementById("btabs");if(!el)return _rbt();
   el.hidden=S.tab!=="bill";const sb=document.getElementById("sbar");if(sb)sb.hidden=S.tab!=="bill";if(el.hidden)return;
   el.classList.remove("few");el.classList.add("sbb-bar");el.classList.toggle("sbb-busy",SBB.busy());
-  renderBcust();const bt=document.getElementById("bts");bt.innerHTML=SBB.barHTML();
+  renderBcust();const bt=document.getElementById("bts");{const h=SBB.barHTML();if(bt._h!==h||!bt.innerHTML.length){bt._h=h;bt.innerHTML=h}}/* ⚡ 07-12: वही हो तो दोबारा नहीं */
   const dp=document.getElementById("dpBtn");if(dp&&dp.parentElement===el&&el.lastElementChild!==dp)el.appendChild(dp);
   if(S.bt.length>1&&!SBB._hinted){SBB._hinted=1;setTimeout(()=>{try{SBB.hint()}catch(e){}},400)}
   if(!bt._sbb){bt._sbb=1;bt.addEventListener("scroll",SBB.shade,{passive:true})}

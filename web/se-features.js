@@ -18,7 +18,7 @@ SF.onDb=function(db){
   SF.watchCancelReqs(db);
   db.collection("suppliers").onSnapshot(s=>{S.suppliers=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.lastTs||0)-(a.lastTs||0));if(S.tab==="kharid")SF.renderKharid()},()=>{});
   db.collection("supPay").onSnapshot(s=>{S.supPay=s.docs.map(d=>({id:d.id,...d.data()}))},()=>{});
-  db.collection("batches").where("date",">=",dayAdd(today(),-400)).onSnapshot(s=>{S.batches=s.docs.map(d=>({id:d.id,...d.data()}));if(S.tab==="bill")renderBill()},()=>{});
+  db.collection("batches").where("date",">=",dayAdd(today(),-400)).onSnapshot(s=>{S.batches=s.docs.map(d=>({id:d.id,...d.data()}));if(S.tab==="bill"&&typeof billSoon==="function")billSoon();else if(S.tab==="bill")renderBill()},()=>{});
   loadHist();
   setTimeout(SF.flushPhotos,6000);setInterval(SF.flushPhotos,60000);
   window.addEventListener("online",()=>setTimeout(SF.flushPhotos,2000));

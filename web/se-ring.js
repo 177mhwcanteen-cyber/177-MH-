@@ -143,7 +143,7 @@ setInterval(()=>{try{SRG.watch()}catch(e){}},60000);
 /* 👀 मालिक: किस साथी के फोन पर घंटी चालू है (गल्ला कार्ड में) */
 SRG._team=null;SRG._teamAt=0;
 SRG.teamHTML=function(){if(typeof S==="undefined"||!S.isOwner)return "";
-  if(!S.demo&&S.db&&Date.now()-SRG._teamAt>60000){SRG._teamAt=Date.now();S.db.doc("days/"+today()+"/meta/ring").get().then(x=>{SRG._team=x.exists?x.data():{};if(S.tab==="day"&&typeof renderDay==="function"&&!document.querySelector(".scrim"))renderDay()}).catch(()=>{})}
+  if(!S.demo&&S.db&&Date.now()-SRG._teamAt>60000){SRG._teamAt=Date.now();S.db.doc("days/"+today()+"/meta/ring").get().then(x=>{const _o=JSON.stringify(SRG._team);SRG._team=x.exists?x.data():{};if(_o!==JSON.stringify(SRG._team)&&S.tab==="day"&&typeof renderDay==="function"&&!document.querySelector(".scrim"))renderDay()}).catch(()=>{})}
   const T=Object.values(SRG._team||{}).filter(v=>v&&!v.own);if(!T.length)return `<p class="note" style="margin:6px 0 0">🔔 साथी के फोन की घंटी: आज अभी किसी फोन ने हाल नहीं भेजा (ऐप खुलते ही भेजेगा)</p>`;
   const why=v=>!v.on?"घंटी बंद":!v.run?"सेवा रुकी":!v.notif?"सूचना की इजाज़त नहीं":!v.g?"गल्ला-घंटी बंद":!v.bat?"बैटरी-बचत से छूट नहीं":"";
   return `<div class="note" style="margin:6px 0 0">🔔 साथी के फोन की घंटी: ${T.map(v=>{const w=why(v),old=Date.now()-(+v.ts||0)>40*60000;return `<b>${esc(v.n||"साथी")}</b> ${w&&w!=="बैटरी-बचत से छूट नहीं"?"❌ "+w:w?"⚠ "+w:"✅"}${old?" ("+(typeof ftime==="function"?ftime(v.ts):"")+" का हाल)":""}`}).join(" · ")}</div>`};

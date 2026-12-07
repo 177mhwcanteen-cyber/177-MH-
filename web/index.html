@@ -1185,7 +1185,10 @@ const S={db:null,user:null,assets:null,demo:false,isOwner:false,uid:null,meName:
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const r2=n=>Math.round((+n||0)*100)/100;
-const rs=n=>"₹"+r2(n).toLocaleString("en-IN",{maximumFractionDigits:2});
+/* ⚡ 07-12: toLocaleString हर बार नया Intl बनाता था (दिन का हिसाब/बिल में हज़ारों बार) → एक बार बना formatter, लिखाई वही */
+const _rsNF=new Intl.NumberFormat("en-IN",{maximumFractionDigits:2});const rs=n=>"₹"+_rsNF.format(r2(n));
+/* ⚡ 07-12: वही HTML दोबारा न लिखो (हर स्कैन/सेव पर ऊपर की पट्टियाँ फिर से बनती थीं) */
+function setH(el,h){if(!el)return;if(el._h===h&&el.innerHTML.length)return;el._h=h;el.innerHTML=h}
 function today(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function fq(q,u){q=+q||0;if(u==="kg")return q>0&&q<1?Math.round(q*1000)+" ग्राम":(+q.toFixed(3))+" कि.ग्रा";return (+q.toFixed(2))+" "+(UNITS[u]||u)}
 function ftime(ts){const d=new Date(ts);return d.toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})}
@@ -1194,7 +1197,13 @@ function lsGet(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function toast(m,ms){if(document.documentElement.classList.contains("camon")){const c=$("#camlast");if(c)c.textContent=m;if(/^[✓📦]/.test(m))return}const t=$("#toast");t.textContent=m;t.classList.toggle("xw",!!ms);t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,ms||2200)}
 function insts(){return (S.settings.insts&&S.settings.insts.length)?S.settings.insts:["177 वेट कैंटीन","मारवाड़ रसोई (होटल)","रामविनायक डोसा पॉइंट","सब्ज़ी एक्सप्रेस"]}
-function item(id){return S.items.find(i=>i.id===id)}
+/* ⚡ 07-12 (पूरी-जाँच): item() हर बार 1500 सामान में ढूँढता था (हर स्कैन/बिल-पंक्ति पर सैकड़ों बार) → id→जगह की तालिका;
+   जगह पर वही सामान न मिले (सूची बदली/बीच में बदला) तो तालिका दोबारा — गलत सामान कभी नहीं */
+let _ixA=null,_ixM=null,_ixN=-1;
+function _ixB(A){_ixA=A;_ixN=A.length;_ixM=new Map();for(let k=0;k<A.length;k++)if(!_ixM.has(A[k].id))_ixM.set(A[k].id,k)}
+function item(id){const A=S.items;if(_ixA!==A||_ixN!==A.length)_ixB(A);
+  const k=_ixM.get(id);if(k!==undefined){const it=A[k];if(it&&it.id===id)return it;_ixB(A);const k2=_ixM.get(id);return k2!==undefined?A[k2]:undefined}
+  return A.find(i=>i.id===id)/* न मिला: पुराना तरीका (तालिका दोबारा नहीं) */}
 /* 🗂️ 03-12 (विक्रम जी): बिल के हिस्से — किराना·दुकान, सब्ज़ी-फल, मिठाई, दूध-दही·बेकरी·अन्य (पनीर/लस्सी मिठाई में न दिखें), फास्ट फूड (आख़िर में, टोकन के ठीक ऊपर)।
    छपा बिल (3 इंच + 2 इंच), फास्ट फूड शीट की नीचे वाली पट्टी — सब यही इस्तेमाल करते हैं। ब्योरा docs/बिल-हिस्से-और-फास्ट-फूड-पट्टी-प्रॉम्प्ट-03-12.txt */
 const BSEG=[["shop","🛒","किराना · दुकान","GROCERY"],["sabzi","🥬","सब्ज़ी-फल","VEGETABLES"],["mithai","🍬","मिठाई","SWEETS"],["other","🥛","दूध-दही · बेकरी · अन्य","DAIRY & BAKERY"],["ff","⚡","फास्ट फूड","FAST FOOD"]];
@@ -1247,7 +1256,7 @@ function closeCurTab(){S.bt.splice(S.ai,1);if(!S.bt.length)S.bt=[blankTab()];loa
 function renderBcust(){
   const b=$("#bcust");if(!b||b.contains(document.activeElement))return;
   if(S.mode==="walk"){const ok=S.cust.phone.length===10,known=ok&&S.customers.find(x=>x.id===S.cust.phone);
-    b.className="bcust";b.innerHTML=`<label><span class="ic" id="phIc">${ok?"✅":"📱"}</span><input id="custPh" inputmode="tel" autocomplete="off" placeholder="मोबाइल नंबर" value="${esc(S.cust.phone)}" aria-label="ग्राहक का मोबाइल नंबर"></label><label><span class="ic">${known?"⭐":"🙂"}</span><input id="custNm" autocomplete="off" placeholder="ग्राहक का नाम" value="${esc(S.cust.name||(known&&known.name)||"")}" aria-label="ग्राहक का नाम"></label>`}
+    b.className="bcust";b._h=null;b.innerHTML=`<label><span class="ic" id="phIc">${ok?"✅":"📱"}</span><input id="custPh" inputmode="tel" autocomplete="off" placeholder="मोबाइल नंबर" value="${esc(S.cust.phone)}" aria-label="ग्राहक का मोबाइल नंबर"></label><label><span class="ic">${known?"⭐":"🙂"}</span><input id="custNm" autocomplete="off" placeholder="ग्राहक का नाम" value="${esc(S.cust.name||(known&&known.name)||"")}" aria-label="ग्राहक का नाम"></label>`}
   else if(S.mode==="udhar"){const p=S.parties.find(x=>x.id===S.partyId);b.className="bcust pill";b.textContent=p?`📒 ${p.name}${bal(p.id)>0?" · बाकी "+rs(bal(p.id)):""}`:"📒 नीचे उधार खाता चुनें"}
   else{b.className="bcust pill";b.textContent=S.inst?"🏠 "+S.inst:"🏠 नीचे संस्था चुनें"}
 }
@@ -1262,7 +1271,7 @@ function renderBillTabsOnly(){const f=document.activeElement;renderBillTabs();if
 function renderBillTabs(){
   const el=$("#btabs");el.hidden=S.tab!=="bill";$("#sbar").hidden=S.tab!=="bill";if(el.hidden)return;el.classList.toggle("few",S.bt.length<=2);/* 1-2 बिल: टैब और ग्राहक एक ही पंक्ति में — सामान के लिए ज़्यादा जगह */
   renderBcust();
-  $("#bts").innerHTML=S.bt.map((t,i)=>{const tot=(t.cart||[]).reduce((a,l)=>a+l.amt,0),cn=(t.cart||[]).length;return `<div class="btab" role="button" tabindex="0" data-bt="${i}" aria-pressed="${i===S.ai}"><div style="min-width:0"><span>${esc(tabLabel(t,i))}</span><small>${rs(tot)}${cn&&S.bt.length>1?` <i>· ${cn} · ${window.SA?SA.ago(t.ts):""}</i>`:""}</small></div>${S.bt.length>1?`<button class="bx" data-btx="${i}" aria-label="यह बिल बंद करें">✕</button>`:""}</div>`}).join("")+`<button class="btab new" data-btnew aria-label="नया ग्राहक" title="नया ग्राहक">＋</button>`;
+  $("#bts")._h=null;$("#bts").innerHTML=S.bt.map((t,i)=>{const tot=(t.cart||[]).reduce((a,l)=>a+l.amt,0),cn=(t.cart||[]).length;return `<div class="btab" role="button" tabindex="0" data-bt="${i}" aria-pressed="${i===S.ai}"><div style="min-width:0"><span>${esc(tabLabel(t,i))}</span><small>${rs(tot)}${cn&&S.bt.length>1?` <i>· ${cn} · ${window.SA?SA.ago(t.ts):""}</i>`:""}</small></div>${S.bt.length>1?`<button class="bx" data-btx="${i}" aria-label="यह बिल बंद करें">✕</button>`:""}</div>`}).join("")+`<button class="btab new" data-btnew aria-label="नया ग्राहक" title="नया ग्राहक">＋</button>`;
   const a=$("#bts").querySelector('[aria-pressed="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({inline:"nearest",block:"nearest"});
 }
 $("#btabs").onclick=e=>{
@@ -1401,8 +1410,8 @@ function priceAsk(it){const o=+it.oldSale||0;
   setTimeout(()=>{try{$("#paV").focus()}catch(e){}},50)}
 function renderBill(){setTimeout(qOverlay,0);setTimeout(()=>{try{const t=$("#ctray");if(t&&S.tab==="bill"&&S.cart.length&&t.classList.contains("qmin")!==!!(S.q&&S.q.trim()&&!S._ctQShow))ctray(true)}catch(e){}},0);setTimeout(()=>{try{window.SSX&&SSX.syncBar()}catch(e){}},0);
   $("#demo").hidden=!S.demo;syncTab();renderBillTabs();
-  $("#modes").innerHTML=[["walk","⭐ VIP ग्राहक",""],["udhar","उधार / क्रेडिट","ud"],["inst","अपनी संस्था","inst"]]
-    .map(([k,v,c])=>`<button class="chip ${c}" aria-pressed="${S.mode===k}" data-mode="${k}">${v}</button>`).join("");
+  setH($("#modes"),[["walk","⭐ VIP ग्राहक",""],["udhar","उधार / क्रेडिट","ud"],["inst","अपनी संस्था","inst"]]
+    .map(([k,v,c])=>`<button class="chip ${c}" aria-pressed="${S.mode===k}" data-mode="${k}">${v}</button>`).join(""));
   let cb="";
   if(S.mode==="udhar"){
     const ps=[...S.parties].sort((a,b)=>a.name.localeCompare(b.name,"hi"));
@@ -1413,7 +1422,7 @@ function renderBill(){setTimeout(qOverlay,0);setTimeout(()=>{try{const t=$("#ctr
   if(S.mode==="walk"&&S.cust.phone.length===10){const c=S.cust;const known=c.phone.length===10?S.customers.find(x=>x.id===c.phone):null;
     cb=`${known?`<p class="custinfo">⭐ पुराने ग्राहक${known.name?" "+esc(known.name):""} · ${known.visits||0} बार आए · कुल ${rs(known.spent||0)}${known.lastItems?" · पिछली बार: "+esc(known.lastItems):""} ${known.lastCart&&known.lastCart.length?'<button class="lnk" data-repeat>पिछला सामान दोबारा जोड़ें</button>':""}</p>`:""}`}
   else if(S.mode==="udhar"&&S.partyId){const p=S.parties.find(x=>x.id===S.partyId);if(p&&p.lastCart&&p.lastCart.length)cb+=`<p class="note" style="margin:-4px 0 10px"><button class="lnk" data-repeat>${esc(p.name)} का पिछला सामान दोबारा जोड़ें</button></p>`}
-  $("#custbox").innerHTML=(window.SB?(SB.rmHTML?SB.rmHTML():"")+SB.pendingHTML():"")+cb;
+  setH($("#custbox"),(window.SB?(SB.rmHTML?SB.rmHTML():"")+SB.pendingHTML():"")+cb);
   const bl=billList(),searching=!!bl.raw;
   ["#modes","#custbox","#cats","#cats2"].forEach(x=>$(x).hidden=searching);if(S.demo)$("#demo").hidden=searching||!S.demo;
   const tip=$("#qtip");tip.hidden=!searching;S.qq=bl.qq;
@@ -1979,10 +1988,15 @@ function beep(ok){camFlash(ok);try{if(navigator.vibrate)navigator.vibrate(ok?35:
 async function adjStock(pairs,why){
   /* 📦→🔹 पैकेट वाला सामान (packOf) का स्टॉक उसके पीस वाले सामान में गिना जाता है: 1 पैकेट = perPack पीस */
   pairs=pairs.map(([id,d])=>{const it=item(id);return it&&it.packOf&&+it.perPack>0&&item(it.packOf)?[it.packOf,r2(d*it.perPack)]:[id,d]}).filter(p=>p[1]);
-  for(const [id,d] of pairs){
-    const cur=+(S.pstock[id]?.qty)||0;S.pstock[id]={...(S.pstock[id]||{}),qty:r2(cur+d),ts:Date.now()};
-    if(!S.demo){try{await S.db.collection("pstock").doc(id).set({qty:SE.inc(r2(d)),ts:Date.now(),by:S.uid||"",byName:biller(),last:why||""},{merge:true});S.db.collection("stockLog").doc("m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).set({itemId:id,d:r2(d),why:why||"",ts:Date.now(),date:today(),by:S.uid||"",byName:biller()}).catch(()=>{})}catch(e){toast("स्टॉक अपडेट नहीं हुआ")}}
-  }
+  for(const [id,d] of pairs){const cur=+(S.pstock[id]?.qty)||0;S.pstock[id]={...(S.pstock[id]||{}),qty:r2(cur+d),ts:Date.now()}}
+  if(S.demo||!pairs.length)return;
+  /* ⚡ 07-12 (पूरी-जाँच): पहले हर सामान अलग-अलग await (40 सामान की खरीद = 80 चक्कर, धीमे नेट पर मिनटों) और बीच में टूटे तो आधा स्टॉक लगता।
+     अब 200-200 का एक batch — एक चक्कर, या पूरा या कुछ नहीं */
+  const mk=()=>"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),ts=Date.now(),dt=today(),by=S.uid||"",bn=biller();
+  for(let k=0;k<pairs.length;k+=200){const part=pairs.slice(k,k+200);
+    try{if(S.db.batch){const b=S.db.batch();part.forEach(([id,d])=>{b.set(S.db.collection("pstock").doc(id),{qty:SE.inc(r2(d)),ts,by,byName:bn,last:why||""},{merge:true});b.set(S.db.collection("stockLog").doc(mk()),{itemId:id,d:r2(d),why:why||"",ts,date:dt,by,byName:bn})});await b.commit()}
+      else await Promise.all(part.map(([id,d])=>S.db.collection("pstock").doc(id).set({qty:SE.inc(r2(d)),ts,by,byName:bn,last:why||""},{merge:true})))}
+    catch(e){toast("स्टॉक अपडेट नहीं हुआ — नेट देखें")}}
 }
 function packMap(id,q){const it=item(id);return it&&it.packOf&&+it.perPack>0&&item(it.packOf)?[it.packOf,r2(q*it.perPack)]:[id,q]}
 function trackedPairs(lines,sign){return lines.filter(l=>{const it=item(l.id);return it&&(it.track||(it.packOf&&item(it.packOf)?.track))}).map(l=>packMap(l.id,sign*l.qty))}
@@ -2255,6 +2269,19 @@ async function commitBill(item){
   const bill=item.bill,date=bill.date,f=item.done||(item.done={});
   /* पीछे चल रहे बिल की हर पूरी हुई सीढ़ी कतार में भी लिखो — ऐप बंद हो जाए तो बचा काम ही दोबारा हो, दोहरा नहीं */
   const sv=()=>{if(!item._ob)return;try{const cur=outbox(),i=cur.findIndex(x=>x.bill.no===bill.no);if(i>-1){cur[i].done={...f};saveOutbox(cur)}}catch(e){}};
+  /* 🧮 07-12 (पूरी-जाँच #1): बिल + उधार + स्टॉक एक ही transaction में — या सब, या कुछ नहीं।
+     पहले हर सामान का स्टॉक अलग-अलग await (10 सामान = 10 चक्कर, धीमा) और बीच में ऐप बंद/नेट गया तो
+     flushOutbox दोबारा *सारे* सामान घटाता था (स्टॉक दो बार कटता था)। अब बिल-doc पर `stk:1` = स्टॉक लग चुका → दोबारा कभी नहीं। */
+  if(!f.b&&!f.s&&S.db.runTransaction){
+    const pairs=trackedPairs(bill.lines,-1).map(([id,d])=>packMap(id,d)).filter(p=>p[1]);
+    if(!item.localStock){for(const [id,d] of pairs){const cur=+(S.pstock[id]?.qty)||0;S.pstock[id]={...(S.pstock[id]||{}),qty:r2(cur+d),ts:Date.now()}}item.localStock=true;sv()}
+    const bref=S.db.collection("days/"+date+"/bills").doc(bill.no),why="बिल "+bill.no;
+    await withTimeout(S.db.runTransaction(async tx=>{const g=await tx.get(bref);if(g.exists&&(g.data()||{}).stk)return;
+      tx.set(bref,{...bill,pending:false,stk:1});
+      if(bill.pay.udhar>0)tx.set(S.db.collection("ledger").doc(bill.no),{ts:bill.ts,date,partyId:bill.partyId,partyName:bill.partyName,type:"udhar",amt:bill.pay.udhar,billNo:bill.no,by:bill.by,byName:bill.byName});
+      pairs.forEach(([id,d],k)=>{tx.set(S.db.collection("pstock").doc(id),{qty:SE.inc(r2(d)),ts:Date.now(),by:bill.by||"",byName:bill.byName,last:why},{merge:true});
+        tx.set(S.db.collection("stockLog").doc("b"+bill.no.replace(/[^\w-]/g,"_")+"_"+k),{itemId:id,d:r2(d),why,ts:Date.now(),date,by:bill.by||"",byName:bill.byName})})}),12000);
+    f.b=1;f.l=1;f.s=1;sv()}
   if(!f.b){await withTimeout(S.db.collection("days/"+date+"/bills").doc(bill.no).set({...bill,pending:false}),9000);f.b=1;sv()}
   if(!f.l&&bill.pay.udhar>0){await withTimeout(S.db.collection("ledger").doc(bill.no).set({ts:bill.ts,date,partyId:bill.partyId,partyName:bill.partyName,type:"udhar",amt:bill.pay.udhar,billNo:bill.no,by:bill.by,byName:bill.byName}),9000)}if(!f.l){f.l=1;sv()}
   if(!f.c){const lastCart=bill.lines.filter(l=>!l.free).map(l=>({id:l.id,qty:l.qty})),lastItems=bill.lines.map(l=>l.name).slice(0,5).join(", ");
@@ -2855,7 +2882,7 @@ function subBills(){
   if(S.demo){paneSoon();return}
   if(S.unsubBills)S.unsubBills();
   S.dayBills=[];
-  S.unsubBills=S.db.collection("days/"+S.billsDate+"/bills").onSnapshot(s=>{const got=s.docs.map(d=>d.data()),nos=new Set(got.map(x=>x.no)),gd=S.billsDate;if(S.isOwner)guardQ(()=>guardBills(gd,got));if(S.isOwner&&window.SB&&SB.rateWatch)SB.rateWatch(got);S.dayBills=got.concat(outbox().map(x=>x.bill).filter(x=>x.date===S.billsDate&&!nos.has(x.no)));paneSoon();if(S.tab==="bill")renderBill()},err=>toast("बिल लोड नहीं हुए"));
+  S.unsubBills=S.db.collection("days/"+S.billsDate+"/bills").onSnapshot(s=>{const got=s.docs.map(d=>d.data()),nos=new Set(got.map(x=>x.no)),gd=S.billsDate;if(S.isOwner)guardQ(()=>guardBills(gd,got));if(S.isOwner&&window.SB&&SB.rateWatch)SB.rateWatch(got);S.dayBills=got.concat(outbox().map(x=>x.bill).filter(x=>x.date===S.billsDate&&!nos.has(x.no)));paneSoon()/* ⚡ 07-12: पहले paneSoon + सीधा renderBill = हर बिल पर दो बार */},err=>toast("बिल लोड नहीं हुए"));
   S.unsubDay.forEach(f=>{try{f()}catch(e){}});S.stock={};S.kharch=[];S.close=null;const d="days/"+S.billsDate;
   S.unsubDay=[S.db.doc(d+"/meta/stock").onSnapshot(s=>{S.stock=s.exists?s.data():{};if(S.tab!=="day")paneSoon()},()=>{}),
     S.db.collection(d+"/kharch").onSnapshot(s=>{S.kharch=s.docs.map(x=>({id:x.id,...x.data()}));paneSoon(S.tab!=="day")},()=>{}),
@@ -2896,14 +2923,17 @@ async function boot(){
   if(S.isOwner&&!S.demo)setTimeout(autoNewData,6000);
   if(S.isOwner&&!S.demo&&window.SPK)setTimeout(()=>SPK.apply(),9000);
   const sortItems=a=>a.sort((x,y)=>(x.order??999)-(y.order??999)||x.name.localeCompare(y.name,"hi"));
-  db.collection("items").onSnapshot(s=>{S.items=sortItems(s.docs.map(d=>({id:d.id,...d.data()})));bootMark(s);if(window.SR)SR.addVirtual();if(window.SSX)SSX.merge();if(S.isOwner&&window.SF&&S.items.some(i=>!i.plu&&!i.virtual))SF.ensurePLU();S.cart.forEach(l=>{const it=item(l.id);if(it&&!l.changed&&!l.free){l.board=priceOf(it);l.rate=l.board;l.cost=+it.cost||0;l.amt=r2(l.qty*l.rate)}});paneSoon();renderCart()},()=>toast("सामान की लिस्ट लोड नहीं हुई"));
+  /* ⚡ 07-12 (पूरी-जाँच): खेप चढ़ते समय 100+ सामान एक साथ लिखे जाते हैं → हर एक पर 1500 सामान छँटना + पूरा बिल दोबारा (फोन अटकता था)।
+     अब पहली बार तुरंत, बाद के बदलाव 60ms में जोड़कर एक बार */
+  const _itApply=s=>{S.items=sortItems(s.docs.map(d=>({id:d.id,...d.data()})));bootMark(s);if(window.SR)SR.addVirtual();if(window.SSX)SSX.merge();if(S.isOwner&&window.SF&&S.items.some(i=>!i.plu&&!i.virtual))SF.ensurePLU();S.cart.forEach(l=>{const it=item(l.id);if(it&&!l.changed&&!l.free){l.board=priceOf(it);l.rate=l.board;l.cost=+it.cost||0;l.amt=r2(l.qty*l.rate)}});paneSoon();renderCart()};
+  db.collection("items").onSnapshot(s=>{if(!S._itFirst){S._itFirst=1;_itApply(s);return}S._itSnap=s;if(S._itT)return;S._itT=setTimeout(()=>{S._itT=0;_itApply(S._itSnap)},60)},()=>toast("सामान की लिस्ट लोड नहीं हुई"));
   db.doc("settings/main").onSnapshot(s=>{S.settings=s.exists?s.data():{};checkLock();if(s.exists&&S.isOwner&&window.SF&&SF.lblPush)SF.lblPush();if(S.tab!=="set")paneSoon()});
   if(S.isOwner)db.collection("presence").onSnapshot(s=>{S.presence=s.docs.map(d=>d.data());if(S.tab==="bills"&&!paneTyping($("#p-bills")))renderBills()},()=>{});
   setTimeout(()=>{flushOutbox();beat();netbar()},1500);
   if(S.isOwner)setTimeout(()=>guardQ(guardInit),2500);
   db.collection("parties").onSnapshot(s=>{const all=s.docs.map(d=>({id:d.id,...d.data()}));S.parties=all.filter(p=>!p.deleted);S.partiesDel=all.filter(p=>p.deleted);if(window.SR&&SR.watchDel)SR.watchDel(S.partiesDel);paneSoon()});
   db.collection("ledger").onSnapshot(s=>{S.ledger=s.docs.map(d=>({id:d.id,...d.data()}));paneSoon();if(S.isOwner)guardQ(guardLedger)});
-  db.collection("pstock").onSnapshot(s=>{S.pstock={};s.docs.forEach(d=>S.pstock[d.id]=d.data());billSoon();if(S.tab==="day"&&!$("#p-day").contains(document.activeElement))renderDay()},()=>{});
+  db.collection("pstock").onSnapshot(s=>{S.pstock={};s.docs.forEach(d=>S.pstock[d.id]=d.data());billSoon();if(S.tab==="day")paneSoon()/* ⚡ 07-12: हर बिल पर पूरा दिन का हिसाब तुरंत नहीं — 40ms में जोड़कर एक बार */},()=>{});
   db.collection("customers").onSnapshot(s=>{S.customers=s.docs.map(d=>({id:d.id,...d.data()}));billSoon()},()=>{});
   if(S.isOwner)db.collection("priceLog").orderBy("ts","desc").limit(30).onSnapshot(s=>{S.priceLog=s.docs.map(d=>d.data())},()=>{});
   subBills();

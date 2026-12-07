@@ -52,6 +52,8 @@ async function getJ(name,v){
   if(!r.ok)throw new Error("GitHub "+r.status);return await r.json()}
 SCL.pull=async function(){
   if(!SCL.ok()||SCL._pulling)return;SCL._pulling=1;
+  /* 07-12 (पूरी-जाँच): कोशिश का समय पहले लिखो — नेट न हो तो पहले हर renderDay → pull → renderDay का अंतहीन चक्कर चलता था (दिन का हिसाब 10×/सेकंड बनता, फोन गरम) */
+  SCL.st.pull=Date.now();const _sig=()=>JSON.stringify([Object.keys(SCL.out).map(d=>d+(SCL.out[d]||{})._ts),SCL.st.err||""]),_b4=_sig();
   try{const ix=await getJ("index.json");let bad=0;
     const ds=Object.keys(ix.d||{}).sort().slice(-10);
     for(const d of ds){if(SCL.out[d]&&SCL.out[d]._ts===ix.d[d])continue;
@@ -59,7 +61,7 @@ SCL.pull=async function(){
     SCL.st.pull=Date.now();SCL.st.err=bad?bad+" जवाब इस फोन की चाबी से नहीं खुले (दूसरे फोन/पुरानी चाबी के)":"";
   }catch(e){SCL.st.err="जवाब नहीं ला पाए: "+(e.message||e)+" — नेट देखें"}
   SCL._pulling=0;try{LS("mh_cxst",JSON.stringify(SCL.st))}catch(e){}
-  if(typeof renderDay==="function"&&S.tab==="day"&&!document.querySelector(".scrim"))renderDay()};
+  if(_sig()!==_b4&&typeof renderDay==="function"&&S.tab==="day"&&!document.querySelector(".scrim"))renderDay()};/* कुछ बदला हो तभी दोबारा बनाओ */
 /* पिछले जवाब फोन में रखे — नेट न हो तब भी दिखें */
 (function(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("mh_cxo_")){const o=JSON.parse(localStorage.getItem(k));if(o&&o._ts)SCL.out[k.slice(7)]=o}}
   SCL.st=JSON.parse(LS("mh_cxst")||"{}")||{}}catch(e){}})();

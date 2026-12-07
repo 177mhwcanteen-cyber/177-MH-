@@ -54,7 +54,8 @@ SPC.list=function(f,q){const fn=(F[f]||F.bad)[1];q=String(q||"").trim().toLowerC
   return SPC.all().filter(fn).filter(x=>!q||((x.it.name||"")+" "+(x.it.hi||"")+" "+(x.it.alias||"")+" "+(x.it.code||"")+" "+(x.it.barcode||"")+" "+x.rk).toLowerCase().includes(q))
     .sort((a,b)=>{const A=rkKey(a.rk),B=rkKey(b.rk);if(!a.rk!==!b.rk)return a.rk?1:-1;return (A[0]-B[0])||(A[1]-B[1])||(b.over-a.over)||((b.disc||0)-(a.disc||0))||String(a.it.name).localeCompare(String(b.it.name))})};
 SPC.groups=function(L){const G=[],ix={};L.forEach(x=>{const k=x.rk?SPC.rkMajor(x.rk)||x.rk:"";if(!(k in ix)){ix[k]=G.length;G.push({k,L:[]})}G[ix[k]].L.push(x)});return G};
-SPC.badCount=()=>{try{return SPC.counts().bad||0}catch(e){return 0}};
+/* ⚡ 07-12 (पूरी-जाँच): हर स्कैन पर ऊपर की पट्टी यह गिनती 1500 सामान पर दोबारा करती थी (सस्ते फोन पर ~100ms) → सामान-सूची वही हो तो 4 से. तक याद */
+SPC.badCount=()=>{try{const k=S.items,c=SPC._bc;if(c&&c.k===k&&c.n===k.length&&Date.now()-c.t<4000)return c.v;const v=SPC.counts().bad||0;SPC._bc={k,n:k.length,t:Date.now(),v};return v}catch(e){return 0}};
 
 /* ---------- पहरा: भाव लगाने से पहले ---------- */
 let SURE="";
