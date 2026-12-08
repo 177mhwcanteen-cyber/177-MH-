@@ -1,0 +1,31 @@
+# 📸 Open Food Facts से सामान की फोटो → शाखा foto-off (web/p को नहीं छूता; Claude जाँचकर लगाता है)
+# चलाना: .github/photo-request बदलो (उसमें "only=id1,id2" भी लिख सकते हैं) या Actions → photo-off → Run
+name: photo-off
+on:
+  push:
+    paths: [".github/photo-request"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: photo-off, cancel-in-progress: false }
+jobs:
+  off:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: foto-off शाखा
+        run: |
+          git fetch origin foto-off:foto-off 2>/dev/null || true
+          if git show-ref --quiet refs/heads/foto-off; then git worktree add /tmp/fo foto-off; else git worktree add --orphan -b foto-off /tmp/fo; fi
+      - run: pip install pillow
+      - name: फोटो लाओ
+        run: |
+          ONLY=$(grep -o 'only=[^ ]*' .github/photo-request 2>/dev/null | cut -d= -f2 || true)
+          if [ -n "$ONLY" ]; then python3 scripts/off_photos.py . /tmp/fo --only "$ONLY"; else python3 scripts/off_photos.py . /tmp/fo; fi
+      - name: सहेजो
+        run: |
+          cd /tmp/fo
+          git config user.name "photo-off bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "📸 OFF फोटो $(date -u +%F)" || echo "कुछ नया नहीं"
+          git push -q origin foto-off
