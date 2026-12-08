@@ -1,0 +1,29 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261208-04",
+ "date": "2026-12-08",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 08-12 20:23: चॉकोटाउन व्हाइट बार 500g, MRP 285, बिक्री 270, 1 पीस",
+ "items": [
+  {
+   "id": "b8908014425616",
+   "name": "CHOCOTOWN CLASSIC WHITE COMPOUND BAR 500G",
+   "short": "CHOCOTOWN WHITE BAR 500G",
+   "hi": "चॉकोटाउन व्हाइट कंपाउंड बार 500 ग्राम",
+   "brand": "CHOCOTOWN",
+   "cat": "kirana",
+   "sub": "chocolate",
+   "unit": "pc",
+   "barcode": "8908014425616",
+   "mrp": 285,
+   "sale": 270,
+   "ph": "e157e683",
+   "open": {
+    "qty": 1
+   },
+   "bill": "विक्रम जी 08-12"
+  }
+ ]
+}
