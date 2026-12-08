@@ -76,7 +76,7 @@ async def main():
         assert pk["packOf"] == "g-test-pc" and pk["track"] is False
         e2 = await pg.evaluate(f"item('{ex}')")
         assert e2["rack"] == "9-9" and e2["mrp"] == 55, e2  # खाली खाना भरा, भरा हुआ भाव नहीं बदला
-        assert await pg.evaluate("SE.photoSrc(item('b8901786140503'))") == "p/b8901786140503.jpg?v=abc12345r2"
+        assert await pg.evaluate("SE.photoSrc(item('b8901786140503'))") == "p/b8901786140503.jpg?v=abc12345r3"
         ok = await pg.evaluate("new Promise(r=>{const i=new Image();i.onload=()=>r(i.width>0);i.onerror=()=>r(false);i.src=SE.photoSrc(item('b8901786140503'))})")
         assert ok
         # 📦→📊 नए सामान की गिनती अपने-आप स्टॉक (बिलिंग "चालू" नहीं)

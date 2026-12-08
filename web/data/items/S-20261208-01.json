@@ -1,0 +1,18 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261208-01",
+ "date": "2026-12-08",
+ "by": "विक्रम जी",
+ "note": "📸 कोका-कोला मीडियम बोतल की फोटो (Open Food Facts, पहले कोई फोटो नहीं थी) — ph भरता है",
+ "items": [
+  {
+   "id": "g-coca-cola-medium",
+   "name": "COCA-COLA MEDIUM BOTTLE",
+   "short": "COCA-COLA MEDIUM BOTTLE",
+   "sale": 40,
+   "ph": "acbd344a"
+  }
+ ]
+}

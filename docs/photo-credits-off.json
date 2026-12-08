@@ -278,5 +278,54 @@
   "src": "https://world.openfoodfacts.org/product/8901414015517",
   "license": "CC BY-SA 3.0 — Open Food Facts contributors",
   "date": "2026-12-08"
+ },
+ "b8902167009242": {
+  "name": "MDH SABZI MASALA",
+  "bc": "8902167009242",
+  "src": "https://world.openfoodfacts.org/product/8902167009242",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8905950003540": {
+  "name": "BIKAJI ALL-IN-ONE KUCH-KUCH ₹10",
+  "bc": "8905950003540",
+  "src": "https://world.openfoodfacts.org/product/8905950003540",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8906020730786": {
+  "name": "SAVOUR SPICE VALLEY GREEN CARDAMOM ₹20",
+  "bc": "8906020730786",
+  "src": "https://world.openfoodfacts.org/product/8906020730786",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "g-coca-cola-medium": {
+  "name": "COCA-COLA MEDIUM BOTTLE",
+  "bc": "8901764012273",
+  "src": "https://world.openfoodfacts.org/product/8901764012273",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8905950003908": {
+  "name": "BIKAJI SOYA STICKS MASALA MUNCH ₹10",
+  "bc": "8905950003908",
+  "src": "https://world.openfoodfacts.org/product/8905950003908",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8904043922027": {
+  "name": "TATA I-SHAKTI A1 COOKING SODA 100 G",
+  "bc": "8904043922027",
+  "src": "https://world.openfoodfacts.org/product/8904043922027",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901262260114": {
+  "name": "AMUL GOLD FULL CREAM MILK 1 LTR",
+  "bc": "8901262260114",
+  "src": "https://world.openfoodfacts.org/product/8901262260114",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
  }
 }
