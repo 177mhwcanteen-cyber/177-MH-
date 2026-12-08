@@ -123,13 +123,13 @@ SFF.tokInfo=function(){const d=today();const T=(S.dayBills||[]).filter(b=>okBill
 SFF.stripHTML=function(k){try{if(!SFF.yday)setTimeout(()=>SFF.loadYday(),0)}catch(e){}
   const G=SFF.goal(),now=minOf(Date.now()),T=SFF.segSum(SFF.segToday()),Y=SFF.yday?SFF.segSum(SFF.yday):null,YN=SFF.yday?SFF.segSum(SFF.yday,now):null;
   const v=T[k],g=G[k],p=Math.round(v/g*100),pw=Math.min(100,p),df=YN?v-YN[k]:null,yp=Y?Math.min(100,Math.round(Y[k]/g*100)):null,cls=p>=100?"ok":p>=60?"mid":"low";
-  const nm=k==="ff"?"फास्ट फूड":"मिठाई काउंटर";let extra="";
-  if(k==="ff"){const t=SFF.tokInfo();extra=`<span class="sgs-t" title="आज कटे टोकन · अगला टोकन नंबर">🎟️ <b>${t.n}</b> कटे · अगला <b>#${t.next}</b></span>`}
-  return `<div class="sgs ${cls}" id="${k==="ff"?"ffGoal":"mtGoal"}" role="group" aria-label="${nm}: आज ${rsg(v)}, लक्ष्य ${rsg(g)} का ${p}%${df!=null?(df>=0?", कल इसी समय से "+rsg(df)+" आगे":", कल इसी समय से "+rsg(-df)+" पीछे"):""}">
-    <b class="sgs-v">${rsg(v)}</b>
-    <${S.isOwner?`button type="button" data-sgedit="${k}" aria-label="लक्ष्य बदलें"`:"span"} class="sgs-g">🎯 ${p}%<small> / ${rsg(g).replace(",000","k").replace(/^₹(\d+),(\d)00$/,"₹$1.$2k")}</small></${S.isOwner?"button":"span"}>
-    ${df!=null?`<span class="sgs-d ${df>=0?"up":"dn"}" title="कल इसी समय से">${df>=0?"▲":"▼"} ${rsg(Math.abs(df))}<small> कल से</small></span>`:""}${extra}
-    <i class="sgs-bar" aria-hidden="true"><u style="width:${pw}%"></u>${yp!=null?`<s style="left:${yp}%"></s>`:""}</i></div>`};
+  const nm=k==="ff"?"फास्ट फूड":"मिठाई काउंटर",gk=rsg(g).replace(/^₹(\d+),000$/,"₹$1k").replace(/^₹(\d+),(\d)00$/,"₹$1.$2k");
+  const dfH=df!=null?`<span class="sgs-d ${df>=0?"up":"dn"}" title="कल इसी समय से">${df>=0?"▲":"▼"} ${rsg(Math.abs(df))}<small> कल से</small></span>`:`<span class="sgs-d">कल का…</span>`;
+  const gTag=S.isOwner?`button type="button" data-sgedit="${k}" aria-label="लक्ष्य बदलें"`:"div";
+  let cells=`<div class="sgc"><i aria-hidden="true">📈</i><span>आज की बिक्री</span><b class="sgs-v">${rsg(v)}</b>${dfH}</div>
+    <${gTag} class="sgc sgs-g"><i aria-hidden="true">🎯</i><span>लक्ष्य ${gk}</span><b>${p}%</b><em class="sgs-bar" aria-hidden="true"><u style="width:${pw}%"></u>${yp!=null?`<s style="left:${yp}%"></s>`:""}</em></${S.isOwner?"button":"div"}>`;
+  if(k==="ff"){const t=SFF.tokInfo();cells+=`<div class="sgc sgs-t"><i aria-hidden="true">🎟️</i><span>टोकन कटे</span><b>${t.n}</b></div><div class="sgc sgs-t"><i aria-hidden="true">🔢</i><span>अगला टोकन</span><b>#${t.next}</b></div>`}
+  return `<div class="sgs ${cls} sg${k}" id="${k==="ff"?"ffGoal":"mtGoal"}" role="group" aria-label="${nm}: आज ${rsg(v)}, लक्ष्य ${rsg(g)} का ${p}%${df!=null?(df>=0?", कल इसी समय से "+rsg(df)+" आगे":", कल इसी समय से "+rsg(-df)+" पीछे"):""}">${cells}</div>`};
 SFF.goalHTML=()=>SFF.stripHTML("ff");
 SFF.redrawGoal=function(){["ff","mt"].forEach(k=>{const e=document.getElementById(k==="ff"?"ffGoal":"mtGoal");if(e)e.outerHTML=SFF.stripHTML(k)})};
 SFF.goalEdit=function(k){const g=SFF.goal(),b=document.getElementById(k==="mt"?"mtGoal":"ffGoal");if(!b||!S.isOwner)return;document.querySelectorAll(".sg-ed").forEach(x=>x.remove());
@@ -141,18 +141,18 @@ SFF.html=function(){if(SFF.kotMode)return SFF.kotHTML();const st=SFF.stats(),fp=
     return `<div class="ff-t${f&&f.extra?" ex":""}"><button type="button" class="ff-full" data-ffadd="${esc(i.id)}" aria-label="${esc(nm)} जोड़ें">
       <span class="ff-ph">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc(i.emoji||"🍽️")}</i></span>${i._hot?`<em class="ff-hot">🔥 सबसे ज़्यादा</em>`:""}${SFF.isKot(i)?`<em class="ff-kt" title="इसका टोकन कटेगा" aria-label="टोकन">🎟️</em>`:""}
       <b>${esc(nm)}</b>${i.hi?`<small>${esc(i.hi)}</small>`:""}<span class="ff-p">${f&&f.half?"⭐ FULL · ":""}${rsf(price(i))}</span></button>
-      ${n?`<span class="ff-st" role="group" aria-label="${esc(nm)}: बिल में ${n}"><button type="button" data-ffdec="${esc(i.id)}" aria-label="${esc(nm)} एक कम">−</button><b>${n}</b><button type="button" data-ffinc="${esc(i.id)}" aria-label="${esc(nm)} एक और">+</button></span>`:`<span class="ff-add" aria-hidden="true">+ ADD</span>`}
+      ${n?`<span class="ff-st" role="group" aria-label="${esc(nm)}: बिल में ${n}"><button type="button" data-ffdec="${esc(i.id)}" aria-label="${esc(nm)} एक कम">−</button><b>${n}</b><small>${rsf(n*price(i))}</small><button type="button" data-ffinc="${esc(i.id)}" aria-label="${esc(nm)} एक और">+</button></span>`:`<span class="ff-add" aria-hidden="true">+ Add</span>`}
       ${h&&h.active!==false?`<button type="button" class="ff-half" data-ffadd="${esc(h.id)}">½ हाफ ${rsf(price(h))}${nh?` · ${nh}`:""}</button>`:""}</div>`};
   const secs=SFF.MENU.map(m=>{const L=SFF.secItems(m);if(!L.length)return "";let top=null;L.forEach(i=>{i._hot=false;if((t7[i.id]||0)>0&&(!top||(t7[i.id]||0)>(t7[top.id]||0)))top=i});if(top&&L.length>2)top._hot=true;
     const sel=L.reduce((a,i)=>a+inCart(i.id)+(SFF.LIST.find(x=>x.id===i.id&&x.half)?inCart(SFF.LIST.find(x=>x.id===i.id).half):0),0);
-    return `<section class="ff-sec" id="ffs-${m.k}"><h4><span aria-hidden="true">${m.e}</span>${esc(m.t)}<small>${L.length} चीज़ें${sel?` · बिल में ${sel}`:""}</small></h4><div class="ff-grid">${L.map(tile).join("")}</div></section>`}).join("");
-  const nav=SFF.MENU.filter(m=>SFF.secItems(m).length).map(m=>`<button type="button" class="ff-nv" data-ffnav="${m.k}">${m.e} ${esc(m.t)}</button>`).join("")+`<button type="button" class="ff-nv mt" data-ffnav="mt">🍬 मिठाई</button><button type="button" class="ff-nv kt" data-ffkot>🎟️ टोकन</button>`;
+    return `<section class="ff-sec" id="ffs-${m.k}"><h4><span aria-hidden="true">${m.e}</span>${esc(m.t)}<small>${L.length} आइटम${sel?` · बिल में ${sel}`:""}</small></h4><div class="ff-grid">${L.map(tile).join("")}</div></section>`}).join("");
+  const nav=SFF.MENU.filter(m=>SFF.secItems(m).length).map(m=>`<button type="button" class="ff-nv" data-ffnav="${m.k}">${m.e} ${esc(m.t)}</button>`).join("")+`<button type="button" class="ff-nv mt" data-ffnav="mt">🍬 मिठाई</button>`;
   const cartN=(S.cart||[]).length,cartT=(S.cart||[]).reduce((a,l)=>a+(+l.amt||0),0);
   /* 📏 03-12 (4) (विक्रम जी: "थोड़ा छोटा, ज़्यादा तामझाम ना हो") — आँकड़े एक पतली पट्टी में, शाबाश-लाइन हटी; बिल-बटन + जुड़े सामान की पट्टी नीचे #ffFoot में */
   void cartN;void cartT;
   void fp;return SFF.goalHTML()+`
   <nav class="ff-nav" aria-label="मेन्यू के हिस्से">${nav}</nav>${secs}`};
-SFF.moreHTML=function(){return `<div class="row2" style="margin:8px 0 0"><button type="button" class="big ghost" data-ffcodes>🏷️ बारकोड छापें</button><button type="button" class="big ghost" data-prnsheet>🖨️ प्रिंटर</button></div>
+SFF.moreHTML=function(){return `<h4 class="ff-mh">⚙️ और काम</h4><button type="button" class="big ghost ff-ktb" data-ffkot>🎟️ टोकन किसका कटे — चुनें</button><div class="row2" style="margin:8px 0 0"><button type="button" class="big ghost" data-ffcodes>🏷️ बारकोड छापें</button><button type="button" class="big ghost" data-prnsheet>🖨️ प्रिंटर</button></div>
   ${S.isOwner?`<div class="seg" style="margin-top:8px"><span class="note" style="align-self:center">मेन्यू से बाहर वाले (दाबेली)</span><button class="chip" data-ffoff="1" aria-pressed="${SFF.offOn()}">छिपे</button><button class="chip" data-ffoff="0" aria-pressed="${!SFF.offOn()}">दिखें</button></div>
   <p class="note" style="margin:4px 0 0">भाव बदलना: ✏️ भाव बदलें से (हाफ प्लेट भी) — हर बदलाव priceLog में। फोटो: सुधार → 📸 फोटो नहीं।</p>`:""}`};
 /* 🧾 03-12 (4) (विक्रम जी): "ऐड होते ही नीचे दिखे… कम करने / हटाने का भी ऑप्शन" — शीट के नीचे चिपकी पट्टी:
@@ -165,20 +165,20 @@ SFF.footHTML=function(){const C=(S.cart||[]).map((l,i)=>({...l,_i:i}));const N=C
       ${pc?`<span class="ffc-q"><button type="button" data-ffdec="${esc(l.id)}" aria-label="एक कम">−</button><em>${l.qty}</em><button type="button" data-ffinc="${esc(l.id)}" aria-label="एक और">+</button></span>`:`<em class="ffc-w">${esc(typeof fq==="function"?fq(l.qty,l.unit):String(l.qty))}</em>`}
       <span class="ffc-a">${rsf(l.amt)}</span><button type="button" class="ffc-x" data-ffdel="${l._i}" aria-label="${esc(nmOf(l))} हटाएँ">✕</button></div>`};
   return `${N?`<div class="ff-cart" aria-label="बिल में जुड़ा सामान">${G.map(g=>`<div class="ffc-g ffc-${g.k}"><span class="ffc-h">${g.e} ${esc(g.t)} <small>${g.lines.length} · ${rsf(g.sum)}</small></span>${g.lines.map(row).join("")}</div>`).join("")}</div>`:""}
-  <button type="button" class="big ff-go" data-ffgo ${N?"":"disabled"}>🧾 बिल बनाएँ${C.some(l=>SFF.isKot&&SFF.isKot(l))?" + 🎟️ टोकन":""}${N?` · ${N} सामान · ${rsf(T)}`:""}</button>`};
+  <button type="button" class="big ff-go" data-ffgo ${N?"":"disabled"} aria-label="बिल बनाएँ${N?" — "+N+" सामान, "+rsf(T):""}"><span class="fg-c" aria-hidden="true">🛒${N?`<i>${N}</i>`:""}</span><span class="fg-t"><b>${N?N+" आइटम":"कुछ नहीं जुड़ा"}</b><small>${C.some(l=>SFF.isKot&&SFF.isKot(l))?"🎟️ टोकन भी कटेगा":N?"बिल देखें ऊपर":"टाइल दबाकर जोड़ें"}</small></span><span class="fg-a">${N?rsf(T):""}</span><span class="fg-b">🧾 बिल बनाएँ →</span></button>`};
 /* 🍬 मिठाई काउंटर का हिस्सा — फास्ट फूड के नीचे (स्क्रॉल) और 🍬 बटन से सीधा यहीं */
 SFF.edit=false;SFF.eq="";
 const unitT=i=>i.unit==="kg"?"/kg":i.unit==="pl"?"/प्लेट":"/पीस";
 SFF.mtHTML=function(){const ids=SFF.ctrSorted();
   const tiles=ids.map(id=>{const i=it(id);if(!i)return "";const ph=window.SE&&SE.photoSrc?SE.photoSrc(i):"",n=inCart(id);
-    return `<div class="mt-t"><button type="button" class="mt-b" data-mtadd="${esc(id)}" aria-label="${esc(i.name)} जोड़ें">${ph?`<img src="${esc(ph)}" alt="" loading="lazy">`:`<i>${esc(i.emoji||"🍬")}</i>`}${n?`<em class="ff-n">${Math.round(n*100)/100}</em>`:""}
+    return `<div class="mt-t"><button type="button" class="mt-b" data-mtadd="${esc(id)}" aria-label="${esc(i.name)} जोड़ें">${ph?`<img src="${esc(ph)}" alt="" loading="lazy">`:`<i>${esc(i.emoji||"🍬")}</i>`}${n?`<em class="ff-n">${Math.round(n*100)/100}</em>`:`<span class="mt-pl" aria-hidden="true">+ Add</span>`}
       <b>${esc(String(i.short||i.name).replace(/^(DG|SHAHI|ALWAR|CRISPY|KESAR|KESARIYA|MARWARI|MALAI|VEG)\s+/i,""))}</b><span>${rsf(price(i))}${unitT(i)}</span></button>
       ${SFF.edit?`<button type="button" class="mt-x" data-mtrm="${esc(id)}" aria-label="काउंटर से हटाएँ">✕</button>`:""}</div>`}).join("");
   let add="";if(SFF.edit){const q=SFF.eq.trim().toLowerCase(),have=new Set(ids);
     const R=q?(S.items||[]).filter(i=>i.active!==false&&!i.virtual&&!have.has(i.id)&&(String(i.name).toLowerCase().includes(q)||String(i.hi||"").includes(SFF.eq.trim())||String(i.alias||"").toLowerCase().includes(q))).slice(0,12):[];
     add=`<div class="mt-add"><input class="inp" id="mtQ" value="${esc(SFF.eq)}" placeholder="🔍 दुकान का सामान खोजें (जो सर्च में मिलता है) → ＋ से काउंटर में" autocomplete="off">
       ${R.map(i=>`<button type="button" class="mt-r" data-mtput="${esc(i.id)}">＋ ${esc(i.name)} <small>${rsf(price(i))}${unitT(i)}</small></button>`).join("")}${q&&!R.length?`<p class="note">दुकान में नहीं मिला — यहाँ सिर्फ़ ऐप में पहले से मौजूद सामान जुड़ता है</p>`:""}</div>`}
-  return `<div class="mt-h" id="mtSec"><b>🍬 मिठाई काउंटर</b><span>${ids.length} चीज़ें · किलो वाली पर मात्रा पूछेगा</span>${S.isOwner?`<button type="button" class="chip" data-mtedit aria-pressed="${SFF.edit}">${SFF.edit?"✓ हो गया":"＋ जोड़ें / ✕ हटाएँ"}</button>`:""}</div>${SFF.stripHTML("mt")}
+  return `<div class="mt-h" id="mtSec"><b>🍬 मिठाई काउंटर</b><span>${ids.length} आइटम · किलो वाली पर मात्रा पूछेगा</span>${S.isOwner?`<button type="button" class="chip" data-mtedit aria-pressed="${SFF.edit}">${SFF.edit?"✓ हो गया":"＋ जोड़ें / ✕ हटाएँ"}</button>`:""}</div>${SFF.stripHTML("mt")}
   ${add}<div class="mt-grid">${tiles||'<p class="note">काउंटर खाली — ✏️ से मिठाई जोड़ें</p>'}</div>
   <p class="note" style="margin:6px 2px 0">बाकी मिठाई बिलिंग में नहीं दिखती — सर्च में मिलती है (काउंटर वाली सबसे ऊपर)। मिठाई पर टोकन नहीं।</p>`};
 SFF.saveCtr=function(ids){try{saveSetting({counter:ids})}catch(e){}if(S.settings)S.settings.counter=ids;_cs=null};
@@ -386,5 +386,72 @@ html .ff-sh .ffc-a{font-weight:900;font-size:13px;color:#0f172a;min-width:40px;t
 html .ff-sh .ffc-x{width:30px;height:30px;border:0;border-radius:50%;background:#fee2e2;color:#b91c1c;font-weight:900;font-size:13px;padding:0;cursor:pointer}
 html .ff-sh .ff-go{min-height:44px;padding:8px 10px;font-size:15px;border-radius:12px}
 html .ff-sh #ffMore .row2 .big{min-height:40px;font-size:13.5px}
+/* ===== 🎨 08-12 नया रूप (docs/फास्ट-फूड-नया-रूप-प्रॉम्प्ट-08-12.txt) — नील = ऐप, केसरिया = पैसा, हरा = जोड़ें ===== */
+.ff-sh:not(.dp-sh){--fv-bg:#f3f4fa;--fv-sf:#ffffff;--fv-ink:#14162b;--fv-mu:#696d86;--fv-ln:#e3e5f0;--fv-pri:#4338ca;--fv-pri2:#1e1b4b;--fv-ps:#eceafe;--fv-add:#15803d;--fv-addbg:#e3f3e8;--fv-hot:#c2410c;--fv-hotbg:#fff1e6;--fv-saf:#ff7a1a;--fv-saf-ink:#2a1200;--fv-sh:0 2px 10px rgba(30,27,75,.08)}
+html[data-theme="dark"] .ff-sh:not(.dp-sh){--fv-bg:#0a0b14;--fv-sf:#161827;--fv-ink:#f1f2fb;--fv-mu:#9a9db6;--fv-ln:#2a2d43;--fv-pri:#8b85ff;--fv-pri2:#0f0d2e;--fv-ps:#1d1b3d;--fv-add:#46b97c;--fv-addbg:#163223;--fv-hot:#ffb35c;--fv-hotbg:#3a2a12;--fv-saf:#ff9440;--fv-saf-ink:#1f0d00;--fv-sh:0 2px 10px rgba(0,0,0,.4)}
+html body .ff-sh.ff-sh:not(.dp-sh){background:var(--fv-bg)}
+html body .ff-sh.ff-sh:not(.dp-sh) .sh-head{background:linear-gradient(135deg,#1e1b4b,#4338ca);color:#fff;border-radius:16px;padding:10px 12px;margin:0 0 8px}
+html body .ff-sh.ff-sh:not(.dp-sh) .sh-head h3{color:#fff;font-size:17px}html body .ff-sh.ff-sh:not(.dp-sh) .sh-head h3 small{color:#c7d2fe;font-weight:600}html body .ff-sh.ff-sh:not(.dp-sh) .sh-head .x{background:rgba(255,255,255,.16);color:#fff}
+/* आँकड़ा-कार्ड */
+html body .ff-sh.ff-sh:not(.dp-sh) .sgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0;border:1px solid var(--fv-ln);background:var(--fv-sf);box-shadow:var(--fv-sh);border-radius:16px;white-space:normal;margin:0 0 8px}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgs.sgmt{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgc{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:1px;padding:8px 8px 9px;min-width:0;border:0;border-right:1px solid var(--fv-ln);background:none;text-align:left;font:inherit;color:var(--fv-ink);position:relative}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgc:last-child{border-right:0}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgc i{font-style:normal;width:24px;height:24px;border-radius:8px;background:var(--fv-ps);display:grid;place-items:center;font-size:13px;margin-bottom:2px}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgc span{font-size:11px;color:var(--fv-mu);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgc b{font-size:17px;font-weight:900;color:var(--fv-ink);line-height:1.15;font-variant-numeric:tabular-nums}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgs-t:last-child b{color:var(--fv-pri)}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgs-d{font-size:11px;font-weight:800;white-space:nowrap}html body .ff-sh.ff-sh:not(.dp-sh) .sgs-d small{font-weight:600;color:var(--fv-mu)}html body .ff-sh.ff-sh:not(.dp-sh) .sgs-d.up{color:var(--fv-add)}html body .ff-sh.ff-sh:not(.dp-sh) .sgs-d.dn{color:#c42f28}
+html[data-theme="dark"] body .ff-sh.ff-sh:not(.dp-sh) .sgs-d.dn{color:#f0675d}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgs-g{cursor:default}html body .ff-sh.ff-sh:not(.dp-sh) button.sgs-g{cursor:pointer;min-height:38px}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgs.low .sgs-g b{color:#c42f28}html body .ff-sh.ff-sh:not(.dp-sh) .sgs.mid .sgs-g b{color:#b45309}html body .ff-sh.ff-sh:not(.dp-sh) .sgs.ok .sgs-g b{color:var(--fv-add)}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgs-bar{position:relative;display:block;width:100%;height:5px;border-radius:9px;background:var(--fv-ln);margin-top:3px;left:auto;right:auto;bottom:auto}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgs-bar u{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:#dc2626}html body .ff-sh.ff-sh:not(.dp-sh) .sgs.mid .sgs-bar u{background:#d97706}html body .ff-sh.ff-sh:not(.dp-sh) .sgs.ok .sgs-bar u{background:var(--fv-add)}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgs-bar s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--fv-ink);opacity:.5}
+/* चिप्स */
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-nav{gap:6px;padding:2px 0 8px}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-nv{background:var(--fv-sf);color:var(--fv-ink);border:1px solid var(--fv-ln);box-shadow:var(--fv-sh);border-radius:99px;font-weight:700;min-height:38px;padding:0 14px}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-nv:active,html body .ff-sh.ff-sh:not(.dp-sh) .ff-nv:focus-visible{background:var(--fv-pri);color:#fff;border-color:var(--fv-pri)}
+/* हिस्से का शीर्षक */
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-sec h4,html body .ff-sh.ff-sh:not(.dp-sh) .mt-h{display:flex;align-items:center;gap:8px;margin:12px 2px 8px;font-size:17px;font-weight:800;color:var(--fv-ink);border:0;padding:0}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-sec h4::after{content:"";flex:1;order:2;border-top:2px dotted var(--fv-ln);min-width:12px}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-sec h4 small{order:3;margin-left:0;background:var(--fv-pri2);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+html[data-theme="dark"] body .ff-sh.ff-sh:not(.dp-sh) .ff-sec h4 small{background:var(--fv-pri);color:#0a0b14}
+/* टाइल */
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-grid{gap:8px}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-t{position:relative;gap:5px}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-full{background:var(--fv-sf);border:1px solid var(--fv-ln);border-radius:16px;box-shadow:var(--fv-sh);padding:0 0 46px;overflow:hidden}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-full:has(~.ff-st){border-color:var(--fv-add);box-shadow:0 0 0 2px var(--fv-addbg),var(--fv-sh)}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-ph,html body .ff-sh.ff-sh:not(.dp-sh) .ff-full img,html body .ff-sh.ff-sh:not(.dp-sh) .ff-full i{height:84px}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-full > b{margin-top:6px;padding:0 8px;font-size:12px;font-weight:800;color:var(--fv-ink);text-align:left;min-height:2.3em}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-full small{display:block;padding:0 8px;font-size:11px;color:var(--fv-mu);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-p{position:absolute;left:0;bottom:0;height:42px;display:flex;align-items:center;margin:0;padding:0 8px;background:none;color:var(--fv-ink);font-size:15px;font-weight:900;border-radius:0}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-p::after{display:none}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-hot{background:var(--fv-hotbg);color:var(--fv-hot);border:0;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-add{left:auto;right:6px;top:auto;bottom:6px;transform:none;height:30px;padding:0 10px;border-radius:10px;background:var(--fv-add);color:#fff;border:0;font-size:13px;box-shadow:0 2px 6px rgba(21,128,61,.3)}
+html[data-theme="dark"] body .ff-sh.ff-sh:not(.dp-sh) .ff-add{color:#0a0b14}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-st{left:6px;right:6px;top:auto;bottom:4px;transform:none;height:38px;border-radius:12px;background:var(--fv-add);justify-content:space-between;box-shadow:0 2px 6px rgba(21,128,61,.3)}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-st b{font-size:15px;min-width:0}html body .ff-sh.ff-sh:not(.dp-sh) .ff-st small{font-size:11px;font-weight:700;opacity:.9;pointer-events:none;margin-right:auto;margin-left:3px}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-st button{width:36px;height:38px}
+html[data-theme="dark"] body .ff-sh.ff-sh:not(.dp-sh) .ff-st,html[data-theme="dark"] body .ff-sh.ff-sh:not(.dp-sh) .ff-st button{color:#0a0b14}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-half{background:var(--fv-ps);color:var(--fv-pri);border:1px solid transparent;border-radius:10px;font-weight:800;min-height:32px}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-kt{background:var(--fv-sf);border-color:var(--fv-ln)}
+/* मिठाई */
+html body .ff-sh.ff-sh:not(.dp-sh) .mt-h{flex-wrap:wrap}html body .ff-sh.ff-sh:not(.dp-sh) .mt-h span{font-size:11px;color:var(--fv-mu);font-weight:600}
+html body .ff-sh.ff-sh:not(.dp-sh) .mt-b{position:relative;background:var(--fv-sf);border:1px solid var(--fv-ln);border-radius:16px;box-shadow:var(--fv-sh);overflow:hidden}
+html body .ff-sh.ff-sh:not(.dp-sh) .mt-b > b{color:var(--fv-ink)}html body .ff-sh.ff-sh:not(.dp-sh) .mt-b > span:not(.mt-pl){display:block;text-align:left;padding:0 58px 6px 8px;color:var(--fv-ink);font-weight:900;white-space:nowrap}
+html body .ff-sh.ff-sh:not(.dp-sh) .mt-pl{position:absolute;right:5px;bottom:5px;height:24px;padding:0 8px;border-radius:8px;background:var(--fv-add);color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;pointer-events:none}
+html[data-theme="dark"] body .ff-sh.ff-sh:not(.dp-sh) .mt-pl{color:#0a0b14}
+html body .ff-sh.ff-sh:not(.dp-sh) .mt-b .ff-n{background:var(--fv-pri);color:#fff}
+/* नीचे की बिल-पट्टी */
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-go{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 6px 6px 12px;border-radius:16px;background:var(--fv-pri2);color:#fff;border:0;text-align:left;box-shadow:0 6px 18px rgba(30,27,75,.35)}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-go[disabled]{opacity:.75}
+html body .ff-sh.ff-sh:not(.dp-sh) .fg-c{position:relative;font-size:22px}html body .ff-sh.ff-sh:not(.dp-sh) .fg-c i{position:absolute;top:-6px;right:-10px;min-width:18px;height:18px;border-radius:99px;background:var(--fv-saf);color:var(--fv-saf-ink);font-style:normal;font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px}
+html body .ff-sh.ff-sh:not(.dp-sh) .fg-t{display:flex;flex-direction:column;min-width:0;flex:1}html body .ff-sh.ff-sh:not(.dp-sh) .fg-t b{font-size:15px}html body .ff-sh.ff-sh:not(.dp-sh) .fg-t small{font-size:11px;color:#c7d2fe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .ff-sh.ff-sh:not(.dp-sh) .fg-a{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body .ff-sh.ff-sh:not(.dp-sh) .fg-b{background:var(--fv-saf);color:var(--fv-saf-ink);font-weight:900;font-size:14px;padding:0 12px;height:44px;border-radius:12px;display:flex;align-items:center;white-space:nowrap}
+html[data-theme="dark"] body .ff-sh.ff-sh:not(.dp-sh) .ff-go{background:#1d1b3d;border:1px solid var(--fv-ln)}
+/* और काम */
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-mh{margin:16px 2px 6px;font-size:15px;font-weight:800;color:var(--fv-ink)}html body .ff-sh.ff-sh:not(.dp-sh) .ff-ktb{width:100%;min-height:42px}
 `;document.head.appendChild(st);
 })();

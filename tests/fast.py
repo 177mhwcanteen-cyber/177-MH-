@@ -133,7 +133,7 @@ async def main():
         t2 = await pg.evaluate("SFF.reserveTok()"); assert t2 == 2, t2
         st = await pg.evaluate("SFF.stats()"); assert st["plates"] == 3 and st["full"] == 2 and st["half"] == 1 and st["bills"] == 1 and st["amt"] == 170, st
         await pg.evaluate("closeSheet&&closeSheet()"); await pg.click("#ffBtn"); await pg.wait_for_timeout(200)
-        g0 = await pg.inner_text("#ffGoal"); assert "₹170" in g0 and "अगला #3" in g0 and "1 कटे" in g0, g0
+        g0 = await pg.inner_text("#ffGoal"); assert "₹170" in g0 and "#3" in g0 and "टोकन कटे\n1" in g0, g0
         # ✕ से शीट बंद (01-12: पहले नहीं होती थी)
         await pg.click(".ff-sh .x[data-close]"); await pg.wait_for_timeout(150)
         assert await pg.locator(".ff-sh").count() == 0, "✕ से बंद नहीं हुई"
@@ -247,7 +247,7 @@ async def main():
           S.dayBills=[{no:'G1',date:d,ts:now-60000,tok:7,lines:[{id:'ff-dosa-masala',amt:2500,qty:25},{id:mt,amt:1500,qty:3},{id:'zz-kirana',amt:999,qty:1}]},
                       {no:'G2',date:d,ts:now,cancelled:true,lines:[{id:'ff-dosa-masala',amt:9999,qty:1}]}];
           localStorage.removeItem('se_tok_'+d);SFF.yday=[[0,4000,500],[1439,3000,300]];S.isOwner=false;const h=SFF.stripHTML('ff'),m=SFF.stripHTML('mt'),T=SFF.segSum(SFF.segToday());
-          return [T.ff,T.mt,h.includes('₹2,500'),h.includes('25%'),h.includes('▼ ₹1,500'),h.includes('अगला <b>#8'),m.includes('▲ ₹1,000'),m.includes('🎟️'),h.includes('data-sgedit')]}""")
+          return [T.ff,T.mt,h.includes('₹2,500'),h.includes('25%'),h.includes('▼ ₹1,500'),h.includes('<b>#8</b>'),m.includes('▲ ₹1,000'),m.includes('🎟️'),h.includes('data-sgedit')]}""")
         print("goal", g); assert g == [2500, 1500, True, True, True, True, True, False, False], g
         await pg.evaluate("S.isOwner=true;SFF.sheet()"); await pg.wait_for_timeout(300)
         assert await pg.locator("#ffGoal.sgs").count() == 1 and await pg.locator("#mtSec + #mtGoal").count() == 1, "⚡ में पट्टी, 🍬 मिठाई में अपनी पट्टी"
