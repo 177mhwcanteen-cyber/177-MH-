@@ -242,6 +242,20 @@ async def main():
         await pg.evaluate("S.items=S.items.filter(i=>i.id!=='ff-new-test');S.settings.kotSel={};closeSheet()")
         assert not errs, errs
         print("✓ 🎟️ टोकन का चुनाव")
+        # 🎯 08-12: फास्ट फूड / मिठाई-काउंटर की आज की बिक्री बनाम ₹10,000 लक्ष्य + कल इसी समय से तुलना (साथी को भी)
+        g = await pg.evaluate("""()=>{const mt=SFF.ctrIds()[0],d=today(),now=Date.now();
+          S.dayBills=[{no:'G1',date:d,ts:now-60000,lines:[{id:'ff-dosa-masala',amt:2500,qty:25},{id:mt,amt:1500,qty:3},{id:'zz-kirana',amt:999,qty:1}]},
+                      {no:'G2',date:d,ts:now,cancelled:true,lines:[{id:'ff-dosa-masala',amt:9999,qty:1}]}];
+          SFF.yday=[[0,4000,500],[1439,3000,300]];S.isOwner=false;const h=SFF.goalHTML(),T=SFF.segSum(SFF.segToday());
+          return [T.ff,T.mt,h.includes('₹7,500 बाकी'),h.includes('कल ₹7,000'),h.includes('▼ ₹1,500 पीछे'),h.includes('data-sgedit')]}""")
+        print("goal", g); assert g == [2500, 1500, True, True, True, False], g
+        await pg.evaluate("S.isOwner=true;SFF.sheet()"); await pg.wait_for_timeout(300)
+        assert await pg.locator("#ffGoal .sg-c").count() == 2, "⚡ शीट के ऊपर दो लक्ष्य-कार्ड"
+        await pg.click("[data-sgedit]"); await pg.fill("#sgF","12000"); await pg.click("[data-sgsave]"); await pg.wait_for_timeout(200)
+        assert await pg.evaluate("SFF.goal().ff===12000"), "मालिक लक्ष्य बदल सके"
+        await pg.screenshot(path=f"{SHOTS}/ff-goal.png"); await pg.evaluate("S.settings.segGoal=null;S.dayBills=[];closeSheet()")
+        assert not errs, errs
+        print("✓ 🎯 बिक्री-लक्ष्य")
         print("✅ फास्ट फूड + बिल नंबर टेस्ट पास")
 
 

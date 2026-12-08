@@ -96,6 +96,38 @@ SFF.stats=function(){const r={amt:0,plates:0,full:0,half:0,bills:0,toks:0,by:{}}
   (S.dayBills||[]).filter(b=>b&&!b.cancelled&&b.mode!=="inst"&&(b.date||d)===d).forEach(b=>{let has=0;(b.lines||[]).forEach(l=>{if(!SFF.isKot(l))return;has=1;r.amt+=+l.amt||0;
     const q=+l.qty||0;if(SFF.plateTag(l)){r.plates+=q;HALF.has(l.id)?r.half+=q:r.full+=q}r.by[l.id]=(r.by[l.id]||0)+q});if(has){r.bills++;if(b.tok)r.toks++}});
   r.amt=Math.round(r.amt);return r};
+
+/* 🎯 08-12 (विक्रम जी): "रोज़ फास्ट फूड ₹10,000 और मिठाई-काउंटर ₹10,000 — आज और कल की बिक्री दिखे, साथी को भी, ताकि डोसा वाले पर दबाव रहे"।
+   फास्ट फूड = ⚡ शीट का मेन्यू (SFF.kotDef), मिठाई = 🍬 मिठाई काउंटर (SFF.ctrSet: मिठाई, पनीर…)। लक्ष्य settings.segGoal {ff,mt} (मालिक बदले)।
+   आज = S.dayBills (सबके फोन में पहले से); कल = days/<कल>/bills एक बार पढ़कर फोन में (LS se_seg_<तारीख>) — दिन में एक ही पढ़ाई।
+   "कल इसी समय तक" से तुलना = सही दबाव (सुबह 10 बजे ₹10,000 से तुलना बेमानी)। ब्योरा docs/बिक्री-लक्ष्य-प्रॉम्प्ट-08-12.txt */
+SFF.goal=()=>{const g=(typeof S!=="undefined"&&S.settings&&S.settings.segGoal)||{};return {ff:+g.ff||10000,mt:+g.mt||10000}};
+const okBill=b=>b&&!b.cancelled&&b.mode!=="inst";
+const minOf=ts=>{const t=new Date(+ts||0);return t.getHours()*60+t.getMinutes()};
+/* एक बिल → [मिनट, फास्ट ₹, मिठाई ₹] */
+SFF.segRow=function(b){let f=0,m=0;const cs=SFF.ctrSet();(b.lines||[]).forEach(l=>{if(!l||l.sx)return;const a=+l.amt||0;if(SFF.kotDef(l.id))f+=a;else if(cs.has(l.id))m+=a});return [minOf(b.ts||b.at||0),Math.round(f),Math.round(m)]};
+SFF.segSum=(rows,upto)=>rows.reduce((r,x)=>{if(upto==null||x[0]<=upto){r.ff+=x[1];r.mt+=x[2];if(x[1])r.fb++;if(x[2])r.mb++}return r},{ff:0,mt:0,fb:0,mb:0});
+SFF.segToday=function(){const d=today();return (S.dayBills||[]).filter(b=>okBill(b)&&(b.date||d)===d).map(SFF.segRow)};
+SFF.yday=null;SFF._yl=0;
+SFF.loadYday=async function(){const y=new Date();y.setDate(y.getDate()-1);const yd=today(y),k="se_seg_"+yd;
+  try{const c=JSON.parse(localStorage.getItem(k)||"null");if(c&&Array.isArray(c.r)){SFF.yday=c.r;return}}catch(e){}
+  if(SFF._yl||S.demo||!S.db)return;SFF._yl=1;
+  try{const q=await S.db.collection("days/"+yd+"/bills").get();const r=q.docs.map(x=>x.data()).filter(okBill).map(SFF.segRow);SFF.yday=r;
+    try{Object.keys(localStorage).filter(x=>x.startsWith("se_seg_")&&x!==k).forEach(x=>localStorage.removeItem(x));localStorage.setItem(k,JSON.stringify({r}))}catch(e){}
+    const b=document.getElementById("ffGoal");if(b)b.outerHTML=SFF.goalHTML()}catch(e){SFF._yl=0}};
+const rsg=v=>"₹"+Math.round(+v||0).toLocaleString("en-IN");
+SFF.goalHTML=function(){try{if(!SFF.yday)setTimeout(()=>SFF.loadYday(),0)}catch(e){}
+  const G=SFF.goal(),now=minOf(Date.now()),T=SFF.segSum(SFF.segToday()),Y=SFF.yday?SFF.segSum(SFF.yday):null,YN=SFF.yday?SFF.segSum(SFF.yday,now):null;
+  const card=(k,ic,nm)=>{const v=T[k],g=G[k],p=Math.min(100,Math.round(v/g*100)),yv=Y?Y[k]:null,yn=YN?YN[k]:null,yp=yv!=null?Math.min(100,Math.round(yv/g*100)):null;
+    const left=Math.max(0,g-v),df=yn!=null?v-yn:null,cls=p>=100?"ok":p>=60?"mid":"low";
+    return `<div class="sg-c ${cls}" role="group" aria-label="${nm}: आज ${rsg(v)}, लक्ष्य ${rsg(g)}">
+      <div class="sg-h"><span>${ic} ${nm}</span><b>${rsg(v)}</b></div>
+      <div class="sg-bar" aria-hidden="true"><i style="width:${p}%"></i>${yp!=null?`<u style="left:${yp}%" title="कल का कुल"></u>`:""}</div>
+      <div class="sg-f"><span>${p>=100?"🎉 लक्ष्य पूरा":"🎯 "+rsg(g)+" · "+rsg(left)+" बाकी"}</span><span>${p}%</span></div>
+      <div class="sg-y">${yv!=null?`कल ${rsg(yv)}${df!=null?` · <b class="${df>=0?"up":"dn"}">${df>=0?"▲":"▼"} ${rsg(Math.abs(df))} ${df>=0?"आगे":"पीछे"}</b> (कल इसी समय से)`:""}`:"कल का हिसाब आ रहा है…"}</div></div>`};
+  return `<div class="sg" id="ffGoal">${card("ff","⚡","फास्ट फूड")}${card("mt","🍬","मिठाई काउंटर")}${S.isOwner?`<button type="button" class="sg-e" data-sgedit aria-label="लक्ष्य बदलें">🎯 लक्ष्य बदलें</button>`:""}</div>`};
+SFF.goalEdit=function(){const g=SFF.goal(),b=document.getElementById("ffGoal");if(!b||!S.isOwner)return;
+  b.insertAdjacentHTML("beforeend",`<div class="sg-ed"><label>⚡ ₹<input id="sgF" inputmode="numeric" value="${g.ff}" aria-label="फास्ट फूड का रोज़ का लक्ष्य"></label><label>🍬 ₹<input id="sgM" inputmode="numeric" value="${g.mt}" aria-label="मिठाई का रोज़ का लक्ष्य"></label><button type="button" data-sgsave>✓ सेव</button></div>`)};
 const inCart=id=>(S.cart||[]).filter(l=>l.id===id).reduce((a,l)=>a+(+l.qty||0),0);
 SFF.html=function(){if(SFF.kotMode)return SFF.kotHTML();const st=SFF.stats(),fp=st.plates?Math.round(st.full/st.plates*100):0,t7=(typeof S!=="undefined"&&S.top7)||{};
   const tile=i=>{const f=SFF.LIST.find(x=>x.id===i.id),h=f&&f.half&&it(f.half),ph=window.SE&&SE.photoSrc?SE.photoSrc(i):"",n=inCart(i.id),nh=h?inCart(h.id):0;
@@ -112,7 +144,7 @@ SFF.html=function(){if(SFF.kotMode)return SFF.kotHTML();const st=SFF.stats(),fp=
   const cartN=(S.cart||[]).length,cartT=(S.cart||[]).reduce((a,l)=>a+(+l.amt||0),0);
   /* 📏 03-12 (4) (विक्रम जी: "थोड़ा छोटा, ज़्यादा तामझाम ना हो") — आँकड़े एक पतली पट्टी में, शाबाश-लाइन हटी; बिल-बटन + जुड़े सामान की पट्टी नीचे #ffFoot में */
   void cartN;void cartT;
-  return `<div class="ff-stat ff-mini" title="${fp>=80?"शाबाश! ज़्यादातर फुल प्लेट":"ग्राहक को पहले फुल प्लेट बताइए"}"><span>आज <b>${rsf(st.amt)}</b></span><span><b>${Math.round(st.plates)}</b> प्लेट</span><span><b>${st.bills}</b> टोकन</span><span><b>${fp}%</b> फुल</span></div>
+  return SFF.goalHTML()+`<div class="ff-stat ff-mini" title="${fp>=80?"शाबाश! ज़्यादातर फुल प्लेट":"ग्राहक को पहले फुल प्लेट बताइए"}"><span>आज <b>${rsf(st.amt)}</b></span><span><b>${Math.round(st.plates)}</b> प्लेट</span><span><b>${st.bills}</b> टोकन</span><span><b>${fp}%</b> फुल</span></div>
   <nav class="ff-nav" aria-label="मेन्यू के हिस्से">${nav}</nav>${secs}`};
 SFF.moreHTML=function(){return `<div class="row2" style="margin:8px 0 0"><button type="button" class="big ghost" data-ffcodes>🏷️ बारकोड छापें</button><button type="button" class="big ghost" data-prnsheet>🖨️ प्रिंटर</button></div>
   ${S.isOwner?`<div class="seg" style="margin-top:8px"><span class="note" style="align-self:center">मेन्यू से बाहर वाले (दाबेली)</span><button class="chip" data-ffoff="1" aria-pressed="${SFF.offOn()}">छिपे</button><button class="chip" data-ffoff="0" aria-pressed="${!SFF.offOn()}">दिखें</button></div>
@@ -186,6 +218,8 @@ document.addEventListener("click",e=>{const t=e.target;let b;
   if((b=t.closest("[data-ffdel]"))){const k=+b.dataset.ffdel,l=(S.cart||[])[k];if(l){if(typeof rmLog==="function")rmLog({...l});S.cart.splice(k,1);try{refreshAfterCart()}catch(x){}try{toast("✕ "+(l.name||"")+" बिल से हटाया")}catch(x){}}redraw();return}
   if((b=t.closest("[data-ffnav]"))){const el=document.getElementById(b.dataset.ffnav==="mt"?"mtSec":"ffs-"+b.dataset.ffnav);if(el)el.scrollIntoView({block:"start",behavior:"smooth"});return}
   if(t.closest("[data-ffgo]")){if(typeof closeSheet==="function")closeSheet();try{openCheckout()}catch(x){}return}
+  if(t.closest("[data-sgedit]")){if(!document.querySelector(".sg-ed"))SFF.goalEdit();return}
+  if(t.closest("[data-sgsave]")&&S.isOwner){const f=+document.getElementById("sgF").value||10000,m=+document.getElementById("sgM").value||10000;S.settings=S.settings||{};S.settings.segGoal={ff:f,mt:m};try{saveSetting({segGoal:{ff:f,mt:m}})}catch(x){}const g=document.getElementById("ffGoal");if(g)g.outerHTML=SFF.goalHTML();return}
   if(t.closest("[data-ffkot]")){SFF.kotMode=!SFF.kotMode;redraw();const b2=document.getElementById("ffBody");if(b2)b2.scrollIntoView({block:"start"});return}
   if((b=t.closest("[data-kott]"))&&S.isOwner){const nv=SFF.kotToggle(b.dataset.kott);try{toast((nv?"🎟️ टोकन चालू — ":"टोकन बंद — ")+((it(b.dataset.kott)||{}).name||""))}catch(x){}redraw();return}
   if(t.closest("[data-ffcodes]")){SFF.printCodes();return}
@@ -204,6 +238,19 @@ const st=document.createElement("style");st.textContent=`
 #sbar .ffbtn{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:0;border-radius:12px;cursor:pointer;
   background:linear-gradient(160deg,#dc2626,#ea580c);color:#fff;box-shadow:0 4px 12px rgba(220,38,38,.35);padding:2px 0}
 #sbar .ffbtn span{font-size:22px;line-height:1.05}#sbar .ffbtn small{font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 6px}
+.sg-c{border-radius:12px;padding:7px 9px 6px;background:var(--card,#fff);border:1.5px solid #e2e8f0;display:flex;flex-direction:column;gap:3px;min-width:0}
+.sg-c.low{border-color:#fca5a5;background:#fff7f7}.sg-c.mid{border-color:#fcd34d;background:#fffdf5}.sg-c.ok{border-color:#86efac;background:#f3fdf6}
+.sg-h{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:12px;font-weight:700;color:#334155}.sg-h b{font-size:18px;color:#0f172a}
+.sg-bar{position:relative;height:9px;border-radius:99px;background:#e2e8f0;overflow:visible}.sg-bar i{display:block;height:100%;border-radius:99px;background:#dc2626;transition:width .4s}
+.sg-c.mid .sg-bar i{background:#d97706}.sg-c.ok .sg-bar i{background:#16a34a}
+.sg-bar u{position:absolute;top:-3px;width:2px;height:15px;background:#0f172a;border-radius:2px;opacity:.55}
+.sg-f{display:flex;justify-content:space-between;font-size:11px;color:#475569}.sg-f span:last-child{font-weight:800}
+.sg-y{font-size:11px;color:#64748b;line-height:1.3}.sg-y b.up{color:#15803d}.sg-y b.dn{color:#b91c1c}
+.sg-e{grid-column:1/-1;justify-self:end;border:0;background:none;color:#1e40af;font-weight:700;font-size:12px;min-height:30px;padding:0 6px}
+.sg-ed{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sg-ed label{font-size:13px;font-weight:700}.sg-ed input{width:80px;min-height:38px;border:1px solid #cbd5e1;border-radius:8px;padding:0 6px;font:inherit}
+.sg-ed button{min-height:38px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;padding:0 12px}
+html.dark .sg-c,[data-theme=dark] .sg-c{background:#111827;border-color:#334155}html.dark .sg-h,html.dark .sg-h b,[data-theme=dark] .sg-h b{color:#f1f5f9}
 .ff-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:linear-gradient(135deg,#1e3a8a,#0f172a);color:#fff;border-radius:16px;padding:10px 6px}
 .ff-stat div{display:flex;flex-direction:column;align-items:center}.ff-stat b{font-size:19px}.ff-stat span{font-size:11px;opacity:.85}
 .ff-bar{height:8px;border-radius:99px;background:#fde68a;margin:8px 2px 0;overflow:hidden}.ff-bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e)}
