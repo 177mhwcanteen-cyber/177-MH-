@@ -99,7 +99,12 @@ def main():
     if only:
         items = [i for i in items if i["id"] in only]
     found = miss = 0
+    t0 = time.time(); LIMIT = float(os.environ.get("OFF_MIN", "40")) * 60
     for n, it in enumerate(items, 1):
+        if time.time() - t0 > LIMIT:
+            print(f"⏸ समय पूरा — {n-1}/{len(items)} तक; अगली बार यहीं से आगे", flush=True); break
+        if it["id"] in idx and not only and idx[it["id"]].get("why") == "OFF में नहीं" and time.time() - idx[it["id"]].get("ts", 0) < 7 * 864e2 * 100:
+            continue
         if it["id"] in idx and idx[it["id"]].get("ok") and not only:
             continue
         p = product(it["bc"])
@@ -120,7 +125,7 @@ def main():
         else:
             rec["ok"] = False; rec["why"] = "OFF में नहीं"; miss += 1
         idx[it["id"]] = rec
-        if n % 25 == 0:
+        if n % 10 == 0:
             json.dump(idx, open(idx_p, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
             print(f"{n}/{len(items)} मिली {found} नहीं {miss}", flush=True)
     json.dump(idx, open(idx_p, "w", encoding="utf-8"), ensure_ascii=False, indent=0)

@@ -20,10 +20,13 @@ jobs:
           if git show-ref --quiet refs/heads/foto-off; then git worktree add /tmp/fo foto-off; else git worktree add --orphan -b foto-off /tmp/fo; fi
       - run: pip install pillow
       - name: फोटो लाओ
+        timeout-minutes: 45
+        continue-on-error: true
         run: |
           ONLY=$(grep -o 'only=[^ ]*' .github/photo-request 2>/dev/null | cut -d= -f2 || true)
           if [ -n "$ONLY" ]; then python3 scripts/off_photos.py . /tmp/fo --only "$ONLY"; else python3 scripts/off_photos.py . /tmp/fo; fi
       - name: सहेजो
+        if: always()
         run: |
           cd /tmp/fo
           git config user.name "photo-off bot"; git config user.email "actions@users.noreply.github.com"
