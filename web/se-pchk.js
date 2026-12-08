@@ -177,7 +177,7 @@ SPC.preview=function(it,mrp,sale,cost){mrp=n(mrp);sale=n(sale);cost=own()?n(cost
   if(mrp>0&&sale>0){if(sale>mrp+0.009)P.push(`<b class="r">⛔ MRP से ${RS(sale-mrp)} ज़्यादा</b>`);else{const d=Math.round((mrp-sale)/mrp*100);P.push(`<b class="${d>=SPC.max()?"r":d>=10?"o":"g"}">→ ${d}% छूट</b>`)}}
   if(cost>0&&sale>0)P.push(sale<cost-0.009?`खरीद ${RS(cost)} → <b class="r">📉 घाटा</b>`:`खरीद ${RS(cost)} → <b class="g">${Math.round((sale-cost)/cost*100)}% मुनाफ़ा</b>`);
   return P.join(" · ")};
-SPC.editPop=function(it){if(!it)return;if(it.sx){toast("🥬 "+it.name+" का भाव सब्ज़ी एक्सप्रेस से आता है — वहीं बदलें, यहाँ अपने-आप आ जाएगा");return}if(it.virtual)return;
+SPC.editPop=function(it){if(!it)return;if(it.sx){if(window.SSX&&SSX.ratePop)SSX.ratePop(it);return}if(it.virtual)return;
   const sh=document.getElementById("sheet");if(!sh)return;const u=(typeof UNITS!=="undefined"&&UNITS[it.unit])||it.unit||"";const rk=rkCode(it),cost=costOf(it);
   const hd=document.querySelector("header"),top=hd?Math.max(8,Math.round(hd.getBoundingClientRect().bottom)+6):60;const mine=own()?[]:myChg();
   sh.innerHTML=`<div class="qscrim" data-close></div><div class="qpop spc-ep" style="top:${top}px" role="dialog" aria-label="${E(it.name)} — MRP, भाव, रैक">

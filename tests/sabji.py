@@ -28,7 +28,15 @@ async def main():
     await pg.evaluate("S.cat='all';renderBill()");await pg.fill("#q","potato 1.5");await pg.wait_for_timeout(400)
     await pg.click('#grid [data-item="sx-aalu"] .tile');await pg.wait_for_timeout(400)
     c=await pg.evaluate("S.cart.map(l=>[l.id,l.qty,l.rate,l.amt])");ok(c==[["sx-aalu",1.5,30,45]],"खोज 'potato 1.5' → 1.5 किलो ₹45")
-    await pg.evaluate("SR.rateSheet(item('sx-kela'))");ok(not await pg.evaluate("!!document.querySelector('.sheet')"),"भाव-मोड: सब्ज़ी का भाव 177 में नहीं बदलता")
+    # 🏪 08-12: 177 का अपना भाव (सिर्फ़ 177 में; सब्ज़ी एक्सप्रेस का वैसा ही) — साथी भी
+    await pg.evaluate("S.demo=false;S.db=firebase.firestore();S.uid='u2';S.isOwner=false;SR.rateSheet(item('sx-kela'))")
+    ok(await pg.evaluate("!!document.querySelector('.sx-rp #sxRn')"),"🥬 भाव-मोड: सब्ज़ी पर 177 का भाव-पॉपअप")
+    await pg.fill("#sxRn","60");await pg.click("[data-sxsave]");await pg.wait_for_timeout(400)
+    r=await pg.evaluate("""async()=>{const d=await firebase.firestore().doc('days/_sx/meta/rate').get();const it=item('sx-kela');
+      const pl=await firebase.firestore().collection('priceLog').get();return [it.sale,it.sxBase,it.sxLoc,(d.data().r['sx-kela']||{}).s,pl.docs.map(x=>x.data()).filter(x=>x.sx&&x.itemId==='sx-kela').length]}""")
+    ok(r==[60,50,1,60,1],"177 में केला ₹60 (सब्ज़ी एक्सप्रेस ₹50 वैसा ही), priceLog में दर्ज: %s"%r)
+    await pg.evaluate("SPC.editPop(item('sx-kela'))");await pg.click("[data-sxback]");await pg.wait_for_timeout(400)
+    ok(await pg.evaluate("item('sx-kela').sale===50&&!item('sx-kela').sxLoc&&!Object.keys(SSX.ovr).length"),"↩ वापस सब्ज़ी एक्सप्रेस का भाव")
     await pg.evaluate("S.settings.sxOff=true;SSX.merge()");ok(await pg.evaluate("!S.items.some(i=>i.sx)"),"मालिक बंद करे (settings.sxOff) तो हट जाएँ")
     await pg.screenshot(path=SH+"/sabji.png")
     ok(not errs,"JS error नहीं "+str(errs[:2]))
