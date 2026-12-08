@@ -1,0 +1,282 @@
+{
+ "b8906007285018": {
+  "name": "FORTUNE BESAN 500G",
+  "bc": "8906007285018",
+  "src": "https://world.openfoodfacts.org/product/8906007285018",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8904043901015": {
+  "name": "TATA SALT 1KG",
+  "bc": "8904043901015",
+  "src": "https://world.openfoodfacts.org/product/8904043901015",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901786270507": {
+  "name": "EVEREST DRY MANGO (AMCHUR) POWDER 50 G",
+  "bc": "8901786270507",
+  "src": "https://world.openfoodfacts.org/product/8901786270507",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901786151004": {
+  "name": "EVEREST MEAT MASALA 100 G",
+  "bc": "8901786151004",
+  "src": "https://world.openfoodfacts.org/product/8901786151004",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901786020508": {
+  "name": "EVEREST TEA MASALA 50 G",
+  "bc": "8901786020508",
+  "src": "https://world.openfoodfacts.org/product/8901786020508",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901786171002": {
+  "name": "EVEREST TANDOORI CHICKEN MASALA 100 G",
+  "bc": "8901786171002",
+  "src": "https://world.openfoodfacts.org/product/8901786171002",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901808000044": {
+  "name": "WEIKFIELD CORN STARCH 100 G",
+  "bc": "8901808000044",
+  "src": "https://world.openfoodfacts.org/product/8901808000044",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901786410507": {
+  "name": "EVEREST KASHMIRILAL CHILLI POWDER 50 G",
+  "bc": "8901786410507",
+  "src": "https://world.openfoodfacts.org/product/8901786410507",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901786100507": {
+  "name": "EVEREST GARAM MASALA 50 G",
+  "bc": "8901786100507",
+  "src": "https://world.openfoodfacts.org/product/8901786100507",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901786330508": {
+  "name": "EVEREST WHITE PEPPER POWDER 50 G",
+  "bc": "8901786330508",
+  "src": "https://world.openfoodfacts.org/product/8901786330508",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "k-ev-biryani": {
+  "name": "Everest Shahi Biryani Masala 50g",
+  "bc": "8901786140503",
+  "src": "https://world.openfoodfacts.org/product/8901786140503",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901786080502": {
+  "name": "EVEREST SAMBHAR MASALA 50 G",
+  "bc": "8901786080502",
+  "src": "https://world.openfoodfacts.org/product/8901786080502",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901786060504": {
+  "name": "EVEREST CHAAT MASALA 50 G",
+  "bc": "8901786060504",
+  "src": "https://world.openfoodfacts.org/product/8901786060504",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901786070503": {
+  "name": "EVEREST PAV BHAJI MASALA 50 G",
+  "bc": "8901786070503",
+  "src": "https://world.openfoodfacts.org/product/8901786070503",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901786090501": {
+  "name": "EVEREST CHHOLE MASALA 50 G",
+  "bc": "8901786090501",
+  "src": "https://world.openfoodfacts.org/product/8901786090501",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901262176224": {
+  "name": "AMUL CHOCOBAR PROBIOTIC 60 ML",
+  "bc": "8901262176224",
+  "src": "https://world.openfoodfacts.org/product/8901262176224",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901262176545": {
+  "name": "AMUL BADSHAHI KULFI 60 ML",
+  "bc": "8901262176545",
+  "src": "https://world.openfoodfacts.org/product/8901262176545",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901764032912": {
+  "name": "SPRITE LEMON-LIME 250 ML",
+  "bc": "8901764032912",
+  "src": "https://world.openfoodfacts.org/product/8901764032912",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901764012914": {
+  "name": "COCA-COLA ORIGINAL TASTE 250 ML",
+  "bc": "8901764012914",
+  "src": "https://world.openfoodfacts.org/product/8901764012914",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901764042911": {
+  "name": "THUMS UP 250 ML",
+  "bc": "8901764042911",
+  "src": "https://world.openfoodfacts.org/product/8901764042911",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901262020015": {
+  "name": "AMUL CHEESE SLICES 200 G (10 SLICES)",
+  "bc": "8901262020015",
+  "src": "https://world.openfoodfacts.org/product/8901262020015",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901262010016": {
+  "name": "AMUL PASTEURISED BUTTER 100 G",
+  "bc": "8901262010016",
+  "src": "https://world.openfoodfacts.org/product/8901262010016",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901491435109": {
+  "name": "UNCLE CHIPPS SPICY 53G",
+  "bc": "8901491435109",
+  "src": "https://world.openfoodfacts.org/product/8901491435109",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901262071581": {
+  "name": "AMUL CHOCOZOO CHOCOLATE 250G",
+  "bc": "8901262071581",
+  "src": "https://world.openfoodfacts.org/product/8901262071581",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8905950003892": {
+  "name": "BIKAJI SOYA STICKS MASALA MUNCH 200G",
+  "bc": "8905950003892",
+  "src": "https://world.openfoodfacts.org/product/8905950003892",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901764032400": {
+  "name": "SPRITE 2L",
+  "bc": "8901764032400",
+  "src": "https://world.openfoodfacts.org/product/8901764032400",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901764022401": {
+  "name": "FANTA ORANGE 2L",
+  "bc": "8901764022401",
+  "src": "https://world.openfoodfacts.org/product/8901764022401",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901491366229": {
+  "name": "KURKURE SOLID MASTI 61G",
+  "bc": "8901491366229",
+  "src": "https://world.openfoodfacts.org/product/8901491366229",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8906020730472": {
+  "name": "SAVOUR DALIA WHEAT PORRIDGE 400 G",
+  "bc": "8906020730472",
+  "src": "https://world.openfoodfacts.org/product/8906020730472",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901262200677": {
+  "name": "AMUL MASTI DAHI 1 KG POUCH",
+  "bc": "8901262200677",
+  "src": "https://world.openfoodfacts.org/product/8901262200677",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901262200028": {
+  "name": "AMUL MASTI DAHI CUP",
+  "bc": "8901262200028",
+  "src": "https://world.openfoodfacts.org/product/8901262200028",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8906007280105": {
+  "name": "FORTUNE SOYA HEALTH REFINED SOYABEAN OIL 15 KG TIN",
+  "bc": "8906007280105",
+  "src": "https://world.openfoodfacts.org/product/8906007280105",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901262070454": {
+  "name": "AMUL DARK CHOCOLATE 55% 35 G",
+  "bc": "8901262070454",
+  "src": "https://world.openfoodfacts.org/product/8901262070454",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901262070010": {
+  "name": "AMUL MILK CHOCOLATE 35 G",
+  "bc": "8901262070010",
+  "src": "https://world.openfoodfacts.org/product/8901262070010",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901652140583": {
+  "name": "PRIYAGOLD PUFF CHOCO VANILLA 80 G",
+  "bc": "8901652140583",
+  "src": "https://world.openfoodfacts.org/product/8901652140583",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b5999884034469": {
+  "name": "HELL ENERGY DRINK CLASSIC 250 ML CAN",
+  "bc": "5999884034469",
+  "src": "https://world.openfoodfacts.org/product/5999884034469",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b90162602": {
+  "name": "RED BULL ENERGY DRINK 250 ML CAN",
+  "bc": "90162602",
+  "src": "https://world.openfoodfacts.org/product/90162602",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8904063253842": {
+  "name": "HALDIRAM SALTED PEANUTS",
+  "bc": "8904063253842",
+  "src": "https://world.openfoodfacts.org/product/8904063253842",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901414000896": {
+  "name": "BIKANO KAJU MIXTURE",
+  "bc": "8901414000896",
+  "src": "https://world.openfoodfacts.org/product/8901414000896",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ },
+ "b8901414015517": {
+  "name": "BIKANO SHAHI MIXTURE",
+  "bc": "8901414015517",
+  "src": "https://world.openfoodfacts.org/product/8901414015517",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-08"
+ }
+}
