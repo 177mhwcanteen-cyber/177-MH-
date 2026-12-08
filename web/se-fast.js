@@ -114,28 +114,34 @@ SFF.loadYday=async function(){const y=new Date();y.setDate(y.getDate()-1);const 
   if(SFF._yl||S.demo||!S.db)return;SFF._yl=1;
   try{const q=await S.db.collection("days/"+yd+"/bills").get();const r=q.docs.map(x=>x.data()).filter(okBill).map(SFF.segRow);SFF.yday=r;
     try{Object.keys(localStorage).filter(x=>x.startsWith("se_seg_")&&x!==k).forEach(x=>localStorage.removeItem(x));localStorage.setItem(k,JSON.stringify({r}))}catch(e){}
-    const b=document.getElementById("ffGoal");if(b)b.outerHTML=SFF.goalHTML()}catch(e){SFF._yl=0}};
+    SFF.redrawGoal()}catch(e){SFF._yl=0}};
 const rsg=v=>"₹"+Math.round(+v||0).toLocaleString("en-IN");
-SFF.goalHTML=function(){try{if(!SFF.yday)setTimeout(()=>SFF.loadYday(),0)}catch(e){}
+/* 📏 08-12 (दूसरा रूप, विक्रम जी: "छोटी जगह, डेटा रिपीट न हो, सिर्फ़ अभी की बिक्री; मिठाई वाला मिठाई में, फास्ट फूड वाला फास्ट फूड में; कितने टोकन कटे, अगला नंबर")
+   हर हिस्से की एक पतली पट्टी: ₹आज · 🎯% (लक्ष्य) · ▲▼ कल इसी समय से · (फास्ट फूड में) 🎟️ कटे · अगला # · नीचे 4px पट्टी + कल का निशान */
+SFF.tokInfo=function(){const d=today();const T=(S.dayBills||[]).filter(b=>okBill(b)&&(b.date||d)===d&&+b.tok>0).map(b=>+b.tok);
+  let last=T.length?Math.max(...T):0;try{last=Math.max(last,+LS.get("se_tok_"+d)||0)}catch(e){}return {n:new Set(T).size,last,next:last+1}};
+SFF.stripHTML=function(k){try{if(!SFF.yday)setTimeout(()=>SFF.loadYday(),0)}catch(e){}
   const G=SFF.goal(),now=minOf(Date.now()),T=SFF.segSum(SFF.segToday()),Y=SFF.yday?SFF.segSum(SFF.yday):null,YN=SFF.yday?SFF.segSum(SFF.yday,now):null;
-  const card=(k,ic,nm)=>{const v=T[k],g=G[k],p=Math.min(100,Math.round(v/g*100)),yv=Y?Y[k]:null,yn=YN?YN[k]:null,yp=yv!=null?Math.min(100,Math.round(yv/g*100)):null;
-    const left=Math.max(0,g-v),df=yn!=null?v-yn:null,cls=p>=100?"ok":p>=60?"mid":"low";
-    return `<div class="sg-c ${cls}" role="group" aria-label="${nm}: आज ${rsg(v)}, लक्ष्य ${rsg(g)}">
-      <div class="sg-h"><span>${ic} ${nm}</span><b>${rsg(v)}</b></div>
-      <div class="sg-bar" aria-hidden="true"><i style="width:${p}%"></i>${yp!=null?`<u style="left:${yp}%" title="कल का कुल"></u>`:""}</div>
-      <div class="sg-f"><span>${p>=100?"🎉 लक्ष्य पूरा":"🎯 "+rsg(g)+" · "+rsg(left)+" बाकी"}</span><span>${p}%</span></div>
-      <div class="sg-y">${yv!=null?`कल ${rsg(yv)}${df!=null?` · <b class="${df>=0?"up":"dn"}">${df>=0?"▲":"▼"} ${rsg(Math.abs(df))} ${df>=0?"आगे":"पीछे"}</b> (कल इसी समय से)`:""}`:"कल का हिसाब आ रहा है…"}</div></div>`};
-  return `<div class="sg" id="ffGoal">${card("ff","⚡","फास्ट फूड")}${card("mt","🍬","मिठाई काउंटर")}${S.isOwner?`<button type="button" class="sg-e" data-sgedit aria-label="लक्ष्य बदलें">🎯 लक्ष्य बदलें</button>`:""}</div>`};
-SFF.goalEdit=function(){const g=SFF.goal(),b=document.getElementById("ffGoal");if(!b||!S.isOwner)return;
-  b.insertAdjacentHTML("beforeend",`<div class="sg-ed"><label>⚡ ₹<input id="sgF" inputmode="numeric" value="${g.ff}" aria-label="फास्ट फूड का रोज़ का लक्ष्य"></label><label>🍬 ₹<input id="sgM" inputmode="numeric" value="${g.mt}" aria-label="मिठाई का रोज़ का लक्ष्य"></label><button type="button" data-sgsave>✓ सेव</button></div>`)};
+  const v=T[k],g=G[k],p=Math.round(v/g*100),pw=Math.min(100,p),df=YN?v-YN[k]:null,yp=Y?Math.min(100,Math.round(Y[k]/g*100)):null,cls=p>=100?"ok":p>=60?"mid":"low";
+  const nm=k==="ff"?"फास्ट फूड":"मिठाई काउंटर";let extra="";
+  if(k==="ff"){const t=SFF.tokInfo();extra=`<span class="sgs-t" title="आज कटे टोकन · अगला टोकन नंबर">🎟️ <b>${t.n}</b> कटे · अगला <b>#${t.next}</b></span>`}
+  return `<div class="sgs ${cls}" id="${k==="ff"?"ffGoal":"mtGoal"}" role="group" aria-label="${nm}: आज ${rsg(v)}, लक्ष्य ${rsg(g)} का ${p}%${df!=null?(df>=0?", कल इसी समय से "+rsg(df)+" आगे":", कल इसी समय से "+rsg(-df)+" पीछे"):""}">
+    <b class="sgs-v">${rsg(v)}</b>
+    <${S.isOwner?`button type="button" data-sgedit="${k}" aria-label="लक्ष्य बदलें"`:"span"} class="sgs-g">🎯 ${p}%<small> / ${rsg(g).replace(",000","k").replace(/^₹(\d+),(\d)00$/,"₹$1.$2k")}</small></${S.isOwner?"button":"span"}>
+    ${df!=null?`<span class="sgs-d ${df>=0?"up":"dn"}" title="कल इसी समय से">${df>=0?"▲":"▼"} ${rsg(Math.abs(df))}<small> कल से</small></span>`:""}${extra}
+    <i class="sgs-bar" aria-hidden="true"><u style="width:${pw}%"></u>${yp!=null?`<s style="left:${yp}%"></s>`:""}</i></div>`};
+SFF.goalHTML=()=>SFF.stripHTML("ff");
+SFF.redrawGoal=function(){["ff","mt"].forEach(k=>{const e=document.getElementById(k==="ff"?"ffGoal":"mtGoal");if(e)e.outerHTML=SFF.stripHTML(k)})};
+SFF.goalEdit=function(k){const g=SFF.goal(),b=document.getElementById(k==="mt"?"mtGoal":"ffGoal");if(!b||!S.isOwner)return;document.querySelectorAll(".sg-ed").forEach(x=>x.remove());
+  b.insertAdjacentHTML("afterend",`<div class="sg-ed"><label>⚡ ₹<input id="sgF" inputmode="numeric" value="${g.ff}" aria-label="फास्ट फूड का रोज़ का लक्ष्य"></label><label>🍬 ₹<input id="sgM" inputmode="numeric" value="${g.mt}" aria-label="मिठाई का रोज़ का लक्ष्य"></label><button type="button" data-sgsave>✓ सेव</button></div>`)};
 const inCart=id=>(S.cart||[]).filter(l=>l.id===id).reduce((a,l)=>a+(+l.qty||0),0);
 SFF.html=function(){if(SFF.kotMode)return SFF.kotHTML();const st=SFF.stats(),fp=st.plates?Math.round(st.full/st.plates*100):0,t7=(typeof S!=="undefined"&&S.top7)||{};
   const tile=i=>{const f=SFF.LIST.find(x=>x.id===i.id),h=f&&f.half&&it(f.half),ph=window.SE&&SE.photoSrc?SE.photoSrc(i):"",n=inCart(i.id),nh=h?inCart(h.id):0;
     const nm=String(i.short||i.name||"").replace(/\s*PLATE\s*\(8PC\)/i," (8 PC)");
     return `<div class="ff-t${f&&f.extra?" ex":""}"><button type="button" class="ff-full" data-ffadd="${esc(i.id)}" aria-label="${esc(nm)} जोड़ें">
-      <span class="ff-ph">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc(i.emoji||"🍽️")}</i></span>${n?`<em class="ff-n">${n}</em>`:""}${i._hot?`<em class="ff-hot">🔥 सबसे ज़्यादा</em>`:""}${SFF.isKot(i)?`<em class="ff-kt" title="इसका टोकन कटेगा" aria-label="टोकन">🎟️</em>`:""}
+      <span class="ff-ph">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc(i.emoji||"🍽️")}</i></span>${i._hot?`<em class="ff-hot">🔥 सबसे ज़्यादा</em>`:""}${SFF.isKot(i)?`<em class="ff-kt" title="इसका टोकन कटेगा" aria-label="टोकन">🎟️</em>`:""}
       <b>${esc(nm)}</b>${i.hi?`<small>${esc(i.hi)}</small>`:""}<span class="ff-p">${f&&f.half?"⭐ FULL · ":""}${rsf(price(i))}</span></button>
-      ${n?`<button type="button" class="ff-dec" data-ffdec="${esc(i.id)}" aria-label="${esc(nm)} एक कम">−</button>`:""}
+      ${n?`<span class="ff-st" role="group" aria-label="${esc(nm)}: बिल में ${n}"><button type="button" data-ffdec="${esc(i.id)}" aria-label="${esc(nm)} एक कम">−</button><b>${n}</b><button type="button" data-ffinc="${esc(i.id)}" aria-label="${esc(nm)} एक और">+</button></span>`:`<span class="ff-add" aria-hidden="true">+ ADD</span>`}
       ${h&&h.active!==false?`<button type="button" class="ff-half" data-ffadd="${esc(h.id)}">½ हाफ ${rsf(price(h))}${nh?` · ${nh}`:""}</button>`:""}</div>`};
   const secs=SFF.MENU.map(m=>{const L=SFF.secItems(m);if(!L.length)return "";let top=null;L.forEach(i=>{i._hot=false;if((t7[i.id]||0)>0&&(!top||(t7[i.id]||0)>(t7[top.id]||0)))top=i});if(top&&L.length>2)top._hot=true;
     const sel=L.reduce((a,i)=>a+inCart(i.id)+(SFF.LIST.find(x=>x.id===i.id&&x.half)?inCart(SFF.LIST.find(x=>x.id===i.id).half):0),0);
@@ -144,7 +150,7 @@ SFF.html=function(){if(SFF.kotMode)return SFF.kotHTML();const st=SFF.stats(),fp=
   const cartN=(S.cart||[]).length,cartT=(S.cart||[]).reduce((a,l)=>a+(+l.amt||0),0);
   /* 📏 03-12 (4) (विक्रम जी: "थोड़ा छोटा, ज़्यादा तामझाम ना हो") — आँकड़े एक पतली पट्टी में, शाबाश-लाइन हटी; बिल-बटन + जुड़े सामान की पट्टी नीचे #ffFoot में */
   void cartN;void cartT;
-  return SFF.goalHTML()+`<div class="ff-stat ff-mini" title="${fp>=80?"शाबाश! ज़्यादातर फुल प्लेट":"ग्राहक को पहले फुल प्लेट बताइए"}"><span>आज <b>${rsf(st.amt)}</b></span><span><b>${Math.round(st.plates)}</b> प्लेट</span><span><b>${st.bills}</b> टोकन</span><span><b>${fp}%</b> फुल</span></div>
+  void fp;return SFF.goalHTML()+`
   <nav class="ff-nav" aria-label="मेन्यू के हिस्से">${nav}</nav>${secs}`};
 SFF.moreHTML=function(){return `<div class="row2" style="margin:8px 0 0"><button type="button" class="big ghost" data-ffcodes>🏷️ बारकोड छापें</button><button type="button" class="big ghost" data-prnsheet>🖨️ प्रिंटर</button></div>
   ${S.isOwner?`<div class="seg" style="margin-top:8px"><span class="note" style="align-self:center">मेन्यू से बाहर वाले (दाबेली)</span><button class="chip" data-ffoff="1" aria-pressed="${SFF.offOn()}">छिपे</button><button class="chip" data-ffoff="0" aria-pressed="${!SFF.offOn()}">दिखें</button></div>
@@ -172,7 +178,7 @@ SFF.mtHTML=function(){const ids=SFF.ctrSorted();
     const R=q?(S.items||[]).filter(i=>i.active!==false&&!i.virtual&&!have.has(i.id)&&(String(i.name).toLowerCase().includes(q)||String(i.hi||"").includes(SFF.eq.trim())||String(i.alias||"").toLowerCase().includes(q))).slice(0,12):[];
     add=`<div class="mt-add"><input class="inp" id="mtQ" value="${esc(SFF.eq)}" placeholder="🔍 दुकान का सामान खोजें (जो सर्च में मिलता है) → ＋ से काउंटर में" autocomplete="off">
       ${R.map(i=>`<button type="button" class="mt-r" data-mtput="${esc(i.id)}">＋ ${esc(i.name)} <small>${rsf(price(i))}${unitT(i)}</small></button>`).join("")}${q&&!R.length?`<p class="note">दुकान में नहीं मिला — यहाँ सिर्फ़ ऐप में पहले से मौजूद सामान जुड़ता है</p>`:""}</div>`}
-  return `<div class="mt-h" id="mtSec"><b>🍬 मिठाई काउंटर</b><span>${ids.length} चीज़ें · किलो वाली पर मात्रा पूछेगा</span>${S.isOwner?`<button type="button" class="chip" data-mtedit aria-pressed="${SFF.edit}">${SFF.edit?"✓ हो गया":"＋ जोड़ें / ✕ हटाएँ"}</button>`:""}</div>
+  return `<div class="mt-h" id="mtSec"><b>🍬 मिठाई काउंटर</b><span>${ids.length} चीज़ें · किलो वाली पर मात्रा पूछेगा</span>${S.isOwner?`<button type="button" class="chip" data-mtedit aria-pressed="${SFF.edit}">${SFF.edit?"✓ हो गया":"＋ जोड़ें / ✕ हटाएँ"}</button>`:""}</div>${SFF.stripHTML("mt")}
   ${add}<div class="mt-grid">${tiles||'<p class="note">काउंटर खाली — ✏️ से मिठाई जोड़ें</p>'}</div>
   <p class="note" style="margin:6px 2px 0">बाकी मिठाई बिलिंग में नहीं दिखती — सर्च में मिलती है (काउंटर वाली सबसे ऊपर)। मिठाई पर टोकन नहीं।</p>`};
 SFF.saveCtr=function(ids){try{saveSetting({counter:ids})}catch(e){}if(S.settings)S.settings.counter=ids;_cs=null};
@@ -218,8 +224,8 @@ document.addEventListener("click",e=>{const t=e.target;let b;
   if((b=t.closest("[data-ffdel]"))){const k=+b.dataset.ffdel,l=(S.cart||[])[k];if(l){if(typeof rmLog==="function")rmLog({...l});S.cart.splice(k,1);try{refreshAfterCart()}catch(x){}try{toast("✕ "+(l.name||"")+" बिल से हटाया")}catch(x){}}redraw();return}
   if((b=t.closest("[data-ffnav]"))){const el=document.getElementById(b.dataset.ffnav==="mt"?"mtSec":"ffs-"+b.dataset.ffnav);if(el)el.scrollIntoView({block:"start",behavior:"smooth"});return}
   if(t.closest("[data-ffgo]")){if(typeof closeSheet==="function")closeSheet();try{openCheckout()}catch(x){}return}
-  if(t.closest("[data-sgedit]")){if(!document.querySelector(".sg-ed"))SFF.goalEdit();return}
-  if(t.closest("[data-sgsave]")&&S.isOwner){const f=+document.getElementById("sgF").value||10000,m=+document.getElementById("sgM").value||10000;S.settings=S.settings||{};S.settings.segGoal={ff:f,mt:m};try{saveSetting({segGoal:{ff:f,mt:m}})}catch(x){}const g=document.getElementById("ffGoal");if(g)g.outerHTML=SFF.goalHTML();return}
+  if((b=t.closest("[data-sgedit]"))){if(document.querySelector(".sg-ed"))document.querySelectorAll(".sg-ed").forEach(x=>x.remove());else SFF.goalEdit(b.dataset.sgedit);return}
+  if(t.closest("[data-sgsave]")&&S.isOwner){const f=+document.getElementById("sgF").value||10000,m=+document.getElementById("sgM").value||10000;S.settings=S.settings||{};S.settings.segGoal={ff:f,mt:m};try{saveSetting({segGoal:{ff:f,mt:m}})}catch(x){}document.querySelectorAll(".sg-ed").forEach(x=>x.remove());SFF.redrawGoal();return}
   if(t.closest("[data-ffkot]")){SFF.kotMode=!SFF.kotMode;redraw();const b2=document.getElementById("ffBody");if(b2)b2.scrollIntoView({block:"start"});return}
   if((b=t.closest("[data-kott]"))&&S.isOwner){const nv=SFF.kotToggle(b.dataset.kott);try{toast((nv?"🎟️ टोकन चालू — ":"टोकन बंद — ")+((it(b.dataset.kott)||{}).name||""))}catch(x){}redraw();return}
   if(t.closest("[data-ffcodes]")){SFF.printCodes();return}
@@ -251,6 +257,25 @@ const st=document.createElement("style");st.textContent=`
 .sg-ed{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sg-ed label{font-size:13px;font-weight:700}.sg-ed input{width:80px;min-height:38px;border:1px solid #cbd5e1;border-radius:8px;padding:0 6px;font:inherit}
 .sg-ed button{min-height:38px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;padding:0 12px}
 html.dark .sg-c,[data-theme=dark] .sg-c{background:#111827;border-color:#334155}html.dark .sg-h,html.dark .sg-h b,[data-theme=dark] .sg-h b{color:#f1f5f9}
+/* 08-12 पतली पट्टी */
+.sgs{position:relative;display:flex;white-space:nowrap;align-items:center;flex-wrap:wrap;gap:2px 8px;margin:0 0 6px;padding:5px 10px 9px;border-radius:12px;background:#fff;border:1.5px solid #fecaca;font-size:12px;color:#334155;overflow:hidden}
+.sgs.mid{border-color:#fde68a}.sgs.ok{border-color:#86efac}
+.sgs-v{font-size:17px;font-weight:900;color:#0f172a;letter-spacing:-.2px}
+.sgs-g{border:0;background:none;padding:0;font:inherit;font-weight:800;color:#b91c1c;min-height:24px}.sgs.mid .sgs-g{color:#b45309}.sgs.ok .sgs-g{color:#15803d}
+.sgs-g small,.sgs-d small{font-weight:600;color:#64748b}
+.sgs-d{font-weight:800}.sgs-d.up{color:#15803d}.sgs-d.dn{color:#b91c1c}
+.sgs-t{margin-left:auto;font-weight:600}.sgs-t b{color:#1e3a8a;font-weight:900}
+.sgs-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#f1f5f9}.sgs-bar u{position:absolute;left:0;top:0;bottom:0;background:#dc2626;border-radius:0 4px 4px 0;transition:width .4s}
+.sgs.mid .sgs-bar u{background:#d97706}.sgs.ok .sgs-bar u{background:#16a34a}.sgs-bar s{position:absolute;top:-2px;bottom:0;width:2px;background:#0f172a;opacity:.5}
+#mtSec+.sgs{margin-top:-2px}
+html[data-theme="dark"] .sgs{background:#111827}html[data-theme="dark"] .sgs-v{color:#f8fafc}html[data-theme="dark"] .sgs{color:#cbd5e1}html[data-theme="dark"] .sgs-bar{background:#1f2937}
+/* 08-12 ADD / − n + — फोटो के नीचे वाले किनारे पर (Swiggy जैसा), कोई नई जगह नहीं */
+html .ff-sh .ff-p::after{display:none}html .ff-sh .ff-p{padding-right:6px}
+html .ff-sh .ff-add,html .ff-sh .ff-st{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:3;height:28px;border-radius:9px;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.22);display:flex;align-items:center;font-weight:900;color:#15803d}
+html .ff-sh .ff-add{white-space:nowrap;padding:0 12px;font-size:13px;border:1px solid #bbf7d0;pointer-events:none;letter-spacing:.3px}
+html .ff-sh .ff-st{background:#15803d;color:#fff;overflow:hidden;pointer-events:none}html .ff-sh .ff-st button{pointer-events:auto}html .ff-sh .ff-st b{pointer-events:none;min-width:22px;text-align:center;font-size:14px}
+html .ff-sh .ff-st button{width:34px;height:38px;border:0;background:none;color:#fff;font-size:20px;font-weight:900;line-height:1;padding:0}
+html body .ff-sh .ff-full > b{margin-top:17px}
 .ff-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:linear-gradient(135deg,#1e3a8a,#0f172a);color:#fff;border-radius:16px;padding:10px 6px}
 .ff-stat div{display:flex;flex-direction:column;align-items:center}.ff-stat b{font-size:19px}.ff-stat span{font-size:11px;opacity:.85}
 .ff-bar{height:8px;border-radius:99px;background:#fde68a;margin:8px 2px 0;overflow:hidden}.ff-bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e)}
