@@ -347,6 +347,17 @@ html body #bfab svg{width:22px;height:22px}
 html.spl-fab-away body #bfab{transform:translateY(90px);opacity:0;pointer-events:none}
 /* खोज चालू हो तो "नया बिल" कार्ड नतीजे न ढके (नियम 13) */
 html.spl-q body #sbbFlash{display:none!important}
+/* 📐 08-12 कसा रूप — बिलिंग ग्रिड (docs/कसा-हुआ-रूप-प्रॉम्प्ट-08-12.txt): कार्ड-रूप, भाव-पंक्ति नीचे सीध में, "+ Add" / "⚖️ तौलें" पिल */
+html:not(.spl-q) body #grid.grid .card{border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(30,27,75,.08)}
+html:not(.spl-q) body #grid.grid .card.in{border-color:var(--leaf)}
+html:not(.spl-q) body #grid.grid .card:not(.in):not(.off) .tile::before{display:none}
+html:not(.spl-q) body #grid.grid .card .pr{margin-top:auto;white-space:normal;overflow:visible;padding:4px 6px 7px 8px;align-items:center;row-gap:3px}
+html:not(.spl-q) body #grid.grid .card .pr b{white-space:nowrap}
+html:not(.spl-q) body #grid.grid .card:not(.off) .pr::after{content:"+ Add";margin-left:auto;height:28px;padding:0 9px;border-radius:9px;background:var(--leaf);color:#fff;font:800 12px/28px var(--f-display,inherit);white-space:nowrap;box-shadow:0 2px 6px rgba(21,128,61,.28)}
+html:not(.spl-q) body #grid.grid .card.u-kg:not(.off) .pr::after{content:"⚖️ तौलें"}
+html:not(.spl-q) body #grid.grid .card.in:not(.u-kg) .pr::after{display:none}
+html[data-theme="dark"] html:not(.spl-q) body #grid.grid .card:not(.off) .pr::after{color:#0a0b14}
+html:not(.spl-q) body #grid.grid .card .cstep{margin:0 6px 7px}
 `;
 function addCss(){if($("#spl-css"))return;const st=document.createElement("style");st.id="spl-css";st.textContent=css;document.head.appendChild(st)}
 

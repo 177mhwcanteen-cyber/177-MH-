@@ -140,7 +140,7 @@ SFF.html=function(){if(SFF.kotMode)return SFF.kotHTML();const st=SFF.stats(),fp=
     const nm=String(i.short||i.name||"").replace(/\s*PLATE\s*\(8PC\)/i," (8 PC)");
     return `<div class="ff-t${f&&f.extra?" ex":""}"><button type="button" class="ff-full" data-ffadd="${esc(i.id)}" aria-label="${esc(nm)} जोड़ें">
       <span class="ff-ph">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc(i.emoji||"🍽️")}</i></span>${i._hot?`<em class="ff-hot">🔥 सबसे ज़्यादा</em>`:""}${SFF.isKot(i)?`<em class="ff-kt" title="इसका टोकन कटेगा" aria-label="टोकन">🎟️</em>`:""}
-      <b>${esc(nm)}</b>${i.hi?`<small>${esc(i.hi)}</small>`:""}<span class="ff-p">${f&&f.half?"⭐ FULL · ":""}${rsf(price(i))}</span></button>
+      <b>${esc(nm)}</b>${i.hi?`<small>${esc(i.hi)}</small>`:""}<span class="ff-p"><span class="ff-pr">${rsf(price(i))}</span>${n?"":""}</span></button>
       ${n?`<span class="ff-st" role="group" aria-label="${esc(nm)}: बिल में ${n}"><button type="button" data-ffdec="${esc(i.id)}" aria-label="${esc(nm)} एक कम">−</button><b>${n}</b><small>${rsf(n*price(i))}</small><button type="button" data-ffinc="${esc(i.id)}" aria-label="${esc(nm)} एक और">+</button></span>`:`<span class="ff-add" aria-hidden="true">+ Add</span>`}
       ${h&&h.active!==false?`<button type="button" class="ff-half" data-ffadd="${esc(h.id)}">½ हाफ ${rsf(price(h))}${nh?` · ${nh}`:""}</button>`:""}</div>`};
   const secs=SFF.MENU.map(m=>{const L=SFF.secItems(m);if(!L.length)return "";let top=null;L.forEach(i=>{i._hot=false;if((t7[i.id]||0)>0&&(!top||(t7[i.id]||0)>(t7[top.id]||0)))top=i});if(top&&L.length>2)top._hot=true;
@@ -453,5 +453,20 @@ html body .ff-sh.ff-sh:not(.dp-sh) .fg-b{background:var(--fv-saf);color:var(--fv
 html[data-theme="dark"] body .ff-sh.ff-sh:not(.dp-sh) .ff-go{background:#1d1b3d;border:1px solid var(--fv-ln)}
 /* और काम */
 html body .ff-sh.ff-sh:not(.dp-sh) .ff-mh{margin:16px 2px 6px;font-size:15px;font-weight:800;color:var(--fv-ink)}html body .ff-sh.ff-sh:not(.dp-sh) .ff-ktb{width:100%;min-height:42px}
+/* 📐 08-12 कसा रूप (docs/कसा-हुआ-रूप-प्रॉम्प्ट-08-12.txt) */
+html body .ff-sh.ff-sh:not(.dp-sh){overflow-x:hidden;overflow-x:clip}
+html body .ff-sh.ff-sh:not(.dp-sh) .sgs{align-items:stretch}html body .ff-sh.ff-sh:not(.dp-sh) .sgc{margin:0!important;justify-content:flex-start}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-grid{align-items:stretch}html body .ff-sh.ff-sh:not(.dp-sh) .ff-t{display:flex;flex-direction:column}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-full{flex:1;display:flex;flex-direction:column;padding:0 0 6px}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-ph{flex:none;height:84px}html body .ff-sh.ff-sh:not(.dp-sh) .ff-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}html body .ff-sh.ff-sh:not(.dp-sh) .ff-ph i{position:absolute;inset:0;height:100%;display:grid;place-items:center}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-full > b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2;height:2.4em;min-height:0;margin-top:6px}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-full > small{display:block;height:1.35em;line-height:1.35em;margin-top:1px}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-p{position:static;height:auto;min-height:38px;margin:auto 0 0;padding:4px 6px 0 8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-pr{white-space:nowrap;font-size:15px;font-weight:900;color:var(--fv-ink);font-variant-numeric:tabular-nums}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-p .ff-add{position:static;transform:none;height:30px;padding:0 9px;font-size:12.5px;flex:none}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-st{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;margin:-45px 6px 7px;display:flex}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-full:has(~.ff-st) .ff-p{visibility:hidden}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-st{z-index:1}html body .ff-sh.ff-sh:not(.dp-sh) .ff-nav{z-index:6}
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-half{position:absolute;left:5px;top:48px;z-index:2;height:32px;min-height:32px;padding:0 9px;font-size:11.5px;border-radius:9px;background:var(--fv-sf);color:var(--fv-pri);border:1px solid var(--fv-ln);box-shadow:0 2px 6px rgba(30,27,75,.18);white-space:nowrap;max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis}
 `;document.head.appendChild(st);
 })();
