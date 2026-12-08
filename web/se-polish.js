@@ -23,9 +23,11 @@ html body #who::after{content:"▾";position:absolute;right:-1px;bottom:-1px;wid
 html body .btab>div{display:flex!important;align-items:baseline;gap:5px;white-space:nowrap}
 html body .btab span{font-size:13px;font-weight:800}html body .btab small{font-size:13px!important;font-weight:800;opacity:.95}
 /* फास्ट / मिठाई / डिस्पोज़ल — एक जैसे बटन (एक रूप, एक नाप) */
-html body #sbar .ffbtn,html body #btabs #dpBtn{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.28)!important;box-shadow:none!important;border-radius:12px!important}
-html body #sbar .ffbtn small,html body #btabs #dpBtn small{font-size:11px!important;font-weight:800;color:#fff!important;letter-spacing:0}
-html body #sbar .ffbtn span,html body #btabs #dpBtn span{font-size:19px!important}
+html body #sbar .ffbtn{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.28)!important;box-shadow:none!important;border-radius:12px!important}
+html body #sbar .ffbtn small{font-size:10px!important;font-weight:800;color:#fff!important;letter-spacing:-.01em;white-space:nowrap}
+html body #sbar .ffbtn span{font-size:18px!important}
+/* 08-12: ऊपर तीन बटन (फास्ट · मिठाई · डिस्पोज़ल) — थोड़े छोटे, खोज को पूरी जगह */
+html body #sbar .ffbtn{width:46px!important;flex:none!important;padding:2px 0!important;overflow:hidden}
 /* ग्राहक के खाने: लिखा पूरा दिखे */
 html body .bcust input{font-size:14px;min-width:0;text-overflow:ellipsis}
 html body .bcust input::placeholder{opacity:.8}

@@ -65,14 +65,14 @@ document.addEventListener("click",e=>{const t=e.target;if(!(t instanceof Element
   if((b=t.closest("[data-dprm]"))&&S.isOwner){const id=b.dataset.dprm,C=cfg();save({disp:(C.disp||[]).filter(x=>x!==id),dispOff:[...new Set([...(C.dispOff||[]),id])]});SDP.redraw();return}
 },true);
 /* 🥡 बटन — बिल-टैब/ग्राहक वाली पंक्ति के दाएँ कोने में, 🍬 मिठाई के ठीक नीचे */
-function mount(){const bt=document.getElementById("btabs");if(!bt||document.getElementById("dpBtn"))return;const b=document.createElement("button");b.type="button";b.id="dpBtn";b.className="dpbtn";
-  b.setAttribute("aria-label","डिस्पोज़ल — प्लेट, कप, कटोरी, टूथपिक");b.innerHTML=`<span aria-hidden="true">🥡</span><small>डिस्पोज़ल</small>`;bt.appendChild(b)}
-mount();setTimeout(mount,1500);
+/* 08-12 (विक्रम जी): 🥡 अब ऊपर #sbar में — 🍜 फास्ट · 🍬 मिठाई के बाद (नीचे वाली जगह पर 🅧 XYZ, se-xyz.js) */
+function mount(){const sb=document.getElementById("sbar");if(!sb)return;let b=document.getElementById("dpBtn");
+  if(!b){b=document.createElement("button");b.type="button";b.id="dpBtn";b.className="ffbtn dp";
+    b.setAttribute("aria-label","डिस्पोज़ल — प्लेट, कप, कटोरी, टूथपिक");b.innerHTML=`<span aria-hidden="true">🥡</span><small>डिस्पोज़ल</small>`}
+  const mt=document.getElementById("mtBtn");if(mt&&mt.parentElement===sb){if(mt.nextElementSibling!==b)mt.after(b)}else if(b.parentElement!==sb)sb.appendChild(b)}
+mount();setTimeout(mount,800);setTimeout(mount,1600);
 const st=document.createElement("style");st.textContent=`
-#btabs #dpBtn{flex:none;width:52px;align-self:stretch;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:0;border-radius:12px;cursor:pointer;
-  background:linear-gradient(160deg,#0d9488,#0f766e);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35);padding:2px 0;margin-left:auto}
-#btabs #dpBtn span{font-size:20px;line-height:1.05}#btabs #dpBtn small{font-size:9.5px;font-weight:800;letter-spacing:.01em}
-#btabs #dpBtn:active{transform:scale(.95)}
+#sbar #dpBtn:active{transform:scale(.95)}
 /* 🎨 03-12 रात (विक्रम जी: "सब कुछ वाइट… फोटो साफ़ नहीं… हर छोटी जगह का सही इस्तेमाल") — डिस्पोज़ल का अपना रूप।
    ब्योरा docs/डिस्पोज़ल-डिज़ाइन-प्रॉम्प्ट-03-12.txt। सब रंग चरों (--dp-*) से — उजले/अँधेरे फोन दोनों में पढ़ने लायक;
    हर हिस्से का रंग --ac (SDP.SEC), लिखाई का रंग color-mix से अपने-आप (उजले में गहरा, अँधेरे में हल्का)। */

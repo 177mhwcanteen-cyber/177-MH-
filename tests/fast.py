@@ -96,7 +96,7 @@ async def main():
         assert im[0] and im[1], "हिस्सों वाला बिल बना"
         # 🥡 डिस्पोज़ल काउंटर (03-12 (2)): बटन #btabs में, हिस्से प्लेट→कप→कटोरी→टूथपिक→बाकी, टैप = जोड़ें, − = कम
         await pg.evaluate("""(()=>{closeSheet&&closeSheet();[['td1','DISPOSABLE COMPARTMENT PLATE PACK',80],['td2','PAPER CUP SMALL PACK',20],['td3','SILVER FOIL DONA BOWL PACKET',20],['td4','ROYAL SOFT TISSUE',35]].forEach(([id,name,sale])=>{if(!item(id))S.items.push({id,name,cat:'kirana',sub:'disposal',unit:'pc',sale,active:true})});if(!item('td5'))S.items.push({id:'td5',name:'RONY LARGE TOOTH PICKS',cat:'daily',sub:'home',unit:'pc',sale:45,active:true});if(!item('td6'))S.items.push({id:'td6',name:'MANOJ STEEL PLATE',cat:'daily',sub:'home',unit:'pc',sale:240,active:true})})()""")
-        assert await pg.locator("#btabs #dpBtn").count() == 1, "🥡 बटन बिल-टैब पंक्ति में"
+        assert await pg.locator("#sbar #dpBtn").count() == 1, "🥡 बटन ऊपर फास्ट-मिठाई के पास (08-12)"
         g = await pg.evaluate("SDP.groups().map(x=>x.k+':'+x.items.map(i=>i.id).filter(i=>i.startsWith('td')).join('|'))")
         assert g[:5] == ["plate:td1","cup:td2","bowl:td3","spoon:td5","more:td4"] or [x for x in g if x.split(':')[1]] == ["plate:td1","cup:td2","bowl:td3","spoon:td5","more:td4"], g
         await pg.evaluate("S.cart=[];refreshAfterCart()"); await pg.click("#dpBtn"); await pg.wait_for_timeout(300)

@@ -8,7 +8,7 @@ function coll(p){D[p]=D[p]||{};return D[p]}
 const notify=cp=>{if(window.__MOCK_LOG)window.__MOCK_LOG.push(cp);return setTimeout(()=>subs.forEach(s=>{if(window.__MOCK_ALL__||!s.p||cp===undefined||s.p===cp)s()}),0)};
 function snapDoc(p,id){const c=D[p]||{};const ex=id in c;return {exists:ex,id,ref:docRef(p+"/"+id),data:()=>ex?clone(c[id]):undefined}}
 /* असली Firestore की तरह: set(…,{merge:true}) में अंदर के map भी मिलते हैं (22-11: पहले पूरा map बदल जाता था → खेप-टेस्ट में "done" खो जाता था) */
-function deepM(old,d){const o=applyInc(old,{});for(const [k,v] of Object.entries(d)){if(v&&typeof v==="object"&&!Array.isArray(v)&&v.__inc==null&&!v.__union&&o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k]))o[k]=deepM(o[k],v);else Object.assign(o,applyInc(o,{[k]:v}))}return o}
+function deepM(old,d){const o=applyInc(old,{});for(const [k,v] of Object.entries(d)){if(v&&typeof v==="object"&&!Array.isArray(v)&&v.__inc==null&&!v.__union&&(o[k]==null||(typeof o[k]==="object"&&!Array.isArray(o[k]))))o[k]=deepM(o[k]||{},v);/* 08-12: नए map के अंदर increment भी (असली Firestore जैसा) */else Object.assign(o,applyInc(o,{[k]:v}))}return o}
 function applyInc(old,d){const o={...(old||{})};for(const [k,v] of Object.entries(d)){if(v&&v.__inc!=null)o[k]=(+o[k]||0)+v.__inc;else if(v&&v.__union)o[k]=(o[k]||[]).concat(v.__union);else o[k]=v}return o}
 /* 07-12: असली SDK की तरह prototype (DocumentReference/WriteBatch/Transaction/CollectionReference) — ऐप की लिखाई-परतें (capGuard, SDL uts) टेस्ट में भी चलें */
 const DRP={get:async function(){return snapDoc(this._cp,this.id)},

@@ -81,8 +81,8 @@ async def main():
           await pg.set_viewport_size({"width":vw,"height":800})
           a=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.tab='bill';showTab();S.bt=[blankTab()];loadTab(0);refreshAfterCart();await W(60);
             const it=S.items.find(i=>!i.virtual&&i.active!==false&&+i.sale>0&&isPc(i.unit));const vis=s=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.width>8&&getComputedStyle(e).opacity>0.5};
-            const m=()=>{const b=document.getElementById('btabs').getBoundingClientRect(),ch=[...document.querySelectorAll('#bts .sbb-ch,#bcust .sbb-new,#dpBtn')].map(x=>{const r=x.getBoundingClientRect();return Math.round(r.top+r.height/2)});
-              return {h:Math.round(b.height),row:Math.max(...ch)-Math.min(...ch),spc:vis('[data-spcopen]'),rk:vis('[data-sbbrack]'),dp:vis('#dpBtn'),wide:document.documentElement.scrollWidth<=innerWidth+1}};
+            const m=()=>{const b=document.getElementById('btabs').getBoundingClientRect(),ch=[...document.querySelectorAll('#bts .sbb-ch,#bcust .sbb-new,#xyBtn')].map(x=>{const r=x.getBoundingClientRect();return Math.round(r.top+r.height/2)});
+              return {h:Math.round(b.height),row:Math.max(...ch)-Math.min(...ch),spc:vis('[data-spcopen]'),rk:vis('[data-sbbrack]'),dp:vis('#xyBtn'),wide:document.documentElement.scrollWidth<=innerWidth+1}};
             const o={one:m()};quickAdd(it,1);await W(40);o.cart=m();
             for(let k=2;k<=6;k++){document.querySelector('#btabs [data-btnew]').click();await W(40);quickAdd(it,1);await W(30);if(k===2||k===4||k===6)o['n'+k]=m()}
             document.querySelector('#btabs [data-btnew]').click();await W(40);o.max=S.bt.length;o.t=document.getElementById('toast').textContent;

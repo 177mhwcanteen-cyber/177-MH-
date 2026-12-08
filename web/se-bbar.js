@@ -41,7 +41,7 @@ if(_rbt){renderBillTabs=function(){const el=document.getElementById("btabs");if(
   el.hidden=S.tab!=="bill";const sb=document.getElementById("sbar");if(sb)sb.hidden=S.tab!=="bill";if(el.hidden)return;
   el.classList.remove("few");el.classList.add("sbb-bar");el.classList.toggle("sbb-busy",SBB.busy());
   renderBcust();const bt=document.getElementById("bts");{const h=SBB.barHTML();if(bt._h!==h||!bt.innerHTML.length){bt._h=h;bt.innerHTML=h}}/* ⚡ 07-12: वही हो तो दोबारा नहीं */
-  const dp=document.getElementById("dpBtn");if(dp&&dp.parentElement===el&&el.lastElementChild!==dp)el.appendChild(dp);
+  /* 08-12: आख़िर वाला बटन अब 🅧 XYZ (se-xyz.js SXY.btn) — 🥡 ऊपर #sbar में */
   if(S.bt.length>1&&!SBB._hinted){SBB._hinted=1;setTimeout(()=>{try{SBB.hint()}catch(e){}},400)}
   if(!bt._sbb){bt._sbb=1;bt.addEventListener("scroll",SBB.shade,{passive:true})}
   const a=bt.querySelector('[aria-pressed="true"]');if(a){const L=a.offsetLeft-bt.offsetLeft,R=L+a.offsetWidth;if(L<bt.scrollLeft)bt.scrollLeft=L-4;else if(R>bt.scrollLeft+bt.clientWidth)bt.scrollLeft=R-bt.clientWidth+4}
@@ -237,7 +237,7 @@ html body #btabs.sbb-bar .sbb-t b{position:absolute;top:-6px;right:-4px;min-widt
 html body #btabs.sbb-bar .sbb-new{width:40px;border-style:dashed;background:transparent}html body #btabs.sbb-bar .sbb-new span{font-size:24px;font-weight:800}
 html body #btabs.sbb-bar .sbb-t.sbb-off{opacity:0;width:0;padding:0;border-width:0;margin-left:-6px;pointer-events:none;overflow:hidden}
 html body #btabs.sbb-bar .ptsp{align-self:center}
-html body #btabs.sbb-bar #dpBtn{width:58px!important;min-height:0!important;margin:0!important;align-self:stretch}
+html body #btabs.sbb-bar #xyBtn{width:58px!important;min-height:0!important;margin:0!important;align-self:stretch}
 html body #btabs.sbb-bar .sbb-t:active,html body #btabs.sbb-bar .sbb-ch:active{transform:scale(.96)}
 #sbbHint{position:fixed;left:12px;right:12px;bottom:90px;z-index:98;background:#111827;color:#fff;border-radius:16px;padding:12px 14px;font:600 14.5px/1.4 inherit;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;gap:8px;align-items:center}
 #sbbHint.on{display:flex;animation:spcB .3s}#sbbHint b{flex:none;color:#fbbf24}#sbbHint button{margin-left:auto;flex:none;border:0;border-radius:10px;padding:7px 12px;background:#f97316;color:#fff;font:800 13px inherit}
