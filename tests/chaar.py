@@ -23,7 +23,7 @@ async def main():
         pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.add_init_script("window.__MOCK__={};window.__USERS__={};localStorage.clear();")
         await pg.route("**/lib/vendor.js", lambda r: r.fulfill(body=MOCK, content_type="application/javascript"))
-        await pg.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={};", content_type="application/javascript"))
+        await pg.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={stores:{sabji:{pid:'x',key:'y',base:'https://ex.com/'}}};", content_type="application/javascript"))
         await pg.route("**/raw.githubusercontent.com/**", lambda r: r.fulfill(status=404, body=""))
         await pg.route("**/api.github.com/**", lambda r: r.fulfill(status=404, body=""))
         await pg.goto("http://127.0.0.1:8791/index.html"); await pg.wait_for_timeout(1500)
