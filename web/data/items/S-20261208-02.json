@@ -1,0 +1,60 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261208-02",
+ "date": "2026-12-08",
+ "by": "विक्रम जी",
+ "note": "📸 एवरेस्ट 100g/500g — वही डिब्बा, 50g/500g वाले सामान की फोटो (phid) — नई फ़ाइल नहीं",
+ "items": [
+  {
+   "id": "g-everest-garam-masala-100g",
+   "name": "EVEREST GARAM MASALA 100G",
+   "short": "EVEREST GARAM MASALA 100",
+   "ph": "99ae7e5a",
+   "phid": "b8901786100507"
+  },
+  {
+   "id": "g-everest-garam-masala-500g",
+   "name": "EVEREST GARAM MASALA 500G",
+   "short": "EVEREST GARAM MASALA 500",
+   "ph": "401a7a8d",
+   "phid": "b8901786105007"
+  },
+  {
+   "id": "g-everest-chicken-masala-100g",
+   "name": "EVEREST CHICKEN MASALA 100G",
+   "short": "EVEREST CHICKEN MASALA 1",
+   "ph": "bc331240",
+   "phid": "b8901786160501"
+  },
+  {
+   "id": "g-everest-shahi-paneer-masala-100g",
+   "name": "EVEREST SHAHI PANEER MASALA 100G",
+   "short": "EVEREST SHAHI PANEER MAS",
+   "ph": "090aaf57",
+   "phid": "b8901786530502"
+  },
+  {
+   "id": "g-everest-dry-mango-amchur-100g",
+   "name": "EVEREST DRY MANGO (AMCHUR) 100G",
+   "short": "EVEREST DRY MANGO (AMCHU",
+   "ph": "f4524642",
+   "phid": "b8901786270507"
+  },
+  {
+   "id": "g-everest-chaat-masala-100g",
+   "name": "EVEREST CHAAT MASALA 100G",
+   "short": "EVEREST CHAAT MASALA 100",
+   "ph": "990efe3e",
+   "phid": "b8901786060504"
+  },
+  {
+   "id": "g-everest-chaat-masala-500g",
+   "name": "EVEREST CHAAT MASALA 500G",
+   "short": "EVEREST CHAAT MASALA 500",
+   "ph": "6ed920f2",
+   "phid": "b8901786065004"
+  }
+ ]
+}
