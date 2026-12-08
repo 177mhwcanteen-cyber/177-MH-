@@ -40,11 +40,10 @@ const when=ts=>{if(!ts)return "";const d=new Date(ts),t=new Date();const same=d.
 
 /* ── शीट ── */
 const st={idx:null,q:"",full:false};
-function tilesHTML(){const q=SXY.cap(st.q),L=SXY.list().filter(x=>!q||x.n.includes(q)).slice(0,30);
-  if(!L.length)return SXY.list().length?`<p class="xy-none">"${H(st.q)}" पहले कभी नहीं डाला — नीचे का बटन दबाएँ, अगली बार यहाँ टाइल बन जाएगी</p>`
-    :`<p class="xy-none">अभी सूची खाली है — जो नाम आप XYZ में लिखेंगे, बिल सेव होते ही यहाँ टाइल बन जाएगी (अगली बार एक टैप)</p>`;
-  return `<div class="xy-tiles">${L.map(x=>`<button type="button" class="xy-tile" data-xyt="${H(x.k)}" aria-label="${H(x.n)} ${RS(x.r)} बिल में जोड़ें"><b>${H(x.n)}</b><span><em>${RS(x.r)}</em><small>${x.c} बार</small></span></button>`).join("")}</div>`}
-function fullHTML(){if(!own())return "";const L=SXY.list(true);if(!st.full)return `<button type="button" class="xy-more" data-xyfull>📋 पूरी सूची — क्या-क्या XYZ में बिका${L.length?` (${L.length})`:""}</button>`;
+function tilesHTML(){const q=SXY.cap(st.q),L=SXY.list().filter(x=>!q||x.n.includes(q)).slice(0,20);
+  if(!L.length)return "";
+  return `<div class="xy-tiles" role="list">${L.map(x=>`<button type="button" class="xy-tile" role="listitem" data-xyt="${H(x.k)}" aria-label="${H(x.n)} ${RS(x.r)} बिल में जोड़ें"><b>${H(x.n)}</b><em>${RS(x.r)}</em></button>`).join("")}</div>`}
+function fullHTML(){if(!own()||!st.full)return "";const L=SXY.list(true);
   const tot=L.reduce((a,x)=>a+x.s,0),cnt=L.reduce((a,x)=>a+x.c,0);
   return `<div class="xy-full"><div class="xy-fh"><b>📋 XYZ की पूरी सूची</b><span>${L.length} नाम · ${cnt} बार · ${RS(tot)}</span></div>
   ${L.length?`<div class="xy-fa"><button type="button" class="chip" data-xycopy>📋 सूची कॉपी करें</button><button type="button" class="chip" data-xyfull>▲ छोटा करें</button></div>
@@ -52,18 +51,15 @@ function fullHTML(){if(!own())return "";const L=SXY.list(true);if(!st.full)retur
     <div class="xy-ra"><button type="button" class="chip" data-xynew="${H(x.k)}" aria-label="${H(x.n)} को नया सामान बनाएँ">➕ सामान</button><button type="button" class="chip ghost" data-xyhide="${H(x.k)}">${x.off?"👁 दिखाएँ":"🙈 छिपाएँ"}</button></div></li>`).join("")}</ol>
   <p class="xy-tip">जो नाम बार-बार आए उसे "➕ सामान" से असली सामान बना लें — फिर XYZ की ज़रूरत नहीं।</p>`:`<p class="xy-none">अभी कुछ नहीं — बिल में XYZ डालते ही यहाँ दिखेगा।</p>`}</div>`}
 function bodyHTML(){const ln=st.idx!=null&&S.cart[st.idx]&&S.cart[st.idx].id==="xyz"?S.cart[st.idx]:null;
-  const a=document.getElementById("xyAmt"),amt=a?a.value:(ln?ln.qty:(st.amt||""));
-  return `<div class="xy-amt"><label for="xyAmt">कितने रुपये?</label><div class="xy-in"><i>₹</i><input id="xyAmt" inputmode="decimal" autocomplete="off" value="${H(amt)}" placeholder="0"></div>
-    <div class="xy-q">${SXY.QUICK.map(v=>`<button type="button" class="chip" data-xyq="${v}">₹${v}</button>`).join("")}</div></div>
-  <label class="xy-nm"><span>किस चीज़ के पैसे? <em>(ज़रूरी)</em></span><input id="xyNote" autocomplete="off" value="${H(ln?ln.note||"":st.q)}" placeholder="जैसे LOLLIPOP, थैली, पुराना हिसाब"></label>
-  <div class="xy-h">⭐ अक्सर डाले जाने वाले <small>टैप = सीधा बिल में</small></div>
+  return `<div class="xy-row"><label class="xy-in" for="xyAmt"><i>₹</i><input id="xyAmt" inputmode="decimal" autocomplete="off" value="${H(ln?ln.qty:(st.amt||""))}" placeholder="रकम" aria-label="कितने रुपये"></label>
+    <input id="xyNote" class="xy-nmi" autocomplete="off" value="${H(ln?ln.note||"":"")}" placeholder="किस चीज़ के? (नाम)" aria-label="किस चीज़ के पैसे — नाम"></div>
   <div id="xyTiles">${tilesHTML()}</div>
   <div id="xyFull">${fullHTML()}</div>`}
 SXY.sheet=function(amt,idx){const sh=document.getElementById("sheet");if(!sh)return;
   if(typeof S!=="undefined"&&S.tab!=="bill"){S.tab="bill";try{showTab()}catch(e){}}
   st.idx=idx!=null?idx:null;st.q="";st.full=false;st.amt=amt||"";
   sh.innerHTML=`<div class="scrim" data-close><div class="sheet px xy-sh" role="dialog" aria-label="XYZ — लिस्ट से बाहर का सामान"><div class="grab"></div>
-  <div class="sh-head"><div><h3><span class="xy-ic" aria-hidden="true">XYZ</span> लिस्ट से बाहर का सामान</h3><span class="note">जिसका भाव ऐप में नहीं — रकम और नाम लिखें</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+  <div class="xy-hd"><span class="xy-ic" aria-hidden="true">XYZ</span><b>लिस्ट से बाहर का सामान</b>${own()?`<button type="button" class="xy-lb" data-xyfull aria-label="XYZ की पूरी सूची">📋</button>`:""}<button class="x" data-close aria-label="बंद करें">✕</button></div>
   <div id="xyBody">${bodyHTML()}</div>
   <div class="xy-foot"><button type="button" class="big" data-xysave>✓ बिल में जोड़ें<span id="xyTot"></span></button></div></div></div>`;
   sh.onclick=e=>{if(e.target.matches("[data-close]")||e.target.closest(".x[data-close]")){closeSheet();return}};
@@ -119,36 +115,31 @@ html body #btabs #xyBtn{flex:none;width:58px;align-self:stretch;margin:0}
 html body #btabs #xyBtn .xy-ic{margin:2px 0 3px}
 html body #btabs #xyBtn small{font-size:11px;font-weight:800}
 @media (max-width:380px){html body #sbar .search::placeholder{font-size:14.5px}}
-/* शीट — रंग सिर्फ़ चरों से (उजली/अँधेरी) */
-.xy-sh{--xy-ac:#6d28d9;--xy-acs:#f1eafe;--xy-tile:var(--surface,#fff);--xy-line:var(--line,#e3e5f0)}
+/* शीट — छोटी (08-12 रात: "बस रकम, नाम, सेव"); रंग सिर्फ़ चरों से (उजली/अँधेरी) */
+.xy-sh{--xy-ac:#6d28d9;--xy-acs:#f1eafe;--xy-line:var(--line,#e3e5f0);padding-bottom:max(10px,env(safe-area-inset-bottom))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .xy-sh{--xy-ac:#c4a1ff;--xy-acs:#251a3d}}
 :root[data-theme="dark"] .xy-sh{--xy-ac:#c4a1ff;--xy-acs:#251a3d}
-.xy-sh .sh-head h3{display:flex;align-items:center;gap:8px}.xy-sh .sh-head h3 .xy-ic{font-size:12px;padding:5px 6px 4px}
-.xy-amt{border-radius:14px;background:var(--xy-acs);padding:10px 12px 10px;margin:4px 0 10px}
-.xy-amt label{display:block;font-size:13px;font-weight:700;color:var(--muted,#696d86);margin-bottom:2px}
-.xy-in{display:flex;align-items:center;gap:4px;border-bottom:2px solid var(--xy-ac)}
-.xy-in i{font-style:normal;font:800 28px/1 "Baloo 2",system-ui;color:var(--xy-ac)}
-.xy-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:800 30px/1.2 "Baloo 2",system-ui;padding:4px 0;font-variant-numeric:tabular-nums}
-.xy-in input.bad,.xy-nm input.bad{box-shadow:0 0 0 2px var(--danger,#c42f28)}
-.xy-q{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.xy-q .chip{min-height:38px;min-width:52px;justify-content:center;font-weight:800;background:var(--surface);color:var(--ink);border:1.5px solid var(--xy-line)}
-.xy-nm{display:block;margin:0 0 10px}.xy-nm span{display:block;font-size:13px;font-weight:700;color:var(--muted,#696d86);margin-bottom:4px}.xy-nm em{font-style:normal;color:var(--danger,#c42f28)}
-.xy-nm input{width:100%;box-sizing:border-box;min-height:46px;border-radius:12px;border:1.5px solid var(--xy-line);background:var(--bg,#f3f4fa);color:var(--ink);font:700 17px inherit;padding:0 12px}
-.xy-h{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:14px;margin:2px 0 6px;color:var(--ink)}.xy-h small{font-weight:600;font-size:12px;color:var(--muted)}
-.xy-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
-.xy-tile{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;min-height:58px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--xy-line);background:var(--xy-tile);color:var(--ink);cursor:pointer;box-shadow:var(--shadow,0 1px 2px rgba(0,0,0,.06))}
-.xy-tile b{font-size:13.5px;font-weight:800;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
-.xy-tile span{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto}.xy-tile em{font-style:normal;font-weight:900;font-size:15px;color:var(--xy-ac);font-variant-numeric:tabular-nums}.xy-tile small{font-size:11px;color:var(--muted)}
-.xy-tile:active{transform:scale(.97)}
+.xy-hd{display:flex;align-items:center;gap:8px;margin:0 0 8px}.xy-hd b{flex:1;font-size:15.5px;font-weight:900}.xy-hd .xy-ic{font-size:12px;padding:5px 6px 4px}
+.xy-lb{min-width:40px;min-height:40px;border-radius:10px;border:1.5px solid var(--xy-line);background:var(--surface);font-size:18px;cursor:pointer}
+.xy-row{display:flex;gap:8px;align-items:stretch}
+html body .xy-sh .xy-in{flex:0 0 40%;width:40%;max-width:40%;display:flex;align-items:center;gap:2px;border-radius:12px;background:var(--xy-acs);padding:0 10px;border:2px solid var(--xy-ac);min-height:52px;box-sizing:border-box}
+.xy-in i{font-style:normal;font:800 24px/1 "Baloo 2",system-ui;color:var(--xy-ac)}
+.xy-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:800 24px/1.2 "Baloo 2",system-ui;padding:4px 0;font-variant-numeric:tabular-nums}
+.xy-in input::placeholder{font-size:15px;font-weight:700}
+.xy-nmi{flex:1;min-width:0;box-sizing:border-box;min-height:52px;border-radius:12px;border:1.5px solid var(--xy-line);background:var(--bg,#f3f4fa);color:var(--ink);font:700 16px inherit;padding:0 10px}
+.xy-in input.bad,.xy-nmi.bad{box-shadow:0 0 0 2px var(--danger,#c42f28)}
+.xy-tiles{display:flex;gap:6px;overflow-x:auto;padding:8px 1px 2px;scrollbar-width:none;overscroll-behavior-x:contain}.xy-tiles::-webkit-scrollbar{display:none}
+.xy-tile{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;max-width:190px;padding:0 12px;border-radius:999px;border:1.5px solid var(--xy-line);background:var(--surface,#fff);color:var(--ink);cursor:pointer}
+.xy-tile b{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xy-tile em{font-style:normal;font-weight:900;font-size:13.5px;color:var(--xy-ac)}
+.xy-tile:active{transform:scale(.96)}
 .xy-none{font-size:13px;color:var(--muted);margin:4px 2px 8px;line-height:1.45}
-.xy-more{width:100%;min-height:44px;margin:12px 0 4px;border-radius:12px;border:1.5px dashed var(--xy-ac);background:transparent;color:var(--xy-ac);font:800 14px inherit;cursor:pointer}
-.xy-full{margin:12px 0 4px;border-radius:14px;border:1.5px solid var(--xy-line);padding:10px;background:var(--surface)}
+.xy-full{margin:10px 0 4px;border-radius:14px;border:1.5px solid var(--xy-line);padding:10px;background:var(--surface);max-height:42vh;overflow:auto}
 .xy-fh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.xy-fh b{font-size:15px}.xy-fh span{font-size:12.5px;color:var(--muted);font-weight:700}
 .xy-fa{display:flex;gap:6px;margin:8px 0}.xy-fa .chip,.xy-ra .chip{min-height:38px;font-weight:800}
 .xy-rows{list-style:none;margin:0;padding:0}.xy-rows li{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--xy-line)}.xy-rows li.off{opacity:.6}
 .xy-rn{flex:1;min-width:0}.xy-rn b{display:block;font-size:14px;word-break:break-word}.xy-rn small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
 .xy-ra{display:flex;gap:5px;flex:none}.xy-ra .chip{min-height:38px;padding:0 10px;font-size:12.5px}
 .xy-tip{font-size:12.5px;color:var(--muted);margin:8px 0 0}
-.xy-foot{position:sticky;bottom:0;padding:10px 0 2px;background:linear-gradient(transparent,var(--surface,#fff) 30%)}
-.xy-foot .big{width:100%}
+.xy-foot{padding:10px 0 0}.xy-foot .big{width:100%;min-height:48px}
 `;document.head.appendChild(css);
 })();

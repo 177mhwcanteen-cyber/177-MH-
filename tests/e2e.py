@@ -160,10 +160,10 @@ async def main():
         assert await pg.evaluate(f"S.cart.find(l=>l.id==='{pcid}').qty") == 2
         assert await pg.evaluate("!document.querySelector('#sheet').innerHTML.trim()"), "no popup for piece items"
         assert "in" in (await pg.get_attribute(sel, "class")).split()
-        await pg.click(sel + " [data-qo]"); await pg.fill(sel + " .qinl", "6"); await pg.press(sel + " .qinl", "Enter")
+        await pg.evaluate("try{SRP.NIGHT_H=99;localStorage.setItem('se_night_st',today());closeSheet()}catch(e){}"); await pg.click(sel + " [data-qo]"); await pg.click('[data-qpk="6"]'); await pg.click("[data-qpok]")  # 08-12: गिनती-पैड
         assert await pg.evaluate(f"S.cart.find(l=>l.id==='{pcid}').qty") == 6
         await pg.screenshot(path=f"{SHOTS}/3b-tap-stepper.png")
-        await pg.click(sel + " [data-qo]"); await pg.fill(sel + " .qinl", "1"); await pg.press(sel + " .qinl", "Enter")
+        await pg.click(sel + " [data-qo]"); await pg.click('[data-qpk="1"]'); await pg.click("[data-qpok]")
         await pg.click(sel + " [data-dec]")
         assert await pg.evaluate(f"!S.cart.some(l=>l.id==='{pcid}')"), "minus at 1 removes"
         print("tap-add/stepper ok", pcid)
@@ -363,7 +363,7 @@ async def main():
         print(txt)
         await pg.context.close()
         await b.close()
-    bad = [e for e in errs if "favicon" not in e]
+    bad = [e for e in errs if "favicon" not in e and "ERR_TUNNEL_CONNECTION_FAILED" not in e]  # 08-12: सैंडबॉक्स का नेट-प्रॉक्सी, कोड नहीं
     assert not bad, bad
     print("\n✅ 177 MH कैंटीन: पूरा टेस्ट पास")
 

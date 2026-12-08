@@ -53,7 +53,7 @@ async def main():
         await pg.evaluate("S.cart=[];refreshAfterCart();SXY.set({n:{},hide:{}})");await pg.click("#xyBtn");await pg.wait_for_timeout(300)
         assert await pg.locator(".xy-sh").count()==1,"XYZ शीट"
         await pg.click('[data-xysave]');await pg.wait_for_timeout(100);assert await pg.evaluate("S.cart.length")==0,"खाली रकम पर नहीं जुड़ा"
-        await pg.click('[data-xyq="20"]');await pg.fill("#xyNote","lollipop");await pg.wait_for_timeout(50)
+        await pg.fill("#xyAmt","20");await pg.fill("#xyNote","lollipop");await pg.wait_for_timeout(50)
         assert await pg.input_value("#xyNote")=="LOLLIPOP","CAPITAL"
         await pg.click('[data-xysave]');await pg.wait_for_timeout(200)
         c=await pg.evaluate("S.cart.map(l=>[l.id,l.name,l.qty,l.amt])");assert c==[["xyz","XYZ: LOLLIPOP",20,20]],c
@@ -65,6 +65,7 @@ async def main():
         # टाइल = एक टैप
         await pg.evaluate("S.cart=[];refreshAfterCart()");await pg.click("#xyBtn");await pg.wait_for_timeout(400)
         assert await pg.locator(".xy-tile").count()==2,"दो टाइल"
+        h=await pg.evaluate("document.querySelector('.xy-sh').getBoundingClientRect().height");print("XYZ ऊँचाई",h);assert h<=330,("पॉपअप छोटा",h)
         await pg.click('[data-xyt="थैली"]');await pg.wait_for_timeout(200)
         assert await pg.evaluate("S.cart.map(l=>[l.name,l.amt])")==[["XYZ: थैली",2]],"टाइल टैप = बिल में"
         # छनना

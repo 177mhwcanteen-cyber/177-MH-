@@ -1635,7 +1635,7 @@ function ctray(show){let t=$("#ctray");
   <div class="ctl">${L.map(({l,i},n)=>{const it=item(l.id),pc=isPc(l.unit),ps=it&&(SE.photoSrc(it)||it.sxImg);const kgL=!pc&&!l.changed&&!l.free&&l.rate>0;return `<div class="ctr${n===0?" ctbig":""}${(l.key||l.id)===hl?" hl":""}" data-cti="${i}">
     <span class="cti" role="button" tabindex="0" aria-label="${pc&&!l.changed&&!l.free?"फोटो दबाएँ = एक और":"फोटो दबाएँ = वज़न बदलें"}">${ps?`<img src="${esc(ps)}" alt="" loading="lazy" onerror="this.remove()">`:esc(l.emoji||"🛒")}<em class="ctplus">${pc&&!l.changed&&!l.free?"＋1":"⚖️"}</em></span>
     <span class="ctn"><b>${esc(appNm(l))}</b><small>₹${l.rate}${pc?"":"/"+(UNITS[l.unit]||l.unit)}${kgL?` · <i>₹${r2(l.amt)} = ${fq(l.qty,l.unit)}</i>`:""}${rkOf(l.id)?" · 📍"+esc(rkOf(l.id)):""}</small></span>
-    <span class="ctq">${pc&&!l.changed&&!l.free?`<button type="button" data-ctdec="${esc(l.id)}" aria-label="एक कम">−</button><b>${l.qty}</b><button type="button" data-ctinc="${esc(l.id)}" aria-label="एक और">+</button>`:`<button type="button" class="w" data-ctedit="${i}" aria-label="वज़न बदलें">⚖️ ${fq(l.qty,l.unit)}</button>`}</span>
+    <span class="ctq">${pc&&!l.changed&&!l.free?`<button type="button" data-ctdec="${esc(l.id)}" aria-label="एक कम">−</button><b data-ctq="${esc(l.id)}" role="button" tabindex="0" aria-label="गिनती लिखें, अभी ${l.qty}">${l.qty}</b><button type="button" data-ctinc="${esc(l.id)}" aria-label="एक और">+</button>`:`<button type="button" class="w" data-ctedit="${i}" aria-label="वज़न बदलें">⚖️ ${fq(l.qty,l.unit)}</button>`}</span>
     ${kgL?`<button type="button" class="cta ctab" data-ctamt="${i}" aria-label="रुपये से बदलें">₹${l.amt}</button>`:`<span class="cta">₹${l.amt}</span>`}<button type="button" class="ctx" data-ctdel="${i}" aria-label="${esc(appNm(l))} हटाएँ">✕</button></div>`}).join("")}</div>`;
   if(hl){const r=t.querySelector(".ctr.hl");if(r)r.scrollIntoView({block:"nearest"})}
   const go=$("#cartbtn .go");if(go)go.textContent="🧾 बिल बनाएँ →";}
@@ -3000,6 +3000,7 @@ boot();
 <script src="se-fast.js"></script>
 <script src="se-disp.js"></script>
 <script src="se-xyz.js"></script>
+<script src="se-qpad.js"></script>
 <script src="se-health.js"></script>
 <script src="se-polish.js"></script>
 <script src="se-fastprint.js"></script>
