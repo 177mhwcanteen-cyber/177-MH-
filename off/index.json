@@ -4773,5 +4773,896 @@
 "ts": 1796726542,
 "ok": false,
 "why": "OFF में नहीं"
+},
+"b8901207025365": {
+"bc": "8901207025365",
+"name": "DABUR HONEY",
+"brand": "DABUR",
+"size": "",
+"ts": 1796728656,
+"off_name": "Honey",
+"off_brand": "Dabur",
+"off_qty": "250",
+"url": "https://images.openfoodfacts.org/images/products/890/120/702/5365/front_en.14.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901207025365",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+622,
+1200
+],
+"ok": true,
+"kb": 17.1
+},
+"b8901571013333": {
+"bc": "8901571013333",
+"name": "ENO 3 IN 1 SIXER PACK",
+"brand": "ENO",
+"size": "",
+"ts": 1796728660,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901396354604": {
+"bc": "8901396354604",
+"name": "DETTOL ANTISEPTIC LIQUID 550 ML",
+"brand": "DETTOL",
+"size": "550ml",
+"ts": 1796728662,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901023021701": {
+"bc": "8901023021701",
+"name": "GOOD KNIGHT FLASH REFILL",
+"brand": "GOOD",
+"size": "",
+"ts": 1796728664,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901396117209": {
+"bc": "8901396117209",
+"name": "LIZOL LAVENDER FLOOR CLEANER 975 ML",
+"brand": "LIZOL",
+"size": "975ml",
+"ts": 1796728666,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901396476146": {
+"bc": "8901396476146",
+"name": "COLIN GLASS CLEANER",
+"brand": "COLIN",
+"size": "",
+"ts": 1796728669,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901396113003": {
+"bc": "8901396113003",
+"name": "LIZOL FLORAL FLOOR CLEANER 500 ML",
+"brand": "LIZOL",
+"size": "500ml",
+"ts": 1796728671,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904000925832": {
+"bc": "8904000925832",
+"name": "ANCHOR TOOTHBRUSH",
+"brand": "ANCHOR",
+"size": "",
+"ts": 1796728673,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901396350200": {
+"bc": "8901396350200",
+"name": "DETTOL ANTISEPTIC LIQUID 125 ML",
+"brand": "DETTOL",
+"size": "125ml",
+"ts": 1796728682,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901396381808": {
+"bc": "8901396381808",
+"name": "DETTOL ORIGINAL HAND SANITIZER",
+"brand": "DETTOL",
+"size": "",
+"ts": 1796728687,
+"off_name": "Billers Soda",
+"off_brand": "",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/139/638/1808/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901396381808",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1816,
+4032
+],
+"ok": true,
+"kb": 14.0
+},
+"b89002940": {
+"bc": "89002940",
+"name": "PARACHUTE COCONUT OIL SMALL",
+"brand": "PARACHUTE",
+"size": "",
+"ts": 1796728690,
+"off_name": "Coconut oil",
+"off_brand": "Parachute",
+"off_qty": "100ml",
+"url": "https://images.openfoodfacts.org/images/products/000/008/900/2940/front_en.7.400.jpg",
+"src": "https://world.openfoodfacts.org/product/89002940",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3000,
+4000
+],
+"ok": true,
+"kb": 17.4
+},
+"b8909106057647": {
+"bc": "8909106057647",
+"name": "PONDS DREAMFLOWER TALC 80 G",
+"brand": "PONDS",
+"size": "80g",
+"ts": 1796728697,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b4987176093714": {
+"bc": "4987176093714",
+"name": "GILLETTE SERIES SHAVE GEL 60 G",
+"brand": "GILLETTE",
+"size": "60g",
+"ts": 1796728706,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b4987176177490": {
+"bc": "4987176177490",
+"name": "ARIEL MATIC 1 KG",
+"brand": "ARIEL",
+"size": "1kg",
+"ts": 1796728712,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8902102194934": {
+"bc": "8902102194934",
+"name": "UJALA SUPREME",
+"brand": "UJALA",
+"size": "",
+"ts": 1796728717,
+"off_name": "Ujala",
+"off_brand": "",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/210/219/4934/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8902102194934",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1744,
+3264
+],
+"ok": true,
+"kb": 18.0
+},
+"b8909106065932": {
+"bc": "8909106065932",
+"name": "CLINIC PLUS SHAMPOO 80 ML",
+"brand": "CLINIC",
+"size": "80ml",
+"ts": 1796728724,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8909106059993": {
+"bc": "8909106059993",
+"name": "LUX SOAP SMOOTH & RADIANT",
+"brand": "LUX",
+"size": "",
+"ts": 1796728733,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8909106059191": {
+"bc": "8909106059191",
+"name": "HAMAM NEEM TULSI SOAP",
+"brand": "HAMAM",
+"size": "",
+"ts": 1796728742,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8909106036734": {
+"bc": "8909106036734",
+"name": "LIFEBUOY SOAP",
+"brand": "LIFEBUOY",
+"size": "",
+"ts": 1796728751,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b0820294212916": {
+"bc": "0820294212916",
+"name": "BC BOONDI 150 G",
+"brand": "BHIKHARAM CHANDMAL",
+"size": "150g",
+"ts": 1796728756,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8908014289041": {
+"bc": "8908014289041",
+"name": "ATULYA AMERICAN SWEET CORN 1 KG PACK",
+"brand": "ATULYA",
+"size": "1kg",
+"ts": 1796728765,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901248101103": {
+"bc": "8901248101103",
+"name": "BOROPLUS AYURVEDIC ANTISEPTIC CREAM 19 ML",
+"brand": "BOROPLUS",
+"size": "19ml",
+"ts": 1796728774,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904456102085": {
+"bc": "8904456102085",
+"name": "VI-JOHN ORIGINAL SHAVING CREAM LIME & LEMON 30 G",
+"brand": "VI-JOHN",
+"size": "30g",
+"ts": 1796728783,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8902167009242": {
+"bc": "8902167009242",
+"name": "MDH SABZI MASALA",
+"brand": "MDH",
+"size": "",
+"ts": 1796728784,
+"off_name": "SABZI MASALA mdh",
+"off_brand": "MDH",
+"off_qty": "50gm",
+"url": "https://images.openfoodfacts.org/images/products/890/216/700/9242/front_en.4.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8902167009242",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+2176,
+4160
+],
+"ok": true,
+"kb": 13.3
+},
+"b8906060950953": {
+"bc": "8906060950953",
+"name": "PELICAN PAN SHAHI CANDY PACKET",
+"brand": "PELICAN",
+"size": "",
+"ts": 1796728795,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906060950670": {
+"bc": "8906060950670",
+"name": "PELICAN FRUIT SHOTS BIG MAZZA PACKET",
+"brand": "PELICAN",
+"size": "",
+"ts": 1796728796,
+"off_name": "Fruit Shots",
+"off_brand": "Pélican",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/606/095/0670/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8906060950670",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+2198,
+4096
+],
+"ok": true,
+"kb": 19.8
+},
+"b8906060950762": {
+"bc": "8906060950762",
+"name": "PELICAN MILK SHAKE CHEWS PACKET",
+"brand": "PELICAN",
+"size": "",
+"ts": 1796728804,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906186240174": {
+"bc": "8906186240174",
+"name": "ALU-FRESHH ALUMINIUM FOIL 1 KG",
+"brand": "ALU-FRESHH",
+"size": "1kg",
+"ts": 1796728819,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906030060606": {
+"bc": "8906030060606",
+"name": "FRUTIN'S VINEGAR 700 ML",
+"brand": "FRUTIN'S",
+"size": "700ml",
+"ts": 1796728821,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8903553003929": {
+"bc": "8903553003929",
+"name": "TEMPTIN SCHEZWAN DIP & SPREAD",
+"brand": "TEMPTIN",
+"size": "",
+"ts": 1796728830,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8905950003540": {
+"bc": "8905950003540",
+"name": "BIKAJI ALL-IN-ONE KUCH-KUCH ₹10",
+"brand": "BIKAJI",
+"size": "",
+"ts": 1796728834,
+"off_name": "Rs10",
+"off_brand": "",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/595/000/3540/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8905950003540",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3456,
+4608
+],
+"ok": true,
+"kb": 19.3
+},
+"b8904263802604": {
+"bc": "8904263802604",
+"name": "BLUE CHIP INTENSIVE LIP BALM STRAWBERRY 7 ML",
+"brand": "BLUE CHIP",
+"size": "7ml",
+"ts": 1796728842,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906162710240": {
+"bc": "8906162710240",
+"name": "ROAVEN SALTED PEANUTS ₹10",
+"brand": "ROAVEN",
+"size": "",
+"ts": 1796728848,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8907885001899": {
+"bc": "8907885001899",
+"name": "BUSH CHOCOLATE BROWN FOOD COLOUR 100G",
+"brand": "BUSH",
+"size": "100G",
+"ts": 1796728857,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906002008551": {
+"bc": "8906002008551",
+"name": "DR. OETKER FUNFOODS PASTA & PIZZA RED SAUCE 100 G",
+"brand": "DR. OETKER",
+"size": "100G",
+"ts": 1796728862,
+"off_name": "Pasta & Pizza Red Sauce",
+"off_brand": "Dr. Oetker, Funfood",
+"off_qty": "100g",
+"url": "https://images.openfoodfacts.org/images/products/890/600/200/8551/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8906002008551",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+2084,
+4624
+],
+"ok": true,
+"kb": 11.5
+},
+"b683125237232": {
+"bc": "683125237232",
+"name": "PATEL BRAND SUPER FINE MAMRA",
+"brand": "PATEL",
+"size": "",
+"ts": 1796728870,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"g-savour-spice-valley-jeera-10": {
+"bc": "8906020730762",
+"name": "SAVOUR SPICE VALLEY JEERA ₹10",
+"brand": "SAVOUR",
+"size": "",
+"ts": 1796728876,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906020730786": {
+"bc": "8906020730786",
+"name": "SAVOUR SPICE VALLEY GREEN CARDAMOM ₹20",
+"brand": "SAVOUR",
+"size": "",
+"ts": 1796728881,
+"off_name": "Savour Spice Valley Green Cardamom",
+"off_brand": "Savour, Spice Valley",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/602/073/0786/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8906020730786",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3000,
+4000
+],
+"ok": true,
+"kb": 19.6
+},
+"b8906060950649": {
+"bc": "8906060950649",
+"name": "PELICAN DOODH ELAICHI CANDY PACKET",
+"brand": "PELICAN",
+"size": "",
+"ts": 1796728889,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"g-coca-cola-medium": {
+"bc": "8901764012273",
+"name": "COCA-COLA MEDIUM BOTTLE",
+"brand": "COCA-COLA",
+"size": "",
+"ts": 1796728893,
+"off_name": "Coca Cola Coke Brand 750ml",
+"off_brand": "Coca-Cola",
+"off_qty": "5",
+"url": "https://images.openfoodfacts.org/images/products/890/176/401/2273/front_en.64.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901764012273",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+2088,
+4090
+],
+"ok": true,
+"kb": 15.7
+},
+"b8905950003908": {
+"bc": "8905950003908",
+"name": "BIKAJI SOYA STICKS MASALA MUNCH ₹10",
+"brand": "BIKAJI",
+"size": "",
+"ts": 1796728902,
+"off_name": "Soya stick rs10",
+"off_brand": "",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/595/000/3908/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8905950003908",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3456,
+4608
+],
+"ok": true,
+"kb": 19.0
+},
+"b8939119455666": {
+"bc": "8939119455666",
+"name": "555 TOOFAN CHAI ₹80",
+"brand": "555 TOOFAN",
+"size": "",
+"ts": 1796728908,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906187421497": {
+"bc": "8906187421497",
+"name": "FALCON JUST FRIES 9MM FRENCH FRIES",
+"brand": "FALCON",
+"size": "",
+"ts": 1796728914,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906138860108": {
+"bc": "8906138860108",
+"name": "SRK CLASSIC JEERA 1 KG",
+"brand": "SRK SPICES",
+"size": "1KG",
+"ts": 1796728920,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904043922027": {
+"bc": "8904043922027",
+"name": "TATA I-SHAKTI A1 COOKING SODA 100 G",
+"brand": "TATA",
+"size": "100G",
+"ts": 1796728924,
+"off_name": "Tata I-shakti A1 Grade Cooking Soda",
+"off_brand": "I-shakti, Tata",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/404/392/2027/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8904043922027",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+2448,
+3264
+],
+"ok": true,
+"kb": 18.2
+},
+"b8906004130168": {
+"bc": "8906004130168",
+"name": "WONDER MIST LAVENDER AIR FRESHENER 100 G",
+"brand": "WONDER MIST",
+"size": "100G",
+"ts": 1796728932,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8909106046351": {
+"bc": "8909106046351",
+"name": "CLINIC PLUS STRONG & LONG SHAMPOO SACHET ₹1",
+"brand": "CLINIC PLUS",
+"size": "6ML",
+"ts": 1796728937,
+"off_name": "sunsilk",
+"off_brand": "",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/910/604/6351/front_en.13.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8909106046351",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1842,
+4096
+],
+"ok": true,
+"kb": 13.3
+},
+"b8906020730779": {
+"bc": "8906020730779",
+"name": "SAVOUR SPICE VALLEY GARAM MASALA (SABUT) ₹10",
+"brand": "SAVOUR",
+"size": "",
+"ts": 1796728945,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906003511470": {
+"bc": "8906003511470",
+"name": "JALANI PANI PURI MASALA ₹10",
+"brand": "JALANI",
+"size": "",
+"ts": 1796728954,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906003511869": {
+"bc": "8906003511869",
+"name": "JALANI NIMBU PANI 30 G",
+"brand": "JALANI",
+"size": "30g",
+"ts": 1796728960,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906060951004": {
+"bc": "8906060951004",
+"name": "PELICAN MAWA ROLLS BOX",
+"brand": "PELICAN",
+"size": "",
+"ts": 1796728969,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8907885002131": {
+"bc": "8907885002131",
+"name": "BUSH ORANGE RED FOOD COLOUR 100G",
+"brand": "BUSH",
+"size": "100g",
+"ts": 1796728978,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8907885001332": {
+"bc": "8907885001332",
+"name": "BUSH KESARI FOOD COLOUR 100G",
+"brand": "BUSH",
+"size": "100g",
+"ts": 1796728987,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8907885001912": {
+"bc": "8907885001912",
+"name": "BUSH RASPBERRY RED FOOD COLOUR 100G",
+"brand": "BUSH",
+"size": "100g",
+"ts": 1796728993,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8907885002025": {
+"bc": "8907885002025",
+"name": "BUSH APPLE GREEN FOOD COLOUR 100G",
+"brand": "BUSH",
+"size": "100g",
+"ts": 1796729002,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906135520012": {
+"bc": "8906135520012",
+"name": "DR. SMITH BUTTON MUSHROOM 800 G TIN",
+"brand": "DR. SMITH",
+"size": "800g",
+"ts": 1796729011,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901860020516": {
+"bc": "8901860020516",
+"name": "PIDILITE M-SEAL PHATAPHAT EPOXY ₹10",
+"brand": "PIDILITE",
+"size": "",
+"ts": 1796729016,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8909106036758": {
+"bc": "8909106036758",
+"name": "LIFEBUOY GERM EXPERT SOAP ₹30",
+"brand": "LIFEBUOY",
+"size": "",
+"ts": 1796729025,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8909106080379": {
+"bc": "8909106080379",
+"name": "LIFEBUOY GERM GUARD PRO SOAP ₹10",
+"brand": "LIFEBUOY",
+"size": "",
+"ts": 1796729034,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8909106089426": {
+"bc": "8909106089426",
+"name": "LUX GLOW VITAMIN C+E JASMINE SOAP ₹10",
+"brand": "LUX",
+"size": "",
+"ts": 1796729043,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901207031274": {
+"bc": "8901207031274",
+"name": "DABUR ODONIL AIR FRESHENER LAVENDER MEADOWS",
+"brand": "ODONIL",
+"size": "",
+"ts": 1796729048,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904132968066": {
+"bc": "8904132968066",
+"name": "GLIMMER LIME ZEST SOAP ₹10",
+"brand": "GLIMMER",
+"size": "",
+"ts": 1796729058,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901248104784": {
+"bc": "8901248104784",
+"name": "NAVRATNA AYURVEDIC OIL THANDA 45ML",
+"brand": "NAVRATNA",
+"size": "45ML",
+"ts": 1796729062,
+"off_name": "Navratna oil 45 ml",
+"off_brand": "",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/124/810/4784/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901248104784",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1780,
+3264
+],
+"ok": true,
+"kb": 16.9
+},
+"b8906020730458": {
+"bc": "8906020730458",
+"name": "SAVOUR WHITE OATS",
+"brand": "SAVOUR",
+"size": "",
+"ts": 1796729068,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901571011063": {
+"bc": "8901571011063",
+"name": "ENO FRUIT SALT ORANGE 100G",
+"brand": "ENO",
+"size": "100G",
+"ts": 1796729077,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906030060057": {
+"bc": "8906030060057",
+"name": "FRUTINS RED CHERRIES IN HEAVY SYRUP 830G",
+"brand": "FRUTINS",
+"size": "830G",
+"ts": 1796729087,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901571013340": {
+"bc": "8901571013340",
+"name": "ENO 3 IN 1 JEERA AJWAIN KALA NAMAK SACHET",
+"brand": "ENO",
+"size": "",
+"ts": 1796729088,
+"off_name": "",
+"off_brand": "",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/157/101/3340/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901571013340",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3000,
+4000
+],
+"ok": true,
+"kb": 19.9
+},
+"b8901262260114": {
+"bc": "8901262260114",
+"name": "AMUL GOLD FULL CREAM MILK 1 LTR",
+"brand": "AMUL",
+"size": "1L",
+"ts": 1796729093,
+"off_name": "Gold Milky Milk",
+"off_brand": "Amul",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/126/226/0114/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901262260114",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1962,
+2998
+],
+"ok": true,
+"kb": 18.8
+},
+"b8901262202381": {
+"bc": "8901262202381",
+"name": "AMUL DAHI POUCH 700 G",
+"brand": "AMUL",
+"size": "700G",
+"ts": 1796729099,
+"off_name": "Amul Curd",
+"off_brand": "Amul",
+"off_qty": "700g",
+"url": "https://images.openfoodfacts.org/images/products/890/126/220/2381/front_en.17.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901262202381",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+2619,
+3415
+],
+"ok": true,
+"kb": 19.9
+},
+"b8906119620226": {
+"bc": "8906119620226",
+"name": "PROTEIN PIZZA BASE 200 G",
+"brand": "PROTEIN",
+"size": "200G",
+"ts": 1796729102,
+"off_name": "",
+"off_brand": "",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/611/962/0226/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8906119620226",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3000,
+4000
+],
+"ok": true,
+"kb": 17.5
+},
+"b4987176280596": {
+"bc": "4987176280596",
+"name": "GILLETTE GUARD CARTRIDGE 1 PC",
+"brand": "GILLETTE",
+"size": "",
+"ts": 1796729111,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8939133002648": {
+"bc": "8939133002648",
+"name": "TIGER COLOURFUL BALLOONS PACKET",
+"brand": "TIGER",
+"size": "",
+"ts": 1796729117,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"t-gfss-pk": {
+"bc": "8901725135812",
+"name": "Gold Flake Super Star Mint 10 पैक",
+"brand": "",
+"size": "10 pcs",
+"ts": 1796729126,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"t-gfpm-pk": {
+"bc": "8901725100612",
+"name": "Gold Flake Premium Mint 10 पैक",
+"brand": "",
+"size": "10 pcs",
+"ts": 1796729132,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"t-cldb-pk": {
+"bc": "8901725120610",
+"name": "Classic Double Burst 20 पैक",
+"brand": "",
+"size": "20 pcs",
+"ts": 1796729141,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"t-clcn-pk": {
+"bc": "8901725307912",
+"name": "Classic Connect 20 पैक",
+"brand": "",
+"size": "20 pcs",
+"ts": 1796729150,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"t-clrt-pk": {
+"bc": "8901725034115",
+"name": "Classic Refined Taste (Blue Leaf) 20 पैक",
+"brand": "",
+"size": "20 pcs",
+"ts": 1796729156,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"t-gfpm-out": {
+"bc": "8901725100643",
+"name": "Gold Flake Premium Mint Outer 50 पैक",
+"brand": "",
+"size": "50×10",
+"ts": 1796729165,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"t-clcn-out": {
+"bc": "8901725307929",
+"name": "Classic Connect बड़ा पैकेट (10×20)",
+"brand": "",
+"size": "10×20",
+"ts": 1796729174,
+"ok": false,
+"why": "OFF में नहीं"
 }
 }
