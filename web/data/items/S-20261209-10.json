@@ -1,0 +1,35 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261209-10",
+ "date": "2026-12-09",
+ "by": "विक्रम जी",
+ "note": "खरीद भाव (मीनाक्षी 8614): लस्सी ZTR=12 (विक्रम जी), बादाम कार्टन=30 (₹1080/30=36; 24 पर MRP से ऊपर), कढ़ाई दूध बोतल 24×540, क्रीम 1L 12×2808",
+ "items": [
+  {
+   "id": "b8901262151658",
+   "name": "AMUL MANGO LASSI 1 LTR",
+   "short": "AMUL MANGO LASSI 1 LTR",
+   "cost": 100
+  },
+  {
+   "id": "b8901262151344",
+   "name": "AMUL BADAM SHAKERS CAN",
+   "short": "AMUL BADAM SHAKERS CAN",
+   "cost": 36
+  },
+  {
+   "id": "b8901262151931",
+   "name": "AMUL KADAI DOODH BOTTLE",
+   "short": "AMUL KADAI DOODH BOTTLE",
+   "cost": 22.5
+  },
+  {
+   "id": "b8901262150118",
+   "name": "AMUL FRESH CREAM 1L",
+   "short": "AMUL FRESH CREAM 1L",
+   "cost": 234
+  }
+ ]
+}
