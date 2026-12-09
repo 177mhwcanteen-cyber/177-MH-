@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """🗂️ 177 MH के सामान की "पहचान-सूची" भैरव के लिए (विक्रम जी 07-12-2026, पक्की मंज़ूरी: "177 का सारा माल भैरव में जाता है")
 सिर्फ़ पहचान: बारकोड (कंपनी + 177 का अपना 2000000…), नाम, छोटा नाम, हिंदी, कंपनी, साइज़, श्रेणी, उप-श्रेणी, इकाई, MRP, बिक्री भाव,
-पैकेट/पीस, फोटो। ⛔ कभी नहीं: स्टॉक, खरीद भाव, सप्लायर, उधार, बिल, रैक, तम्बाकू के गुप्त कोड (secret)।
+पैकेट/पीस, फोटो। (09-12-2026 से खरीद भाव भी — pc, विक्रम जी: "एक संस्था, एक भाव") ⛔ कभी नहीं: स्टॉक, सप्लायर, उधार, बिल, रैक, तम्बाकू के गुप्त कोड (secret)।
 
 स्रोत (दोनों मिलाकर, id से):
   1) 177 का चलता Firestore → pub/pkx + pub/pk_<n> (177 ऐप खुद हर 2 घंटे छापता है, सार्वजनिक; तम्बाकू उसमें नहीं)
@@ -17,7 +17,7 @@ SRC = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else ""
 NONET = "--no-net" in sys.argv
 PROJECT = "mh177" + "-canteen"   # (org-guard: दूसरी संस्था का Firebase नाम web/ में नहीं — यह सिर्फ़ स्क्रिप्ट में)
 API = "AIzaSyBhvxZD72IquK2VFda9IbtWuDd5kh4EpPY"  # 177 का सार्वजनिक web-key (config.js में भी)
-KEEP = ["id", "b", "n", "sh", "hi", "br", "sz", "c", "sb", "u", "em", "m", "s", "pp", "pk", "pm", "ct", "p", "pv", "t"]
+KEEP = ["id", "b", "n", "sh", "hi", "br", "sz", "c", "sb", "u", "em", "m", "s", "pc", "pp", "pk", "pm", "ct", "p", "pv", "t"]  # pc = 177 का खरीद भाव (09-12: एक संस्था, एक भाव)
 
 def cfg_org():
     try:
@@ -73,7 +73,7 @@ def from_repo():
         o["id"] = i["id"]
         for k, j in [("name", "n"), ("short", "sh"), ("hi", "hi"), ("brand", "br"), ("size", "sz"), ("cat", "c"), ("sub", "sb"), ("unit", "u"), ("emoji", "em"), ("packOf", "pk")]:
             if i.get(k): o[j] = str(i[k])[:80]
-        for k, j in [("mrp", "m"), ("sale", "s"), ("perPack", "pp"), ("packMrp", "pm"), ("ctn", "ct")]:
+        for k, j in [("mrp", "m"), ("sale", "s"), ("cost", "pc"), ("perPack", "pp"), ("packMrp", "pm"), ("ctn", "ct")]:
             if isnum(i.get(k)): o[j] = float(i[k]) if float(i[k]) % 1 else int(float(i[k]))
         if i.get("active") is False: o["off"] = 1
         out[i["id"]] = o

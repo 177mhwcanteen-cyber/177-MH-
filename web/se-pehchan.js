@@ -27,7 +27,7 @@ window.SPN=(function(){
   const r2=v=>Math.round((+v||0)*100)/100;
   SPN.toItem=function(x){const own=!!S.isOwner,cat=x.c||"kirana",sale=r2(x.s||x.m||0);
     const it={name:SE.capNm?SE.capNm(x.n):x.n,short:SE.capNm?SE.capNm(x.sh||x.n).slice(0,24):String(x.sh||x.n).slice(0,24),hi:x.hi||"",brand:x.br?SE.capNm?SE.capNm(x.br):x.br:"",size:x.sz||"",
-      cat,sub:x.sb||"",unit:x.u||"pc",emoji:x.em||"📦",mrp:r2(x.m),sale,perPack:+x.pp||0,...(x.pk?{packOf:x.pk}:{}),...(+x.pm>0?{packMrp:+x.pm}:{}),...(+x.ct>1?{ctn:+x.ct}:{}),
+      cat,sub:x.sb||"",unit:x.u||"pc",emoji:x.em||"📦",mrp:r2(x.m),sale,...(+x.pc>0?{cost:r2(x.pc)}:{})/* 09-12: 177 का खरीद भाव (एक संस्था) */,perPack:+x.pp||0,...(x.pk?{packOf:x.pk}:{}),...(+x.pm>0?{packMrp:+x.pm}:{}),...(+x.ct>1?{ctn:+x.ct}:{}),
       barcode:(x.b||[]).join(","),code:typeof nextCode==="function"?nextCode(cat):"",hue:Math.floor(Math.random()*360),order:(S.items||[]).length+1,active:true,
       track:!x.pk,min:x.pk?0:2,alias:"",secret:"",from177:x.id,src:"pehchan:"+(SPN.v||""),
       ...(x.p?{ph:x.pv||"1",phid:x.id,phdir:"data/pehchan/p"}:{}),

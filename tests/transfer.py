@@ -42,7 +42,7 @@ async def main():
         await mh.click("[data-strsave]");await mh.wait_for_timeout(900)
         d=await mh.evaluate("STR._last");print("बना:",d["no"],d["docId"])
         s1=await mh.evaluate(f"+S.pstock['{a['id']}'].qty");assert abs(s0-s1-3)<1e-6,(s0,s1)
-        pub=await mh.evaluate(f"window.__MOCK__.pub['{d['docId']}']");assert pub and len(pub["lines"])==2 and "cost" not in json.dumps(pub),pub
+        pub=await mh.evaluate(f"window.__MOCK__.pub['{d['docId']}']");assert pub and len(pub["lines"])==2 and all("cost" in l for l in pub["lines"]),pub  # 09-12: एक संस्था — खरीद भाव भी जाता है
         assert await mh.evaluate(f"!!window.__MOCK__.transfers['{d['no']}']")
         assert "BHC1|" in await mh.evaluate("document.querySelector('#sheet').innerText")
         assert await mh.evaluate(f"SE.scanOk('BHC1|{d['docId']}','qr_code')")
@@ -66,7 +66,23 @@ async def main():
         # दोबारा स्कैन = पहले ही चढ़ चुका, स्टॉक नहीं बदला
         await bh.evaluate(f"handleScan('BHC1|{d['docId']}')");await bh.wait_for_timeout(600)
         r2=await bh.evaluate(f"+(S.pstock['{a['id']}']||{{}}).qty||0");assert r2==r["a"],(r2,r["a"])
+        pur=await bh.evaluate(f"window.__MOCK__.purchases&&window.__MOCK__.purchases['p-177-{d['no']}']");assert pur and pur.get("noStock") and pur.get("supName")=="177 MH कैंटीन",pur  # 09-12: खरीद भी बनी
         trin=r["trin"];await c2.close()
+        # ---- 09-12: 177 का बना बिल → चालान (स्टॉक दोबारा नहीं घटे, भाव/खरीद भाव बिल वाला) ----
+        s2=await mh.evaluate(f"+S.pstock['{a['id']}'].qty")
+        await mh.evaluate(f"closeSheet&&closeSheet();STR.mockBills={{'L08-221':{{no:'L08-221',lines:[{{id:'{a['id']}',name:'A',qty:2,rate:55,cost:40,amt:110}},{{id:'xyz-kurkure',name:'XYZ: KURKURE',qty:1,rate:2000,amt:2000}}]}}}}");
+        await mh.evaluate("STR.fromBill('l08-221')");await mh.wait_for_timeout(400)
+        cb=await mh.evaluate("STR.cart.map(l=>[l.id,l.qty,l.sale,l.cost])");print("बिल से:",cb);assert cb==[[a["id"],2,55,40]],cb
+        assert "XYZ" in await mh.evaluate("document.querySelector('#sheet').innerText")
+        await mh.screenshot(path=os.path.join(SHOTS,"tr-5.png"))
+        await mh.click("[data-strsave]");await mh.wait_for_timeout(900)
+        d2=await mh.evaluate("STR._last");s3=await mh.evaluate(f"+S.pstock['{a['id']}'].qty");assert s3==s2,(s2,s3)
+        pub2=await mh.evaluate(f"window.__MOCK__.pub['{d2['docId']}']");assert pub2.get("srcBill")=="L08-221",pub2
+        c3,bh2=await page(b,"bhairav","177 MH")
+        await bh2.evaluate(f"STR.mock={{'pub/{d2['docId']}':{json.dumps(pub2,ensure_ascii=False)}}}")
+        await bh2.evaluate(f"handleScan('BHC1|{d2['docId']}')");await bh2.wait_for_timeout(800);await bh2.click("[data-strok]");await bh2.wait_for_timeout(1200)
+        rr=await bh2.evaluate(f"[item('{a['id']}').sale,item('{a['id']}').cost]");print("भैरव भाव:",rr);assert rr==[55,40],rr
+        await c3.close()
         # ---- 177: पावती पढ़कर "कम पहुँचा" लाल ----
         await mh.evaluate(f"STR.mock={{'pub/trin_{d['docId']}':{json.dumps(trin,ensure_ascii=False)}}};closeSheet&&closeSheet()")
         await mh.evaluate("STR.list()");await mh.wait_for_timeout(800)

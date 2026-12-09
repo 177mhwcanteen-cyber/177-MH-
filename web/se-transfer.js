@@ -5,7 +5,8 @@
      कितना पहुँचा (पहले से भरा = भेजा) → पक्का = भैरव का स्टॉक बढ़े (adjStock), सामान न हो तो पहचान-सूची से बने (SPN.adopt),
      transfersIn/<docId> (अपना) + pub/trin_<docId> (पावती, सार्वजनिक)। एक चालान एक ही बार।
    रिपोर्ट दोनों तरफ़: कितना गया / कितना पहुँचा / कम पहुँचा = लाल (भेजने वाला भैरव की pub/trin_ पावती पढ़ता है)।
-   दूसरी दुकान का Firebase सिर्फ़ config.js → peer:{name,project,key} से (REST, सिर्फ़ pub/* पढ़ना)। ⛔ खरीद भाव/सप्लायर कभी नहीं। */
+   दूसरी दुकान का Firebase सिर्फ़ config.js → peer:{name,project,key} से (REST, सिर्फ़ pub/* पढ़ना)। ⛔ सप्लायर कभी नहीं।
+   09-12-2026 (विक्रम जी): खरीद भाव (cost) भी जाता है — 177 और भैरव एक संस्था, एक बिक्री भाव + एक खरीद भाव; 177 का बिल नंबर डालकर चालान (STR.fromBill)। */
 window.STR=(function(){
   const STR={cart:[],open:false};
   const CFG=window.SE_CONFIG||{},P=CFG.peer||null,ORG=(window.SE&&SE.org)||CFG.org||"mh177";
@@ -34,28 +35,44 @@ window.STR=(function(){
     const c=box.querySelector("canvas");if(c)return c.toDataURL("image/png");const im=box.querySelector("img");return im?im.src:""}catch(e){return ""}};
   /* ================= भेजना (177) ================= */
   const sheet=h=>{const sh=document.getElementById("sheet");if(sh)sh.innerHTML=`<div class="scrim" data-close><div class="sheet px str" role="dialog" aria-label="चालान">${h}</div></div>`};
-  const lineOf=it=>({id:it.id,name:NM(it),unit:it.unit||"pc",mrp:n(it.mrp),sale:n(it.sale),b:String(it.barcode||"").split(/[,\s]+/).filter(Boolean)[0]||"",qty:1});
+  const lineOf=it=>({id:it.id,name:NM(it),unit:it.unit||"pc",mrp:n(it.mrp),sale:n(it.sale),cost:n(it.cost),b:String(it.barcode||"").split(/[,\s]+/).filter(Boolean)[0]||"",qty:1});
   STR.add=function(it,q){if(!it)return;const L=STR.cart.find(l=>l.id===it.id);if(L)L.qty=R2(L.qty+(q||1));else STR.cart.unshift({...lineOf(it),qty:q||1});STR.draw()};
   STR.scan=function(code){if(!STR.open||!document.querySelector("#sheet .str"))return false;
     if(SEND){const it=typeof findByCode==="function"?findByCode(code):null;if(typeof beep==="function")beep(!!it);if(!it){toast("यह बारकोड लिस्ट में नहीं");return true}STR.add(it,1);return true}
     return false};
+  /* 🧾 09-12-2026 (विक्रम जी: "177 का बिल भैरव गया, उसका पूरा डेटा अपने-आप भैरव में चढ़ना था"): 177 का बना हुआ बिल (जैसे L08-221) → चालान।
+     बिल की हर लाइन = वही सामान, वही बिक्री भाव (rate), वही खरीद भाव (cost) — एक संस्था, एक भाव। 177 का स्टॉक दोबारा नहीं घटता (बिल पर घट चुका)।
+     XYZ/बिना-सामान वाली लाइन छूटती है (नाम बताए जाते हैं)। एक बिल का चालान एक ही बार (transfers.srcBill)। */
+  STR.fromBill=async function(no){no=String(no||"").trim().toUpperCase();if(!no){toast("बिल नंबर लिखें");return}
+    const d=window.SF&&SF.decodeBill?SF.decodeBill(window.SF.normBill?SF.normBill(no)||no:no):null;if(window.SF&&SF.normBill&&SF.normBill(no))no=SF.normBill(no);
+    let b=(S.dayBills||[]).find(x=>x.no===no);
+    if(!b&&d&&!S.demo&&S.db){try{const g=await S.db.doc("days/"+d.date+"/bills/"+no).get();if(g.exists)b=g.data()}catch(e){}}
+    if(!b&&STR.mockBills)b=STR.mockBills[no];
+    if(!b){toast("🧾 बिल "+no+" नहीं मिला");return}if(b.cancelled){toast("यह बिल रद्द है");return}
+    if(!S.demo&&S.db){try{const q=await S.db.collection("transfers").where("srcBill","==",no).limit(1).get();if(q.docs.some(x=>(x.data()||{}).srcBill===no)){toast("⚠ बिल "+no+" का चालान पहले ही बन चुका");return}}catch(e){}}
+    const skip=[];STR.cart=[];
+    for(const l of (b.lines||[])){const it=typeof item==="function"?item(l.id):null;if(!it||it.virtual||!(n(l.qty)>0)){skip.push((l.name||l.id||"?")+" "+RS(n(l.amt)||n(l.qty)*n(l.rate)));continue}
+      STR.cart.push({...lineOf(it),sale:n(l.rate)||n(it.sale),cost:n(l.cost)||n(it.cost),qty:R2(l.qty)})}
+    STR.srcBill=no;STR.skip=skip;STR.open=true;STR.q="";STR.draw();
+    toast("🧾 बिल "+no+" से "+STR.cart.length+" सामान भरे"+(skip.length?" · ⚠ छूटे: "+skip.join(", "):""))};
   STR.sendSheet=function(){if(!own()){toast("चालान सिर्फ़ मालिक");return}STR.open=true;STR.q="";STR.draw()};
   STR.draw=function(){if(!STR.open)return;const C=STR.cart,tot=R2(C.reduce((a,l)=>a+l.qty*l.sale,0)),pcs=R2(C.reduce((a,l)=>a+l.qty,0));
     const q=String(STR.q||"").trim().toLowerCase(),hits=q.length>=2?(S.items||[]).filter(i=>!i.virtual&&i.active!==false&&[i.name,i.short,i.hi,i.code,i.barcode].join(" ").toLowerCase().includes(q)).slice(0,8):[];
     sheet(`<div class="grab"></div><div class="sh-head"><div><h3>📦 ${E(peerName())} को भेजा — चालान</h3><span class="note">स्कैन करें या नाम खोजें · सेव = यहाँ का स्टॉक घटेगा, ${E(peerName())} में QR स्कैन से बढ़ेगा</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+      ${STR.srcBill?`<p class="note str-src">🧾 बिल ${E(STR.srcBill)} से भरा — 177 का स्टॉक दोबारा नहीं घटेगा${(STR.skip||[]).length?` · ⚠ छूटे (सामान नहीं): ${E(STR.skip.join(", "))}`:""}</p>`:`<div class="str-bill" style="display:flex;gap:6px;align-items:center"><input style="flex:1" class="inp" id="strBill" placeholder="🧾 177 का बिल नंबर (जैसे L08-221)" autocomplete="off"><button type="button" class="big ghost" data-strbill>बिल से भरें</button></div>`}
       <input class="inp" id="strQ" placeholder="🔍 सामान का नाम / कोड" value="${E(STR.q||"")}" autocomplete="off">
       ${hits.length?`<div class="str-hits">${hits.map(i=>`<button type="button" class="str-hit" data-stradd="${E(i.id)}">${E(NM(i))} <small>₹${n(i.sale)}</small></button>`).join("")}</div>`:""}
       <div class="str-list">${C.length?C.map((l,k)=>`<div class="str-row"><span>${E(l.name)}<small>₹${l.sale}</small></span><button type="button" class="str-b" data-strq="${k}" data-d="-1" aria-label="कम">−</button><input class="inp str-n" data-strn="${k}" inputmode="decimal" value="${l.qty}" aria-label="गिनती"><button type="button" class="str-b" data-strq="${k}" data-d="1" aria-label="ज़्यादा">＋</button><button type="button" class="str-b" data-strx="${k}" aria-label="हटाएँ">✕</button></div>`).join(""):`<p class="note">अभी कोई सामान नहीं — बारकोड स्कैन करें</p>`}</div>
       <div class="srp-btns"><button type="button" class="big" data-strsave ${C.length?"":"disabled"}>✓ चालान बनाएँ · ${pcs} पीस · ${RS(tot)}</button><button type="button" class="big ghost" data-strlist>📋 पुराने चालान</button></div>`);
     const i=document.getElementById("strQ");if(i&&STR._qf){i.focus();i.setSelectionRange(i.value.length,i.value.length)}};
   STR.save=async function(){if(STR._busy||!STR.cart.length)return;STR._busy=1;try{
-    const no=newNo()+"-"+tok().slice(0,3),docId="tr_"+no.replace(/[^A-Z0-9-]/gi,"")+"_"+tok(),lines=STR.cart.map(l=>({id:l.id,name:l.name,unit:l.unit,mrp:l.mrp,sale:l.sale,b:l.b,qty:R2(l.qty)})).filter(l=>l.qty>0);
+    const no=newNo()+"-"+tok().slice(0,3),docId="tr_"+no.replace(/[^A-Z0-9-]/gi,"")+"_"+tok(),lines=STR.cart.map(l=>({id:l.id,name:l.name,unit:l.unit,mrp:l.mrp,sale:l.sale,cost:n(l.cost),b:l.b,qty:R2(l.qty)})).filter(l=>l.qty>0),src=STR.srcBill||"";
     if(!lines.length)return;const ts=Date.now(),by=S.uid||"",byName=typeof biller==="function"?biller():"",total=R2(lines.reduce((a,l)=>a+l.qty*l.sale,0));
-    const doc={no,docId,ts,date:T(),by,byName,lines,total,pcs:R2(lines.reduce((a,l)=>a+l.qty,0)),to:peerName()};
-    if(!S.demo&&S.db){await S.db.collection("transfers").doc(no).set(doc);await S.db.collection("pub").doc(docId).set({no,ts,date:doc.date,from:ORG,lines,total})}
+    const doc={no,docId,ts,date:T(),by,byName,lines,total,pcs:R2(lines.reduce((a,l)=>a+l.qty,0)),to:peerName(),...(src?{srcBill:src}:{})};
+    if(!S.demo&&S.db){await S.db.collection("transfers").doc(no).set(doc);await S.db.collection("pub").doc(docId).set({no,ts,date:doc.date,from:ORG,lines,total,...(src?{srcBill:src}:{})})}
     STR.mem=STR.mem||{};STR.mem[no]=doc;
-    const pairs=typeof trackedPairs==="function"?trackedPairs(lines.map(l=>({id:l.id,qty:l.qty})),-1):[];if(pairs.length&&typeof adjStock==="function")await adjStock(pairs,"📦 "+peerName()+" को भेजा "+no);
-    STR.cart=[];STR.open=false;STR.show(doc)}catch(e){toast("चालान नहीं बना — "+(e.code||e.message||""))}finally{STR._busy=0}};
+    const pairs=!src&&typeof trackedPairs==="function"?trackedPairs(lines.map(l=>({id:l.id,qty:l.qty})),-1):[];if(pairs.length&&typeof adjStock==="function")await adjStock(pairs,"📦 "+peerName()+" को भेजा "+no);
+    STR.cart=[];STR.srcBill="";STR.skip=[];STR.open=false;STR.show(doc)}catch(e){toast("चालान नहीं बना — "+(e.code||e.message||""))}finally{STR._busy=0}};
   STR.text=d=>`📦 *चालान ${d.no}* — ${d.to||peerName()} को\n📅 ${typeof fdate==="function"?fdate(d.date):d.date} · ${d.pcs} पीस · ${RS(d.total)}\n━━━━━━━━━━━━\n`+d.lines.map((l,i)=>`${i+1}. ${l.name} × ${l.qty}`).join("\n")+`\n━━━━━━━━━━━━\nकोड: ${STR.payload(d.docId)}\n(${d.to||peerName()} ऐप में यह QR/कोड स्कैन करें)`;
   STR.a4=d=>{const qr=STR.qrURL(STR.payload(d.docId));return `<style>table{border-collapse:collapse;width:100%;font:11pt sans-serif}th,td{border:.2mm solid #999;padding:1.2mm 2mm}td.r{text-align:right}</style>
     <div style="display:flex;gap:6mm;align-items:center"><div><h2 style="font:800 16pt sans-serif;margin:0">📦 चालान ${E(d.no)}</h2><p style="font:11pt sans-serif;margin:1mm 0">${E(d.to||peerName())} को · ${E(d.date)} · ${d.pcs} पीस · ${E(RS(d.total))} · भेजा: ${E(d.byName||"")}</p><p style="font:10pt monospace">${E(STR.payload(d.docId))}</p></div>${qr?`<img src="${qr}" style="width:38mm;height:38mm">`:""}</div>
@@ -91,15 +108,30 @@ window.STR=(function(){
       if(!S.demo&&S.db){const g=await S.db.collection("transfersIn").doc(d.docId).get();if(g.exists){toast("✓ पहले ही चढ़ चुका");return}}
       for(const l of d.lines){if(typeof item==="function"&&item(l.id))continue;let ok=null;
         if(window.SPN&&SPN.byId&&SPN.byId.get(l.id))ok=await SPN.adopt(SPN.byId.get(l.id));
-        if(!ok&&window.SPN&&SPN.toItem){const x={id:l.id,n:l.name,u:l.unit,m:l.mrp,s:l.sale,b:l.b?[l.b]:[]};ok=await SPN.adopt(x)}}
+        if(!ok&&window.SPN&&SPN.toItem){const x={id:l.id,n:l.name,u:l.unit,m:l.mrp,s:l.sale,pc:l.cost,b:l.b?[l.b]:[]};ok=await SPN.adopt(x)}}
+      await STR.syncRates(d);
       const pairs=d.lines.filter(l=>n(l.recv)>0&&typeof item==="function"&&item(l.id)).map(l=>[l.id,n(l.recv)]);
       const P2=typeof trackedPairs==="function"?trackedPairs(pairs.map(([id,q])=>({id,qty:q})),1):pairs;
       const rec={docId:d.docId,no:d.no,date:T(),sentDate:d.date,ts:Date.now(),by:S.uid||"",byName:typeof biller==="function"?biller():"",lines:d.lines.map(l=>({id:l.id,name:l.name,sent:n(l.qty),recv:n(l.recv)}))};
       if(!S.demo&&S.db){await S.db.collection("transfersIn").doc(d.docId).set(rec);await S.db.collection("pub").doc("trin_"+d.docId).set({no:d.no,ts:rec.ts,lines:rec.lines.map(l=>({id:l.id,recv:l.recv}))})}
       STR.memIn=STR.memIn||{};STR.memIn[d.docId]=rec;
+      try{await STR.purchase(d)}catch(e){}
       if(P2.length&&typeof adjStock==="function")await adjStock(P2,"📥 177 MH से चालान "+d.no);
       const short=rec.lines.filter(l=>l.recv<l.sent-0.001);STR.inc=null;if(typeof closeSheet==="function")closeSheet();
       toast("✓ चालान "+d.no+" चढ़ गया"+(short.length?" · ⚠ "+short.length+" सामान कम पहुँचे":""))}catch(e){toast("नहीं चढ़ा — "+(e.code||e.message||""))}finally{STR._busy=0}};
+  /* ⚖️ 09-12-2026 पक्का नियम (विक्रम जी): 177 और भैरव एक ही संस्था — बिक्री भाव और खरीद भाव दोनों जगह एक। चालान आते ही भैरव में
+     हर सामान का sale = 177 का भाव, cost = 177 का खरीद भाव (177 में खरीद भाव न हो तो भैरव का पुराना रहे)। हर बदलाव priceLog में। */
+  STR.syncRates=async function(d){for(const l of d.lines||[]){const it=typeof item==="function"?item(l.id):null;if(!it)continue;const p={};
+      if(n(l.sale)>0&&n(it.sale)!==n(l.sale))p.sale=n(l.sale);if(n(l.cost)>0&&n(it.cost)!==n(l.cost))p.cost=n(l.cost);if(!Object.keys(p).length)continue;
+      const old={sale:n(it.sale),cost:n(it.cost)};Object.assign(it,p);
+      if(!S.demo&&S.db)try{await S.db.collection("items").doc(it.id).set(p,{merge:true})}catch(e){}
+      for(const k of Object.keys(p))try{if(typeof logPrice==="function")logPrice(it.id,k,old[k],p[k])}catch(e){}}};
+  /* 🧾 चालान = भैरव की खरीद (purchases, noStock — स्टॉक ऊपर adjStock से एक बार ही), भाव = 177 का खरीद भाव */
+  STR.purchase=async function(d){const L=(d.lines||[]).filter(l=>n(l.recv)>0).map(l=>{const r=n(l.cost)||n((item(l.id)||{}).cost)||0;return {id:l.id,name:l.name,unit:l.unit||"pc",qty:n(l.recv),rate:r,amt:R2(n(l.recv)*r),billAmt:R2(n(l.recv)*r),prev:0}});
+    if(!L.length)return;const total=R2(L.reduce((a,l)=>a+l.amt,0)),id="p-177-"+String(d.no).replace(/[^A-Za-z0-9-]/g,"");
+    const doc={date:T(),ts:Date.now(),by:S.uid||"",byName:typeof biller==="function"?biller():"",buyer:"",supId:"c-177-mh",supName:"177 MH कैंटीन",supPhone:"",lines:L,total,pay:"internal",paid:0,due:0,src:"transfer",noStock:true,
+      note:"📦 177 MH से चालान "+d.no+(d.srcBill?" (177 बिल "+d.srcBill+")":"")+" · भाव = 177 का खरीद भाव · स्टॉक चालान से जुड़ा",photos:[],photoPending:0,cancelled:false,trDoc:d.docId};
+    if(!S.demo&&S.db){const r=S.db.collection("purchases").doc(id);const g=await r.get();if(!g.exists)await r.set(doc)}STR.lastPur={id,...doc}};
   /* बिलिंग का स्कैन: QR "BHC1|tr_…" */
   STR.scanQR=function(code){const id=STR.parse(code);if(!id)return false;if(RECV){STR.receive(id);return true}toast("यह चालान "+peerName()+" ऐप में स्कैन करें");return true};
   /* ---------- क्लिक ---------- */
@@ -111,6 +143,7 @@ window.STR=(function(){
     if((b=t.closest("[data-strq]"))){const L=STR.cart[+b.dataset.strq];if(L){L.qty=Math.max(0,R2(L.qty+ +b.dataset.d));STR.draw()}return}
     if((b=t.closest("[data-strx]"))){STR.cart.splice(+b.dataset.strx,1);STR.draw();return}
     if(t.closest("[data-strsave]")){await STR.save();return}
+    if(t.closest("[data-strbill]")){await STR.fromBill((document.getElementById("strBill")||{}).value||"");return}
     if(t.closest("[data-strlist]")){STR.open=false;await STR.list();return}
     if((b=t.closest("[data-strwa]"))){const d=STR._last;if(d)try{window.open(typeof waLink==="function"?waLink(STR.text(d),""):"https://wa.me/?text="+encodeURIComponent(STR.text(d)),"_blank")}catch(x){}return}
     if((b=t.closest("[data-stra4]"))){const d=STR._last;if(d)try{await SE.printA4("चालान "+d.no,STR.a4(d))}catch(x){toast("प्रिंट नहीं हुआ")}return}

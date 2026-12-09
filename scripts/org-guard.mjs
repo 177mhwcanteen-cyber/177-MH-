@@ -28,7 +28,7 @@ export function orgGuard(R) {
     if ((j.org || "mh177") !== org) bad.push(`data/items/${f} का org ${j.org || "(नहीं)"} ≠ ${org}`);
   }
   // 🗂️ 07-12-2026 (विक्रम जी की पक्की मंज़ूरी): 177 की "पहचान-सूची" सिर्फ़ भैरव में, सिर्फ़ इन खेतों के साथ —
-  // स्टॉक/खरीद/सप्लायर/रैक/उधार/बिल/तम्बाकू-कोड (secret, cost, rack, qty…) आया तो build रुकेगा
+  // स्टॉक/सप्लायर/रैक/उधार/बिल/तम्बाकू-कोड (secret, rack, qty…) आया तो build रुकेगा · खरीद भाव pc ठीक (09-12-2026, विक्रम जी: एक संस्था, एक भाव)
   const PD = path.join(W, "data", "pehchan");
   if (fs.existsSync(PD)) {
     if (org !== "bhairav") bad.push(`data/pehchan सिर्फ़ भैरव में हो सकती है (यहाँ ${org})`);
@@ -36,7 +36,7 @@ export function orgGuard(R) {
     if (fs.existsSync(ix)) {
       const j = JSON.parse(fs.readFileSync(ix, "utf8"));
       if (j._org !== "pehchan-mh177") bad.push(`data/pehchan/index.json का _org "${j._org}" (होना चाहिए pehchan-mh177)`);
-      const OK = new Set(["id", "b", "n", "sh", "hi", "br", "sz", "c", "sb", "u", "em", "m", "s", "pp", "pk", "pm", "ct", "p", "pv", "t"]);
+      const OK = new Set(["id", "b", "n", "sh", "hi", "br", "sz", "c", "sb", "u", "em", "m", "s", "pc"/* 09-12: 177 का खरीद भाव — एक संस्था */, "pp", "pk", "pm", "ct", "p", "pv", "t"]);
       const ex = new Set(); for (const it of j.items || []) for (const k of Object.keys(it)) if (!OK.has(k)) ex.add(k);
       if (ex.size) bad.push(`पहचान-सूची में मना खेत: ${[...ex].join(", ")}`);
     }
