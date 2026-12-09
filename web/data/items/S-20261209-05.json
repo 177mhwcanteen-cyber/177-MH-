@@ -1,0 +1,213 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261209-05",
+ "date": "2026-12-09",
+ "by": "विक्रम जी",
+ "note": "मीनाक्षी एजेंसी बिल 8614 (09-12): 12 Amul सामान की असली खरीद (GST सहित, 1 पीस) cost में",
+ "items": [
+  {
+   "id": "b8901262030564",
+   "name": "AMUL COW GHEE 200 ML JAR",
+   "short": "AMUL COW GHEE 200 ML JAR",
+   "unit": "pc",
+   "sale": 158,
+   "upd": {
+    "cost": {
+     "from": [
+      0,
+      0,
+      null
+     ],
+     "to": 149.0
+    }
+   }
+  },
+  {
+   "id": "b8901262020015",
+   "name": "AMUL CHEESE SLICES 200 G (10 SLICES)",
+   "short": "AMUL CHEESE SLICES 200 G",
+   "unit": "pc",
+   "sale": 145,
+   "upd": {
+    "cost": {
+     "from": [
+      144
+     ],
+     "to": 136.0
+    }
+   }
+  },
+  {
+   "id": "b8901262070454",
+   "name": "AMUL DARK CHOCOLATE 55% 35 G",
+   "short": "AMUL DARK CHOCOLATE 55% ",
+   "unit": "pc",
+   "sale": 45,
+   "upd": {
+    "cost": {
+     "from": [
+      0,
+      0,
+      null
+     ],
+     "to": 40.0
+    }
+   }
+  },
+  {
+   "id": "b8901262070010",
+   "name": "AMUL MILK CHOCOLATE 35 G",
+   "short": "AMUL MILK CHOCOLATE 35 G",
+   "unit": "pc",
+   "sale": 45,
+   "upd": {
+    "cost": {
+     "from": [
+      0,
+      0,
+      null
+     ],
+     "to": 40.0
+    }
+   }
+  },
+  {
+   "id": "b8901262020244",
+   "name": "AMUL PROCESSED CHEESE BLOCK 200 G",
+   "short": "AMUL PROCESSED CHEESE BL",
+   "unit": "pc",
+   "sale": 129,
+   "upd": {
+    "cost": {
+     "from": [
+      0,
+      0,
+      null
+     ],
+     "to": 120.0
+    }
+   }
+  },
+  {
+   "id": "b8901262020558",
+   "name": "AMUL DICED CHEESE MOZZARELLA & CHEDDAR 200G",
+   "short": "AMUL DICED CHEESE MOZZAR",
+   "unit": "pc",
+   "sale": 125,
+   "upd": {
+    "cost": {
+     "from": [
+      0,
+      0,
+      null
+     ],
+     "to": 121.0
+    }
+   }
+  },
+  {
+   "id": "b8901262302630",
+   "name": "AMUL CAKE MAGIC AMERICAN NUTS ICE CREAM CAKE 500 ML",
+   "short": "AMUL CAKE MAGIC AMERICAN",
+   "unit": "pc",
+   "sale": 325,
+   "upd": {
+    "cost": {
+     "from": [
+      0,
+      0,
+      null
+     ],
+     "to": 268.0
+    }
+   }
+  },
+  {
+   "id": "b8901262302609",
+   "name": "AMUL CAKE MAGIC BLACK FOREST ICE CREAM CAKE 500 ML",
+   "short": "AMUL CAKE MAGIC BLACK FO",
+   "unit": "pc",
+   "sale": 350,
+   "upd": {
+    "cost": {
+     "from": [
+      0,
+      0,
+      null
+     ],
+     "to": 260.0
+    }
+   }
+  },
+  {
+   "id": "b8901262010016",
+   "name": "AMUL PASTEURISED BUTTER 100 G",
+   "short": "AMUL PASTEURISED BUTTER ",
+   "unit": "pc",
+   "sale": 66,
+   "upd": {
+    "cost": {
+     "from": [
+      0,
+      0,
+      null
+     ],
+     "to": 61.0
+    }
+   }
+  },
+  {
+   "id": "b8901262152341",
+   "name": "AMUL KOOL GOLD PREMIUM KESAR FLAVOURED MILK",
+   "short": "AMUL KOOL GOLD PREMIUM K",
+   "unit": "pc",
+   "sale": 30,
+   "upd": {
+    "cost": {
+     "from": [
+      0,
+      0,
+      null
+     ],
+     "to": 25.0
+    }
+   }
+  },
+  {
+   "id": "b8901262151306",
+   "name": "AMUL KOOL CAFE CLASSIC 200 ML CAN",
+   "short": "AMUL KOOL CAFE CLASSIC 2",
+   "unit": "pc",
+   "sale": 35,
+   "upd": {
+    "cost": {
+     "from": [
+      0,
+      0,
+      null
+     ],
+     "to": 31.5
+    }
+   }
+  },
+  {
+   "id": "b8901262152228",
+   "name": "AMUL KOOL ELAICHI FLAVOURED MILK 180ML",
+   "short": "AMUL KOOL ELAICHI FLAVOU",
+   "unit": "pc",
+   "sale": 25,
+   "upd": {
+    "cost": {
+     "from": [
+      0,
+      0,
+      null
+     ],
+     "to": 22.5
+    }
+   }
+  }
+ ]
+}
