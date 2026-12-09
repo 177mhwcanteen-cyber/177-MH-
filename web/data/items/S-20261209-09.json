@@ -1,0 +1,194 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261209-09",
+ "date": "2026-12-09",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 09-12 20:2x–20:52 (अमूल ड्रिंक/चीज़/क्रीम + टेप) — मीनाक्षी 8614 से मिलान",
+ "items": [
+  {
+   "id": "b8901262150477",
+   "name": "AMUL KOOL CAFE 200ML BOTTLE",
+   "short": "AMUL KOOL CAFE 200ML BTL",
+   "hi": "अमूल कूल कैफ़े 200 मि.ली. बोतल",
+   "brand": "AMUL",
+   "size": "200ML",
+   "alias": "kool cafe coffee milk bottle glass",
+   "cat": "kirana",
+   "sub": "dairy",
+   "unit": "pc",
+   "barcode": "8901262150477",
+   "mrp": 25,
+   "sale": 25,
+   "cost": 23.8,
+   "ph": "11bd75db",
+   "open": {
+    "qty": 20
+   }
+  },
+  {
+   "id": "b8901262151306",
+   "name": "AMUL KOOL CAFE CLASSIC 200 ML CAN",
+   "short": "AMUL KOOL CAFE CLASSIC 2",
+   "cost": 31.5,
+   "open": {
+    "qty": 30
+   }
+  },
+  {
+   "id": "b8901262152341",
+   "name": "AMUL KOOL GOLD PREMIUM KESAR FLAVOURED MILK",
+   "short": "AMUL KOOL GOLD PREMIUM K",
+   "cost": 25,
+   "open": {
+    "qty": 50
+   }
+  },
+  {
+   "id": "b8901262152228",
+   "name": "AMUL KOOL ELAICHI FLAVOURED MILK 180ML",
+   "short": "AMUL KOOL ELAICHI FLAVOU",
+   "cost": 22.5,
+   "open": {
+    "qty": 20
+   }
+  },
+  {
+   "id": "b8901262151658",
+   "name": "AMUL MANGO LASSI 1 LTR",
+   "short": "AMUL MANGO LASSI 1L",
+   "hi": "अमूल मैंगो लस्सी 1 लीटर",
+   "brand": "AMUL",
+   "size": "1L",
+   "alias": "mango lassi aam",
+   "cat": "kirana",
+   "sub": "dairy",
+   "unit": "pc",
+   "barcode": "8901262151658",
+   "mrp": 180,
+   "sale": 180,
+   "ph": "cd6854fe",
+   "open": {
+    "qty": 12
+   }
+  },
+  {
+   "id": "b8901262151344",
+   "name": "AMUL BADAM SHAKERS CAN",
+   "short": "AMUL BADAM SHAKERS CAN",
+   "hi": "अमूल बादाम शेकर्स कैन",
+   "brand": "AMUL",
+   "size": "200ML",
+   "alias": "kool badam shake almond milk can",
+   "cat": "kirana",
+   "sub": "dairy",
+   "unit": "pc",
+   "barcode": "8901262151344",
+   "mrp": 40,
+   "sale": 40,
+   "ph": "f1a0bde5",
+   "open": {
+    "qty": 20
+   }
+  },
+  {
+   "id": "b8901262020558",
+   "name": "AMUL DICED CHEESE MOZZARELLA & CHEDDAR 200G",
+   "short": "AMUL DICED CHEESE MOZZAR",
+   "open": {
+    "qty": 20
+   },
+   "upd": {
+    "sale": {
+     "from": 125,
+     "to": 130
+    },
+    "mrp": {
+     "from": 125,
+     "to": 130
+    }
+   }
+  },
+  {
+   "id": "b8901262020015",
+   "name": "AMUL CHEESE SLICES 200 G (10 SLICES)",
+   "short": "AMUL CHEESE SLICES 200 G"
+  },
+  {
+   "id": "b8901262151931",
+   "name": "AMUL KADAI DOODH BOTTLE",
+   "short": "AMUL KADAI DOODH",
+   "hi": "अमूल कढ़ाई दूध",
+   "brand": "AMUL",
+   "alias": "kadhai doodh milk bottle energy drink",
+   "cat": "kirana",
+   "sub": "dairy",
+   "unit": "pc",
+   "barcode": "8901262151931",
+   "mrp": 25,
+   "sale": 25,
+   "ph": "68b01552",
+   "open": {
+    "qty": 50
+   }
+  },
+  {
+   "id": "b8901262151863",
+   "name": "AMUL FRESH CREAM 250ML",
+   "short": "AMUL FRESH CREAM 250ML",
+   "hi": "अमूल फ्रेश क्रीम 250 मि.ली.",
+   "brand": "AMUL",
+   "size": "250ML",
+   "alias": "cream malai",
+   "cat": "kirana",
+   "sub": "dairy",
+   "unit": "pc",
+   "barcode": "8901262151863",
+   "mrp": 70,
+   "sale": 70,
+   "ph": "9a751bd1",
+   "open": {
+    "qty": 20
+   }
+  },
+  {
+   "id": "b8901262150118",
+   "name": "AMUL FRESH CREAM 1L",
+   "short": "AMUL FRESH CREAM 1L",
+   "hi": "अमूल फ्रेश क्रीम 1 लीटर",
+   "brand": "AMUL",
+   "size": "1L",
+   "alias": "cream malai",
+   "cat": "kirana",
+   "sub": "dairy",
+   "unit": "pc",
+   "barcode": "8901262150118",
+   "mrp": 250,
+   "sale": 250,
+   "ph": "443334d9",
+   "open": {
+    "qty": 10
+   }
+  },
+  {
+   "id": "b8906100290780",
+   "name": "MY GLUE PVC INSULATION TAPE",
+   "short": "MYGLUE INSULATION TAPE",
+   "hi": "माय ग्लू बिजली टेप",
+   "brand": "MY GLUE",
+   "size": "18MM X 6.5M",
+   "alias": "insulation tape electric bijli tape",
+   "cat": "stationery",
+   "sub": "office",
+   "unit": "pc",
+   "barcode": "8906100290780",
+   "mrp": 15,
+   "sale": 15,
+   "ph": "c2131d21",
+   "open": {
+    "qty": 20
+   }
+  }
+ ]
+}
