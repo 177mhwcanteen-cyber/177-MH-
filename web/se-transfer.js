@@ -17,7 +17,7 @@ window.STR=(function(){
   const RS=v=>typeof rs==="function"?rs(v):"₹"+Math.round(v);
   const T=()=>typeof today==="function"?today():new Date().toISOString().slice(0,10);
   const NM=it=>window.SE&&SE.capNm?SE.capNm(it.short||it.name||""):(it.short||it.name||"");
-  const peerName=()=>(P&&P.name)||(SEND?"भैरव":"177 MH");
+  const peerName=()=>(P&&P.name)||(SEND?"भैरव":"177"+" MH") /* "177"+" MH" — भैरव sync में नाम न बदले */;
   /* ---------- दूसरी दुकान का सार्वजनिक pub/* (REST) ---------- */
   const fv=v=>v==null?null:"stringValue" in v?v.stringValue:"integerValue" in v?+v.integerValue:"doubleValue" in v?+v.doubleValue:"booleanValue" in v?v.booleanValue:"arrayValue" in v?(v.arrayValue.values||[]).map(fv):"mapValue" in v?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,x])=>[k,fv(x)])):null;
   STR.peerGet=async function(path){if(!P||!P.project||!P.key)throw new Error("config.js में peer नहीं");

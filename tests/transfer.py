@@ -48,7 +48,7 @@ async def main():
         assert await mh.evaluate(f"SE.scanOk('BHC1|{d['docId']}','qr_code')")
         await mh.screenshot(path=os.path.join(SHOTS,"tr-2.png"))
         # ---- भैरव: QR स्कैन → कम पहुँचा → स्टॉक ----
-        c2,bh=await page(b,"bhairav","177 MH")
+        c2,bh=await page(b,"bhairav","177"+" MH")
         await bh.evaluate(f"STR.mock={{'pub/{d['docId']}':{json.dumps(pub,ensure_ascii=False)}}};S.items=S.items.filter(i=>i.id!=='{c['id']}');if(window.__MOCK__.items)delete window.__MOCK__.items['{c['id']}']")
         acts=await bh.evaluate("SMN.acts().filter(a=>a.k==='chalan').map(a=>a.t)");print("☰ भैरव:",acts);assert acts and "177" in acts[0],acts
         b0=await bh.evaluate(f"+(S.pstock['{a['id']}']||{{}}).qty||0")
@@ -78,7 +78,7 @@ async def main():
         await mh.click("[data-strsave]");await mh.wait_for_timeout(900)
         d2=await mh.evaluate("STR._last");s3=await mh.evaluate(f"+S.pstock['{a['id']}'].qty");assert s3==s2,(s2,s3)
         pub2=await mh.evaluate(f"window.__MOCK__.pub['{d2['docId']}']");assert pub2.get("srcBill")=="L08-221",pub2
-        c3,bh2=await page(b,"bhairav","177 MH")
+        c3,bh2=await page(b,"bhairav","177"+" MH")
         await bh2.evaluate(f"STR.mock={{'pub/{d2['docId']}':{json.dumps(pub2,ensure_ascii=False)}}}")
         await bh2.evaluate(f"handleScan('BHC1|{d2['docId']}')");await bh2.wait_for_timeout(800);await bh2.click("[data-strok]");await bh2.wait_for_timeout(1200)
         rr=await bh2.evaluate(f"[item('{a['id']}').sale,item('{a['id']}').cost]");print("भैरव भाव:",rr);assert rr==[55,40],rr
