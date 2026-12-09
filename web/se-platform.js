@@ -505,8 +505,11 @@ SE.LBLK=["se_lgap","se_linv","se_lsx","se_lsy","se_lden"];
 SE.lcfg=function(k){try{const c=typeof S!=="undefined"&&S.settings&&S.settings.lblCfg;if(c&&c[k]!=null&&c[k]!=="")return String(c[k])}catch(e){}return ls.get(k)};
 function lblShift(cv){const sx=parseFloat(SE.lcfg("se_lsx"))||0,sy=parseFloat(SE.lcfg("se_lsy"))||0;if(!sx&&!sy)return cv;
   const c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingEnabled=false;x.drawImage(cv,Math.round(sx*8),Math.round(sy*8));return c}
+SE.TSPL_BAND=16;
+/* पिछला काम BITMAP के बीच टूटा हो तो उसे सफ़ेद (1 = सफ़ेद) से पूरा करो; कुछ अधूरा न हो तो यह एक बेकार लाइन है, प्रिंटर छोड़ देता है */
+SE.tsplGuard=function(wb){const n=Math.max(64,(wb||50)*SE.TSPL_BAND),u=new Uint8Array(n+2);u.fill(0xFF);u[n]=13;u[n+1]=10;return u};
 SE.tsplCalib=function(wmm,hmm,gap){const g=gap!=null?gap:(SE.lcfg("se_lgap")||"2");
-  return toB64([new TextEncoder().encode(`SIZE ${wmm} mm,${hmm} mm\r\nGAP ${g} mm,0 mm\r\nGAPDETECT\r\nHOME\r\n`)])};
+  return toB64([SE.tsplGuard(50),new TextEncoder().encode(`SIZE ${wmm} mm,${hmm} mm\r\nGAP ${g} mm,0 mm\r\nGAPDETECT\r\nHOME\r\n`)])};
 SE.tspl=function(cv,opt){
   opt=opt||{};cv=lblShift(cv);const W=cv.width,H=cv.height,wb=Math.ceil(W/8);const d=cv.getContext("2d").getImageData(0,0,W,H).data;
   const inv=SE.lcfg("se_linv")==="1";const bmp=new Uint8Array(wb*H);
@@ -514,9 +517,12 @@ SE.tspl=function(cv,opt){
       const bit=inv?black:!black;if(bit)v|=0x80>>b}bmp[y*wb+xb]=v} // TSPL में 0 = काला डॉट
   const wmm=opt.wmm||Math.round(W/8),hmm=opt.hmm||Math.ceil(H/8);
   const enc=s=>new TextEncoder().encode(s);
-  const head=enc(`SIZE ${wmm} mm,${hmm} mm\r\nGAP ${opt.gap!=null?opt.gap:(SE.lcfg("se_lgap")||"2")} mm,0 mm\r\nSPEED 3\r\nDENSITY ${SE.lcfg("se_lden")||"10"}\r\nDIRECTION 1,0\r\nREFERENCE 0,0\r\nOFFSET 0 mm\r\nSET TEAR ON\r\nCLS\r\nBITMAP 0,0,${wb},${H},0,`);
-  const tail=enc(`\r\nPRINT ${opt.copies||1},1\r\nEND\r\n`);
-  return toB64([head,bmp,tail]);
+  /* 09-12 (लेबल खिसका, docs/लेबल-खिसका-छपा-कारण-और-हल-प्रॉम्प्ट-09-12.txt): आगे सफ़ेद बाइट (पिछला टूटा BITMAP पूरा करें) + 16-16 पंक्तियों की पट्टियाँ */
+  const BAND=SE.TSPL_BAND,parts=[SE.tsplGuard(wb)];
+  parts.push(enc(`SIZE ${wmm} mm,${hmm} mm\r\nGAP ${opt.gap!=null?opt.gap:(SE.lcfg("se_lgap")||"2")} mm,0 mm\r\nSPEED 3\r\nDENSITY ${SE.lcfg("se_lden")||"10"}\r\nDIRECTION 1,0\r\nREFERENCE 0,0\r\nOFFSET 0 mm\r\nSET TEAR ON\r\nCLS\r\n`));
+  for(let y=0;y<H;y+=BAND){const h=Math.min(BAND,H-y);parts.push(enc(`BITMAP 0,${y},${wb},${h},0,`));parts.push(bmp.subarray(y*wb,(y+h)*wb));parts.push(enc("\r\n"))}
+  parts.push(enc(`PRINT ${opt.copies||1},1\r\nEND\r\n`));
+  return toB64(parts);
 };
 SE.escpos=canvasToEscPos;
 /* 💻 21-11: सीधी छपाई — फोन में ब्लूटूथ (APK), लैपटॉप में Web Serial (se-desk.js SDK) */
@@ -531,7 +537,10 @@ SE.prnPace=function(){const k=ls.get("se_prnPace")||"safe";return SE.PACE[k]||SE
 SE.PAD={lead:256,tail:1536};/* 09-12: पहले 768/2048 (बिल से दोगुना खाली डेटा) — आख़िरी बाइट की हिफ़ाज़त 1536 से भी */
 SE.padJob=function(data){try{const bin=atob(data),n=bin.length,L=SE.PAD.lead,T=SE.PAD.tail,u=new Uint8Array(L+n+T);for(let i=0;i<n;i++)u[L+i]=bin.charCodeAt(i);
   let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}catch(e){return data}};
-SE.rawPrint=async function(addr,data,r){const t0=Date.now();const rep=(m,x)=>{try{if(window.SEW)SEW.report(m,{r:r||"",ms:Date.now()-t0,kb:Math.round(((data&&data.length)||0)*3/4/1024),...(x||{})})}catch(e){}};
+/* 09-12: एक समय में एक ही छपाई (दो काम साथ = एक ही प्रिंटर से दो जुड़ाव → Broken pipe → लेबल खिसका) */
+SE._pq=Promise.resolve();SE.printBusy=0;
+SE.rawPrint=function(addr,data,r){SE.printBusy++;const run=()=>SE._rawPrint(addr,data,r);const p=SE._pq.then(run,run);SE._pq=p.catch(()=>{});p.then(()=>SE.printBusy--,()=>SE.printBusy--);return p};
+SE._rawPrint=async function(addr,data,r){const t0=Date.now();const rep=(m,x)=>{try{if(window.SEW)SEW.report(m,{r:r||"",ms:Date.now()-t0,kb:Math.round(((data&&data.length)||0)*3/4/1024),...(x||{})})}catch(e){}};
   try{let res;if(SE.isNative){const [chunk,delay]=SE.prnPace();if(r==="bill"&&!(SE.printer&&SE.printer.type==="tspl"))data=SE.padJob(data);res=await N.BtPrinter.print({address:addr,data,chunk,delay})}else res=await SDK.send(r||"label",data);
     /* 09-12: छपाई 8 से.+ = Sentry में "छपाई धीमी" (विक्रम जी: प्रिंट मुश्किल से) */
     if(Date.now()-t0>8000)rep("छपाई धीमी "+Math.round((Date.now()-t0)/1000)+" से. ("+(r||"")+")");return res}

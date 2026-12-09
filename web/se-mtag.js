@@ -104,7 +104,9 @@ SMT.setN=function(id,n){const L=Q(),r=L.find(x=>x.id===id);n=Math.max(0,Math.min
 SMT.allToday=function(){setQ(SMT.items().filter(i=>+i.sale>0).map(i=>({id:i.id,n:1})))};
 
 /* ---------- छपाई ---------- */
-SMT.print=async function(rows){rows=(rows||Q()).map(r=>({...r,it:typeof item==="function"?item(r.id):null})).filter(r=>r.it&&r.n>0);
+let _smtRunB=0;
+SMT.print=async function(rows){if(_smtRunB){toast("⏳ लेबल छप रहे हैं… पूरा होने दें");return 0}_smtRunB=1;try{return await _smtRun(rows)}finally{_smtRunB=0}};
+const _smtRun=async function(rows){rows=(rows||Q()).map(r=>({...r,it:typeof item==="function"?item(r.id):null})).filter(r=>r.it&&r.n>0);
   if(!rows.length){toast("पहले मिठाई चुनें");return 0}const total=rows.reduce((a,r)=>a+r.n,0);if(total>300){toast("एक बार में 300 टैग तक");return 0}
   try{if(document.fonts){await Promise.all([document.fonts.load(`900 40px Cinzel`),document.fonts.load(`800 40px "Baloo 2"`,"गुलाब")]);await document.fonts.ready}}catch(e){}
   const sk=sizeKey(),[w,h]=SZ()[sk],cfg=SMT.cfg(),how=LS.get("se_lout")||"label";const jobs=rows.map(r=>({r,cv:SMT.draw(r.it,cfg,sk)}));

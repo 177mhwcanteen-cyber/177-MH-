@@ -274,7 +274,9 @@ SL.add=function(id,n,o){n=Math.max(1,Math.min(500,Math.round(+n||1)));const i=Q.
 SL.clear=()=>{Q=[];V.prev="";V.done=0;saveQ()};
 
 /* ================= छापना ================= */
-SL.print=async function(rows){
+let _slRunB=0;
+SL.print=async function(rows){if(_slRunB){toast("⏳ लेबल छप रहे हैं… पूरा होने दें");return 0}_slRunB=1;try{return await _slRun(rows)}finally{_slRunB=0}};
+const _slRun=async function(rows){
   rows=(rows||Q).map(r=>({...r,it:item(r.id),n:Math.max(0,Math.round(+r.n)||0)})).filter(r=>r.it&&r.n>0);
   if(!rows.length){toast("पहले लिस्ट में सामान जोड़ें");return 0}
   /* 09-12: बारकोड नहीं = मना नहीं, कोड वाला टैग छपे (विक्रम जी: "जिसमें स्कैनर नहीं उसमें कोड आ जाएगा") */
@@ -297,7 +299,7 @@ SL.print=async function(rows){
     await SL.markDone(rows.map(r=>({id:r.id,n:r.n})));
     if(!S.demo)S.db.collection("labelLog").doc("l"+uid()).set({batch:"list",items:rows.map(r=>({id:r.id,name:r.it.name,n:r.n})),copies:total,style:cfg.style,size:sk,date:today(),ts:Date.now(),by:S.uid||"",byName:biller()}).catch(()=>{});
     return total;
-  }catch(e){toast(e.msg||("प्रिंट नहीं हुआ: "+(e.message||"")));return 0}
+  }catch(e){const m=String(e.msg||e.message||"");toast(/जुड़ नहीं पाए|pipe|socket|closed/i.test(m)?"🔌 लेबल प्रिंटर से जुड़ाव टूटा — प्रिंटर पास रखें, चालू देखें, फिर दबाएँ (अधूरा अपने-आप साफ़ होगा)":(e.msg||("प्रिंट नहीं हुआ: "+(e.message||""))));return 0}
 };
 
 /* ================= 🏷️ टैब: लिस्ट ================= */
