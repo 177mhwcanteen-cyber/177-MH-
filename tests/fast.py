@@ -174,7 +174,7 @@ async def main():
           SRc.SLIM_THEMES.forEach(([k])=>{const c=SRc.slim(b,SRc.slimOpts(b,o),384,{...SRc.slimCfg(),theme:k});out[k]=[c.width,c.height]});
           SRc.TOK_THEMES.forEach(([k])=>{const c=SRc.kot(b,o,384,k);out['t-'+k]=c?[c.width,c.height]:null});
           const full=SE.receiptCanvas(b,{...SRc.slimOpts(b,o),kot:true},384),noK=SE.receiptCanvas(b,SRc.slimOpts(b,o),384);out.stack=[full.height,noK.height];return out})()""")
-        assert len(r) == 16 and all(v and v[0] == 384 and v[1] > 150 for k, v in r.items() if k != "stack"), r
+        assert len(r) == 17 and all(v and v[0] == 384 and v[1] > 150 for k, v in r.items() if k != "stack"), r
         assert r["stack"][0] > r["stack"][1] + 150, r["stack"]
         assert r["mini"][1] < r["classic"][1] and r["bigqr"][1] > r["mini"][1], r
         # हर डिज़ाइन की तस्वीर
@@ -188,7 +188,7 @@ async def main():
         # मालिक का सेटिंग कार्ड: चुनें → settings में
         await pg.evaluate("S.isOwner=true;S.uid='own'")
         await pg.evaluate("(()=>{const d=document.createElement('div');d.id='tmpSet';d.innerHTML=SRc.slimSettingsHTML();document.body.prepend(d)})()"); await pg.wait_for_timeout(300)
-        assert await pg.locator("#tmpSet [data-slth]").count() == 7 and await pg.locator("#tmpSet [data-sltok]").count() == 8
+        assert await pg.locator("#tmpSet [data-slth]").count() == 7 and await pg.locator("#tmpSet [data-sltok]").count() == 9
         await pg.click('#tmpSet [data-slth="vip"]'); await pg.click('#tmpSet [data-sltab="tok"]'); await pg.click('#tmpSet [data-sltok="ticket"]'); await pg.wait_for_timeout(700)
         # 🎟️ 02-12: टोकन के बटन + "बिल + टोकन" झलक; 📄 2 इंच चालान + उसके बटन
         assert await pg.locator("#tmpSet [data-tkshow]").count() == 6 and await pg.evaluate("document.getElementById('slTkPrev').height") > 600

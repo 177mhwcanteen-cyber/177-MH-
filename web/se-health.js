@@ -48,6 +48,15 @@ SHL.clean=async function(){const before=await SHL.info();let nat=null;
   try{localStorage.setItem("se_clean",JSON.stringify({ts:Date.now(),freed}))}catch(e){}
   try{if(window.SEW&&SEW.crumb)SEW.crumb("health","कैश साफ़ "+MB(freed))}catch(e){}
   return SHL.lastClean};
+/* 🧹 09-12 (विक्रम जी: "फोन का फालतू कचरा अपने-आप साफ़ होता रहे") — दिन में एक बार, ऐप खुलने के 3 मिनट बाद, बिल खाली हो तब:
+   ऐप का कैश 120 MB+ हो तो सिर्फ़ APK clearCache (WebView का HTTP कैश) — ऑफ़लाइन कैश/outbox/लॉगिन/बिल कभी नहीं */
+SHL.AUTO_MB=120;
+SHL.autoClean=async function(force){try{const last=+((JSON.parse(localStorage.getItem("se_clean")||"{}")).ts||0);if(!force&&Date.now()-last<20*3600e3)return null;
+    if(typeof S!=="undefined"&&((S.cart||[]).length||S.saving))return null;if(!has("clearCache"))return null;
+    const o=await SHL.info();if(!force&&!(o.cache>SHL.AUTO_MB*1048576))return null;
+    const r=await P().clearCache();try{localStorage.setItem("se_clean",JSON.stringify({ts:Date.now(),freed:r&&r.freed||0,auto:1}))}catch(e){}
+    try{if(window.SEW&&SEW.crumb)SEW.crumb("health","अपने-आप कैश साफ़ "+MB(r&&r.freed||0))}catch(e){}return r}catch(e){return null}};
+setTimeout(()=>SHL.autoClean(),3*60000);setInterval(()=>SHL.autoClean(),2*3600e3);
 /* ⏻ का अक्षर कई फोन के फ़ॉन्ट में नहीं (☒ दिखता था, 06-12) — इसलिए अपना SVG निशान */
 const PWR='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="vertical-align:-.12em"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg>';
 /* ---------- 📂 Google Files / 🔄 / पावर / 🔌 ---------- */

@@ -42,19 +42,19 @@ function qrNative(text,W){const d=[...new TextEncoder().encode(text)],L=d.length
   return [0x1b,0x61,1,0x1d,0x28,0x6b,4,0,0x31,0x41,0x32,0,0x1d,0x28,0x6b,3,0,0x31,0x43,m,0x1d,0x28,0x6b,3,0,0x31,0x45,0x32,0x1d,0x28,0x6b,L&255,L>>8,0x31,0x50,0x30,...d,0x1d,0x28,0x6b,3,0,0x31,0x51,0x30]}
 
 /* ---------- पर्ची बनाना (classic 2 इंच जैसी) ---------- */
-SFP.build=function(b,o){o=o||{};const R=window.SRc,sc=R&&R.slimCfg?R.slimCfg():{show:{}},sh=sc.show||{};
+SFP.build=function(b,o){o=o||{};SFP._txtNo=null;const R=window.SRc,sc=R&&R.slimCfg?R.slimCfg():{show:{}},sh=sc.show||{};
   const W=(window.SE&&SE.printer&&SE.printer.width)||384,COLS=W>=576?48:32,B=Buf();
   const ESC=0x1b,GS=0x1d,AL=n=>B.raw(ESC,0x61,n),BOLD=n=>B.raw(ESC,0x45,n?1:0),SIZE=n=>B.raw(GS,0x21,n),INV=n=>B.raw(GS,0x42,n?1:0),FONTB=n=>B.raw(ESC,0x4d,n?1:0);
   const LN=t=>{B.txt(t);B.raw(0x0a)},C=(t,size,bold)=>{AL(1);if(bold)BOLD(1);if(size)SIZE(size);const w=size&0xf0?COLS/2:COLS;wrapTxt(t,w).forEach(LN);if(size)SIZE(0);if(bold)BOLD(0);AL(0)};
   const DASH=()=>LN("-".repeat(COLS)),LR=(l,r)=>{l=asc(l);r=asc(r);const sp=COLS-r.length;LN(pad(l,Math.max(0,sp-1))+" "+r)};
-  B.raw(ESC,0x40,ESC,0x74,0,ESC,0x32);                              /* रीसेट, अंग्रेज़ी अक्षर, सामान्य पंक्ति-दूरी */
+  B.raw(0x18,ESC,0x40,ESC,0x74,0,ESC,0x32);                         /* 09-12: CAN = प्रिंटर में अटका पुराना कचरा साफ़ → रीसेट, अंग्रेज़ी अक्षर, सामान्य पंक्ति-दूरी */
   const shop=String(sc.shop||(R&&R.cfg&&R.cfg().slimShop)||"177 MH CANTEEN").toUpperCase();
   C(shop,0x11,1);
   try{const cfg=R&&R.cfg?R.cfg():{};if(sh.tag&&cfg.tag)C(R.en(String(cfg.tag)));if(sh.addr&&cfg.addr)C(R.en(String(cfg.addr)))}catch(e){}
   DASH();
   const dt=String(o.date||"").replace(/\s+/g," ").replace(/(\d\d-\d\d-)\d\d(\d\d)/,"$1$2");
   LR("Bill: "+(b.no||""),dt);
-  if(sh.vip&&o.vip){const t=" * VIP CUSTOMER * ",l=(COLS-t.length)>>1;BOLD(1);INV(1);B.txt(" ".repeat(l)+t+" ".repeat(COLS-t.length-l));INV(0);BOLD(0);B.raw(0x0a)}
+  if(sh.vip&&o.vip)C("** VIP CUSTOMER **",0,1);   /* 09-12: उल्टा रंग (काली भराई) नहीं — सिर्फ़ मोटे अक्षर */
   else if(o.custTag&&!o.vip)C(String(R&&R.en?R.en(String(o.custTag)):o.custTag).replace(/^[^A-Za-z0-9₹]+/,""),0,1);
   DASH();
   const L=b.lines||[],AMW=8,QW=COLS>=48?14:10,NW=COLS-AMW-QW-1;
@@ -65,9 +65,10 @@ SFP.build=function(b,o){o=o||{};const R=window.SRc,sc=R&&R.slimCfg?R.slimCfg():{
   const SG=(sh.seg!==0&&typeof billSegs==="function")?billSegs(L):null,SEGON=!!(SG&&SG.length>1);
   const row=(l,i)=>{const q=qf(l)+(l.free?" FREE":"x"+String(mny(l.rate)).replace("Rs.","")),am=mny(l.amt);let n=(sh.sr?(i+1)+". ":"")+nm(l);
     const right=pad(asc(q),QW,true)+pad(asc(am),AMW,true);
-    if(n.length<=NW){BOLD(1);B.txt(pad(n,NW)+" ");BOLD(0);B.txt(right);B.raw(0x0a)}
-    else{const ws=wrapTxt(n,COLS);BOLD(1);ws.slice(0,2).forEach(LN);BOLD(0);LN(" ".repeat(COLS-right.length)+right)}};
-  let k=0;(SEGON?SG:[{lines:L}]).forEach(g=>{if(SEGON){INV(1);BOLD(1);const l=" "+asc(g.en||""),r=asc(mny(g.sum))+" ";B.txt(l+" ".repeat(Math.max(1,COLS-l.length-r.length))+r);INV(0);BOLD(0);B.raw(0x0a)}g.lines.forEach(l=>row(l,k++))});
+    /* 09-12: नाम सामान्य अक्षर (bold = दो बार गर्म = धीमा) */
+    if(n.length<=NW){B.txt(pad(n,NW)+" ");B.txt(right);B.raw(0x0a)}
+    else{const ws=wrapTxt(n,COLS);ws.slice(0,2).forEach(LN);LN(" ".repeat(COLS-right.length)+right)}};
+  let k=0;(SEGON?SG:[{lines:L}]).forEach(g=>{if(SEGON){BOLD(1);const l="== "+asc(g.en||"")+" ",r=" "+asc(mny(g.sum));B.txt(l+"=".repeat(Math.max(1,COLS-l.length-r.length))+r);BOLD(0);B.raw(0x0a)}/* 09-12: काली पट्टी नहीं, === लकीर */g.lines.forEach(l=>row(l,k++))});
   DASH();
   const n=L.length,pc=L.reduce((a,l)=>a+(l.unit==="kg"||l.unit==="g"?1:(+l.qty||0)),0),cnt=n+" item"+(n>1?"s":"")+(pc>n?" - "+Math.round(pc)+" pcs":"");
   if(b.disc>0)LR("Discount","-"+mny(b.disc));
@@ -87,9 +88,14 @@ SFP.build=function(b,o){o=o||{};const R=window.SRc,sc=R&&R.slimCfg?R.slimCfg():{
   if(sh.lines)(sc.lines||[]).filter(t=>String(t||"").trim()).forEach(t=>C(String(t).trim(),0,1));
   if(sh.thanks!==0)C("Thank you! Visit again",0,1);
   B.raw(ESC,0x64,4,GS,0x56,0x42,0);
-  /* रसोई का हिंदी टोकन — तस्वीर में (जैसा पहले), पर अलग छपाई-काम: बड़ा डेटा एक साथ न जाए → कुछ न गिरे */
+  /* 🎟️ 09-12 (विक्रम जी): सादा टोकन = प्रिंटर के अक्षर, इसी काम में (Bluetooth दोबारा नहीं जुड़ता, कोई इंतज़ार नहीं, काली भराई नहीं) */
+  const tokOn=o.kot&&b.tok&&b.mode!=="inst"&&window.SFF&&R&&R.kot,raster=tokOn&&R.tokTheme&&R.tokTheme()!=="txt";
+  if(tokOn&&!raster&&R.kotTxt){try{const T=R.kotTxt(b,o,COLS);if(T){B.raw(ESC,0x40,ESC,0x74,0,ESC,0x32);
+      for(const r of T){if(r.big){AL(1);BOLD(1);SIZE(0x33);B.txt(r.t);SIZE(0);BOLD(0);B.raw(0x0a);AL(0)}else{if(r.b)BOLD(1);LN(r.t);if(r.b)BOLD(0)}}
+      B.raw(ESC,0x64,4,GS,0x56,0x42,0);SFP.lastTokTxt=T.length;SFP._txtNo=b.no}}catch(e){console.warn("kotTxt",e)}}
+  /* पुराना: तस्वीर वाला टोकन (मालिक ने खुद चुना हो) — अलग छपाई-काम */
   const parts=[new Uint8Array(B.a)];
-  if(o.kot&&b.tok&&b.mode!=="inst"&&window.SFF&&R&&R.kot){try{const t=R.kot(b,o,W);if(t){parts.push(new Uint8Array([ESC,0x40,...rasterBytes(t,0),ESC,0x64,4,GS,0x56,0x42,0]))}}catch(e){}}
+  if(raster){try{const t=R.kot(b,o,W);if(t){parts.push(new Uint8Array([ESC,0x40,...rasterBytes(t,0),ESC,0x64,4,GS,0x56,0x42,0]))}}catch(e){}}
   return parts.length===1?parts[0]:Object.assign(parts[0],{more:parts.slice(1)})};
 SFP.parts=u=>[u,...(u.more||[])];
 SFP.TOK_WAIT=[1200,1500,2500];   /* टोकन भेजने से पहले रुकना (ms) — हर नाकाम कोशिश के बाद अगला */
@@ -100,7 +106,7 @@ SFP.b64=b64;
 SFP.use=(b,o)=>!!(SFP.on()&&o&&o.slim&&b&&b.mode!=="inst"&&window.SE&&SE.canDirect&&SE.canDirect("bill")&&SE.printer&&SE.printer.addr&&SE.printer.type!=="tspl");
 function hook(){if(!window.SE||!SE._printReceipt||SE._printReceipt._sfp)return false;const orig=SE._printReceipt;
   const f=async function(b,o){if(SFP.use(b,o)){let data=null;try{const ps=SFP.parts(SFP.build(b,o));data=ps.map(b64);SFP.last={no:b&&b.no,bytes:ps.map(p=>p.length)}}catch(e){console.warn("fastprint",e);data=null}
-      if(data){await SE.rawPrint(SE.printer.addr,data[0],"bill");
+      if(data){await SE.rawPrint(SE.printer.addr,data[0],"bill");if(SFP._txtNo!=null&&SFP._txtNo===(b&&b.no))SFP.lastTok={no:b&&b.no,ok:1,txt:1};
         /* 🎟️ टोकन अलग काम। 05-12 (विक्रम जी: "बिल छपता है, टोकन दोबारा दबाने पर"): 0.45 s में प्रिंटर का Bluetooth अभी छूटा नहीं होता
            → जुड़ना फेल → टोकन चुपचाप गायब। अब 1.2 s रुककर भेजो, न जुड़े तो 3 बार तक फिर (बढ़ते इंतज़ार से); टोकन की गलती से बिल दोबारा नहीं छपता */
         for(const d of data.slice(1)){let ok=0;for(const w of SFP.TOK_WAIT){await new Promise(r=>setTimeout(r,w));try{await SE.rawPrint(SE.printer.addr,d,"bill");ok=1;break}catch(e){SFP.lastTokErr=String(e&&(e.message||e.msg)||e)}}

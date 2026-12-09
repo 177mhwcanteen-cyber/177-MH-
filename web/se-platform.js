@@ -528,7 +528,7 @@ SE.prnPace=function(){const k=ls.get("se_prnPace")||"safe";return SE.PACE[k]||SE
    प्रिंटर तक पहुँचे ही नहीं → QR अधूरा → अगले काम (टोकन) की शुरुआत QR में खप गई, बाकी टोकन-तस्वीर अक्षर बनकर छपी।
    अब बिल/टोकन के हर काम के आगे-पीछे खाली (NUL) बाइट — प्रिंटर इन्हें अनदेखा करता है: पीछे वाले कटें तो असली डेटा बचा रहे,
    आगे वाले पिछले अधूरे काम को सफ़ेद से पूरा कर दें। लेबल (TSPL) में नहीं। */
-SE.PAD={lead:768,tail:2048};
+SE.PAD={lead:256,tail:1536};/* 09-12: पहले 768/2048 (बिल से दोगुना खाली डेटा) — आख़िरी बाइट की हिफ़ाज़त 1536 से भी */
 SE.padJob=function(data){try{const bin=atob(data),n=bin.length,L=SE.PAD.lead,T=SE.PAD.tail,u=new Uint8Array(L+n+T);for(let i=0;i<n;i++)u[L+i]=bin.charCodeAt(i);
   let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}catch(e){return data}};
 SE.rawPrint=async function(addr,data,r){const t0=Date.now();const rep=(m,x)=>{try{if(window.SEW)SEW.report(m,{r:r||"",ms:Date.now()-t0,kb:Math.round(((data&&data.length)||0)*3/4/1024),...(x||{})})}catch(e){}};
