@@ -11,7 +11,7 @@ const own=()=>typeof S!=="undefined"&&S&&S.isOwner&&!S.demo&&S.db;
 const base=()=>{const u=(window.SE&&SE.cfg&&SE.cfg.updateUrl)||"";return (window.SE&&SE.isNative&&u)?u.replace(/\/?$/,"/"):""};
 SPK.url=p=>base()+p;
 const empty=v=>v==null||v===""||v===0||v==="0";
-const FILL=["offer","packMrp","subtitle","mfr","ctn","rack","mrp","sale","cost","barcode","ph","hi","brand","size","alias","emoji","sub","secret","perPack","packOf","unit","phid"];
+const FILL=["offer","packMrp","subtitle","mfr","ctn","rack","mrp","sale","cost","barcode","ph","hi","brand","size","alias","emoji","sub","secret","perPack","packOf","unit","phid","tag"];
 const PRICE=["mrp","sale","cost"];
 /* ⏰ 23-11: खेप की एक्सपायरी (open.exp) → सामान का pexp ("खेप की तारीख" — सिर्फ़ जानकारी/चेतावनी, बिल कभी नहीं रोकती)।
    "2027-12" (सिर्फ़ महीना) = उस महीने का आख़िरी दिन। ⚠ exp में मत डालना: exp निकलते ही बिल रुक जाता है — दूध/दही/ब्रेड की

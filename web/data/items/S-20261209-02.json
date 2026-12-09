@@ -1,0 +1,91 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261209-02",
+ "date": "2026-12-09",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 09-12 10:43: थिंक लाइट लाइटर ₹20 नया; कीवी/स्ट्रॉबेरी/अंगूर के नाम आकर्षक (upd from→to)",
+ "items": [
+  {
+   "id": "g-think-light-lighter-20",
+   "name": "THINK LIGHT UNIGLOW LIGHTER ₹20",
+   "short": "THINK LIGHT LIGHTER 20",
+   "hi": "थिंक लाइट यूनिग्लो लाइटर ₹20",
+   "brand": "THINK LIGHT",
+   "alias": "lighter laiter uniglow think light लाइटर गैस लाइटर",
+   "cat": "daily",
+   "sub": "home",
+   "unit": "pc",
+   "mrp": 20,
+   "sale": 20,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "22-2",
+   "ph": "78de05dc"
+  },
+  {
+   "id": "g-star-kiwi-premium-fresh-kiwi-box-of-3",
+   "name": "STAR KIWI PREMIUM FRESH KIWI (BOX OF 3)",
+   "short": "STAR KIWI BOX",
+   "unit": "pc",
+   "sale": 100,
+   "upd": {
+    "name": {
+     "from": "STAR KIWI PREMIUM FRESH KIWI (BOX OF 3)",
+     "to": "FRESH JUICY GREEN KIWI (BOX OF 3)"
+    },
+    "short": {
+     "from": "STAR KIWI BOX",
+     "to": "JUICY KIWI BOX (3 PC)"
+    },
+    "hi": {
+     "from": "स्टार कीवी (3 का डिब्बा)",
+     "to": "रसीली हरी कीवी · विटामिन C (3 का डिब्बा)"
+    }
+   }
+  },
+  {
+   "id": "g-strawberry-box",
+   "name": "STRAWBERRY BOX",
+   "short": "STRAWBERRY BOX",
+   "unit": "pc",
+   "sale": 100,
+   "upd": {
+    "name": {
+     "from": "STRAWBERRY BOX",
+     "to": "FRESH SWEET STRAWBERRY BOX"
+    },
+    "short": {
+     "from": "STRAWBERRY BOX",
+     "to": "SWEET STRAWBERRY BOX"
+    },
+    "hi": {
+     "from": "स्ट्रॉबेरी डिब्बा",
+     "to": "मीठी ताज़ा लाल स्ट्रॉबेरी (डिब्बा)"
+    }
+   }
+  },
+  {
+   "id": "g-green-grapes-box",
+   "name": "GREEN GRAPES BOX",
+   "short": "GREEN GRAPES BOX",
+   "unit": "pc",
+   "sale": 120,
+   "upd": {
+    "name": {
+     "from": "GREEN GRAPES BOX",
+     "to": "FRESH SWEET GREEN GRAPES BOX"
+    },
+    "short": {
+     "from": "GREEN GRAPES BOX",
+     "to": "SWEET GREEN GRAPES BOX"
+    },
+    "hi": {
+     "from": "हरे अंगूर डिब्बा",
+     "to": "मीठे ताज़ा हरे अंगूर (डिब्बा)"
+    }
+   }
+  }
+ ]
+}

@@ -25,8 +25,10 @@ SMT.save=async function(p){const c={...SMT.cfg(),...p};S.settings={...(S.setting
 const mc=it=>typeof mcat==="function"?mcat(it):it.cat;
 SMT.isMithai=it=>!!it&&!it.virtual&&it.active!==false&&mc(it)==="mithai";
 /* खुली मिठाई (किलो/ग्राम) = लेबल की जगह टैग; डिब्बे वाली (पीस, कंपनी बारकोड) पर बारकोड ही */
-SMT.auto=it=>SMT.isMithai(it)&&(it.unit==="kg"||it.unit==="g")&&!it.tagBc;
-SMT.items=()=>(S.items||[]).filter(SMT.isMithai).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+/* 09-12 (विक्रम जी): कचौरी/ढोकला जैसे बिना बारकोड वाले सामान भी टैग पर — items.tag=1 (खेप से, मालिक की मंज़ूरी के बाद) */
+SMT.isTagIt=it=>SMT.isMithai(it)||(!!it&&!it.virtual&&it.active!==false&&+it.tag===1);
+SMT.auto=it=>(SMT.isMithai(it)&&(it.unit==="kg"||it.unit==="g")&&!it.tagBc)||(!!it&&+it.tag===1&&!it.barcode&&!it.tagBc);
+SMT.items=()=>(S.items||[]).filter(SMT.isTagIt).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
 const SIZE_RE=/\s*[-–(]?\s*(?:\d+(?:[.,]\d+)?\s*(?:ml|ltr|lt|l|gms?|grm|g|kgs?|pcs?|nos)|per\s*kg|loose|खुला)\.?\s*\)?\s*$/i;
 const HI_RE=/\s*[-–(]?\s*(?:\d+(?:[.,]\d+)?\s*(?:ग्राम|किलो|ग्रा\.?|कि\.?\s?ग्रा\.?|पीस)|प्रति\s*किलो|खुला)\s*\)?\s*$/;
 const title=s=>String(s||"").toLowerCase().replace(/(^|[\s(\-/])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
@@ -43,7 +45,7 @@ SMT.draw=function(it,cfg,sk){cfg=cfg||SMT.cfg();sk=sk&&SZ()[sk]?sk:sizeKey();con
   const W=wmm*8,H=hmm*8,K=Math.min(W/400,H/200),PX=Math.round(24*W/400),PT=Math.round(16*H/200),PB=Math.round(14*H/200);
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#000";x.strokeStyle="#000";x.textBaseline="middle";
-  const nm=SMT.names(it),price=+it.sale>0?"₹"+fmtP(it.sale):"₹ —",per=cfg.unit?SMT.per(it):"",day=cfg.date?"आज ताज़ा · "+SMT.dayTxt():"";
+  const nm=SMT.names(it),price=+it.sale>0?"₹"+fmtP(it.sale):"₹ —",per=cfg.unit?SMT.per(it):"",day=it.code?"कोड "+it.code+(cfg.date?" · "+SMT.dayTxt():""):(cfg.date?"आज ताज़ा · "+SMT.dayTxt():"");
   const fit=(t,px,maxW,font,w,min)=>{let s=Math.round(px);min=min||12;for(;s>min;s--){x.font=`${w} ${s}px ${font}`;if(x.measureText(t).width<=maxW)break}x.font=`${w} ${s}px ${font}`;return s};
   const put=(t,cx,cy,al)=>{const tw=x.measureText(t).width,tx=al==="l"?cx:al==="r"?cx-tw:cx-tw/2;x.fillText(t,Math.round(tx),Math.round(cy));return tw};
   const rr=(a,b,w,h,r)=>{r=Math.min(r,h/2,w/2);x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
@@ -67,7 +69,7 @@ SMT.draw=function(it,cfg,sk){cfg=cfg||SMT.cfg();sk=sk&&SZ()[sk]?sk:sizeKey();con
     const dy=y-lh/2+8*K;x.fillRect(tl,Math.round(dy),Math.round(tw*0.42),Math.max(2,Math.round(2*K)));dia(tl+tw*0.42+8*K,dy+1,4*K);x.fillRect(Math.round(tl+tw*0.42+16*K),Math.round(dy),Math.round(tw*0.18),Math.max(2,Math.round(2*K)));
     const dayY=B-14*K-8*K,hiTop=dy+6*K,hiBot=day?dayY-11*K:B-14*K;
     if(nm.hi){const hs=fit(nm.hi,Math.max(14,Math.min(38*K,(hiBot-hiTop)*0.9)),tw,FH,800,14);put(nm.hi,tl,(hiTop+hiBot)/2+hs*0.04,"l")}
-    if(day){fit(day,16*K,tw,FH,600,10);put(day,tl,dayY,"l")}
+    if(day){fit(day,(it.code?26:16)*K,tw,FH,800,11);put(day,tl,dayY,"l")}
   }else if(cfg.style==="band"){
     /* ऊपर काली पट्टी में अंग्रेज़ी नाम, नीचे हिंदी + दाएँ बड़ा भाव */
     const bh=Math.round((B-T)*0.44);rr(L,T,R-L,bh,9*K);x.fill();x.fillStyle="#fff";
@@ -76,7 +78,7 @@ SMT.draw=function(it,cfg,sk){cfg=cfg||SMT.cfg();sk=sk&&SZ()[sk]?sk:sizeKey();con
     const ps=fit(price,58*K,pw,FH,800,18);put(price,R,y0+(B-y0)*0.4,"r");
     if(per){fit(per,18*K,pw,FH,700,10);put(per,R,y0+(B-y0)*0.4+ps*0.6,"r")}
     if(nm.hi){fit(nm.hi,40*K,R-L-pw-10*K,FH,800,14);put(nm.hi,L+4*K,y0+(B-y0)*(day?0.4:0.5),"l")}
-    if(day){fit(day,16*K,R-L-pw-10*K,FH,600,10);put(day,L+4*K,B-9*K,"l")}
+    if(day){fit(day,(it.code?26:16)*K,R-L-pw-10*K,FH,800,11);put(day,L+4*K,B-9*K,"l")}
     x.fillRect(L,B-1,R-L,Math.max(2,Math.round(2*K)));
   }else{
     /* सादा: बीच में नाम, नीचे हिंदी, दाएँ नीचे भाव, ऊपर-नीचे पतली लाइन */
@@ -84,7 +86,7 @@ SMT.draw=function(it,cfg,sk){cfg=cfg||SMT.cfg();sk=sk&&SZ()[sk]?sk:sizeKey();con
     x.fillRect(L,T,R-L,Math.max(2,Math.round(2*K)));x.fillRect(L,B-2,R-L,Math.max(2,Math.round(2*K)));
     const en=enLines(tw,42*K,14),lh=en.s*1.02;let y=T+12*K+lh/2;en.L.forEach(t=>{x.font=`900 ${en.s}px ${FE}`;put(t,tl,y,"l");y+=lh});
     if(nm.hi){const top=y-lh/2+4*K,bot=B-8*K-(day?18*K:0);fit(nm.hi,Math.min(36*K,bot-top),tw,FH,800,14);put(nm.hi,tl,(top+bot)/2,"l")}
-    if(day){fit(day,15*K,tw,FH,600,10);put(day,tl,B-16*K,"l")}
+    if(day){fit(day,(it.code?24:15)*K,tw,FH,800,11);put(day,tl,B-16*K,"l")}
     const ps=fit(price,60*K,pw-14*K,FH,800,18);put(price,R,(T+B)/2-(per?8*K:0),"r");
     if(per){fit(per,18*K,pw-14*K,FH,700,10);put(per,R,(T+B)/2-8*K+ps*0.6,"r")}
     x.fillRect(R-pw,T+16*K,Math.max(2,Math.round(2*K)),B-T-32*K);
@@ -124,7 +126,7 @@ const rowHTML=it=>{const r=Q().find(x=>x.id===it.id),n=r?r.n:0,nm=SMT.names(it),
     <button type="button" class="smt-t" data-smtsel="${E(it.id)}" aria-label="${E(nm.en)} की झलक">${typeof tileHTML==="function"?tileHTML(it):""}<span><b>${E(nm.en)}</b><small>${E(nm.hi||"हिंदी नाम नहीं")} · ${+it.sale>0?"₹"+fmtP(it.sale)+"/"+(it.unit==="kg"?"किलो":"पीस"):"<em>भाव नहीं</em>"}</small></span></button>
     <div class="smt-n"><button type="button" data-smtm="${E(it.id)}" aria-label="एक कम">−</button><b aria-live="polite">${n}</b><button type="button" data-smtp="${E(it.id)}" aria-label="एक ज़्यादा">＋</button></div></div>`};
 SMT.bodyHTML=function(){const all=SMT.items(),q=SMT.q.trim().toLowerCase();
-  const other=q?(S.items||[]).filter(i=>!SMT.isMithai(i)&&!i.virtual&&i.active!==false&&((i.name||"")+" "+(i.hi||"")+" "+(i.code||"")).toLowerCase().includes(q)).slice(0,6):[];
+  const other=q?(S.items||[]).filter(i=>!SMT.isTagIt(i)&&!i.virtual&&i.active!==false&&((i.name||"")+" "+(i.hi||"")+" "+(i.code||"")).toLowerCase().includes(q)).slice(0,6):[];
   const L=all.filter(i=>!q||((i.name||"")+" "+(i.hi||"")+" "+(i.alias||"")+" "+(i.code||"")).toLowerCase().includes(q)).concat(other);
   const Qn=Q().reduce((a,r)=>a+(+r.n||0),0),c=SMT.cfg(),selIt=(SMT.sel&&item(SMT.sel))||L[0]||null;
   return `<div class="smt-pv">${selIt?`<canvas id="smtPv" aria-label="${E(SMT.names(selIt).en)} टैग की झलक"></canvas>`:`<p class="note">कोई मिठाई नहीं मिली</p>`}</div>
@@ -162,7 +164,7 @@ document.addEventListener("click",async e=>{let b;
 SMT.chip=(cls)=>`<button type="button" class="${cls||"chip"} smt-chip" data-smtopen>🍬 मिठाई टैग</button>`;
 function hookLabel(){if(!window.SL||!SL.render||SL.render._smt)return !!(window.SL&&SL.render&&SL.render._smt);const o=SL.render;
   SL.render=function(){const r=o.apply(this,arguments);try{const p=document.querySelector("#p-label .paym");if(p&&!p.querySelector("[data-smtopen]"))p.insertAdjacentHTML("beforeend",`<button type="button" data-smtopen aria-pressed="false">🍬 मिठाई टैग</button>`);markHits()}catch(e){}return r};SL.render._smt=1;return true}
-function markHits(){const h=document.getElementById("slHits");if(!h)return;h.querySelectorAll("[data-sladd]").forEach(b=>{const it=item(b.dataset.sladd);if(!SMT.isMithai(it)||b.nextElementSibling&&b.nextElementSibling.matches("[data-smtopen]"))return;
+function markHits(){const h=document.getElementById("slHits");if(!h)return;h.querySelectorAll("[data-sladd]").forEach(b=>{const it=item(b.dataset.sladd);if(!SMT.isTagIt(it)||b.nextElementSibling&&b.nextElementSibling.matches("[data-smtopen]"))return;
   b.insertAdjacentHTML("afterend",`<button type="button" class="smt-hit" data-smtopen="${E(it.id)}" aria-label="${E(it.name)} का ट्रे टैग">🍬 ट्रे टैग</button>`)})}
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="slQ")setTimeout(markHits,0)});
 function hookBill(){if(typeof renderBill!=="function"||renderBill._smt)return typeof renderBill==="function";const o=renderBill;
