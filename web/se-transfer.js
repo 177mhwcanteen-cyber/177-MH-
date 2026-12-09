@@ -129,7 +129,7 @@ window.STR=(function(){
   /* 🧾 चालान = भैरव की खरीद (purchases, noStock — स्टॉक ऊपर adjStock से एक बार ही), भाव = 177 का खरीद भाव */
   STR.purchase=async function(d){const L=(d.lines||[]).filter(l=>n(l.recv)>0).map(l=>{const r=n(l.cost)||n((item(l.id)||{}).cost)||0;return {id:l.id,name:l.name,unit:l.unit||"pc",qty:n(l.recv),rate:r,amt:R2(n(l.recv)*r),billAmt:R2(n(l.recv)*r),prev:0}});
     if(!L.length)return;const total=R2(L.reduce((a,l)=>a+l.amt,0)),id="p-177-"+String(d.no).replace(/[^A-Za-z0-9-]/g,"");
-    const doc={date:T(),ts:Date.now(),by:S.uid||"",byName:typeof biller==="function"?biller():"",buyer:"",supId:"c-177-mh",supName:"177 MH कैंटीन",supPhone:"",lines:L,total,pay:"internal",paid:0,due:0,src:"transfer",noStock:true,
+    const doc={date:T(),ts:Date.now(),by:S.uid||"",byName:typeof biller==="function"?biller():"",buyer:"",supId:"c-177-mh",supName:peerName()+" कैंटीन",supPhone:"",lines:L,total,pay:"internal",paid:0,due:0,src:"transfer",noStock:true,
       note:"📦 177 MH से चालान "+d.no+(d.srcBill?" (177 बिल "+d.srcBill+")":"")+" · भाव = 177 का खरीद भाव · स्टॉक चालान से जुड़ा",photos:[],photoPending:0,cancelled:false,trDoc:d.docId};
     if(!S.demo&&S.db){const r=S.db.collection("purchases").doc(id);const g=await r.get();if(!g.exists)await r.set(doc)}STR.lastPur={id,...doc}};
   /* बिलिंग का स्कैन: QR "BHC1|tr_…" */

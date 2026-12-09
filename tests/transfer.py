@@ -66,7 +66,7 @@ async def main():
         # दोबारा स्कैन = पहले ही चढ़ चुका, स्टॉक नहीं बदला
         await bh.evaluate(f"handleScan('BHC1|{d['docId']}')");await bh.wait_for_timeout(600)
         r2=await bh.evaluate(f"+(S.pstock['{a['id']}']||{{}}).qty||0");assert r2==r["a"],(r2,r["a"])
-        pur=await bh.evaluate(f"window.__MOCK__.purchases&&window.__MOCK__.purchases['p-177-{d['no']}']");assert pur and pur.get("noStock") and pur.get("supName")=="177 MH कैंटीन",pur  # 09-12: खरीद भी बनी
+        pur=await bh.evaluate(f"window.__MOCK__.purchases&&window.__MOCK__.purchases['p-177-{d['no']}']");assert pur and pur.get("noStock") and pur.get("supId")=="c-177-mh" and "भैरव" not in (pur.get("supName") or ""),pur  # 09-12: खरीद भी बनी
         trin=r["trin"];await c2.close()
         # ---- 09-12: 177 का बना बिल → चालान (स्टॉक दोबारा नहीं घटे, भाव/खरीद भाव बिल वाला) ----
         s2=await mh.evaluate(f"+S.pstock['{a['id']}'].qty")
