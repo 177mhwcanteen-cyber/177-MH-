@@ -1,0 +1,27 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261209-01",
+ "date": "2026-12-09",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 09-12 09:17: स्ट्रॉबेरी डिब्बा ₹100 — बिना कंपनी बारकोड, अपना लेबल छपेगा (बारकोड पहरा)",
+ "items": [
+  {
+   "id": "g-strawberry-box",
+   "name": "STRAWBERRY BOX",
+   "short": "STRAWBERRY BOX",
+   "hi": "स्ट्रॉबेरी डिब्बा",
+   "alias": "strawberry straberry box punnet स्ट्रॉबेरी स्ट्राबेरी",
+   "cat": "sabzi",
+   "sub": "fruit",
+   "unit": "pc",
+   "mrp": 0,
+   "sale": 100,
+   "cost": 0,
+   "perPack": 0,
+   "rack": "21-2",
+   "ph": "fafda0ac"
+  }
+ ]
+}
