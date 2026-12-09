@@ -1,0 +1,95 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261209-07",
+ "date": "2026-12-09",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 09-12 17:48–18:19 (विक्रम जी: Add कर दो): मीनाक्षी 8614 वाले नए Amul सामान + Zodiac कंघी; cost = बिल 8614 का असली पड़ा · केक की पुरानी फोटो वैसी ही (बदली नहीं), सिर्फ़ गिनती 10",
+ "items": [
+  {
+   "id": "b8901262070843",
+   "name": "AMUL TROPICAL ORANGE CHOCOLATE 150G",
+   "short": "AMUL TROPICAL ORANGE 150",
+   "hi": "अमूल ट्रॉपिकल ऑरेंज चॉकलेट",
+   "brand": "AMUL",
+   "size": "150G",
+   "alias": "amul dark chocolate orange",
+   "cat": "kirana",
+   "sub": "sweet",
+   "unit": "pc",
+   "barcode": "8901262070843",
+   "mrp": 180,
+   "sale": 180,
+   "cost": 150,
+   "ph": "e9a4257d",
+   "open": {
+    "qty": 10
+   }
+  },
+  {
+   "id": "b8901262070096",
+   "name": "AMUL ALMOND BAR CHOCOLATE 35G",
+   "short": "AMUL ALMOND BAR 35G",
+   "hi": "अमूल आलमंड बार",
+   "brand": "AMUL",
+   "size": "35G",
+   "alias": "almondbar badam chocolate",
+   "cat": "kirana",
+   "sub": "sweet",
+   "unit": "pc",
+   "barcode": "8901262070096",
+   "mrp": 30,
+   "sale": 30,
+   "cost": 27,
+   "ph": "510a5148"
+  },
+  {
+   "id": "b8901262120029",
+   "name": "AMUL MITHAI MATE 400G TIN",
+   "short": "AMUL MITHAI MATE 400G",
+   "hi": "अमूल मिठाई मेट (कंडेंस्ड मिल्क)",
+   "brand": "AMUL",
+   "size": "400G",
+   "alias": "condensed milk milkmaid",
+   "cat": "kirana",
+   "sub": "dairy",
+   "unit": "pc",
+   "barcode": "8901262120029",
+   "mrp": 130,
+   "sale": 130,
+   "cost": 121,
+   "ph": "b79bfca6",
+   "open": {
+    "qty": 20
+   }
+  },
+  {
+   "id": "g-zodiac-comb-5in",
+   "name": "ZODIAC COMB 5 INCH",
+   "short": "ZODIAC COMB 5IN",
+   "hi": "ज़ोडियाक कंघी 5 इंच",
+   "brand": "ZODIAC",
+   "size": "5IN",
+   "alias": "kanghi comb कंघी",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "mrp": 10,
+   "sale": 10,
+   "ph": "d8c02a85",
+   "open": {
+    "qty": 13
+   },
+   "tag": 1
+  },
+  {
+   "id": "b8901262302630",
+   "name": "AMUL CAKE MAGIC AMERICAN NUTS ICE CREAM CAKE 500 ML",
+   "short": "AMUL CAKE MAGIC AMERICAN",
+   "open": {
+    "qty": 10
+   }
+  }
+ ]
+}
