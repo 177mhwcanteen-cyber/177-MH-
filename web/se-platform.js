@@ -531,7 +531,11 @@ SE.prnPace=function(){const k=ls.get("se_prnPace")||"safe";return SE.PACE[k]||SE
 SE.PAD={lead:768,tail:2048};
 SE.padJob=function(data){try{const bin=atob(data),n=bin.length,L=SE.PAD.lead,T=SE.PAD.tail,u=new Uint8Array(L+n+T);for(let i=0;i<n;i++)u[L+i]=bin.charCodeAt(i);
   let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}catch(e){return data}};
-SE.rawPrint=async function(addr,data,r){if(SE.isNative){const [chunk,delay]=SE.prnPace();if(r==="bill"&&!(SE.printer&&SE.printer.type==="tspl"))data=SE.padJob(data);return N.BtPrinter.print({address:addr,data,chunk,delay})}return SDK.send(r||"label",data)};
+SE.rawPrint=async function(addr,data,r){const t0=Date.now();const rep=(m,x)=>{try{if(window.SEW)SEW.report(m,{r:r||"",ms:Date.now()-t0,kb:Math.round(((data&&data.length)||0)*3/4/1024),...(x||{})})}catch(e){}};
+  try{let res;if(SE.isNative){const [chunk,delay]=SE.prnPace();if(r==="bill"&&!(SE.printer&&SE.printer.type==="tspl"))data=SE.padJob(data);res=await N.BtPrinter.print({address:addr,data,chunk,delay})}else res=await SDK.send(r||"label",data);
+    /* 09-12: छपाई 8 से.+ = Sentry में "छपाई धीमी" (विक्रम जी: प्रिंट मुश्किल से) */
+    if(Date.now()-t0>8000)rep("छपाई धीमी "+Math.round((Date.now()-t0)/1000)+" से. ("+(r||"")+")");return res}
+  catch(e){rep("छपाई नहीं हुई ("+(r||"")+"): "+String(e&&(e.message||e.code)||e).slice(0,120));throw e}};
 /* QR का नाप = मॉड्यूल-गिनती का पूरा गुणज — हर मॉड्यूल बराबर डॉट (धूसर/आधा डॉट नहीं) */
 SE.qrFit=function(qr,s){const n=qr&&qr.width||0;if(!n||!qr.dataset||!qr.dataset.crisp)return s;const m=Math.max(1,Math.floor(s/n));return m*n};
 /* 01-12 (सब्ज़ी एक्सप्रेस से): छपाई की कतार — एक पूरी हो तब अगली; वही बिल (उसी भुगतान-हाल में) 10 सेकंड में दोबारा (अपने-आप + 🖨️ साथ) तो दूसरी नहीं।

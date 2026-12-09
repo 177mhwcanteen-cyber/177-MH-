@@ -181,7 +181,7 @@ const _rac=typeof refreshAfterCart==="function"?refreshAfterCart:null;
 if(_rac){refreshAfterCart=function(){const r=_rac.apply(this,arguments);try{if(S.tab==="bill"&&(S.cart||[]).length){SBB.pre();SBB.preTok()}}catch(e){}return r}}
 /* माप: बटन से शीट तक (bill.saveMs) — फोन में आख़िरी 50 + Sentry पगडंडी */
 SBB.speed=function(b,t0){const ms=Date.now()-t0;setTimeout(()=>SBB.doneFx(b),60);try{const L=JSON.parse(localStorage.getItem("se_savems")||"[]");L.push([b.no,ms,Date.now()]);localStorage.setItem("se_savems",JSON.stringify(L.slice(-50)))}catch(e){}
-  try{if(window.SEW&&SEW.crumb)SEW.crumb("bill","बिल "+b.no+" · "+ms+" ms"+(b.pending?" · बिना नेट":""))}catch(e){}return ms};
+  try{if(window.SEW&&SEW.crumb)SEW.crumb("bill","बिल "+b.no+" · "+ms+" ms"+(b.pending?" · बिना नेट":""));if(ms>3000&&window.SEW&&SEW.report)SEW.report("बिल धीमा सेव "+Math.round(ms/1000)+" से."+(b.pending?" (बिना नेट)":""),{ms,lines:(b.lines||[]).length,online:navigator.onLine})}catch(e){}return ms};
 SBB.speedStats=function(bills){const L=(bills||[]).filter(b=>b&&+b.saveMs>=0&&b.saveMs!=null&&!b.cancelled).map(b=>+b.saveMs);if(!L.length)return null;
   const s=L.slice().sort((a,b)=>a-b);return {n:L.length,avg:Math.round(L.reduce((a,x)=>a+x,0)/L.length),max:s[s.length-1],p90:s[Math.min(s.length-1,Math.floor(s.length*.9))],slow:L.filter(x=>x>800).length}};
 /* ---------- 3) रिपोर्ट: भाव बदले ---------- */

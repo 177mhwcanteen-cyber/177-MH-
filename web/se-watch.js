@@ -10,7 +10,9 @@
 const ORG=(window.SE_CONFIG||{}).org||"mh177";
 const DSN=(s=>{const m=/^https:\/\/([0-9a-f]+)@([^/]+)\/(\d+)$/.exec(String(s||"").trim());return m?{key:m[1],host:m[2],pid:m[3]}:null})((window.SE_CONFIG||{}).sentry)
   ||{host:"o4512552656044032.ingest.us.sentry.io",pid:"4512553057648640",key:"b66c9e45bfb30828cb28dde4ffcb3aa5"};
-const off=/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)||/[?&]nowatch/.test(location.search);
+/* 09-12-2026: APK (Capacitor) पेज https://localhost से खोलता है — पहले यहाँ हर फोन पर पहरेदार बंद था; अब फोन में Capacitor हो तो चालू */
+const NATIVE=(()=>{try{const C=window.Capacitor;return !!(C&&(C.isNativePlatform?C.isNativePlatform():(C.platform&&C.platform!=="web")))||!!window.androidBridge}catch(e){return false}})();
+const off=(!NATIVE&&/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname))||/[?&]nowatch/.test(location.search);
 const seen={};let sent=0;const crumbs=[];
 const uid=()=>([1e7]+1e3+4e3+8e3+1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)).replace(/-/g,"");
 const clean=s=>String(s||"").replace(/\b\d{10}\b/g,"<phone>").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"<email>").slice(0,900);
@@ -35,5 +37,8 @@ window.addEventListener("unhandledrejection",e=>{const r=e&&e.reason;if(r&&(r.co
 /* टैब/बटन की हल्की पगडंडी — गलती से पहले क्या दबाया */
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("button,[data-tab],a");if(!b)return;
   crumbs.push({timestamp:Date.now()/1000,category:"ui.click",message:clean((b.dataset&&b.dataset.tab)||b.getAttribute("aria-label")||b.textContent).slice(0,40)});if(crumbs.length>40)crumbs.shift()},true);
+/* 🐢 फोन अटका: एक काम 1.5 से.+ (एक बार खुलने पर ज़्यादा से ज़्यादा 3 रिपोर्ट) */
+let lt=0,ltN=0;try{if(!off&&window.PerformanceObserver&&(PerformanceObserver.supportedEntryTypes||[]).includes("longtask"))new PerformanceObserver(l=>{for(const e of l.getEntries()){if(e.duration<1500)continue;ltN++;if(lt>=3)continue;lt++;
+  const S=window.__S__||{},m=performance.memory;window.SEW&&SEW.report("फोन अटका "+Math.round(e.duration/500)*500+" ms ("+(S.tab||"?")+")",{ms:Math.round(e.duration),n:ltN,tab:S.tab||"",items:(S.items||[]).length,cart:(S.cart||[]).length,mem:m?Math.round(m.usedJSHeapSize/1048576)+"/"+Math.round(m.jsHeapSizeLimit/1048576)+" MB":"",up:Math.round(performance.now()/60000)+" मि"})}}).observe({type:"longtask",buffered:true})}catch(e){}
 window.SEW={report:(msg,extra)=>send("AppReport",msg,new Error(msg).stack,extra),off,crumb:(cat,msg)=>{crumbs.push({timestamp:Date.now()/1000,category:String(cat||"app"),message:clean(msg).slice(0,80)});if(crumbs.length>40)crumbs.shift()}};
 })();
