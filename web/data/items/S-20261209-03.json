@@ -1,0 +1,81 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261209-03",
+ "date": "2026-12-09",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 09-12 14:08: इन 10 पर बारकोड नहीं, नाम+रेट+4 अंक कोड वाला टैग (tag=1)",
+ "items": [
+  {
+   "id": "ff-kachori",
+   "name": "MARWARI KACHORI",
+   "short": "MARWARI KACHORI",
+   "unit": "pc",
+   "sale": 25
+  },
+  {
+   "id": "ff-mogar-kachori",
+   "name": "MOGAR KACHORI",
+   "short": "MOGAR KACHORI",
+   "unit": "pc",
+   "sale": 15
+  },
+  {
+   "id": "ff-samosa",
+   "name": "SAMOSA",
+   "short": "SAMOSA",
+   "unit": "pc",
+   "sale": 20
+  },
+  {
+   "id": "ff-patties",
+   "name": "VEG PATTIES",
+   "short": "VEG PATTIES",
+   "unit": "pc",
+   "sale": 25
+  },
+  {
+   "id": "ff-dhokla",
+   "name": "KHAMAN DHOKLA (2PC)",
+   "short": "KHAMAN DHOKLA (2PC)",
+   "unit": "pl",
+   "sale": 30
+  },
+  {
+   "id": "ff-dhokla-tray",
+   "name": "KHAMAN DHOKLA TRAY (30 PC)",
+   "short": "KHAMAN DHOKLA TRAY (30 P",
+   "unit": "pc",
+   "sale": 450
+  },
+  {
+   "id": "ff-dabeli",
+   "name": "DABELI",
+   "short": "DABELI",
+   "unit": "pc",
+   "sale": 50
+  },
+  {
+   "id": "ff-sandwich",
+   "name": "SANDWICH",
+   "short": "SANDWICH",
+   "unit": "pc",
+   "sale": 70
+  },
+  {
+   "id": "ms-paneer",
+   "name": "LOOSE PANEER (PER KG)",
+   "short": "LOOSE PANEER (PER KG)",
+   "unit": "kg",
+   "sale": 340
+  },
+  {
+   "id": "g-atulya-frozen-green-peas-loose-kg",
+   "name": "ATULYA FROZEN GREEN PEAS (LOOSE PER KG)",
+   "short": "ATULYA FROZEN GREEN PEAS",
+   "unit": "kg",
+   "sale": 120
+  }
+ ]
+}

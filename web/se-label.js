@@ -268,7 +268,7 @@ SL.list=()=>Q;
 SL.count=()=>Q.reduce((a,r)=>a+(Math.max(0,Math.round(+r.n)||0)),0);
 SL.add=function(id,n,o){n=Math.max(1,Math.min(500,Math.round(+n||1)));const i=Q.findIndex(x=>x.id===id);let r;
   if(i>=0){r=Q.splice(i,1)[0];r.n=Math.min(500,(Math.round(+r.n)||0)+n)}else r={id,n,...(o||{})};
-  Q.unshift(r);V.prev=id;V.flash=id;V.done=0;V.last=null;saveQ();
+  Q.unshift(r);V.prev=id;V.flash=id;V.done=0;V.last=null;saveQ();try{TV.cf=0}catch(e){}
   const x=SL.doneOf(item(id));if(x&&i<0)toast("⚠ इसके लेबल "+dd(x.ts)+" को छप चुके"+(x.n?" ("+x.n+")":"")+" — दोबारा चाहिए तभी छापें");
   return r.n};
 SL.clear=()=>{Q=[];V.prev="";V.done=0;saveQ()};
@@ -277,12 +277,14 @@ SL.clear=()=>{Q=[];V.prev="";V.done=0;saveQ()};
 SL.print=async function(rows){
   rows=(rows||Q).map(r=>({...r,it:item(r.id),n:Math.max(0,Math.round(+r.n)||0)})).filter(r=>r.it&&r.n>0);
   if(!rows.length){toast("पहले लिस्ट में सामान जोड़ें");return 0}
-  const noBc=rows.find(r=>!isTag(r.it)&&!SL.dataOf(r.it,r).bc);
+  /* 09-12: बारकोड नहीं = मना नहीं, कोड वाला टैग छपे (विक्रम जी: "जिसमें स्कैनर नहीं उसमें कोड आ जाएगा") */
+  rows.forEach(r=>{r.tg=isTag(r.it)||(!!window.SMT&&!SL.dataOf(r.it,r).bc)});
+  const noBc=rows.find(r=>!r.tg&&!SL.dataOf(r.it,r).bc);
   if(noBc){toast("⚠ "+noBc.it.name+" का बारकोड नहीं है — सेटिंग में बारकोड डालें या विक्रम जी एक बार ऐप खोलें");return 0}
   const total=rows.reduce((a,r)=>a+r.n,0);if(total>600){toast("एक बार में 600 लेबल तक — संख्या कम करें");return 0}
-  try{if(rows.some(r=>isTag(r.it))&&window.SMT)await new Promise(ok=>SMT.fontsThen(ok));if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}
+  try{if(rows.some(r=>r.tg)&&window.SMT)await new Promise(ok=>SMT.fontsThen(ok));if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}
   const sk=sizeKey(),[w,h]=SZ()[sk],cfg=SL.cfg(),how=LSl.get("se_lout")||"label";
-  const jobs=rows.map(r=>({r,cv:isTag(r.it)?SMT.draw(r.it,null,sk):SL.draw(SL.dataOf(r.it,r),cfg,sk)}));
+  const jobs=rows.map(r=>({r,cv:r.tg?SMT.draw(r.it,null,sk):SL.draw(SL.dataOf(r.it,r),cfg,sk)}));
   try{
     if(how==="a4"||!SE.canDirect("label")){const imgs=[];jobs.forEach(j=>{const u=j.cv.toDataURL("image/png");for(let i=0;i<j.r.n;i++)imgs.push(u)});
       /* 24-11: image-rendering:pixelated — A4/लेज़र पर बड़ा करते समय बार धुंधली-धूसर न हों (Canva बारकोड ऐप वाली "रेज़ोल्यूशन" बात), किनारे धारदार */
@@ -477,7 +479,7 @@ function bindTray(t){
     if((b=c("[data-ltx]"))){Q=Q.filter(x=>x.id!==b.dataset.ltx);if(V.last===b.dataset.ltx)V.last="";TV.cf=0;saveQ();SL.syncBar();SL.marks();return}
     if(c("[data-ltundo]")){if(TV.undo){Q=TV.undo;TV.undo=null;TV.msg="";saveQ();SL.syncBar();SL.marks();toast("↩ लिस्ट वापस")}return}
     if((b=c("[data-ltgo]"))){const dup=Q.some(r=>(+r.n||0)>0&&SL.doneOf(item(r.id)));
-      if(dup&&!TV.cf){TV.cf=1;SL.tray();setTimeout(()=>{if(TV.cf){TV.cf=0;SL.tray()}},5000);return}
+      if(dup&&!TV.cf){TV.cf=1;SL.tray();try{if(navigator.vibrate)navigator.vibrate([30,40,30])}catch(x){}return}/* 09-12: अपने-आप रद्द नहीं — दूसरी दबाई = पक्की छपाई; लिस्ट बदले (SL.add) तब ही चेतावनी हटे */
       TV.cf=0;b.disabled=true;b.textContent="🖨️ छप रहा है…";const rows=Q.slice(),k=await SL.print(rows);
       if(k){TV.undo=Q.slice();Q=[];saveQ();V.last="";TV.msg="✓ "+k+" लेबल प्रिंटर को भेजे";setTimeout(()=>{TV.msg="";TV.undo=null;SL.tray()},15000)}
       SL.syncBar();SL.marks();return}});
