@@ -1,0 +1,258 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261210-08",
+ "date": "2026-12-10",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 10-12 — तम्बाकू-तिजोरी: 7 सामान के भाव (MRP नहीं, विक्रम जी का भाव — साथ में फ्री सामान मिलता है) + साफ़ फोटो",
+ "items": [
+  {
+   "id": "t-nevla",
+   "name": "NEVLA TAMBAKU GOLD RIBBON 20G (1 पाउच)",
+   "short": "NEVLA TAMBAKU GOLD RIBBO",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 20,
+   "perPack": 8,
+   "secret": "S-13",
+   "ph": "3c05acaa",
+   "upd": {
+    "mrp": {
+     "from": 18,
+     "to": 20
+    }
+   }
+  },
+  {
+   "id": "t-nevla-pk",
+   "name": "NEVLA TAMBAKU पैकेट (8 पाउच)",
+   "short": "NEVLA TAMBAKU पैकेट (8 प",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 150,
+   "perPack": 8,
+   "packOf": "t-nevla",
+   "secret": "S-14",
+   "ph": "1fc3045e",
+   "upd": {
+    "mrp": {
+     "from": 144,
+     "to": 150
+    }
+   }
+  },
+  {
+   "id": "t-tansen",
+   "name": "TANSEN BLUES PAN MASALA 9G (1 पाउच)",
+   "short": "TANSEN BLUES PAN MASALA ",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 20,
+   "perPack": 12,
+   "secret": "S-18",
+   "ph": "95d6c8e3",
+   "upd": {
+    "mrp": {
+     "from": 16,
+     "to": 20
+    }
+   }
+  },
+  {
+   "id": "t-tansen-pk",
+   "name": "TANSEN BLUES डिब्बा (11+1 पाउच)",
+   "short": "TANSEN BLUES डिब्बा (11+",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 230,
+   "perPack": 12,
+   "packOf": "t-tansen",
+   "secret": "S-19",
+   "ph": "e58989b6",
+   "upd": {
+    "mrp": {
+     "from": 192,
+     "to": 230
+    }
+   }
+  },
+  {
+   "id": "t-vimal",
+   "name": "VIMAL PAN MASALA JUMBO (1 पाउच)",
+   "short": "VIMAL PAN MASALA JUMBO (",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 10,
+   "perPack": 22,
+   "secret": "S-20",
+   "ph": "f7487595",
+   "upd": {
+    "mrp": {
+     "from": 8,
+     "to": 10
+    }
+   }
+  },
+  {
+   "id": "t-vimal-pk",
+   "name": "VIMAL PAN MASALA पैकेट (22 पाउच)",
+   "short": "VIMAL PAN MASALA पैकेट (",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 210,
+   "perPack": 22,
+   "packOf": "t-vimal",
+   "secret": "S-21",
+   "ph": "f7487595",
+   "upd": {
+    "mrp": {
+     "from": 176,
+     "to": 210
+    }
+   }
+  },
+  {
+   "id": "t-clcn",
+   "name": "CLASSIC CONNECT (1 पीस)",
+   "short": "CLASSIC CONNECT (1 पीस)",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 25,
+   "perPack": 20,
+   "secret": "S-07",
+   "ph": "aa97f1e9",
+   "upd": {
+    "mrp": {
+     "from": 21.4,
+     "to": 25
+    }
+   }
+  },
+  {
+   "id": "t-clcn-pk",
+   "name": "CLASSIC CONNECT 20 पैक",
+   "short": "CLASSIC CONNECT 20 पैक",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 428,
+   "perPack": 20,
+   "packOf": "t-clcn",
+   "secret": "S-08",
+   "ph": "aa97f1e9"
+  },
+  {
+   "id": "t-cldb",
+   "name": "CLASSIC DOUBLE BURST (1 पीस)",
+   "short": "CLASSIC DOUBLE BURST (1 ",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 25,
+   "perPack": 20,
+   "secret": "S-05",
+   "ph": "a10df4db",
+   "upd": {
+    "mrp": {
+     "from": 24,
+     "to": 25
+    }
+   }
+  },
+  {
+   "id": "t-cldb-pk",
+   "name": "CLASSIC DOUBLE BURST 20 पैक",
+   "short": "CLASSIC DOUBLE BURST 20 ",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 480,
+   "perPack": 20,
+   "packOf": "t-cldb",
+   "secret": "S-06",
+   "ph": "a10df4db"
+  },
+  {
+   "id": "t-gfss",
+   "name": "GOLD FLAKE SUPER STAR MINT (1 पीस)",
+   "short": "GOLD FLAKE SUPER STAR MI",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 10,
+   "perPack": 10,
+   "secret": "S-01",
+   "ph": "6b891d29",
+   "upd": {
+    "mrp": {
+     "from": 8.9,
+     "to": 10
+    }
+   }
+  },
+  {
+   "id": "t-gfss-pk",
+   "name": "GOLD FLAKE SUPER STAR MINT 10 पैक",
+   "short": "GOLD FLAKE SUPER STAR MI",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 100,
+   "perPack": 10,
+   "packOf": "t-gfss",
+   "secret": "S-02",
+   "ph": "6b891d29",
+   "upd": {
+    "mrp": {
+     "from": 89,
+     "to": 100
+    }
+   }
+  },
+  {
+   "id": "t-gfpm",
+   "name": "GOLD FLAKE PREMIUM MINT (1 पीस)",
+   "short": "GOLD FLAKE PREMIUM MINT ",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 15,
+   "perPack": 10,
+   "secret": "S-03",
+   "ph": "f92747cb",
+   "upd": {
+    "mrp": {
+     "from": 12.5,
+     "to": 15
+    }
+   }
+  },
+  {
+   "id": "t-gfpm-pk",
+   "name": "GOLD FLAKE PREMIUM MINT 10 पैक",
+   "short": "GOLD FLAKE PREMIUM MINT ",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "sale": 140,
+   "perPack": 10,
+   "packOf": "t-gfpm",
+   "secret": "S-04",
+   "ph": "f92747cb",
+   "upd": {
+    "mrp": {
+     "from": 125,
+     "to": 140
+    }
+   }
+  }
+ ]
+}

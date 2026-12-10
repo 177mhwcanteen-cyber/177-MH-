@@ -28,7 +28,9 @@ const USE_WHY=["मिठाई में","रसोई में","खरा�
 const VAULT=`<svg class="tz-vault" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="34" height="30" rx="5" fill="currentColor" opacity=".18"/><rect x="3" y="5" width="34" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="20" cy="20" r="7.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M20 12.5v3M20 24.5v3M12.5 20h3M24.5 20h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="20" r="2.2" fill="currentColor"/><path d="M8 35v2.5M32 35v2.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 
 /* ───────── सेटिंग + सूची ───────── */
-STZ.cfg=()=>{const c=((typeof S!=="undefined"&&S.settings)||{}).tz||{};return {hrs:[3,4,5].includes(+c.hrs)?+c.hrs:4,ph:c.ph!==false}};
+STZ.cfg=()=>{const c=((typeof S!=="undefined"&&S.settings)||{}).tz||{};return {hrs:[3,4,5].includes(+c.hrs)?+c.hrs:4,ph:c.ph!==false,loose:c.loose===true}};
+/* 10-12-2026 विक्रम जी: तिजोरी में खुला नहीं रखते — पैकेट वाले सामान की गिनती/इन/आया सिर्फ़ पैकेट में (मालिक ⚙️ से खुला वापस चालू कर सकते हैं) */
+STZ.pkOnly=it=>STZ.per(it)>1&&it.unit!=="kg"&&!STZ.cfg().loose;
 const tobOf=it=>{try{return typeof isTob==="function"&&isTob(it)}catch(e){return false}};
 /* सूची: हर तम्बाकू वाला मुख्य (पीस) सामान + मालिक के चुने कीमती (items.tz=1); पैकेट वाले (packOf) नहीं — उनकी गिनती पीस में */
 STZ.items=function(loc){const L=((typeof S!=="undefined"&&S.items)||[]).filter(i=>i&&i.active!==false&&!i.virtual&&!i.packOf&&i.id!=="xyz"&&(+i.tz===1||(tobOf(i)&&+i.tz!==-1)));
@@ -167,7 +169,7 @@ const photo=it=>{let s="";try{s=window.SE&&SE.photoSrc?SE.photoSrc(it):""}catch(
 const rowHTML=(it,v,mode)=>{const p=STZ.per(it),kg=it.unit==="kg",u=pu(it),f=v&&(v.p!==""||v.l!=="")&&v!=null;
   const box=(k,lbl,val)=>`<label class="tz-in"><small>${lbl}</small><span><button type="button" data-tzst="${H(it.id)}|${k}|-1" aria-label="${H(nm(it))} ${lbl} एक कम">−</button><input inputmode="${kg?"decimal":"numeric"}" data-tzv="${H(it.id)}|${k}" value="${H(val==null?"":val)}" placeholder="${mode==="count"?"?":"0"}" aria-label="${H(nm(it))} ${lbl}"><button type="button" data-tzst="${H(it.id)}|${k}|1" aria-label="${H(nm(it))} ${lbl} एक और">+</button></span></label>`;
   return `<div class="tz-row${f?" fill":""}" data-tzrow="${H(it.id)}"><div class="tz-ph">${photo(it)}</div><div class="tz-nm"><b>${H(nm(it))}</b><small>${kg?"ग्राम में लिखें":p>1?"1 पैकेट = "+p+" "+u:"पीस में लिखें"}</small>${mode==="count"?`<button type="button" class="tz-zero" data-tzzero="${H(it.id)}">खत्म = 0</button>`:""}</div>
-    <div class="tz-ins">${kg?box("l","ग्राम",v&&v.l):p>1?box("p","पैकेट",v&&v.p)+box("l","खुले "+u,v&&v.l):box("l",u,v&&v.l)}</div></div>`};
+    <div class="tz-ins">${kg?box("l","ग्राम",v&&v.l):STZ.pkOnly(it)?box("p","पैकेट",v&&v.p):p>1?box("p","पैकेट",v&&v.p)+box("l","खुले "+u,v&&v.l):box("l",u,v&&v.l)}</div></div>`};
 const qOf=(it,v)=>{if(!v)return null;if(v.p===""&&v.l==="")return null;const p=STZ.per(it);if(it.unit==="kg"){const g=N(v.l);return R3(g>=10?g/1000:g)}return R3(N(v.p)*(p>1?p:0)+N(v.l))};
 STZ.count=function(loc){if(typeof biller==="function"&&!biller()&&typeof openBiller==="function"){openBiller(()=>STZ.count(loc));return}
   CS.loc=loc==="gd"?"gd":"dr";CS.slot=STZ.slotNow();CS.v={};CS.ph=null;CS.phUrl="";CS.done=null;drawCount()};
@@ -182,7 +184,7 @@ function drawCount(){const sh=document.getElementById("sheet");if(!sh)return;con
     <div class="tz-sh-h">${VAULT}<b>तम्बाकू-तिजोरी · गिनती</b><button class="x" data-close aria-label="बंद करें">✕</button></div>
     <div class="tz-tabs" role="tablist">${Object.entries(LOC).map(([k,[i,t]])=>`<button type="button" role="tab" aria-selected="${CS.loc===k}" data-tzloc="${k}">${i} ${t}</button>`).join("")}</div>
     <div class="tz-slots">${Object.entries(SLOT).map(([k,[i,t]])=>`<button type="button" class="chip${CS.slot===k?" on":""}" data-tzslot="${k}" aria-pressed="${CS.slot===k}">${i} ${t}</button>`).join("")}</div>
-    <p class="tz-tip">ℹ हर सामान गिनकर लिखें — पैकेट और खुले अलग। जो खत्म है उस पर "खत्म = 0" दबाएँ।</p>
+    <p class="tz-tip">ℹ हर सामान के बंद पैकेट गिनकर लिखें (खुला तिजोरी में नहीं रखते)। जो खत्म है उस पर "खत्म = 0" दबाएँ।</p>
     <div class="tz-list">${L.length?L.map(it=>rowHTML(it,CS.v[it.id],"count")).join(""):`<p class="tz-mut">इस जगह की सूची खाली है${own()?" — ⚙️ से सामान चुनें":""}</p>`}</div>
     <div class="tz-phbox${CS.phUrl?" has":""}">${CS.phUrl?`<img src="${H(CS.phUrl)}" alt="दराज़ की फोटो">`:""}<label class="tz-b tz-phb" role="button" tabindex="0">📸 ${CS.phUrl?"फोटो बदलें":CS.loc==="dr"&&cfg.ph?"दराज़ की फोटो (ज़रूरी)":"फोटो (चाहें तो)"}<input type="file" accept="image/*" capture="environment" data-tzph hidden></label></div>
     <div class="tz-foot"><button type="button" class="big" data-tzsave>✓ गिनती जमा <span id="tzN">${filled}/${L.length}</span></button></div></div></div>`;
@@ -263,6 +265,7 @@ function repBody(){const x=STZ._last;if(!x)return `<p class="tz-mut">हिस�
 function setHTML(){const c=STZ.cfg(),L=STZ.items(),q=(RP.sq||"").toLowerCase();
   const add=q?(S.items||[]).filter(i=>i&&!i.virtual&&!i.packOf&&i.active!==false&&!L.includes(i)&&(nm(i)+" "+(i.hi||"")+" "+(i.alias||"")).toLowerCase().includes(q)).slice(0,6):[];
   return `<div class="tz-set"><div class="tz-sr"><b>⏰ हर कितने घंटे गिनती</b><span>${[3,4,5].map(h=>`<button type="button" class="chip${c.hrs===h?" on":""}" data-tzhrs="${h}" aria-pressed="${c.hrs===h}">${h} घंटे</button>`).join("")}</span></div>
+    <div class="tz-sr"><b>📦 गिनती में खुले पीस भी</b><span><button type="button" class="chip${c.loose?" on":""}" data-tzloose="1" aria-pressed="${c.loose}">हाँ</button><button type="button" class="chip${!c.loose?" on":""}" data-tzloose="0" aria-pressed="${!c.loose}">नहीं, सिर्फ़ पैकेट</button></span></div>
     <div class="tz-sr"><b>📸 दराज़ की फोटो ज़रूरी</b><span><button type="button" class="chip${c.ph?" on":""}" data-tzphreq="1" aria-pressed="${c.ph}">हाँ</button><button type="button" class="chip${!c.ph?" on":""}" data-tzphreq="0" aria-pressed="${!c.ph}">नहीं</button></span></div>
     <h4 class="tz-h4">🔐 तिजोरी की सूची (${L.length})</h4>
     <ul class="tz-rows">${L.map(it=>{const lc=STZ.locOf(it);return `<li class="tz-srow"><div class="tz-ph sm">${photo(it)}</div><span><b>${H(nm(it))}</b>
@@ -316,6 +319,7 @@ document.addEventListener("click",async e=>{const t=e.target;if(!(t instanceof E
   if(t.closest("[data-tzwa]")){copy(STZ.waText(),"📋 सार कॉपी — WhatsApp में चिपकाएँ");return}
   if(t.closest("[data-tzorder]")){copy(STZ.orderText(),"📋 मँगाने की सूची कॉपी");return}
   if((b=t.closest("[data-tzhrs]"))){await setCfg({hrs:+b.dataset.tzhrs});const r=document.getElementById("tzRepBody");if(r)r.innerHTML=repBody();return}
+  if((b=t.closest("[data-tzloose]"))){await setCfg({loose:b.dataset.tzloose==="1"});const r=document.getElementById("tzRepBody");if(r)r.innerHTML=repBody();return}
   if((b=t.closest("[data-tzphreq]"))){await setCfg({ph:b.dataset.tzphreq==="1"});const r=document.getElementById("tzRepBody");if(r)r.innerHTML=repBody();return}
   if((b=t.closest("[data-tzlc]"))){const [id,k]=b.dataset.tzlc.split("|");await updItem(id,{tzLoc:k});const r=document.getElementById("tzRepBody");if(r)r.innerHTML=repBody();return}
   if((b=t.closest("[data-tzrm]"))){await updItem(b.dataset.tzrm,{tz:-1});const r=document.getElementById("tzRepBody");if(r)r.innerHTML=repBody();return}

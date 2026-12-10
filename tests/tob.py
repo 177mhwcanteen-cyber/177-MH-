@@ -54,7 +54,8 @@ async def main():
         assert await pg.locator(".tz-row").count()==2
         await pg.click("[data-tzsave]");await pg.wait_for_timeout(200)
         assert await pg.locator(".tz-row.miss").count()==2,"छूटी पंक्ति पर जमा रुका"
-        await pg.fill('[data-tzv="t-vimal|p"]',"0");await pg.fill('[data-tzv="t-vimal|l"]',"20")
+        assert await pg.locator('[data-tzv="t-vimal|l"]').count()==0,"खुले का खाना नहीं (सिर्फ़ पैकेट)"
+        await pg.fill('[data-tzv="t-vimal|p"]',"1")
         await pg.click('[data-tzst="t-gfpm|p|1"]');await pg.wait_for_timeout(50)
         assert await pg.input_value('[data-tzv="t-gfpm|p"]')=="1"
         assert (await pg.inner_text("#tzN"))=="2/2"
@@ -66,7 +67,7 @@ async def main():
         await pg.click("[data-tzsave]");await pg.wait_for_timeout(300)
         done=await pg.inner_text(".tz-sh");print("जमा:",done.replace("\n"," | "));assert "गिनती जमा" in done and "कम" not in done and "₹" not in done, done
         ev=await pg.evaluate(f"(async()=>{{const s=await S.db.doc('days/{T}/meta/tobx').get();return s.data().ev}})()")
-        c=[v for v in ev.values() if v["k"]=="count"][0];assert c["c"]=={"t-vimal":20,"t-gfpm":10} and c["bn"]=="रोहित" and c["pk"]["t-vimal"]==[0,20], c
+        c=[v for v in ev.values() if v["k"]=="count"][0];assert c["c"]=={"t-vimal":22,"t-gfpm":10} and c["bn"]=="रोहित" and c["pk"]["t-vimal"]==[1,0], c
         await pg.evaluate("closeSheet()")
         # ── (c,d) इन + इस्तेमाल + गोदाम ──
         await pg.click('[data-tzmove="in"]');await pg.wait_for_timeout(250)
@@ -81,12 +82,12 @@ async def main():
         x=await pg.evaluate("(()=>{const x=STZ._last;return {counts:x.counts.map(c=>({loc:c.loc,short:c.short,xyz:c.xyz.length,rows:c.rows.map(r=>[r.id,r.exp,r.got,r.diff,r.rs,r.sold])})),stock:x.stock.map(r=>[r.id,r.dr,r.gd]),st:x.shortToday}})()")
         print(json.dumps(x,ensure_ascii=False))
         dr=[c for c in x["counts"] if c["loc"]=="dr"][-1];rows={r[0]:r for r in dr["rows"]}
-        assert rows["t-vimal"][1:6]==[25,20,-5,-40,25], rows   # रात 50 − बिका (1 पैकेट=22 + 3) = 25, मिला 20 → 5 कम ₹40
+        assert rows["t-vimal"][1:6]==[25,22,-3,-24,25], rows   # रात 50 − बिका (1 पैकेट=22 + 3) = 25, मिला 1 पैकेट=22 → 3 कम ₹24
         assert rows["t-gfpm"][3]==0, rows                       # रद्द बिल नहीं गिना
-        assert dr["xyz"]==1 and dr["short"]==40, dr
+        assert dr["xyz"]==1 and dr["short"]==24, dr
         gd=[c for c in x["counts"] if c["loc"]=="gd"][-1];g={r[0]:r for r in gd["rows"]}
         assert g["t-vimal"][1]==44 and g["t-vimal"][3]==0 and g["g-kesar"][1]==8 and g["g-kesar"][3]==-1, g   # 66−22 इन; केसर 10−2 इस्तेमाल = 8, मिला 7 → 1 कम
-        st={r[0]:r for r in x["stock"]};assert st["t-vimal"][1]==42 and st["t-vimal"][2]==44, st
+        st={r[0]:r for r in x["stock"]};assert st["t-vimal"][1]==44 and st["t-vimal"][2]==44, st
         await pg.evaluate("S.tab='day';showTab()");await pg.wait_for_timeout(500)
         oc=await pg.inner_text("#tzCard");print("मालिक कार्ड:",oc.replace("\n"," | "));assert "₹" in oc and "VIMAL" in oc.upper(), oc
         # ── रिपोर्ट शीट + टैब ──
@@ -96,7 +97,7 @@ async def main():
         body=await pg.inner_text("#tzRepBody");assert "होना" in body, body[:400]
         await pg.screenshot(path=os.path.join(SHOTS,"tob-rep-open.png"))
         await pg.evaluate("closeSheet()");await pg.locator(".tz-alert").last.click();await pg.wait_for_timeout(900)
-        body=await pg.inner_text("#tzRepBody");assert "बिका" in body and "5 पाउच कम" in body, body[:600]
+        body=await pg.inner_text("#tzRepBody");assert "बिका" in body and "3 पाउच कम" in body, body[:600]
         for vw in (360,412):
             await pg.set_viewport_size({"width":vw,"height":800})
             for tab in ("line","item","low","ppl","set"):
