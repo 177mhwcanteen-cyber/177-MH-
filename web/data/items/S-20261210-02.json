@@ -1,0 +1,28 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261210-02",
+ "date": "2026-12-10",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 10-12 10:50 — केक मैजिक गोल्डन फैंटेसी (मीनाक्षी 8614, खरीद ₹268)",
+ "items": [
+  {
+   "id": "b8901262302616",
+   "name": "AMUL CAKE MAGIC GOLDEN FANTASY ICE CREAM CAKE 500 ML",
+   "short": "AMUL CAKE GOLDEN FANTASY",
+   "hi": "अमूल केक मैजिक गोल्डन फैंटेसी",
+   "brand": "AMUL",
+   "size": "500ML",
+   "alias": "ice cream cake golden fantasy",
+   "cat": "kirana",
+   "sub": "ice",
+   "unit": "pc",
+   "barcode": "8901262302616",
+   "mrp": 325,
+   "sale": 325,
+   "cost": 268,
+   "ph": "99d3b026"
+  }
+ ]
+}
