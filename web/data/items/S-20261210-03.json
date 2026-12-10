@@ -1,0 +1,26 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261210-03",
+ "date": "2026-12-10",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 10-12 13:51 — चीज़ क्यूब खुले 40 पीस, ₹20/पीस; मीनाक्षी 8614 चिपलेट 1 डिब्बा ₹575 = ₹14.38/पीस",
+ "items": [
+  {
+   "id": "g-amul-cheese-cubes-40-retail-pack-1-pc-pc",
+   "name": "AMUL CHEESE CUBES 40 (RETAIL PACK) 1 PC",
+   "short": "AMUL CHEESE CUBES 40 (RE",
+   "cost": 14.38,
+   "open": {
+    "qty": 40
+   }
+  },
+  {
+   "id": "b8901262020268",
+   "name": "AMUL CHEESE CUBES 40 (RETAIL PACK)",
+   "short": "AMUL CHEESE CUBES 40 (RE",
+   "cost": 575
+  }
+ ]
+}
