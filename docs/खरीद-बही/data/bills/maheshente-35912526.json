@@ -1,0 +1,67 @@
+{
+ "added": 1796918787068,
+ "app": "new",
+ "ask": [],
+ "buyer": "177 MH",
+ "date": "2026-02-27",
+ "diffOk": "गोलाई (लाइनें ₹4,755.28)",
+ "freight": 0,
+ "gst": 0,
+ "lines": [
+  {
+   "amt": 726.2,
+   "mrp": 45,
+   "nm": "CHAT MASALA 50G",
+   "qty": 20,
+   "rate": 36.31,
+   "u": "pcs"
+  },
+  {
+   "amt": 790.6,
+   "mrp": 49,
+   "nm": "CHICKEN MASALA 50G",
+   "qty": 20,
+   "rate": 39.53,
+   "u": "pcs"
+  },
+  {
+   "amt": 855.2,
+   "mrp": 53,
+   "nm": "GARAM MASALA 50G",
+   "qty": 20,
+   "rate": 42.76,
+   "u": "pcs"
+  },
+  {
+   "amt": 774.6,
+   "mrp": 48,
+   "nm": "CUMIN POWDER 50G",
+   "qty": 20,
+   "rate": 38.73,
+   "u": "pcs"
+  },
+  {
+   "amt": 769.68,
+   "mrp": 106,
+   "nm": "KASHMIRI LAL 100G",
+   "qty": 9,
+   "rate": 85.52,
+   "u": "pcs"
+  },
+  {
+   "amt": 839.0,
+   "mrp": 52,
+   "nm": "SAHI PANEER MASALA 50G",
+   "qty": 20,
+   "rate": 41.95,
+   "u": "pcs"
+  }
+ ],
+ "no": "3591/25-26",
+ "note": "पुरानी चैट (मार्च 2026) से — रेट = बिल रेट × 0.96 (4% छूट) × 1.05 (GST); पिछला वित्त वर्ष 2025-26",
+ "org": "mh177",
+ "pay": "",
+ "src": "chat",
+ "sup": "MAHESH ENTERPRISES (बाड़मेर)",
+ "total": 4755
+}

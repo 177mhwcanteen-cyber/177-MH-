@@ -1,0 +1,128 @@
+{
+ "added": 1796918787068,
+ "app": "new",
+ "ask": [
+  "ACHAR 5KG ×12 — 12 डिब्बे 5 किलो के या कुल 5 किलो?",
+  "ZUPPY MAGGI 1+1 — कितने पैकेट?",
+  "CHANA 5KG — 1 कट्टा?",
+  "विनेगर/टोमैटो का साइज़",
+  "भुगतान हुआ या अभी उधार?"
+ ],
+ "buyer": "177 MH (स्वरूप जी)",
+ "date": "2026-11-10",
+ "freight": 0,
+ "gst": 0,
+ "lines": [
+  {
+   "amt": 2880,
+   "nm": "ACHAR 5KG",
+   "qty": 12,
+   "rate": 240.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 768,
+   "nm": "VINEGAR",
+   "qty": 24,
+   "rate": 32.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 750,
+   "nm": "TOMATO SAUCE 1KG",
+   "qty": 12,
+   "rate": 62.5,
+   "u": "pcs"
+  },
+  {
+   "amt": 1320,
+   "nm": "ZUPPY MAGGI 1+1",
+   "qty": 1,
+   "rate": 1320.0,
+   "u": "lot"
+  },
+  {
+   "amt": 870,
+   "nm": "LAUNG CUT",
+   "qty": 60,
+   "rate": 14.5,
+   "u": "pcs"
+  },
+  {
+   "amt": 1040,
+   "bc": "8906029790064",
+   "mrp": 150,
+   "nm": "PRIYAGOLD WAFER 20G (डिब्बा 30 पीस)",
+   "pp": 30,
+   "qty": 8,
+   "rate": 130.0,
+   "u": "box"
+  },
+  {
+   "amt": 750,
+   "nm": "CHANA 5KG",
+   "qty": 1,
+   "rate": 750.0,
+   "u": "pkt"
+  },
+  {
+   "amt": 850,
+   "nm": "SIRKA 5KG",
+   "qty": 1,
+   "rate": 850.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 390,
+   "nm": "TOMATO SAUCE (छोटा)",
+   "qty": 6,
+   "rate": 65.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 700,
+   "nm": "GULAB JAMUN 400G",
+   "qty": 5,
+   "rate": 140.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 483,
+   "mrp": 30,
+   "nm": "SCHEZWAN SAUCE 100G POUCH",
+   "qty": 21,
+   "rate": 23.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 750,
+   "mrp": 45,
+   "nm": "WEIKFIELD CUSTARD VANILLA 100G",
+   "qty": 20,
+   "rate": 37.5,
+   "u": "pcs"
+  },
+  {
+   "amt": 690,
+   "nm": "GARAM MASALA HANGER",
+   "qty": 3,
+   "rate": 230.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 805,
+   "mrp": 95,
+   "nm": "MAYONNAISE 250G",
+   "qty": 10,
+   "rate": 80.5,
+   "u": "pcs"
+  }
+ ],
+ "no": "8996",
+ "note": "पुरानी चैट 10-11-2026 (स्वरूप जी, '177 MH कैंटीन सामान किट') से — बिल फोटो पढ़ा, अस्पष्ट नाम स्वरूप जी ने बताए; दोनों बिल (8996+8997) कुल ₹18,009",
+ "org": "mh177",
+ "pay": "उधार (बाकी — चैट में 'भुगतान बाकी')",
+ "src": "chat",
+ "sup": "MUSKAN MARKETING (मुस्कान मार्केटिंग, N-15 कृषि मंडी, बाड़मेर)",
+ "total": 13046
+}

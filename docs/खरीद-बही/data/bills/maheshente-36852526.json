@@ -1,0 +1,42 @@
+{
+ "added": 1796918787069,
+ "app": "new",
+ "ask": [],
+ "buyer": "177 MH",
+ "date": "2026-03-12",
+ "freight": 0,
+ "gst": 0,
+ "lines": [
+  {
+   "amt": 419.5,
+   "mrp": 52,
+   "nm": "SAHI PANEER MASALA 50G",
+   "qty": 10,
+   "rate": 41.95,
+   "u": "pcs"
+  },
+  {
+   "amt": 677.7,
+   "mrp": 84,
+   "nm": "BIRYANI PULAV MASALA 50G",
+   "qty": 10,
+   "rate": 67.77,
+   "u": "pcs"
+  },
+  {
+   "amt": 927.8,
+   "mrp": 115,
+   "nm": "WHITE PEPPER 50G",
+   "qty": 10,
+   "rate": 92.78,
+   "u": "pcs"
+  }
+ ],
+ "no": "3685/25-26",
+ "note": "पुरानी चैट (मार्च 2026) से — रेट = बिल रेट × 0.96 (4% छूट) × 1.05 (GST); पिछला वित्त वर्ष 2025-26",
+ "org": "mh177",
+ "pay": "",
+ "src": "chat",
+ "sup": "MAHESH ENTERPRISES (बाड़मेर)",
+ "total": 2025
+}

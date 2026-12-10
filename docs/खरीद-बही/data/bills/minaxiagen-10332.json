@@ -1,0 +1,357 @@
+{
+ "added": 1796918787069,
+ "app": "new",
+ "ask": [
+  "AMUL BINDAAZ WAFER CHOCO JAR — MRP बिल में ₹0, कितने पीस?"
+ ],
+ "buyer": "177 MH WET CANTEEN, JALIPA CANTT",
+ "date": "2026-03-18",
+ "freight": 0,
+ "gst": 0,
+ "lines": [
+  {
+   "amt": 1240,
+   "mrp": 300,
+   "nm": "STK MANGO DUETZ 60ML",
+   "pp": 20,
+   "qty": 5,
+   "rate": 248.0,
+   "u": "box"
+  },
+  {
+   "amt": 693,
+   "mrp": 280,
+   "nm": "STK RASPBERRY",
+   "pp": 20,
+   "qty": 3,
+   "rate": 231.0,
+   "u": "box"
+  },
+  {
+   "amt": 990,
+   "mrp": 400,
+   "nm": "STK CHOCOBAR 60ML",
+   "pp": 20,
+   "qty": 3,
+   "rate": 330.0,
+   "u": "box"
+  },
+  {
+   "amt": 894,
+   "mrp": 360,
+   "nm": "STK COFFEE BAR 60ML",
+   "pp": 20,
+   "qty": 3,
+   "rate": 298.0,
+   "u": "box"
+  },
+  {
+   "amt": 1239,
+   "mrp": 500,
+   "nm": "STK BADSHAHI 60ML",
+   "pp": 20,
+   "qty": 3,
+   "rate": 413.0,
+   "u": "box"
+  },
+  {
+   "amt": 2475,
+   "mrp": 600,
+   "nm": "STK PISTA MALAI",
+   "pp": 20,
+   "qty": 5,
+   "rate": 495.0,
+   "u": "box"
+  },
+  {
+   "amt": 2065,
+   "mrp": 500,
+   "nm": "STK KOOLFI RAJBHOG",
+   "pp": 20,
+   "qty": 5,
+   "rate": 413.0,
+   "u": "box"
+  },
+  {
+   "amt": 990,
+   "mrp": 400,
+   "nm": "AMUL STK KAJU KULFI 60ML",
+   "pp": 20,
+   "qty": 3,
+   "rate": 330.0,
+   "u": "box"
+  },
+  {
+   "amt": 2890,
+   "mrp": 700,
+   "nm": "TRICONE BUTTER SCOTCH 120ML",
+   "pp": 20,
+   "qty": 5,
+   "rate": 578.0,
+   "u": "box"
+  },
+  {
+   "amt": 2475,
+   "mrp": 600,
+   "nm": "TRICONE CHOCOLATE 120ML",
+   "pp": 20,
+   "qty": 5,
+   "rate": 495.0,
+   "u": "box"
+  },
+  {
+   "amt": 1734,
+   "mrp": 700,
+   "nm": "TRICONE COOKIES N CREAM 120ML",
+   "pp": 20,
+   "qty": 3,
+   "rate": 578.0,
+   "u": "box"
+  },
+  {
+   "amt": 594,
+   "mrp": 240,
+   "nm": "JUMBO CUP SHALIMAR 125ML",
+   "pp": 8,
+   "qty": 3,
+   "rate": 198.0,
+   "u": "box"
+  },
+  {
+   "amt": 594,
+   "mrp": 280,
+   "nm": "JUMBO CUP BUTTER SCOTCH BLISS 125ML",
+   "pp": 8,
+   "qty": 3,
+   "rate": 198.0,
+   "u": "box"
+  },
+  {
+   "amt": 594,
+   "mrp": 240,
+   "nm": "JUMBO CUP CHOCO BROWNIE 125ML",
+   "pp": 8,
+   "qty": 3,
+   "rate": 198.0,
+   "u": "box"
+  },
+  {
+   "amt": 891,
+   "mrp": 360,
+   "nm": "AMUL JUMBO FNF GOLD 125ML",
+   "pp": 8,
+   "qty": 3,
+   "rate": 297.0,
+   "u": "box"
+  },
+  {
+   "amt": 655,
+   "mrp": 160,
+   "nm": "CUP VANILLA 55ML",
+   "pp": 16,
+   "qty": 5,
+   "rate": 131.0,
+   "u": "box"
+  },
+  {
+   "amt": 1980,
+   "mrp": 160,
+   "nm": "FP AMERICAN NUTS 750ML",
+   "qty": 15,
+   "rate": 132.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 950,
+   "mrp": 230,
+   "nm": "COMBO VANILLA 750ML (1+1)",
+   "qty": 5,
+   "rate": 190.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 594,
+   "mrp": 240,
+   "nm": "COMBO CHOCOLATE 750ML (1+1)",
+   "qty": 3,
+   "rate": 198.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 816,
+   "mrp": 330,
+   "nm": "AMUL COMBO SHAHI MK",
+   "qty": 3,
+   "rate": 272.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 1320,
+   "mrp": 160,
+   "nm": "AMUL FP SHAHI ANJIR 750ML",
+   "qty": 10,
+   "rate": 132.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 669,
+   "mrp": 270,
+   "nm": "COMBO CHOCO CHIPS 750ML (1+1)",
+   "qty": 3,
+   "rate": 223.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 942,
+   "mrp": 380,
+   "nm": "COMBO RAJ BHOG 750ML (1+1)",
+   "qty": 3,
+   "rate": 314.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 693,
+   "mrp": 280,
+   "nm": "JUMBO CUP AMERICAN NUTS 125ML",
+   "pp": 8,
+   "qty": 3,
+   "rate": 231.0,
+   "u": "box"
+  },
+  {
+   "amt": 1100,
+   "mrp": 120,
+   "nm": "AMUL DICED CHEESE BLEND 200G",
+   "qty": 10,
+   "rate": 110.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 1600,
+   "mrp": 900,
+   "nm": "AMUL DARK CHOCOLATE 35G",
+   "pp": 20,
+   "qty": 2,
+   "rate": 800.0,
+   "u": "box"
+  },
+  {
+   "amt": 1908,
+   "nm": "AMUL BINDAAZ WAFER CHOCO JAR",
+   "qty": 1,
+   "rate": 1908.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 580,
+   "mrp": 150,
+   "nm": "AMUL PANEER SAMOSA 300G",
+   "qty": 5,
+   "rate": 116.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 350,
+   "mrp": 85,
+   "nm": "AMUL FRENCH FRIES 425G",
+   "qty": 5,
+   "rate": 70.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 1902,
+   "mrp": 340,
+   "nm": "AMUL COW GHEE 500ML JAR",
+   "qty": 6,
+   "rate": 317.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 3780,
+   "mrp": 675,
+   "nm": "AMUL COW GHEE 1L JAR",
+   "qty": 6,
+   "rate": 630.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 990,
+   "mrp": 240,
+   "nm": "COMBO BUTTER SCOTCH 750ML (1+1)",
+   "qty": 5,
+   "rate": 198.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 966,
+   "mrp": 195,
+   "nm": "TUB BUTTER SCOTCH BLISS 1L",
+   "qty": 6,
+   "rate": 161.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 894,
+   "mrp": 180,
+   "nm": "TUB VANILLA MAGIC 1L",
+   "qty": 6,
+   "rate": 149.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 522,
+   "mrp": 210,
+   "nm": "TUB CHOCOLATE BROWNIE 1L",
+   "qty": 3,
+   "rate": 174.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 570,
+   "mrp": 230,
+   "nm": "TUB FRUIT NUT FANTASY 1L",
+   "qty": 3,
+   "rate": 190.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 669,
+   "mrp": 270,
+   "nm": "AMUL TUB SHAHI KULFI 1L",
+   "qty": 3,
+   "rate": 223.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 606,
+   "mrp": 245,
+   "nm": "TUB TENDER COCONUT 1L",
+   "qty": 3,
+   "rate": 202.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 669,
+   "mrp": 270,
+   "nm": "TUB MOROCCAN DRY FRUIT 1L",
+   "qty": 3,
+   "rate": 223.0,
+   "u": "pcs"
+  },
+  {
+   "amt": 669,
+   "mrp": 270,
+   "nm": "TUB RAJ BHOG 1L",
+   "qty": 3,
+   "rate": 223.0,
+   "u": "pcs"
+  }
+ ],
+ "no": "10332",
+ "note": "पुरानी चैट 22-03-2026 ('इन्वेंटरी और प्राइसिंग कैलकुलेशन') से; रकम GST सहित; बॉक्स की MRP = पीस MRP × पीस; पिछला वित्त वर्ष",
+ "org": "mh177",
+ "pay": "",
+ "src": "chat",
+ "sup": "MINAXI AGENCY (AMUL)",
+ "total": 46752
+}

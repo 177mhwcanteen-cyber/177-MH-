@@ -1,0 +1,58 @@
+{
+ "added": 1796918787069,
+ "app": "new",
+ "ask": [],
+ "buyer": "177 MH",
+ "date": "2026-03-16",
+ "freight": 0,
+ "gst": 0,
+ "lines": [
+  {
+   "amt": 742.29,
+   "mrp": 46,
+   "nm": "CHOLE MASALA 50G",
+   "qty": 20,
+   "rate": 37.1145,
+   "u": "pcs"
+  },
+  {
+   "amt": 1210.2,
+   "mrp": 50,
+   "nm": "DRY MANGO POWDER 50G",
+   "qty": 30,
+   "rate": 40.34,
+   "u": "pcs"
+  },
+  {
+   "amt": 1089.24,
+   "mrp": 45,
+   "nm": "CHAT MASALA 50G",
+   "qty": 30,
+   "rate": 36.308,
+   "u": "pcs"
+  },
+  {
+   "amt": 355.02,
+   "mrp": 44,
+   "nm": "RAJMA MASALA 50G",
+   "qty": 10,
+   "rate": 35.502,
+   "u": "pcs"
+  },
+  {
+   "amt": 247.06,
+   "mrp": 300,
+   "nm": "PASTA MASALA HANGER",
+   "qty": 1,
+   "rate": 247.06,
+   "u": "pcs"
+  }
+ ],
+ "no": "3718/25-26",
+ "note": "पुरानी चैट (मार्च 2026) से — रेट = बिल रेट × 0.96 (4% छूट) × 1.05 (GST); पिछला वित्त वर्ष 2025-26; हैंगर पर छूट 2%",
+ "org": "mh177",
+ "pay": "",
+ "src": "chat",
+ "sup": "MAHESH ENTERPRISES (बाड़मेर)",
+ "total": 3644
+}
