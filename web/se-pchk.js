@@ -82,6 +82,7 @@ function editHTML(x){const it=x.it,cost=x.cost,f=SPC.f;
       <label class="qf"><span>📍 रैक</span><input id="rnRk" list="spcRkL" autocomplete="off" value="${E(x.rk)}" placeholder="11-3" aria-label="रैक का खाना"></label>
       ${own()?`<label class="qf"><span>खरीद ₹</span><input id="rnCost" inputmode="decimal" autocomplete="off" value="${cost>0?cost:""}" placeholder="खरीद" aria-label="खरीद भाव"></label>`:""}</div>
     <p class="spc-pv" id="rnPv">${SPC.preview(it,it.mrp,it.sale,cost)}</p>
+    ${own()?`<p class="spc-kh" id="rnKh">${SPC.kh?SPC.khHTML(it):"📒 खरीद-रजिस्टर देखा जा रहा है…"}</p>`:""}
     <div class="spc-xb"><label class="spc-ph" role="button" tabindex="0">📸 ${hasPh(it)?"फोटो बदलें":"फोटो लें"}<input type="file" accept="image/*" capture="environment" data-spcph="${E(it.id)}" hidden></label>
       <button type="button" class="big spc-sv" data-spcsave="${E(it.id)}">✓ सेव करें</button></div>
     ${it.rateByName&&it.ratePrev!=null?`<small class="spc-by">✏️ ${E(it.rateByName)} ने ${RS(it.ratePrev)} → ${RS(x.sale)}${it.rateTs?" · "+(typeof fdate==="function"?fdate(tdy(new Date(it.rateTs))):"")+" "+(typeof ftime==="function"?ftime(it.rateTs):""):""}</small>`:""}</div>`}
@@ -177,6 +178,15 @@ SPC.preview=function(it,mrp,sale,cost){mrp=n(mrp);sale=n(sale);cost=own()?n(cost
   if(mrp>0&&sale>0){if(sale>mrp+0.009)P.push(`<b class="r">⛔ MRP से ${RS(sale-mrp)} ज़्यादा</b>`);else{const d=Math.round((mrp-sale)/mrp*100);P.push(`<b class="${d>=SPC.max()?"r":d>=10?"o":"g"}">→ ${d}% छूट</b>`)}}
   if(cost>0&&sale>0)P.push(sale<cost-0.009?`खरीद ${RS(cost)} → <b class="r">📉 घाटा</b>`:`खरीद ${RS(cost)} → <b class="g">${Math.round((sale-cost)/cost*100)}% मुनाफ़ा</b>`);
   return P.join(" · ")};
+/* 📒 10-12-2026: GitHub खरीद-रजिस्टर (scripts/bahi.py → data/kharid/bhav.json) — हर जुड़े सामान का आख़िरी खरीद भाव; सिर्फ़ मालिक को */
+SPC.kh=null;SPC._khP=null;
+SPC.khLoad=function(){if(SPC.kh)return Promise.resolve(SPC.kh);if(SPC._khP)return SPC._khP;
+  const u=(window.SPK&&SPK.url?SPK.url("data/kharid/bhav.json"):"data/kharid/bhav.json")+"?h="+Math.floor(Date.now()/36e5);
+  SPC._khP=fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{const o=((window.SE_CONFIG||{}).org)||"mh177";SPC.kh=j&&j._org===o&&j.items?j:{items:{}};return SPC.kh}).catch(()=>{SPC._khP=null;return {items:{}}});return SPC._khP};
+SPC.khOf=it=>it&&SPC.kh&&SPC.kh.items?SPC.kh.items[it.id]||null:null;
+SPC.khHTML=function(it){const k=SPC.khOf(it);if(!k)return `<span class="spc-khn">📒 खरीद-रजिस्टर में इसका बिल नहीं जुड़ा</span>`;
+  const dd=String(k.d||"").split("-").reverse().join("-");
+  return `📒 आख़िरी खरीद <b>${RS(k.c)}</b> · ${E(k.s||"")} · ${E(dd)}${k.p?` <small>(पहले ${RS(k.p)} ${k.c>k.p?"▲":"▼"})</small>`:""} <button type="button" class="spc-khb" data-khfill="${k.c}">खरीद में भरें</button>`};
 SPC.editPop=function(it){if(!it)return;if(it.sx){if(window.SSX&&SSX.ratePop)SSX.ratePop(it);return}if(it.virtual)return;
   const sh=document.getElementById("sheet");if(!sh)return;const u=(typeof UNITS!=="undefined"&&UNITS[it.unit])||it.unit||"";const rk=rkCode(it),cost=costOf(it);
   const hd=document.querySelector("header"),top=hd?Math.max(8,Math.round(hd.getBoundingClientRect().bottom)+6):60;const mine=own()?[]:myChg();
@@ -189,13 +199,16 @@ SPC.editPop=function(it){if(!it)return;if(it.sx){if(window.SSX&&SSX.ratePop)SSX.
       ${own()?`<label class="qf"><span>खरीद ₹</span><input id="rnCost" inputmode="decimal" autocomplete="off" value="${cost>0?cost:""}" placeholder="खरीद" aria-label="खरीद भाव"></label>`:""}
     </div><datalist id="spcRkL">${SPC.cells().map(c=>`<option value="${c}">`).join("")}</datalist>
     <p class="spc-pv" id="rnPv">${SPC.preview(it,it.mrp,it.sale,cost)}</p>
+    ${own()?`<p class="spc-kh" id="rnKh">${SPC.kh?SPC.khHTML(it):"📒 खरीद-रजिस्टर देखा जा रहा है…"}</p>`:""}
     <button class="big" data-rnsave>✓ बदलें</button>
     ${own()?"":`<p class="note" style="margin:0;text-align:center">आपके नाम से विक्रम जी की रिपोर्ट में जाएगा</p>`}
     ${mine.length?`<details class="spc-my"><summary>📜 आपके आज के बदलाव (${mine.length})</summary>${mine.slice(0,10).map(x=>`<div>${E(x.name)} · ${FLD[x.f]||x.f} ${x.f==="rack"?E(x.o||"—"):RS(x.o)} → <b>${x.f==="rack"?E(x.v):RS(x.v)}</b> <small>${typeof ftime==="function"?ftime(x.ts):""}</small></div>`).join("")}</details>`:""}</div>`;
   const $i=id=>document.getElementById(id);
   sh.oninput=()=>{const pv=$i("rnPv");if(pv)pv.innerHTML=SPC.preview(it,$i("rnMrp").value||it.mrp,$i("rnIn").value||it.sale,$i("rnCost")?$i("rnCost").value:cost)};
   sh.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();SPC.saveEdit(it)}};
-  sh.onclick=e=>{if(e.target.matches("[data-close]")){if(typeof closeSheet==="function")closeSheet();return}if(e.target.closest("[data-rnsave]"))SPC.saveEdit(it)};
+  sh.onclick=e=>{if(e.target.matches("[data-close]")){if(typeof closeSheet==="function")closeSheet();return}if(e.target.closest("[data-rnsave]"))SPC.saveEdit(it);
+    const kf=e.target.closest("[data-khfill]");if(kf&&$i("rnCost")){$i("rnCost").value=kf.dataset.khfill;sh.oninput()}};
+  if(own()&&!SPC.kh)SPC.khLoad().then(()=>{const k=$i("rnKh");if(k)k.innerHTML=SPC.khHTML(it)});
   setTimeout(()=>{const f=$i("rnIn");if(f)f.focus()},50)};
 let SURE2="";
 SPC.saveEdit=async function(it,opt){opt=opt||{};const $i=id=>document.getElementById(id);if(!$i("rnIn"))return;
@@ -245,6 +258,7 @@ const css=document.createElement("style");css.textContent=`
 .spc-ep .spc-eg .qf{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:6px 8px;border:1.5px solid var(--line,#ddd);border-radius:12px;background:var(--surface,#fff);min-width:0}
 .spc-ep .spc-eg .qf span{font-size:12px;font-weight:800;color:var(--muted)}.spc-ep .spc-eg input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:800 19px inherit;padding:2px 0}
 .spc-ep .spc-eg .qf:focus-within{border-color:var(--haldi,#f59e0b)}
+.spc-kh{margin:0 0 8px;padding:7px 9px;border-radius:10px;background:var(--surface2,#f3f4ff);font-size:13px;line-height:1.5;color:var(--ink)}.spc-kh small,.spc-khn{color:var(--muted)}.spc-khb{margin-left:6px;min-height:38px;padding:0 10px;border-radius:9px;border:1.5px solid var(--accent,#4338ca);background:transparent;color:var(--accent,#4338ca);font-weight:800;font-size:12.5px}
 .spc-pv{margin:2px 0 6px;font-size:13px;line-height:1.4;color:var(--muted)}.spc-pv b.r{color:#dc2626}.spc-pv b.o{color:#c2410c}.spc-pv b.g{color:#15803d}
 .spc-my{font-size:12.5px;margin-top:4px}.spc-my summary{cursor:pointer;font-weight:700;color:#7c3aed}.spc-my div{padding:3px 0;border-top:1px solid var(--line,#eee)}.spc-my small{color:var(--muted)}
 .spc-ok{background:#16a34a;color:#fff;font-weight:800;border-radius:12px;padding:8px 12px;margin:0 0 8px;text-align:center;animation:spcB .5s}

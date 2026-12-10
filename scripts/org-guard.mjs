@@ -27,6 +27,9 @@ export function orgGuard(R) {
     const j = JSON.parse(fs.readFileSync(path.join(D, f), "utf8"));
     if ((j.org || "mh177") !== org) bad.push(`data/items/${f} का org ${j.org || "(नहीं)"} ≠ ${org}`);
   }
+  // 📒 10-12-2026: खरीद-रजिस्टर का ऐप-हिस्सा (scripts/bahi.py) — दूसरी संस्था का हो तो build रुके
+  const KJ = path.join(W, "data", "kharid", "bhav.json");
+  if (fs.existsSync(KJ)) { const j = JSON.parse(fs.readFileSync(KJ, "utf8")); if (j._org !== org) bad.push(`data/kharid/bhav.json का _org ${j._org || "(नहीं)"} ≠ ${org}`); }
   // 🗂️ 07-12-2026 (विक्रम जी की पक्की मंज़ूरी): 177 की "पहचान-सूची" सिर्फ़ भैरव में, सिर्फ़ इन खेतों के साथ —
   // स्टॉक/सप्लायर/रैक/उधार/बिल/तम्बाकू-कोड (secret, rack, qty…) आया तो build रुकेगा · खरीद भाव pc ठीक (09-12-2026, विक्रम जी: एक संस्था, एक भाव)
   const PD = path.join(W, "data", "pehchan");
