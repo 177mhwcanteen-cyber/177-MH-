@@ -2246,7 +2246,7 @@ function myToday(){const me=biller();const bl=liveBills().filter(b=>b.byName===m
 async function beat(){
   if(S.demo||!S.db||!biller()||document.hidden)return;
   const t=myToday();
-  try{await S.db.collection("presence").doc(hkey(biller())).set({name:biller(),ts:Date.now(),owner:!!S.isOwner,cart:cartTotal(),tabs:S.bt.length,n:t.n,amt:t.amt,pending:outbox().length,dv:1})}catch(e){}
+  try{await S.db.collection("presence").doc(hkey(biller())).set({name:biller(),ts:Date.now(),owner:!!S.isOwner,cart:cartTotal(),tabs:S.bt.length,n:t.n,amt:t.amt,pending:outbox().length,obErr:S.obErr||"",dv:1})}catch(e){}
 }
 function agoTxt(ts){const m=Math.round((Date.now()-ts)/60000);return m<1?"अभी":m<60?m+" मिनट पहले":Math.round(m/60)+" घंटे पहले"}
 function liveHTML(){
@@ -2254,7 +2254,7 @@ function liveHTML(){
     const ps=[...(S.presence||[])].filter(p=>!p.owner).sort((a,b)=>b.ts-a.ts);
     const by={};liveBills().forEach(b=>{const o=by[b.byName]||(by[b.byName]={n:0,amt:0});o.n++;o.amt+=b.total||0});
     const recent=[...S.dayBills].sort((a,b)=>b.ts-a.ts).slice(0,3);
-    return `<div class="live"><h3 style="margin:0">🔴 लाइव — कौन क्या कर रहा है</h3>${ps.length?ps.map(p=>{const on=Date.now()-p.ts<180000,t=by[p.name]||{n:0,amt:0};return `<div class="livep"><span class="dot ${on?"on":""}"></span><div class="mid"><b>${esc(p.name)}</b><span>${on?"ऑनलाइन":"आखिरी बार "+agoTxt(p.ts)}${p.cart>0?" · अभी बिल में "+rs(p.cart):""}${p.pending?" · 📴 "+p.pending+" बिल भेजने बाकी":""}</span></div><div class="rt">${rs(t.amt)}<small>आज ${t.n} बिल</small></div></div>`}).join(""):'<p class="note" style="margin:0">अभी कोई साथी ऐप पर नहीं आया। साथी के ऐप खोलते ही यहाँ दिखेगा।</p>'}
+    return `<div class="live"><h3 style="margin:0">🔴 लाइव — कौन क्या कर रहा है</h3>${ps.length?ps.map(p=>{const on=Date.now()-p.ts<180000,t=by[p.name]||{n:0,amt:0};return `<div class="livep"><span class="dot ${on?"on":""}"></span><div class="mid"><b>${esc(p.name)}</b><span>${on?"ऑनलाइन":"आखिरी बार "+agoTxt(p.ts)}${p.cart>0?" · अभी बिल में "+rs(p.cart):""}${p.pending?" · 📴 "+p.pending+" बिल भेजने बाकी"+(p.obErr?" ("+esc(p.obErr)+")":""):""}</span></div><div class="rt">${rs(t.amt)}<small>आज ${t.n} बिल</small></div></div>`}).join(""):'<p class="note" style="margin:0">अभी कोई साथी ऐप पर नहीं आया। साथी के ऐप खोलते ही यहाँ दिखेगा।</p>'}
     ${recent.length?`<p class="note" style="margin:0">ताज़ा: ${recent.map(b=>`${esc(b.byName)} · ${ftime(b.ts)} · ${rs(b.total)}`).join("  |  ")}</p>`:""}</div>`}
   if(!S.isOwner&&biller()){const t=myToday();return `<div class="mine"><span>👤 ${esc(biller())} — आज आपके बिल</span><span>${t.n}</span></div>`}
   return "";
@@ -2293,13 +2293,13 @@ async function commitBill(item){
   if(!f.b){await withTimeout(S.db.collection("days/"+date+"/bills").doc(bill.no).set({...bill,pending:false}),9000);f.b=1;sv()}
   if(!f.l&&bill.pay.udhar>0){await withTimeout(S.db.collection("ledger").doc(bill.no).set({ts:bill.ts,date,partyId:bill.partyId,partyName:bill.partyName,type:"udhar",amt:bill.pay.udhar,billNo:bill.no,by:bill.by,byName:bill.byName}),9000)}if(!f.l){f.l=1;sv()}
   if(!f.c){const lastCart=bill.lines.filter(l=>!l.free).map(l=>({id:l.id,qty:l.qty})),lastItems=bill.lines.map(l=>l.name).slice(0,5).join(", ");
-    try{if((bill.custPhone||"").length===10){const ref=S.db.collection("customers").doc(bill.custPhone);const g=await ref.get();const o=g.exists?g.data():{};await ref.set({...(bill.loc?{lastLoc:bill.loc}:{}),name:bill.custName||o.name||"",phone:bill.custPhone,visits:(o.visits||0)+1,spent:r2((o.spent||0)+bill.total),firstTs:o.firstTs||bill.ts,lastTs:bill.ts,lastItems,lastCart},{merge:true})/* merge: पॉइंट वगैरह पुराने खेत कभी न मिटें */}
-      else if(bill.mode==="udhar"&&bill.partyId)await S.db.collection("parties").doc(bill.partyId).update({lastCart,lastTs:bill.ts})}catch(e){}f.c=1;sv()}
+    try{if((bill.custPhone||"").length===10){const ref=S.db.collection("customers").doc(bill.custPhone);/* 10-12: बिना समय-सीमा यह लटक जाता तो बिल पक्का होकर भी कतार में "बाकी" दिखता */const g=await withTimeout(ref.get(),8000);const o=g.exists?g.data():{};await withTimeout(ref.set({...(bill.loc?{lastLoc:bill.loc}:{}),name:bill.custName||o.name||"",phone:bill.custPhone,visits:(o.visits||0)+1,spent:r2((o.spent||0)+bill.total),firstTs:o.firstTs||bill.ts,lastTs:bill.ts,lastItems,lastCart},{merge:true}),8000)/* merge: पॉइंट वगैरह पुराने खेत कभी न मिटें */}
+      else if(bill.mode==="udhar"&&bill.partyId)await withTimeout(S.db.collection("parties").doc(bill.partyId).update({lastCart,lastTs:bill.ts}),8000)}catch(e){}f.c=1;sv()}
   if(!f.s){if(!item.localStock)await adjStock(trackedPairs(bill.lines,-1),"बिल "+bill.no);else{for(const [id,d] of trackedPairs(bill.lines,-1)){try{await S.db.collection("pstock").doc(id).set({qty:SE.inc(r2(d)),ts:Date.now(),byName:bill.byName,last:"बिल "+bill.no},{merge:true})}catch(e){}}}f.s=1;sv()}
 }
 /* ⚡ 05-12: धीमे नेट पर बिल पीछे भेजो — पहले कतार में (ऐप बंद हो तो flushOutbox पूरा करे), भेज दिया तो कतार से हटाओ */
 function bgCommit(item,run){
-  S._inflight=S._inflight||{};const no=item.bill.no;S._inflight[no]=1;item._ob=1;
+  S._inflight=S._inflight||{};const no=item.bill.no;S._inflight[no]=Date.now();item._ob=1;
   try{const o=outbox();if(!o.find(x=>x.bill.no===no)){o.push({...item,done:{...item.done}});saveOutbox(o)}}catch(e){}netbar();
   run.then(()=>{saveOutbox(outbox().filter(x=>x.bill.no!==no))},()=>{const cur=outbox(),i=cur.findIndex(x=>x.bill.no===no);if(i>-1){cur[i].done={...item.done};saveOutbox(cur)}})
     .finally(()=>{delete S._inflight[no];netbar()});
@@ -2309,21 +2309,50 @@ async function flushOutbox(){
   if(flushing||S.demo||!S.db)return;let o=outbox();if(!o.length){netbar();return}
   if(navigator.onLine===false){netbar();return}
   flushing=true;netbar("sync");let sent=0;
-  for(const item of [...o]){if(S._inflight&&S._inflight[item.bill.no])continue;/* ⚡ पीछे पहले से भेजा जा रहा — दोबारा नहीं (स्टॉक दोहरा न कटे) */try{await commitBill(item);o=outbox().filter(x=>x.bill.no!==item.bill.no);saveOutbox(o);sent++}catch(e){const cur=outbox();const i=cur.findIndex(x=>x.bill.no===item.bill.no);if(i>-1){cur[i].done=item.done;saveOutbox(cur)}break}}
+  /* 🚨 10-12 (विक्रम जी: साथी के फोन पर "199 बिल भेजने बाकी"): पहले एक भी बिल अटका तो break — पीछे के सारे बिल हमेशा रुके रहते
+     और गलती कहीं दिखती नहीं थी। अब: पक्की गलती (अनुमति/गलत डेटा) वाला बिल अलग, बाकी आगे भेजो; कारण पट्टी पर + Sentry में;
+     3 बार अटका बिल मालिक के फोन से चढ़ता है (OBR)। सिर्फ़ नेट/कोटा वाली गलती पर रुको। ब्योरा docs/बिल-कतार-अटकी-प्रॉम्प्ट-10-12.txt */
+  for(const item of [...o]){if(S._inflight&&S._inflight[item.bill.no]&&Date.now()-S._inflight[item.bill.no]<60000)continue;/* ⚡ पीछे पहले से भेजा जा रहा — दोबारा नहीं (स्टॉक दोहरा न कटे) */
+    try{await commitBill(item);o=outbox().filter(x=>x.bill.no!==item.bill.no);saveOutbox(o);sent++;S.obErr=""}
+    catch(e){const code=String(e&&(e.code||e.name)||"unknown"),msg=String(e&&(e.message||e.msg)||e||"").slice(0,140),hard=OBR.hard(code);S.obErr=code;
+      const cur=outbox();const i=cur.findIndex(x=>x.bill.no===item.bill.no);
+      if(i>-1){const pe=cur[i].err||{};cur[i].done=item.done;cur[i].err={c:code,m:msg,ts:Date.now(),n:(pe.c===code?(+pe.n||0):0)+1};saveOutbox(cur);
+        if(!pe.rep||pe.c!==code){cur[i].err.rep=1;saveOutbox(cur);try{window.SEW&&SEW.report("बिल कतार में अटका: "+code+" — "+msg,{bill:item.bill.no,n:cur.length,hard})}catch(x){}}}
+      if(!hard)break}}
   flushing=false;netbar();if(sent){toast("✅ "+sent+" बिल सर्वर पर भेज दिए");beat()}
+  try{await OBR.rescue()}catch(e){}
 }
+/* 🛟 OBR = अटके बिल का बचाव: साथी के फोन की कतार में जो बिल पक्की गलती से 3 बार अटके, वे days/_obx/meta/<id> में (साथी लिख सकते हैं)
+   → मालिक का फोन (सब अनुमति) उन्हें commitBill से असली जगह चढ़ाता है और डिब्बा मिटाता है। स्टॉक एक ही बार (commitBill का stk/done) */
+var OBR={
+  hard:c=>/permission|invalid|not-found|failed-precondition|already-exists|out-of-range|unimplemented|data-loss/i.test(String(c||"")),
+  key:no=>String(S.uid||"x").slice(0,12)+"_"+String(no).replace(/[^\w-]/g,"_"),
+  async rescue(){if(S.demo||!S.db||S.isOwner||navigator.onLine===false)return 0;const o=outbox(),L=o.filter(x=>x.err&&OBR.hard(x.err.c)&&(+x.err.n||0)>=3&&!(S._inflight||{})[x.bill.no]);if(!L.length)return 0;let n=0;
+    for(const it of L){try{const clean=JSON.parse(JSON.stringify({bill:it.bill,done:it.done||{},localStock:!!it.localStock}));
+        await withTimeout(S.db.collection("days/_obx/meta").doc(OBR.key(it.bill.no)).set({item:clean,by:S.uid||"",byName:biller(),ts:Date.now(),err:it.err}),9000);
+        saveOutbox(outbox().filter(x=>x.bill.no!==it.bill.no));n++}catch(e){break}}
+    if(n){netbar();toast("🛟 "+n+" अटके बिल विक्रम जी के फोन से चढ़ेंगे — बिक्री सुरक्षित")}return n},
+  async owner(){if(S.demo||!S.db||!S.isOwner||OBR._run)return 0;OBR._run=1;let n=0,bad=0;
+    try{const s=await S.db.collection("days/_obx/meta").get();
+      for(const d of s.docs){const x=d.data()||{},it=x.item;if(!it||!it.bill||!it.bill.no){continue}
+        try{await commitBill({bill:it.bill,done:it.done||{},localStock:true});await d.ref.delete();n++}catch(e){bad++;try{window.SEW&&SEW.report("मालिक-बचाव भी अटका: "+String(e&&(e.code||e.message)||e),{bill:it.bill.no})}catch(x){}}}}
+    catch(e){}finally{OBR._run=0}
+    if(n)toast("🛟 "+n+" अटके बिल (साथी के फोन से) चढ़ा दिए"+(bad?" · "+bad+" अब भी अटके":""));return n}
+};
+window.OBR=OBR;
 function netbar(mode){
   const el=$("#netbar");if(!el)return;const n=outbox().length,off=navigator.onLine===false;
   if(mode==="sync"&&n){el.className="netbar sync";el.textContent="🔄 "+n+" बिल भेज रहे हैं…";el.hidden=false;return}
   {const fl=Object.keys(S._inflight||{}).length;if(n&&!off&&fl>=n){el.className="netbar sync";el.textContent="☁️ बिल भेजा जा रहा…";el.hidden=false;return}}
   if(off){el.className="netbar off";el.textContent="📴 इंटरनेट नहीं है — बिलिंग चालू है"+(n?" · "+n+" बिल फोन में सेव":"");el.hidden=false;return}
-  if(n){el.className="netbar off";el.textContent="⏳ "+n+" बिल भेजने बाकी — इंटरनेट मिलते ही अपने-आप जाएँगे";el.hidden=false;return}
+  if(n){const E=S.obErr||(outbox().find(x=>x.err)||{err:{}}).err.c||"";el.className="netbar off";el.textContent="⏳ "+n+" बिल भेजने बाकी"+(E?" — रुकावट: "+(OBR.hard(E)?"अनुमति/डेटा ("+E+") · 3 कोशिश के बाद विक्रम जी के फोन से चढ़ेंगे":E==="resource-exhausted"?"Firebase की आज की सीमा भर गई":"नेट धीमा ("+E+")"):" — इंटरनेट मिलते ही अपने-आप जाएँगे");el.hidden=false;return}
   el.hidden=true;
 }
 window.addEventListener("online",()=>{netbar();flushOutbox()});
 window.addEventListener("offline",()=>netbar());
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){beat();flushOutbox()}});
 setInterval(()=>{flushOutbox();beat()},45000);
+setInterval(()=>{try{OBR.owner()}catch(e){}},5*60000);setTimeout(()=>{try{OBR.owner()}catch(e){}},20000);
 
 /* ---------- WhatsApp phone capture ---------- */
 async function saveCustPhone(b,ph){
