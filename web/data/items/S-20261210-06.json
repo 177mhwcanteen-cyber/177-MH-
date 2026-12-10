@@ -1,0 +1,43 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261210-06",
+ "date": "2026-12-10",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 10-12 15:23 — डिस्पोज़ल चम्मच/काँटा 100 पीस पैकेट ₹60 (बिना कंपनी बारकोड → अपना बारकोड)",
+ "items": [
+  {
+   "id": "g-sparkel-spoon-100pc",
+   "name": "SPARKEL DISPOSABLE SPOON 100 PCS",
+   "short": "SPARKEL SPOON 100PC",
+   "hi": "स्पार्कल चम्मच (100 पीस)",
+   "brand": "SPARKEL",
+   "size": "100 PCS",
+   "alias": "spoon chammach disposable plastic",
+   "cat": "kirana",
+   "sub": "disposal",
+   "unit": "pc",
+   "barcode": "2000000404202",
+   "mrp": 60,
+   "sale": 60,
+   "ph": "31c08154"
+  },
+  {
+   "id": "g-metro-gold-fork-100pc",
+   "name": "METRO GOLD DISPOSABLE FORK 100 PCS",
+   "short": "METRO GOLD FORK 100PC",
+   "hi": "मेट्रो गोल्ड काँटा (100 पीस)",
+   "brand": "METRO",
+   "size": "100 PCS",
+   "alias": "fork kanta spoon disposable plastic",
+   "cat": "kirana",
+   "sub": "disposal",
+   "unit": "pc",
+   "barcode": "2000000404301",
+   "mrp": 60,
+   "sale": 60,
+   "ph": "dab7d987"
+  }
+ ]
+}
