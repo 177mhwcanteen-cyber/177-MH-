@@ -1,0 +1,29 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261210-05",
+ "date": "2026-12-10",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 10-12 — शुभ घास झाड़ू ₹120 ×10 (बिना कंपनी बारकोड → अपना बारकोड)",
+ "items": [
+  {
+   "id": "g-subh-grass-broom",
+   "name": "SUBH GRASS BROOM",
+   "short": "SUBH GRASS BROOM",
+   "hi": "शुभ फूल झाड़ू",
+   "brand": "SUBH",
+   "alias": "jhadu broom grass phool jhaadu",
+   "cat": "daily",
+   "sub": "clean",
+   "unit": "pc",
+   "barcode": "2000000404103",
+   "mrp": 120,
+   "sale": 120,
+   "ph": "08d4e727",
+   "open": {
+    "qty": 10
+   }
+  }
+ ]
+}
