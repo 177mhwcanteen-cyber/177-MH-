@@ -24,3 +24,6 @@
 हल: settings/main.lblCfg {se_lgap,se_linv,se_lsx,se_lsy,se_lden} — मालिक के फोन से (SF.lblPush: बदलते ही; पहली बार खुलते ही अगर lblCfg नहीं)।
 छपाई SE.lcfg(k) से पढ़ती है: lblCfg हो तो वही, नहीं तो इस फोन वाली। साथी के फोन पर ये खाने बंद (SF.lblRO) + "🔒 मालिक से" लिखा।
 प्रिंटर का पता (se_lbl) और लेबल साइज़ हर फोन का अपना ही। जाँच tests/label.py (6)।
+
+== 🧻 11-12-2026: 2UP रोल (एक पंक्ति में दो 50×25) ==
+सेटिंग 🧻 रोल 1 लाइन / 2 लाइन (se_lcols, se_lcg बीच का mm, lblCfg से सब फोन) · SE.tsplMany जोड़ी बनाता है · पूरा ब्योरा docs/लेबल-2UP-रोल-प्रॉम्प्ट-11-12.txt · जाँच tests/lbl2up.py

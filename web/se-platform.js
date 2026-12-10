@@ -501,16 +501,34 @@ function toB64(parts){let n=0;parts.forEach(p=>n+=p.length);const all=new Uint8A
 /* 🏷️ 20-11-2026 (विक्रम जी: "साथी छापे तो लेबल काला आता है, मैं छापूँ तो सही"): लेबल की बारीक सेटिंग (गैप, उल्टा रंग, खिसकाना, गहराई)
    पहले हर फोन में अलग थी → साथी के फोन में "उल्टा" चालू रह गया था। अब मालिक की सेटिंग settings/main.lblCfg से सब फोन पर एक जैसी
    (प्रिंटर एक ही है); lblCfg न हो तभी इस फोन वाली। */
-SE.LBLK=["se_lgap","se_linv","se_lsx","se_lsy","se_lden"];
+SE.LBLK=["se_lgap","se_linv","se_lsx","se_lsy","se_lden","se_lcols","se_lcg"];
 SE.lcfg=function(k){try{const c=typeof S!=="undefined"&&S.settings&&S.settings.lblCfg;if(c&&c[k]!=null&&c[k]!=="")return String(c[k])}catch(e){}return ls.get(k)};
 function lblShift(cv){const sx=parseFloat(SE.lcfg("se_lsx"))||0,sy=parseFloat(SE.lcfg("se_lsy"))||0;if(!sx&&!sy)return cv;
   const c=document.createElement("canvas");c.width=cv.width;c.height=cv.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingEnabled=false;x.drawImage(cv,Math.round(sx*8),Math.round(sy*8));return c}
 SE.TSPL_BAND=16;
 /* पिछला काम BITMAP के बीच टूटा हो तो उसे सफ़ेद (1 = सफ़ेद) से पूरा करो; कुछ अधूरा न हो तो यह एक बेकार लाइन है, प्रिंटर छोड़ देता है */
 SE.tsplGuard=function(wb){const n=Math.max(64,(wb||50)*SE.TSPL_BAND),u=new Uint8Array(n+2);u.fill(0xFF);u[n]=13;u[n+1]=10;return u};
-SE.tsplCalib=function(wmm,hmm,gap){const g=gap!=null?gap:(SE.lcfg("se_lgap")||"2");
+/* 🧻 11-12-2026 2UP रोल (एक पंक्ति में दो लेबल) — docs/लेबल-2UP-रोल-प्रॉम्प्ट-11-12.txt */
+SE.MAXW=104;
+SE.lcols=function(wmm){const c=SE.lcfg("se_lcols")==="2"?2:1;if(c===2&&wmm&&(2*wmm+SE.lcg())>SE.MAXW)return 1;return c};
+SE.lcg=function(){const v=parseFloat(SE.lcfg("se_lcg"));return isFinite(v)&&v>=0&&v<=10?v:2};
+SE.rowW=wmm=>SE.lcols(wmm)===2?2*wmm+SE.lcg():wmm;
+SE.tsplMany=function(list,opt){opt=opt||{};const wmm=opt.wmm||50,hmm=opt.hmm||25;list=(list||[]).filter(j=>j&&j.cv&&j.n>0);
+  if(SE.lcols(wmm)!==2)return toB64(list.map(j=>Uint8Array.from(atob(SE.tspl1(j.cv,{wmm,hmm,copies:j.n})),c=>c.charCodeAt(0))));
+  const seq=[];list.forEach(j=>{for(let i=0;i<j.n;i++)seq.push(j.cv)});
+  const rows=[];for(let i=0;i<seq.length;i+=2){const a=seq[i],b=seq[i+1]||null,L=rows[rows.length-1];if(L&&L.a===a&&L.b===b)L.k++;else rows.push({a,b,k:1})}
+  const lw=wmm*8,gx=Math.round((wmm+SE.lcg())*8),RW=Math.round(SE.rowW(wmm)*8),H=hmm*8,out=[];
+  for(const r of rows){const c=document.createElement("canvas");c.width=RW;c.height=H;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,RW,H);x.imageSmoothingEnabled=false;
+    x.drawImage(r.a,0,0,lw,H);if(r.b)x.drawImage(r.b,gx,0,lw,H);
+    out.push(Uint8Array.from(atob(SE.tspl1(c,{wmm:SE.rowW(wmm),hmm,copies:r.k})),ch=>ch.charCodeAt(0)))}
+  SE._last2up={rows:rows.length,prints:rows.map(r=>r.k),labels:seq.length,w:SE.rowW(wmm)};return toB64(out)};
+SE.tsplCalib=function(wmm,hmm,gap){wmm=SE.rowW(wmm);const g=gap!=null?gap:(SE.lcfg("se_lgap")||"2");
   return toB64([SE.tsplGuard(50),new TextEncoder().encode(`SIZE ${wmm} mm,${hmm} mm\r\nGAP ${g} mm,0 mm\r\nGAPDETECT\r\nHOME\r\n`)])};
-SE.tspl=function(cv,opt){
+/* लेबल-काम (gap न दिया) + 2UP चालू = SE.tsplMany से जोड़ी में; बिल/टोकन (gap:0) हमेशा सीधा */
+SE.tspl=function(cv,opt){opt=opt||{};const wmm=opt.wmm||Math.round(cv.width/8);
+  if(opt.gap==null&&SE.lcols(wmm)===2&&Math.abs(cv.width-wmm*8)<=8)return SE.tsplMany([{cv,n:opt.copies||1}],{wmm,hmm:opt.hmm||Math.ceil(cv.height/8)});
+  return SE.tspl1(cv,opt)};
+SE.tspl1=function(cv,opt){
   opt=opt||{};cv=lblShift(cv);const W=cv.width,H=cv.height,wb=Math.ceil(W/8);const d=cv.getContext("2d").getImageData(0,0,W,H).data;
   const inv=SE.lcfg("se_linv")==="1";const bmp=new Uint8Array(wb*H);
   for(let y=0;y<H;y++)for(let xb=0;xb<wb;xb++){let v=0;for(let b=0;b<8;b++){const px=xb*8+b;let black=false;if(px<W){const i=(y*W+px)*4;black=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)<150}

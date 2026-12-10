@@ -958,14 +958,14 @@ SF.labelCanvas=function(sp,sizeKey){
   return c;
 };
 /* 🧪 जाँच लेबल: किनारे पर फ्रेम + बीच में क्रॉस + हर किनारे पर निशान — देखकर पता चले किस तरफ़ कटा */
-SF.calibCanvas=function(sizeKey){const [wmm,hmm]=SIZES[sizeKey||L.size]||SIZES["50x25"];const W=wmm*8,H=hmm*8;const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+SF.calibCanvas=function(sizeKey,side){const [wmm,hmm]=SIZES[sizeKey||L.size]||SIZES["50x25"];const W=wmm*8,H=hmm*8;const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#000";x.strokeStyle="#000";
   x.lineWidth=2;x.strokeRect(8,8,W-16,H-16);/* 1 mm अंदर फ्रेम */
   x.lineWidth=4;x.strokeRect(24,24,W-48,H-48);/* 3 mm अंदर मोटा फ्रेम = सुरक्षित जगह */
   x.fillRect(W/2-1,H/2-30,2,60);x.fillRect(W/2-30,H/2-1,60,2);
   for(let m=0;m<=wmm;m+=5){x.fillRect(m*8,0,2,m%10?10:18)}for(let m=0;m<=hmm;m+=5){x.fillRect(0,m*8,m%10?10:18,2)}
   x.font='700 22px "Baloo 2","Noto Sans Devanagari",sans-serif';x.textBaseline="middle";x.textAlign="center";
-  x.font='700 18px sans-serif';x.fillText("ऊपर ↑",W/2,40);x.fillText("← बायाँ",70,H/2);x.fillText("दायाँ →",W-70,H/2);x.fillText("नीचे ↓",W/2,H-40);return c};
+  x.font='700 18px sans-serif';if(side&&SE.lcols(wmm)===2){x.font='800 20px sans-serif';x.fillText(side+" लेबल",W/2,H/2+28);x.font='700 18px sans-serif'}x.fillText("ऊपर ↑",W/2,40);x.fillText("← बायाँ",70,H/2);x.fillText("दायाँ →",W-70,H/2);x.fillText("नीचे ↓",W/2,H-40);return c};
 /* TSPL लेबल प्रिंटर के लिए बाइट */
 function tspl(cv,sizeKey,copies){const [w,h]=SIZES[sizeKey]||SIZES["50x25"];return SE.tspl(cv,{wmm:w,hmm:h,copies})}
 SF.labelPrinter={get addr(){return LS.get("se_lbl")},get name(){return LS.get("se_lbl_n")},get type(){return LS.get("se_lbl_t")||"tspl"}};
@@ -1076,26 +1076,29 @@ SF.labelSettingsHTML=function(noDesign){
   <p class="note" style="margin:0">${SE.isNative?(pr.addr?`चुना हुआ: <b>${esc(pr.name)}</b> · ${pr.type==="escpos"?"रसीद वाला (ESC/POS)":"लेबल वाला (TSPL)"}`:"पहले फोन की Bluetooth सेटिंग में लेबल प्रिंटर pair करें।"):"फोन के ऐप में लेबल प्रिंटर यहीं चुना जाता है। लैपटॉप/कंप्यूटर पर नीचे वाले 💻 कार्ड से जोड़ें।"}</p>
   ${SE.isNative?`<div class="row2" style="margin:0"><button class="big ghost" data-lprn="tspl">लेबल प्रिंटर (TSC/Xprinter)</button><button class="big ghost" data-lprn="escpos">रसीद प्रिंटर पर लेबल</button></div><div class="lprnList" id="lprnList"></div>
   ${SF.lblRO()?`<p class="note" style="margin:0 0 6px">🔒 ये बारीक सेटिंग (गैप, उल्टा रंग, खिसकाना, गहराई) मालिक के फोन से सब फोन पर एक जैसी आती हैं — बदलनी हों तो विक्रम जी से कहें।</p>`:(typeof S!=="undefined"&&S.isOwner?`<p class="note" style="margin:0 0 6px">👑 यहाँ जो रखेंगे, वही सब साथियों के फोन पर लगेगा।</p>`:"")}
+  <div class="lr2" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px"><b>🧻 रोल</b><span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="chip${SE.lcfg("se_lcols")==="2"?"":" on"}" data-lcols="1" ${SF.lblRO()} aria-pressed="${SE.lcfg("se_lcols")!=="2"}">1 लाइन (एक लेबल)</button><button type="button" class="chip${SE.lcfg("se_lcols")==="2"?" on":""}" data-lcols="2" ${SF.lblRO()} aria-pressed="${SE.lcfg("se_lcols")==="2"}">2 लाइन (2UP)</button></span></div>
+  ${SE.lcfg("se_lcols")==="2"?`<div class="row2" style="margin:0 0 6px"><label class="fld">दोनों लेबल के बीच (mm)<input class="inp" id="lCg" ${SF.lblRO()} inputmode="decimal" value="${esc(String(SE.lcg()))}"></label><p class="note" style="margin:0;align-self:end">पंक्ति = ${SE.rowW(50)} mm · बाएँ-दाएँ जोड़ी में छपेंगे</p></div>`:""}
   <div class="row2" style="margin:0"><label class="fld">लेबल के बीच गैप (mm)<input class="inp" id="lGap" ${SF.lblRO()} inputmode="decimal" value="${esc(SE.lcfg("se_lgap")||"2")}"></label>
   <label class="note lsw" style="align-self:end"><input type="checkbox" id="lInv" ${SF.lblRO()} ${SE.lcfg("se_linv")==="1"?"checked":""}> लेबल उल्टा (काला-सफ़ेद) छपे तो</label></div>
   <div class="row2" style="margin:6px 0 0"><label class="fld">↔ खिसकाएँ (mm) <small>+ दाएँ</small><input class="inp" id="lSx" ${SF.lblRO()} inputmode="decimal" value="${esc(SE.lcfg("se_lsx")||"0")}"></label><label class="fld">↕ खिसकाएँ (mm) <small>+ नीचे</small><input class="inp" id="lSy" ${SF.lblRO()} inputmode="decimal" value="${esc(SE.lcfg("se_lsy")||"0")}"></label></div>
   <div class="row2" style="margin:6px 0 0"><label class="fld">गहराई (कालापन 1-15)<input class="inp" id="lDen" ${SF.lblRO()} inputmode="numeric" value="${esc(SE.lcfg("se_lden")||"10")}"></label><span></span></div>
   <div class="row2" style="margin:6px 0 0"><button class="big ghost" data-lcal="gap">📏 लेबल नापें (प्रिंटर खुद)</button><button class="big ghost" data-lcal="test">🧪 जाँच लेबल छापें</button></div>
-  <p class="note" style="margin:4px 0 0">① पहले "📏 लेबल नापें" — प्रिंटर 2-3 खाली लेबल निकालकर गैप सीखेगा ② फिर "🧪 जाँच लेबल" — मोटा फ्रेम पूरा दिखे तो ठीक; बाएँ कटे तो ↔ में +1, दाएँ कटे तो −1; ऊपर कटे तो ↕ में +1, नीचे कटे तो −1।</p>`:""}</div>`+(window.SL&&!noDesign?SL.settingsHTML():"");
+  <p class="note" style="margin:4px 0 0">${SE.lcfg("se_lcols")==="2"?"🧻 2UP: रोल डालकर दोनों गाइड किनारों से सटाएँ, प्रिंटर का FEED दबाकर 1 बीप पर छोड़ें — फिर ":""}① पहले "📏 लेबल नापें" — प्रिंटर 2-3 खाली लेबल निकालकर गैप सीखेगा ② फिर "🧪 जाँच लेबल" — मोटा फ्रेम पूरा दिखे तो ठीक; बाएँ कटे तो ↔ में +1, दाएँ कटे तो −1; ऊपर कटे तो ↕ में +1, नीचे कटे तो −1।</p>`:""}</div>`+(window.SL&&!noDesign?SL.settingsHTML():"");
 };
 SF.bindLabelSettings=function(){
   document.addEventListener("click",async e=>{
     const lc=e.target.closest("[data-lcal]");if(lc){const pr=SF.labelPrinter;if(!pr.addr){toast("पहले ऊपर से लेबल प्रिंटर चुनें");return}
       const [w,h]=SIZES[L.size]||SIZES["50x25"];lc.disabled=true;try{
-        const data=lc.dataset.lcal==="gap"?SE.tsplCalib(w,h):tspl(SF.calibCanvas(L.size),L.size,1);
+        const data=lc.dataset.lcal==="gap"?SE.tsplCalib(w,h):SE.tsplMany([{cv:SF.calibCanvas(L.size,"बायाँ"),n:1},{cv:SF.calibCanvas(L.size,"दायाँ"),n:SE.lcols(w)===2?1:0}],{wmm:w,hmm:h});
         await SENative.BtPrinter.print({address:pr.addr,data});toast(lc.dataset.lcal==="gap"?"📏 प्रिंटर लेबल नाप रहा है — 2-3 खाली लेबल निकलेंगे":"🧪 जाँच लेबल छपा — फ्रेम देखें")}
       catch(err){toast("प्रिंटर से जुड़ नहीं पाया: "+((err&&err.message)||err))}finally{lc.disabled=false}return}
     const b=e.target.closest("[data-lprn]");if(b){try{const list=await SE.printer.list();(b.closest(".card2").querySelector(".lprnList")||{}).innerHTML=list.map(d=>`<button class="big ghost" data-lprnset="${esc(d.address)}" data-n="${esc(d.name||d.address)}" data-t="${b.dataset.lprn}">🏷️ ${esc(d.name||d.address)}</button>`).join("")||'<p class="note">कोई pair किया प्रिंटर नहीं मिला।</p>'}catch(err){toast(err.msg||err.message||"Bluetooth की अनुमति दें")}return}
+    const lcb=e.target.closest("[data-lcols]");if(lcb&&!lcb.disabled){LS.set("se_lcols",lcb.dataset.lcols);SF.lblPush("se_lcols");(typeof prnRefresh==="function"?prnRefresh():renderSettings());toast(lcb.dataset.lcols==="2"?"🧻 2 लाइन (2UP) — अब 📏 लेबल नापें, फिर 🧪 जाँच":"🧻 1 लाइन — 📏 लेबल नापें एक बार");return}
     const s=e.target.closest("[data-lprnset]");if(s){LS.set("se_lbl",s.dataset.lprnset);LS.set("se_lbl_n",s.dataset.n);LS.set("se_lbl_t",s.dataset.t);(typeof prnRefresh==="function"?prnRefresh():renderSettings());toast("लेबल प्रिंटर चुना: "+s.dataset.n)}});
-  document.addEventListener("change",e=>{if(e.target.id==="lSx")LS.set("se_lsx",String(Math.max(-8,Math.min(8,parseFloat(e.target.value)||0))));if(e.target.id==="lSy")LS.set("se_lsy",String(Math.max(-8,Math.min(8,parseFloat(e.target.value)||0))));if(e.target.id==="lDen")LS.set("se_lden",String(Math.max(1,Math.min(15,parseInt(e.target.value)||10))));if(e.target.id==="lGap")LS.set("se_lgap",e.target.value.trim()||"2");if(e.target.id==="lInv")LS.set("se_linv",e.target.checked?"1":"0");{const K={lSx:"se_lsx",lSy:"se_lsy",lDen:"se_lden",lGap:"se_lgap",lInv:"se_linv"}[e.target.id];if(K)SF.lblPush(K)}});
+  document.addEventListener("change",e=>{if(e.target.id==="lSx")LS.set("se_lsx",String(Math.max(-8,Math.min(8,parseFloat(e.target.value)||0))));if(e.target.id==="lSy")LS.set("se_lsy",String(Math.max(-8,Math.min(8,parseFloat(e.target.value)||0))));if(e.target.id==="lDen")LS.set("se_lden",String(Math.max(1,Math.min(15,parseInt(e.target.value)||10))));if(e.target.id==="lGap")LS.set("se_lgap",e.target.value.trim()||"2");if(e.target.id==="lInv")LS.set("se_linv",e.target.checked?"1":"0");if(e.target.id==="lCg")LS.set("se_lcg",String(Math.max(0,Math.min(10,parseFloat(e.target.value)||0))));{const K={lSx:"se_lsx",lSy:"se_lsy",lDen:"se_lden",lGap:"se_lgap",lInv:"se_linv",lCg:"se_lcg"}[e.target.id];if(K)SF.lblPush(K)}});
 /* मालिक की लेबल सेटिंग → settings/main.lblCfg (सब साथियों के फोन पर वही) */
 SF.lblRO=()=>{try{return typeof S!=="undefined"&&!S.isOwner&&!S.demo&&!!(S.settings||{}).lblCfg?"disabled":""}catch(e){return ""}};
-SF.lblPush=function(ck){try{if(typeof S==="undefined"||!S.isOwner||S.demo||!S.db)return;const has=!!(S.settings||{}).lblCfg;if(!ck&&has)return;const o={},D={se_lgap:"2",se_linv:"0",se_lsx:"0",se_lsy:"0",se_lden:"10"};
+SF.lblPush=function(ck){try{if(typeof S==="undefined"||!S.isOwner||S.demo||!S.db)return;const has=!!(S.settings||{}).lblCfg;if(!ck&&has)return;const o={},D={se_lgap:"2",se_linv:"0",se_lsx:"0",se_lsy:"0",se_lden:"10",se_lcols:"1",se_lcg:"2"};
   for(const k of SE.LBLK){const v=k===ck?LS.get(k):(has?SE.lcfg(k):LS.get(k));o[k]=v==null||v===""?D[k]:String(v)}
   S.settings=S.settings||{};S.settings.lblCfg=o;S.db.doc("settings/main").set({lblCfg:o},{merge:true}).catch(()=>{})}catch(e){}};
 };

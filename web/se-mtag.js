@@ -115,7 +115,8 @@ const _smtRun=async function(rows){rows=(rows||Q()).map(r=>({...r,it:typeof item
       if(how==="a4")await SE.printA4("मिठाई टैग · "+total,`<style>.lg{display:flex;flex-wrap:wrap;gap:2mm}.lg img{width:${w}mm;height:${h}mm;border:0.2mm dashed #bbb;image-rendering:pixelated}</style><div class="lg">${imgs.map(u=>`<img src="${u}">`).join("")}</div>`);
       else await SE.printA4("मिठाई टैग",`<style>@page{size:${w}mm ${h}mm;margin:0}body{margin:0}h1,.sub{display:none}img{width:${w}mm;height:${h}mm;display:block;page-break-after:always;image-rendering:pixelated}</style>${imgs.map(u=>`<img src="${u}">`).join("")}`)}
     else{const pr=SF.labelPrinter;if(!pr.addr)throw {msg:"इस फोन में लेबल प्रिंटर नहीं चुना — 👤 (नाम) → 🖨️ प्रिंटर"};let all="";
-      for(const j of jobs){if(pr.type==="escpos"){const one=atob(SE.escpos(j.cv));for(let i=0;i<j.r.n;i++)all+=one}else all+=atob(SE.tspl(j.cv,{wmm:w,hmm:h,copies:j.r.n}))}
+      if(pr.type!=="escpos")all=atob(SE.tsplMany(jobs.map(j=>({cv:j.cv,n:j.r.n})),{wmm:w,hmm:h}));/* 🧻 2UP में बाएँ-दाएँ जोड़ी */
+      else for(const j of jobs){const one=atob(SE.escpos(j.cv));for(let i=0;i<j.r.n;i++)all+=one}
       await SE.rawPrint(pr.addr,btoa(all),"label")}
     toast("🍬 "+total+" मिठाई टैग छप रहे हैं");
     try{if(!S.demo&&S.db)S.db.collection("labelLog").doc("m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).set({batch:"mtag",items:rows.map(r=>({id:r.id,name:r.it.name,n:r.n})),copies:total,style:cfg.style,size:sk,date:typeof today==="function"?today():"",ts:Date.now(),by:S.uid||"",byName:typeof biller==="function"?biller():""}).catch(()=>{})}catch(e){}

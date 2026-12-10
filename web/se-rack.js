@@ -124,7 +124,7 @@ SRK.moveHTML=function(A){A=A||SRK.audit();return `<style>table{border-collapse:c
 SRK.codesOf=r=>{const d=RK[+r];if(!d)return [];return Array.from({length:d.n},(_,i)=>r+"-"+(i+1))};
 SRK.stickers=async function(codes){codes=(codes||[]).map(SRK.norm).filter(Boolean);if(!codes.length)return 0;if(codes.length>300){toast("एक बार में 300 तक");return 0}
   const pr=window.SF&&SF.labelPrinter||{},nat=SE.canDirect("label")&&pr.addr;
-  try{if(nat){let all="";for(const c of codes){const cv=SRK.stickerCanvas(c);all+=pr.type==="escpos"?atob(SE.escpos(cv)):atob(SE.tspl(cv,{wmm:50,hmm:25,copies:1}))}
+  try{if(nat){let all="";if(pr.type==="escpos")for(const c of codes)all+=atob(SE.escpos(SRK.stickerCanvas(c)));else all=atob(SE.tsplMany(codes.map(c=>({cv:SRK.stickerCanvas(c),n:1})),{wmm:50,hmm:25}));
       await SE.rawPrint(pr.addr,btoa(all),"label")}
     else await SE.printA4("खानों के स्टिकर · "+codes.length,`<style>.kg{display:flex;flex-wrap:wrap;gap:2mm}.kg img{width:50mm;height:25mm;border:0.2mm dashed #bbb}</style><div class="kg">${codes.map(c=>`<img src="${SRK.stickerCanvas(c).toDataURL("image/png")}">`).join("")}</div>`)}
   catch(e){toast(e.msg||"प्रिंट नहीं हुआ");return 0}
