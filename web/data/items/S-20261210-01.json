@@ -1,0 +1,97 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261210-01",
+ "date": "2026-12-10",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 10-12 10:11–10:29 — मीनाक्षी 8614 के बचे सामान (खरीद भाव बिल से)",
+ "items": [
+  {
+   "id": "b8901262030465",
+   "name": "AMUL PURE GHEE 500ML JAR",
+   "short": "AMUL GHEE 500ML JAR",
+   "hi": "अमूल शुद्ध घी 500 मि.ली. जार",
+   "brand": "AMUL",
+   "size": "500ML",
+   "alias": "ghee desi ghi jar",
+   "cat": "kirana",
+   "sub": "dairy",
+   "unit": "pc",
+   "barcode": "8901262030465",
+   "mrp": 350,
+   "sale": 350,
+   "cost": 340,
+   "ph": "ce8ee1a2",
+   "open": {
+    "qty": 10
+   }
+  },
+  {
+   "id": "b8901262178761",
+   "name": "AMUL CHEESE POPPONS 260G",
+   "short": "AMUL CHEESE POPPONS",
+   "hi": "अमूल चीज़ पॉपॉन्स",
+   "brand": "AMUL",
+   "size": "260G+CHUTNEY",
+   "alias": "happy treats cheese poppons frozen snack",
+   "cat": "kirana",
+   "sub": "ice",
+   "unit": "pc",
+   "barcode": "8901262178761",
+   "mrp": 170,
+   "sale": 170,
+   "cost": 140,
+   "ph": "cdf356bf",
+   "open": {
+    "qty": 10
+   }
+  },
+  {
+   "id": "b8901262178747",
+   "name": "AMUL MASALA PANEER NUGGETS 260G",
+   "short": "AMUL PANEER NUGGETS",
+   "hi": "अमूल मसाला पनीर नगेट्स",
+   "brand": "AMUL",
+   "size": "260G+CHUTNEY 40G",
+   "alias": "happy treats paneer nuggets frozen snack",
+   "cat": "kirana",
+   "sub": "ice",
+   "unit": "pc",
+   "barcode": "8901262178747",
+   "mrp": 160,
+   "sale": 160,
+   "cost": 135,
+   "ph": "e275fc59",
+   "open": {
+    "qty": 10
+   }
+  },
+  {
+   "id": "b8901262178808",
+   "name": "AMUL FRENCH FRIES 425G",
+   "short": "AMUL FRENCH FRIES 425G",
+   "hi": "अमूल फ्रेंच फ्राइज़ 425 ग्राम",
+   "brand": "AMUL",
+   "size": "425G",
+   "alias": "french fries frozen aloo",
+   "cat": "kirana",
+   "sub": "ice",
+   "unit": "pc",
+   "barcode": "8901262178808",
+   "mrp": 90,
+   "sale": 90,
+   "cost": 75,
+   "ph": "04c60ed8",
+   "open": {
+    "qty": 10
+   }
+  },
+  {
+   "id": "b8901262302609",
+   "name": "AMUL CAKE MAGIC BLACK FOREST ICE CREAM CAKE 500 ML",
+   "short": "AMUL CAKE MAGIC BLACK FO",
+   "cost": 260
+  }
+ ]
+}

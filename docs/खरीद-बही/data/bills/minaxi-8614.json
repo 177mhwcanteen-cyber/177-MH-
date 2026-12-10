@@ -83,7 +83,7 @@
    "amt": 3400,
    "pp": 1,
    "uc": 340.0,
-   "ask": "नया (ऐप में 500ml कार्टन है, जार नहीं) — MRP? बारकोड?"
+   "iid": "b8901262030465"
   },
   {
    "n": "Amul Processed Cheese Slice 200gm*60",
@@ -182,7 +182,7 @@
    "amt": 1400,
    "pp": 1,
    "uc": 140.0,
-   "ask": "नया — MRP? बारकोड?"
+   "iid": "b8901262178761"
   },
   {
    "n": "Amul Masala Paneer Nuggets 24*300 gm",
@@ -193,7 +193,7 @@
    "amt": 1350,
    "pp": 1,
    "uc": 135.0,
-   "ask": "नया — MRP? बारकोड?"
+   "iid": "b8901262178747"
   },
   {
    "n": "Amul Happy Treats French Fries 26*425",
@@ -204,7 +204,7 @@
    "amt": 750,
    "pp": 1,
    "uc": 75.0,
-   "ask": "नया — MRP? बारकोड?"
+   "iid": "b8901262178808"
   },
   {
    "n": "Amul Cake Magic American Nut 500ml",
