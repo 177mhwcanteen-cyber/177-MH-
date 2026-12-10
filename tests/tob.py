@@ -20,14 +20,16 @@ ITEMS={
  "t-vimal-pk":{"id":"t-vimal-pk","name":"VIMAL PAN MASALA पैकेट (22 पाउच)","sub":"tob","secret":"S-21","cat":"kirana","unit":"pc","mrp":176,"sale":176,"perPack":22,"packOf":"t-vimal","track":False},
  "t-gfpm":{"id":"t-gfpm","name":"GOLD FLAKE PREMIUM (1 पीस)","sub":"tob","secret":"S-03","cat":"kirana","unit":"pc","mrp":12.5,"sale":12.5,"perPack":10,"track":True},
  "g-kesar":{"id":"g-kesar","name":"KESAR 1G","cat":"kirana","unit":"pc","mrp":350,"sale":350,"tz":1},
- "g-maggi":{"id":"g-maggi","name":"MAGGI 70G","cat":"kirana","unit":"pc","mrp":14,"sale":14}}
+ "g-maggi":{"id":"g-maggi","name":"MAGGI 70G","cat":"kirana","unit":"pc","mrp":14,"sale":14},
+ "g-vscrub":{"id":"g-vscrub","name":"VIMAL BRITE SCRUBBER","cat":"daily","unit":"pc","mrp":10,"sale":10},
+ "t-rajni":{"id":"t-rajni","name":"RAJNIGANDHA PAN MASALA (1 पाउच)","sub":"tob","secret":"S-30","cat":"kirana","unit":"pc","mrp":20,"sale":20}}
 YEV={"ev":{
  "cY1":{"k":"count","loc":"dr","slot":"night","ts":night,"by":"s1","bn":"मनजीत भाई","c":{"t-vimal":50,"t-gfpm":10},"pk":{}},
  "cY2":{"k":"count","loc":"gd","slot":"night","ts":gdY,"by":"s1","bn":"मनजीत भाई","c":{"t-vimal":66,"t-gfpm":100,"g-kesar":10},"pk":{}}}}
 BILLS={"L1":{"no":"L1","date":T,"ts":now-3600e3,"by":"s2","byName":"रोहित","lines":[{"id":"t-vimal-pk","qty":1,"amt":176},{"id":"t-vimal","qty":3,"amt":24}],"total":200,"pay":{"cash":200}},
  "L2":{"no":"L2","date":T,"ts":now-1800e3,"by":"s2","byName":"रोहित","lines":[{"id":"xyz","name":"XYZ: VIMAL","note":"VIMAL","qty":8,"rate":1,"amt":8}],"total":8,"pay":{"cash":8}},
  "L3":{"no":"L3","date":T,"ts":now-1700e3,"by":"s2","byName":"रोहित","cancelled":True,"lines":[{"id":"t-gfpm","qty":5,"amt":62.5}],"total":62.5}}
-MOCKD={"items":ITEMS,f"days/{Y}/meta":{"tobx":YEV},f"days/{T}/bills":BILLS,"settings":{"main":{"tz":{"ph":False,"hrs":4}}}}
+MOCKD={"items":ITEMS,"pstock":{"t-vimal":{"qty":40}},f"days/{Y}/meta":{"tobx":YEV},f"days/{T}/bills":BILLS,"settings":{"main":{"tz":{"ph":False,"hrs":4}}}}
 async def main():
     users={"sabziexpress3600@gmail.com":{"uid":"own","pw":"secret123"}}
     async with async_playwright() as p:
@@ -108,6 +110,11 @@ async def main():
                 if vw==360:await pg.screenshot(path=os.path.join(SHOTS,f"tob-rep-{tab}.png"))
         await pg.emulate_media(color_scheme="dark");await pg.click('[data-tzrt="line"]');await pg.wait_for_timeout(120);await pg.screenshot(path=os.path.join(SHOTS,"tob-rep-dark.png"));await pg.emulate_media(color_scheme="light")
         await pg.click("[data-tzwa]");wa=await pg.evaluate("STZ._copied");assert "5 कम" in wa or "कम)" in wa, wa;print(wa)
+        await pg.click('[data-tzrt="item"]');await pg.wait_for_timeout(150);it=await pg.inner_text("#tzRepBody")
+        assert "तिजोरी" in it and "ऐप का स्टॉक" in it and "SCRUBBER" not in it and "RAJNI" not in it.upper(), it[:500]
+        assert await pg.locator("#tzRepBody .tz-it2 svg.tz-gr").count()>=1, "गिनतियों का ग्राफ़"
+        pw=await pg.evaluate("document.querySelector('#tzRepBody .tz-it2 .tz-ph').getBoundingClientRect().width");assert pw>=100, pw
+        await pg.screenshot(path=os.path.join(SHOTS,"tob-items.png"))
         await pg.click('[data-tzrt="ppl"]');pp=await pg.inner_text("#tzRepBody");assert "मनजीत" in pp and "रोहित" in pp, pp
         # सेटिंग: कीमती जोड़ें
         await pg.click('[data-tzrt="set"]');await pg.fill("#tzSQ","magg");await pg.wait_for_timeout(100)

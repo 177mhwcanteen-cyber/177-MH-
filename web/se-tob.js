@@ -32,8 +32,10 @@ STZ.cfg=()=>{const c=((typeof S!=="undefined"&&S.settings)||{}).tz||{};return {h
 /* 10-12-2026 विक्रम जी: तिजोरी में खुला नहीं रखते — पैकेट वाले सामान की गिनती/इन/आया सिर्फ़ पैकेट में (मालिक ⚙️ से खुला वापस चालू कर सकते हैं) */
 STZ.pkOnly=it=>STZ.per(it)>1&&it.unit!=="kg"&&!STZ.cfg().loose;
 const tobOf=it=>{try{return typeof isTob==="function"&&isTob(it)}catch(e){return false}};
-/* सूची: हर तम्बाकू वाला मुख्य (पीस) सामान + मालिक के चुने कीमती (items.tz=1); पैकेट वाले (packOf) नहीं — उनकी गिनती पीस में */
-STZ.items=function(loc){const L=((typeof S!=="undefined"&&S.items)||[]).filter(i=>i&&i.active!==false&&!i.virtual&&!i.packOf&&i.id!=="xyz"&&(+i.tz===1||(tobOf(i)&&+i.tz!==-1)));
+/* सूची (10-12-2026 रात, विक्रम जी): सिर्फ़ उनके दिए सामान (STZ.DEF) + मालिक के ⚙️ से जोड़े (items.tz=1); tz=-1 = हटे।
+   ⛔ नाम-मिलान (isTob/TOBRX) से अपने-आप कभी नहीं — "vimal" से विमल स्क्रब/मोमबत्ती आ गए थे। पैकेट वाले (packOf) नहीं — गिनती पीस में */
+STZ.DEF=["t-nevla","t-tansen","t-vimal","t-clcn","t-cldb","t-gfss","t-gfpm","t-502"];
+STZ.items=function(loc){const L=((typeof S!=="undefined"&&S.items)||[]).filter(i=>i&&i.active!==false&&!i.virtual&&!i.packOf&&i.id!=="xyz"&&(+i.tz===1||(STZ.DEF.includes(i.id)&&+i.tz!==-1)));
   const lc=i=>i.tzLoc||(tobOf(i)?"both":"gd");
   return L.filter(i=>!loc||lc(i)==="both"||lc(i)===loc).sort((a,b)=>(tobOf(a)?0:1)-(tobOf(b)?0:1)||nm(a).localeCompare(nm(b)))};
 STZ.locOf=i=>i.tzLoc||(tobOf(i)?"both":"gd");
@@ -164,7 +166,8 @@ STZ.redraw=function(noCalc){try{const c=document.getElementById("tzCard");if(c){
 
 /* ───────── शीट: गिनती (अंधी) ───────── */
 const CS={loc:"dr",slot:"am",v:{},ph:null,phUrl:"",done:null};
-const photo=it=>{let s="";try{s=window.SE&&SE.photoSrc?SE.photoSrc(it):""}catch(e){}
+/* 10-12: खेप वाली साफ़ फोटो (p/<id>.jpg) पहले — पुरानी Firestore फोटो (photos संग्रह) बाद में */
+const photo=it=>{let s="";try{if(window.SE&&SE.photoSrc){if(it&&it.ph&&it.photo!=="none")s=SE.photoSrc({ph:it.ph,phid:it.phid||it.id,phdir:it.phdir,id:"_tz_"+it.id});if(!s)s=SE.photoSrc(it)}}catch(e){}
   return s?`<img src="${H(s)}" alt="" loading="lazy" onerror="this.remove()">`:`<i aria-hidden="true">${tobOf(it)?(/cigar|सिगरेट|flake|classic|connect|burst/i.test(it.name+(it.alias||""))?"🚬":"🌿"):"💎"}</i>`};
 const rowHTML=(it,v,mode)=>{const p=STZ.per(it),kg=it.unit==="kg",u=pu(it),f=v&&(v.p!==""||v.l!=="")&&v!=null;
   const box=(k,lbl,val)=>`<label class="tz-in"><small>${lbl}</small><span><button type="button" data-tzst="${H(it.id)}|${k}|-1" aria-label="${H(nm(it))} ${lbl} एक कम">−</button><input inputmode="${kg?"decimal":"numeric"}" data-tzv="${H(it.id)}|${k}" value="${H(val==null?"":val)}" placeholder="${mode==="count"?"?":"0"}" aria-label="${H(nm(it))} ${lbl}"><button type="button" data-tzst="${H(it.id)}|${k}|1" aria-label="${H(nm(it))} ${lbl} एक और">+</button></span></label>`;
@@ -245,15 +248,24 @@ function lineSVG(C){if(!C.length)return "";const W=Math.max(320,C.length*86+30);
       <text x="${x}" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tz-ink)">${H(dd(c.ts))} ${H(tm(c.ts).replace(/^\S+ /,""))}</text>
       <text x="${x}" y="88" text-anchor="middle" font-size="10" fill="var(--tz-mut)">${H(String(c.bn||"").slice(0,10))}</text>
       ${c.short>0?`<text x="${x}" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="var(--tz-bad)">−${H(RS(c.short))}</text>`:""}`}).join("")}</svg></div>`}
+/* 📦 सामान-कार्ड (10-12 रात): बड़ी फोटो + 🔐 तिजोरी · 🏪 ऐप का स्टॉक · फ़र्क + गिनतियों का बार-ग्राफ़ */
+const appQ=id=>{try{const v=S.pstock&&S.pstock[id];return v&&v.qty!=null?N(v.qty):null}catch(e){return null}};
+function barsSVG(r,C){const P=C.map(c=>{const rr=c.rows.find(z=>z.id===r.id);return rr?{q:N(rr.got),t:c.ts,bad:rr.diff!=null&&rr.diff<-0.001}:null}).filter(Boolean).slice(-8);
+  if(!P.length)return `<div class="tz-gr0">📊 गिनती होते ही यहाँ ग्राफ़ बनेगा</div>`;
+  const mx=Math.max(...P.map(p=>p.q),1),W=P.length*38+8,Hh=74;
+  return `<svg class="tz-gr" viewBox="0 0 ${W} ${Hh+28}" width="100%" height="${Hh+28}" preserveAspectRatio="xMinYMid meet" role="img" aria-label="${H(r.name)} की गिनतियाँ">${P.map((p,i)=>{const h=Math.max(3,Math.round(p.q/mx*Hh)),x0=6+i*38;
+    return `<rect x="${x0}" y="${Hh-h+12}" width="28" height="${h}" rx="5" fill="${p.bad?"var(--tz-bad)":"var(--tz-ac)"}" opacity="${i===P.length-1?1:.55}"/><text x="${x0+14}" y="${Hh-h+8}" text-anchor="middle" font-size="10" font-weight="800" fill="var(--tz-ink)">${H(STZ.per(r.it)>1&&p.q>=STZ.per(r.it)?R3(p.q/STZ.per(r.it))+"प":String(R3(p.q)))}</text><text x="${x0+14}" y="${Hh+24}" text-anchor="middle" font-size="9" fill="var(--tz-mut)">${H(dd(p.t).replace(/\s.*$/,""))}</text>`}).join("")}</svg>`}
+function itemCard(r,x){const C=x.counts.filter(c=>c.c&&r.id in c.c),aq=appQ(r.id),vq=r.known?r.tot:null,df=aq!=null&&vq!=null?R3(vq-aq):null,p=STZ.per(r.it);
+  const box=(cls,ic,lb,q,sm)=>`<div class="tz-k ${cls}"><small>${ic} ${lb}</small><b>${q==null?"—":H(STZ.fq(r.it,q))}</b><i>${H(sm||"")}</i></div>`;
+  return `<div class="tz-it2${r.low?" low":""}"><div class="tz-ph lg">${photo(r.it)}</div><div class="tz-itb"><b>${H(r.name)}</b><small>${p>1?"1 पैकेट = "+p+" "+H(pu(r.it)):""}${r.days!=null?` · ≈ <b>${r.days}</b> दिन चलेगा`:""}</small></div>
+    <div class="tz-k3">${box("v","🔐","तिजोरी",vq,r.known?"दराज़ "+(r.dr==null?"—":STZ.fq(r.it,r.dr))+" · गोदाम "+(r.gd==null?"—":STZ.fq(r.it,r.gd)):"गिनती नहीं")}${box("a","🏪","ऐप का स्टॉक",aq,aq==null?"स्टॉक नहीं डला":"बिल/खरीद से")}${df==null?box("d","⚖️","फ़र्क",null,"दोनों चाहिए"):box(df<-0.001?"d bad":df>0.001?"d up":"d ok","⚖️","फ़र्क",Math.abs(df),df<-0.001?"तिजोरी में कम":df>0.001?"तिजोरी में ज़्यादा":"बराबर ✓")}</div>
+    ${barsSVG(r,C)}</div>`}
 function repBody(){const x=STZ._last;if(!x)return `<p class="tz-mut">हिसाब बन रहा है…</p>`;
   if(RP.tab==="line"){const C=x.counts.slice().reverse();
     const ins=x.moves.slice().reverse().slice(0,12);
     return `${lineSVG(x.counts.slice(-12))}${C.length?C.map(c=>countHTML(c,RP.open===c.id)).join(""):`<p class="tz-mut">अभी कोई गिनती नहीं — 🔢 दराज़ गिनें से शुरू करें</p>`}
       ${ins.length?`<h4 class="tz-h4">📥 हलचल</h4><ul class="tz-rows">${ins.map(m=>`<li><em class="tz-d na">${KIND[m.k][0]}</em><span><b>${H(KIND[m.k][1])}${m.note?" · "+H(m.note):""}</b><small>${H(dd(m.ts))} ${H(tm(m.ts))} · ${H(m.bn||"")} · ${Object.entries(m.c||{}).map(([id,q])=>H(nm(it_(id))||id)+" "+H(STZ.fq(it_(id),q))).join(", ")}</small></span><button type="button" class="tz-x" data-tzvoid="${H(m.id)}|${H(m.d)}" aria-label="रद्द">✕</button></li>`).join("")}</ul>`:""}`}
-  if(RP.tab==="item"){return `<div class="tz-items">${x.stock.map(r=>{const C=x.counts.filter(c=>c.c&&r.id in c.c).slice(-6);
-      return `<div class="tz-it${r.low?" low":""}"><div class="tz-ph">${photo(r.it)}</div><div class="tz-itb"><b>${H(r.name)}</b>
-        <small>🗄️ ${r.dr==null?"—":H(STZ.fq(r.it,r.dr))} · 🏬 ${r.gd==null?"—":H(STZ.fq(r.it,r.gd))}${r.days!=null?` · ≈ <b>${r.days}</b> दिन`:""}</small>
-        <div class="tz-chain">${C.map(c=>{const rr=c.rows.find(z=>z.id===r.id);return `<span class="tz-cc ${rr.diff==null?"":rr.diff<-0.001?"bad":rr.diff>0.001?"up":"ok"}" title="${H(tm(c.ts))}">${H(c.loc==="dr"?"द":"गो")} ${H(STZ.fq(r.it,rr.got))}${rr.diff!=null&&Math.abs(rr.diff)>0.001?` <i>${rr.diff<0?"−":"+"}${H(STZ.fq(r.it,Math.abs(rr.diff)))}</i>`:""}</span>`}).join("<u>›</u>")||"<span class='tz-mut'>गिनती नहीं</span>"}</div></div></div>`}).join("")}</div>`}
+  if(RP.tab==="item"){return `<p class="tz-tip">ℹ 🔐 तिजोरी = दराज़ + गोदाम की आख़िरी गिनती · 🏪 ऐप = बिल/खरीद से ऐप का स्टॉक · ग्राफ़ = आख़िरी गिनतियाँ</p><div class="tz-items">${x.stock.map(r=>itemCard(r,x)).join("")}</div>`}
   if(RP.tab==="low"){const L=x.stock.filter(r=>r.known).sort((a,b)=>(a.days==null?999:a.days)-(b.days==null?999:b.days));
     return `<p class="tz-tip">ℹ पिछले ${(STZ._bdays||[]).length} दिन की बिक्री से रोज़ की औसत — दराज़ + गोदाम मिलाकर।</p>
       <ul class="tz-rows">${L.map(r=>`<li class="${r.low?"low":""}"><em class="tz-d ${r.low?"bad":"ok"}">${r.days==null?"—":r.days+" दिन"}</em><span><b>${H(r.name)}</b><small>अभी ≈ ${H(STZ.fq(r.it,r.tot))} ${H(pu(r.it))} · रोज़ ≈ ${H(R3(r.perDay))}${r.min?" · कम से कम "+H(r.min):""}</small></span></li>`).join("")||"<p class='tz-mut'>पहले गिनती करें</p>"}</ul>
@@ -363,6 +375,15 @@ const css=document.createElement("style");css.textContent=`
 html body .qstrip.qs5{grid-template-columns:repeat(5,1fr);gap:6px}html body .qstrip.qs5 button span{font-size:11.5px;line-height:1.15;text-align:center}
 .tz-qb{position:relative}.tz-qb .tz-dot{position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--chili,#c42f28)}
 .tz-flash{outline:3px solid var(--tz-ac);outline-offset:2px;transition:outline-color 1.5s}
+.tz-it2{display:grid;grid-template-columns:104px 1fr;gap:10px 12px;padding:12px;border-radius:16px;border:1.5px solid var(--tz-line);background:var(--tz-sf);margin:0 0 10px}
+.tz-it2.low{border-color:var(--tz-bad)}
+.tz-it2 .tz-itb b{display:block;font-size:15px;line-height:1.25}.tz-it2 .tz-itb small{color:var(--tz-mut);font-size:12.5px}
+.tz-it2 .tz-ph.lg{grid-area:auto;width:104px;height:104px;border-radius:16px}
+.tz-k3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tz-k{border-radius:12px;padding:7px 8px;background:var(--tz-acs);display:grid;gap:1px;min-width:0}
+.tz-k small{font-size:11.5px;font-weight:800;color:var(--tz-mut)}.tz-k b{font-size:17px;line-height:1.2;color:var(--tz-ink)}.tz-k i{font-style:normal;font-size:10.5px;color:var(--tz-mut);overflow-wrap:anywhere}
+.tz-k.a{background:var(--tz-upb)}.tz-k.d.ok{background:var(--tz-okb)}.tz-k.d.ok b{color:var(--tz-ok)}.tz-k.d.bad{background:var(--tz-badb)}.tz-k.d.bad b{color:var(--tz-bad)}.tz-k.d.up b{color:var(--tz-up)}
+.tz-gr{grid-column:1/-1;display:block;max-width:100%}.tz-gr0{grid-column:1/-1;font-size:12px;color:var(--tz-mut);padding:8px;border:1.5px dashed var(--tz-line);border-radius:10px;text-align:center}
 .tz-vault{width:34px;height:34px;flex:none;color:var(--tz-ac)}
 html body .tz-card{border:1.5px solid var(--tz-line);border-left:5px solid var(--tz-ac);overflow:hidden}
 html body .tz-card.hot{border-left-color:#d97706;animation:tzPulse 1.6s ease-in-out 3}
@@ -393,12 +414,12 @@ html body .tz-card.late{border-left-color:var(--tz-bad)}
 .tz-slots{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 1px 4px}.tz-slots::-webkit-scrollbar{display:none}.tz-slots .chip{flex:none;min-height:38px;font-weight:800}
 .tz-tip{font-size:12.5px;color:var(--tz-mut);margin:6px 2px;line-height:1.45}
 .tz-list{display:flex;flex-direction:column;gap:6px;margin:4px 0}
-.tz-row{display:grid;grid-template-columns:52px 1fr;grid-template-areas:"ph nm" "in in";gap:6px 10px;padding:8px;border-radius:14px;border:1.5px solid var(--tz-line);background:var(--tz-sf)}
-@media (min-width:520px){.tz-row{grid-template-columns:52px 1fr auto;grid-template-areas:"ph nm in"}}
+.tz-row{display:grid;grid-template-columns:84px 1fr;grid-template-areas:"ph nm" "in in";gap:6px 10px;padding:8px;border-radius:14px;border:1.5px solid var(--tz-line);background:var(--tz-sf)}
+@media (min-width:520px){.tz-row{grid-template-columns:84px 1fr auto;grid-template-areas:"ph nm in"}}
 .tz-row.fill{border-color:var(--tz-ok);background:linear-gradient(90deg,var(--tz-okb),var(--tz-sf) 40%)}
 .tz-row.miss{border-color:var(--tz-bad);box-shadow:0 0 0 2px var(--tz-badb)}
-.tz-ph{grid-area:ph;width:52px;height:52px;border-radius:12px;overflow:hidden;background:var(--tz-acs);display:grid;place-items:center;flex:none}
-.tz-ph.sm{width:40px;height:40px;border-radius:10px}.tz-ph img{width:100%;height:100%;object-fit:cover}.tz-ph i{font-style:normal;font-size:24px}
+.tz-ph{grid-area:ph;width:84px;height:84px;border-radius:14px;overflow:hidden;background:var(--tz-acs);display:grid;place-items:center;flex:none}
+.tz-ph.sm{width:56px;height:56px;border-radius:12px}.tz-ph img{width:100%;height:100%;object-fit:contain;background:#fff}.tz-ph i{font-style:normal;font-size:40px}.tz-ph.sm i{font-size:26px}
 .tz-nm{grid-area:nm;min-width:0;display:flex;flex-direction:column;justify-content:center}.tz-nm b{font-size:14.5px;font-weight:800;color:var(--tz-ink);word-break:break-word}
 .tz-nm small{font-size:12px;color:var(--tz-mut);font-weight:700}
 .tz-zero{align-self:flex-start;margin-top:3px;min-height:30px;padding:0 9px;border-radius:999px;border:1px dashed var(--tz-mut);background:transparent;color:var(--tz-mut);font-size:12px;font-weight:800;cursor:pointer}
