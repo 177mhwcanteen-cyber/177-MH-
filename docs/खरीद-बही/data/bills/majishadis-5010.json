@@ -1,0 +1,29 @@
+{
+ "added": 1796918177635,
+ "app": "old",
+ "appNote": "पुराना बिल — सिर्फ़ भाव",
+ "ask": [
+  "हाथ से लिखे ₹640 किस चीज़ के?"
+ ],
+ "buyer": "CASH MANOJ",
+ "byName": "विक्रम जी",
+ "date": "2026-10-03",
+ "freight": 0,
+ "gst": 0,
+ "lines": [
+  {
+   "amt": 1998.7,
+   "nm": "PANEER",
+   "qty": 8.69,
+   "rate": 230,
+   "u": "kg"
+  }
+ ],
+ "no": "5010",
+ "note": "बिल पर हाथ से: 640 (पुराना) + 1998 = 2638 पुराना बाकी।",
+ "org": "mh177",
+ "pay": "UPI — 05-10 के ₹7,800 में चुकाया (बिल 5041 के साथ)",
+ "src": "chat",
+ "sup": "MAJISHA DISPOSAL & TRADING (LAXMI CINEMA KE PASS, STATION ROAD, BARMER · 7427821237, 9116471724)",
+ "total": 1998.7
+}
