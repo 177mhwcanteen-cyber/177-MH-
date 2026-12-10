@@ -292,7 +292,9 @@ const updItem=async(id,p)=>{const it=it_(id);if(it)Object.assign(it,p);try{if(!S
 const setCfg=async p=>{S.settings.tz={...(S.settings.tz||{}),...p};try{if(!S.demo&&S.db)await S.db.doc("settings/main").set({tz:S.settings.tz},{merge:true})}catch(e){}};
 
 /* ───────── क्लिक / टाइपिंग ───────── */
-document.addEventListener("click",async e=>{const t=e.target;if(!(t instanceof Element))return;let b;
+document.addEventListener("click",async e=>{const tq=e.target instanceof Element&&e.target.closest("[data-tzq]");if(tq){e.preventDefault();e.stopPropagation();
+    if(own()){const c=document.getElementById("tzCard");if(c&&c.offsetParent){c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.add("tz-flash");setTimeout(()=>c.classList.remove("tz-flash"),1600)}else STZ.report("line")}else STZ.count("dr");return}
+  const t=e.target;if(!(t instanceof Element))return;let b;
   if((b=t.closest("[data-tzcount]"))){STZ.count(b.dataset.tzcount);return}
   if((b=t.closest("[data-tzmove]"))){STZ.move(b.dataset.tzmove);return}
   if((b=t.closest("[data-tzrep]"))&&own()){STZ.report("line",b.dataset.tzrep||"");return}
@@ -340,7 +342,9 @@ document.addEventListener("change",async e=>{const t=e.target;if(!(t instanceof 
 });
 
 /* ───────── जुड़ाव: दिन का हिसाब, ☰ सब काम, याद ───────── */
-const hook=()=>{if(window.SG&&SG.dayHTML&&!SG.dayHTML._tz){const o=SG.dayHTML;SG.dayHTML=function(){let a="";try{a=STZ.cardHTML()}catch(e){}return a+o.apply(this,arguments)};SG.dayHTML._tz=1}
+const hook=()=>{if(window.SR&&SR.quickStripHTML&&!SR.quickStripHTML._tz){const q=SR.quickStripHTML;SR.quickStripHTML=function(){let h=q.apply(this,arguments);try{const du=STZ.due(),hot=du&&du.k!=="next";
+      h=h.replace('<div class="qstrip">','<div class="qstrip qs5">').replace(/<\/div>\s*$/,`<button type="button" data-tzq class="tz-qb${hot?" hot":""}" aria-label="तम्बाकू-तिजोरी">${hot?"<i class=\"tz-dot\"></i>":""}🔐<span>तिजोरी</span></button></div>`)}catch(e){}return h};SR.quickStripHTML._tz=1}
+  if(window.SG&&SG.dayHTML&&!SG.dayHTML._tz){const o=SG.dayHTML;SG.dayHTML=function(){let a="";try{a=STZ.cardHTML()}catch(e){}return a+o.apply(this,arguments)};SG.dayHTML._tz=1}
   if(window.SMN&&SMN.ACTS&&!SMN.ACTS.some(a=>a.k==="tz")){SMN.ACTS.push({k:"tz",i:"🔐",t:"तम्बाकू गिनती",d:"दराज़ / गोदाम के पैकेट गिनें · इन · माल आया",g:"roz",run:()=>STZ.count("dr"),need:"STZ",kw:"tambaku tobacco cigarette sigret gutkha vimal bidi tijori ginti गिनती तम्बाकू सिगरेट विमल केसर kesar magaj"});
     SMN.ACTS.push({k:"tzr",i:"📊",t:"तिजोरी का हिसाब",d:"तम्बाकू/कीमती — कमी, किसके समय, कब खत्म",g:"malik",run:()=>STZ.report("line"),need:"STZO",kw:"tambaku hisab kami chori tijori report"})}};
 Object.defineProperty(window,"STZO",{get:()=>own()?STZ:undefined,configurable:true});
@@ -356,6 +360,9 @@ const css=document.createElement("style");css.textContent=`
 .tz-card,.tz-sh,.tz-phv{--tz-ac:#4338ca;--tz-acs:#eef0ff;--tz-bad:#c42f28;--tz-badb:#fdecea;--tz-ok:#15803d;--tz-okb:#e7f6ec;--tz-up:#a16207;--tz-upb:#fdf6dd;--tz-ink:var(--ink,#14162b);--tz-mut:var(--muted,#696d86);--tz-line:var(--line,#e3e5f0);--tz-sf:var(--surface,#fff)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.tz-card,.tz-sh,.tz-phv){--tz-ac:#a5b4fc;--tz-acs:#1b1d3a;--tz-bad:#ff8a80;--tz-badb:#3a1514;--tz-ok:#6ee7a0;--tz-okb:#0f2a1a;--tz-up:#fcd34d;--tz-upb:#33290a}}
 :root[data-theme="dark"] :is(.tz-card,.tz-sh,.tz-phv){--tz-ac:#a5b4fc;--tz-acs:#1b1d3a;--tz-bad:#ff8a80;--tz-badb:#3a1514;--tz-ok:#6ee7a0;--tz-okb:#0f2a1a;--tz-up:#fcd34d;--tz-upb:#33290a}
+html body .qstrip.qs5{grid-template-columns:repeat(5,1fr);gap:6px}html body .qstrip.qs5 button span{font-size:11.5px;line-height:1.15;text-align:center}
+.tz-qb{position:relative}.tz-qb .tz-dot{position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--chili,#c42f28)}
+.tz-flash{outline:3px solid var(--tz-ac);outline-offset:2px;transition:outline-color 1.5s}
 .tz-vault{width:34px;height:34px;flex:none;color:var(--tz-ac)}
 html body .tz-card{border:1.5px solid var(--tz-line);border-left:5px solid var(--tz-ac);overflow:hidden}
 html body .tz-card.hot{border-left-color:#d97706;animation:tzPulse 1.6s ease-in-out 3}

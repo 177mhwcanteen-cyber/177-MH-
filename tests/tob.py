@@ -49,6 +49,8 @@ async def main():
         await pg.evaluate("S.isOwner=false;S.staff='रोहित';S.tab='day';showTab()");await pg.wait_for_timeout(400)
         card=await pg.inner_text("#tzCard");print("साथी कार्ड:",card.replace("\n"," | "))
         assert "कमी" not in card and "₹" not in card, card
+        assert await pg.locator("[data-tzq]").count()==1,"दिन का हिसाब की ऊपर वाली पट्टी में 🔐 तिजोरी बटन"
+        await pg.click("[data-tzq]");await pg.wait_for_timeout(300);assert await pg.locator(".tz-sh").count()==1,"🔐 तिजोरी = गिनती खुले";await pg.evaluate("closeSheet()")
         await pg.click('[data-tzcount="dr"]');await pg.wait_for_timeout(300)
         sh=await pg.inner_text(".tz-sh");assert "होना" not in sh and "पिछली" not in sh and "50" not in sh, sh
         assert await pg.locator(".tz-row").count()==2
