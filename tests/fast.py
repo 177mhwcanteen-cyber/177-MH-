@@ -191,7 +191,7 @@ async def main():
         assert await pg.locator("#tmpSet [data-slth]").count() == 7 and await pg.locator("#tmpSet [data-sltok]").count() == 9
         await pg.click('#tmpSet [data-slth="vip"]'); await pg.click('#tmpSet [data-sltab="tok"]'); await pg.click('#tmpSet [data-sltok="ticket"]'); await pg.wait_for_timeout(700)
         # 🎟️ 02-12: टोकन के बटन + "बिल + टोकन" झलक; 📄 2 इंच चालान + उसके बटन
-        assert await pg.locator("#tmpSet [data-tkshow]").count() == 6 and await pg.evaluate("document.getElementById('slTkPrev').height") > 600
+        assert await pg.locator("#tmpSet [data-tkshow]").count() == 8 and await pg.evaluate("document.getElementById('slTkPrev').height") > 600
         h1 = await pg.evaluate("document.getElementById('slTkPrev').height")
         await pg.click('#tmpSet label:has([data-tkshow="plates"])'); await pg.wait_for_timeout(300)
         assert await pg.evaluate("SRc.slimCfg().tk.plates") == 0 and await pg.evaluate("document.getElementById('slTkPrev').height") < h1

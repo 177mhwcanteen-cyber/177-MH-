@@ -11,11 +11,11 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 R.SLIM_THEMES=[["classic","1 क्लासिक"],["bold","2 बोल्ड काली पट्टी"],["frame","3 प्रीमियम फ्रेम"],["mart","4 सुपरमार्केट (D-Mart)"],["vip","5 VIP गोल्ड ★"],["mini","6 कम कागज़"],["bigqr","7 बड़ा टोटल + QR"]];
 R.SLIM_SHOW=[["vip","★ VIP CUSTOMER पट्टी"],["tag","टैगलाइन"],["addr","📍 पता"],["sr","🔢 क्र. (1, 2, 3…)"],["count","सामान / पीस गिनती"],["seg","🗂️ हिस्से (GROCERY · SWEETS · FAST FOOD…)"],["saved","🎉 MRP से बचत"],["pay","💳 भुगतान का तरीका (PAID · UPI/Cash)"],["points","🎁 ग्राहक के पॉइंट"],["biller","🧑 बिलर का नाम"],["phone","📞 ऑर्डर नंबर (घर बैठे)"],["barcode","🔢 बिल नंबर का बारकोड"],["lines","💬 अपनी लाइनें"],["thanks","🙏 Thank you"]];
 /* 🎟️ 02-12: टोकन पर क्या छपे · 📄 2 इंच चालान (संस्था) पर क्या छपे — विक्रम जी: "हर चीज़ के बटन" */
-R.TOK_SHOW=[["shop","🏪 दुकान · FAST FOOD"],["rate","₹ भाव / रकम"],["plates","🍽️ कुल प्लेट"],["no","🧾 बिल नंबर"],["time","🕐 समय"],["cut","✂ काटने की लाइन"]];
+R.TOK_SHOW=[["shop","🏪 दुकान · FAST FOOD"],["rate","₹ भाव / रकम"],["plates","🍽️ कुल प्लेट"],["no","🧾 बिल नंबर"],["time","🕐 समय"],["cut","✂ काटने की लाइन"],["hi","📝 सामान मोटे हिंदी अक्षरों में"],["en","🔤 साथ में अंग्रेज़ी नाम भी"]];
 R.CH_SHOW=[["party","🏢 संस्था का नाम (बड़ा)"],["time","📅 तारीख-समय"],["by","🚚 माल लाए"],["sr","🔢 क्र."],["rate","₹ मात्रा × खरीद भाव"],["count","सामान गिनती"],["note","📝 खरीद भाव पर · मुनाफ़ा नहीं"],["barcode","🔢 चालान का बारकोड"],["sign","✍️ लेने वाले के हस्ताक्षर"]];
 R.TOK_THEMES=[["txt","⚡ सादा · तेज़ · बिल के साथ (सबसे अच्छा)"],["hi","हिंदी · काली पट्टी (धीमा)"],["box","1 मोटा बॉर्डर"],["double","2 दोहरा बॉर्डर"],["ticket","3 सिनेमा टिकट"],["band","4 काली पट्टी"],["circle","5 गोल नंबर"],["coupon","6 कूपन (डैश)"],["vip","7 VIP ★"]];
 const SDEF={theme:"classic",tok:"box",tok2:"txt",shop:"177 MH CANTEEN",show:{vip:1,seg:1,tag:0,addr:0,sr:0,count:1,saved:1,pay:1,points:0,biller:0,phone:0,barcode:0,lines:1,thanks:1},lines:["","",""],
-  tk:{shop:1,rate:1,plates:1,no:1,time:1,cut:1},ch:{on:1,party:1,time:1,by:1,sr:1,rate:1,count:1,note:1,barcode:0,sign:1}};
+  tk:{shop:1,rate:1,plates:1,no:1,time:1,cut:1,hi:1,en:0},ch:{on:1,party:1,time:1,by:1,sr:1,rate:1,count:1,note:1,barcode:0,sign:1}};
 R.slimCfg=function(){let c={};try{c=(R.cfg().slim)||{}}catch(e){}return {...SDEF,...c,show:{...SDEF.show,...(c.show||{})},tk:{...SDEF.tk,...(c.tk||{})},ch:{...SDEF.ch,...(c.ch||{})},lines:[...(c.lines||SDEF.lines),"","",""].slice(0,3)}};
 R.saveSlim=function(patch){const cur=R.slimCfg();R.save({slim:{...cur,...patch,show:{...cur.show,...(patch.show||{})},tk:{...cur.tk,...(patch.tk||{})},ch:{...cur.ch,...(patch.ch||{})}}})};
 R.chOn=()=>{try{return !!R.slimCfg().ch.on}catch(e){return false}};
@@ -116,19 +116,34 @@ R.kotTxt=function(b,o,cols,tkc){const L=(b.lines||[]).filter(l=>window.SFF&&SFF.
   if(tk.time!==0){const dt=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();let h=d.getHours(),m=String(d.getMinutes()).padStart(2,"0");const ap=h<12?"AM":"PM";h=h%12||12;
     const tt=h+":"+m+" "+ap;out.push({t:box(dt+P(tt,I-dt.length,true))})}
   out.push({t:mid});let pl=0;
+  /* 10-12 (विक्रम जी): डोसा वाले भाई अंग्रेज़ी नहीं पढ़ते → सामान मोटे हिंदी अक्षरों में (छोटी तस्वीर, R.kotHiBlock); अंग्रेज़ी पंक्तियाँ en:1 */
+  if(tk.hi!==0)out.push({hiBlock:1});const EN=tk.hi===0||tk.en===1?0:1,s0=out.length;
   for(const l of L){const q=Math.round((+l.qty||0)*100)/100;pl+=+l.qty||0;const tag=tk.plates!==0&&SFF.plateTag?A(SFF.plateTag(l)).replace(" PLATE",""):"";
     const nm=A(R.slimName?R.slimName(l.name):l.name).replace(/\b(HALF|FULL)( PLATE)?\b/gi,"").replace(/\s+/g," ").trim();
     const right=(tag?tag:"")+(tk.rate&&+l.amt>0?(tag?" ":"")+"Rs."+Math.round(+l.amt):"");let left=q+" x "+nm;
     if(left.length+right.length+1<=I)out.push({t:box(P(left,I-right.length)+right),b:1});
     else{out.push({t:box(left.slice(0,I)),b:1});let rest=left.slice(I);while(rest){out.push({t:box("    "+rest.slice(0,I-4)),b:1});rest=rest.slice(I-4)}if(right)out.push({t:box(P(right,I,true))})}}
+  if(EN)for(let i=s0;i<out.length;i++)out[i].en=1;
   out.push({t:mid});const bl=tk.no!==0&&b.no?"Bill "+A(b.no):"";const pc=Math.round(pl*100)/100+" plate"+(pl>1?"s":"");out.push({t:box(bl+P(pc,I-bl.length,true))});
   out.push({t:rule});return out};
 /* झलक/पुराना रास्ता: वही पंक्तियाँ कैनवास पर (सादा — कोई भराई नहीं) */
 R.kotTxtCanvas=function(b,o,widthPx,tkc){const W=widthPx||(SE.printer&&SE.printer.width)||384,cols=W>=576?48:32,L=R.kotTxt(b,o,cols,tkc);if(!L)return null;
   const cw=W/cols,lh=Math.round(cw*2.05),{c,x}=canvasKit(W);let y=Math.round(cw);
-  for(const r of L){if(r.big){x.font=`800 ${Math.round(cw*3.6)}px monospace`;const w=x.measureText(r.t).width;x.fillText(r.t,(W-w)/2,y);y+=Math.round(lh*3.4);continue}
+  const HB=L.some(r=>r.hiBlock)?R.kotHiBlock(b,W):null;
+  for(const r of L){if(r.hiBlock){if(HB){x.drawImage(HB,0,y);y+=HB.height+Math.round(cw*.4)}continue}if(r.en&&HB)continue;if(r.big){x.font=`800 ${Math.round(cw*3.6)}px monospace`;const w=x.measureText(r.t).width;x.fillText(r.t,(W-w)/2,y);y+=Math.round(lh*3.4);continue}
     x.font=`${r.b?800:500} ${Math.round(cw*1.62)}px monospace`;x.fillText(r.t,0,y);y+=lh}
   return crop(c,y+Math.round(cw))};
+/* 10-12 (विक्रम जी): डोसा वाले भाई के लिए — "1. मसाला डोसा × 2" मोटे हिंदी अक्षरों में। सफ़ेद पर काला, कोई भराई नहीं;
+   चौड़ाई = सबसे लंबी पंक्ति तक (8 का गुणज) ताकि छपाई का डेटा कम रहे। ब्योरा docs/डोसा-वाले-के-लिए-हिंदी-टोकन-प्रॉम्प्ट-10-12.txt */
+R.kotHiBlock=function(b,widthPx){const L=(b.lines||[]).filter(l=>window.SFF&&SFF.isKot(l));if(!L.length)return null;
+  const W=widthPx||(SE.printer&&SE.printer.width)||384,k=W/384,px=n=>Math.max(1,Math.round(n*k)),{c,x}=canvasKit(W);
+  const FS=px(34),LH=px(42),GAP=px(8),PADL=px(4);let y=px(4),maxX=0;
+  x.font=`800 ${FS}px ${FB}`;const tw=t=>x.measureText(t).width;
+  L.forEach((l,i)=>{const q=Math.round((+l.qty||0)*100)/100,pl=SFF.plateTag?SFF.plateTag(l):"",plH=pl==="HALF PLATE"?"हाफ":pl==="FULL PLATE"?"फुल":"";
+    let hn=R.hiName(l)||(R.slimName?R.slimName(l.name):String(l.name||""));hn=hn.replace(/\s*[·(]?\s*(हाफ|फुल)\s*(प्लेट)?\)?\s*$/,"");
+    const nm=(i+1)+". "+hn+(plH?" ("+plH+")":""),qt="  × "+q,room=W-PADL-tw(qt)-px(4);
+    const rows=wrap(x,nm,room).slice(0,2);rows.forEach((t,j)=>{let s=t;if(j===rows.length-1)s=t+qt;x.fillText(s,PADL,y);maxX=Math.max(maxX,PADL+tw(s));y+=LH});y+=GAP});
+  const Wc=Math.min(W,Math.ceil((maxX+2)/8)*8),out=document.createElement("canvas");out.width=Wc;out.height=Math.ceil(y);out.getContext("2d").drawImage(c,0,0);return out};
 /* ================= 🎟️ टोकन (KOT) — 7 डिज़ाइन ================= */
 /* lines = फास्ट फूड वाली पंक्तियाँ; ऊपर ✂ काटने की लाइन, चारों ओर बॉर्डर, बड़ा टोकन नंबर, सामान + फुल/हाफ + भाव */
 R.kot=function(b,o,widthPx,theme,tkc){o=o||{};const L=(b.lines||[]).filter(l=>window.SFF&&SFF.isKot(l));if(!L.length||!b.tok)return null;const tk=tkc||R.slimCfg().tk;

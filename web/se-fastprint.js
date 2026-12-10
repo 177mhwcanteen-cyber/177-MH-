@@ -91,7 +91,10 @@ SFP.build=function(b,o){o=o||{};SFP._txtNo=null;const R=window.SRc,sc=R&&R.slimC
   /* 🎟️ 09-12 (विक्रम जी): सादा टोकन = प्रिंटर के अक्षर, इसी काम में (Bluetooth दोबारा नहीं जुड़ता, कोई इंतज़ार नहीं, काली भराई नहीं) */
   const tokOn=o.kot&&b.tok&&b.mode!=="inst"&&window.SFF&&R&&R.kot,raster=tokOn&&R.tokTheme&&R.tokTheme()!=="txt";
   if(tokOn&&!raster&&R.kotTxt){try{const T=R.kotTxt(b,o,COLS);if(T){B.raw(ESC,0x40,ESC,0x74,0,ESC,0x32);
-      for(const r of T){if(r.big){AL(1);BOLD(1);SIZE(0x33);B.txt(r.t);SIZE(0);BOLD(0);B.raw(0x0a);AL(0)}else{if(r.b)BOLD(1);LN(r.t);if(r.b)BOLD(0)}}
+      /* 10-12: सामान मोटे हिंदी अक्षरों में (छोटी कसी तस्वीर, काली भराई नहीं) — न बने तो अंग्रेज़ी पंक्तियाँ */
+      let hiOk=false;
+      for(const r of T){if(r.hiBlock){try{const hb=R.kotHiBlock&&R.kotHiBlock(b,W);if(hb){B.raw(rasterBytes(hb,0));hiOk=true;SFP.lastTokHi=hb.width+"x"+hb.height}}catch(e){console.warn("kotHi",e)}continue}
+        if(r.en&&hiOk)continue;if(r.big){AL(1);BOLD(1);SIZE(0x33);B.txt(r.t);SIZE(0);BOLD(0);B.raw(0x0a);AL(0)}else{if(r.b)BOLD(1);LN(r.t);if(r.b)BOLD(0)}}
       B.raw(ESC,0x64,4,GS,0x56,0x42,0);SFP.lastTokTxt=T.length;SFP._txtNo=b.no}}catch(e){console.warn("kotTxt",e)}}
   /* पुराना: तस्वीर वाला टोकन (मालिक ने खुद चुना हो) — अलग छपाई-काम */
   const parts=[new Uint8Array(B.a)];

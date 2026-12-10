@@ -39,7 +39,7 @@ async def main():
           {let calls=[];SE.rawPrint=async(a,d)=>{calls.push(atob(d))};b.no='TK0-'+Date.now();
            try{out.how0=await SE.printReceipt(b,o2)}catch(e){out.err0=String(e.message||e.msg)}
            const s=calls[0]||'',qr=s.indexOf('\x1dv0');out.t0={n:calls.length,kot:s.includes('KITCHEN TOKEN'),num:s.includes('# '+String(b.tok).padStart(2,'0')),inv:s.includes('\x1dB\x01'),
-             can:s.charCodeAt(0)===0x18,len:s.length,rasters:(s.match(/\x1dv0/g)||[]).length,afterTok:qr<0||qr<s.indexOf('KITCHEN TOKEN'),tok:SFP.lastTok,theme:SRc.tokTheme()}}
+             can:s.charCodeAt(0)===0x18,len:s.length,rasters:(s.match(/\x1dv0/g)||[]).length,hi:SFP.lastTokHi||'',enRows:(s.slice(s.indexOf('KITCHEN TOKEN')).match(/\| \d+(\.\d+)? x /g)||[]).length,prev:(()=>{try{return SRc.kotTxtCanvas(b,o2,384).toDataURL()}catch(e){return ''}})(),afterTok:s.lastIndexOf('\x1dv0')>s.indexOf('KITCHEN TOKEN'),tok:SFP.lastTok,theme:SRc.tokTheme()}}
           SRc.saveSlim({tok2:'hi',tokRaster:1});
           /* 1) टोकन का पहला जुड़ना फेल (Bluetooth अभी छूटा नहीं) → दोबारा कोशिश, टोकन छपे, बिल एक बार */
           let calls=[],n=0;SE.rawPrint=async(a,d)=>{n++;if(n===2)throw new Error('busy');calls.push(atob(d).length)};b.no='TK1-'+Date.now();
@@ -48,9 +48,9 @@ async def main():
           calls=[];n=0;SE.rawPrint=async(a,d)=>{n++;if(n>1)throw new Error('busy');calls.push(atob(d).length)};b.no='TK2-'+Date.now();
           try{out.how2=await SE.printReceipt(b,o2)}catch(e){out.err2=String(e.message||e.msg)}out.c2=calls.length;out.n2=n;out.tok2=SFP.lastTok;
           SRc.saveSlim({tok2:'txt',tokRaster:0});SE.rawPrint=keep.rp;SE.canDirect=keep.cd;localStorage.removeItem('se_prn');localStorage.removeItem('se_prn_t');return out}""")
-        print(r)
-        t0=r["t0"];print("सादा टोकन:",t0)
-        assert t0["n"]==1 and t0["kot"] and t0["num"] and not t0["inv"] and t0["can"] and t0["rasters"]<=1 and t0["afterTok"] and t0["tok"]["txt"]==1 and t0["theme"]=="txt" and not r.get("err0"), t0
+        print({k:v for k,v in r.items() if k!="t0"})
+        t0=r["t0"];import base64;pv=t0.pop("prev","");open(os.path.join(SHOTS,"tok-hindi.png"),"wb").write(base64.b64decode(pv.split(",")[1])) if pv else None;print("सादा टोकन:",t0)
+        assert t0["n"]==1 and t0["kot"] and t0["num"] and not t0["inv"] and t0["can"] and t0["hi"] and t0["enRows"]==0 and t0["len"]<9000 and t0["afterTok"] and t0["tok"]["txt"]==1 and t0["theme"]=="txt" and not r.get("err0"), t0
         assert r.get("c1")==2 and r["tok1"]["ok"]==1 and not r.get("err1"), r
         assert r.get("c2")==1 and r["n2"]==4 and r["tok2"]["ok"]==0 and not r.get("err2"), r
         # 🛡️ 06-12: बिल/टोकन के आगे-पीछे खाली बाइट (Bluetooth बंद होते आख़िरी बाइट न कटें); मालिक के फोन पर गल्ला-बज़र नहीं
