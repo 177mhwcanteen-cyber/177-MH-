@@ -35,7 +35,7 @@ def cli():
     T=tempfile.mkdtemp();B=os.path.join(T,"docs","खरीद-बही","data")
     os.makedirs(os.path.join(B,"bills"));os.makedirs(os.path.join(B,"fp"));os.makedirs(os.path.join(T,"web"))
     open(os.path.join(T,"web","config.js"),"w").write('window.SE_CONFIG={org:"mh177"}')
-    shutil.copy(os.path.join(R,"docs/खरीद-बही/data/bills/gopaldas-3608.json"),os.path.join(B,"bills"))
+    json.dump({"sup":"GOPALDAS VISHANDAS (कृषि मंडी)","no":"GV/1/26-27","date":"2026-11-19","total":8225,"freight":5,"gst":0,"pay":"नकद","lines":[{"nm":"KAJU","qty":3,"u":"kg","rate":800,"amt":2400},{"nm":"SINGDANA","qty":10,"u":"kg","rate":150,"amt":1500},{"nm":"FUL MAKHANA","qty":3,"u":"kg","rate":690,"amt":2070},{"nm":"KAJU (KTC)","qty":2,"u":"kg","rate":1125,"amt":2250}]},open(os.path.join(B,"bills","gopaldas-1.json"),"w"),ensure_ascii=False)  # भैरव में भी चले (177 का डेटा नहीं)
     env={**os.environ,"BAHI_ROOT":T};run=lambda *a:subprocess.run(["python3",os.path.join(R,"scripts/bahi.py"),*a],env=env,capture_output=True,text=True)
     nb={"sup":"TEST TRADERS (बाड़मेर)","no":"T-77","date":"2026-12-10","total":530,"pay":"नकद","lines":[{"nm":"jeera 100g","qty":10,"u":"pcs","rate":30,"iid":"g-jeera"},{"nm":"SAUNF","qty":10,"u":"pcs","rate":23}]}
     p=os.path.join(T,"nb.json");json.dump(nb,open(p,"w"),ensure_ascii=False)
