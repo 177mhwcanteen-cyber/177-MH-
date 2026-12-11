@@ -60,7 +60,7 @@ function drawList(el,L,dn){
   <div class="list">${L.map((id,i)=>{const it=item(id),s=st(id);return `<button class="li cntrow ${s==="ok"?"ok":""}" data-soi="${i}">${tileHTML(it)}<div class="mid"><b>${esc(SE.capNm(it.name))}</b><span>#${esc(it.code||"")}${O.added.includes(id)?" · 🆕 नया":""}</span></div><div class="rt">${s==="off"?"🚫 बंद":s==="zero"?"0":s==="ok"?fq(O.n[id],it.unit):'<span class="note">— बाकी</span>'}</div></button>`}).join("")}</div>${foot(dn,L.length)}`;
 }
 function keep(){const it=cur();if(!it)return;const q=$("#soQ"),e=$("#soE"),c=$("#soC");
-  if(q){const v=String(q.value).trim();if(v==="")delete O.n[it.id];else{O.n[it.id]=Math.max(0,r2(num(v)));delete O.off[it.id]}}
+  if(q){const v=String(q.value).trim();if(v==="")delete O.n[it.id];else{O.n[it.id]=Math.max(0,r2(num(v)));delete O.off[it.id];snapO(it)}}
   if(e){if(e.value)O.exp[it.id]=e.value;else delete O.exp[it.id]}
   if(c){const v=String(c.value).trim();if(v==="")delete O.cost[it.id];else O.cost[it.id]=r2(num(v))}
   save()}
@@ -73,12 +73,12 @@ SO.scan=function(it){
   if(O.view==="list")O.view="";
   const c=cur();if(c&&c.id!==it.id)keep();
   if(!O.order.includes(it.id))O.order.push(it.id);
-  O.i=ids().indexOf(it.id);O.n[it.id]=r2((+O.n[it.id]||0)+1);delete O.off[it.id];save();SO.render();
+  O.i=ids().indexOf(it.id);O.n[it.id]=r2((+O.n[it.id]||0)+1);snapO(it);delete O.off[it.id];save();SO.render();
   toast("✓ "+it.name+" · "+O.n[it.id]);
 };
 /* नया सामान (अनजान बारकोड से) */
 SO.addNew=function(id,qty){if(!O)return;if(!O.order.includes(id))O.order.push(id);if(!O.added.includes(id))O.added.push(id);
-  O.n[id]=r2(qty>0?qty:1);O.i=ids().indexOf(id);save();SO.render()};
+  O.n[id]=r2(qty>0?qty:1);snapO(item(id));O.i=ids().indexOf(id);save();SO.render()};
 
 /* ---------- पूरा करना ---------- */
 function summary(){
@@ -108,11 +108,12 @@ function finishSheet(){
     const b=e.target.closest("[data-soapply]");if(b){b.disabled=true;b.textContent="⏳ लग रहा है…";try{await apply(leftMode)}catch(err){b.disabled=false;b.textContent="✓ पक्का करें — आज से नया स्टॉक";toast("पूरा नहीं हुआ — नेट देखकर दोबारा दबाएँ")}}
   };
 }
+function snapO(it){if(!it||!O)return;O.s=O.s||{};O.s[it.id]=r2(qOf(it))}
 async function apply(leftMode){
   const ts=Date.now(),date=O.date||today(),lines=[];
   for(const id of ids()){const it=item(id);let s=st(id);
     if(!s){if(leftMode!=="zero")continue;O.n[id]=0;s="zero"}
-    const old=r2(qOf(it)),qty=O.off[id]?0:r2(num(O.n[id]));
+    const old=O.s&&O.s[id]!=null?r2(O.s[id]):r2(qOf(it)),qty=O.off[id]?0:r2(num(O.n[id]));/* 🧮 11-12: गिनती के समय का ऐप-स्टॉक — बीच में बिका माल फिर से न जुड़े */
     const oldCost=costOf(it),cost=O.cost[id]!=null?O.cost[id]:oldCost;
     lines.push({id,name:it.name,code:it.code||"",unit:it.unit,old,qty,diff:r2(qty-old),exp:O.exp[id]||"",oldExp:it.exp||"",
       oldNear:(window.SF&&SF.nearExp?SF.nearExp(it):"")||"",cost:r2(cost||0),oldCost:r2(oldCost||0),off:!!O.off[id],added:O.added.includes(id)});

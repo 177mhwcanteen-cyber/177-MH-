@@ -108,6 +108,7 @@ SDL.open=function(){try{const r=SDL.reads||{};const rows=SDL.COLS.map(c=>`<tr><t
 SDL.boot=function(){if(SDL._boot||!hasS()||!S.db||S.demo)return;SDL._boot=1;SDL.watchDel();setTimeout(SDL.clock,6000);
   setTimeout(()=>SDL.tryOn(),45000);setInterval(()=>{if(!document.hidden)SDL.tryOn()},30*60e3)};
 const addAct=()=>{if(!window.SMN||!SMN.ACTS||SMN.ACTS.some(a=>a.k==="sdl"))return;
-  SMN.ACTS.push({k:"sdl",i:"🔥",t:"Firebase पढ़ाई (कोटा)",d:"आज कितना पढ़ा · फोन की याद · पूरा ताज़ा",g:"aur",run:()=>SDL.open(),need:"SDL",kw:"firebase quota kota padhai reads cache yaad"})};
+  /* 🔒 11-12 ऑडिट-2: Firebase पढ़ाई सिर्फ़ मालिक को (साथी "पूरा ताज़ा" दबाकर कोटा न खाएँ) */try{if(!("SDL_OWN" in window))Object.defineProperty(window,"SDL_OWN",{get:()=>typeof S!=="undefined"&&(S.isOwner||S.demo)?window.SDL:undefined,configurable:true})}catch(e){}
+  SMN.ACTS.push({k:"sdl",i:"🔥",t:"Firebase पढ़ाई (कोटा)",d:"आज कितना पढ़ा · फोन की याद · पूरा ताज़ा",g:"aur",run:()=>SDL.open(),need:"SDL_OWN",kw:"firebase quota kota padhai reads cache yaad"})};
 addAct();setTimeout(addAct,1500);
 })();

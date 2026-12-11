@@ -56,6 +56,8 @@ function lastRate(id,beforeTs){
 /* संस्था को किस भाव पर दें: आज की खरीद का औसत → पिछली खरीद → मालिक का खरीद भाव */
 SF.costOf=function(it){if(!it)return 0;const b=buyOf(it.id,S.purchHist.filter(p=>!p.cancelled&&p.date===today()));if(b.q>0)return r2(b.a/b.q);const l=lastRate(it.id);return l?l.rate:(+it.cost||0)};
 SF.gallaPaid=function(){return r2(livePurch().filter(p=>p.pay==="galla").reduce((a,p)=>a+num(p.paid),0))};
+/* 💵 11-12 (ऑडिट-2): सप्लायर का "बाकी का भुगतान" गल्ले से दिया हो तो वह भी गल्ले से निकला — पहले गल्ले के "होना चाहिए" में घटता नहीं था (झूठी कमी दिखती) */
+SF.gallaSupPay=function(d,t0,t){d=d||S.billsDate;const seen=new Set();return r2((S.supPay||[]).filter(x=>{if(x.mode!=="galla"||(x.date||"")!==d)return false;if(t0!=null&&!(x.ts>t0&&x.ts<=t))return false;const k=[x.supId,x.amt,x.ts].join("|");if(seen.has(k))return false;seen.add(k);return true}).reduce((a,x)=>a+num(x.amt),0))};
 
 /* =============== बिल फोटो: फोन में कतार → Google Drive → फोन से मिटाओ =============== */
 const IDB={db:null,

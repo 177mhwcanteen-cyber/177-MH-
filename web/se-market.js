@@ -313,14 +313,17 @@ function rcvScan(code){const b=all().find(x=>x.id===OPEN);if(!b||!RCV)return;con
 /* बिलर ने गिन लिया → स्टॉक + खरीद का रिकॉर्ड + नए सामान */
 async function receive(b,btn){if(!RCV)return;btn.disabled=true;btn.textContent="⏳ चढ़ रहा है…";
   const ts=Date.now(),date=today(),why="बाज़ार खरीद "+b.no+" · "+(b.byName||"");const lines=[],diff=[],rl=[];let nNew=0;
-  try{for(const l of b.lines||[]){const got=num(RCV.got[l.lid]);rl.push({lid:l.lid,got});if(got!==num(l.qty))diff.push(`${l.name} ${l.qty} लिखे, ${got} आए`);if(!(got>0))continue;
-      let id=l.itemId&&item(l.itemId)?l.itemId:"";if(!id&&l.bar){const ex=findByCode(l.bar);if(ex)id=ex.id}
+  /* 🛡️ 11-12 ऑडिट-2: दो फोन से या आधा टूटकर दोबारा दबाने पर स्टॉक दोगुना न चढ़े — पहले ताज़ा हाल देखो, जो पंक्ति चढ़ चुकी उसे दोबारा नहीं */
+  const RD=b._rcvDone||(b._rcvDone={id:{},ok:{}});
+  try{if(!S.demo&&S.db){const fr=await S.db.collection("mbuys").doc(b.id).get();const fd=fr.exists?fr.data():{};if(fd.status==="recv"){b.status="recv";b.recv=fd.recv;RCV=null;draw();toast("यह खरीद पहले ही पक्की हो चुकी — "+((fd.recv&&fd.recv.byName)||""));return}}
+    for(const l of b.lines||[]){const got=num(RCV.got[l.lid]);rl.push({lid:l.lid,got});if(got!==num(l.qty))diff.push(`${l.name} ${l.qty} लिखे, ${got} आए`);if(!(got>0))continue;
+      let id=RD.id[l.lid]&&item(RD.id[l.lid])?RD.id[l.lid]:l.itemId&&item(l.itemId)?l.itemId:"";if(!id&&l.bar){const ex=findByCode(l.bar);if(ex)id=ex.id}
       if(!id){id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const code=nextCode("kirana");
         const bar=/^\d{8,14}$/.test(l.bar||"")&&!findByCode(l.bar)?l.bar:ean13(SE.OWNPFX+code+"0");
         const it={name:l.name,hi:l.hi||"",emoji:"",cat:"kirana",sub:"",unit:"pc",size:"",mrp:num(l.mrp),sale:num(l.mrp)||0,cost:num(l.rate),code,barcode:bar,track:true,min:5,
           hue:Math.floor(Math.random()*360),order:S.items.length+1,active:true,src:"market",mp:b.no,addedBy:S.uid||"",addedByName:biller(),addedTs:ts,pending:!S.isOwner};
         if(!S.demo)await S.db.collection("items").doc(id).set(it);if(!item(id))S.items.push({id,...it});if(l.f&&!SE.photos[id])SE.photos[id]=l.f;nNew++}
-      await adjStock([[id,got]],why);
+      RD.id[l.lid]=id;if(!RD.ok[l.lid]){await adjStock([[id,got]],why);RD.ok[l.lid]=1}
       lines.push({id,name:item(id).name,unit:"pc",qty:got,rate:r2(num(l.rate)),amt:r2(got*num(l.rate)),billAmt:r2(got*num(l.rate)),prev:0,mp:l.lid})}
     if(lines.length){const t2=r2(lines.reduce((a,l)=>a+l.amt,0)),pid="pm"+b.no.replace(/\W/g,"");const pm=b.pay&&b.pay.mode;
       const pdoc={date,ts,by:S.uid||"",byName:biller(),supId:"",supName:b.shop||"बाज़ार",supPhone:b.phone||"",lines,gross:t2,disc:0,total:t2,pay:pm==="qr"?"vikram":pm==="galla"?"galla":pm==="udhar"?"udhar":"vikram",

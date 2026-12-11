@@ -23,8 +23,9 @@ SKT.billsIn=function(a,b){let out=[];dayList(a,b).forEach(d=>{if(d===S.billsDate
 const kindOf=b=>b.mode==="inst"?"inst":num(b.pay&&b.pay.udhar)>0?"ud":"";
 const itemsTxt=b=>(b.lines||[]).map(l=>(l.realName||l.name||"")).join(" ");
 SKT.rows=function(){const [a,b]=SKT.rng(),f=SKT.f,q=f.q.trim().toLowerCase();
-  const R=SKT.billsIn(a,b).filter(x=>!x.cancelled&&kindOf(x)).map(x=>({t:kindOf(x),ts:x.ts,date:x.date,party:x.partyName||x.custName||"",amt:x.mode==="inst"?num(x.total):num(x.pay.udhar),total:num(x.total),no:x.no,by:x.byName||"",n:(x.lines||[]).length,items:itemsTxt(x),pid:x.partyId||""}));
-  (S.ledger||[]).filter(l=>l.type==="jama"&&l.date>=a&&l.date<=b).forEach(l=>R.push({t:"jama",ts:l.ts,date:l.date,party:l.partyName||"",amt:num(l.amt),no:"",by:l.byName||"",mode:l.mode,pid:l.partyId||"",items:""}));
+  /* 🔒 11-12 (ऑडिट-2): साथी को सिर्फ़ अपने बिल/जमा — "साथी सिर्फ़ अपनी बिक्री देखें" */const mine=x=>S.isOwner||S.demo||!S.uid||x.by===S.uid;
+  const R=SKT.billsIn(a,b).filter(x=>!x.cancelled&&kindOf(x)&&mine(x)).map(x=>({t:kindOf(x),ts:x.ts,date:x.date,party:x.partyName||x.custName||"",amt:x.mode==="inst"?num(x.total):num(x.pay.udhar),total:num(x.total),no:x.no,by:x.byName||"",n:(x.lines||[]).length,items:itemsTxt(x),pid:x.partyId||""}));
+  (S.ledger||[]).filter(l=>l.type==="jama"&&l.date>=a&&l.date<=b&&mine(l)).forEach(l=>R.push({t:"jama",ts:l.ts,date:l.date,party:l.partyName||"",amt:num(l.amt),no:"",by:l.byName||"",mode:l.mode,pid:l.partyId||"",items:""}));
   return R.filter(r=>(f.kind==="all"||r.t===f.kind)&&(!f.who||r.by===f.who)&&(!q||[r.party,r.no,r.by,r.items].join(" ").toLowerCase().includes(q))).sort((x,y)=>y.ts-x.ts)};
 const PILL={ud:'<span class="pill red">📒 उधार</span>',inst:'<span class="pill blue">🏢 संस्था</span>',jama:'<span class="pill green">💰 जमा</span>'};
 const wd=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("hi-IN",{weekday:"short"})}catch(e){return ""}};

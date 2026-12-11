@@ -88,8 +88,10 @@ function drawCount(){
 }
 /* 🔍 मालिक की जाँच (रैक/खाने-वार): ऐप का स्टॉक और गिनती का फ़र्क तुरंत — साथी को नहीं दिखता (अंधी गिनती) */
 function updD(id){if(!S.isOwner)return;const r=document.querySelector(`[data-crow="${CSS.escape(id)}"] .ckd`),it=item(id);if(r&&it)r.outerHTML=ckDiff(it,C.n[id]).replace(/^ · /,"")}
-function ckDiff(it,v){const sys=r2(qOf(it));if(v==null)return ` · <span class="ckd">ऐप में ${sys}</span>`;const d=r2(+v-sys);return ` · <span class="ckd ${d<0?"bad":d>0?"plus":"ok"}">ऐप ${sys} → गिने ${r2(+v)} ${d===0?"✅":d>0?"(+"+d+")":"("+d+")"}</span>`}
-function setCnt(id,v){if(v==null||v==="")delete C.n[id];else{C.n[id]=Math.max(0,r2(num(v)));const it=S.items.find(i=>i.id===id);if(it)setRack(it)}saveC()}
+function ckDiff(it,v){const sys=v!=null&&C&&C.s&&C.s[it.id]!=null?r2(C.s[it.id]):r2(qOf(it));if(v==null)return ` · <span class="ckd">ऐप में ${sys}</span>`;const d=r2(+v-sys);return ` · <span class="ckd ${d<0?"bad":d>0?"plus":"ok"}">ऐप ${sys} → गिने ${r2(+v)} ${d===0?"✅":d>0?"(+"+d+")":"("+d+")"}</span>`}
+/* 🧮 11-12 (ऑडिट-2): गिनती के समय का ऐप-स्टॉक C.s में — पूरी होने तक बीच में हुई बिक्री गिनती में "कमी/ज़्यादा" न बने और स्टॉक से न मिटे */
+const snapS=it=>{if(!it)return;C.s=C.s||{};C.s[it.id]=r2(qOf(it))};
+function setCnt(id,v){if(v==null||v==="")delete C.n[id];else{C.n[id]=Math.max(0,r2(num(v)));const it=S.items.find(i=>i.id===id);if(it){setRack(it);snapS(it)}}saveC()}
 /* 🗄️ रैक-वार गिनती: रैक चुनकर जो सामान गिनो, वह उसी रैक का हो जाता है (मालिक के लिए अपने-आप सेव) */
 const racks=()=>[...new Set(S.items.map(i=>{const r=String(i.rack||""),m=/^(\d{1,2})-\d/.exec(r);return m?m[1]:r}).filter(Boolean).concat(C&&C.rack?[C.rack]:[]))].sort((a,b)=>(/^\d+$/.test(a)&&/^\d+$/.test(b))?a-b:String(a).localeCompare(b));/* 📍 11-23 जैसे खाने = रैक 11 की चिप */
 function setRack(it){if(!C.rack||it.rack===C.rack)return;if(/^\d{1,2}$/.test(C.rack)&&String(it.rack||"").startsWith(C.rack+"-"))return;/* 📍 "11" गिनते समय 11-23 वाला खाना नहीं बिगड़ता */C.rk=C.rk||{};C.rk[it.id]=C.rack;it.rack=C.rack;if(!S.demo&&S.db)S.db.doc("items/"+it.id).update({rack:C.rack}).catch(()=>{})}
@@ -97,7 +99,7 @@ SK.scanCount=function(it){
   /* 📦 23-11: पैकेट (packOf) का बारकोड स्कैन = उसके पीस वाले सामान में perPack पीस (पहले "गिनती नहीं रखी जाती" आता था) */
   let add=1;if(!it.track&&it.packOf&&+it.perPack>0){const pa=item(it.packOf);if(pa&&pa.track){add=+it.perPack;toast("📦 "+it.name+" = "+add+" पीस "+SE.capNm(pa.name)+" में");it=pa}}
   if(!it.track){toast(it.name+" की गिनती नहीं रखी जाती");return}
-  C.n[it.id]=(+C.n[it.id]||0)+add;setRack(it);saveC();toast("✓ "+it.name+" · गिने: "+C.n[it.id]+(C.rack?" · 🗄️ "+C.rack:""));
+  C.n[it.id]=(+C.n[it.id]||0)+add;setRack(it);snapS(it);saveC();toast("✓ "+it.name+" · गिने: "+C.n[it.id]+(C.rack?" · 🗄️ "+C.rack:""));
   let inp=document.querySelector(`[data-cn="${CSS.escape(it.id)}"]`);if(!inp){drawCount();inp=document.querySelector(`[data-cn="${CSS.escape(it.id)}"]`)}
   if(inp){inp.value=C.n[it.id];updD(it.id);const r=inp.closest(".cntrow");r.classList.add("ok","flash");setTimeout(()=>r.classList.remove("flash"),500);try{r.scrollIntoView({block:"nearest"})}catch(e){}}
   const d=$("#ckdone");if(d)d.textContent=Object.keys(C.n).length+" / "+tracked().length;
@@ -108,7 +110,7 @@ async function finishCount(){
   const left=T.length-ids.length,b=$("[data-ckdone]");
   if(left&&b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent=`${left} सामान नहीं गिने — फिर भी पूरी करें?`;toast(left+" सामान बाकी हैं — वो जैसे हैं वैसे रहेंगे");return}
   b.disabled=true;
-  const lines=ids.map(id=>{const it=item(id),sys=r2(qOf(it)),cnt=r2(C.n[id]),c=lossRate(it);return {id,name:it.name,code:it.code||"",unit:it.unit,sys,cnt,diff:r2(cnt-sys),cost:c,bySale:!costOf(it),val:r2((cnt-sys)*c)}});
+  const lines=ids.map(id=>{const it=item(id),now=r2(qOf(it)),sys=C.s&&C.s[id]!=null?r2(C.s[id]):now,cnt=r2(C.n[id]),c=lossRate(it);return {id,name:it.name,code:it.code||"",unit:it.unit,sys,cnt,diff:r2(cnt-sys),cost:c,bySale:!costOf(it),val:r2((cnt-sys)*c),...(now!==sys?{now}:{})}});
   const D=lines.filter(l=>l.diff!==0);
   const doc={date:today(),ts:Date.now(),start:C.start,by:S.uid||"",byName:biller(),n:lines.length,left,nDiff:D.length,
     short:r2(-D.filter(l=>l.diff<0).reduce((a,l)=>a+l.val,0)),extra:r2(D.filter(l=>l.diff>0).reduce((a,l)=>a+l.val,0)),lines};

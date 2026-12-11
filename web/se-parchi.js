@@ -6,7 +6,7 @@
    - SKP._test = data URL → टेस्ट में कैमरा नहीं खुलता। */
 (function(){
 const SKP=window.SKP={LIMIT:500,_test:null};
-SKP.need=amt=>(+amt||0)>SKP.LIMIT;
+SKP.need=amt=>(+amt||0)>=SKP.LIMIT;/* 11-12 ऑडिट-2: ठीक ₹500 पर भी पर्ची (नियम "₹500+") */
 SKP.gate=function(amt){
   if(!SKP.need(amt))return Promise.resolve("");
   if(SKP._test!==null)return Promise.resolve(SKP._test||null);
@@ -17,7 +17,7 @@ SKP.gate=function(amt){
       try{const u=window.SPH&&SPH.compress?await SPH.compress(f):null;fin(u||null)}catch(e){fin(null)}};
     window.addEventListener("focus",()=>setTimeout(()=>{if(!done&&!(inp.files&&inp.files.length))fin(null)},1500),{once:true});
     document.body.appendChild(inp);
-    if(typeof toast==="function")toast("🧾 ₹"+SKP.LIMIT+" से ऊपर — पर्ची की फ़ोटो लें");
+    if(typeof toast==="function")toast("🧾 ₹"+SKP.LIMIT+" या ज़्यादा — पर्ची की फ़ोटो लें");
     inp.click();
   });
 };

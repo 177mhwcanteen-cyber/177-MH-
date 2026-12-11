@@ -39,6 +39,9 @@ window.SNT=(function(){
       const row={id,name:nm(it)||id,unit:(it||{}).unit,morning,in:m.in,sold,oth:m.oth,now:R2(now),cut};res.stock.push(row);
       if(res.hasLog&&sold>0&&Math.abs(sold-cut)>0.01)res.bad.push({...row,why:cut<0.01?"बिका पर स्टॉक नहीं घटा":"बिका "+fq(sold,row.unit)+", स्टॉक से घटा "+fq(cut,row.unit)});
       if(now<-0.001)res.bad.push({...row,why:"स्टॉक माइनस (उल्टा) — गिनती/खरीद चढ़ाएँ"})}
+    /* 11-12 ऑडिट-2: जो सामान आज हिला ही नहीं पर पहले से माइनस है, वह भी दिखे (पहले छूट जाता था) */
+    {const old=(S.items||[]).filter(i=>i.track&&i.active!==false&&!i.virtual&&!ids.has(i.id)&&S.pstock&&S.pstock[i.id]&&n(S.pstock[i.id].qty)<-0.001);res.negOld=old.length;
+      old.slice(0,15).forEach(i=>{const q=R2(n(S.pstock[i.id].qty));res.bad.push({id:i.id,name:nm(i)||i.id,unit:i.unit,morning:q,in:0,sold:0,oth:0,now:q,cut:0,why:"पहले से स्टॉक माइनस (उल्टा) — गिनती/खरीद चढ़ाएँ"})})}
     res.stock.sort((a,b)=>b.sold-a.sold||a.name.localeCompare(b.name));
     res.low=(S.items||[]).filter(i=>i.track&&i.active!==false&&!i.virtual&&S.pstock&&S.pstock[i.id]&&n(S.pstock[i.id].qty)<=n(i.min||2)&&n(S.pstock[i.id].qty)>=0).map(i=>({name:nm(i),now:n(S.pstock[i.id].qty),min:n(i.min||2),unit:i.unit}));
     return res};

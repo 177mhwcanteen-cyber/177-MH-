@@ -68,7 +68,8 @@ SG.expAt=function(t){
   const pu=(window.SF&&SF.livePurch?SF.livePurch():[]).filter(p=>p.pay==="galla"&&at(p.ts)).reduce((a,p)=>a+num(p.paid),0);
   const out=st.outs.filter(o=>at(o.ts)).reduce((a,o)=>a+num(o.total),0)-SG.list().filter(g=>(g.kind==="back"||g.kind==="in")&&at(g.ts)).reduce((a,g)=>a+num(g.total),0);
   const rv=window.SV?SV.cashAt(S.billsDate,t0,t):0;
-  return {base,cash:r2(cash),jama:r2(jama),kh:r2(kh),pu:r2(pu),out:r2(out),rv,exp:r2(base+cash+jama-kh-pu-out+rv)};
+  const sp=window.SF&&SF.gallaSupPay?SF.gallaSupPay(S.billsDate,t0,t):0;/* 11-12 ऑडिट-2: सप्लायर को गल्ले से दिया */
+  return {base,cash:r2(cash),jama:r2(jama),kh:r2(kh),pu:r2(pu+sp),sp:r2(sp),out:r2(out),rv,exp:r2(base+cash+jama-kh-pu-sp-out+rv)};
 };
 /* 📱 11-12: UPI का मिलान — ऐप के बिलों/उधारी-वसूली में आया UPI (समय t तक) बनाम साथी ने QR/बैंक ऐप देखकर लिखा */
 SG.upiApp=function(t){t=t||Date.now();const b=(S.dayBills||[]).filter(b=>!b.cancelled&&b.mode!=="inst"&&(b.settleTs||b.ts)<=t).reduce((a,b)=>a+num(b.pay&&b.pay.upi),0);

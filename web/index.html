@@ -2005,7 +2005,7 @@ async function adjStock(pairs,why){
     catch(e){toast("स्टॉक अपडेट नहीं हुआ — नेट देखें")}}
 }
 function packMap(id,q){const it=item(id);return it&&it.packOf&&+it.perPack>0&&item(it.packOf)?[it.packOf,r2(q*it.perPack)]:[id,q]}
-function trackedPairs(lines,sign){return lines.filter(l=>{const it=item(l.id);return it&&(it.track||(it.packOf&&item(it.packOf)?.track))}).map(l=>packMap(l.id,sign*l.qty))}
+function trackedPairs(lines,sign){return lines.filter(l=>{const it=item(l.id);return it&&(it.track||(it.packOf&&+it.perPack>0&&item(it.packOf)?.track))})/* 11-12 ऑडिट-2: perPack 0 वाला पैकेट पीस-स्टॉक में ग़लत id पर न घटे */.map(l=>packMap(l.id,sign*l.qty))}
 async function handleScan(code){
   code=window.SE&&SE.normCode?SE.normCode(code):String(code||"").trim();if(!code)return;
   if(window.SA&&SA.scan(code))return;/* 🔢 बिल का बारकोड (BW-…) = वही बिल + वापसी */
@@ -2430,7 +2430,7 @@ function cashCalc(d){
   const sale=liveBills().filter(b=>b.mode!=="inst");
   const cashSale=r2(sale.reduce((a,b)=>a+(b.pay.cash||0),0));
   const jamaCash=r2(S.ledger.filter(l=>l.date===d&&l.type==="jama"&&l.mode!=="upi"&&l.mode!=="return").reduce((a,l)=>a+l.amt,0));
-  const khCash=r2(S.kharch.filter(k=>k.mode!=="upi").reduce((a,k)=>a+(+k.amt||0),0)+(window.SF?SF.gallaPaid():0));
+  const khCash=r2(S.kharch.filter(k=>k.mode!=="upi").reduce((a,k)=>a+(+k.amt||0),0)+(window.SF?SF.gallaPaid():0)+(window.SF&&SF.gallaSupPay?SF.gallaSupPay(d):0));
   const khAll=r2(S.kharch.reduce((a,k)=>a+(+k.amt||0),0));
   const cl=S.close||{};const G=window.SG?SG.forCalc():null;
   const float=G&&G.float!=null?G.float:cl.float!=null&&cl.float!==""?+cl.float:(+S.settings.float||0);
