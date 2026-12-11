@@ -823,7 +823,8 @@ SR.kharchSheet=function(){
     const what=$("#qkW").value.trim(),amt=r2(parseFloat(String($("#qkA").value).replace(",","."))||0);
     if(!what||!(amt>0)){toast("किस चीज़ का और कितने रुपये — दोनों लिखें");return}
     const kb=e.target.closest("[data-qksave]");if(kb.dataset.busy)return;kb.dataset.busy="1";kb.disabled=true;/* 23-11: दो बार दबने पर दो खर्चे नहीं — 24-11: रोक सिर्फ़ इसी बटन पर */
-    const k={what,amt,mode,ts:Date.now(),by:S.uid||"",byName:biller()};
+    let ph="";if(window.SKP){ph=await SKP.gate(amt);if(ph===null){delete kb.dataset.busy;kb.disabled=false;toast(SKP.MSG);return}}/* 🧾 11-12: ₹500+ पर पर्ची की फ़ोटो */
+    const k={what,amt,mode,ts:Date.now(),by:S.uid||"",byName:biller(),...(ph?{ph}:{})};
     try{if(S.demo)S.kharch.push({id:"k"+k.ts,...k});else await S.db.collection("days/"+today()+"/kharch").doc("k"+k.ts.toString(36)).set(k);closeSheet();toast("💸 "+what+" "+rs(amt)+" जुड़ा")}catch(err){delete kb.dataset.busy;kb.disabled=false;toast("खर्चा सेव नहीं हुआ")}
   };
   setTimeout(()=>{const x=$("#qkW");if(x)x.focus()},120);

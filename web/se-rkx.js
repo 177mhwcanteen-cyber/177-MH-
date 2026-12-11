@@ -270,13 +270,21 @@ function jScan(code){const c=String(code||"").trim().toUpperCase(),m=/^R(\d{1,2}
   if(!it){toast("⚠ यह बारकोड ऐप में नहीं ("+code+") — पहले सामान जोड़ें");return true}jScanItem(it);return true}
 function jFootHTML(){const R=jRows(V.jk),n=R.filter(r=>r.cnt!=null||r.gone).length,df=R.filter(r=>r.cnt!=null&&r.app!=null&&Math.abs(r.cnt-r.app)>1e-9).length,nw=R.filter(r=>r.isNew).length;
   return `<div class="jf-s"><b>${n}/${R.length}</b> गिने${df&&!jBlind()?` · <em>${df} में फ़र्क</em>`:""}${nw?` · ➕ ${nw} नए`:""}</div><button type="button" class="big jf-go" data-jdone ${n?"":"disabled"}>✓ जाँच पूरी — विक्रम जी को भेजें</button>`}
+/* 📅 11-12 (ऑडिट-सूची 15, cycle count): रोज़ 3 खानों की अपने-आप बारी — सारे दुकान-खाने (जिनमें सामान है) एक तय क्रम में,
+   हर दिन अगले 3; पूरा घूमने के बाद फिर शुरू। आज जाँचे = ✓। गिनती वही "🔍 जाँच" वाली (मालिक को रिपोर्ट, साथी अंधी गिनती)। */
+SRX.BAARI=3;
+SRX.baari=function(day){const C=[];RL().forEach(x=>{for(let i=1;i<=x.n;i++){const c=x.r+"-"+i;if(can(c)===c&&SRX.at(c).length)C.push(c)}});
+  if(!C.length)return [];const d=String(day||(typeof today==="function"?today():"")),t=Date.parse(d+"T00:00:00Z");const di=Math.floor((isNaN(t)?Date.now():t)/864e5);
+  const st=(di*SRX.BAARI)%C.length,out=[];for(let i=0;i<Math.min(SRX.BAARI,C.length);i++)out.push(C[(st+i)%C.length]);return out};
+function baariHTML(){let B;try{B=SRX.baari()}catch(e){return ""}if(!B.length)return "";const dn=B.filter(jChecked).length;
+  return `<div class="rx-baari" role="region" aria-label="आज की बारी"><h4 class="rx-h">📅 आज की बारी — ये ${B.length} खाने गिनें <small>${dn===B.length?"✓ सब हो गए":dn+"/"+B.length}</small></h4><div class="jk-row">${B.map(c=>`<button type="button" class="jk${jChecked(c)?" ok":""}" data-jk="${c}"><b>${H(c)}</b><small>${SRX.at(c).length} सामान${jChecked(c)?" ✓":""}</small></button>`).join("")}</div></div>`}
 function jchHTML(){SRX.jLoad().then(()=>{if(V.open&&V.tab==="jch"&&!$("#rxMain input:focus"))0});const cam=camOnNow(),Rl=RL();
   const search=`<div class="rx-search"><span aria-hidden="true">🔍</span><input id="srxJq" placeholder="सामान स्कैन करें · या रैक 7 / खाना 7-4 / नाम" value="${H(V.jq)}" autocomplete="off" enterkeyhint="go" aria-label="रैक, खाना या सामान"></div><div id="rxJh" class="rx-hits">${jHitsHTML()}</div>`;
   const rackChips=r=>{const x=Rl.find(v=>v.r===+r);if(!x)return "";const M={};act().forEach(it=>SRX.locs(it).forEach(l=>{if(l.k)M[l.k]=(M[l.k]||0)+1}));
     return `<div class="jk-row">${[...Array(x.n)].map((_,i)=>{const c=x.r+"-"+(i+1);if(can(c)!==c)return "";return `<button type="button" class="jk${V.jk===c?" on":""}${jChecked(c)?" ok":""}" data-jk="${c}"><b>${H(c)}</b><small>${M[c]||0} सामान${jChecked(c)?" ✓":""}</small></button>`}).join("")}</div>`};
   if(!V.jk&&!V.jr){return `${V.pend?`<div class="rx-pre">📍 <b>${H(NM(item(V.pend)||{name:""}))}</b> — किस खाने में है? नीचे रैक/खाना चुनें या खाने का स्टिकर स्कैन करें <button type="button" class="lnk" data-jpend0>✕</button></div>`:""}
     <div class="rx-hero${cam?" rx-cam":""}" ${cam?"":'data-rxcam role="button" tabindex="0"'}><div class="rx-bcode" aria-hidden="true"><span></span></div><div class="rx-ht"><b>${cam?"कैमरा चालू — किसी भी सामान का बारकोड दिखाएँ":"किसी भी सामान का बारकोड स्कैन करें"}</b><span>उसका रैक और खाना अपने-आप खुलेगा, वहाँ का सारा सामान फोटो के साथ</span></div></div>
-    ${search}<h4 class="rx-h">🗄️ या रैक चुनें <small>${JLOG.length?"आज "+JLOG.length+" खाने जाँचे":""}</small></h4>
+    ${baariHTML()}${search}<h4 class="rx-h">🗄️ या रैक चुनें <small>${JLOG.length?"आज "+JLOG.length+" खाने जाँचे":""}</small></h4>
     <div class="jr-grid">${Rl.map(x=>{let done=0;for(let k=1;k<=x.n;k++)if(jChecked(x.r+"-"+k))done++;return `<button type="button" class="jr" data-jr="${x.r}"><span class="rx-rn">${x.r}</span><b>${H(x.nm||"रैक "+x.r)}</b><small>${x.n} खाने${done?` · ✓ ${done}`:""}</small></button>`}).join("")||'<p class="rx-none">रैक का नक्शा अभी नहीं बना</p>'}</div>${jLogHTML()}`}
   if(!V.jk)return `${search}<div class="rx-rkh"><button type="button" class="rx-mini" data-jr="0">‹ सब रैक</button><b>रैक ${V.jr}</b></div><p class="rx-lead">खाना चुनें — या उस खाने का कोई भी सामान स्कैन करें</p>${rackChips(V.jr)}${jLogHTML()}`;
   const R=jRows(V.jk);
