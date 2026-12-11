@@ -69,9 +69,12 @@ window.STR=(function(){
     const no=newNo()+"-"+tok().slice(0,3),docId="tr_"+no.replace(/[^A-Z0-9-]/gi,"")+"_"+tok(),lines=STR.cart.map(l=>({id:l.id,name:l.name,unit:l.unit,mrp:l.mrp,sale:l.sale,cost:n(l.cost),b:l.b,qty:R2(l.qty)})).filter(l=>l.qty>0),src=STR.srcBill||"";
     if(!lines.length)return;const ts=Date.now(),by=S.uid||"",byName=typeof biller==="function"?biller():"",total=R2(lines.reduce((a,l)=>a+l.qty*l.sale,0));
     const doc={no,docId,ts,date:T(),by,byName,lines,total,pcs:R2(lines.reduce((a,l)=>a+l.qty,0)),to:peerName(),...(src?{srcBill:src}:{})};
-    if(!S.demo&&S.db){await S.db.collection("transfers").doc(no).set(doc);await S.db.collection("pub").doc(docId).set({no,ts,date:doc.date,from:ORG,lines,total,...(src?{srcBill:src}:{})})}
+    const pairs=!src&&typeof trackedPairs==="function"?trackedPairs(lines.map(l=>({id:l.id,qty:l.qty})),-1):[],why="📦 "+peerName()+" को भेजा "+no;
+    /* 🧮 11-12 (ऑडिट-2 बात 18): चालान + स्टॉक घटना एक ही batch में (या सब, या कुछ नहीं) */
+    if(!S.demo&&S.db){const SP=typeof stockPairs==="function"?stockPairs(pairs):pairs,w=S.db.batch();w.set(S.db.collection("transfers").doc(no),doc);w.set(S.db.collection("pub").doc(docId),{no,ts,date:doc.date,from:ORG,lines,total,...(src?{srcBill:src}:{})});
+      if(SP.length&&typeof stockW==="function")stockW(w,SP,why,"to"+no);await w.commit();if(SP.length&&typeof stockW==="function")stockMem(SP);else if(pairs.length&&typeof adjStock==="function")await adjStock(pairs,why)}
+    else if(pairs.length&&typeof adjStock==="function")await adjStock(pairs,why);
     STR.mem=STR.mem||{};STR.mem[no]=doc;
-    const pairs=!src&&typeof trackedPairs==="function"?trackedPairs(lines.map(l=>({id:l.id,qty:l.qty})),-1):[];if(pairs.length&&typeof adjStock==="function")await adjStock(pairs,"📦 "+peerName()+" को भेजा "+no);
     STR.cart=[];STR.srcBill="";STR.skip=[];STR.open=false;STR.show(doc)}catch(e){toast("चालान नहीं बना — "+(e.code||e.message||""))}finally{STR._busy=0}};
   STR.text=d=>`📦 *चालान ${d.no}* — ${d.to||peerName()} को\n📅 ${typeof fdate==="function"?fdate(d.date):d.date} · ${d.pcs} पीस · ${RS(d.total)}\n━━━━━━━━━━━━\n`+d.lines.map((l,i)=>`${i+1}. ${l.name} × ${l.qty}`).join("\n")+`\n━━━━━━━━━━━━\nकोड: ${STR.payload(d.docId)}\n(${d.to||peerName()} ऐप में यह QR/कोड स्कैन करें)`;
   STR.a4=d=>{const qr=STR.qrURL(STR.payload(d.docId));return `<style>table{border-collapse:collapse;width:100%;font:11pt sans-serif}th,td{border:.2mm solid #999;padding:1.2mm 2mm}td.r{text-align:right}</style>
@@ -113,10 +116,13 @@ window.STR=(function(){
       const pairs=d.lines.filter(l=>n(l.recv)>0&&typeof item==="function"&&item(l.id)).map(l=>[l.id,n(l.recv)]);
       const P2=typeof trackedPairs==="function"?trackedPairs(pairs.map(([id,q])=>({id,qty:q})),1):pairs;
       const rec={docId:d.docId,no:d.no,date:T(),sentDate:d.date,ts:Date.now(),by:S.uid||"",byName:typeof biller==="function"?biller():"",lines:d.lines.map(l=>({id:l.id,name:l.name,sent:n(l.qty),recv:n(l.recv)}))};
-      if(!S.demo&&S.db){await S.db.collection("transfersIn").doc(d.docId).set(rec);await S.db.collection("pub").doc("trin_"+d.docId).set({no:d.no,ts:rec.ts,lines:rec.lines.map(l=>({id:l.id,recv:l.recv}))})}
+      /* 🧮 11-12 (ऑडिट-2 बात 18): चढ़ा-निशान + स्टॉक एक ही batch में — बीच में टूटे तो "पहले ही चढ़ चुका" पर स्टॉक गायब नहीं */
+      const why="📥 177 MH से चालान "+d.no,SP=typeof stockPairs==="function"?stockPairs(P2):P2;
+      if(!S.demo&&S.db){const w=S.db.batch();w.set(S.db.collection("transfersIn").doc(d.docId),rec);w.set(S.db.collection("pub").doc("trin_"+d.docId),{no:d.no,ts:rec.ts,lines:rec.lines.map(l=>({id:l.id,recv:l.recv}))});
+        if(SP.length&&typeof stockW==="function")stockW(w,SP,why,"ti"+d.docId);await w.commit();if(SP.length&&typeof stockMem==="function")stockMem(SP)}
+      else if(P2.length&&typeof adjStock==="function")await adjStock(P2,why);
       STR.memIn=STR.memIn||{};STR.memIn[d.docId]=rec;
       try{await STR.purchase(d)}catch(e){}
-      if(P2.length&&typeof adjStock==="function")await adjStock(P2,"📥 177 MH से चालान "+d.no);
       const short=rec.lines.filter(l=>l.recv<l.sent-0.001);STR.inc=null;if(typeof closeSheet==="function")closeSheet();
       toast("✓ चालान "+d.no+" चढ़ गया"+(short.length?" · ⚠ "+short.length+" सामान कम पहुँचे":""))}catch(e){toast("नहीं चढ़ा — "+(e.code||e.message||""))}finally{STR._busy=0}};
   /* ⚖️ 09-12-2026 पक्का नियम (विक्रम जी): 177 और भैरव एक ही संस्था — बिक्री भाव और खरीद भाव दोनों जगह एक। चालान आते ही भैरव में

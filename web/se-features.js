@@ -1387,6 +1387,15 @@ SF.doCancel=async function(b,why){
 SF.doCancel0=async function(b,why){
   const ch={cancelled:true,cancelledBy:S.uid||"",cancelByName:biller(),cancelReason:why,cancelTs:Date.now()};
   const before={cancelled:b.cancelled,cancelledBy:b.cancelledBy,cancelByName:b.cancelByName,cancelReason:b.cancelReason,cancelTs:b.cancelTs};
+  /* 🧮 11-12 (ऑडिट-2 बात 18): नेट हो तो रद्द + उधार हटना + माल वापस स्टॉक में = एक transaction (बीच में टूटे तो कुछ नहीं बदलता) */
+  if(!S.demo&&S.db&&S.db.runTransaction&&typeof stockW==="function"&&!(SB.inOutbox&&SB.inOutbox(b.no))){
+    const pairs=stockPairs(trackedPairs(SF.cancelLines(b),1)),bref=S.db.doc("days/"+b.date+"/bills/"+b.no),ud=b.pay&&num(b.pay.udhar)>0;let skip=0;
+    if(ud){try{G.okdel.add(b.no)}catch(x){}}
+    await withTimeout(S.db.runTransaction(async tx=>{const g=await tx.get(bref);if(g.exists&&(g.data()||{}).cancelled){skip=1;return}
+      tx.update(bref,ch);if(ud)tx.delete(S.db.doc("ledger/"+b.no));stockW(tx,pairs,"रद्द बिल "+b.no,"c"+b.no)}),12000);
+    Object.assign(b,ch);if(ud)S.ledger=(S.ledger||[]).filter(l=>l.id!==b.no);if(!skip)stockMem(pairs);
+    const cr0=S.isOwner&&SF.crOf(b.no);if(cr0){try{await S.db.doc("cancelReq/"+cr0.id).update({status:"approved",decidedTs:Date.now(),decidedBy:biller()})}catch(x){}S.cancelReqs=S.cancelReqs.filter(x=>x.id!==cr0.id);try{renderTabs()}catch(x){}}
+    return}
   try{await SB.patchBill(b,ch)}catch(e){Object.assign(b,before);throw e}
   if(b.pay&&num(b.pay.udhar)>0){try{G.okdel.add(b.no)}catch(x){}try{if(!S.demo&&S.db)await S.db.doc("ledger/"+b.no).delete()}catch(x){}S.ledger=(S.ledger||[]).filter(l=>l.id!==b.no)}
   try{await adjStock(trackedPairs(SF.cancelLines(b),1),"रद्द बिल "+b.no)}catch(x){}

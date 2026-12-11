@@ -6,13 +6,20 @@ const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite
 const FV=()=>window.firebase&&firebase.firestore&&firebase.firestore.FieldValue;
 const outboxGet=()=>{try{return JSON.parse(localStorage.getItem("se_outbox")||"[]")}catch(e){return []}};
 const outboxSet=o=>{try{localStorage.setItem("se_outbox",JSON.stringify(o))}catch(e){}};
-const findBill=no=>(S.dayBills||[]).find(b=>b.no===no);
+const findBill=no=>(S.dayBills||[]).find(b=>b.no===no)||(SB._old||[]).find(b=>b.no===no);
+/* ⏳ 11-12-2026 (ऑडिट-2 बात 14): पिछले 6 दिन के "भुगतान बाकी" बिल भी सूची में (पहले अगले दिन गायब) — हर दिन से सिर्फ़ settled==false वाले पढ़ता है */
+const dAdd=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return today(x)};
+SB._old=[];SB._oldT=0;
+SB.loadOld=async function(force){if(S.demo||!S.db)return;if(!force&&Date.now()-SB._oldT<10*60000)return;SB._oldT=Date.now();const L=[];
+  await Promise.all([1,2,3,4,5,6].map(async k=>{const d=dAdd(today(),-k);try{const q=await S.db.collection("days/"+d+"/bills").where("settled","==",false).get();q.docs.forEach(x=>L.push({date:d,...x.data(),no:x.data().no||x.id}))}catch(e){}}));
+  SB._old=L.filter(b=>!b.cancelled).sort((a,b)=>num(a.ts)-num(b.ts));try{SB.tick()}catch(e){}};
 /* 23-11: जिस बिल की रद्द-अर्ज़ी विक्रम जी के पास है, वह "भुगतान बाकी" में नहीं (उसका फ़ैसला मालिक के पास) */
 const crOf=no=>window.SF&&SF.crOf?SF.crOf(no):null;
-const unpaid=()=>(S.dayBills||[]).filter(b=>b.settled===false&&!b.cancelled&&b.date===today()&&!crOf(b.no));
+const unpaid=()=>(SB._old||[]).filter(b=>b.date!==today()).concat(S.dayBills||[]).filter(b=>b.settled===false&&!b.cancelled&&(b.date===today()||b.date>=dAdd(today(),-6))&&!crOf(b.no));
 SB.unpaid=unpaid;
 /* सर्वर पर या फोन (बिना नेट) में बिल बदलो */
 SB.patchBill=(b,ch)=>patchBill(b,ch);
+SB.inOutbox=no=>outboxGet().some(x=>x.bill.no===no&&!(x.done&&x.done.b));
 SB.waNotice=(txt,ph)=>{try{if(window.SE&&SE.wa)SE.wa(ph,txt);else location.href=waLink(txt,ph)}catch(e){}};
 async function patchBill(b,ch){
   Object.assign(b,ch);
@@ -155,10 +162,19 @@ async function doSettle(b,st){
     if(pay.udhar>0&&party){const ent={ts:b.ts,date:b.date,partyId:party.id,partyName:party.name,type:"udhar",amt:pay.udhar,billNo:b.no,by:S.uid||"",byName:biller()};
       if(S.demo)S.ledger.push({id:b.no,...ent});else{const o=outboxGet();const inBox=o.some(x=>x.bill.no===b.no&&!(x.done&&x.done.l));if(!inBox)await S.db.collection("ledger").doc(b.no).set(ent);if(!S.ledger.find(x=>x.id===b.no))S.ledger.push({id:b.no,...ent})}}
     if(pay.udhar>0)SB._lastUd=b;
+    if(b.date&&b.date<today()&&pay.cash>0)await SB.lateCash(b,pay.cash);
     SB.afterSettle(b);
   }catch(err){toast("सेटल नहीं हुआ: "+(err.code||err.message||""))}
 }
 
+/* 💵 पिछले दिन का बिल आज नकद सेटल: पैसा आज के गल्ले में आया, उस दिन के गल्ले में नहीं —
+   उस दिन: "📤 ⏳ बाद में मिला" (क्लियर, ok) ताकि उस दिन का "होना चाहिए" न बढ़े · आज: "📥 पैसा डाला" ताकि आज का बढ़े */
+SB.lateCash=async function(b,amt){const ts=Date.now(),by=S.uid||"",byName=biller(),note="बिल "+b.no+" ("+fdate(b.date)+") का भुगतान "+fdate(today())+" को मिला";
+  const out={kind:"out",to:"⏳ बाद में मिला",total:r2(amt),late:b.no,ok:1,okBy:"auto",note,ts,date:b.date,by,byName};
+  const inn={kind:"in",person:"बिल "+b.no,total:r2(amt),late:b.no,note,ts,date:today(),by,byName};
+  const id="lt"+String(b.no).replace(/[^\w-]/g,"");
+  try{if(S.demo||!S.db){S.galla=S.galla||[];if(!S.galla.some(g=>g.id===id+"i"))S.galla.push({id:id+"i",...inn});return}
+    await S.db.collection("days/"+b.date+"/galla").doc(id+"o").set(out);await S.db.collection("days/"+today()+"/galla").doc(id+"i").set(inn)}catch(e){toast("⚠ गल्ले में पुराने बिल का पैसा दर्ज नहीं हुआ — नेट देखें")}};
 /* ================= 🚫 बिल रद्द — साथी: अर्ज़ी (मालिक की हाँ पर); मालिक: सीधे · माल स्टॉक में वापस, उधार खाते से हटे, बिल कभी नहीं मिटता ================= */
 SB.cancelSheet=function(b){
   const own=S.isOwner&&!S.demo;
@@ -298,7 +314,7 @@ SB.aprSheet=function(){const L=SB.aprList();
 document.addEventListener("click",e=>{if(e.target.closest("[data-sbapr]"))SB.aprSheet()});
 SB.whoCount=()=>SB.oldPend().length+(S.isOwner&&SB.rmOpen().length&&!SB.rmFresh()?1:0)+SB.aprList().length;
 SB.chipsHTML=function(U){const ow=S.isOwner;
-  const chip=(b,i)=>`<span style="display:inline-flex;gap:2px"><button data-sbopen="${esc(b.no)}"><i>${i+1}</i>${esc(b.partyName&&b.partyName!=="VIP ग्राहक"?b.partyName:b.no)} · ${rs(b.total)}</button>${ow?`<button class="spx" data-sbx="${esc(b.no)}" aria-label="बिल ${esc(b.no)} नकद सेटल">✕</button>`:""}</span>`;
+  const chip=(b,i)=>`<span style="display:inline-flex;gap:2px"><button data-sbopen="${esc(b.no)}"><i>${i+1}</i>${b.date&&b.date!==today()?"📅 "+fdate(b.date).slice(0,5)+" · ":""}${esc(b.partyName&&b.partyName!=="VIP ग्राहक"?b.partyName:b.no)} · ${rs(b.total)}</button>${ow?`<button class="spx" data-sbx="${esc(b.no)}" aria-label="बिल ${esc(b.no)} नकद सेटल">✕</button>`:""}</span>`;
   return U.map(chip).join("")};
 SB.whoBoxHTML=function(){const U=unpaid(),L=S.isOwner?SB.rmOpen():[],AP=SB.aprList();
   if(!U.length&&!L.length&&!AP.length)return `<div class="sb-who"><p class="note" style="margin:0">🔔 कोई सूचना नहीं</p></div>`;
@@ -308,7 +324,8 @@ SB.whoBoxHTML=function(){const U=unpaid(),L=S.isOwner?SB.rmOpen():[],AP=SB.aprLi
 SB._sig="";SB.tick=function(){try{const n=SB.whoCount(),w=document.getElementById("who");if(w){if(n)w.dataset.n=n>99?"99+":String(n);else delete w.dataset.n}
   const sig=unpaid().filter(SB.isFresh).map(b=>b.no).join(",")+"|"+(SB.rmFresh()?1:0);if(sig===SB._sig)return;SB._sig=sig;
   const a=document.activeElement;if(S.tab!=="bill"||S.q||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||document.querySelector("#sheet .scrim"))return;renderBill()}catch(e){}};
-setInterval(SB.tick,30000);
+setInterval(()=>{SB.tick();try{SB.loadOld()}catch(e){}},30000);
+if(window.SF){const _o=SF.onDb;SF.onDb=function(db){_o(db);setTimeout(()=>{try{SB.loadOld(true)}catch(e){}},4000)}}
 SB.pendingHTML=function(){/* 27-11 (विक्रम जी): छोटी पट्टी, नंबर 1,2,3…; मालिक ✕ (दो बार) = सीधा नकद सेटल · 04-12: सिर्फ़ 5 मिनट से नए */
   const U=unpaid().filter(SB.isFresh);setTimeout(SB.tick,0);if(!U.length)return "";const ow=S.isOwner;
   const chip=(b,i)=>`<span style="display:inline-flex;gap:2px"><button data-sbopen="${esc(b.no)}"><i>${i+1}</i>${esc(b.partyName&&b.partyName!=="VIP ग्राहक"?b.partyName:b.no)} · ${rs(b.total)}</button>${ow?`<button class="spx" data-sbx="${esc(b.no)}" aria-label="बिल ${esc(b.no)} नकद सेटल">✕</button>`:""}</span>`;

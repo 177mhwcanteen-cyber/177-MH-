@@ -2005,6 +2005,11 @@ async function adjStock(pairs,why){
       else await Promise.all(part.map(([id,d])=>S.db.collection("pstock").doc(id).set({qty:SE.inc(r2(d)),ts,by,byName:bn,last:why||""},{merge:true})))}
     catch(e){toast("स्टॉक अपडेट नहीं हुआ — नेट देखें")}}
 }
+/* 🧮 11-12-2026 (ऑडिट-2 बात 18): स्टॉक की लिखाई किसी batch/transaction के अंदर — बिल रद्द, चालान भेजना/चढ़ाना एक ही चक्कर में
+   (या सब, या कुछ नहीं)। stockLog की id तय (key_k) = दोबारा चले तो नया लॉग नहीं। stockMem = फोन की याद में वही बदलाव। */
+function stockW(w,pairs,why,key){const ts=Date.now(),dt=today(),by=S.uid||"",bn=biller();pairs.forEach(([id,d],k)=>{w.set(S.db.collection("pstock").doc(id),{qty:SE.inc(r2(d)),ts,by,byName:bn,last:why||""},{merge:true});w.set(S.db.collection("stockLog").doc(String(key).replace(/[^\w-]/g,"_")+"_"+k),{itemId:id,d:r2(d),why:why||"",ts,date:dt,by,byName:bn})})}
+function stockPairs(pairs){return pairs.map(([id,d])=>packMap(id,d)).filter(p=>p[1])}
+function stockMem(pairs){for(const [id,d] of pairs){const cur=+(S.pstock[id]?.qty)||0;S.pstock[id]={...(S.pstock[id]||{}),qty:r2(cur+d),ts:Date.now()}}}
 function packMap(id,q){const it=item(id);return it&&it.packOf&&+it.perPack>0&&item(it.packOf)?[it.packOf,r2(q*it.perPack)]:[id,q]}
 function trackedPairs(lines,sign){return lines.filter(l=>{const it=item(l.id);return it&&(it.track||(it.packOf&&+it.perPack>0&&item(it.packOf)?.track))})/* 11-12 ऑडिट-2: perPack 0 वाला पैकेट पीस-स्टॉक में ग़लत id पर न घटे */.map(l=>packMap(l.id,sign*l.qty))}
 async function handleScan(code){

@@ -6,8 +6,8 @@
 (function(){const SAU=window.SAU={};
 const own=()=>typeof S!=="undefined"&&!!S.isOwner;const n=x=>+x||0;const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const RS=v=>(typeof rs==="function"?rs(v):"₹"+Math.round(v));
-SAU.COLS=[["canc","🚫 रद्द"],["edit","✏️ बाद में बदला"],["disc","🏷️ छूट"],["rate","💲 भाव बदला"],["ns","📦 बिना स्टॉक"],["ret","↩️ वापसी"],["rm","✕ हटाया"],["gl","💵 गल्ला"],["maal","🎒 माल कम"],["pk","📦 पीस-फ़र्क"],["kp","🧾 बिना पर्ची"],["cnt","🔢 गिनती-कमी"],["khd","📅 पिछली तारीख़"]];
-SAU.rows=function(d){if(!own())return [];d=d||S.repDate||S.billsDate;const M={};const g=k=>M[k||"—"]||(M[k||"—"]={nm:k||"—",canc:0,edit:0,disc:0,discAmt:0,rate:0,ns:0,ret:0,retCash:0,rm:0,gl:0,maal:0,maalAmt:0,pk:0,pkAmt:0,kp:0,cnt:0,cntAmt:0,khd:0,why:[]});
+SAU.COLS=[["canc","🚫 रद्द"],["edit","✏️ बाद में बदला"],["disc","🏷️ छूट"],["rate","💲 भाव बदला"],["ns","📦 बिना स्टॉक"],["ret","↩️ वापसी"],["rm","✕ हटाया"],["gl","💵 गल्ला"],["maal","🎒 माल कम"],["pk","📦 पीस-फ़र्क"],["kp","🧾 बिना पर्ची"],["cnt","🔢 गिनती-कमी"],["wst","🗑️ खराब"],["khd","📅 पिछली तारीख़"]];
+SAU.rows=function(d){if(!own())return [];d=d||S.repDate||S.billsDate;const M={};const g=k=>M[k||"—"]||(M[k||"—"]={nm:k||"—",canc:0,edit:0,disc:0,discAmt:0,rate:0,ns:0,ret:0,retCash:0,rm:0,gl:0,maal:0,maalAmt:0,pk:0,pkAmt:0,kp:0,cnt:0,cntAmt:0,wst:0,wstAmt:0,khd:0,why:[]});
   const B=(S.dayBills||[]).filter(b=>(b.date||d)===d);
   B.forEach(b=>{const o=g(b.byName);if(b.cancelled){o.canc++;o.why.push("रद्द "+b.no);return}
     if(b.edits&&b.edits.length)b.edits.forEach(x=>{const e=g(x.byName||b.byName);e.edit++;e.why.push("बदला "+b.no+" "+RS(n(x.totalBefore))+"→"+RS(n(x.totalAfter)))});
@@ -17,12 +17,16 @@ SAU.rows=function(d){if(!own())return [];d=d||S.repDate||S.billsDate;const M={};
   try{if(d===(typeof today==="function"?today():d)&&window.SB&&SB._rm)Object.values(SB._rm.e||{}).forEach(r=>{g(r.byName).rm++})}catch(e){}
   try{if(window.SG&&d===S.billsDate){const st=SG.state();const og=SG.openGap&&SG.openGap();if(og&&Math.abs(og.df)>20){const o=g(og.by);o.gl++;o.why.push("सुबह खोला "+RS(og.open)+", कल रात छोड़ा "+RS(og.keep)+" ("+(og.df<0?RS(-og.df)+" कम":"+"+RS(og.df))+")")}
     st.L.filter(x=>x.kind==="close"||x.kind==="count").forEach(x=>{const df=Math.round(n(x.total)-SG.expAt(x.ts).exp);if(df<-20){const o=g(x.byName);o.gl++;o.why.push((x.kind==="close"?"बंद":"गिनती")+" पर "+RS(-df)+" कम"+(x.note?" — "+x.note:" — कारण नहीं लिखा"))}});
+    (S.galla||[]).filter(x=>x.kind==="kcnt"&&!x.void&&x.date===d&&n(x.df)<-20).forEach(x=>{const o=g(x.byName);o.gl++;o.why.push("🪙 खुले के डिब्बे की अंधी गिनती में "+RS(-n(x.df))+" कम")});
     st.outs.filter(x=>!x.ok&&!x.note).forEach(x=>{const o=g(x.byName);o.gl++;o.why.push("📤 "+RS(n(x.total))+" बिना कारण")})}}catch(e){}
   try{if(window.SDN)SDN.short(d).forEach(p=>{const o=g(p.who);o.maal+=p.n;o.maalAmt+=p.amt;o.why.push("🎒 "+p.why.join(", ")+" ("+RS(p.amt)+")")})}catch(e){}
   try{SAU.pk(d).forEach(x=>{const o=g(x.who);o.pk++;o.pkAmt+=x.amt||0;o.why.push("📦 "+x.why)})}catch(e){}
   /* 🕵️ 11-12 (ऑडिट-2): और रास्ते जहाँ पैसा/माल चुपचाप गायब हो सकता है */
   try{(S.counts||[]).filter(c=>c.date===d).forEach(c=>{const o=g(c.byName);if(n(c.short)>100){o.cnt++;o.cntAmt+=n(c.short);o.why.push("🔢 गिनती में "+RS(n(c.short))+" का माल कम ("+n(c.nDiff)+" सामान)")}
     if(n(c.extra)>100)o.why.push("🔢 गिनती में "+RS(n(c.extra))+" का माल ज़्यादा — कहीं पहले बिना बिल तो नहीं बिका/ग़लत चढ़ा?")})}catch(e){}
+  /* 🗑️ 11-12 (ऑडिट-2 बात 19): खराब/एक्सपायर हटाया माल (meta/stock.wlog) + ⏳ मंज़ूरी बाकी नकद वापसी भी ऑडिटर में */
+  try{if(d===S.billsDate)((S.stock&&S.stock.wlog)||[]).forEach(w=>{const o=g(w.byName);const v=n(w.qty)*n(w.cost);o.wst++;o.wstAmt+=v;o.why.push("🗑️ खराब "+(w.name||"")+" "+n(w.qty)+(w.reason?" ("+w.reason+")":"")+(v?" "+RS(v):""))})}catch(e){}
+  try{(window.SV&&SV.pending?SV.pending():[]).filter(r=>r.date===d).forEach(r=>{const o=g(r.byName);o.ret++;o.why.push("⏳ "+RS(n(r.total))+" नकद वापसी आपकी मंज़ूरी को (बिल "+(r.billNo||"")+")")})}catch(e){}
   try{if(d===S.billsDate){const dk=t=>typeof today==="function"?today(new Date(t)):d;
     (S.kharch||[]).forEach(k=>{if(k.ts&&dk(k.ts)>d){const o=g(k.byName);o.khd++;o.why.push("📅 ख़र्च "+(k.what||"")+" "+RS(n(k.amt))+" "+dk(k.ts)+" को पिछली तारीख़ पर लिखा")}});
     const kt={};(S.kharch||[]).filter(k=>k.mode!=="upi").forEach(k=>{const nm=k.byName||"—";kt[nm]=(kt[nm]||0)+n(k.amt)});Object.keys(kt).forEach(nm=>{if(kt[nm]>=2000){const o=g(nm);o.why.push("💸 आज कुल नकद ख़र्च "+RS(kt[nm]))}})}}catch(e){}
@@ -30,7 +34,7 @@ SAU.rows=function(d){if(!own())return [];d=d||S.repDate||S.billsDate;const M={};
     if(st.close&&(st.close.keep==null||st.close.keep==="")){const o=g(st.close.byName);o.gl++;o.why.push("💵 बंदी पर \"कल के लिए छोड़ा\" नहीं लिखा — सुबह मिलान नहीं होगा")}
     const t0=st.open?st.open.ts:0,t1=st.close?st.close.ts:0;if(t0||t1)(S.dayBills||[]).filter(b=>!b.cancelled&&b.mode!=="inst"&&n(b.pay&&b.pay.cash)>0).forEach(b=>{const t=b.settleTs||b.ts;if((t0&&t<t0)||(t1&&t>t1)){const o=g(b.byName);o.gl++;o.why.push("💵 बिल "+b.no+" नकद "+RS(n(b.pay.cash))+" गल्ला "+(t0&&t<t0?"खुलने से पहले":"बंद होने के बाद")+" — गल्ले के हिसाब में नहीं")}})}}catch(e){}
   try{if(window.SKP&&d===S.billsDate)SKP.miss().forEach(k=>{const o=g(k.byName);o.kp++;o.why.push("🧾 "+(k.what||"")+" "+RS(n(k.amt))+" बिना पर्ची")})}catch(e){}
-  return Object.values(M).map(o=>({...o,score:o.cnt*3+o.khd*3+o.pk*3+o.kp*2+o.maal*4+o.canc*3+o.edit*3+o.gl*4+o.ns*2+o.ret*2+(o.retCash>0?2:0)+o.rate+o.disc+(o.rm>3?2:0)})).filter(o=>o.score>0).sort((a,b)=>b.score-a.score)};
+  return Object.values(M).map(o=>({...o,score:o.cnt*3+(o.wstAmt>200?2:o.wst?1:0)+o.khd*3+o.pk*3+o.kp*2+o.maal*4+o.canc*3+o.edit*3+o.gl*4+o.ns*2+o.ret*2+(o.retCash>0?2:0)+o.rate+o.disc+(o.rm>3?2:0)})).filter(o=>o.score>0).sort((a,b)=>b.score-a.score)};
 /* 📦 11-12 (ऑडिट-सूची 10): खुले और कार्टून→पीस का फ़र्क — (1) खरीद में "1 कार्टून = N पीस" पिछली बार से अलग
    (पीस कम चढ़े तो माल कम दिखेगा/ज़्यादा तो कागज़ पर बढ़ेगा); (2) पैकेट उसके अंदर के खुले पीसों की खरीद से सस्ता बिका (घाटा)।
    सिर्फ़ मालिक (own()) — रकम/खरीद भाव साथी को नहीं। */
@@ -61,7 +65,7 @@ SAU.gapHTML=function(d){let G;try{G=SAU.gaps(d)}catch(e){return ""}if(!G.length)
 SAU.count=d=>SAU.rows(d).filter(o=>o.score>=3).length;
 SAU.html=function(ctx){if(!own())return "";let R;try{R=SAU.rows()}catch(e){return ""}const GH=SAU.gapHTML();if(!R.length&&!GH)return "";
   const cell=(o,k)=>{const v=o[k];if(!v)return `<td class="sau-0">·</td>`;const red=k==="canc"||k==="edit"||k==="gl"||k==="maal"||k==="pk"||k==="kp"||k==="cnt"||k==="khd"||(k==="ret"&&o.retCash>0)||(k==="rm"&&v>3)||(k==="ns"&&v>2);
-    return `<td class="${red?"sau-r":"sau-y"}">${v}${k==="maal"&&o.maalAmt?`<small>${RS(o.maalAmt)}</small>`:""}${k==="cnt"&&o.cntAmt?`<small>${RS(o.cntAmt)}</small>`:""}${k==="pk"&&o.pkAmt?`<small>${RS(o.pkAmt)}</small>`:""}${k==="disc"&&o.discAmt?`<small>${RS(o.discAmt)}</small>`:""}${k==="ret"&&o.retCash?`<small>नकद ${RS(o.retCash)}</small>`:""}</td>`};
+    return `<td class="${red?"sau-r":"sau-y"}">${v}${k==="maal"&&o.maalAmt?`<small>${RS(o.maalAmt)}</small>`:""}${k==="cnt"&&o.cntAmt?`<small>${RS(o.cntAmt)}</small>`:""}${k==="wst"&&o.wstAmt?`<small>${RS(o.wstAmt)}</small>`:""}${k==="pk"&&o.pkAmt?`<small>${RS(o.pkAmt)}</small>`:""}${k==="disc"&&o.discAmt?`<small>${RS(o.discAmt)}</small>`:""}${k==="ret"&&o.retCash?`<small>नकद ${RS(o.retCash)}</small>`:""}</td>`};
   return `<div class="card2 sau" role="region" aria-label="ऑडिटर की नज़र"><h3>🕵️ ऑडिटर की नज़र — ${E(S.repDate||"")} <small class="note">(सिर्फ़ आपको)</small></h3>
   <p class="note" style="margin:0 0 6px">ये गिनती चोरी साबित नहीं करती — बस बताती है किससे क्या पूछना है। लाल = ज़रूर पूछें।</p>
   ${GH}${R.length?`<div class="sau-w"><table class="sau-t"><thead><tr><th>साथी</th>${SAU.COLS.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>

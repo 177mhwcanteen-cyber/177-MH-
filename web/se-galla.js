@@ -6,9 +6,9 @@
 const SG=window.SG={};
 const NOTES=[2000,500,200,100,50,20,10];/* 11-12: ₹2000 भी (विक्रम जी — नोट-वार बंदी) */
 const KIND={open:["🌅","गल्ला खोला"],count:["💵","गिनती"],out:["📤","पैसा दिया/निकाला"],close:["🔒","गल्ला बंद"],in:["📥","पैसा डाला"],back:["🔁","खरीद का हिसाब मिला"],
-  khula:["🪙","खुले दिए (डिब्बा)"],krefill:["🪙","खुले का रिफिल"],kset:["🪙","खुले का डिब्बा सेट"]};
-const KH=k=>k==="khula"||k==="krefill"||k==="kset";
-const khTxt=g=>{const f=o=>Object.entries(o||{}).sort((a,b)=>b[0]-a[0]).map(([v,c])=>c+"×₹"+v).join(" + ");return g.kind==="kset"?"डिब्बा "+rs(g.amt||0):f(g.in)+" डाले → "+f(g.out)+" निकाले"};
+  khula:["🪙","खुले दिए (डिब्बा)"],krefill:["🪙","खुले का रिफिल"],kset:["🪙","खुले का डिब्बा सेट"],kcnt:["🙈","खुले का डिब्बा गिना"]};
+const KH=k=>k==="khula"||k==="krefill"||k==="kset"||k==="kcnt";
+const khTxt=g=>{const f=o=>Object.entries(o||{}).sort((a,b)=>b[0]-a[0]).map(([v,c])=>c+"×₹"+v).join(" + ");return g.kind==="kset"?"डिब्बा "+rs(g.amt||0):g.kind==="kcnt"?"गिना "+rs(g.amt||0)+(S.isOwner?(Math.abs(+g.df||0)<=0.5?" · ✅ पूरा मिला":" · "+((+g.df)<0?rs(-g.df)+" कम":"+"+rs(g.df)+" ज़्यादा")):""):f(g.in)+" डाले → "+f(g.out)+" निकाले"};
 const ADV="🛒 खरीद के लिए साथी को";
 const SELF="🙋 साथी ने अपने लिए लिया";
 const OUT_TO=[ADV,"विक्रम जी को दिए",SELF,"बैंक में जमा","दूसरी दुकान को","दूसरा काम"];
@@ -288,7 +288,7 @@ SG.who=async function(days){days=days||30;if(!S.isOwner)return [];const L=[];
   if(S.demo||!S.db)L.push(...(S.galla||[]).filter(g=>g.kind==="out"));
   else{const ds=[];for(let k=0;k<days;k++)ds.push(dayAdd(today(),-k));
     await Promise.all(ds.map(async d=>{try{const q=await S.db.collection("days/"+d+"/galla").where("kind","==","out").get();q.docs.forEach(x=>L.push({id:x.id,date:d,...x.data()}))}catch(e){}}))}
-  return L.filter(g=>!g.void).sort((a,b)=>b.ts-a.ts)};
+  return L.filter(g=>!g.void&&!g.late).sort((a,b)=>b.ts-a.ts)};
 SG.whoSheet=async function(){if(!S.isOwner)return;
   $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="किसने कितना ले गया"><div class="grab"></div><div class="sh-head"><h3>📤 गल्ले से किसने कितना ले गया · 30 दिन</h3><button class="x" data-close aria-label="बंद करें">✕</button></div><div id="sgWho"><p class="note">⏳…</p></div></div></div>`;
   $("#sheet").onclick=async e=>{if(e.target.matches("[data-close]"))closeSheet()};

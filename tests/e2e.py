@@ -336,7 +336,8 @@ async def main():
         await pg.click("[data-ckdone]"); await pg.wait_for_timeout(200); await pg.click("[data-ckdone]"); await pg.wait_for_timeout(800)
         assert "धन्यवाद" in await pg.text_content("#toast")
         m = await pg.evaluate("window.__MOCK__"); cn = list(m["counts"].values())
-        assert cn and cn[0]["byName"] == "दिनेश जी" and m["pstock"]["k1032"]["qty"] == 3 and m["pstock"]["k1030"]["qty"] == 0, (cn, m["pstock"]["k1032"])
+        # 11-12 (विक्रम जी का फ़ैसला 6): साथी की गिनती में ₹200 या 5 पीस से बड़ा फ़र्क = मालिक की मंज़ूरी तक स्टॉक वैसा ही; छोटा फ़र्क सीधा लगे
+        assert cn and cn[0]["byName"] == "दिनेश जी" and cn[0].get("held") == 1 and m["pstock"]["k1032"]["qty"] == 31 and m["pstock"]["k1030"]["qty"] == 0, (cn, m["pstock"]["k1032"])
         print("count ok: diff", cn[0]["nDiff"], "short", cn[0]["short"])
 
         # ---------- 8) खराब माल ----------

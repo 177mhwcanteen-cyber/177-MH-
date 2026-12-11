@@ -43,7 +43,7 @@ async def main():
         assert r[2]["cap"] == 10 and r[2]["over"], r[2]
         assert not r[3]["over"] and not r[4]["over"], r
         # साथी: सीमा से ऊपर बिल नहीं बनता; मालिक: बनता (discBlock false)
-        r = await pg.evaluate("""(()=>{const it=S.items.find(i=>i.active!==false&&!i.packOf&&+i.sale>0);const b=+it.sale;
+        r = await pg.evaluate("""(()=>{let it=S.items.find(i=>i.active!==false&&!i.packOf&&+i.sale>0);if(!it){it={id:'fz1',name:'TEST ITEM',sale:100,mrp:100,unit:'pc',cat:'kirana',active:true};S.items.push(it)}const b=+it.sale;
           const ln=[{id:it.id,qty:10,board:b,rate:b*0.8}];const own=SB.discBlock(ln,0,'cash');
           S.isOwner=false;S.uid='u2';const sa=SB.discBlock(ln,0,'cash');const sa2=SB.discBlock([{id:it.id,qty:1,board:b,rate:b}],0,'cash');
           const tst=document.getElementById('toast').textContent;
@@ -110,6 +110,32 @@ async def main():
         assert "कल के लिए" in await pg.text_content("#toast"), await pg.text_content("#toast")
         await pg.screenshot(path=os.path.join(SHOTS, "faisle-close.png"))
         await pg.evaluate("closeSheet();S.isOwner=true;S.uid='own'")
+
+        # 14) पिछले दिन का "भुगतान बाकी" बिल भी सूची में (📅), आज नकद सेटल = आज के गल्ले में "📥" (उस दिन का नहीं)
+        r = await pg.evaluate("""(async()=>{const x=new Date();x.setDate(x.getDate()-2);const d=today(x);
+          SB._old=[{no:'L09-4',date:d,ts:x.getTime(),total:90,sub:90,mode:'cash',settled:false,by:'u2',byName:'मनोहर',pay:{cash:0,upi:0,udhar:0},lines:[{id:'zz',name:'T',qty:1,rate:90,amt:90}]},
+                   {no:'L01-1',date:'2020-01-01',ts:1,total:50,settled:false,lines:[]}];
+          const U=SB.unpaid().map(b=>b.no);const h=SB.chipsHTML(SB.unpaid());const g0=(S.galla||[]).length;
+          const w=document.createElement('div');w.innerHTML=h;document.body.appendChild(w);
+          const bx=w.querySelector('[data-sbx="L09-4"]');bx.click();await new Promise(r=>setTimeout(r,100));bx.click();await new Promise(r=>setTimeout(r,500));w.remove();closeSheet();
+          const b=SB._old[0];const g=(S.galla||[]).filter(z=>z.late==='L09-4');SB._old=[];
+          return {U,dt:h.includes('📅'),set:b.settled,cash:b.pay.cash,g:g.map(z=>[z.kind,z.total,z.date===today()]),still:SB.unpaid().some(z=>z.no==='L09-4')}})()""")
+        assert "L09-4" in r["U"] and "L01-1" not in r["U"] and r["dt"], r
+        assert r["set"] is True and r["cash"] == 90 and r["g"] == [["in", 90, True]] and not r["still"], r
+
+        # 19) ऑडिटर में खराब माल + मंज़ूरी बाकी वापसी
+        r = await pg.evaluate("""(()=>{const d=S.billsDate;S.stock=S.stock||{};const W=S.stock.wlog;S.stock.wlog=[{id:'zz',name:'BREAD',qty:3,cost:100,reason:'एक्सपायर',byName:'मुकेश',ts:Date.now()}];
+          S.returns.unshift({id:'v9',ask:1,kind:'sale',billNo:'L11-8',date:d,ts:Date.now(),by:'u3',byName:'रविंद्र',lines:[],total:400,refund:'cash',why:'ख़राब',good:false});
+          const R=SAU.rows(d);const h=SAU.html();S.stock.wlog=W;S.returns=S.returns.filter(x=>x.id!=='v9');
+          const m=R.find(x=>x.nm==='मुकेश')||{},v=R.find(x=>x.nm==='रविंद्र')||{};return {w:m.wst,wa:m.wstAmt,vr:(v.why||[]).join(' '),h:h.includes('🗑️ खराब')}})()""")
+        assert r["w"] == 1 and r["wa"] == 300 and "मंज़ूरी" in r["vr"] and r["h"], r
+
+        # 21) खुले के डिब्बे की अंधी गिनती: साथी को नोट नहीं दिखते, फ़र्क सिर्फ़ मालिक को
+        r = await pg.evaluate("""(async()=>{await SKH.init();S.isOwner=true;S.uid='own';await SKH.setBox({100:5,50:10,20:20,10:30},{100:5,50:10,20:20,10:30});
+          S.isOwner=false;S.uid='u2';const h=SKH.cardHTML();const ok=await SKH.blindSave({100:5,50:10,20:20,10:20});
+          const c=SKH.cntToday()[0];S.isOwner=true;S.uid='own';const ho=SKH.cardHTML();
+          return {nums:/<b>(30|20|10|5|₹[0-9,]+)<\\/b>/.test(h),btn:h.includes('data-skh="cnt"'),ok,k:c&&c.kind,df:c&&c.df,exp:c&&c.exp,own:ho.includes('अंधी गिनती')&&ho.includes('100')}})()""")
+        assert not r["nums"] and r["btn"] and r["ok"] is True and r["k"] == "kcnt" and r["df"] == -100 and r["exp"] == 1600 and r["own"], r
 
         await br.close()
     bad = [e for e in errs if "firebase" not in e.lower()]
