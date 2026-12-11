@@ -56,6 +56,7 @@ jobs:
           for f in tests/*.py; do n=$(basename $f .py); case $n in layout|a11y|e2e|audit) continue;; esac; want $n || continue
             prep; if ONLY= timeout 600 python $f /tmp/w /tmp/tsh-$n > out/t-$n.log 2>&1; then echo "PASS $n" >> out/tests.txt; else echo "FAIL $n — $(tail -n 2 out/t-$n.log | tr '\n' ' ' | cut -c1-200)" >> out/tests.txt; fi
           done
+          [ -d /tmp/tsh-look ] && cp -r /tmp/tsh-look out/look || true
           (grep -c PASS out/tests.txt || true) >> out/summary.txt; grep FAIL out/tests.txt >> out/summary.txt || true
           tail -n 3 out/*.log | head -c 4000 >> out/summary.txt
           python - <<'EOF'
