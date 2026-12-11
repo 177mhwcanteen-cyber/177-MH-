@@ -77,6 +77,22 @@ async def main():
         c = [g for g in G.values() if g.get("kind") == "count" and g.get("upi") == 250]; assert c and c[0]["notes"]["2000"] == 1 and c[0]["total"] == 2030, c
         r = await pg.evaluate("S.isOwner=true;SG.upiRow(S.galla.find(g=>g.upi===250))")
         assert "ऐप में" in r and "50" in r and "कम" in r, r
+        # 🔢 11-12: बीच से गायब बिल-नंबर (101,102,104 → 103) — बिना नेट वाला P3 भी गिना, रद्द गायब नहीं
+        gp = await pg.evaluate("""(()=>{const d=today(),E=(n,p)=>SF.encodeBill(d,n,p||0);const k=S.repDate;S.repDate=d;
+          S.dayBills=[1,2,4,7].map(n=>({no:E(n),date:d,ts:Date.now()-n*1000,byName:'मनोहर जी',pay:{cash:10},items:[]})).concat([{no:E(5,3),date:d,ts:1,byName:'दिनेश जी',pay:{}},{no:E(6),date:d,ts:2,cancelled:true,byName:'दिनेश जी',pay:{}}]);
+          const g=SAU.gaps(d).map(x=>x.s),h=SAU.html();S.repDate=k;return {g,h}})()""")
+        assert gp["g"] == [3], gp["g"]
+        assert "गायब बिल-नंबर" in gp["h"] and "#3" in gp["h"] and "मनोहर जी</b> से पूछें" in gp["h"], gp["h"][:400]
+        await pg.evaluate("S.dayBills=window._dbk")
+        # 🎒 11-12: साथी को दिया माल — दिया 10, बिका 3, वापस 1, मिला 4 → कमी 2 (₹ सिर्फ़ मालिक), ऑडिटर कार्ड में
+        dn = await pg.evaluate("""(()=>{const it=S.items.find(x=>x.active!==false&&+x.sale>0&&!x.packOf);const d=today(),t0=Date.now();S.isOwner=true;S.repDate=d;
+          SDN.D[d]={ev:{}};SDN.put({k:'give',who:'मनोहर जी',iid:it.id,q:10,ts:t0-5000,bn:'x'});
+          S.dayBills=[{no:SF.encodeBill(d,1,0),date:d,ts:t0-3000,byName:'मनोहर जी',pay:{cash:1},lines:[{id:it.id,qty:3,amt:3}]},{no:SF.encodeBill(d,2,0),date:d,ts:t0-2000,byName:'दिनेश जी',pay:{cash:1},lines:[{id:it.id,qty:5}]}];
+          SDN.put({k:'back',who:'मनोहर जी',iid:it.id,q:1,ts:t0-1000,bn:'x'});SDN.put({k:'count',who:'मनोहर जी',iid:it.id,q:4,ts:t0,bn:'x'});
+          const r=SDN.calc(d)[0];SDN.open();const ui=!!document.querySelector('.sdn-sh .sdn-t');closeSheet();
+          const h=SAU.html();S.isOwner=false;S.staff='दिनेश जी';const st=SDN.calc(d).length;S.isOwner=true;return {r,amt:2*Math.round(+it.sale*100)/100,ui,h:h.includes('माल कम'),st}})()""")
+        r = dn["r"]; assert r["give"] == 10 and r["sold"] == 3 and r["back"] == 1 and r["exp"] == 6 and r["cnt"] == 4 and r["short"] == 2, r
+        assert abs(r["amt"] - dn["amt"]) <= 1 and dn["ui"] and dn["h"] and dn["st"] == 0, dn
         await pg.evaluate("S.dayBills=window._dbk")
         await pg.evaluate("S.tab='day';showTab()"); await pg.wait_for_timeout(500)
         await pg.screenshot(path=f"{SHOTS}/2-galla-day.png", full_page=True)
@@ -143,6 +159,9 @@ async def main():
         assert r[0] == ["self", "late", "miss", "vlate"] and r[1] == [0, 12, None, 45] and r[3] == 2 and r[4] == 25 and r[5] == 2, r
         await pg.evaluate("S.isOwner=true;S.tab='day';showTab()"); await pg.wait_for_timeout(1800)
         if await pg.locator(".gtk-card").count():
+            for _ in range(20):  # 11-12: ECharts धीमे CI पर देर से बनता है — 6 से. तक रुको
+                if await pg.locator(".gtk-card .gtk-ch canvas").count(): break
+                await pg.wait_for_timeout(300)
             assert await pg.locator(".gtk-card .gtk-ch canvas").count() >= 1, "ECharts चार्ट नहीं बना"
             await pg.evaluate("document.querySelector('.gtk-card').scrollIntoView()"); await pg.wait_for_timeout(300); await pg.screenshot(path=f"{SHOTS}/6-gtk.png")
         # घंटी की पट्टी: "20 मिनट बाद" + लॉग में ring/snz
