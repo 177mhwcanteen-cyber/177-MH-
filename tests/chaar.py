@@ -87,7 +87,7 @@ async def main():
           const raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},kp.privateKey,un(o.wk));const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
           const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(o.iv)},k,un(o.ct)));return [t,o.kid,!!SCL.cardHTML()]})()""")
         assert r == ["नमस्ते 177", "t", True], r
-        S_ok = await pg.evaluate("(async()=>{const t=await SF.auditPack();return t.length>200})()"); assert S_ok
+        S_ok = await pg.evaluate("(async()=>{const t=await SF.auditPack();return t.length>200&&!t.includes('3b नहीं बना')&&t.includes('## 4. माल खरीद')})()"); assert S_ok, "ऑडिट पैक (3b गिने माल का हिसाब) टूटा"
         print("✓ Claude-डिब्बा")
 
         # 🥬 4. सब्ज़ी एक्सप्रेस पैकेट का बारकोड

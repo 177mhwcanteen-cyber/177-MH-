@@ -756,7 +756,11 @@ F. **कौन सा आँकड़ा अधूरा है** — जो ऐ
 ## 3. माल का मिलान (हर सामान)
 ${TH(["सामान","इकाई","कल रात","+खरीदा","खरीद भाव ₹","−ग्राहक","−संस्था","−खराब","होना चाहिए","रात बचा (लिखा)","कमी","कमी ₹ (बिक्री भाव)","बिक्री भाव ₹"])}
 ${T(rows.map(r=>[r.it.name,U(r.it),r.prev,r.buyQ,r.rate,r.saleQ,r.instQ,r.waste,Math.max(0,r.expect),r.close==null?"⚠ नहीं लिखा":r.close,r.short==null?"—":r.short,r.short!=null&&r.short>0?r2(r.short*num(r.it.sale)):"",num(r.it.sale)]))}
-
+${await (async()=>{/* 11-12 (Duet जाँच): पैकेट/गिने जाने वाले माल का भी पूरा हिसाब पैक में — पहले सिर्फ़ रोज़ वाले (dayRows, track नहीं) थे */
+  try{if(!window.SNT||d!==today())return "";await SNT.load();const x=SNT.calc();if(!x.stock.length)return "";
+  return `\n## 3b. गिने जाने वाले माल का हिसाब (stockLog से, पीस में) — सुबह + आया − बिका ± दूसरा = अभी\n${x.hasLog?"":"⚠ आज का स्टॉक-लॉग नहीं आया — सुबह/आया अधूरे\n"}${TH(["सामान","सुबह","+आया","−बिका (बिल)","± दूसरा (गिनती/रद्द/खराब)","अभी (ऐप)","बिल से स्टॉक घटा"])}
+${T(x.stock.map(r=>[r.name,r.morning,r.in,r.sold,r.oth,r.now,r.cut]))}
+${x.bad.length?"\n⚠ स्टॉक गड़बड़: "+x.bad.map(b=>b.name+" ("+b.why+")").join("; "):"\n✅ बिका = स्टॉक से घटा (हर सामान)"}${x.low.length?"\n📉 कम स्टॉक: "+x.low.map(l=>l.name+" "+l.now).join(", "):""}\n`}catch(e){return "\n(3b नहीं बना: "+String(e&&e.message||e).slice(0,60)+")\n"}})()}
 ## 4. माल खरीद
 ${TH(["नं","समय","दुकान","किसने","सामान","मात्रा","भाव ₹","पिछला भाव ₹","फर्क %","रकम ₹","भुगतान","फोटो"])}
 ${T(livePurch().flatMap((p,i)=>(p.lines||[]).map(l=>{const pr=lastRate(l.id,p.ts);const diff=pr&&pr.rate>0?r2((num(l.rate)-pr.rate)/pr.rate*100):"";
