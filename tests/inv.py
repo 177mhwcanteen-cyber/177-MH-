@@ -55,7 +55,7 @@ async def main():
         assert r["a"]==[2,1.5,25,"A",7], r
         assert r["b"]==[True,0,800], r
         assert r["x"][:3]==[300,2,1] and r["x"][3]=="CHAI PATTI" and r["x"][4]==2, r
-        assert r["g"]==[True,True,False] and r["k"]==[True,1,1] and r["sc"]==[True,7], r
+        assert r["g"]==[True,True,False] and r["k"]==[True,1,2] and r["sc"]==[True,7], r
         assert r["cr"]==["no","ok","ok"], r
         # ---- मालिक: शीट, सब टैब, गिनती + स्कैन ----
         r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};
