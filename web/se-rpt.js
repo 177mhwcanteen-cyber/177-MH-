@@ -265,7 +265,7 @@ SRP.day=async function(d){const c=SRP.D[d];if(c&&(d<T()||Date.now()-c.ts<120000)
   if(typeof S!=="undefined"&&d===S.billsDate){o.g=(S.galla||[]).slice();o.k=(S.kharch||[]).slice()}
   if(typeof S!=="undefined"&&!S.demo&&S.db){const get=async(f)=>{try{return await f()}catch(e){return null}};
     const [g,k,r]=await Promise.all([d===S.billsDate?null:get(async()=>(await S.db.collection("days/"+d+"/galla").get()).docs.map(x=>({id:x.id,...x.data()}))),
-      d===S.billsDate?null:get(async()=>(await S.db.collection("days/"+d+"/kharch").get()).docs.map(x=>({id:x.id,...x.data()}))),
+      d===S.billsDate?null:get(async()=>(await S.db.collection("days/"+d+"/kharch").get()).docs.map(x=>({id:x.id,...x.data()})).filter(x=>!x.void)),
       get(async()=>{const x=await S.db.doc("days/"+d+"/meta/rkchk").get();return x.exists?(x.data().log||[]):[]})]);
     if(g)o.g=g;if(k)o.k=k;if(r)o.rk=r}
   o.g=(o.g||[]).filter(x=>!x.void).sort((a,b)=>a.ts-b.ts);SRP.D[d]=o;return o};

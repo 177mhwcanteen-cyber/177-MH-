@@ -15,16 +15,16 @@ const flat=()=>!!window.__SET_FLAT__;
 const norm=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim();
 
 /* ================= ① 🏠 सब काम ================= */
-const GRP=[["roz","🧾 रोज़ का काम"],["maal","📦 माल और जगह"],["chhap","🏷️ छपाई"],["malik","📈 हिसाब और सेटिंग"]];
+const GRP=[["roz","🧾 रोज़ का काम"],["maal","📦 माल और जगह"],["chhap","🏷️ छपाई"],["malik","📈 हिसाब और सेटिंग"],["aur","☰ और — कम इस्तेमाल"]];
 const ACTS=[
  {k:"bill",i:"🧾",t:"बिलिंग",d:"सामान बेचें · बिल बनाएँ",g:"roz",tab:"bill",kw:"bill sale bechna बेचना"},
  {k:"bills",i:"📋",t:"आज के बिल",d:"बिल देखें · दोबारा छापें · वापसी",g:"roz",tab:"bills",kw:"return wapsi reprint पुराना बिल"},
  {k:"udhar",i:"📒",t:"उधार खाता",d:"किस पर कितना बाकी · जमा लें",g:"roz",tab:"udhar",kw:"credit baki khata बाकी जमा"},
  {k:"day",i:"🌙",t:"दिन का हिसाब",d:"गल्ला · खर्चा · रात का स्टॉक",g:"roz",tab:"day",kw:"galla cash kharcha expense गल्ला नकद"},
- {k:"ring",i:"🔔",t:"ऑर्डर की घंटी",d:"घर बैठे ऑर्डर पर अलार्म — ऐप बंद हो तब भी",g:"roz",run:()=>SRG.sheet(),need:"SRG",kw:"order alarm ghanti bell notification"},
- {k:"omenu",i:"🌐",t:"ऑनलाइन मेन्यू",d:"ग्राहक को क्या दिख रहा — किराना · सब्ज़ी · रसोई",g:"roz",run:()=>SON.menuSheet(),need:"SON",kw:"online menu order rasoi sabji restaurant"},
+ {k:"ring",i:"🔔",t:"ऑर्डर की घंटी",d:"घर बैठे ऑर्डर पर अलार्म — ऐप बंद हो तब भी",g:"aur",run:()=>SRG.sheet(),need:"SRG",kw:"order alarm ghanti bell notification"},
+ {k:"omenu",i:"🌐",t:"ऑनलाइन मेन्यू",d:"ग्राहक को क्या दिख रहा — किराना · सब्ज़ी · रसोई",g:"aur",run:()=>SON.menuSheet(),need:"SON",kw:"online menu order rasoi sabji restaurant"},
  {k:"khula",i:"🪙",t:"खुले का डिब्बा",d:"₹10-20-50 के खुले पैसे · बदलाव",g:"roz",run:()=>SKH.sheet(),need:"SKH",kw:"change chillar चिल्लर"},
- {k:"health",i:"📱",t:"फोन की सेहत",d:"धीमा फोन — कैश साफ़ · रीस्टार्ट · हल्का मोड",g:"roz",run:()=>SHL.open(),need:"SHL",kw:"cache kachra safai slow dheema restart phone fon ram storage"},
+ {k:"health",i:"📱",t:"फोन की सेहत",d:"धीमा फोन — कैश साफ़ · रीस्टार्ट · हल्का मोड",g:"aur",run:()=>SHL.open(),need:"SHL",kw:"cache kachra safai slow dheema restart phone fon ram storage"},
  {k:"kharid",i:"🚚",t:"माल आया",d:"सप्लायर का बिल चढ़ाएँ · कार्टून",g:"maal",tab:"kharid",kw:"purchase kharid खरीद supplier"},
  {k:"mkt",i:"🛍️",t:"बाज़ार खरीद",d:"बाज़ार से लाया सामान लिखें",g:"maal",tab:"mkt",kw:"market bazaar"},
  {k:"stock",i:"📦",t:"स्टॉक",d:"कितना बचा · कम स्टॉक · गिनती",g:"maal",tab:"stock",kw:"stock ginti count expiry एक्सपायरी"},
@@ -48,13 +48,24 @@ function bump(k){const U=LS.get("smn_use",{});U[k]=(U[k]||0)+1;LS.set("smn_use",
 SMN.go=function(k){const a=ACTS.find(x=>x.k===k);if(!a)return false;bump(k);SMN.closeHome();
   try{if(a.tab){if(window.SRX&&SRX.isOpen&&SRX.isOpen())SRX.close();S.tab=a.tab;if(a.tab==="set")SV.cur="";showTab()}else a.run()}catch(e){if(typeof toast==="function")toast("अभी नहीं खुला — दोबारा दबाएँ")}return true};
 const tile=a=>`<button type="button" class="hm-t" data-hmgo="${a.k}"><i>${a.i}</i><span><b>${H(a.t)}</b><small>${H(a.d)}</small></span></button>`;
+/* 🔁 रोज़ के काम (11-12) — ☰ में सबसे ऊपर छोटी पंक्ति: गल्ला खोलें · गिनती · बंद · पैसा दिया/डाला · खुले का डिब्बा (सीधा, एक टैप) */
+const ROZ=[["open","🌅","गल्ला खोलें"],["count","💵","गिनती"],["close","🔒","गल्ला बंद"],["out","📤","पैसा दिया"],["in","📥","पैसा डाला"]];
+function rozRun(k){const G=window.SG;/* इस फ़ाइल का SG = सेटिंग-समूह; गल्ला = window.SG */
+  if(k==="khula"){const a=ACTS.find(x=>x.k==="khula");if(a&&window[a.need]){bump("khula");SMN.closeHome();try{a.run()}catch(e){if(typeof toast==="function")toast("अभी नहीं खुला — दोबारा दबाएँ")}}return}
+  if(!G||typeof G.sheet!=="function")return;SMN.closeHome();try{G.sheet(k)}catch(e){if(typeof toast==="function")toast("अभी नहीं खुला — दोबारा दबाएँ")}}
+function rozRow(){const G=window.SG,L=[];
+  if(G&&typeof G.sheet==="function")ROZ.forEach(([k,i,t])=>L.push(`<button type="button" class="smn-roz" data-hmroz="${k}"><i>${i}</i>${H(t)}</button>`));
+  const kh=ACTS.find(x=>x.k==="khula");if(kh&&window[kh.need]&&typeof window[kh.need].sheet==="function")L.push(`<button type="button" class="smn-roz" data-hmroz="khula"><i>🪙</i>खुले का डिब्बा</button>`);
+  return L.length?`<h4 class="hm-h">🔁 रोज़ के काम</h4><div class="smn-rozr">${L.join("")}</div>`:""}
 const srow=m=>`<button type="button" class="hm-r" data-hmset="${H(m.key)}"><i>${m.i}</i><span><b>${H(m.n)}</b><small>${H(m.d)}</small></span><u>›</u></button>`;
 function homeBody(){const A=SMN.acts(),q=norm(HV.q);
   if(q){const L=A.filter(a=>norm(a.t+" "+a.d+" "+(a.kw||"")).includes(q)),M=own()?setSearch(q):[];
     return (L.length?`<div class="hm-grid">${L.map(tile).join("")}</div>`:"")+(M.length?`<h4 class="hm-h">⚙️ सेटिंग में</h4><div class="hm-list">${M.map(srow).join("")}</div>`:"")||`<p class="hm-none">"${H(HV.q)}" नहीं मिला — दूसरे शब्द से खोजें (जैसे: लेबल, उधार, प्रिंटर)</p>`}
   const U=LS.get("smn_use",{}),top=A.filter(a=>U[a.k]>=2).sort((a,b)=>U[b.k]-U[a.k]).slice(0,4);
-  return (top.length>=2?`<h4 class="hm-h">⭐ आप ज़्यादा यही करते हैं</h4><div class="hm-grid">${top.map(tile).join("")}</div>`:"")+
-    GRP.map(([g,t])=>{const L=A.filter(a=>a.g===g);return L.length?`<h4 class="hm-h">${t}</h4><div class="hm-grid">${L.map(tile).join("")}</div>`:""}).join("")}
+  const grp=([g,t])=>{const L=A.filter(a=>a.g===g);if(!L.length)return "";const G=`<div class="hm-grid">${L.map(tile).join("")}</div>`;
+    return g==="aur"?`<details class="hm-aur"><summary class="hm-h">${t} (${L.length})</summary>${G}</details>`:`<h4 class="hm-h">${t}</h4>${G}`};
+  return rozRow()+(top.length>=2?`<h4 class="hm-h">⭐ आप ज़्यादा यही करते हैं</h4><div class="hm-grid">${top.map(tile).join("")}</div>`:"")+
+    GRP.map(grp).join("")}
 function homeDraw(){let h=$("#smnHome");
   if(!h){h=document.createElement("div");h.id="smnHome";h.setAttribute("role","dialog");h.setAttribute("aria-label","सब काम");
     h.innerHTML=`<div class="hm-bar"><div class="hm-b1"><button type="button" class="hm-back" data-hmclose aria-label="बंद">‹</button><div class="hm-ttl"><b>🏠 सब काम</b><span>जो करना है, यहीं से — एक टैप</span></div></div>
@@ -62,6 +73,7 @@ function homeDraw(){let h=$("#smnHome");
     document.body.appendChild(h);
     h.addEventListener("input",e=>{if(e.target.id==="hmQ"){HV.q=e.target.value;$("#hmMain").innerHTML=homeBody()}});
     h.addEventListener("click",e=>{let b;if(e.target.closest("[data-hmclose]")){SMN.closeHome();return}
+      if((b=e.target.closest("[data-hmroz]"))){rozRun(b.dataset.hmroz);return}
       if((b=e.target.closest("[data-hmgo]"))){SMN.go(b.dataset.hmgo);return}
       if((b=e.target.closest("[data-hmset]"))){SMN.closeHome();SMN.openSet(b.dataset.hmset)}})}
   $("#hmMain").innerHTML=homeBody();document.documentElement.classList.add("smnon")}
@@ -196,6 +208,11 @@ html.smnon{overflow:hidden}
 .hm-t i,.hm-r i,.smn-row i{font-style:normal;flex:none;width:42px;height:42px;border-radius:13px;background:var(--accent-bg,#fff1e6);display:grid;place-items:center;font-size:22px}
 .hm-t span,.hm-r span,.smn-row span{flex:1;min-width:0}.hm-t b,.hm-r b,.smn-row b{display:block;font-size:15px;line-height:1.25}
 .hm-t small,.hm-r small,.smn-row small{display:block;font-size:12px;color:var(--muted);line-height:1.3;margin-top:2px}
+.smn-rozr{display:flex;flex-wrap:wrap;gap:8px}
+.smn-roz{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:0;border-radius:12px;background:var(--surface,#fff);color:var(--ink);font-size:14px;font-weight:800;box-shadow:var(--shadow)}
+.smn-roz i{font-style:normal;font-size:18px;line-height:1}.smn-roz:active{transform:scale(.97);background:var(--surface2,#f2f2f5)}
+.hm-aur summary{cursor:pointer;list-style:none;min-height:38px;display:flex;align-items:center}.hm-aur summary::-webkit-details-marker{display:none}
+.hm-aur summary::after{content:"›";margin-left:auto;color:var(--muted);font-size:20px;transition:transform .15s}.hm-aur[open] summary::after{transform:rotate(90deg)}
 .hm-list{display:grid;gap:8px}.hm-r{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:var(--surface,#fff);color:var(--ink);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow);width:100%}
 .hm-r u,.smn-row u{text-decoration:none;color:var(--muted);font-size:22px;flex:none}.hm-none,.smn-none{text-align:center;color:var(--muted);margin:28px 10px;line-height:1.5}
 /* ⚙️ सेटिंग मेन्यू */

@@ -2490,7 +2490,7 @@ function renderDay(){
     <div class="row2" style="margin:0"><input class="inp" id="kName" placeholder="किस चीज़ का खर्चा" aria-label="खर्चा किस चीज़ का"><input class="inp" id="kAmt" inputmode="decimal" placeholder="₹ रकम" aria-label="रकम"></div>
     <div class="paym" style="margin:0"><button data-km="cash" aria-pressed="true">गल्ले से नकद</button><button data-km="upi" aria-pressed="false">UPI से</button></div>
     <button class="big ghost" data-addkh>खर्चा जोड़ें</button>
-    ${S.kharch.length?`<div class="list" style="margin:0">${[...S.kharch].sort((a,b)=>b.ts-a.ts).map(k=>`<div class="li"><div class="mid"><b>${esc(k.what)}</b><span>${ftime(k.ts)} · ${k.mode==="upi"?"UPI":"नकद"} · ${esc(k.byName||"")}</span></div><div class="rt">${rs(k.amt)}${S.isOwner?`<small><button class="lnk" data-delkh="${esc(k.id)}">हटाएँ</button></small>`:""}</div></div>`).join("")}</div>`:'<p class="note" style="margin:0">आज कोई खर्चा दर्ज नहीं।</p>'}
+    ${S.kharch.length?`<div class="list" style="margin:0">${[...S.kharch].sort((a,b)=>b.ts-a.ts).map(k=>`<div class="li"><div class="mid"><b>${esc(k.what)}</b><span>${ftime(k.ts)} · ${k.mode==="upi"?"UPI":"नकद"} · ${esc(k.byName||"")}</span></div><div class="rt">${rs(k.amt)}${S.isOwner?`<small><button class="lnk" data-delkh="${esc(k.id)}">हटाएँ</button></small>`:""}</div></div>`).join("")}</div>`:'<p class="note" style="margin:0">आज कोई खर्चा दर्ज नहीं।</p>'}${S.isOwner&&(S.kharchVoid||[]).length?`<div class="list" style="margin:4px 0 0;opacity:.6">${S.kharchVoid.map(k=>`<div class="li"><div class="mid"><b style="text-decoration:line-through">${esc(k.what)}</b><span>${ftime(k.ts)} · ${esc(k.byName||"")} · हटाया ${esc(k.voidByName||"")} ${k.voidTs?ftime(k.voidTs):""}</span></div><div class="rt" style="text-decoration:line-through">${rs(k.amt)}</div></div>`).join("")}</div>`:""}
   </div>
 
   <div data-ds="maal">${pstockHTML()}</div>
@@ -2520,7 +2520,8 @@ $("#p-day").addEventListener("click",async e=>{
     const k={what,amt:r2(amt),mode:kMode,ts:Date.now(),by:S.uid||"",byName:biller()};
     try{if(S.demo)S.kharch.push({id:"k"+k.ts,...k});else await S.db.collection("days/"+S.billsDate+"/kharch").doc("k"+k.ts.toString(36)).set(k);toast(what+" "+rs(amt)+" जुड़ा");renderDay()}catch(err){toast("खर्चा सेव नहीं हुआ")}return}
   const dk=e.target.closest("[data-delkh]");if(dk){if(dk.dataset.sure!=="1"){dk.dataset.sure="1";dk.textContent="पक्का?";return}
-    try{await S.db.doc("days/"+S.billsDate+"/kharch/"+dk.dataset.delkh).delete();toast("खर्चा हटाया")}catch(err){toast("नहीं हटा")}return}
+    if(!S.isOwner){toast("खर्चा सिर्फ़ विक्रम जी हटा सकते हैं");return}
+    try{await S.db.doc("days/"+S.billsDate+"/kharch/"+dk.dataset.delkh).update({void:true,voidTs:Date.now(),voidBy:S.uid||"",voidByName:biller()||"मालिक"});toast("खर्चा हटाया — रिकॉर्ड में कटा हुआ रहेगा")}catch(err){toast("नहीं हटा")}return}
   if(e.target.closest("[data-saveclose]")){
     const c=cashCalc(S.billsDate);const fl=$("#dFloat").value.trim(),ct=$("#dCount").value.trim();
     const float=fl===""?c.float:parseFloat(fl)||0,counted=ct===""?null:parseFloat(ct)||0;
@@ -2920,9 +2921,9 @@ function subBills(){
   if(S.unsubBills)S.unsubBills();
   S.dayBills=[];
   S.unsubBills=S.db.collection("days/"+S.billsDate+"/bills").onSnapshot(s=>{const got=s.docs.map(d=>d.data()),nos=new Set(got.map(x=>x.no)),gd=S.billsDate;if(S.isOwner)guardQ(()=>guardBills(gd,got));if(S.isOwner&&window.SB&&SB.rateWatch)SB.rateWatch(got);S.dayBills=got.concat(outbox().map(x=>x.bill).filter(x=>x.date===S.billsDate&&!nos.has(x.no)));paneSoon()/* ⚡ 07-12: पहले paneSoon + सीधा renderBill = हर बिल पर दो बार */},err=>toast("बिल लोड नहीं हुए"));
-  S.unsubDay.forEach(f=>{try{f()}catch(e){}});S.stock={};S.kharch=[];S.close=null;const d="days/"+S.billsDate;
+  S.unsubDay.forEach(f=>{try{f()}catch(e){}});S.stock={};S.kharch=[];S.kharchVoid=[];S.close=null;const d="days/"+S.billsDate;
   S.unsubDay=[S.db.doc(d+"/meta/stock").onSnapshot(s=>{S.stock=s.exists?s.data():{};if(S.tab!=="day")paneSoon()},()=>{}),
-    S.db.collection(d+"/kharch").onSnapshot(s=>{S.kharch=s.docs.map(x=>({id:x.id,...x.data()}));paneSoon(S.tab!=="day")},()=>{}),
+    S.db.collection(d+"/kharch").onSnapshot(s=>{const A=s.docs.map(x=>({id:x.id,...x.data()}));S.kharch=A.filter(k=>!k.void);S.kharchVoid=A.filter(k=>k.void);/* 🕵️ 11-12: हटाया खर्चा मिटता नहीं — void + किसने/कब, मालिक को कटा हुआ दिखे */paneSoon(S.tab!=="day")},()=>{}),
     S.db.doc(d+"/meta/close").onSnapshot(s=>{S.close=s.exists?s.data():null;if(S.tab!=="day")paneSoon()},()=>{})];
   if(window.SG)S.unsubDay.push(SG.listen(S.billsDate));
 }
@@ -3038,6 +3039,7 @@ boot();
 <script src="se-wt.js"></script>
 <script src="se-lbx.js"></script>
 <script src="se-tob.js"></script>
+<script src="se-audit.js"></script>
 <script src="se-saathi.js"></script>
 <script src="se-health.js"></script>
 <script src="se-polish.js"></script>

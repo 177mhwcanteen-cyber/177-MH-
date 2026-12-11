@@ -248,6 +248,8 @@ const jRows=k=>{const d=jOf(k),here=SRX.at(k),ids=[...new Set([...here.map(i=>i.
   return {it,app:l?l.q:null,cnt:d.c[id]!=null?d.c[id]:null,isNew:d.a.includes(id)&&!here.some(i=>i.id===id),gone:d.g.includes(id),hid:d.h.includes(id)}}).filter(Boolean)
   .sort((a,b)=>(b.it.id===V.jlast)-(a.it.id===V.jlast)||(a.cnt==null)-(b.cnt==null)||String(NM(a.it)).localeCompare(String(NM(b.it))))};
 const jChecked=k=>JLOG.some(e=>e.k===k);
+/* 🙈 11-12: अंधी गिनती (Odoo/ERPNext जैसी) — साथी को ऐप की संख्या और "= X" बटन नहीं दिखते, असली गिनकर लिखना होता है; मालिक को पहले जैसा */
+const jBlind=()=>!S.isOwner;
 SRX.jLoad=async function(){if(S.demo||!S.db||Date.now()-JT<45000)return;JT=Date.now();try{const g=await S.db.doc("days/"+today()+"/meta/rkchk").get();const D=g.exists?g.data():{};JLOG=(D.log||[]).slice().sort((a,b)=>b.ts-a.ts);JAP=D.ap||{}}catch(e){}};
 function jSet(id,v,live){const d=jOf(V.jk);if(v==null||!isFinite(v))delete d.c[id];else d.c[id]=Math.max(0,Math.round(v*1000)/1000);d.g=d.g.filter(x=>x!==id);jSave();if(live){const f=$("#rxJf");if(f)f.innerHTML=jFootHTML()}}
 function jGo(v){const c=can(v);if(!c)return;if(/^\d{1,2}$/.test(c)){V.jr=+c;V.jk="";V.jq="";draw(1);return}
@@ -267,7 +269,7 @@ function jScan(code){const c=String(code||"").trim().toUpperCase(),m=/^R(\d{1,2}
   const it=typeof findByCode==="function"?findByCode(code):null;beep(!!it);if(typeof camFlash==="function")camFlash(!!it);
   if(!it){toast("⚠ यह बारकोड ऐप में नहीं ("+code+") — पहले सामान जोड़ें");return true}jScanItem(it);return true}
 function jFootHTML(){const R=jRows(V.jk),n=R.filter(r=>r.cnt!=null||r.gone).length,df=R.filter(r=>r.cnt!=null&&r.app!=null&&Math.abs(r.cnt-r.app)>1e-9).length,nw=R.filter(r=>r.isNew).length;
-  return `<div class="jf-s"><b>${n}/${R.length}</b> गिने${df?` · <em>${df} में फ़र्क</em>`:""}${nw?` · ➕ ${nw} नए`:""}</div><button type="button" class="big jf-go" data-jdone ${n?"":"disabled"}>✓ जाँच पूरी — विक्रम जी को भेजें</button>`}
+  return `<div class="jf-s"><b>${n}/${R.length}</b> गिने${df&&!jBlind()?` · <em>${df} में फ़र्क</em>`:""}${nw?` · ➕ ${nw} नए`:""}</div><button type="button" class="big jf-go" data-jdone ${n?"":"disabled"}>✓ जाँच पूरी — विक्रम जी को भेजें</button>`}
 function jchHTML(){SRX.jLoad().then(()=>{if(V.open&&V.tab==="jch"&&!$("#rxMain input:focus"))0});const cam=camOnNow(),Rl=RL();
   const search=`<div class="rx-search"><span aria-hidden="true">🔍</span><input id="srxJq" placeholder="सामान स्कैन करें · या रैक 7 / खाना 7-4 / नाम" value="${H(V.jq)}" autocomplete="off" enterkeyhint="go" aria-label="रैक, खाना या सामान"></div><div id="rxJh" class="rx-hits">${jHitsHTML()}</div>`;
   const rackChips=r=>{const x=Rl.find(v=>v.r===+r);if(!x)return "";const M={};act().forEach(it=>SRX.locs(it).forEach(l=>{if(l.k)M[l.k]=(M[l.k]||0)+1}));
@@ -283,12 +285,12 @@ function jchHTML(){SRX.jLoad().then(()=>{if(V.open&&V.tab==="jch"&&!$("#rxMain i
   <p class="rx-lead">📷 हर स्कैन = +1, या गिनती लिखें · <b>🏷️</b> = गिनती + उतने बारकोड छपें, फिर सामान छिप जाए · <b>हरा स्विच</b> = इस खाने में नहीं (बिलिंग चालू रहती है)</p>
   <button type="button" class="big ghost jnew" data-rxcam>${camOnNow()?"📷 कैमरा चालू — नया सामान स्कैन करें":"➕ नया सामान जोड़ें (कैमरा से स्कैन)"}</button>
   ${(()=>{const hn=R.filter(r=>r.hid).length;return hn?`<button type="button" class="lnk jhid" data-jshow>${V.jshow?"🙈 पूरे हुए छिपाएँ":"✓ "+hn+" सामान पूरे (छिपे) — दिखाएँ"}</button>`:""})()}
-  <div class="jl">${R.filter(r=>!r.hid||V.jshow).length?R.filter(r=>!r.hid||V.jshow).map(r=>{const id=H(r.it.id),df=r.cnt!=null&&r.app!=null&&Math.abs(r.cnt-r.app)>1e-9,op=V.jlbl===r.it.id&&!r.gone;return `<div class="jrow${r.gone?" gone":""}${r.isNew?" nw":""}${df?" df":""}${r.hid?" hid":""}${r.it.id===V.jlast?" last":""}" data-jrow="${id}">
-    ${tileHTML(r.it)}<div class="jm"><b>${H(NM(r.it))}</b><small>${r.it.code?"#"+H(r.it.code)+" · ":""}${r.isNew?"➕ नया इस खाने में":"ऐप में: <strong>"+(r.app==null?"?":H(Qn(r.app,r.it)))+"</strong>"}${df?` · फ़र्क ${r.cnt-r.app>0?"+":""}${Math.round((r.cnt-r.app)*1000)/1000}`:""}${r.hid?" · ✓ पूरा":""}</small>
+  <div class="jl">${R.filter(r=>!r.hid||V.jshow).length?R.filter(r=>!r.hid||V.jshow).map(r=>{const id=H(r.it.id),df=r.cnt!=null&&r.app!=null&&Math.abs(r.cnt-r.app)>1e-9,op=V.jlbl===r.it.id&&!r.gone;return `<div class="jrow${r.gone?" gone":""}${r.isNew?" nw":""}${df&&!jBlind()?" df":""}${r.hid?" hid":""}${r.it.id===V.jlast?" last":""}" data-jrow="${id}">
+    ${tileHTML(r.it)}<div class="jm"><b>${H(NM(r.it))}</b><small>${r.it.code?"#"+H(r.it.code)+" · ":""}${r.isNew?"➕ नया इस खाने में":jBlind()?"🙈 गिनकर लिखें":"ऐप में: <strong>"+(r.app==null?"?":H(Qn(r.app,r.it)))+"</strong>"}${df&&!jBlind()?` · फ़र्क ${r.cnt-r.app>0?"+":""}${Math.round((r.cnt-r.app)*1000)/1000}`:""}${r.hid?" · ✓ पूरा":""}</small>
     ${r.gone?`<div class="jgone">🚫 इस खाने से हटेगा — सामान ऐप में रहेगा, बिलिंग चालू <button type="button" class="lnk" data-jback="${id}">↩ वापस</button>
       <div class="jmv"><input data-jmvk="${id}" placeholder="दूसरे खाने में है? जैसे 6-2" aria-label="किस खाने में है" autocomplete="off"><button type="button" class="chip" data-jmv="${id}">➜ वहाँ भेजें</button></div></div>`
-     :`<div class="jcnt"><button type="button" data-jn="${id}" data-d="-1" aria-label="एक कम">−</button><input inputmode="decimal" data-jcn="${id}" value="${r.cnt==null?"":H(r.cnt)}" placeholder="गिनें" aria-label="${H(NM(r.it))} कितने"><button type="button" data-jn="${id}" data-d="1" aria-label="एक और">+</button>${r.app!=null&&r.cnt==null?`<button type="button" class="jsame" data-jsame="${id}">= ${H(r.app)}</button>`:""}<button type="button" class="jlb" data-jlbl="${id}" aria-label="गिनती और बारकोड">🏷️</button>${r.cnt!=null&&!r.hid?`<button type="button" class="jok" data-jhide="${id}" aria-label="पूरा — छिपाएँ">✓</button>`:""}</div>
-     ${op?`<div class="jlp"><label>कितने हैं? (उतने बारकोड छपेंगे)</label><div class="jlp-r"><input inputmode="numeric" data-jlq="${id}" value="${H(r.cnt!=null?r.cnt:r.app!=null&&!r.isNew?r.app:"")}" aria-label="कितने"><button type="button" class="big" data-jlgo="${id}" data-p="1">🏷️ गिनती + बारकोड छापें</button></div><div class="jlp-r"><button type="button" class="chip" data-jlgo="${id}" data-p="0">✓ सिर्फ़ गिनती</button><button type="button" class="chip" data-jlx>बंद</button></div></div>`:""}`}</div>
+     :`<div class="jcnt"><button type="button" data-jn="${id}" data-d="-1" aria-label="एक कम">−</button><input inputmode="decimal" data-jcn="${id}" value="${r.cnt==null?"":H(r.cnt)}" placeholder="गिनें" aria-label="${H(NM(r.it))} कितने"><button type="button" data-jn="${id}" data-d="1" aria-label="एक और">+</button>${r.app!=null&&r.cnt==null&&!jBlind()?`<button type="button" class="jsame" data-jsame="${id}">= ${H(r.app)}</button>`:""}<button type="button" class="jlb" data-jlbl="${id}" aria-label="गिनती और बारकोड">🏷️</button>${r.cnt!=null&&!r.hid?`<button type="button" class="jok" data-jhide="${id}" aria-label="पूरा — छिपाएँ">✓</button>`:""}</div>
+     ${op?`<div class="jlp"><label>कितने हैं? (उतने बारकोड छपेंगे)</label><div class="jlp-r"><input inputmode="numeric" data-jlq="${id}" value="${H(r.cnt!=null?r.cnt:r.app!=null&&!r.isNew&&!jBlind()?r.app:"")}" aria-label="कितने"><button type="button" class="big" data-jlgo="${id}" data-p="1">🏷️ गिनती + बारकोड छापें</button></div><div class="jlp-r"><button type="button" class="chip" data-jlgo="${id}" data-p="0">✓ सिर्फ़ गिनती</button><button type="button" class="chip" data-jlx>बंद</button></div></div>`:""}`}</div>
     <button type="button" class="jsw${r.gone?" on":""}" data-${r.gone?"jback":"jgone"}="${id}" role="switch" aria-checked="${!r.gone}" aria-label="${r.gone?"वापस इस खाने में":"इस खाने में नहीं है"}" title="इस खाने में है / नहीं"><i></i><small>${r.gone?"नहीं":"है"}</small></button></div>`}).join(""):`<p class="rx-none">${R.length?"✅ इस खाने का हर सामान पूरा — ऊपर “दिखाएँ” से देखें":"✨ इस खाने में ऐप के हिसाब से कुछ नहीं — सामान स्कैन करें, यहीं जुड़ जाएगा"}</p>`}</div>
   <div class="jfoot" id="rxJf">${jFootHTML()}</div>${jLogHTML()}`}
 function jLogHTML(){const L=JLOG.slice(0,8);if(!L.length)return "";return `<h4 class="rx-h">🕘 आज की जाँच</h4><div class="rx-card rx-log">${L.map(e=>{const df=(e.rows||[]).filter(r=>r.st!=="ok").length;return `<div class="rx-li"><span><b>📍 ${H(e.k)}</b><small>${(e.rows||[]).length} सामान${df?" · "+df+" में फ़र्क/बदलाव":" · ✓ सब मिला"} · ${H(e.byName||"")} · ${new Date(e.ts).toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})}</small></span></div>`}).join("")}</div>`}
@@ -307,7 +309,7 @@ async function jchClick(e,g){let b;
   if(g("[data-jpend0]")){V.pend="";draw();return true}
   if((b=g("[data-jpick]"))){const it=item(b.dataset.jpick);if(it)jScanItem(it);return true}
   if((b=g("[data-jn]"))){const id=b.dataset.jn,d=jOf(V.jk);jSet(id,Math.max(0,(+d.c[id]||0)+(+b.dataset.d)));V.jlast=id;draw();return true}
-  if((b=g("[data-jsame]"))){const r=jRows(V.jk).find(x=>x.it.id===b.dataset.jsame);if(r)jSet(r.it.id,r.app);draw();return true}
+  if((b=g("[data-jsame]"))){if(jBlind())return true;const r=jRows(V.jk).find(x=>x.it.id===b.dataset.jsame);if(r)jSet(r.it.id,r.app);draw();return true}
   if((b=g("[data-jgone]"))){const d=jOf(V.jk),id=b.dataset.jgone;if(d.a.includes(id)&&!SRX.at(V.jk).some(i=>i.id===id)){d.a=d.a.filter(x=>x!==id);delete d.c[id]}else{if(!d.g.includes(id))d.g.push(id);delete d.c[id]}jSave();draw();return true}
   if((b=g("[data-jback]"))){const d=jOf(V.jk);d.g=d.g.filter(x=>x!==b.dataset.jback);jSave();draw();return true}
   if(g("[data-jdone]")){await jDone();return true}
@@ -329,10 +331,15 @@ async function jchClick(e,g){let b;
   return false}
 /* 📈 मालिक की रिपोर्ट: पहले (ऐप) बनाम गिना */
 SRX.chkCount=()=>{if(!JT&&!S.demo)SRX.jLoad().then(()=>{try{if(S.tab==="report"&&JLOG.length&&typeof renderReport==="function")renderReport()}catch(e){}});return JLOG.length?JLOG.length+" खाने":""};
+const jCost=it=>{try{const c=window.SF&&SF.costOf?+SF.costOf(it):+it.cost;return c>0?c:0}catch(e){return +(it&&it.cost)||0}};
+const jRs=v=>"₹"+Math.round(v).toLocaleString("en-IN");
 SRX.chkRepHTML=function(){const L=JLOG;if(!L.length)return `<div class="card2"><h3>📍 रैक जाँच</h3><p class="note">आज अभी कोई जाँच नहीं हुई — औज़ार → 📍 रैक जाँच में साथी स्कैन करके गिनते हैं।</p></div>`;
   return `<div class="card2"><h3>📍 रैक जाँच — विक्रम जी, पहले ऐप में यह था, अब गिनती में यह है</h3>${L.map(e=>{const R=(e.rows||[]),bad=R.filter(r=>r.st!=="ok"),ap=JAP[e.ts];
     return `<div class="jrep"><div class="jrh"><b>📍 ${H(e.k)}</b><span>${H(e.byName||"")} · ${new Date(e.ts).toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})} · ${R.length} सामान</span>${bad.length?"":"<em>✓ सब मिला</em>"}</div>
-    ${bad.map(r=>{const it=item(r.id);const u=it?Qn(r.cnt,it):r.cnt;return `<div class="jrr ${r.st}">${it?tileHTML(it):""}<span><b>${H(it?NM(it):r.name)}</b><small>${r.st==="new"?"➕ नया इस खाने में मिला · "+H(u):r.st==="gone"?"✕ यहाँ नहीं मिला (ऐप में "+H(r.app==null?"?":r.app)+")":"पहले "+H(r.app)+" → अब "+H(r.cnt)+" ("+(r.cnt-r.app>0?"+":"")+Math.round((r.cnt-r.app)*1000)/1000+")"}</small></span></div>`}).join("")}
+    ${(()=>{let kt=0,nc=0;const h=bad.map(r=>{const it=item(r.id);const u=it?Qn(r.cnt,it):r.cnt;
+      /* ₹ 11-12: कमी (ऐप − गिना) × खरीद भाव — सिर्फ़ मालिक */const sh=S.isOwner&&r.st==="diff"&&r.app!=null&&r.cnt<r.app?Math.round((r.app-r.cnt)*1000)/1000:0,c=sh&&it?jCost(it):0;if(sh){if(c>0)kt+=sh*c;else nc++}
+      return `<div class="jrr ${r.st}">${it?tileHTML(it):""}<span><b>${H(it?NM(it):r.name)}</b><small>${r.st==="new"?"➕ नया इस खाने में मिला · "+H(u):r.st==="gone"?"✕ यहाँ नहीं मिला (ऐप में "+H(r.app==null?"?":r.app)+")":"पहले "+H(r.app)+" → अब "+H(r.cnt)+" ("+(r.cnt-r.app>0?"+":"")+Math.round((r.cnt-r.app)*1000)/1000+")"}${sh?(c>0?` · <b class="jrs">कमी ${jRs(sh*c)}</b>`:" · <i>खरीद भाव नहीं</i>"):""}</small></span></div>`}).join("");
+      return h+(S.isOwner&&(kt>0||nc)?`<p class="jkt">कमी ${jRs(kt)}${nc?` <small>(${nc} सामान का खरीद भाव नहीं)</small>`:""}</p>`:"")})()}
     ${S.isOwner&&bad.some(r=>r.st==="diff")?(ap?`<p class="note">✓ स्टॉक में लग चुका</p>`:`<button type="button" class="big ghost" data-japply="${e.ts}">✓ गिनती सही है — स्टॉक में लगाएँ</button>`):""}</div>`}).join("")}</div>`};
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-japply]");if(!b||!S.isOwner)return;const ts=+b.dataset.japply,en=JLOG.find(x=>x.ts===ts);if(!en)return;b.disabled=true;
   const pairs=(en.rows||[]).filter(r=>r.st==="diff"&&r.app!=null).map(r=>[r.id,Math.round((r.cnt-r.app)*1000)/1000]).filter(p=>p[1]);
@@ -415,6 +422,7 @@ html.srxon header{visibility:hidden}
 .jrow.hl{animation:ctrhl 1.4s ease}.jm{display:grid;gap:4px;min-width:0}.jm b{font-size:14.5px;line-height:1.2}.jm small{font-size:12px;color:var(--muted)}.jm small strong{color:var(--ink)}
 .jcnt{display:flex;align-items:center;gap:5px}.jcnt button{border:0;background:#eef2ff;color:#1e3a8a;width:40px;height:40px;border-radius:11px;font-size:20px;font-weight:900}
 .jcnt input{width:70px;height:40px;border:1.5px solid var(--line);border-radius:11px;text-align:center;font-size:17px;font-weight:800;background:var(--surface,#fff);color:var(--ink)}
+.jkt{margin:6px 0 2px;padding:7px 10px;border-radius:10px;background:#fee2e2;color:#b91c1c;font-weight:900;font-size:15px}.jkt small{font-weight:700;font-size:12px}.jrr .jrs{color:#b91c1c}
 .jcnt .jsame{width:auto;padding:0 9px;font-size:13px;background:#f0fdfa;color:#0f766e}.jgone{font-size:13px;font-weight:800;color:#b91c1c}
 .jrow{grid-template-columns:64px 1fr 46px}.jcnt{flex-wrap:wrap}.jlp{margin-top:4px}
 .jnew{width:100%;margin:2px 0 6px}.jhid{display:block;margin:0 0 6px}.jrow.hid{opacity:.55}

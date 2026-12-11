@@ -36,7 +36,7 @@ function hooks(){if(SSW._hk)return;SSW._hk=1;
   document.addEventListener("visibilitychange",()=>{if(document.hidden){SSW.log("🌙 ऐप पीछे गया");awayBeat()}else{SSW.log("☀️ ऐप सामने");try{beat()}catch(e){}}});
 }
 SSW.start=function(){hooks();if(own())window.SSW_OWN=SSW;SSW.day1();SSW.log("📱 ऐप खुला");SSW.ip();setInterval(()=>SSW.ip(),30*60000);
-  if(window.SMN&&SMN.ACTS&&!SMN.ACTS.some(a=>a.k==="ssw"))SMN.ACTS.push({k:"ssw",i:"👀",t:"साथियों पर नज़र",d:"कौन ऑनलाइन · कब से · IP · पिछले 5 काम",g:"roz",run:()=>SSW.all(),need:"SSW_OWN",kw:"staff saathi nigrani active ip online kaam"})};
+  if(window.SMN&&SMN.ACTS&&!SMN.ACTS.some(a=>a.k==="ssw"))SMN.ACTS.push({k:"ssw",i:"👀",t:"साथियों पर नज़र",d:"कौन ऑनलाइन · कब से · IP · पिछले 5 काम",g:"aur",run:()=>SSW.all(),need:"SSW_OWN",kw:"staff saathi nigrani active ip online kaam"})};
 
 /* ---------------- मालिक: लाइव हाल ---------------- */
 const P=(x)=>{const L=(typeof S!=="undefined"&&S.presence)||[];return L.find(p=>p.uid&&p.uid===x.id)||L.find(p=>p.name===x.name)||null};
