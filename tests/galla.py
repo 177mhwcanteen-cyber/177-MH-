@@ -18,6 +18,8 @@ async def main():
         br = await p.chromium.launch()
         pg = await (await br.new_context(viewport={"width": 400, "height": 860}, service_workers="block")).new_page()
         pg.on("pageerror", lambda e: errs.append(str(e)))
+        cons = []
+        pg.on("console", lambda m: cons.append(m.type + ": " + m.text[:200]))
         await pg.add_init_script("window.__MOCK__={};window.__USERS__={};if(window===window.top)localStorage.clear();")
         await pg.route("**/lib/vendor.js", lambda r: r.fulfill(body=MOCK, content_type="application/javascript"))
         await pg.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={};", content_type="application/javascript"))
@@ -162,6 +164,9 @@ async def main():
             for _ in range(20):  # 11-12: ECharts धीमे CI पर देर से बनता है — 6 से. तक रुको
                 if await pg.locator(".gtk-card .gtk-ch canvas").count(): break
                 await pg.wait_for_timeout(300)
+            if not await pg.locator(".gtk-card .gtk-ch canvas").count():
+                dbg = await pg.evaluate("()=>{const c=document.querySelector('.gtk-card');return [!!window.echarts,!!window.GTK,c?c.innerHTML.slice(0,600):'',document.querySelectorAll('.gtk-card').length]}")
+                print("GTKDBG", dbg, [c for c in cons if 'gtk' in c or 'echarts' in c.lower() or c.startswith('warn') or c.startswith('error')][-12:])
             assert await pg.locator(".gtk-card .gtk-ch canvas").count() >= 1, "ECharts चार्ट नहीं बना"
             await pg.evaluate("document.querySelector('.gtk-card').scrollIntoView()"); await pg.wait_for_timeout(300); await pg.screenshot(path=f"{SHOTS}/6-gtk.png")
         # घंटी की पट्टी: "20 मिनट बाद" + लॉग में ring/snz
