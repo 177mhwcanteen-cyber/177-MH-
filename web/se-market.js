@@ -54,7 +54,7 @@ const tot=()=>r2((D?D.lines:[]).reduce((a,l)=>a+num(l.qty)*num(l.rate),0));
 const mrpTot=()=>r2((D?D.lines:[]).reduce((a,l)=>a+(num(l.mrp)>0?num(l.mrp)*num(l.qty):0),0));
 const costWithMrp=()=>r2((D?D.lines:[]).reduce((a,l)=>a+(num(l.mrp)>0?num(l.rate)*num(l.qty):0),0));
 function totPct(){const c=costWithMrp();return c>0?Math.round((mrpTot()-c)/c*1000)/10:null}
-function lastCost(it){const c=window.SF?SF.costOf(it):(+it.cost||0);return c>0?r2(c):0}
+function lastCost(it){if(!S.isOwner)return 0;/* 🔒 फ़ैसला 5: साथी को पिछला खरीद भाव नहीं — वह ख़ुद भाव लिखे */const c=window.SF?SF.costOf(it):(+it.cost||0);return c>0?r2(c):0}
 
 /* ---------- स्कैन (ऊपर का कैमरा, बिलिंग जैसा) ---------- */
 SM.active=()=>S.tab==="mkt"&&(VIEW==="draft"&&!!D||VIEW==="detail"&&!!RCV);
@@ -71,7 +71,7 @@ SM.scan=function(code){if(!SM.active())return false;code=String(code||"").trim()
 async function addByCode(code,ai){
   const it=findByCode(code);const ln={lid:nextLid(),bar:code,itemId:"",name:"",qty:1,rate:"",mrp:"",f:"",m:"",ts:Date.now()};
   if(it){ln.itemId=it.id;ln.name=it.name;ln.mrp=+it.mrp||"";const c=lastCost(it);if(c){ln.rate=c;ln.last=c}}
-  else{const m=await pehchan(),x=m.get(code);if(x){ln.name=x.bill;if(x.mrp)ln.mrp=+x.mrp;if(x.lastPur){ln.last=+x.lastPur;ln.rate=+x.lastPur}ln.peh=1}}
+  else{const m=await pehchan(),x=m.get(code);if(x){ln.name=x.bill;if(x.mrp)ln.mrp=+x.mrp;if(x.lastPur&&S.isOwner){ln.last=+x.lastPur;ln.rate=+x.lastPur}ln.peh=1}}
   if(D.lines.length>=MAXL){toast("एक खरीद में "+MAXL+" सामान तक");return}
   D.lines.unshift(ln);FLASH=ln.lid;save();draw();beep(true);
   toast(it?"✓ "+it.name+(ln.rate?" · पिछला भाव "+rs(ln.rate):" · भाव लिखें"):ln.name?"🗂️ "+ln.name+" (पुरानी सूची) · भाव लिखें":"🆕 नया बारकोड — नाम और भाव लिखें");
@@ -213,7 +213,7 @@ SM.badge=()=>S.isOwner?SM.pendingPay()+SM.toRecv():SM.toRecv();
 const ST=b=>`${b.status==="recv"?`<span class="pill green">📦 पक्का</span>`:`<span class="pill blue">🚚 गिनना बाकी</span>`} ${b.pay&&b.pay.status==="pending"?`<span class="pill red">💳 भुगतान बाकी</span>`:b.pay&&b.pay.status==="udhar"?`<span class="pill blue">📒 उधार</span>`:`<span class="pill green">✅ भुगतान</span>`}`;
 
 /* ---------- स्क्रीन: होम ---------- */
-function rowHTML(b){const th=(b.lines||[]).find(l=>l.f);return `<div class="mk-li" data-mkopen="${esc(b.id)}" role="button" tabindex="0">${th?`<img src="${th.f}" alt="">`:`<span class="mk-li-i">🛍️</span>`}<div class="mid"><b>${esc(b.shop||"दुकान")} <i>${rs(b.total)}</i></b><span>${esc(b.no)} · ${ftime(b.ts)} ${fdate(b.date).slice(0,5)}${S.isOwner?" · "+esc(b.byName||""):""} · ${b.n||0} सामान${b.pct!=null?` · <em class="${b.pct<LOW?"bad":""}">${b.pct}%</em>`:""}${b.recv&&b.recv.diff&&b.recv.diff.length?` · <em class="bad">⚠ ${b.recv.diff.length} फर्क</em>`:""}</span></div><div class="mk-st">${ST(b)}</div></div>`}
+function rowHTML(b){const th=(b.lines||[]).find(l=>l.f);return `<div class="mk-li" data-mkopen="${esc(b.id)}" role="button" tabindex="0">${th?`<img src="${th.f}" alt="">`:`<span class="mk-li-i">🛍️</span>`}<div class="mid"><b>${esc(b.shop||"दुकान")} ${S.isOwner||b.by===S.uid?`<i>${rs(b.total)}</i>`:""}</b><span>${esc(b.no)} · ${ftime(b.ts)} ${fdate(b.date).slice(0,5)}${S.isOwner?" · "+esc(b.byName||""):""} · ${b.n||0} सामान${b.pct!=null&&(S.isOwner||b.by===S.uid)?` · <em class="${b.pct<LOW?"bad":""}">${b.pct}%</em>`:""}${b.recv&&b.recv.diff&&b.recv.diff.length?` · <em class="bad">⚠ ${b.recv.diff.length} फर्क</em>`:""}</span></div><div class="mk-st">${ST(b)}</div></div>`}
 function findHTML(){const q=FIND.trim().toLowerCase();if(q.length<2)return "";
   const hits=[];all().forEach(b=>(b.lines||[]).forEach(l=>{if(String(l.name).toLowerCase().includes(q)||String(l.hi||"").includes(FIND.trim()))hits.push({b,l})}));
   hits.sort((x,y)=>(y.b.ts||0)-(x.b.ts||0));const shops=new Map();hits.forEach(h=>{const k=h.b.shop||h.b.no;if(!shops.has(k))shops.set(k,h)});
@@ -289,9 +289,9 @@ function finSheet(){const u=parseUpi(D.upi||"");
 
 /* ---------- स्क्रीन: एक खरीद (भुगतान / गिनकर पक्का) ---------- */
 function detailHTML(b){const own=b.by===S.uid,canRecv=b.status==="sent"&&(S.isOwner||!own),pend=b.pay&&b.pay.status==="pending";const link=payLink(b);
-  const R=RCV&&RCV.id===b.id?RCV:null;
-  return `<div class="mk-bar1"><button class="mk-back" data-mkback aria-label="वापस">‹</button><div class="mk-id"><b>${esc(b.shop||"दुकान")} · ${rs(b.total)}</b><span>${esc(b.no)} · ${fdate(b.date)} ${ftime(b.ts)} · ${esc(b.byName||"")}</span></div><div class="mk-st">${ST(b)}</div></div>
-  <div class="mk-meta">${b.phone?`<a href="tel:${esc(b.phone)}">📞 ${esc(b.phone)}</a>`:""}${b.loc?`<a target="_blank" rel="noopener" href="https://maps.google.com/?q=${b.loc.lat},${b.loc.lng}">📍 नक्शा</a>`:"<span>📍 जगह नहीं</span>"}<span>${esc(PAYN[b.pay&&b.pay.mode]||"")}</span>${b.pct!=null?`<span class="${b.pct<LOW?"bad":""}">फायदा ${b.pct}%</span>`:""}${b.ai?`<span>🤖 बिल ${esc(b.ai.supplier&&b.ai.supplier.billNo||"")}</span>`:""}</div>
+  const R=RCV&&RCV.id===b.id?RCV:null;const sr=S.isOwner||own; /* 🔒 फ़ैसला 5: माल गिनने वाले दूसरे साथी को खरीद भाव नहीं */
+  return `<div class="mk-bar1"><button class="mk-back" data-mkback aria-label="वापस">‹</button><div class="mk-id"><b>${esc(b.shop||"दुकान")}${sr?" · "+rs(b.total):""}</b><span>${esc(b.no)} · ${fdate(b.date)} ${ftime(b.ts)} · ${esc(b.byName||"")}</span></div><div class="mk-st">${ST(b)}</div></div>
+  <div class="mk-meta">${b.phone?`<a href="tel:${esc(b.phone)}">📞 ${esc(b.phone)}</a>`:""}${b.loc?`<a target="_blank" rel="noopener" href="https://maps.google.com/?q=${b.loc.lat},${b.loc.lng}">📍 नक्शा</a>`:"<span>📍 जगह नहीं</span>"}<span>${esc(PAYN[b.pay&&b.pay.mode]||"")}</span>${b.pct!=null&&sr?`<span class="${b.pct<LOW?"bad":""}">फायदा ${b.pct}%</span>`:""}${b.ai?`<span>🤖 बिल ${esc(b.ai.supplier&&b.ai.supplier.billNo||"")}</span>`:""}</div>
   ${b.note?`<p class="note">📝 ${esc(b.note)}</p>`:""}
   ${S.isOwner&&pend?`<div class="mk-pay"><h3>💳 भुगतान करें — ${rs(b.pay.amt||b.total)}</h3>
     ${link?`<div class="qrbox"><div class="qr" id="mkPayQr"></div><b>${rs(b.pay.amt||b.total)}</b><span class="note">${esc((parseUpi(b.upi)||{}).pn||"")} · ${esc((parseUpi(b.upi)||{}).pa||"")}</span></div><a class="big" href="${esc(link)}">📱 UPI ऐप में खोलें</a>`:b.qr?`<img src="${b.qr}" alt="दुकान का QR" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px"><p class="note" style="text-align:center">दूसरे फोन से स्कैन करें · रकम ${rs(b.total)} डालें</p>`:`<p class="note">दुकान का QR नहीं आया — ${b.phone?"दुकान के नंबर "+esc(b.phone)+" पर UPI करें":"खरीदार से पूछें"}</p>`}
@@ -300,9 +300,9 @@ function detailHTML(b){const own=b.by===S.uid,canRecv=b.status==="sent"&&(S.isOw
   ${b.pay&&b.pay.status==="paid"&&b.pay.paidTs?`<div class="mk-meta"><span class="ok">✅ ${fdate(today(new Date(b.pay.paidTs)))} ${ftime(b.pay.paidTs)} · ${esc(b.pay.paidBy||"")}${b.pay.utr?" · UTR "+esc(b.pay.utr):""}</span>${b.phone?`<a target="_blank" rel="noopener" href="https://wa.me/91${esc(b.phone)}?text=${encodeURIComponent("नमस्ते, 177 वेट कैंटीन की ओर से "+rs(b.pay.amt||b.total)+" का भुगतान कर दिया है"+(b.pay.utr?" (UTR "+b.pay.utr+")":"")+"। धन्यवाद — विक्रम")}">💬 दुकान को बताएँ</a>`:""}</div>${b.pay.proof?`<img src="${b.pay.proof}" alt="रसीद" class="mk-proof">`:""}`:""}
   ${b.recv?`<div class="mk-meta"><span class="ok">📦 पक्का: ${esc(b.recv.byName||"")} · ${ftime(b.recv.ts)}</span>${b.recv.diff&&b.recv.diff.length?`<span class="bad">⚠ ${b.recv.diff.map(esc).join(" · ")}</span>`:"<span class=ok>सब बराबर</span>"}</div>`:""}
   ${canRecv?`<div class="mk-rcvh">📦 <b>गिनकर पक्का करें</b><span>ऊपर कैमरे से हर सामान स्कैन करें या गिनती लिखें</span></div>`:own&&b.status==="sent"?`<p class="note">📦 दूसरे साथी (बिलर) गिनकर पक्का करेंगे — खुद की खरीद खुद पक्की नहीं होती</p>`:""}
-  <div class="mk-lines">${(b.lines||[]).map(l=>{const g=gain(l.rate,l.mrp),got=R?R.got[l.lid]:null;return `<div class="mk-ln ro ${g&&g.low?"low":""} ${R&&FLASH===l.lid?"fl":""}"><span class="mk-th">${l.f?`<img src="${l.f}" alt="">`:"📦"}${l.m?`<em class="on">🏷️</em>`:""}</span>
-    <div class="mk-mid"><b class="mk-nm">${esc(l.name)}</b><div class="mk-tags"><i class="t">${l.qty} × ${rs(l.rate)}</i>${l.mrp?`<i class="t">MRP ${rs(l.mrp)}</i>`:""}${g?`<i class="t ${g.low?"bad":"ok"}">${g.pct}%</i>`:""}${l.bar?"":`<i class="t new">बिना बारकोड</i>`}${l.gst?`<i class="t">GST ${l.gst}%</i>`:""}</div>
-    ${R?`<div class="mk-nums"><span class="mk-q"><button type="button" data-rq="${esc(l.lid)}" data-d="-1">−</button><input data-rg="${esc(l.lid)}" inputmode="decimal" value="${got}"><button type="button" data-rq="${esc(l.lid)}" data-d="1">+</button></span><i class="t ${num(got)===num(l.qty)?"ok":"bad"}">${num(got)===num(l.qty)?"✓ बराबर":"फर्क "+r2(num(got)-num(l.qty))}</i></div>`:""}</div><div class="mk-am"><b>${rs(l.amt)}</b></div></div>`}).join("")}</div>
+  <div class="mk-lines">${(b.lines||[]).map(l=>{const g=sr?gain(l.rate,l.mrp):null,got=R?R.got[l.lid]:null;return `<div class="mk-ln ro ${g&&g.low?"low":""} ${R&&FLASH===l.lid?"fl":""}"><span class="mk-th">${l.f?`<img src="${l.f}" alt="">`:"📦"}${l.m?`<em class="on">🏷️</em>`:""}</span>
+    <div class="mk-mid"><b class="mk-nm">${esc(l.name)}</b><div class="mk-tags"><i class="t">${sr?`${l.qty} × ${rs(l.rate)}`:`${l.qty} नग`}</i>${l.mrp?`<i class="t">MRP ${rs(l.mrp)}</i>`:""}${g?`<i class="t ${g.low?"bad":"ok"}">${g.pct}%</i>`:""}${l.bar?"":`<i class="t new">बिना बारकोड</i>`}${l.gst?`<i class="t">GST ${l.gst}%</i>`:""}</div>
+    ${R?`<div class="mk-nums"><span class="mk-q"><button type="button" data-rq="${esc(l.lid)}" data-d="-1">−</button><input data-rg="${esc(l.lid)}" inputmode="decimal" value="${got}"><button type="button" data-rq="${esc(l.lid)}" data-d="1">+</button></span><i class="t ${num(got)===num(l.qty)?"ok":"bad"}">${num(got)===num(l.qty)?"✓ बराबर":"फर्क "+r2(num(got)-num(l.qty))}</i></div>`:""}</div><div class="mk-am"><b>${sr?rs(l.amt):""}</b></div></div>`}).join("")}</div>
   ${canRecv?(R?`<button class="big mk-send" data-recv>✓ सब गिन लिया — पक्का करें (स्टॉक बढ़ेगा)</button>`:`<button class="big mk-send" data-rstart>📦 गिनना शुरू करें</button>`):""}
   ${b.bill?`<img src="${b.bill}" alt="दुकान का बिल" class="mk-proof">`:`<p class="note">🧾 बिल की फोटो नहीं ली गई</p>`}`}
 function rcvScan(code){const b=all().find(x=>x.id===OPEN);if(!b||!RCV)return;const l=(b.lines||[]).find(x=>x.bar===code)||(b.lines||[]).find(x=>{const it=findByCode(code);return it&&x.itemId===it.id});

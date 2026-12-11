@@ -137,6 +137,13 @@ async def main():
           return {nums:/<b>(30|20|10|5|₹[0-9,]+)<\\/b>/.test(h),btn:h.includes('data-skh="cnt"'),ok,k:c&&c.kind,df:c&&c.df,exp:c&&c.exp,own:ho.includes('अंधी गिनती')&&ho.includes('100')}})()""")
         assert not r["nums"] and r["btn"] and r["ok"] is True and r["k"] == "kcnt" and r["df"] == -100 and r["exp"] == 1600 and r["own"], r
 
+        # 5) चरण 1: खरीद भाव स्क्रीन पर सिर्फ़ मालिक को (हिसाब का lastRate वैसा ही)
+        r = await pg.evaluate("""(()=>{const it=(S.items||[]).find(i=>!i.virtual)||{id:'fz5'};S.purchHist=S.purchHist||[];
+          S.purchHist.push({id:'ph5',date:today(),ts:Date.now()+1e6,pay:'galla',lines:[{id:it.id,qty:1,rate:77,amt:77}]});
+          const o=SF.seeLr(it.id),raw=SF.lastRate(it.id);S.isOwner=false;const sa=SF.seeLr(it.id);S.isOwner=true;
+          S.purchHist=S.purchHist.filter(p=>p.id!=='ph5');return {o:o&&o.rate,raw:raw&&raw.rate,sa}})()""")
+        assert r["o"] == 77 and r["raw"] == 77 and r["sa"] is None, r
+
         # 13) एडवांस का खाता: "गल्ले से" खरीद/खर्च खुले एडवांस से जुड़े, गल्ले से दोबारा न घटे; 3 दिन+ बाकी = ऑडिटर में लाल
         r = await pg.evaluate("""(()=>{const now=Date.now(),old=new Date(now-4*864e5);S.galla=S.galla||[];S.purch=S.purch||[];S.kharch=S.kharch||[];
           S.galla.push({id:'a1',kind:'out',adv:true,to:'🛒 खरीद के लिए साथी को',total:1000,person:'मनोहर',date:today(),ts:now-36e5,byName:'विक्रम जी'});

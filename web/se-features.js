@@ -103,8 +103,10 @@ const pNet=()=>{const g=pTotal();const n=String(P.net??"").trim();return n===""?
 const pDisc=()=>r2(pTotal()-pNet());
 const pNo=(p,idx)=>{const [y,m,d]=(p?p.date:today()).split("-");return `ख-${d}/${m}-${String(idx).padStart(2,"0")}`};
 function supDue(id){const due=S.purchHist.concat(S.purch).filter((p,i,a)=>!p.cancelled&&p.supId===id&&a.findIndex(x=>x.id===p.id)===i).reduce((a,p)=>a+num(p.due),0);const paid=S.supPay.filter(x=>x.supId===id).reduce((a,x)=>a+num(x.amt),0);return r2(due-paid-(window.SV?SV.supCredit(id):0))}
+// 🔒 फ़ैसला 5 (11-12): खरीद भाव स्क्रीन पर सिर्फ़ मालिक को — हिसाब (बिल-पंक्ति cost, prev) वैसा ही
+const seeLr=id=>S.isOwner?lastRate(id):null;
 function rateBadge(id,rate){
-  const l=lastRate(id);if(!l||!(rate>0))return "";const d=r2(rate-l.rate);
+  const l=seeLr(id);if(!l||!(rate>0))return "";const d=r2(rate-l.rate);
   const when=l.date?" ("+fdate(l.date).slice(0,5)+")":"";
   if(Math.abs(d)<0.5)return `<span class="pill green">पिछली बार भी ${rs(l.rate)}${when}</span>`;
   const pct=Math.round(d/l.rate*100);
@@ -114,8 +116,8 @@ const uOf=it=>it?(UNITS[it.unit]||it.unit):"नग";
 function pPick(){const qq=(P.q||"").trim().toLowerCase().replace(/\s*\d+([.,]\d+)?\s*(kg|किलो)?$/i,"").trim();
   return S.items.filter(i=>i.active!==false&&!i.virtual&&(!qq||(i.name+" "+(i.hi||"")+" "+(i.alias||"")+" "+i.id+" "+(i.code||"")+" "+(window.SN?SN.en(i):"")).toLowerCase().includes(qq)))}
 function pGridHTML(){
-  return pPick().map(it=>{const lr=lastRate(it.id);const inC=P.lines.filter(l=>l.id===it.id).reduce((a,l)=>a+num(l.qty),0);
-    return `<button class="card" data-pitem="${esc(it.id)}">${tileHTML(it)}${inC?`<span class="badge">${fq(inC,it.unit)}</span>`:""}<span class="nm">${esc(SE.capNm(it.name))}${window.SN&&SN.en(it)?`<small class="en">${esc(SN.en(it))}</small>`:""}</span><span class="pr">${lr?`पिछली <b>${rs(lr.rate)}</b>/${uOf(it)}`:"पहली खरीद"}</span></button>`}).join("")
+  return pPick().map(it=>{const lr=seeLr(it.id);const inC=P.lines.filter(l=>l.id===it.id).reduce((a,l)=>a+num(l.qty),0);
+    return `<button class="card" data-pitem="${esc(it.id)}">${tileHTML(it)}${inC?`<span class="badge">${fq(inC,it.unit)}</span>`:""}<span class="nm">${esc(SE.capNm(it.name))}${window.SN&&SN.en(it)?`<small class="en">${esc(SN.en(it))}</small>`:""}</span><span class="pr">${lr?`पिछली <b>${rs(lr.rate)}</b>/${uOf(it)}`:S.isOwner?"पहली खरीद":"भाव डालें"}</span></button>`}).join("")
   +`<button class="card addnew" data-pitem=""><span class="tile"><span class="em">📦</span></span><span class="nm">दूसरा सामान<small class="en">पॉलीथीन, रस्सी…</small></span><span class="pr">लिस्ट में नहीं</span></button>`;
 }
 SF.renderKharid=function(force){
@@ -153,7 +155,7 @@ function supSummaryHTML(){
 /* सामान दबाते ही बिक्री जैसा छोटा पॉपअप: वज़न → Enter → भाव → Enter = जुड़ गया, फिर सीधा खोज */
 function pItemSheet(id,idx,qty0){
   const ln=idx!=null?P.lines[idx]:null;if(ln)id=ln.id;
-  const it=id?item(id):null,lr=it?lastRate(it.id):null,u=uOf(it),kg=!it||it.unit==="kg";
+  const it=id?item(id):null,lr=it?seeLr(it.id):null,u=uOf(it),kg=!it||it.unit==="kg";
   const q0=ln?ln.qty:(qty0||""),r0=ln?ln.rate:"",pk=it&&isPc(it.unit)&&it.cat!=="fast",e0=ln?(ln.exp||""):"";
   const hd=$("header").getBoundingClientRect(),top=Math.max(8,Math.round(hd.bottom)+6);
   const chips=kg&&it?[[5,"5"],[10,"10"],[20,"20"],[50,"50"]]:[[1,"1"],[5,"5"],[10,"10"],[20,"20"]];
@@ -162,7 +164,7 @@ function pItemSheet(id,idx,qty0){
   const ctnOk=!!(it&&pk);let CT=ctnOk&&(ln?!!ln.ctn:LSk("mk_ct_"+it.id)==="1"),RM=(ln&&ln.ctn&&ln.ctn.rm)||LSk("mk_rm_"+(it&&it.id))||"ctn";
   const per0=ln&&ln.ctn?ln.ctn.per:(it?(+LSk("mk_per_"+it.id)||(+it.ctn>1?+it.ctn:"")||(+it.perPack>1&&!it.packOf?+it.perPack:"")):"");
   $("#sheet").innerHTML=`<div class="qscrim" data-close></div><div class="qpop" style="top:${top}px" role="dialog" aria-label="खरीद: ${it?esc(SE.capNm(it.name)):"दूसरा सामान"}">
-    <div class="qh">${it?tileHTML(it):'<span class="tile"><span class="em">📦</span></span>'}<div class="qn"><b>${it?esc(SE.capNm(it.name)):"दूसरा सामान"}</b><span>${lr?`पिछली खरीद ${rs(lr.rate)}/${u}${lr.date?" · "+fdate(lr.date).slice(0,5):""}`:"पहली बार खरीद"}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    <div class="qh">${it?tileHTML(it):'<span class="tile"><span class="em">📦</span></span>'}<div class="qn"><b>${it?esc(SE.capNm(it.name)):"दूसरा सामान"}</b><span>${lr?`पिछली खरीद ${rs(lr.rate)}/${u}${lr.date?" · "+fdate(lr.date).slice(0,5):""}`:S.isOwner?"पहली बार खरीद":"कितना लिया, किस भाव"}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
     ${it?"":`<label class="qf"><input id="piN" autocomplete="off" placeholder="क्या लिया — पॉलीथीन, रस्सी…" value="${esc(ln?ln.name:"")}" style="font-size:20px"></label>`}
     ${ctnOk?`<div class="seg pi-ct" role="group" aria-label="कैसे आया"><button type="button" class="chip" data-pict="0" aria-pressed="${!CT}">🔹 पीस में</button><button type="button" class="chip" data-pict="1" aria-pressed="${CT}">📦 कार्टून / पेटी में</button></div>
     <div class="qrow" id="piCR" ${CT?"":"hidden"}><label class="qf"><span>एक कार्टून में</span><input id="piC" inputmode="numeric" autocomplete="off" placeholder="24" value="${per0}" aria-label="एक कार्टून में कितने पीस"><span>पीस</span></label></div>
@@ -199,7 +201,7 @@ function pItemSheet(id,idx,qty0){
     if(xd&&xd<today()){toast("यह माल पहले से एक्सपायर है — तारीख जाँचें");$("#piE").focus();return}
     /* 🛡️ C6: रकम को भाव वाले खाने में लिखने की गलती (पुराना ₹7,040 वाला मामला) */
     if(r>=1000&&P._bigR!==r+"|"+nm){P._bigR=r+"|"+nm;toast(`एक ${it&&it.unit==="kg"?"किलो":"पीस"} का भाव ₹${r}? पूरी रकम नहीं, एक का भाव लिखें — सही है तो दोबारा दबाएँ`);return}
-    if(it&&it.cost>0&&(r>it.cost*3||r<it.cost/3)&&P._oddR!==r+"|"+it.id){P._oddR=r+"|"+it.id;toast(`पिछली खरीद ₹${it.cost} थी, अब ₹${r}? सही है तो दोबारा दबाएँ`);return}
+    if(it&&it.cost>0&&(r>it.cost*3||r<it.cost/3)&&P._oddR!==r+"|"+it.id){P._oddR=r+"|"+it.id;toast(S.isOwner?`पिछली खरीद ₹${it.cost} थी, अब ₹${r}? सही है तो दोबारा दबाएँ`:`₹${r} भाव बहुत अलग लग रहा है — सही है तो दोबारा दबाएँ`);return}
     const line={id:it?it.id:"",name:nm,unit:it?it.unit:"pc",qty:q,rate:r,...(xd?{exp:xd}:{}),...(CT?{ctn:{n:num(Q.value),per:PK,rm:RM,r:num(Rt.value)||rate()}}:{})};
     const rkIn=$("#piK"),rkv=rkIn&&window.SRK?SRK.canon(rkIn.value):rkIn?String(rkIn.value).trim():"";if(rkv)line.rk=rkv;
     const wantLbl=!!($("#piL")&&$("#piL").checked);
@@ -241,7 +243,7 @@ function pBillSheet(){
     <div class="pp-meta"><span>खरीदार: <b>${esc(biller())}</b></span><span>${P.lines.length} सामान</span></div>
     <div class="pp-dash"></div>
     <table class="pp-t"><thead><tr><th>क्र.</th><th>सामान</th><th class="r">मात्रा</th><th class="r">भाव</th><th class="r">रकम</th><th></th></tr></thead><tbody>
-    ${P.lines.map((l,i)=>{const it=l.id?item(l.id):null;const lr=it?lastRate(it.id):null;const up=lr&&num(l.rate)>lr.rate*1.03;
+    ${P.lines.map((l,i)=>{const it=l.id?item(l.id):null;const lr=it?seeLr(it.id):null;const up=lr&&num(l.rate)>lr.rate*1.03;
       return `<tr data-pedit="${i}"><td>${i+1}</td><td>${esc(l.name||(it&&it.name)||"")}${l.exp?` <small class="pp-en">⏰ ${fdate(l.exp)}</small>`:""}${l.ctn?` <small class="pp-en">📦 ${l.ctn.n} कार्टून × ${l.ctn.per}${l.ctn.rm==="ctn"?" · ₹"+l.ctn.r+"/कार्टून":""}</small>`:""}${up?` <span class="pp-chg">🔺 पहले ₹${lr.rate}</span>`:""}</td><td class="r">${fq(l.qty,l.unit||(it&&it.unit)||"pc").replace(" कि.ग्रा"," kg")}</td><td class="r">₹${l.rate}</td><td class="r"><b>₹${lAmt(l)}</b></td><td><button class="pp-x" data-pdel="${i}" aria-label="हटाएँ">✕</button></td></tr>`}).join("")}
     </tbody></table>
     <div class="pp-dash"></div>
@@ -580,8 +582,8 @@ function nightSheet(){
     <input class="inp" id="nsq" type="search" placeholder="🔍 खोजें — जैसे: मैगी 15 (Enter)" value="${esc(q)}" autocomplete="off" enterkeyhint="done" aria-label="सब्ज़ी खोजें">
     <div class="ns-grid" id="nsg">${L.slice(0,q?24:60).map(it=>{const v=N[it.id];return `<button class="ns-t ${v!==undefined&&v!==""?"on":""}" data-nst="${esc(it.id)}">${tileHTML(it)}<span>${esc(SE.capNm(it.name))}</span>${v!==undefined&&v!==""?`<b>${num(v)>0?fq(num(v),it.unit):"खत्म"}</b>`:""}</button>`}).join("")||'<p class="note">नहीं मिली — दूसरा नाम लिखें</p>'}</div>
     <h4 style="margin:10px 0 4px">📋 बचा माल (${ent.length})</h4>
-    <div class="ns-l">${ent.length?ent.map(([id,v])=>{const it=item(id);const c=num(SF.costOf(it));return `<div class="ns-r" data-nse="${esc(id)}"><span class="ns-n">${esc(SE.capNm(it.name))}</span><b>${num(v)>0?fq(num(v),it.unit):"खत्म (0)"}</b><small>${c>0&&num(v)>0?"₹"+r2(num(v)*c):""}</small><button class="pp-x" data-nsx="${esc(id)}" aria-label="${esc(SE.capNm(it.name))} हटाएँ">✕</button></div>`}).join(""):'<p class="note" style="margin:0">ऊपर खोजें या टाइल दबाएँ — जैसे "आलू 15"</p>'}</div>
-    <div class="ns-sum"><span>आज लगभग बचा माल (खरीद भाव से)</span><b>₹${val}</b></div>
+    <div class="ns-l">${ent.length?ent.map(([id,v])=>{const it=item(id);const c=num(SF.costOf(it));return `<div class="ns-r" data-nse="${esc(id)}"><span class="ns-n">${esc(SE.capNm(it.name))}</span><b>${num(v)>0?fq(num(v),it.unit):"खत्म (0)"}</b><small>${S.isOwner&&c>0&&num(v)>0?"₹"+r2(num(v)*c):""}</small><button class="pp-x" data-nsx="${esc(id)}" aria-label="${esc(SE.capNm(it.name))} हटाएँ">✕</button></div>`}).join(""):'<p class="note" style="margin:0">ऊपर खोजें या टाइल दबाएँ — जैसे "आलू 15"</p>'}</div>
+    ${S.isOwner?`<div class="ns-sum"><span>आज लगभग बचा माल (खरीद भाव से)</span><b>₹${val}</b></div>`:""}
     <button class="big" data-nsave ${ent.length?"":"disabled"}>✓ रात का स्टॉक सेव करें · ${ent.length} सामानज़ी</button>
     ${pop?popHTML(pop):""}</div></div>`;
     if(keepFocus){const f=$("#nsq");if(f){f.focus();try{f.setSelectionRange(q.length,q.length)}catch(e){}}}
@@ -626,7 +628,7 @@ SF.nightDoneSheet=async function(){
   const own=S.isOwner,I=S.stock.items||{};
   $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="रात का स्टॉक सेव"><div class="grab"></div>
   <div class="done"><div class="tick">✓</div><h3 style="margin:0">रात का स्टॉक सेव हुआ</h3><p class="note" style="margin:4px 0 0">${esc(S.stock.nightBy||"")} · ${ftime(S.stock.nightTs||Date.now())} · ${S.stock.nightN||0} सब्ज़ी</p></div>
-  <div class="ns-sum big"><span>आज बचा माल (खरीद भाव से)</span><b>₹${r2(S.stock.nightVal||0)}</b></div>
+  ${S.isOwner?`<div class="ns-sum big"><span>आज बचा माल (खरीद भाव से)</span><b>₹${r2(S.stock.nightVal||0)}</b></div>`:""}
   <div id="nsadv"><p class="note">⏳ कल की खरीद की सलाह बन रही है…</p></div>
   <button class="big ghost" data-close style="margin-top:8px">बंद करें</button></div></div>`;
   $("#sheet").onclick=e=>{if(e.target.matches("[data-close]"))closeSheet()};
@@ -1786,6 +1788,6 @@ SF.udFilter=function(rows){const f=SF.uf,q=f.q.trim().toLowerCase();let L=rows.f
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ufm]");if(!b)return;SF.uf.mode=b.dataset.ufm;renderUdhar()});
 document.addEventListener("change",e=>{if(e.target.id==="ufS"){SF.uf.sort=e.target.value;renderUdhar()}});
 document.addEventListener("input",e=>{if(e.target.id!=="ufQ")return;SF.uf.q=e.target.value;clearTimeout(SF._ufT);SF._ufT=setTimeout(()=>{const pos=e.target.selectionStart;renderUdhar();const x=$("#ufQ");if(x){x.focus();try{x.setSelectionRange(pos,pos)}catch(y){}}},250)});
-SF.dayRows=dayRows;SF.lastRate=lastRate;SF.livePurch=livePurch;SF.viewPurchase=viewPurchase;
+SF.dayRows=dayRows;SF.lastRate=lastRate;SF.seeLr=seeLr;SF.livePurch=livePurch;SF.viewPurchase=viewPurchase;
 SF.bindKharid();SF.bindLabel();SF.bindDay();SF.bindLabelSettings();
 })();
