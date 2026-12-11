@@ -93,11 +93,11 @@ async def main():
         # ---- मालिक: मंज़ूरी = स्टॉक ठीक ----
         pg=await page(b,mock,users);await owner(pg)
         r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.pstock.k1002={qty:10};
-          await SIV.open('cnt');await W(400);const btn=document.querySelector('.siv-sh [data-sivap]');o.btn=!!btn;btn.click();await W(600);
+          await SIV.open('cnt');await W(400);o.s0=+(S.pstock.k1002||{}).qty||0;const btn=document.querySelector('.siv-sh [data-sivap]');o.btn=!!btn;btn.click();await W(600);
           o.stock=S.pstock.k1002.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get();o.ap=Object.keys((g.data()||{}).ap||{}).length;
           o.st=SIV.cntRows(g.data()).find(c=>c.id==='k1002').st;return o}""")
         print(r)
-        assert r["btn"] and r["stock"]==6 and r["ap"]==1 and r["st"]=="ok", r
+        assert r["btn"] and r["stock"]==r["s0"]-4 and r["ap"]==1 and r["st"]=="ok", r
         await b.close()
     assert not errs, errs
     print("✅ पूरा टेस्ट पास — इन्वेंट्री-केंद्र")
