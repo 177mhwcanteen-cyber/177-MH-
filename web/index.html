@@ -1738,6 +1738,7 @@ function rasoiPush(bill){try{const RS=((window.SE_CONFIG||{}).stores||{}).rasoi;
 async function saveBill(){
   if(S.saving)return;
   const c=S.chk,tot=chkTotal(),party=S.parties.find(p=>p.id===S.partyId);
+  if(window.SB&&SB.discBlock&&SB.discBlock(S.cart,S.sxOrder&&+S.sxOrder.cpnOff===+c.disc?0:c.disc,S.mode))return;/* कूपन की छूट विक्रम जी की, सीमा में नहीं */
   let pay={cash:0,upi:0,udhar:0};
   if(c.pay==="cash")pay.cash=tot;else if(c.pay==="upi")pay.upi=tot;else if(c.pay==="udhar")pay.udhar=tot;
   else if(c.pay==="split"){const cp=Math.min(tot,parseFloat(c.cashPart)||0);pay.cash=cp;pay.udhar=r2(tot-cp)}

@@ -1458,7 +1458,7 @@ SF.roffTxt=r=>"राउंड ऑफ "+(r>0?"+":"−")+"₹"+Math.abs(r).toFixe
 SF.billProfit=function(b){
   if(!b||b.cancelled)return null;if(b.mode==="inst")return {p:0,pct:0,inst:true,miss:0};
   /* जिस सामान का खरीद भाव पता नहीं, उसकी बिक्री मुनाफ़े में नहीं गिनते (पहले पूरी बिक्री मुनाफ़ा दिखती थी) */
-  let p=0,miss=0,missAmt=0;(b.lines||[]).forEach(l=>{if(l.id==="xyz"){p+=num(l.amt);return}const c=SF.lineCost(l,b.date);if(!(c>0)){miss++;missAmt+=l.free?0:num(l.amt);return}p+=(l.free?0:num(l.amt))-num(l.qty)*c});
+  let p=0,miss=0,missAmt=0;(b.lines||[]).forEach(l=>{if(l.id==="xyz")return;/* 11-12-2026 (विक्रम जी, फ़ैसला 15): XYZ का मुनाफ़ा 0 — पहले पूरी रकम मुनाफ़े में जुड़ती थी */const c=SF.lineCost(l,b.date);if(!(c>0)){miss++;missAmt+=l.free?0:num(l.amt);return}p+=(l.free?0:num(l.amt))-num(l.qty)*c});
   p=r2(p-num(b.disc)+SF.roff(b));const base=num(b.total)-missAmt;return {p,pct:base>0?Math.round(p/base*100):0,miss,missAmt:r2(missAmt)}};
 SF.billProfitTag=function(b){const x=SF.billProfit(b);if(!x)return "";if(x.inst)return '<small class="pf z">खरीद भाव</small>';
   return `<small class="pf ${x.p<0?"neg":x.pct<20?"low":""}">${x.p<0?"घाटा":"फायदा"} ₹${Math.abs(Math.round(x.p))} · ${x.pct}%${x.miss?" *":""}</small>`};

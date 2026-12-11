@@ -14,8 +14,12 @@ SV.listen=function(db){if(!db||SV._un)return;let first=true;
     S.returns=s.docs.map(d=>({id:d.id,...d.data()}));
     if(S.isOwner&&!first)S.returns.filter(r=>!prev.has(r.id)&&r.by!==S.uid).forEach(r=>toast("↩️ "+(r.byName||"")+": "+(r.kind==="sale"?"ग्राहक का माल वापस":"माल "+(r.supName||"दुकान")+" को लौटाया")+" · "+rs(r.total)+(r.why?" ("+r.why+")":"")));
     first=false;try{if(typeof renderPane==="function"&&["day","bills","kharid"].includes(S.tab))renderPane()}catch(e){}},()=>{})};
-const live=()=>(S.returns||[]).filter(r=>!r.void);
-SV.ofBill=no=>live().filter(r=>r.kind==="sale"&&r.billNo===no);
+/* 💵 11-12-2026 (विक्रम जी, फ़ैसला 9): साथी की ₹200+ नकद वापसी = मंज़ूरी बाकी (ask:1) — मालिक ✓ (okTs) तक न गल्ले में घटे, न स्टॉक में लौटे; ✕ = void */
+SV.ASK=200;
+const pend=r=>!!(r&&r.ask&&!r.okTs&&!r.void);SV.isPend=pend;
+const live=()=>(S.returns||[]).filter(r=>!r.void&&!pend(r));
+SV.pending=()=>(S.returns||[]).filter(pend);
+SV.ofBill=(no,withPend)=>(S.returns||[]).filter(r=>!r.void&&(withPend||!pend(r))&&r.kind==="sale"&&r.billNo===no);
 SV.ofPurch=id=>live().filter(r=>r.kind==="purchase"&&r.pid===id);
 SV.day=d=>live().filter(r=>r.date===d);
 /* गल्ले पर असर: बिक्री वापसी में नकद लौटाया (−), खरीद वापसी में नकद मिला (+) */
@@ -26,12 +30,12 @@ SV.supCredit=id=>r2(live().filter(r=>r.kind==="purchase"&&r.supId===id&&r.refund
 const trackedIt=id=>{const it=item(id);if(!it)return false;if(it.track)return true;const pa=it.packOf?item(it.packOf):null;return !!(pa&&pa.track&&+it.perPack>0)};
 
 /* ---------- बिक्री वापसी ---------- */
-SV.billBtnHTML=function(b){if(!b||b.cancelled||b.mode==="inst"||b.settled===false||S.demo&&false)return "";const R=SV.ofBill(b.no);
-  return `${R.length?`<div class="sv-done">↩️ इस बिल पर वापसी: ${R.map(r=>rs(r.total)+" ("+fdate(r.date).slice(0,5)+", "+esc(r.byName||"")+")").join(", ")}</div>`:""}
+SV.billBtnHTML=function(b){if(!b||b.cancelled||b.mode==="inst"||b.settled===false||S.demo&&false)return "";const R=SV.ofBill(b.no,true);
+  return `${R.length?`<div class="sv-done">↩️ इस बिल पर वापसी: ${R.map(r=>(pend(r)?"⏳ मंज़ूरी बाकी ":"")+rs(r.total)+" ("+fdate(r.date).slice(0,5)+", "+esc(r.byName||"")+")").join(", ")}</div>`:""}
   <button class="big ghost" data-svsale="${esc(b.no)}" style="margin-top:8px">↩️ माल वापसी (ग्राहक ने लौटाया)</button>`};
 SV.saleSheet=function(b){
   if(!biller()){openBiller(()=>SV.saleSheet(b));return}
-  const prev={};SV.ofBill(b.no).forEach(r=>(r.lines||[]).forEach(l=>{prev[l.k]=(prev[l.k]||0)+num(l.qty)}));
+  const prev={};SV.ofBill(b.no,true).forEach(r=>(r.lines||[]).forEach(l=>{prev[l.k]=(prev[l.k]||0)+num(l.qty)}));
   /* 23-11: लौटाने का भाव = ग्राहक ने असल में जितना दिया (बिल की छूट/गोलाई घटाकर) — पहले पूरी लाइन का भाव लौटता था */
   const fct=num(b.disc)>0&&num(b.sub)>0?Math.max(0,Math.min(1,(num(b.sub)-num(b.disc))/num(b.sub))):1;/* सिर्फ़ छूट पर — पैसे-पैसे की गोलाई से ₹119.8 जैसा भाव न दिखे */
   const L=(b.lines||[]).map((l,i)=>({k:i+"|"+l.id,i,id:l.id,name:l.name,unit:l.unit,rate:l.free?0:r2((num(l.qty)>0&&num(l.amt)>0?num(l.amt)/num(l.qty):num(l.rate))*fct),max:r2(num(l.qty)-(prev[i+"|"+l.id]||0)),q:0})).filter(l=>l.max>0);
@@ -68,16 +72,18 @@ SV.saleSheet=function(b){
     if(!lines.length){toast("कितना लौटाया — मात्रा लिखें");return}if(!st.why){toast("वापसी की वजह चुनें");return}
     if(st.busy)return;st.busy=1;/* 23-11: दो बार दबने पर दो वापसी नहीं */
     const total=r2(lines.reduce((a,l)=>a+l.amt,0)),ts=Date.now();
-    const doc={kind:"sale",billNo:b.no,billDate:b.date||"",date:today(),ts,by:S.uid||"",byName:biller(),lines,total,refund:st.refund,why:st.why,good:st.good,
+    const ask=!S.isOwner&&st.refund==="cash"&&total>=SV.ASK;
+    const doc={...(ask?{ask:1}:{}),kind:"sale",billNo:b.no,billDate:b.date||"",date:today(),ts,by:S.uid||"",byName:biller(),lines,total,refund:st.refund,why:st.why,good:st.good,
       partyId:st.refund==="udhar"&&party?party.id:"",partyName:b.partyName||"",cost:r2(lines.reduce((a,l)=>{const bl=(b.lines||[])[+l.k.split("|")[0]];return a+num(bl&&bl.cost)*l.qty},0))};
     const id="v"+uid();
     try{
       if(S.demo)S.returns.unshift({id,...doc});else await S.db.collection("returns").doc(id).set(doc);
       if(!S.returns.some(r=>r.id===id))S.returns.unshift({id,...doc});
-      if(st.good){const pr=lines.filter(l=>trackedIt(l.id)).map(l=>[l.id,l.qty]);if(pr.length)await adjStock(pr,"वापसी बिल "+b.no)}
+      if(st.good&&!ask){const pr=lines.filter(l=>trackedIt(l.id)).map(l=>[l.id,l.qty]);if(pr.length)await adjStock(pr,"वापसी बिल "+b.no)}
       if(st.refund==="udhar"&&party){const le={ts,date:today(),partyId:party.id,partyName:party.name,type:"jama",mode:"return",amt:total,billNo:b.no,note:"माल वापसी ("+st.why+")",by:S.uid||"",byName:biller()};
         if(S.demo)S.ledger.push({id:"r"+id,...le});else await S.db.collection("ledger").doc("r"+id).set(le)}
       closeSheet();try{beep(true)}catch(x){}
+      if(ask){toast("⏳ "+rs(total)+" की नकद वापसी विक्रम जी की मंज़ूरी को गई — मंज़ूरी आने पर ही गल्ले से पैसा दें");return}
       toast("↩️ वापसी दर्ज · "+rs(total)+(st.refund==="cash"?" — गल्ले से नकद लौटाएँ":st.refund==="upi"?" — UPI से लौटाएँ":" — उधार में कम हुआ")+(st.good?" · माल स्टॉक में":""));
     }catch(err){st.busy=0;toast("वापसी सेव नहीं हुई — नेट देखकर दोबारा दबाएँ")}
   };
@@ -146,4 +152,11 @@ document.addEventListener("click",e=>{
 const css=document.createElement("style");css.textContent=`.sv-done{margin:8px 0 0;padding:8px 10px;border-radius:12px;background:#fff7ed;color:#9a3412;font-size:13px;font-weight:600}`;
 document.head.appendChild(css);
 if(window.SF){const _o=SF.onDb;SF.onDb=function(db){_o(db);try{SV.listen(db)}catch(e){}}}
+/* 💵 मालिक की मंज़ूरी (se-bill.js SB.aprSheet से): ✓ = गल्ले में घटे + अच्छा माल स्टॉक में; ✕ = रद्द (void) */
+SV.approve=async function(id,yes){if(!S.isOwner)return false;const r=(S.returns||[]).find(x=>x.id===id);if(!r||!pend(r))return false;
+  const up=yes?{okTs:Date.now(),okBy:S.uid||"",okName:biller()}:{void:true,voidTs:Date.now(),voidBy:S.uid||"",voidWhy:"विक्रम जी ने मना किया"};
+  try{if(!S.demo)await S.db.collection("returns").doc(id).set(up,{merge:true});Object.assign(r,up);
+    if(yes&&r.good){const pr=(r.lines||[]).filter(l=>trackedIt(l.id)).map(l=>[l.id,num(l.qty)]);if(pr.length)await adjStock(pr,"वापसी बिल "+r.billNo+" (मंज़ूर)")}
+    toast(yes?"✓ "+rs(r.total)+" की नकद वापसी मंज़ूर — "+(r.byName||"साथी")+" गल्ले से दे सकते हैं":"✕ "+rs(r.total)+" की वापसी मना की");return true}
+  catch(e){toast("सेव नहीं हुआ — नेट देखें");return false}};
 })();

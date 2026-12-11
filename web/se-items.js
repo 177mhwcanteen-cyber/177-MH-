@@ -16,7 +16,7 @@ SQ.calc=async function(days){
   const M={};const g=(id,name,unit)=>M[id]||(M[id]={id,name,unit,qty:0,sale:0,cost:0,miss:0,days:new Set(),last:""});
   B.forEach(b=>(b.lines||[]).forEach(l=>{if(!l.id||l.id==="xyz")return;const o=g(l.id,l.name,l.unit);const c=SF.lineCost?SF.lineCost(l,b.date):num(l.cost);
     o.qty+=num(l.qty);o.sale+=l.free?0:num(l.amt);if(c>0)o.cost+=num(l.qty)*c;else o.miss+=l.free?0:num(l.amt);o.days.add(b.date);if(b.date>o.last)o.last=b.date}));
-  (S.returns||[]).filter(r=>r.kind==="sale"&&!r.void&&r.date>=from&&r.date<=to).forEach(r=>(r.lines||[]).forEach(l=>{const o=M[l.id];if(!o)return;
+  (S.returns||[]).filter(r=>r.kind==="sale"&&!r.void&&!(window.SV&&SV.isPend&&SV.isPend(r))&&r.date>=from&&r.date<=to).forEach(r=>(r.lines||[]).forEach(l=>{const o=M[l.id];if(!o)return;
     o.qty-=num(l.qty);o.sale-=num(l.amt);const it=item(l.id);const c=it?SF.costOf(it):0;if(c>0)o.cost-=num(l.qty)*c}));
   const od=(S.settings||{}).openDate;const eff=od&&od>from?Math.max(1,Math.round((new Date(to+"T12:00:00")-new Date(od+"T12:00:00"))/864e5)+1):days;/* ओपनिंग के बाद के दिन ही गिनो */
   const rows=Object.values(M).map(o=>{const it=item(o.id);const pf=r2(o.sale-o.miss-o.cost);const base=o.sale-o.miss;

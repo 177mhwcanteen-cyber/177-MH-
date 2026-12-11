@@ -40,7 +40,7 @@ SK.render=function(){
   <button class="big" data-skstart>🔢 गिनती शुरू करें</button>
   ${window.SO?SO.btnHTML():""}
   <div class="row2" style="margin:8px 0 0"><button class="big ghost" data-skwaste>🗑️ खराब / एक्सपायर हटाएँ</button><button class="big ghost" data-skin>📦 माल आया</button></div>
-  ${S.isOwner&&S.counts.length?`<div class="card2"><h3>📋 गिनती की रिपोर्ट ${fresh?`<span class="pill red">${fresh} नई</span>`:""}</h3><div class="list" style="margin:0">${S.counts.slice(0,6).map(c=>`<button class="li" data-skview="${esc(c.id)}"><div class="mid"><b>${fdate(c.date)} · ${esc(c.byName||"")}</b><span>${c.n} सामान गिने · ${c.nDiff?c.nDiff+" में फर्क":"सब मिला 👍"}</span></div><div class="rt" style="color:${c.nDiff?"var(--chili)":"var(--leaf)"}">${c.short>0?"−"+rs(c.short):c.nDiff?"फर्क":"✓"}<small>${c.extra>0?"ज़्यादा "+rs(c.extra):""}</small></div></button>`).join("")}</div></div>`:""}
+  ${S.isOwner&&S.counts.length?`<div class="card2"><h3>📋 गिनती की रिपोर्ट ${fresh?`<span class="pill red">${fresh} नई</span>`:""}</h3><div class="list" style="margin:0">${S.counts.slice(0,6).map(c=>`<button class="li" data-skview="${esc(c.id)}"><div class="mid"><b>${fdate(c.date)} · ${esc(c.byName||"")}</b><span>${c.n} सामान गिने · ${c.nDiff?c.nDiff+" में फर्क":"सब मिला 👍"}${num(c.held)>0&&!c.ap?" · ⏳ मंज़ूरी बाकी":""}</span></div><div class="rt" style="color:${c.nDiff?"var(--chili)":"var(--leaf)"}">${c.short>0?"−"+rs(c.short):c.nDiff?"फर्क":"✓"}<small>${c.extra>0?"ज़्यादा "+rs(c.extra):""}</small></div></button>`).join("")}</div></div>`:""}
   <div class="card2"><h3>⚠ कम स्टॉक — मँगाना है (${low.length})</h3>
   ${low.length?`${(()=>{/* 04-12 (#52): 27 पंक्तियाँ एक साथ नहीं — पहले 8, बाकी "देखें" से */const row=it=>`<div class="li"><div class="mid"><b>${esc(SE.capNm(it.name))}</b><span>#${esc(it.code||"")}${it.supplier?" · "+esc(it.supplier):""}</span></div><div class="rt" style="color:var(--chili)">${qOf(it)<=0?"खत्म":"बचे "+fq(qOf(it),it.unit)}<small>मँगाएँ ~${need(it)}</small></div></div>`;
     return `<div class="list" style="margin:0">${low.slice(0,8).map(row).join("")}${low.length>8?`<details class="spl-more"><summary>▾ बाकी ${low.length-8} सामान देखें</summary>${low.slice(8).map(row).join("")}</details>`:""}</div>`})()}
@@ -104,6 +104,15 @@ SK.scanCount=function(it){
   if(inp){inp.value=C.n[it.id];updD(it.id);const r=inp.closest(".cntrow");r.classList.add("ok","flash");setTimeout(()=>r.classList.remove("flash"),500);try{r.scrollIntoView({block:"nearest"})}catch(e){}}
   const d=$("#ckdone");if(d)d.textContent=Object.keys(C.n).length+" / "+tracked().length;
 };
+SK.bigDiff=l=>Math.abs(num(l.diff))>5||Math.abs(num(l.val))>200;
+SK.cntPend=()=>(S.counts||[]).filter(c=>num(c.held)>0&&!c.ap);
+/* मालिक: ✓ = रुके फ़र्क स्टॉक में (फ़र्क ही जोड़ा/घटाया — बीच की बिक्री से भी सही), ✕ = स्टॉक वैसा ही */
+SK.cntApprove=async function(id,yes){if(!S.isOwner)return false;const c=(S.counts||[]).find(x=>x.id===id);if(!c||c.ap)return false;
+  const H=(c.lines||[]).filter(l=>l.hold&&num(l.diff)!==0),ap={ts:Date.now(),by:S.uid||"",ok:!!yes};
+  try{if(yes&&H.length)await adjStock(H.map(l=>[l.id,num(l.diff)]),"गिनती "+fdate(c.date)+" (मंज़ूर)");
+    if(!S.demo)await S.db.collection("counts").doc(id).set({ap},{merge:true});c.ap=ap;
+    toast(yes?"✓ "+H.length+" सामान का स्टॉक गिनती से ठीक किया":"✕ गिनती का फ़र्क नहीं लगाया — स्टॉक वैसा ही");return true}
+  catch(e){toast("सेव नहीं हुआ — नेट देखें");return false}};
 async function finishCount(){
   const T=tracked(),ids=Object.keys(C.n).filter(id=>T.find(i=>i.id===id));
   if(!ids.length){toast("अभी कुछ नहीं गिना");return}
@@ -112,17 +121,19 @@ async function finishCount(){
   b.disabled=true;
   const lines=ids.map(id=>{const it=item(id),now=r2(qOf(it)),sys=C.s&&C.s[id]!=null?r2(C.s[id]):now,cnt=r2(C.n[id]),c=lossRate(it);return {id,name:it.name,code:it.code||"",unit:it.unit,sys,cnt,diff:r2(cnt-sys),cost:c,bySale:!costOf(it),val:r2((cnt-sys)*c),...(now!==sys?{now}:{})}});
   const D=lines.filter(l=>l.diff!==0);
-  const doc={date:today(),ts:Date.now(),start:C.start,by:S.uid||"",byName:biller(),n:lines.length,left,nDiff:D.length,
+  /* 🔢 11-12-2026 (विक्रम जी, फ़ैसला 6): साथी की गिनती में ₹200 या 5 पीस से बड़ा फ़र्क = स्टॉक तभी बदले जब मालिक ✓ करें (hold:1) */
+  const H=S.isOwner?[]:D.filter(SK.bigDiff);H.forEach(l=>{l.hold=1});
+  const doc={...(H.length?{held:H.length,heldVal:r2(H.reduce((a,l)=>a+Math.abs(l.val),0))}:{}),date:today(),ts:Date.now(),start:C.start,by:S.uid||"",byName:biller(),n:lines.length,left,nDiff:D.length,
     short:r2(-D.filter(l=>l.diff<0).reduce((a,l)=>a+l.val,0)),extra:r2(D.filter(l=>l.diff>0).reduce((a,l)=>a+l.val,0)),lines};
   const id="c"+uid();
   try{
     if(!S.demo)await S.db.collection("counts").doc(id).set(doc);
-    await adjStock(D.map(l=>[l.id,l.diff]),"गिनती "+fdate(doc.date));
+    await adjStock(D.filter(l=>!l.hold).map(l=>[l.id,l.diff]),"गिनती "+fdate(doc.date));
     if(S.isOwner||S.demo)S.counts.unshift({id,...doc});
   }catch(e){b.disabled=false;toast("सेव नहीं हुआ — नेट देखकर दोबारा दबाएँ");return}
   C=null;saveC();if(typeof camOff==="function")camOff(false);
   if(S.isOwner){SK.render();viewCount(S.counts.find(c=>c.id===id)||{id,...doc})}
-  else{SK.render();toast("✓ गिनती पूरी हुई · "+lines.length+" सामान गिने · धन्यवाद 🙏")}
+  else{SK.render();toast("✓ गिनती पूरी हुई · "+lines.length+" सामान गिने"+(H.length?" · "+H.length+" सामान का बड़ा फ़र्क विक्रम जी की मंज़ूरी को गया":"")+" · धन्यवाद 🙏")}
 }
 function viewCount(c){
   lsSet("bh_cnt_seen",String(Math.max(+lsGet("bh_cnt_seen")||0,c.ts)));
@@ -133,10 +144,14 @@ function viewCount(c){
   ${D.length?`<div class="tblwrap"><table class="t"><thead><tr><th>सामान</th><th class="n">ऐप में</th><th class="n">गिने</th><th class="n">फर्क</th><th class="n">₹</th></tr></thead><tbody>
   ${D.map(l=>`<tr><td>${esc(l.name)} <small class="note">#${esc(l.code)}</small></td><td class="n">${l.sys}</td><td class="n">${l.cnt}</td><td class="n" style="color:${l.diff<0?"var(--chili)":"var(--leaf)"};font-weight:800">${l.diff>0?"+":""}${l.diff}</td><td class="n">${l.val>0?"+":""}${rs(l.val)}</td></tr>`).join("")}</tbody></table></div>
   ${D.some(l=>l.bySale)?`<p class="note">* जिन सामान का खरीद भाव नहीं भरा, उनका नुकसान बिक्री भाव से जोड़ा है।</p>`:""}
+  ${num(c.held)>0?(c.ap?`<p class="note" style="font-weight:700">${c.ap.ok?"✓ बड़ा फ़र्क मंज़ूर — स्टॉक ठीक किया":"✕ बड़ा फ़र्क मना — स्टॉक नहीं बदला"} (${ftime(c.ap.ts)})</p>`
+    :`<div class="warn">⏳ ${c.held} सामान में बड़ा फ़र्क (₹200 या 5 पीस से ज़्यादा, ${rs(c.heldVal||0)}) — इनका स्टॉक अभी नहीं बदला।${S.isOwner?`<div class="row2" style="margin:8px 0 0"><button class="big" data-skap="${esc(c.id)}">✓ मंज़ूर — स्टॉक ठीक करें</button><button class="big ghost" data-skno="${esc(c.id)}">✕ नहीं</button></div>`:""}</div>`):""}
   <p class="note">ऐप का स्टॉक गिनती के हिसाब से ठीक कर दिया गया है। कम निकले माल के बारे में ${esc(c.byName||"")} से पूछ सकते हैं — शायद बिल बनाना रह गया हो, खराब हुआ हो या कहीं और रखा हो।</p>`:`<p class="note" style="font-size:16px">✅ सब गिनती ऐप से मिल गई — बहुत बढ़िया।</p>`}
   </div></div>`;
-  $("#sheet").onclick=e=>{if(e.target.matches("[data-close]")){closeSheet();SK.render()}};
+  $("#sheet").onclick=async e=>{if(e.target.matches("[data-close]")){closeSheet();SK.render();return}
+    const y=e.target.closest("[data-skap],[data-skno]");if(y){y.disabled=true;if(await SK.cntApprove(c.id,!!y.dataset.skap))viewCount(c);else y.disabled=false}};
 }
+SK.viewCount=c=>viewCount(c);
 
 /* ---------- 📲 रात की रिपोर्ट ---------- */
 function dayNums(){

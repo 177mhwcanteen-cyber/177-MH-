@@ -12,7 +12,8 @@ const khTxt=g=>{const f=o=>Object.entries(o||{}).sort((a,b)=>b[0]-a[0]).map(([v,
 const ADV="🛒 खरीद के लिए साथी को";
 const SELF="🙋 साथी ने अपने लिए लिया";
 const OUT_TO=[ADV,"विक्रम जी को दिए",SELF,"बैंक में जमा","दूसरी दुकान को","दूसरा काम"];
-const NOPER=t=>t==="विक्रम जी को दिए"||t==="बैंक में जमा";/* बाकी सब में "किसने लिया" ज़रूरी */
+/* 11-12-2026 (विक्रम जी, फ़ैसला 11): किसे दिया हमेशा लिखा जाए — सिर्फ़ "विक्रम जी को दिए" में नाम नहीं (नाम वही है); बैंक में भी "किसने जमा कराया" ज़रूरी */
+const NOPER=t=>t==="विक्रम जी को दिए";const NONOTE=t=>t==="विक्रम जी को दिए"||t==="बैंक में जमा";
 const num=v=>{const n=parseFloat(String(v==null?"":v).replace(/[^\d.\-]/g,""));return isFinite(n)?n:0};
 const r2=v=>Math.round(v*100)/100;
 const dayAdd=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return today(x)};
@@ -129,7 +130,7 @@ SG.sheet=function(kind){
   if(S.billsDate!==today()){toast("गल्ला सिर्फ़ आज की तारीख पर — ऊपर तारीख आज करें");return}
   const st=SG.state();
   if(kind==="open"&&st.open){toast("आज गल्ला पहले ही खुल चुका — अब ‘गिनती’ करें");kind="count"}
-  const [ic,tt]=KIND[kind];const n={};let coins="",amt="",to=OUT_TO[1],note="",keep="",per="",upi="";
+  const [ic,tt]=KIND[kind];const n={};let coins="",amt="",to="",note="",keep="",per="",upi="";
   const AM=kind==="out"||kind==="in";const tot=()=>AM?num(amt):r2(NOTES.reduce((a,v)=>a+v*num(n[v]),0)+num(coins));
   const draw=()=>{
     $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px sg-sh" role="dialog" aria-label="${tt}"><div class="grab"></div>
@@ -139,12 +140,12 @@ SG.sheet=function(kind){
       <label class="fld">किस लिए<input class="inp" id="sgNote" value="${esc(note)}" placeholder="जैसे: छुट्टे के लिए, कल का बचा"></label>`
     :kind==="out"?`<label class="fld">कितने रुपये? ₹<input class="inp" id="sgAmt" inputmode="numeric" value="${esc(amt)}" autocomplete="off"></label>
       <div class="seg">${OUT_TO.map(x=>`<button class="chip" data-sgto="${esc(x)}" aria-pressed="${x===to}">${esc(x)}</button>`).join("")}</div>
-      ${!NOPER(to)?`<label class="fld">कौन ले गया / किसको दिए (नाम)<input class="inp" id="sgPer" value="${esc(per)}" placeholder="जैसे रविंद्र जी" list="sgPerL"></label><datalist id="sgPerL">${[...new Set(SG.advAll().filter(g=>g.person).map(g=>g.person).concat(((S.settings||{}).billers||[]).map(b=>b&&b.name||b).filter(x=>typeof x==="string")))].map(n=>`<option value="${esc(n)}">`).join("")}</datalist>`:""}
-      <label class="fld">किस लिए${NOPER(to)?" (चाहें तो)":""}<input class="inp" id="sgNote" value="${esc(note)}" placeholder="${to===ADV?"जैसे: मजीशा से डिस्पोज़ल":to===SELF?"जैसे: घर का काम, एडवांस":"जैसे: शाम को विक्रम जी आए थे"}"></label>`
+      ${!to?`<p class="note" style="margin:6px 0 0;font-weight:700">👆 पहले चुनें — पैसा किसे दिया / कहाँ गया</p>`:""}${to&&!NOPER(to)?`<label class="fld">${to==="बैंक में जमा"?"किसने बैंक में जमा कराया (नाम)":"कौन ले गया / किसको दिए (नाम)"}<input class="inp" id="sgPer" value="${esc(per)}" placeholder="जैसे रविंद्र जी" list="sgPerL"></label><datalist id="sgPerL">${[...new Set(SG.advAll().filter(g=>g.person).map(g=>g.person).concat(((S.settings||{}).billers||[]).map(b=>b&&b.name||b).filter(x=>typeof x==="string")))].map(n=>`<option value="${esc(n)}">`).join("")}</datalist>`:""}
+      <label class="fld">किस लिए${NONOTE(to)?" (चाहें तो)":""}<input class="inp" id="sgNote" value="${esc(note)}" placeholder="${to===ADV?"जैसे: मजीशा से डिस्पोज़ल":to===SELF?"जैसे: घर का काम, एडवांस":"जैसे: शाम को विक्रम जी आए थे"}"></label>`
     :`<p class="note" style="margin:0 0 8px">${kind==="open"?"सुबह गल्ले में जो नोट हैं, गिनकर लिखें":kind==="close"?"दुकान बंद करते समय पूरे नोट गिनकर लिखें":"अभी गल्ले के नोट गिनकर लिखें"} — कितने-कितने नोट हैं:</p>
     <div class="sg-grid">${NOTES.map(v=>`<label class="sg-row"><span class="sg-n">₹${v}</span><span class="sg-x">×</span><input class="inp" data-sgn="${v}" inputmode="numeric" value="${esc(n[v]||"")}" placeholder="0" aria-label="₹${v} के कितने नोट"><b data-sgr="${v}">${n[v]?rs(v*num(n[v])):""}</b></label>`).join("")}
       <label class="sg-row"><span class="sg-n">🪙 सिक्के</span><span class="sg-x">₹</span><input class="inp" id="sgCoin" inputmode="numeric" value="${esc(coins)}" placeholder="0" aria-label="सिक्कों के कुल रुपये"><b></b></label></div>
-    ${kind==="close"?`<label class="fld" style="margin-top:8px">इसमें से कल के लिए गल्ले में छोड़ा ₹<input class="inp" id="sgKeep" inputmode="numeric" value="${esc(keep)}" placeholder="जैसे 1000"></label>`:""}
+    ${kind==="close"?`<label class="fld" style="margin-top:8px">इसमें से कल के लिए गल्ले में छोड़ा ₹ (ज़रूरी, कुछ नहीं तो 0)<input class="inp" id="sgKeep" inputmode="numeric" value="${esc(keep)}" placeholder="जैसे 1000"></label>`:""}
     ${kind==="close"||kind==="count"?`<label class="fld" style="margin-top:8px">📱 UPI में आज अब तक कितना आया? ₹ <small class="note">(QR / बैंक ऐप में देखकर${kind==="close"?" — रात की बंदी में ज़रूर":", चाहें तो"})</small><input class="inp" id="sgUpi" inputmode="numeric" value="${esc(upi)}" placeholder="जैसे 4350"></label>`:kind==="open"?`<label class="fld" style="margin-top:8px">📱 कल का पूरा UPI बैंक में कितना दिखा? ₹ <small class="note">(चाहें तो)</small><input class="inp" id="sgUpi" inputmode="numeric" value="${esc(upi)}" placeholder="जैसे 6200"></label>`:""}
     ${kind!=="open"?`<label class="fld" style="margin-top:8px">कुछ बताना हो — कम/ज़्यादा का कारण (चाहें तो)<input class="inp" id="sgNote" value="${esc(note)}" placeholder="जैसे: 200 खुले के डिब्बे में डाले"></label>`:""}`}
     <div class="amtline sg-tot"><span>कुल</span><b id="sgTot">${rs(tot())}</b></div>
@@ -164,10 +165,13 @@ SG.sheet=function(kind){
     if(!e.target.closest("[data-sgsave]"))return;
     const total=tot();
     if(kind==="out"&&!(total>0)){toast("कितने रुपये — यह लिखें");return}
-    if(kind==="out"&&!NOPER(to)&&!String(per).trim()){toast("कौन ले गया — नाम लिखें");return}
-    if(kind==="out"&&!NOPER(to)&&!String(note).trim()){toast("किस लिए — यह भी लिखें (विक्रम जी को दिखेगा)");return}
+    if(kind==="out"&&!to){toast("पैसा किसे दिया — ऊपर चुनें");return}
+    if(kind==="out"&&!NOPER(to)&&!String(per).trim()){toast(to==="बैंक में जमा"?"किसने बैंक में जमा कराया — नाम लिखें":"कौन ले गया — नाम लिखें");return}
+    if(kind==="out"&&!NONOTE(to)&&!String(note).trim()){toast("किस लिए — यह भी लिखें (विक्रम जी को दिखेगा)");return}
     if(kind==="in"&&!(total>0)){toast("कितने रुपये — यह लिखें");return}
     if(kind==="in"&&!String(per).trim()){toast("कहाँ से आए / किसने दिए — लिखें");return}
+    /* 11-12-2026 (फ़ैसला 12): बंदी पर "कल के लिए छोड़ा" ज़रूरी (0 भी चलेगा) — सुबह का मिलान इसी से */
+    if(kind==="close"&&String(keep).trim()===""){toast("कल के लिए गल्ले में कितना छोड़ा — लिखें (कुछ नहीं छोड़ा तो 0)");try{const k=document.getElementById("sgKeep");if(k)k.focus()}catch(x){}return}
     if(kind==="close"&&String(upi).trim()===""&&!confirm("📱 UPI में आज कितना आया — यह नहीं लिखा। बिना UPI लिखे बंद करें?"))return;
     if(!AM&&!(total>0)&&!confirm("गल्ले में कुछ नहीं है — फिर भी सेव करें?"))return;
     const notes={};NOTES.forEach(v=>{if(num(n[v])>0)notes[v]=num(n[v])});
