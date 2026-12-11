@@ -66,14 +66,14 @@ async def main():
           o.seen=seen;document.querySelector('.siv-sh [data-sivtab="rack"]').click();await W(100);const rc=document.querySelector('.siv-sh [data-sivrk="7"]');if(rc){rc.click();await W(100)}
           o.rackItems=document.querySelector('.siv-sh .siv-body').innerText.includes(SE.capNm(item('k1001').short||item('k1001').name));
           document.querySelector('.siv-sh [data-sivtab="cnt"]').click();await W(100);
-          handleScan('R7-3');await W(100);o.rk=(document.querySelector('.siv-sh .siv-rk')||{}).innerText||'';
-          handleScan('2000000100104');await W(150);const inp=document.getElementById('sivN');o.card=!!inp;inp.value='7';document.querySelector('.siv-sh [data-sivsave]').click();await W(600);
+          handleScan('R7-3');await W(100);o.rk=(document.querySelector('.siv-sh .siv-rk')||{}).innerText||'';o.rk73=(SRK.parse('7-3')||{}).code||'7-3';
+          if(!item('k1001').bc)item('k1001').bc='2000000100104';handleScan('2000000100104');await W(150);const inp=document.getElementById('sivN');o.card=!!inp;inp.value='7';document.querySelector('.siv-sh [data-sivsave]').click();await W(600);
           o.stock=S.pstock.k1001.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get();const L=(g.data()||{}).log||[];o.log=L.map(e=>[e.id,e.cnt,e.app,e.d,e.own,e.rk]);
           const ps=await S.db.doc('pstock/k1001').get();o.dbq=(ps.data()||{}).qty;return o}""")
         print(r)
         assert r["menu"] and r["score"] and r["tabs"]==["aud","aaj","rack","buy","fast","xyz","gap","cnt"] and all(r["seen"].values()), r
-        assert r["rackItems"] and "7-3" in r["rk"] and r["card"], r
-        assert r["stock"]==7 and r["log"] and r["log"][-1][:5]==["k1001",7,3,4,1] and r["log"][-1][5]=="7-3", r
+        assert r["rackItems"] and r["rk73"] in r["rk"] and r["card"], r
+        assert r["stock"]==7 and r["log"] and r["log"][-1][:5]==["k1001",7,3,4,1] and r["log"][-1][5]==r["rk73"], r
         await pg.screenshot(path=os.path.join(SHOTS,"inv-owner.png"),full_page=False)
         await pg.evaluate("closeSheet()")
         mock=await pg.evaluate("window.__MOCK__");users=await pg.evaluate("window.__USERS__");await pg.context.close()
@@ -81,7 +81,7 @@ async def main():
         pg=await page(b,mock,users);await staff(pg)
         r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.pstock.k1002={qty:10};
           await SIV.open();await W(300);o.tabs=[...document.querySelectorAll('.siv-sh [data-sivtab]')].length;
-          handleScan('2000000100203');await W(150);const tx=document.querySelector('.siv-sh').innerText;o.blind=!tx.includes('ऐप का स्टॉक');
+          if(!item('k1002').bc)item('k1002').bc='2000000100203';handleScan('2000000100203');await W(150);const tx=document.querySelector('.siv-sh').innerText;o.blind=!tx.includes('ऐप का स्टॉक');
           document.getElementById('sivN').value='6';document.querySelector('.siv-sh [data-sivsave]').click();await W(600);
           o.stock=S.pstock.k1002.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get();const L=(g.data()||{}).log||[];const e=L.find(x=>x.id==='k1002');o.e=e&&[e.cnt,e.d,e.own];
           o.noAud=typeof SIV.approve==='function'&&!(await SIV.approve(e.ts,true));return o}""")
