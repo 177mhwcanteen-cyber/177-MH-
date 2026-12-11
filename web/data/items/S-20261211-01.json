@@ -1,0 +1,51 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261211-01",
+ "date": "2026-12-11",
+ "by": "मनजीत भाई",
+ "note": "मनजीत भाई 11-12 (WhatsApp) — Fortune मैदा ₹35 ×25, Fortune बेसन ₹140 ×25",
+ "items": [
+  {
+   "id": "b8906008811117",
+   "name": "FORTUNE MAIDA 500G",
+   "short": "FORTUNE MAIDA 500G",
+   "hi": "फॉर्च्यून मैदा",
+   "brand": "FORTUNE",
+   "size": "500G",
+   "cat": "kirana",
+   "sub": "rashan",
+   "unit": "pc",
+   "barcode": "8906008811117",
+   "mrp": 35,
+   "sale": 35,
+   "rack": "13-11",
+   "ph": "78703c35",
+   "mfr": "c-awl",
+   "open": {
+    "qty": 25
+   }
+  },
+  {
+   "id": "b8906007285025",
+   "name": "FORTUNE BESAN 1KG",
+   "short": "FORTUNE BESAN 1KG",
+   "hi": "फॉर्च्यून बेसन",
+   "brand": "FORTUNE",
+   "size": "1KG",
+   "cat": "kirana",
+   "sub": "rashan",
+   "unit": "pc",
+   "barcode": "8906007285025",
+   "mrp": 140,
+   "sale": 140,
+   "rack": "13-8",
+   "ph": "ce32c15f",
+   "mfr": "c-awl",
+   "open": {
+    "qty": 25
+   }
+  }
+ ]
+}
