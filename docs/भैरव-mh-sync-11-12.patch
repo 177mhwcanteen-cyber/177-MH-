@@ -1,0 +1,47 @@
+From 666d6f400b07ffcc1369218f5dd4d478aa41d5c3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 11 Dec 2026 13:48:10 +0530
+Subject: [PATCH] =?UTF-8?q?=F0=9F=94=81=20177=20=E0=A4=B8=E0=A5=87=20?=
+ =?UTF-8?q?=E0=A4=B8=E0=A4=BF=E0=A4=82=E0=A4=95=20(11-12):=20=E0=A4=B2?=
+ =?UTF-8?q?=E0=A4=95=E0=A5=8D=E0=A4=B7=E0=A5=8D=E0=A4=AF-=E0=A4=B8?=
+ =?UTF-8?q?=E0=A5=87=E0=A4=B5/=E0=A4=97=E0=A4=B2=E0=A5=8D=E0=A4=B2?=
+ =?UTF-8?q?=E0=A4=BE-=E0=A4=B8=E0=A5=87=E0=A4=B5=20=E0=A4=9F=E0=A4=95?=
+ =?UTF-8?q?=E0=A4=B0=E0=A4=BE=E0=A4=B5=20=E0=A4=A0=E0=A5=80=E0=A4=95,=20?=
+ =?UTF-8?q?=E0=A4=A4=E0=A4=BE=E0=A4=9C=E0=A4=BC=E0=A4=BE=20=E0=A4=9F?=
+ =?UTF-8?q?=E0=A5=87=E0=A4=B8=E0=A5=8D=E0=A4=9F,=20=F0=9F=A7=91=E2=80=8D?=
+ =?UTF-8?q?=F0=9F=92=BC=20claude-in=20+=20=F0=9F=93=92=20kharid=20workflow?=
+ =?UTF-8?q?s?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01KYfpxze3CPP7NbghmcaY22
+---
+ scripts/mh-sync.py | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/scripts/mh-sync.py b/scripts/mh-sync.py
+index ca6f48d..ec53566 100644
+--- a/scripts/mh-sync.py
++++ b/scripts/mh-sync.py
+@@ -132,14 +132,12 @@ for f in ("package.json", "package-lock.json", "firestore.rules"):
+     if f == "package.json": t = t.replace('"name": "177-mh', '"name": "bhairav')
+     open(os.path.join(BH, f), "w", encoding="utf8").write(rename(t))
+ G, MG = os.path.join(BH, ".github/workflows"), os.path.join(MH, ".github/workflows")
+-for f in ("build.yml", "check.yml", "design-check.yml", "pehchan.yml"):  # 06-12: design-check = GitHub पर पूरी डिज़ाइन+टेस्ट जाँच
++for f in ("build.yml", "check.yml", "design-check.yml", "pehchan.yml", "claude-in.yml", "kharid.yml"):  # 06-12: design-check · 11-12: claude-in (🧑‍💼 Claude-डिब्बा, claude_box.py अब संस्था-वार) + kharid (📒 भैरव का अपना खरीद-रजिस्टर)
+     t = open(os.path.join(MG, f), encoding="utf8").read()
+     t = (t.replace("MH_KEYSTORE_B64", "BH_KEYSTORE_B64").replace("MH_KS_PASS", "BH_KS_PASS").replace("mh177-release.jks", "bhairav-release.jks")
+           .replace("mh-wet-canteen", "bhairav-canteen"))
+     open(os.path.join(G, f), "w", encoding="utf8").write(rename(t))
+-for old in ("claude-in.yml",):  # 07-12: pehchan.yml अब नई (177 से), हटानी नहीं
+-    p = os.path.join(G, old)
+-    if os.path.exists(p): os.remove(p)
++# 11-12: claude-in.yml अब नहीं हटती — claude_box.py भैरव के config.js से bhairav-canteen पढ़ता है
+ # ---------- docs (सिर्फ़ ऊपर वाली कोड की फ़ाइलें; डेटा वाले फ़ोल्डर नहीं) ----------
+ D, MD = os.path.join(BH, "docs"), os.path.join(MH, "docs")
+ wipe(D, keep={"SHURU-YAHAN-SE.md", "हैंडओवर-भैरव-पूरी-जानकारी.md", "बड़ा-काम-07-12.txt"})  # 07-12: भैरव की अपनी फ़ाइलें
+-- 
+2.43.0
+

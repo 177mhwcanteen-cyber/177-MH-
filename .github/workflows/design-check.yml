@@ -38,7 +38,7 @@ jobs:
           python-version: "3.12"
       - name: playwright + हिंदी फ़ॉन्ट (फोन जैसा दिखे)
         run: |
-          pip install -q playwright pillow numpy opencv-python-headless
+          pip install -q playwright pillow numpy opencv-python-headless openpyxl==3.1.5
           python -m playwright install --with-deps chromium
           sudo apt-get install -y -q fonts-noto-core fonts-noto-color-emoji > /dev/null
       - name: जाँच
