@@ -26,6 +26,7 @@ async def main():
             pg = await ctx.new_page()
             pg.on("pageerror", lambda e: errs.append(str(e)))
             await pg.add_init_script("window.__MOCK__={};window.__SET_FLAT__=false;window.__USERS__=%s;localStorage.clear();" % json.dumps({"sabziexpress3600@gmail.com": {"uid": "own", "pw": "secret123"}}))
+            await pg.add_init_script("/* 🌙 रात 10 बजे का अपने-आप सार-पॉपअप जाँच के बटन न ढके (टेस्ट रात में भी चलें) */try{const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');localStorage.setItem('se_night',t);localStorage.setItem('se_night_st',t)}catch(e){}")
             await pg.route("**/lib/vendor.js", lambda r: r.fulfill(body=MOCK, content_type="application/javascript"))
             await pg.route("**/config.js", lambda r: r.fulfill(body=CFG, content_type="application/javascript"))
             await pg.route("**/migrate.json", lambda r: r.fulfill(body=open(H + "/fixture-migrate.json", encoding="utf8").read(), content_type="application/json"))

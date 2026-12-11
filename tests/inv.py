@@ -14,6 +14,7 @@ async def page(b,mock,users):
     ctx=await b.new_context(viewport={"width":400,"height":860},service_workers="block")
     pg=await ctx.new_page();pg.on("pageerror",lambda e: errs.append(str(e)))
     await pg.add_init_script(f"window.__MOCK__={json.dumps(mock)};window.__USERS__={json.dumps(users)};window.print=()=>{{}};window.confirm=()=>true;window.alert=()=>{{}};window.open=()=>({{}});")
+    await pg.add_init_script("/* 🌙 रात 10 बजे का अपने-आप सार-पॉपअप जाँच के बटन न ढके (टेस्ट रात में भी चलें) */try{const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');localStorage.setItem('se_night',t);localStorage.setItem('se_night_st',t)}catch(e){}")
     await pg.route("**/lib/vendor.js",lambda r: r.fulfill(body=MOCK,content_type="application/javascript"))
     await pg.route("**/config.js",lambda r: r.fulfill(body=CFG,content_type="application/javascript"))
     await pg.route("**/migrate.json",lambda r: r.fulfill(body=open(os.path.join(H,"fixture-migrate.json"),encoding="utf8").read(),content_type="application/json"))
@@ -81,7 +82,7 @@ async def main():
         pg=await page(b,mock,users);await staff(pg)
         r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.pstock.k1002={qty:10};
           await SIV.open();await W(300);o.tabs=[...document.querySelectorAll('.siv-sh [data-sivtab]')].length;
-          if(!item('k1002').bc)item('k1002').bc='2000000100203';handleScan('2000000100203');await W(150);const tx=document.querySelector('.siv-sh').innerText;o.blind=!tx.includes('ऐप का स्टॉक');
+          if(!item('k1002').bc)item('k1002').bc='2000000100203';handleScan('2000000100203');await W(150);const tx=document.querySelector('.siv-sh').innerText;o.blind=!tx.includes('ऐप का स्टॉक:');
           document.getElementById('sivN').value='6';document.querySelector('.siv-sh [data-sivsave]').click();await W(600);
           o.stock=S.pstock.k1002.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get();const L=(g.data()||{}).log||[];const e=L.find(x=>x.id==='k1002');o.e=e&&[e.cnt,e.d,e.own];
           o.noAud=typeof SIV.approve==='function'&&!(await SIV.approve(e.ts,true));return o}""")
