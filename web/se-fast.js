@@ -133,7 +133,7 @@ SFF.stripHTML=function(k){try{if(!SFF.yday)setTimeout(()=>SFF.loadYday(),0)}catc
 SFF.goalHTML=()=>SFF.stripHTML("ff");
 SFF.redrawGoal=function(){["ff","mt"].forEach(k=>{const e=document.getElementById(k==="ff"?"ffGoal":"mtGoal");if(e)e.outerHTML=SFF.stripHTML(k)})};
 SFF.goalEdit=function(k){const g=SFF.goal(),b=document.getElementById(k==="mt"?"mtGoal":"ffGoal");if(!b||!S.isOwner)return;document.querySelectorAll(".sg-ed").forEach(x=>x.remove());
-  b.insertAdjacentHTML("afterend",`<div class="sg-ed"><label>⚡ ₹<input id="sgF" inputmode="numeric" value="${g.ff}" aria-label="फास्ट फूड का रोज़ का लक्ष्य"></label><label>🍬 ₹<input id="sgM" inputmode="numeric" value="${g.mt}" aria-label="मिठाई का रोज़ का लक्ष्य"></label><button type="button" data-sgsave>✓ सेव</button></div>`)};
+  b.insertAdjacentHTML("afterend",`<div class="sg-ed"><label>⚡ ₹<input id="sgF" inputmode="numeric" value="${g.ff}" aria-label="फास्ट फूड का रोज़ का लक्ष्य"></label><label>🍬 ₹<input id="sgM" inputmode="numeric" value="${g.mt}" aria-label="मिठाई का रोज़ का लक्ष्य"></label><button type="button" data-sggsave>✓ सेव</button></div>`)};
 const inCart=id=>(S.cart||[]).filter(l=>l.id===id).reduce((a,l)=>a+(+l.qty||0),0);
 SFF.html=function(){if(SFF.kotMode)return SFF.kotHTML();const st=SFF.stats(),fp=st.plates?Math.round(st.full/st.plates*100):0,t7=(typeof S!=="undefined"&&S.top7)||{};
   const tile=i=>{const f=SFF.LIST.find(x=>x.id===i.id),h=f&&f.half&&it(f.half),ph=window.SE&&SE.photoSrc?SE.photoSrc(i):"",n=inCart(i.id),nh=h?inCart(h.id):0;
@@ -225,7 +225,8 @@ document.addEventListener("click",e=>{const t=e.target;let b;
   if((b=t.closest("[data-ffnav]"))){const el=document.getElementById(b.dataset.ffnav==="mt"?"mtSec":"ffs-"+b.dataset.ffnav);if(el)el.scrollIntoView({block:"start",behavior:"smooth"});return}
   if(t.closest("[data-ffgo]")){if(typeof closeSheet==="function")closeSheet();try{openCheckout()}catch(x){}return}
   if((b=t.closest("[data-sgedit]"))){if(document.querySelector(".sg-ed"))document.querySelectorAll(".sg-ed").forEach(x=>x.remove());else SFF.goalEdit(b.dataset.sgedit);return}
-  if(t.closest("[data-sgsave]")&&S.isOwner){const f=+document.getElementById("sgF").value||10000,m=+document.getElementById("sgM").value||10000;S.settings=S.settings||{};S.settings.segGoal={ff:f,mt:m};try{saveSetting({segGoal:{ff:f,mt:m}})}catch(x){}document.querySelectorAll(".sg-ed").forEach(x=>x.remove());SFF.redrawGoal();return}
+  /* 11-12: पहले data-sgsave था — गल्ला-गिनती के "सेव" से टकराता था (हर गिनती पर गलती "reading value") */
+  if(t.closest("[data-sggsave]")&&S.isOwner&&document.getElementById("sgF")){const f=+document.getElementById("sgF").value||10000,m=+((document.getElementById("sgM")||{}).value)||10000;S.settings=S.settings||{};S.settings.segGoal={ff:f,mt:m};try{saveSetting({segGoal:{ff:f,mt:m}})}catch(x){}document.querySelectorAll(".sg-ed").forEach(x=>x.remove());SFF.redrawGoal();return}
   if(t.closest("[data-ffkot]")){SFF.kotMode=!SFF.kotMode;redraw();const b2=document.getElementById("ffBody");if(b2)b2.scrollIntoView({block:"start"});return}
   if((b=t.closest("[data-kott]"))&&S.isOwner){const nv=SFF.kotToggle(b.dataset.kott);try{toast((nv?"🎟️ टोकन चालू — ":"टोकन बंद — ")+((it(b.dataset.kott)||{}).name||""))}catch(x){}redraw();return}
   if(t.closest("[data-ffcodes]")){SFF.printCodes();return}

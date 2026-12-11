@@ -78,7 +78,7 @@ async def main():
                 g = cv2.resize(g, None, fx=2, fy=2, interpolation=cv2.INTER_NEAREST)
                 v, _, _ = cv2.QRCodeDetector().detectAndDecode(g)
                 ok(v == q["text"] and "am=134.00" in v and "Bill%20L04-7" in v, f"कटा QR भी पढ़ा गया: {v[:60]}")
-                pc = await pg.evaluate("[SE.prnPace(),(SE.rawPrint._orig||SE.rawPrint).toString().includes('chunk,delay')]")
+                pc = await pg.evaluate("[SE.prnPace(),(SE._rawPrint||SE.rawPrint._orig||SE.rawPrint).toString().includes('chunk,delay')]")
                 ok(pc[0] == [128, 25] and pc[1], f"छपाई धीमी-पक्की (टुकड़ा 128 B, विराम 25 ms): {pc}")
                 # ⚡ तेज़ पर्ची: प्रिंटर के अक्षर — बिल का डेटा छोटा, टोकन अलग काम, बंद करो तो पुराना तरीका
                 fp = await pg.evaluate("""async()=>{const {b,o}=SRc.slimSample(true);const o2={...SRc.slimOpts(b,o),kot:true};b.no='FP-'+Date.now();
@@ -86,8 +86,8 @@ async def main():
                   try{await SE.printReceipt(b,o2)}catch(e){calls.push('ERR '+(e.message||e.msg))}
                   localStorage.setItem('se_fastprn','0');b.no=b.no+'x';const c2=[];SE.rawPrint=async(a,d)=>{c2.push(atob(d).length)};try{await SE.printReceipt(b,o2)}catch(e){}localStorage.removeItem('se_fastprn');
                   SE.rawPrint=keep.rp;SE.canDirect=keep.cd;localStorage.removeItem('se_prn');localStorage.removeItem('se_prn_t');
-                  const raster=SE.receiptCanvas(b,{...o2,kot:false});return {n:calls.length,bill:calls[0]?calls[0].length:0,txt:(calls[0]||'').replace(/[^\\x20-\\x7e]/g,' '),old:c2,raster:Math.round(raster.width*raster.height/8)}}""")
-                ok(fp["n"] == 2 and "TOTAL Rs.420" in fp["txt"] and "177 MH CANTEEN" in fp["txt"] and "CHOWMEIN" in fp["txt"], f"तेज़ पर्ची: बिल + टोकन दो काम, लिखा सही ({fp['n']})")
+                  const raster=SE.receiptCanvas(b,{...o2,kot:false});return {n:calls.length,bill:calls[0]?(calls[0].indexOf('KITCHEN TOKEN')>0?calls[0].indexOf('KITCHEN TOKEN'):calls[0].length):0,/* 09-12: टोकन उसी काम में — तुलना सिर्फ़ बिल वाले हिस्से की */txt:(calls[0]||'').replace(/[^\\x20-\\x7e]/g,' '),old:c2,raster:Math.round(raster.width*raster.height/8)}}""")
+                ok(fp["n"] == 1 and "KITCHEN TOKEN" in fp["txt"] and "TOTAL Rs.420" in fp["txt"] and "177 MH CANTEEN" in fp["txt"] and "CHOWMEIN" in fp["txt"], f"तेज़ पर्ची: बिल + टोकन एक ही काम (09-12 नियम 15), लिखा सही ({fp['n']})")
                 ok(fp["bill"] < fp["raster"] * 0.4, f"तेज़ पर्ची का डेटा {fp['bill']} B बनाम तस्वीर {fp['raster']} B")
                 ok(len(fp["old"]) == 1, f"तेज़ पर्ची बंद = पुरानी तस्वीर वाली छपाई {fp['old']}")
             # 🔒 सिर्फ़ असली कोड वाले नाम पर; नाम CAPITAL

@@ -46,7 +46,7 @@ async def main():
         assert r["start"] and r["live"] and set(r["live"]) == {"8901030865275"}, r
         # 🔵 BLE प्रिंटर (नकली navigator.bluetooth): चुनना → 180 बाइट के टुकड़े → बीच में टूटे तो दोबारा जुड़कर → भूलना
         pg2 = await ctx.new_page(); pg2.on("pageerror", lambda e: errs.append(str(e)))
-        await pg2.add_init_script("window.__MOCK__={};window.__USERS__={};localStorage.clear();")
+        await pg2.add_init_script("window.__MOCK__={};window.__USERS__={};if(window===window.top)localStorage.clear();")
         await pg2.add_init_script(BLEMOCK)
         await pg2.route("**/lib/vendor.js", lambda r: r.fulfill(body=MOCK, content_type="application/javascript"))
         await pg2.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={};", content_type="application/javascript"))

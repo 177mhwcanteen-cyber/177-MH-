@@ -168,7 +168,7 @@ async def main():
         # 6) दुकान का ऐप: ऑर्डर-कार्ड पर दुकान का ठप्पा, 🧺 समूह, "सब्ज़ी को भेजें" WhatsApp, बिल; 🌐 ऑनलाइन मेन्यू
         MOCK = open(os.path.join(H, "mock-firebase.js"), encoding="utf8").read()
         a = await ctx.new_page(); a.on("pageerror", lambda e: errs.append("app: " + str(e)))
-        await a.add_init_script("window.__MOCK__={};window.__USERS__={};localStorage.clear();")
+        await a.add_init_script("window.__MOCK__={};window.__USERS__={};if(window===window.top)localStorage.clear();")
         await a.route("**/lib/vendor.js", lambda r: r.fulfill(body=MOCK, content_type="application/javascript"))
         await a.route("https://firestore.googleapis.com/**", fs)
         await a.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={stores:{sabji:{pid:'sabji-express-9a8f0',key:'s',base:'https://x/'}}};", content_type="application/javascript"))

@@ -29,7 +29,7 @@ async def main():
         pg = await ctx.new_page()
         pg.on("pageerror", lambda e: errs.append(str(e)+" @ "+str(e.stack)[:400]))
         pg.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errs.append(m.text))
-        await pg.add_init_script("window.__MOCK__={};window.__USERS__={};localStorage.clear();")
+        await pg.add_init_script("window.__MOCK__={};window.__USERS__={};if(window===window.top)localStorage.clear();")
         await pg.route("**/lib/vendor.js", lambda r: r.fulfill(body=MOCK, content_type="application/javascript"))
         await pg.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={};", content_type="application/javascript"))
         await pg.goto("http://127.0.0.1:8773/index.html"); await pg.wait_for_timeout(1500)

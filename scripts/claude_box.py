@@ -10,11 +10,16 @@ audit.json: {"verdict":"एक लाइन", "rows":[["कुल बिक्�
 निजी चाबी सिर्फ़ चल रहे सत्र में (/tmp/mh177-claude/key.pem) — GitHub पर कभी नहीं; नई चैट = newkey।"""
 import base64, json, os, subprocess, sys, time, urllib.request
 
-PROJ = "mh177-canteen"
-API = "AIzaSyBhvxZD72IquK2VFda9IbtWuDd5kh4EpPY"
-REPO = "/home/claude/177-mh-"
-PEM = "/tmp/mh177-claude/key.pem"
-OUT = "/tmp/mh177-in"
+import re
+# 🏢 11-12-2026: संस्था-वार (भैरव रिपो में भी यही फ़ाइल चलती है) — Firebase प्रोजेक्ट/चाबी इसी रिपो की web/config.js से
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+_C = open(os.path.join(REPO, "web", "config.js"), encoding="utf8").read()
+ORG = (re.search(r'org:\s*"([a-z0-9]+)"', _C) or [None, "mh177"])[1]
+_F = _C[_C.index("firebase:"):]
+PROJ = re.search(r'projectId:\s*"([^"]+)"', _F).group(1)
+API = re.search(r'apiKey:\s*"([^"]+)"', _F).group(1)
+PEM = f"/tmp/{ORG}-claude/key.pem"
+OUT = f"/tmp/{ORG}-in"
 
 
 def rest(doc):
@@ -58,7 +63,7 @@ def git(*a, cwd=REPO):
 
 
 def worktree():
-    wt = "/tmp/mh177-claude-data"
+    wt = f"/tmp/{ORG}-claude-data"
     git("fetch", "-q", "origin", "+claude-data:refs/remotes/origin/claude-data")
     if not os.path.exists(wt): git("worktree", "add", "-f", wt, "origin/claude-data")
     else: git("checkout", "-q", "--detach", "origin/claude-data", cwd=wt); git("reset", "-q", "--hard", "origin/claude-data", cwd=wt)

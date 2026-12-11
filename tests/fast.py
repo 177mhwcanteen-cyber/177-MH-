@@ -21,7 +21,7 @@ async def main():
         br = await p.chromium.launch()
         pg = await (await br.new_context(viewport={"width": 400, "height": 860}, service_workers="block")).new_page()
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        await pg.add_init_script("window.__MOCK__={};window.__USERS__={};localStorage.clear();")
+        await pg.add_init_script("window.__MOCK__={};window.__USERS__={};if(window===window.top)localStorage.clear();")
         await pg.route("**/lib/vendor.js", lambda r: r.fulfill(body=MOCK, content_type="application/javascript"))
         await pg.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={};", content_type="application/javascript"))
         await pg.route("**/raw.githubusercontent.com/**", lambda r: r.fulfill(status=404, body=""))
@@ -252,7 +252,7 @@ async def main():
         await pg.evaluate("S.isOwner=true;SFF.sheet()"); await pg.wait_for_timeout(300)
         assert await pg.locator("#ffGoal.sgs").count() == 1 and await pg.locator("#mtSec + #mtGoal").count() == 1, "⚡ में पट्टी, 🍬 मिठाई में अपनी पट्टी"
         assert await pg.locator(".ff-stat").count() == 0, "पुरानी दोहराई पट्टी हटी"
-        await pg.click("#ffGoal [data-sgedit]"); await pg.fill("#sgF","12000"); await pg.click("[data-sgsave]"); await pg.wait_for_timeout(200)
+        await pg.click("#ffGoal [data-sgedit]"); await pg.fill("#sgF","12000"); await pg.click("[data-sggsave]"); await pg.wait_for_timeout(200)
         assert await pg.evaluate("SFF.goal().ff===12000"), "मालिक लक्ष्य बदल सके"
         await pg.screenshot(path=f"{SHOTS}/ff-goal.png"); await pg.evaluate("S.settings.segGoal=null;S.dayBills=[];closeSheet()")
         assert not errs, errs

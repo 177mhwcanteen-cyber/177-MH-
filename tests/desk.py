@@ -3,7 +3,7 @@ import asyncio, sys, os, subprocess, time
 from playwright.async_api import async_playwright
 WWW = sys.argv[1] if len(sys.argv) > 1 else "www"; SHOTS = sys.argv[2] if len(sys.argv) > 2 else "/tmp"
 FAKE = """(()=>{const W=window.__w=[];class P{constructor(i){this.i=i;this.writable=null}getInfo(){return this.i}
- async open(o){this.o=o;const me=this;this.writable={getWriter(){return {write:async u=>{W.push([me.i.tag,u.length,Array.from(u.slice(0,12))])},releaseLock(){}}}}}async close(){this.writable=null}}
+ async open(o){this.o=o;const me=this;this.writable={getWriter(){return {write:async u=>{W.push([me.i.tag,u.length,Array.from(u.slice(0,12))]);(window.__wb=window.__wb||[]).push([me.i.tag,String.fromCharCode.apply(null,Array.from(u.slice(0,4096)))])},releaseLock(){}}}}}async close(){this.writable=null}}
  const A=new P({bluetoothServiceClassId:'00001101-0000-1000-8000-00805f9b34fb',tag:'bt'}),B=new P({usbVendorId:0x1fc9,usbProductId:0x2016,tag:'usb'});let next=A;
  Object.defineProperty(navigator,'serial',{value:{getPorts:async()=>[A,B],requestPort:async()=>next}});window.__next=t=>{next=t==='usb'?B:A}})();"""
 async def main():
@@ -33,8 +33,9 @@ async def main():
             assert r == "serial" and w and all(x[0] == "bt" for x in w) and sum(x[1] for x in w) > 1000 and w[0][2][:2] == [27, 64], (r, w[:2])
             print("▶ लेबल USB",flush=True)
             # 🏷️ जाँच लेबल USB पर — TSPL ("SIZE")
-            await pg.evaluate("window.__w.length=0"); await pg.evaluate("SDK.test('label')")
-            w = await pg.evaluate("window.__w"); assert w and w[0][0] == "usb" and bytes(w[0][2][:4]) == b"SIZE", w[:1]
+            await pg.evaluate("window.__w.length=0;window.__wb=[]"); await pg.evaluate("SDK.test('label')")
+            w = await pg.evaluate("window.__w"); allb = await pg.evaluate("(window.__wb||[]).filter(x=>x[0]==='usb').map(x=>x[1]).join('')")
+            assert w and w[0][0] == "usb" and "SIZE " in allb[:8192] and allb[0] == "\xff", w[:1]  # 09-12: आगे लेबल-पहरा (SE.tsplGuard), फिर SIZE
             # ✕ हटाना → फिर पुराना तरीका
             await pg.click('#sheet [data-sdkx="bill"]'); await pg.wait_for_timeout(200)
             assert await pg.evaluate("[SDK.has('bill'),SE.canDirect('bill'),SE.printer.addr]") == [False, False, ""]

@@ -13,7 +13,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();pg=await (await b.new_context(viewport={"width":390,"height":844},service_workers="block")).new_page()
     pg.on("pageerror",lambda e:errs.append(str(e)))
-    await pg.add_init_script("window.__MOCK__={};window.__USERS__={};localStorage.clear();")
+    await pg.add_init_script("window.__MOCK__={};window.__USERS__={};if(window===window.top)localStorage.clear();")
     await pg.route("**/lib/vendor.js",lambda r:r.fulfill(body=MOCK,content_type="application/javascript"))
     await pg.route("**/config.js",lambda r:r.fulfill(body="window.SE_CONFIG={};",content_type="application/javascript"))
     await pg.route("**/firestore.googleapis.com/**",lambda r:r.fulfill(status=503,body=""))

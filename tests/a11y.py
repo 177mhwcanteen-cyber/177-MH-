@@ -24,7 +24,7 @@ async def main():
         for vw in (360, 1280):
             ctx = await b.new_context(viewport={"width": vw, "height": 800}, service_workers="block"); pg = await ctx.new_page()
             pg.on("pageerror", lambda e: errs.append(str(e)))
-            await pg.add_init_script("window.__MOCK__={};window.__USERS__={};localStorage.clear();")
+            await pg.add_init_script("window.__MOCK__={};window.__USERS__={};if(window===window.top)localStorage.clear();")
             await pg.route("**/lib/vendor.js", lambda r: r.fulfill(body=MOCK, content_type="application/javascript"))
             await pg.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={};", content_type="application/javascript"))
             await pg.goto("http://127.0.0.1:8796/index.html"); await pg.wait_for_timeout(1500)
