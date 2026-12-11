@@ -1,0 +1,28 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261211-02",
+ "date": "2026-12-11",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 11-12 — स्पेशल गोंद पाक हलवा ₹600/किलो (खुली मिठाई, टैग वाला)",
+ "items": [
+  {
+   "id": "ms-gond-pak-halwa",
+   "name": "SPECIAL GOND PAK HALWA",
+   "short": "SPECIAL GOND PAK HALWA",
+   "hi": "स्पेशल गोंद पाक हलवा",
+   "alias": "gond pak halwa gondpak gond halwa special गोंद पाक हलवा गोंदपाक",
+   "emoji": "🍬",
+   "cat": "mithai",
+   "sub": "mithai",
+   "unit": "kg",
+   "mrp": 0,
+   "sale": 600,
+   "cost": 0,
+   "track": false,
+   "ph": "1ea4ff0b",
+   "tag": 1
+  }
+ ]
+}
