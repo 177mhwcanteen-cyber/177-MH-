@@ -144,6 +144,11 @@ async def main():
           S.purchHist=S.purchHist.filter(p=>p.id!=='ph5');return {o:o&&o.rate,raw:raw&&raw.rate,sa}})()""")
         assert r["o"] == 77 and r["raw"] == 77 and r["sa"] is None, r
 
+        # 22) तिजोरी की याद "दिन का हिसाब" पर ऊपर की पट्टी (toast) से शीर्षक न ढके
+        r = await pg.evaluate("""(()=>{const T0=window.toast,L=[];window.toast=m=>L.push(m);localStorage.removeItem('se_tzN');const tb=S.tab;S.tab='day';
+          try{STZ.tick()}catch(e){}const onDay=L.filter(m=>String(m).includes('🔐')).length;window.toast=T0;S.tab=tb;return {onDay,due:!!STZ.due()}})()""")
+        assert r["onDay"] == 0, r
+
         # 13) एडवांस का खाता: "गल्ले से" खरीद/खर्च खुले एडवांस से जुड़े, गल्ले से दोबारा न घटे; 3 दिन+ बाकी = ऑडिटर में लाल
         r = await pg.evaluate("""(()=>{const now=Date.now(),old=new Date(now-4*864e5);S.galla=S.galla||[];S.purch=S.purch||[];S.kharch=S.kharch||[];
           S.galla.push({id:'a1',kind:'out',adv:true,to:'🛒 खरीद के लिए साथी को',total:1000,person:'मनोहर',date:today(),ts:now-36e5,byName:'विक्रम जी'});

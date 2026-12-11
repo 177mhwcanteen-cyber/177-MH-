@@ -365,7 +365,7 @@ hook();setTimeout(hook,800);window.addEventListener("load",()=>setTimeout(hook,0
 STZ.tick=function(){try{if(typeof S==="undefined"||!S.db&&!S.demo||(typeof biller==="function"&&!biller()&&!own()))return;STZ.listen();const du=STZ.due();
   const c=document.getElementById("tzCard");if(c){c.classList.toggle("hot",!!du&&du.k!=="next");c.classList.toggle("late",!!du&&!!du.late)}
   if(!du||du.k==="next")return;const key=T()+"|"+du.k+"|"+(STZ.lastCount("dr")||{}).ts;if(LSg("se_tzN","")===key)return;LSs("se_tzN",key);
-  if(document.querySelector(".tz-sh"))return;toast("🔐 "+du.t.replace(/^\S+\s/,"")+" — 2 मिनट लगेंगे",4500)}catch(e){}};
+  if(document.querySelector(".tz-sh"))return;/* ऑडिट-2 बात 22: तिजोरी-कार्ड स्क्रीन पर दिख रहा हो तो ऊपर की पट्टी (toast) नहीं — वह "दिन का हिसाब" का शीर्षक ढक देती थी, कार्ड पहले से बताता है */if(S.tab==="day"||c&&c.offsetParent)return;toast("🔐 "+du.t.replace(/^\S+\s/,"")+" — 2 मिनट लगेंगे",4500)}catch(e){}};
 setInterval(STZ.tick,5*60000);setTimeout(STZ.tick,9000);window.addEventListener("online",()=>{try{STZ.flush()}catch(e){}});
 
 const css=document.createElement("style");css.textContent=`
