@@ -66,6 +66,18 @@ async def main():
         assert "क्लियर बाकी: मुकेश भाई" in await pg.evaluate("SG.ownerLine()")
         assert "क्लियर बाकी" in await pg.evaluate("SG.pingText()")
         assert await pg.evaluate("SG.ownerPing(true)") is True
+        # 💵 11-12: नोट-वार बंदी (₹2000 भी) + 📱 UPI का मिलान
+        await pg.evaluate("closeSheet();window._dbk=S.dayBills;S.dayBills=[{no:'U1',ts:Date.now()-60000,pay:{upi:300,cash:0},items:[]}];S.staff='मनोहर जी';S.isOwner=false;S.uid='u2'")
+        await pg.evaluate("SG.sheet('count')"); await pg.wait_for_timeout(200)
+        assert await pg.locator('[data-sgn="2000"]').count() == 1 and await pg.locator("#sgUpi").count() == 1
+        await pg.fill('[data-sgn="2000"]', "1"); await pg.fill('[data-sgn="10"]', "3"); await pg.fill("#sgUpi", "250")
+        assert "2,030" in await pg.text_content("#sgTot") or "2030" in await pg.text_content("#sgTot")
+        await pg.click("[data-sgsave]"); await pg.wait_for_timeout(400)
+        G = await pg.evaluate("window.__MOCK__['days/'+today()+'/galla']")
+        c = [g for g in G.values() if g.get("kind") == "count" and g.get("upi") == 250]; assert c and c[0]["notes"]["2000"] == 1 and c[0]["total"] == 2030, c
+        r = await pg.evaluate("S.isOwner=true;SG.upiRow(S.galla.find(g=>g.upi===250))")
+        assert "ऐप में" in r and "50" in r and "कम" in r, r
+        await pg.evaluate("S.dayBills=window._dbk")
         await pg.evaluate("S.tab='day';showTab()"); await pg.wait_for_timeout(500)
         await pg.screenshot(path=f"{SHOTS}/2-galla-day.png", full_page=True)
         dh = await pg.evaluate("SG.dayHTML()"); assert "खुले का डिब्बा" in dh and "data-sgwho" in dh and "data-sgok" in dh
