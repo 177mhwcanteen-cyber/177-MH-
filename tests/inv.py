@@ -1,0 +1,103 @@
+"""📦 इन्वेंट्री-केंद्र + स्टॉक-ऑडिटर (11-12-2026 रात): SIV — हिसाब, रैक-वार, मँगाना, ABC, मरा माल, XYZ, कमी, सेहत अंक,
+मालिक की गिनती = स्टॉक पक्का, साथी की अंधी गिनती → मालिक की मंज़ूरी, स्कैन से गिनती.
+उपयोग: python3 tests/inv.py <www> <shots>"""
+import asyncio, json, os, sys, threading, http.server, functools, re
+from playwright.async_api import async_playwright
+H=os.path.dirname(os.path.abspath(__file__)); R=os.path.join(H,".."); WWW=os.path.abspath(sys.argv[1]); SHOTS=os.path.abspath(sys.argv[2]); os.makedirs(SHOTS,exist_ok=True); PORT=8861
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(s,*a): pass
+srv=http.server.ThreadingHTTPServer(("127.0.0.1",PORT),functools.partial(Q,directory=WWW));threading.Thread(target=srv.serve_forever,daemon=True).start()
+MOCK=open(H+"/mock-firebase.js",encoding="utf8").read()+"\ntry{firebase.firestore.FieldValue.delete=firebase.firestore.FieldValue.delete||(()=>null)}catch(e){}\n"+open(os.path.join(R,"node_modules/jsbarcode/dist/JsBarcode.all.min.js"),encoding="utf8").read()
+CFG="""window.SE_CONFIG={org:"mh177",firebase:{apiKey:"TEST",projectId:"t"},ownerHash:"465bf0ff70fca5f4025f1dab7dd7a1ad8298b39f1635f64b0ad3cfa0bb78c334",ownerName:"विक्रम जी",updateUrl:"",photoUrl:""};"""
+errs=[]
+async def page(b,mock,users):
+    ctx=await b.new_context(viewport={"width":400,"height":860},service_workers="block")
+    pg=await ctx.new_page();pg.on("pageerror",lambda e: errs.append(str(e)))
+    await pg.add_init_script(f"window.__MOCK__={json.dumps(mock)};window.__USERS__={json.dumps(users)};window.print=()=>{{}};window.confirm=()=>true;window.alert=()=>{{}};window.open=()=>({{}});")
+    await pg.route("**/lib/vendor.js",lambda r: r.fulfill(body=MOCK,content_type="application/javascript"))
+    await pg.route("**/config.js",lambda r: r.fulfill(body=CFG,content_type="application/javascript"))
+    await pg.route("**/migrate.json",lambda r: r.fulfill(body=open(os.path.join(H,"fixture-migrate.json"),encoding="utf8").read(),content_type="application/json"))
+    await pg.route(re.compile(r"^(?!http://127\.0\.0\.1).*"),lambda r: r.abort())
+    await pg.goto(f"http://127.0.0.1:{PORT}/index.html");await pg.wait_for_selector("#lock:not([hidden])")
+    return pg
+async def staff(pg):
+    for d in "8209593527": await pg.click(f'#lock [data-k="{d}"]')
+    for d in "482916": await pg.click(f'#lock [data-k="{d}"]')
+    await pg.wait_for_selector("#lock",state="hidden");await pg.wait_for_timeout(1200)
+    await pg.evaluate("document.querySelectorAll('.pinlock,#sgNag,.sgnag').forEach(x=>x.remove())")
+async def owner(pg):
+    await pg.click('[data-lg="to-owner"]');await pg.fill("#lgEmail","sabziexpress3600@gmail.com");await pg.fill("#lgPass","secret123")
+    await pg.click('[data-lg="owner-go"]');await pg.wait_for_selector("#lock",state="hidden");await pg.wait_for_timeout(1200)
+async def main():
+    users={"sabziexpress3600@gmail.com":{"uid":"own","pw":"secret123"}}
+    async with async_playwright() as p:
+        b=await p.chromium.launch()
+        pg=await page(b,{},users);await owner(pg)
+        await pg.evaluate("S.tab='set';showTab()");await pg.wait_for_timeout(300);await pg.click("[data-migrate]");await pg.wait_for_timeout(2500)
+        await pg.evaluate("S.tab='set';showTab()");await pg.wait_for_timeout(300)
+        await pg.fill("#stName","दिनेश जी");await pg.fill("#stPhone","8209593527");await pg.fill("#stPin","482916");await pg.click("[data-staffadd]");await pg.wait_for_timeout(800)
+        # ---- शुद्ध हिसाब ----
+        r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const A=item('k1001'),Bi=item('k1002'),C=item('k1003');
+          [A,Bi,C].forEach(i=>{i.track=true;i.cost=80;i.rack='7-3'});Bi.rack='9-2';C.cost=0;
+          S.pstock.k1001={qty:3};S.pstock.k1002={qty:10};S.pstock.k1003={qty:-2};
+          const ln=(it,q)=>({id:it.id,name:it.name,unit:it.unit,qty:q,rate:+it.sale,amt:+it.sale*q});
+          const B=[{no:'a',lines:[ln(A,28)]},{no:'b',lines:[ln(C,1),{id:'xyz',name:'XYZ',xn:'chai patti',qty:1,rate:200,amt:200}]},{no:'c',cancelled:true,lines:[ln(Bi,50)]},
+            {no:'d',lines:[{id:'xyz',name:'XYZ',xn:'Chai Patti',qty:1,rate:100,amt:100}]}];
+          const R=SIV.rows(B,14),ra=R.find(x=>x.id==='k1001'),rb=R.find(x=>x.id==='k1002'),rc=R.find(x=>x.id==='k1003');
+          o.a=[ra.daily,ra.cover,ra.need,ra.abc,ra.rn];o.b=[rb.dead,rb.q,rb.val];o.c=rc.stock;
+          const X=SIV.xyz(B);o.x=[X.amt,X.nb,X.names.length,X.names[0].n,X.names[0].c];
+          const G=SIV.gaps();o.g=[G.cost.some(i=>i.id==='k1003'),G.neg.some(i=>i.id==='k1003'),G.cost.some(i=>i.id==='k1001')];
+          const K=SIV.racks(R);const k7=K.find(k=>k.rn===7);o.k=[!!k7,k7&&k7.neg,k7&&k7.low];
+          const SC=SIV.score(R,G,X);o.sc=[SC.n>=0&&SC.n<=100,SC.parts.length];
+          o.cr=SIV.cntRows({log:[{ts:1,id:'k1001',d:-2},{ts:2,id:'k1001',d:1,own:1},{ts:3,id:'k1002',d:5}],ap:{1:9},no:{3:9}}).map(c=>c.st);
+          return o}""")
+        print(r)
+        assert r["a"]==[2,1.5,25,"A",7], r
+        assert r["b"]==[True,0,800], r
+        assert r["x"][:3]==[300,2,1] and r["x"][3]=="CHAI PATTI" and r["x"][4]==2, r
+        assert r["g"]==[True,True,False] and r["k"]==[True,1,1] and r["sc"]==[True,7], r
+        assert r["cr"]==["no","ok","ok"], r
+        # ---- मालिक: शीट, सब टैब, गिनती + स्कैन ----
+        r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};
+          o.menu=!!(window.SMN&&SMN.ACTS.find(a=>a.k==='siv'));
+          await SIV.open();await W(400);o.tabs=[...document.querySelectorAll('.siv-sh [data-sivtab]')].map(b=>b.dataset.sivtab);
+          o.score=!!document.querySelector('.siv-sh .siv-ring');const seen={};
+          for(const t of o.tabs){document.querySelector('.siv-sh [data-sivtab="'+t+'"]').click();await W(150);seen[t]=document.querySelector('.siv-sh .siv-body').innerText.length>10}
+          o.seen=seen;document.querySelector('.siv-sh [data-sivtab="rack"]').click();await W(100);const rc=document.querySelector('.siv-sh [data-sivrk="7"]');if(rc){rc.click();await W(100)}
+          o.rackItems=document.querySelector('.siv-sh .siv-body').innerText.includes(SE.capNm(item('k1001').short||item('k1001').name));
+          document.querySelector('.siv-sh [data-sivtab="cnt"]').click();await W(100);
+          handleScan('R7-3');await W(100);o.rk=(document.querySelector('.siv-sh .siv-rk')||{}).innerText||'';
+          handleScan('2000000100104');await W(150);const inp=document.getElementById('sivN');o.card=!!inp;inp.value='7';document.querySelector('.siv-sh [data-sivsave]').click();await W(600);
+          o.stock=S.pstock.k1001.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get();const L=(g.data()||{}).log||[];o.log=L.map(e=>[e.id,e.cnt,e.app,e.d,e.own,e.rk]);
+          const ps=await S.db.doc('pstock/k1001').get();o.dbq=(ps.data()||{}).qty;return o}""")
+        print(r)
+        assert r["menu"] and r["score"] and r["tabs"]==["aud","aaj","rack","buy","fast","xyz","gap","cnt"] and all(r["seen"].values()), r
+        assert r["rackItems"] and "7-3" in r["rk"] and r["card"], r
+        assert r["stock"]==7 and r["log"] and r["log"][-1][:5]==["k1001",7,3,4,1] and r["log"][-1][5]=="7-3", r
+        await pg.screenshot(path=os.path.join(SHOTS,"inv-owner.png"),full_page=False)
+        await pg.evaluate("closeSheet()")
+        mock=await pg.evaluate("window.__MOCK__");users=await pg.evaluate("window.__USERS__");await pg.context.close()
+        # ---- साथी: सिर्फ़ गिनती, अंधी, मालिक की कतार में ----
+        pg=await page(b,mock,users);await staff(pg)
+        r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.pstock.k1002={qty:10};
+          await SIV.open();await W(300);o.tabs=[...document.querySelectorAll('.siv-sh [data-sivtab]')].length;
+          handleScan('2000000100203');await W(150);const tx=document.querySelector('.siv-sh').innerText;o.blind=!tx.includes('ऐप का स्टॉक');
+          document.getElementById('sivN').value='6';document.querySelector('.siv-sh [data-sivsave]').click();await W(600);
+          o.stock=S.pstock.k1002.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get();const L=(g.data()||{}).log||[];const e=L.find(x=>x.id==='k1002');o.e=e&&[e.cnt,e.d,e.own];
+          o.noAud=typeof SIV.approve==='function'&&!(await SIV.approve(e.ts,true));return o}""")
+        print(r)
+        assert r["tabs"]==0 and r["blind"] and r["stock"]==10 and r["e"]==[6,-4,0] and r["noAud"], r
+        await pg.screenshot(path=os.path.join(SHOTS,"inv-staff.png"),full_page=False)
+        mock=await pg.evaluate("window.__MOCK__");users=await pg.evaluate("window.__USERS__");await pg.context.close()
+        # ---- मालिक: मंज़ूरी = स्टॉक ठीक ----
+        pg=await page(b,mock,users);await owner(pg)
+        r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.pstock.k1002={qty:10};
+          await SIV.open('cnt');await W(400);const btn=document.querySelector('.siv-sh [data-sivap]');o.btn=!!btn;btn.click();await W(600);
+          o.stock=S.pstock.k1002.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get();o.ap=Object.keys((g.data()||{}).ap||{}).length;
+          o.st=SIV.cntRows(g.data()).find(c=>c.id==='k1002').st;return o}""")
+        print(r)
+        assert r["btn"] and r["stock"]==6 and r["ap"]==1 and r["st"]=="ok", r
+        await b.close()
+    assert not errs, errs
+    print("✅ पूरा टेस्ट पास — इन्वेंट्री-केंद्र")
+asyncio.run(main())

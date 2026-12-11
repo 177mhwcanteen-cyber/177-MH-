@@ -27,12 +27,13 @@ service cloud.firestore {
     // बिल की पहचान + रद्द — ये सिर्फ़ मालिक बदले
     function billLock() { return ['by', 'byName', 'no', 'date', 'ts', 'cancelled', 'cancelledBy', 'cancelTs', 'cancelReason', 'restoredTs', 'restoredBy']; }
     // 11-12-2026 (विक्रम जी, फ़ैसला 3): days/*/meta में मंज़ूरी वाले खाने सिर्फ़ मालिक भरे —
-    // cartrm.ok (✕ हटाए सामान की मंज़ूरी), rkchk.ap (रैक जाँच → स्टॉक), fixq.done (सुधार-कतार लगी)
+    // cartrm.ok (✕ हटाए सामान की मंज़ूरी), rkchk.ap (रैक जाँच → स्टॉक), fixq.done (सुधार-कतार लगी), invc.ap/no (साथी की गिनती → स्टॉक, इन्वेंट्री-केंद्र)
     function metaOk(doc) {
       let ch = resource == null ? request.resource.data.keys().toSet() : request.resource.data.diff(resource.data).affectedKeys();
       return !(doc == 'cartrm' && ch.hasAny(['ok']))
         && !(doc == 'rkchk' && ch.hasAny(['ap']))
-        && !(doc == 'fixq' && ch.hasAny(['done']));
+        && !(doc == 'fixq' && ch.hasAny(['done']))
+        && !(doc == 'invc' && ch.hasAny(['ap', 'no']));
     }
 
     // लॉगिन से पहले सिर्फ़ यह पता चलता है कि नंबर का कौन-सा खाता चालू है (नाम/PIN नहीं)
