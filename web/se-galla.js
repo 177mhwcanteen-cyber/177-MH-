@@ -399,7 +399,9 @@ document.head.appendChild(css);
 })();
 
 /* 📊 02-12: साझा पहरा-मॉड्यूल (web/se-gtk.js) — 177 में घंटी SG.nag + APK की; GTK सिर्फ़ लॉग + मालिक का ECharts चार्ट */
-if(window.GTK){const cnt=L=>L.filter(g=>!g.void&&/^(open|count|close)$/.test(g.kind)&&g.ts).map(g=>({ts:g.ts,amt:num(g.total),by:g.byName||"",diff:(()=>{if(g.kind==="open")return null;try{const e=SG.expAt(g.ts);return e&&e.exp!=null?r2(num(g.total)-num(e.exp)):null}catch(x){return null}})()}));
+if(window.GTK){/* 11-12: यह हिस्सा ऊपर के (function) के बाहर है — num/r2 यहाँ अपने (पहले गिनती होते ही चार्ट नहीं बनता था) */
+  const num=v=>{const n=parseFloat(String(v==null?"":v).replace(/[^\d.\-]/g,""));return isFinite(n)?n:0},r2=v=>Math.round(v*100)/100;
+  const cnt=L=>L.filter(g=>!g.void&&/^(open|count|close)$/.test(g.kind)&&g.ts).map(g=>({ts:g.ts,amt:num(g.total),by:g.byName||"",diff:(()=>{if(g.kind==="open")return null;try{const e=SG.expAt(g.ts);return e&&e.exp!=null?r2(num(g.total)-num(e.exp)):null}catch(x){return null}})()}));
   const old={};GTK.use({app:"mh177",wins:()=>[SG.win()],who:()=>typeof biller==="function"?biller():"",openCount:()=>SG.sheet("count"),canRing:()=>false,
     counts:d=>d===S.billsDate?cnt(S.galla||[]):(old[d]||[]),
     countsAsync:async d=>{if(d===S.billsDate)return cnt(S.galla||[]);if(old[d])return old[d];if(S.demo||!S.db)return [];
