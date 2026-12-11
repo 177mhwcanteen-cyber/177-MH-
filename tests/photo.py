@@ -139,6 +139,34 @@ async def main():
         # ग्राहक-पेज वाली छोटी कॉपी
         th = await pg.evaluate("""id=>new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=112;c.getContext('2d').drawImage(im,0,0,112,112);res(c.toDataURL('image/jpeg',.62).length*.75/1024)};im.src=SE.photos[id]})""", it[0]["id"])
         assert th < 8, th
+        # 📸 11-12: फ़ोटो लगाएँ (SFT) — बिना फ़ोटो की सूची, कैमरा-घेरा, एक फ़ोटो लगाते ही अगला
+        await pg.evaluate("closeSheet&&closeSheet()")
+        await pg.evaluate("S.items.filter(i=>!i.virtual).slice(0,3).forEach((i,k)=>{delete SE.photos[i.id];i.photo='';i.img='';i.rack=['5-2','1-1','12-4'][k]})")
+        c0 = await pg.evaluate("SFT.counts()")
+        L = await pg.evaluate("SFT.list('none').map(i=>i.id)")
+        assert c0["none"] == len(L) and len(L) >= 1, (c0, len(L))
+        assert await pg.evaluate("SMN.ACTS.some(a=>a.k==='sft')"), "☰ में 📸 फ़ोटो लगाएँ नहीं"
+        assert await pg.evaluate("SFT.list('none').every(i=>!(typeof isTob==='function'&&isTob(i)))"), "तम्बाकू सूची में"
+        await pg.evaluate("SFT.open('none')"); await pg.wait_for_selector(".sft-sh [data-sftrow]")
+        await pg.screenshot(path=f"{SHOTS}/p9-sft-list.png")
+        await pg.fill("#sftQ", await pg.evaluate(f"(i=>(i.short||i.name).slice(0,5))(item('{L[0]}'))")); await pg.wait_for_timeout(500)
+        assert await pg.locator(f".sft-sh [data-sftrow='{L[0]}']").count() == 1, "खोज में सामान नहीं"
+        await pg.fill("#sftQ", ""); await pg.wait_for_timeout(400)
+        await pg.click("[data-sftgo]"); await pg.wait_for_selector(".sft-sh [data-sftshoot]")
+        first = await pg.get_attribute(".sft-sh [data-sftshoot]", "data-sftshoot")
+        assert first == L[0], (first, L[0])
+        await pg.screenshot(path=f"{SHOTS}/p9-sft-loop.png")
+        ok = await pg.evaluate("""async id=>{const c=document.createElement('canvas');c.width=c.height=300;const x=c.getContext('2d');x.fillStyle='#c00';x.fillRect(0,0,300,300);x.fillStyle='#fff';x.fillRect(60,60,180,180);
+          const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));return await SFT.put(item(id),b)}""", first)
+        assert ok and await pg.evaluate(f"SPH.has(item('{first}'))"), "फ़ोटो नहीं लगी"
+        kb = await pg.evaluate(f"Math.round(SE.photos['{first}'].length*.75/1024)"); assert kb <= 20, kb
+        assert await pg.evaluate("SFT.counts().none") == c0["none"] - 1
+        await pg.click("[data-sftskip]"); await pg.wait_for_timeout(200)
+        nxt = await pg.get_attribute(".sft-sh [data-sftshoot]", "data-sftshoot") if await pg.locator(".sft-sh [data-sftshoot]").count() else None
+        assert nxt != first, nxt
+        await pg.click("[data-sftstop]"); await pg.wait_for_selector(".sft-sh [data-sftf]")
+        await pg.evaluate("closeSheet()")
+        print("📸 फ़ोटो लगाएँ ok", c0)
         await br.close()
     assert not errs, errs
     print("✅ फोटो टेस्ट पास")
