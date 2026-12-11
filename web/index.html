@@ -2490,7 +2490,7 @@ function renderDay(){
     <div class="row2" style="margin:0"><input class="inp" id="kName" placeholder="किस चीज़ का खर्चा" aria-label="खर्चा किस चीज़ का"><input class="inp" id="kAmt" inputmode="decimal" placeholder="₹ रकम" aria-label="रकम"></div>
     <div class="paym" style="margin:0"><button data-km="cash" aria-pressed="true">गल्ले से नकद</button><button data-km="upi" aria-pressed="false">UPI से</button></div>
     <button class="big ghost" data-addkh>खर्चा जोड़ें</button>
-    ${S.kharch.length?`<div class="list" style="margin:0">${[...S.kharch].sort((a,b)=>b.ts-a.ts).map(k=>`<div class="li"><div class="mid"><b>${esc(k.what)}</b><span>${ftime(k.ts)} · ${k.mode==="upi"?"UPI":"नकद"} · ${esc(k.byName||"")}</span></div><div class="rt">${rs(k.amt)}${S.isOwner?`<small><button class="lnk" data-delkh="${esc(k.id)}">हटाएँ</button></small>`:""}</div></div>`).join("")}</div>`:'<p class="note" style="margin:0">आज कोई खर्चा दर्ज नहीं।</p>'}${S.isOwner&&(S.kharchVoid||[]).length?`<div class="list" style="margin:4px 0 0;opacity:.6">${S.kharchVoid.map(k=>`<div class="li"><div class="mid"><b style="text-decoration:line-through">${esc(k.what)}</b><span>${ftime(k.ts)} · ${esc(k.byName||"")} · हटाया ${esc(k.voidByName||"")} ${k.voidTs?ftime(k.voidTs):""}</span></div><div class="rt" style="text-decoration:line-through">${rs(k.amt)}</div></div>`).join("")}</div>`:""}
+    ${S.kharch.length?`<div class="list" style="margin:0">${[...S.kharch].sort((a,b)=>b.ts-a.ts).map(k=>`<div class="li"><div class="mid"><b>${esc(k.what)}${window.SKP?SKP.tag(k,S.isOwner):""}</b><span>${ftime(k.ts)} · ${k.mode==="upi"?"UPI":"नकद"} · ${esc(k.byName||"")}</span></div><div class="rt">${rs(k.amt)}${S.isOwner?`<small><button class="lnk" data-delkh="${esc(k.id)}">हटाएँ</button></small>`:""}</div></div>`).join("")}</div>`:'<p class="note" style="margin:0">आज कोई खर्चा दर्ज नहीं।</p>'}${S.isOwner&&(S.kharchVoid||[]).length?`<div class="list" style="margin:4px 0 0;opacity:.6">${S.kharchVoid.map(k=>`<div class="li"><div class="mid"><b style="text-decoration:line-through">${esc(k.what)}</b><span>${ftime(k.ts)} · ${esc(k.byName||"")} · हटाया ${esc(k.voidByName||"")} ${k.voidTs?ftime(k.voidTs):""}</span></div><div class="rt" style="text-decoration:line-through">${rs(k.amt)}</div></div>`).join("")}</div>`:""}
   </div>
 
   <div data-ds="maal">${pstockHTML()}</div>
@@ -2517,7 +2517,8 @@ $("#p-day").addEventListener("click",async e=>{
   if(e.target.closest("[data-addkh]")){
     const what=$("#kName").value.trim(),amt=parseFloat($("#kAmt").value)||0;if(!what||amt<=0){toast("खर्चा किस चीज़ का और कितना, दोनों लिखें");return}
     if(!biller()){openBiller();return}
-    const k={what,amt:r2(amt),mode:kMode,ts:Date.now(),by:S.uid||"",byName:biller()};
+    let ph="";if(window.SKP){ph=await SKP.gate(amt);if(ph===null){toast(SKP.MSG);return}}/* 🧾 11-12: ₹500+ पर पर्ची की फ़ोटो */
+    const k={what,amt:r2(amt),mode:kMode,ts:Date.now(),by:S.uid||"",byName:biller(),...(ph?{ph}:{})};
     try{if(S.demo)S.kharch.push({id:"k"+k.ts,...k});else await S.db.collection("days/"+S.billsDate+"/kharch").doc("k"+k.ts.toString(36)).set(k);toast(what+" "+rs(amt)+" जुड़ा");renderDay()}catch(err){toast("खर्चा सेव नहीं हुआ")}return}
   const dk=e.target.closest("[data-delkh]");if(dk){if(dk.dataset.sure!=="1"){dk.dataset.sure="1";dk.textContent="पक्का?";return}
     if(!S.isOwner){toast("खर्चा सिर्फ़ विक्रम जी हटा सकते हैं");return}
@@ -3040,6 +3041,7 @@ boot();
 <script src="se-lbx.js"></script>
 <script src="se-tob.js"></script>
 <script src="se-audit.js"></script>
+<script src="se-parchi.js"></script>
 <script src="se-dena.js"></script><script src="se-foto.js"></script>
 <script src="se-saathi.js"></script>
 <script src="se-health.js"></script>

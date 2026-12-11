@@ -6,8 +6,8 @@
 (function(){const SAU=window.SAU={};
 const own=()=>typeof S!=="undefined"&&!!S.isOwner;const n=x=>+x||0;const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const RS=v=>(typeof rs==="function"?rs(v):"₹"+Math.round(v));
-SAU.COLS=[["canc","🚫 रद्द"],["edit","✏️ बाद में बदला"],["disc","🏷️ छूट"],["rate","💲 भाव बदला"],["ns","📦 बिना स्टॉक"],["ret","↩️ वापसी"],["rm","✕ हटाया"],["gl","💵 गल्ला"],["maal","🎒 माल कम"]];
-SAU.rows=function(d){if(!own())return [];d=d||S.repDate||S.billsDate;const M={};const g=k=>M[k||"—"]||(M[k||"—"]={nm:k||"—",canc:0,edit:0,disc:0,discAmt:0,rate:0,ns:0,ret:0,retCash:0,rm:0,gl:0,maal:0,maalAmt:0,why:[]});
+SAU.COLS=[["canc","🚫 रद्द"],["edit","✏️ बाद में बदला"],["disc","🏷️ छूट"],["rate","💲 भाव बदला"],["ns","📦 बिना स्टॉक"],["ret","↩️ वापसी"],["rm","✕ हटाया"],["gl","💵 गल्ला"],["maal","🎒 माल कम"],["pk","📦 पीस-फ़र्क"],["kp","🧾 बिना पर्ची"]];
+SAU.rows=function(d){if(!own())return [];d=d||S.repDate||S.billsDate;const M={};const g=k=>M[k||"—"]||(M[k||"—"]={nm:k||"—",canc:0,edit:0,disc:0,discAmt:0,rate:0,ns:0,ret:0,retCash:0,rm:0,gl:0,maal:0,maalAmt:0,pk:0,pkAmt:0,kp:0,why:[]});
   const B=(S.dayBills||[]).filter(b=>(b.date||d)===d);
   B.forEach(b=>{const o=g(b.byName);if(b.cancelled){o.canc++;o.why.push("रद्द "+b.no);return}
     if(b.edits&&b.edits.length)b.edits.forEach(x=>{const e=g(x.byName||b.byName);e.edit++;e.why.push("बदला "+b.no+" "+RS(n(x.totalBefore))+"→"+RS(n(x.totalAfter)))});
@@ -19,7 +19,24 @@ SAU.rows=function(d){if(!own())return [];d=d||S.repDate||S.billsDate;const M={};
     st.L.filter(x=>x.kind==="close"||x.kind==="count").forEach(x=>{const df=Math.round(n(x.total)-SG.expAt(x.ts).exp);if(df<-20){const o=g(x.byName);o.gl++;o.why.push((x.kind==="close"?"बंद":"गिनती")+" पर "+RS(-df)+" कम"+(x.note?" — "+x.note:" — कारण नहीं लिखा"))}});
     st.outs.filter(x=>!x.ok&&!x.note).forEach(x=>{const o=g(x.byName);o.gl++;o.why.push("📤 "+RS(n(x.total))+" बिना कारण")})}}catch(e){}
   try{if(window.SDN)SDN.short(d).forEach(p=>{const o=g(p.who);o.maal+=p.n;o.maalAmt+=p.amt;o.why.push("🎒 "+p.why.join(", ")+" ("+RS(p.amt)+")")})}catch(e){}
-  return Object.values(M).map(o=>({...o,score:o.maal*4+o.canc*3+o.edit*3+o.gl*4+o.ns*2+o.ret*2+(o.retCash>0?2:0)+o.rate+o.disc+(o.rm>3?2:0)})).filter(o=>o.score>0).sort((a,b)=>b.score-a.score)};
+  try{SAU.pk(d).forEach(x=>{const o=g(x.who);o.pk++;o.pkAmt+=x.amt||0;o.why.push("📦 "+x.why)})}catch(e){}
+  try{if(window.SKP&&d===S.billsDate)SKP.miss().forEach(k=>{const o=g(k.byName);o.kp++;o.why.push("🧾 "+(k.what||"")+" "+RS(n(k.amt))+" बिना पर्ची")})}catch(e){}
+  return Object.values(M).map(o=>({...o,score:o.pk*3+o.kp*2+o.maal*4+o.canc*3+o.edit*3+o.gl*4+o.ns*2+o.ret*2+(o.retCash>0?2:0)+o.rate+o.disc+(o.rm>3?2:0)})).filter(o=>o.score>0).sort((a,b)=>b.score-a.score)};
+/* 📦 11-12 (ऑडिट-सूची 10): खुले और कार्टून→पीस का फ़र्क — (1) खरीद में "1 कार्टून = N पीस" पिछली बार से अलग
+   (पीस कम चढ़े तो माल कम दिखेगा/ज़्यादा तो कागज़ पर बढ़ेगा); (2) पैकेट उसके अंदर के खुले पीसों की खरीद से सस्ता बिका (घाटा)।
+   सिर्फ़ मालिक (own()) — रकम/खरीद भाव साथी को नहीं। */
+SAU.pk=function(d){if(!own())return [];d=d||S.repDate||S.billsDate;const out=[];
+  const P=[...(S.purchHist||[]),...(S.purch||[])].filter((p,i,a)=>p&&!p.cancelled&&a.findIndex(x=>x.id===p.id)===i);
+  P.filter(p=>p.date===d).forEach(p=>(p.lines||[]).forEach(l=>{if(!l.ctn||!(n(l.ctn.per)>0))return;
+    let prev=null;P.forEach(q=>{if(q.ts>=p.ts)return;(q.lines||[]).forEach(m=>{if(m.id===l.id&&m.ctn&&n(m.ctn.per)>0&&(!prev||q.ts>prev.ts))prev={per:n(m.ctn.per),ts:q.ts,date:q.date}})});
+    if(prev&&prev.per!==n(l.ctn.per)){const df=(n(l.ctn.per)-prev.per)*n(l.ctn.n);
+      out.push({who:p.byName||p.by||"—",why:(l.name||l.id)+": 1 कार्टून = "+n(l.ctn.per)+" पीस (पिछली बार "+prev.date+" को "+prev.per+") — "+n(l.ctn.n)+" कार्टून में "+(df>0?"+":"")+df+" पीस का फ़र्क",amt:Math.abs(df)*n(l.rate)})}}));
+  const IT=id=>(S.items||[]).find(x=>x.id===id);
+  (S.dayBills||[]).filter(b=>(b.date||d)===d&&!b.cancelled).forEach(b=>(b.lines||[]).forEach(l=>{const it=IT(l.id);if(!it||!it.packOf||!(n(it.perPack)>1))return;
+    const lo=IT(it.packOf);if(!lo)return;const pc=n(lo.cost);if(!(pc>0))return;const per=n(it.perPack),pkt=n(l.rate);
+    if(pkt>0&&pkt<pc*per-0.5){const loss=(pc*per-pkt)*n(l.qty||1);
+      out.push({who:b.byName||"—",why:(it.name||l.name)+" "+b.no+": पैकेट "+RS(pkt)+" में बिका, अंदर के "+per+" पीस की खरीद "+RS(pc*per),amt:loss})}}));
+  return out};
 /* 🔢 11-12 (विक्रम जी: "बिल 101, 102, 104 → 103 कहाँ गया?"): उस दिन के बिल-नंबरों में बीच से गायब क्रम।
    बिना नेट वाले (L11-P3-5) भी उसी दिन की गिनती में हैं — इसलिए क्रम सब फ़ोन मिलाकर देखा जाता है। रद्द बिल गायब नहीं (वे दिखते हैं)।
    गायब नंबर का आम मतलब: सामान ट्रे में आते ही नंबर ले लिया गया, फिर बिल बना ही नहीं — यानी पूछें कि वह सामान बिका या लौटा। */
@@ -34,8 +51,8 @@ SAU.gapHTML=function(d){let G;try{G=SAU.gaps(d)}catch(e){return ""}if(!G.length)
   <ul>${G.slice(0,12).map(g=>`<li><b>#${g.s}</b> — ${E(g.prev.no)} (${E(nm(g.prev))} ${tm(g.prev)}) और ${E(g.next.no)} (${E(nm(g.next))} ${tm(g.next)}) के बीच${nm(g.prev)===nm(g.next)?` → <b>${E(nm(g.prev))}</b> से पूछें`:""}</li>`).join("")}${G.length>12?`<li>+${G.length-12} और</li>`:""}</ul></div>`};
 SAU.count=d=>SAU.rows(d).filter(o=>o.score>=3).length;
 SAU.html=function(ctx){if(!own())return "";let R;try{R=SAU.rows()}catch(e){return ""}const GH=SAU.gapHTML();if(!R.length&&!GH)return "";
-  const cell=(o,k)=>{const v=o[k];if(!v)return `<td class="sau-0">·</td>`;const red=k==="canc"||k==="edit"||k==="gl"||k==="maal"||(k==="ret"&&o.retCash>0)||(k==="rm"&&v>3)||(k==="ns"&&v>2);
-    return `<td class="${red?"sau-r":"sau-y"}">${v}${k==="maal"&&o.maalAmt?`<small>${RS(o.maalAmt)}</small>`:""}${k==="disc"&&o.discAmt?`<small>${RS(o.discAmt)}</small>`:""}${k==="ret"&&o.retCash?`<small>नकद ${RS(o.retCash)}</small>`:""}</td>`};
+  const cell=(o,k)=>{const v=o[k];if(!v)return `<td class="sau-0">·</td>`;const red=k==="canc"||k==="edit"||k==="gl"||k==="maal"||k==="pk"||k==="kp"||(k==="ret"&&o.retCash>0)||(k==="rm"&&v>3)||(k==="ns"&&v>2);
+    return `<td class="${red?"sau-r":"sau-y"}">${v}${k==="maal"&&o.maalAmt?`<small>${RS(o.maalAmt)}</small>`:""}${k==="pk"&&o.pkAmt?`<small>${RS(o.pkAmt)}</small>`:""}${k==="disc"&&o.discAmt?`<small>${RS(o.discAmt)}</small>`:""}${k==="ret"&&o.retCash?`<small>नकद ${RS(o.retCash)}</small>`:""}</td>`};
   return `<div class="card2 sau" role="region" aria-label="ऑडिटर की नज़र"><h3>🕵️ ऑडिटर की नज़र — ${E(S.repDate||"")} <small class="note">(सिर्फ़ आपको)</small></h3>
   <p class="note" style="margin:0 0 6px">ये गिनती चोरी साबित नहीं करती — बस बताती है किससे क्या पूछना है। लाल = ज़रूर पूछें।</p>
   ${GH}${R.length?`<div class="sau-w"><table class="sau-t"><thead><tr><th>साथी</th>${SAU.COLS.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>

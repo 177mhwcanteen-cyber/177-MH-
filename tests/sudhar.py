@@ -55,6 +55,10 @@ async def main():
     # 📍 रैक जाँच
     await pg.evaluate("SRX.open()");await pg.wait_for_timeout(300)
     ok("रैक जाँच" in await pg.inner_text("#srxSheet .rx-bar"),"📍 रैक जाँच टैब पहले")
+    # 📅 11-12: रोज़ 3 खानों की बारी — तय क्रम, अगला दिन अलग, आज की पट्टी दिखे
+    bb=await pg.evaluate("(()=>{const a=SRX.baari('2026-12-11'),b=SRX.baari('2026-12-11'),c=SRX.baari('2026-12-12');return {a,b,c,h:document.querySelector('#srxSheet .rx-baari')?document.querySelector('#srxSheet .rx-baari').innerText:''}})()")
+    ok(len(bb["a"])>=1 and bb["a"]==bb["b"] and (len(bb["a"])<3 or bb["a"]!=bb["c"]),"📅 रोज़ की बारी: "+str(bb["a"])+" → "+str(bb["c"]))
+    ok("आज की बारी" in bb["h"],"📅 जाँच टैब में 'आज की बारी' पट्टी")
     await pg.evaluate("SRX.scan('7777')");await pg.wait_for_timeout(250)
     ok(await pg.locator("#rxMain .jrow").count()>=2 and "7-4" in await pg.inner_text("#rxMain"),"सामान स्कैन → उसका खाना 7-4 खुला, वहाँ का सारा सामान")
     await pg.evaluate("SRX.scan('7777')");await pg.wait_for_timeout(200)
