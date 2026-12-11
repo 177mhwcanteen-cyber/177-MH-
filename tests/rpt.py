@@ -1,6 +1,10 @@
 """📊 रिपोर्ट-क्षेत्र कार्ड (06-12-2026, योजना भाग D): SRP.\nउपयोग: python3 tests/rpt.py <www> <shots>"""
 import asyncio, json, os, sys, threading, http.server, functools, re
 from playwright.async_api import async_playwright
+import datetime as _dt
+def _daytime():
+    """रात 10 के बाद/सुबह 8 से पहले टेस्ट चले तो ब्राउज़र की घड़ी आज दोपहर 3 बजे (गल्ला-याद/रिपोर्ट दिन के समय वाले हैं) — 12-12"""
+    n=_dt.datetime.now();return n.replace(hour=15,minute=0,second=0,microsecond=0) if (n.hour<8 or n.hour>=22) else None
 H=os.path.dirname(os.path.abspath(__file__)); R=os.path.join(H,".."); WWW=os.path.abspath(sys.argv[1]); SHOTS=os.path.abspath(sys.argv[2]); os.makedirs(SHOTS,exist_ok=True); PORT=8829
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
@@ -10,6 +14,7 @@ CFG="""window.SE_CONFIG={org:"mh177",firebase:{apiKey:"TEST",projectId:"t"},owne
 errs=[]
 async def page(b,mock,users):
     ctx=await b.new_context(viewport={"width":400,"height":860},service_workers="block")
+    if _daytime(): await ctx.clock.install(time=_daytime())
     pg=await ctx.new_page();pg.on("pageerror",lambda e: errs.append(str(e)))
     await pg.add_init_script(f"window.__MOCK__={json.dumps(mock)};window.__USERS__={json.dumps(users)};window.print=()=>{{}};window.confirm=()=>true;window.alert=()=>{{}};window.open=()=>({{}});")
     await pg.route("**/lib/vendor.js",lambda r: r.fulfill(body=MOCK,content_type="application/javascript"))

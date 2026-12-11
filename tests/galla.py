@@ -2,6 +2,10 @@
 उपयोग: python3 tests/galla.py <www फ़ोल्डर> <स्क्रीनशॉट फ़ोल्डर>"""
 import asyncio, os, sys, json, threading, http.server, functools
 from playwright.async_api import async_playwright
+import datetime as _dt
+def _daytime():
+    """रात 10 के बाद/सुबह 8 से पहले टेस्ट चले तो ब्राउज़र की घड़ी आज दोपहर 3 बजे (गल्ला-याद/रिपोर्ट दिन के समय वाले हैं) — 12-12"""
+    n=_dt.datetime.now();return n.replace(hour=15,minute=0,second=0,microsecond=0) if (n.hour<8 or n.hour>=22) else None
 
 WWW, SHOTS = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 os.makedirs(SHOTS, exist_ok=True)
@@ -16,7 +20,9 @@ errs = []
 async def main():
     async with async_playwright() as p:
         br = await p.chromium.launch()
-        pg = await (await br.new_context(viewport={"width": 400, "height": 860}, service_workers="block")).new_page()
+        _cx = await br.new_context(viewport={"width": 400, "height": 860}, service_workers="block")
+        if _daytime(): await _cx.clock.install(time=_daytime())
+        pg = await _cx.new_page()
         pg.on("pageerror", lambda e: errs.append(str(e)))
         cons = []
         pg.on("console", lambda m: cons.append(m.type + ": " + m.text[:200]))
