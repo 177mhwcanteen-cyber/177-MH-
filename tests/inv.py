@@ -80,24 +80,24 @@ async def main():
         mock=await pg.evaluate("window.__MOCK__");users=await pg.evaluate("window.__USERS__");await pg.context.close()
         # ---- साथी: सिर्फ़ गिनती, अंधी, मालिक की कतार में ----
         pg=await page(b,mock,users);await staff(pg)
-        r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.pstock.k1002={qty:10};
+        r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};o.app=+(S.pstock.k1002||{}).qty||0;
           await SIV.open();await W(300);o.tabs=[...document.querySelectorAll('.siv-sh [data-sivtab]')].length;
           if(!item('k1002').bc)item('k1002').bc='2000000100203';handleScan('2000000100203');await W(150);const tx=document.querySelector('.siv-sh').innerText;o.blind=!tx.includes('ऐप का स्टॉक:');
           document.getElementById('sivN').value='6';document.querySelector('.siv-sh [data-sivsave]').click();await W(600);
-          o.stock=S.pstock.k1002.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get();const L=(g.data()||{}).log||[];const e=L.find(x=>x.id==='k1002');o.e=e&&[e.cnt,e.d,e.own];
+          o.stock=+(S.pstock.k1002||{}).qty||0;const g=await S.db.doc('days/'+today()+'/meta/invc').get();const L=(g.data()||{}).log||[];const e=L.find(x=>x.id==='k1002');o.e=e&&[e.cnt,e.d,e.own];
           o.noAud=typeof SIV.approve==='function'&&!(await SIV.approve(e.ts,true));return o}""")
         print(r)
-        assert r["tabs"]==0 and r["blind"] and r["stock"]==10 and r["e"]==[6,-4,0] and r["noAud"], r
+        assert r["tabs"]==0 and r["blind"] and r["stock"]==r["app"] and r["e"]==[6,round(6-r["app"],2),0] and r["noAud"], r
         await pg.screenshot(path=os.path.join(SHOTS,"inv-staff.png"),full_page=False)
         mock=await pg.evaluate("window.__MOCK__");users=await pg.evaluate("window.__USERS__");await pg.context.close()
         # ---- मालिक: मंज़ूरी = स्टॉक ठीक ----
         pg=await page(b,mock,users);await owner(pg)
-        r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.pstock.k1002={qty:10};
+        r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};
           await SIV.open('cnt');await W(400);o.s0=+(S.pstock.k1002||{}).qty||0;const btn=document.querySelector('.siv-sh [data-sivap]');o.btn=!!btn;btn.click();await W(600);
-          o.stock=S.pstock.k1002.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get();o.ap=Object.keys((g.data()||{}).ap||{}).length;
-          o.st=SIV.cntRows(g.data()).find(c=>c.id==='k1002').st;return o}""")
+          o.stock=+(S.pstock.k1002||{}).qty||0;const g=await S.db.doc('days/'+today()+'/meta/invc').get();o.ap=Object.keys((g.data()||{}).ap||{}).length;
+          const e=SIV.cntRows(g.data()).find(c=>c.id==='k1002');o.st=e.st;o.d=e.d;return o}""")
         print(r)
-        assert r["btn"] and r["stock"]==r["s0"]-4 and r["ap"]==1 and r["st"]=="ok", r
+        assert r["btn"] and abs(r["stock"]-(r["s0"]+r["d"]))<0.01 and r["ap"]==1 and r["st"]=="ok", r
         await b.close()
     assert not errs, errs
     print("✅ पूरा टेस्ट पास — इन्वेंट्री-केंद्र")
