@@ -144,6 +144,11 @@ async def main():
           S.purchHist=S.purchHist.filter(p=>p.id!=='ph5');return {o:o&&o.rate,raw:raw&&raw.rate,sa}})()""")
         assert r["o"] == 77 and r["raw"] == 77 and r["sa"] is None, r
 
+        # 23) Bluetooth: सिर्फ़ जुड़ाव की गलती (कुछ नहीं छपा) पर एक बार दोबारा; आधा छपा (Broken pipe) पर नहीं
+        r = await pg.evaluate("""[SE.btRetryable({message:'प्रिंटर से जुड़ नहीं पाए — प्रिंटर चालू है? read failed, socket might closed or timeout, read ret: -1'}),
+          SE.btRetryable('प्रिंटर से जुड़ नहीं पाए — प्रिंटर चालू है? Broken pipe'),SE.btRetryable(new Error('फोन का Bluetooth चालू करें'))]""")
+        assert r == [True, False, False], r
+
         # 22) तिजोरी की याद "दिन का हिसाब" पर ऊपर की पट्टी (toast) से शीर्षक न ढके
         r = await pg.evaluate("""(()=>{const T0=window.toast,L=[];window.toast=m=>L.push(m);localStorage.removeItem('se_tzN');const tb=S.tab;S.tab='day';
           try{STZ.tick()}catch(e){}const onDay=L.filter(m=>String(m).includes('🔐')).length;window.toast=T0;S.tab=tb;return {onDay,due:!!STZ.due()}})()""")

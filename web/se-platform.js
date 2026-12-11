@@ -556,12 +556,18 @@ SE.PAD={lead:256,tail:1536};/* 09-12: पहले 768/2048 (बिल से �
 SE.padJob=function(data){try{const bin=atob(data),n=bin.length,L=SE.PAD.lead,T=SE.PAD.tail,u=new Uint8Array(L+n+T);for(let i=0;i<n;i++)u[L+i]=bin.charCodeAt(i);
   let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}catch(e){return data}};
 /* 09-12: एक समय में एक ही छपाई (दो काम साथ = एक ही प्रिंटर से दो जुड़ाव → Broken pipe → लेबल खिसका) */
+SE.btRetryable=e=>/read failed|socket might closed/i.test(String(e&&(e.message||e.code)||e))&&!/broken pipe/i.test(String(e&&(e.message||e.code)||e));
 SE._pq=Promise.resolve();SE.printBusy=0;
 SE.rawPrint=function(addr,data,r){SE.printBusy++;const run=()=>SE._rawPrint(addr,data,r);const p=SE._pq.then(run,run);SE._pq=p.catch(()=>{});p.then(()=>SE.printBusy--,()=>SE.printBusy--);return p};
 SE._rawPrint=async function(addr,data,r){const t0=Date.now();const rep=(m,x)=>{try{if(window.SEW)SEW.report(m,{r:r||"",ms:Date.now()-t0,kb:Math.round(((data&&data.length)||0)*3/4/1024),...(x||{})})}catch(e){}};
-  try{let res;if(SE.isNative){const [chunk,delay]=SE.prnPace();if(r==="bill"&&!(SE.printer&&SE.printer.type==="tspl"))data=SE.padJob(data);res=await N.BtPrinter.print({address:addr,data,chunk,delay})}else res=await SDK.send(r||"label",data);
-    /* 09-12: छपाई 8 से.+ = Sentry में "छपाई धीमी" (विक्रम जी: प्रिंट मुश्किल से) */
-    if(Date.now()-t0>8000)rep("छपाई धीमी "+Math.round((Date.now()-t0)/1000)+" से. ("+(r||"")+")");return res}
+  try{let res;if(SE.isNative){const [chunk,delay]=SE.prnPace();if(r==="bill"&&!(SE.printer&&SE.printer.type==="tspl"))data=SE.padJob(data);
+      /* 11-12 (ऑडिट-2 बात 23, Sentry CANTEEN-3): Bluetooth का पहला जुड़ाव कभी-कभी "read failed, socket might closed" — तब कुछ छपा ही नहीं,
+         इसलिए 0.8 से. रुककर एक बार फिर। "Broken pipe" (आधा छपा) पर दोबारा नहीं — वरना पर्ची/लेबल दो बार। */
+      try{res=await N.BtPrinter.print({address:addr,data,chunk,delay})}
+      catch(e1){if(!SE.btRetryable(e1))throw e1;await new Promise(z=>setTimeout(z,800));res=await N.BtPrinter.print({address:addr,data,chunk,delay})}}
+    else res=await SDK.send(r||"label",data);
+    /* 09-12: छपाई 8 से.+ = Sentry में "छपाई धीमी" (विक्रम जी: प्रिंट मुश्किल से) · 11-12: साथ में QR-तरीका और रफ़्तार, ताकि कारण दिखे */
+    if(Date.now()-t0>8000)rep("छपाई धीमी "+Math.round((Date.now()-t0)/1000)+" से. ("+(r||"")+")",{qm:ls.get("se_qrmode")||"img",pace:ls.get("se_prnPace")||"safe"});return res}
   catch(e){rep("छपाई नहीं हुई ("+(r||"")+"): "+String(e&&(e.message||e.code)||e).slice(0,120));throw e}};
 /* QR का नाप = मॉड्यूल-गिनती का पूरा गुणज — हर मॉड्यूल बराबर डॉट (धूसर/आधा डॉट नहीं) */
 SE.qrFit=function(qr,s){const n=qr&&qr.width||0;if(!n||!qr.dataset||!qr.dataset.crisp)return s;const m=Math.max(1,Math.floor(s/n));return m*n};
