@@ -81,7 +81,7 @@ async def main():
         c=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const it=S.items.find(i=>i.id===%s);it.cost=50;it.mrp=100;it.sale=90;it.rack='';
           S.isOwner=false;closeSheet();SR.rateSheet(it);await W(100);o.pop=!!document.querySelector('.spc-ep')&&!!document.getElementById('rnMrp')&&!!document.getElementById('rnRk')&&!document.getElementById('rnCost');
           document.getElementById('rnMrp').value='80';document.querySelector('[data-rnsave]').click();await W(250);o.t1=(document.getElementById('sbWarn')||{}).textContent||'';o.m1=it.mrp;
-          const n0=Object.values(window.__MOCK__['priceLog']||{}).length;
+          closeSheet();SR.rateSheet(it);await W(100);const n0=Object.values(window.__MOCK__['priceLog']||{}).length;
           document.getElementById('rnMrp').value='120';document.getElementById('rnRk').value='11-3';document.querySelector('[data-rnsave]').click();await W(400);
           const pl=Object.values(window.__MOCK__['priceLog']||{});o.pl=pl.length-n0;o.f=pl.slice(-2).map(x=>x.field).sort();o.it=[it.mrp,it.rack];
           const db=(window.__MOCK__['items']||{})[it.id]||{};o.db=[db.mrp,db.rack,db.fixByName];o.my=SPC.myChg().length;

@@ -41,7 +41,7 @@ async def bill(pg,rate_fn=None):
     await pg.evaluate("closeSheet();S.cart=[];S.tab='bill';showTab()");await pg.wait_for_timeout(150)
     await pg.evaluate(f"handleScan('{CODE}')");await pg.wait_for_timeout(250)
     if rate_fn: await pg.evaluate(rate_fn)
-    n0=await pg.evaluate("(S.dayBills||[]).length")
+    n0=await pg.evaluate("(S.dayBills||[]).length");old=await pg.evaluate("(S.dayBills||[]).map(b=>b.no)")
     await pg.evaluate("openCheckout()");await pg.wait_for_timeout(900)
     if await pg.query_selector("[data-sblater]"): await pg.click("[data-sblater]")
     else:
@@ -51,7 +51,9 @@ async def bill(pg,rate_fn=None):
     await pg.wait_for_timeout(300)
     n1=await pg.evaluate("(S.dayBills||[]).length")
     assert n1==n0+1, ("बिल नहीं बना", n0, n1, await pg.text_content("#toast"))
-    return await pg.evaluate("S.dayBills[0].no")
+    nos=[x for x in await pg.evaluate("(S.dayBills||[]).map(b=>b.no)") if x not in old]
+    assert len(nos)==1, ("नया बिल नंबर", nos)
+    return nos[0]
 async def main():
     users={"sabziexpress3600@gmail.com":{"uid":"own","pw":"secret123"}}
     async with async_playwright() as p:
