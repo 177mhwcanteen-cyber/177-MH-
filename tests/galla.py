@@ -85,7 +85,7 @@ async def main():
         assert "गायब बिल-नंबर" in gp["h"] and "#3" in gp["h"] and "मनोहर जी</b> से पूछें" in gp["h"], gp["h"][:400]
         await pg.evaluate("S.dayBills=window._dbk")
         # 🎒 11-12: साथी को दिया माल — दिया 10, बिका 3, वापस 1, मिला 4 → कमी 2 (₹ सिर्फ़ मालिक), ऑडिटर कार्ड में
-        dn = await pg.evaluate("""(()=>{const it=S.items.find(x=>x.active!==false&&+x.sale>0&&!x.packOf);const d=today(),t0=Date.now();S.isOwner=true;S.repDate=d;
+        dn = await pg.evaluate("""(()=>{let it=S.items.find(x=>x.id==='t-dn');if(!it){it={id:'t-dn',name:'TEST DENA ITEM',short:'TEST DENA',unit:'pc',cat:'kirana',sale:10,mrp:10,code:'1997',active:true};S.items.push(it)}const d=today(),t0=Date.now();S.isOwner=true;S.repDate=d;
           SDN.D[d]={ev:{}};SDN.put({k:'give',who:'मनोहर जी',iid:it.id,q:10,ts:t0-5000,bn:'x'});
           S.dayBills=[{no:SF.encodeBill(d,1,0),date:d,ts:t0-3000,byName:'मनोहर जी',pay:{cash:1},lines:[{id:it.id,qty:3,amt:3}]},{no:SF.encodeBill(d,2,0),date:d,ts:t0-2000,byName:'दिनेश जी',pay:{cash:1},lines:[{id:it.id,qty:5}]}];
           SDN.put({k:'back',who:'मनोहर जी',iid:it.id,q:1,ts:t0-1000,bn:'x'});SDN.put({k:'count',who:'मनोहर जी',iid:it.id,q:4,ts:t0,bn:'x'});
