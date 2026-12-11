@@ -21,7 +21,7 @@ SSR.audit=function(bills){const M={};const g=k=>M[k||"—"]||(M[k||"—"]={nm:k|
 SSR.top=function(bills,k){const M={};(bills||[]).forEach(b=>{if(b.cancelled||b.mode==="inst")return;(b.lines||[]).forEach(l=>{const id=l.id||l.name;const o=M[id]||(M[id]={id,nm:l.realName||l.name||id,q:0,amt:0});o.q+=n(l.qty);o.amt+=n(l.amt!=null?l.amt:n(l.qty)*n(l.rate))})});
   return Object.values(M).map(o=>({...o,q:R2(o.q),amt:R2(o.amt)})).sort((a,b)=>b.amt-a.amt).slice(0,k||5)};
 /* दोबारा मँगाओ: इस अवधि की रफ़्तार से 3 दिन से कम का माल */
-SSR.reorder=function(bills,days){if(!window.SCH||!SCH.cover)return [];let L=[];try{L=SCH.cover((bills||[]).filter(b=>!b.cancelled&&b.mode!=="inst"),Math.max(1,days||1))||[]}catch(e){return []}
+SSR.reorder=function(bills,days){if(!window.SCH||!SCH.cover)return [];let L=[];try{const C=SCH.cover((bills||[]).filter(b=>!b.cancelled&&b.mode!=="inst"),Math.max(1,days||1));L=Array.isArray(C)?C:(C&&Array.isArray(C.L)?C.L:[])}catch(e){return []}
   return L.filter(x=>x.days!=null&&x.days<3&&x.need>0).sort((a,b)=>a.days-b.days).slice(0,40)};
 SSR.days=function(){if(!window.SRR)return 1;try{return SRR.days()}catch(e){return 1}};
 SSR.html=function(){const bar=()=>window.SRR?SRR.barHTML():"";

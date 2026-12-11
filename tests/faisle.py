@@ -167,7 +167,7 @@ async def main():
           return {pay:p.pay,adv:p.adv,kadv:k.adv,x1:!!x1,x2:!!x2,same:Math.abs(e0-e1)<0.01,left:A.left,closed:A.closed,open,red:(rv.why||[]).join(' '),sh}})()""")
         assert r["pay"] == "adv" and r["adv"] == "a1" and r["kadv"] == "a1" and r["x1"] and r["x2"], r
         assert r["same"] and r["left"] == 0 and r["closed"] and "a1" not in r["open"] and "a2" in r["open"], r
-        assert "🔴" in r["red"] and "एडवांस" in r["red"] and "राम किराना" in r["sh"] and "रविंद्र" in r["sh"], r
+        assert "🔴" in r["red"] and "एडवांस" in r["red"] and "पूरे हुए (1)" in r["sh"] and "रविंद्र" in r["sh"], r
 
         await br.close()
     bad = [e for e in errs if "firebase" not in e.lower()]

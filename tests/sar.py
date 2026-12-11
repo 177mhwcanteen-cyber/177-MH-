@@ -39,7 +39,7 @@ async def main():
             {no:'L11-2',date:d,ts:t0+60e3,byName:'मनजीत भाई',mode:'walk',lines:[ln(L[1],1,{changed:1}),ln(L[2],1,{ns:0})],total:+L[1].sale+ +L[2].sale-5,disc:5,pay:{upi:+L[1].sale+ +L[2].sale-5},edits:[{byName:'मनजीत भाई',totalBefore:100,totalAfter:90}]},
             {no:'L11-3',date:d,ts:t0+120e3,byName:'मनजीत भाई',mode:'walk',lines:[ln(L[2],1)],total:+L[2].sale,cancelled:true}];
           const A=SSR.audit(B);o.aud=A.map(x=>[x.nm,x.n,x.canc,x.edit,x.disc,x.rate,x.ns]);o.top=SSR.top(B,2).map(x=>x.id);
-          S.pstock=S.pstock||{};S.pstock[L[0].id]={qty:1};o.ro=SSR.reorder(B,1).map(x=>[x.id,x.days,x.need]);o.l0=L[0].id;
+          S.pstock=S.pstock||{};S.pstock[L[0].id]={qty:1};const SL0=window.stockLeft;window.stockLeft=id=>id===L[0].id?1:null;o.ro=SSR.reorder(B,1).map(x=>[x.id,x.days,x.need]);window.stockLeft=SL0;o.l0=L[0].id;
           S.isOwner=false;o.staff=SSR.html().includes('सिर्फ़ विक्रम जी');S.isOwner=true;
           for(const x of B)await S.db.collection('days/'+d+'/bills').doc(x.no).set({...x,by:'own'});const keep=S.dayBills;S.dayBills=B;S.billsDate=d;S.repDate=d;
           S.tab='report';showTab();S.repSel='';renderReport();await W(200);o.inList=!!document.querySelector('#p-report [data-rsel="sar"]');
