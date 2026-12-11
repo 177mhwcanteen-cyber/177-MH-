@@ -48,10 +48,10 @@ async def main():
             ok(not r["lg"] and r["tab"] == "bill", f"[{theme}] स्कैनर-लोगो छिपा, टैब को जगह")
             ok(r["ph"] >= 42 and r["nm"] >= 30, f"[{theme}] (06-12: 💲भाव/📍रैक बटन) पढ़ने लायक {r['ph']:.0f}/{r['nm']:.0f}px")
             ok(r["wide"] and r["css"], f"[{theme}] 360px पर खिसकन नहीं")
-            # 🔍 खोज-पॉपअप: 4 कॉलम छोटी टाइलें, VIP पट्टी छिपी; खोज हटाते ही वापस
+            # 🔍 खोज-पॉपअप: छोटे फोन पर 3 कॉलम (>400px पर 4) छोटी टाइलें, VIP पट्टी छिपी; खोज हटाते ही वापस
             await pg.fill("#q", "bikaji"); await pg.wait_for_timeout(400)
             sq = await pg.evaluate("""()=>{const g=document.getElementById('grid');return [document.documentElement.classList.contains('spl-q'),getComputedStyle(g).gridTemplateColumns.split(' ').length,getComputedStyle(document.getElementById('modes')).display,document.querySelector('#grid .card .tile').getBoundingClientRect().height]}""")
-            ok(sq[0] and sq[1] == 4 and sq[2] == "none" and sq[3] <= 64, f"[{theme}] खोज-पॉपअप: 4 कॉलम, छोटी टाइल {sq}")
+            ok(sq[0] and sq[1] == 3 and sq[2] == "none" and sq[3] <= 76, f"[{theme}] खोज-पॉपअप: 360px पर 3 कॉलम (12-12: −/＋ अंदर, बड़ी फोटो), छोटी टाइल {sq}")
             await pg.click('#grid [data-item="k1001"] .tile'); await pg.wait_for_timeout(300)
             ok(await pg.evaluate("S.cart.some(l=>l.id==='k1001')"), f"[{theme}] खोज-पॉपअप में दबाते ही बिल में")
             await pg.evaluate("S.cart=[];refreshAfterCart()")

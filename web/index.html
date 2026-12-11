@@ -1234,10 +1234,11 @@ function phFit(img){try{const r=img.naturalWidth/Math.max(1,img.naturalHeight),t
 function tileHTML(it,cls="",extra=""){
   const a=art(it);
   const em=`<span class="em" aria-hidden="true">${esc(a.em)}</span><span class="tbr${a.brand.length>8?" tl2":a.brand.length>5?" tl1":""}" aria-hidden="true">${esc(a.brand)}</span>`;
-  const psrc=SE.photoSrc(it);const img=psrc?`<img src="${esc(psrc)}" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0" onload="phFit(this)" onerror="const t=this.parentNode;if(t)t.classList.remove('hasimg','food','imgok');this.remove()">`:"";
+  const psrc=SE.photoSrc(it);const food=["mithai","fast","mela","sabzi"].includes(mcat(it))&&!it.photoFit||it.photoFit==="cover";
+  const bg=psrc&&!food?`<i class="phbg" aria-hidden="true" style="background-image:url('${esc(psrc)}')"></i>`:"";/* 12-12: पूरी फोटो + पीछे उसी की धुंधली भराई */
+  const img=psrc?bg+`<img src="${esc(psrc)}" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0" onload="phFit(this)" onerror="const t=this.parentNode;if(t){t.classList.remove('hasimg','food','imgok');const g=t.querySelector('.phbg');if(g)g.remove()}this.remove()">`:"";
   const vm=it.veg==="veg"||it.veg==="nonveg"||it.veg==="egg"?`<i class="vegm ${it.veg}" title="${it.veg==="veg"?"शाकाहारी":"मांसाहारी"}"></i>`:"";
   const sm=it.storage==="frozen"?`<i class="stor">❄️</i>`:it.storage==="fridge"?`<i class="stor">🧊</i>`:"";
-  const food=["mithai","fast","mela","sabzi"].includes(mcat(it))&&!it.photoFit||it.photoFit==="cover";
   return `<div class="tile art ${psrc?"hasimg":""} ${psrc&&food?"food":""} ${cls}" style="--h:${+a.h};position:relative">${em}${img}${vm}${sm}${extra}</div>`;
 }
 function biller(){return S.staff||S.meName||""}
