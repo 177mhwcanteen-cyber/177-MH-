@@ -65,7 +65,7 @@ SG.expAt=function(t){
   const bills=(S.dayBills||[]).filter(b=>!b.cancelled&&b.mode!=="inst");
   const cash=bills.reduce((a,b)=>a+(at(b.settleTs||b.ts)?num(b.pay&&b.pay.cash):0),0);
   const jama=(S.ledger||[]).filter(l=>l.date===S.billsDate&&l.type==="jama"&&l.mode!=="upi"&&l.mode!=="return"&&at(l.ts)).reduce((a,l)=>a+num(l.amt),0);
-  const kh=(S.kharch||[]).filter(k=>k.mode!=="upi"&&at(k.ts)).reduce((a,k)=>a+num(k.amt),0);
+  const kh=(S.kharch||[]).filter(k=>k.mode!=="upi"&&!k.adv&&at(k.ts)).reduce((a,k)=>a+num(k.amt),0);
   const pu=(window.SF&&SF.livePurch?SF.livePurch():[]).filter(p=>p.pay==="galla"&&at(p.ts)).reduce((a,p)=>a+num(p.paid),0);
   const out=st.outs.filter(o=>at(o.ts)).reduce((a,o)=>a+num(o.total),0)-SG.list().filter(g=>(g.kind==="back"||g.kind==="in")&&at(g.ts)).reduce((a,g)=>a+num(g.total),0);
   const rv=window.SV?SV.cashAt(S.billsDate,t0,t):0;
@@ -80,11 +80,12 @@ SG.upiRow=function(g){if(g.upi==null)return "";const a=SG.upiApp(g.ts).tot,df=r2
 SG.upiOpenRow=function(g){if(g.upiY==null)return "";const C=OLD.filter(x=>x.kind==="close"&&!x.void&&x.date!==g.date&&x.upi!=null).sort((a,b)=>b.ts-a.ts)[0];
   return ` · 📱 कल का UPI बैंक में ${rs(g.upiY)}${C?`, कल रात बंदी में लिखा ${rs(C.upi)}${Math.abs(r2(num(g.upiY)-num(C.upi)))>20?` <b style="color:#b91c1c">(फ़र्क ${rs(Math.abs(r2(num(g.upiY)-num(C.upi))))})</b>`:" ✓"}`:""}`};
 /* 🛒 खरीद के लिए गल्ले से दिया पैसा = "हिसाब बाकी" जब तक "🔁 हिसाब मिला" (बिल कितने का + कितने वापस) न दर्ज हो — 3 दिन तक पीछा */
-let OLD=[];SG.loadOld=async function(){if(S.demo||!S.db)return;const L=[];for(const k of [1,2]){const d=dayAdd(today(),-k);try{const q=await S.db.collection("days/"+d+"/galla").get();q.docs.forEach(x=>L.push({id:x.id,...x.data()}))}catch(e){}}OLD=L};
+let OLD=[];SG.loadOld=async function(){if(S.demo||!S.db)return;const L=[];for(const k of [1,2,3,4,5,6,7]){/* 11-12: एडवांस 3 दिन+ बाकी = लाल, इसलिए 7 दिन */const d=dayAdd(today(),-k);try{const q=await S.db.collection("days/"+d+"/galla").get();q.docs.forEach(x=>L.push({id:x.id,...x.data()}))}catch(e){}}OLD=L};
 SG.advAll=()=>[...OLD,...(S.galla||[])].filter(g=>!g.void);
-SG.openAdv=function(){const A=SG.advAll(),done=new Set(A.filter(g=>g.kind==="back").map(g=>g.ref));return A.filter(g=>g.kind==="out"&&g.adv&&!done.has(g.id)).sort((a,b)=>a.ts-b.ts)};
+SG.openAdv=function(){const A=SG.advAll(),done=new Set(A.filter(g=>g.kind==="back").map(g=>g.ref));return A.filter(g=>g.kind==="out"&&g.adv&&!done.has(g.id)&&!(window.SAD&&SAD.spent(g))).sort((a,b)=>a.ts-b.ts)};
 SG.backSheet=function(ref){if(!biller()){openBiller(()=>SG.backSheet(ref));return}const L=SG.openAdv();if(!L.length){toast("कोई हिसाब बाकी नहीं ✅");return}
   let sel=L.find(x=>x.id===ref)||L[0],buy="",back="",note="";
+  /* 🛒 11-12: एडवांस से जुड़ी खरीद पहले से भरी */const pre=()=>{const x=window.SAD?SAD.acct(sel):null;buy=x&&x.bt+x.kt>0?String(x.bt+x.kt):""};pre();
   const draw=()=>{const f=r2(num(sel.total)-num(buy)-num(back));
     $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px sg-sh" role="dialog" aria-label="खरीद का हिसाब"><div class="grab"></div>
     <div class="sh-head"><div><h3>🔁 खरीद का हिसाब</h3><span class="note">${esc(biller())} · ${ftime(Date.now())}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
@@ -97,7 +98,7 @@ SG.backSheet=function(ref){if(!biller()){openBiller(()=>SG.backSheet(ref));retur
     <button class="big" data-sgbsave>✓ हिसाब पक्का करें</button></div></div>`};
   draw();const sh=$("#sheet");
   sh.oninput=e=>{const t=e.target;if(t.id==="sgBuy")buy=t.value;if(t.id==="sgBack")back=t.value;if(t.id==="sgNote2")note=t.value;const f=r2(num(sel.total)-num(buy)-num(back)),F=$("#sgF");if(F){F.textContent=Math.abs(f)<=1?"✅ पूरा":rs(f)+(f>0?" कम लौटे":" ज़्यादा");F.style.color=Math.abs(f)<=1?"inherit":"#b91c1c"}};
-  sh.onclick=async e=>{if(e.target.matches("[data-close]")){closeSheet();return}const c=e.target.closest("[data-sgref]");if(c){sel=L.find(x=>x.id===c.dataset.sgref)||sel;draw();return}
+  sh.onclick=async e=>{if(e.target.matches("[data-close]")){closeSheet();return}const c=e.target.closest("[data-sgref]");if(c){sel=L.find(x=>x.id===c.dataset.sgref)||sel;pre();draw();return}
     if(!e.target.closest("[data-sgbsave]"))return;if(!(num(buy)>0)&&!(num(back)>0)){toast("खरीद या वापस — कम से कम एक लिखें");return}
     const doc={kind:"back",total:r2(num(back)),buy:r2(num(buy)),ref:sel.id,refDate:sel.date||today(),person:sel.person||"",given:num(sel.total),fark:r2(num(sel.total)-num(buy)-num(back)),note:String(note).trim().slice(0,120),ts:Date.now(),date:today(),by:S.uid||"",byName:biller()};
     const id="g"+doc.ts.toString(36)+Math.random().toString(36).slice(2,5);
@@ -194,8 +195,8 @@ SG.sheet=function(kind){
 SG.dayHTML=function(){
   const st=SG.state(),isT=S.billsDate===today();
   const btns=isT?`<div class="sg-btns">${!st.open?`<button class="big" data-sg="open">🌅 गल्ला खोलें</button>`:`<button class="big" data-sg="count">💵 अभी गिनें</button>`}
-    <button class="big ghost" data-sg="out">📤 पैसा दिया</button><button class="big ghost" data-sg="in">📥 पैसा डाला</button>${SG.openAdv().length?`<button class="big" data-sgback>🔁 खरीद का हिसाब (${SG.openAdv().length} बाकी)</button>`:""}${st.open&&!st.close?`<button class="big ghost" data-sg="close">🔒 गल्ला बंद</button>`:""}</div>`:"";
-  const advL=SG.openAdv(),advH=advL.length?`<div class="warn">🛒 हिसाब बाकी: ${advL.map(x=>`${esc(x.person||"साथी")} ${rs(x.total)} (${x.date!==today()?fdate(x.date)+" ":""}${ftime(x.ts)})`).join(" · ")}</div>`:"";
+    <button class="big ghost" data-sg="out">📤 पैसा दिया</button><button class="big ghost" data-sg="in">📥 पैसा डाला</button>${window.SAD&&SAD.all().length?`<button class="big ghost" data-sadopen>🛒 एडवांस खाता</button>`:""}${SG.openAdv().length?`<button class="big" data-sgback>🔁 खरीद का हिसाब (${SG.openAdv().length} बाकी)</button>`:""}${st.open&&!st.close?`<button class="big ghost" data-sg="close">🔒 गल्ला बंद</button>`:""}</div>`:"";
+  const advL=SG.openAdv(),advH=window.SAD&&SAD.stripHTML?SAD.stripHTML():advL.length?`<div class="warn">🛒 हिसाब बाकी: ${advL.map(x=>`${esc(x.person||"साथी")} ${rs(x.total)} (${x.date!==today()?fdate(x.date)+" ":""}${ftime(x.ts)})`).join(" · ")}</div>`:"";
   const rowsStaff=st.L.filter(g=>KIND[g.kind]).map(g=>`<div class="li"><div class="mid"><b>${KIND[g.kind][0]} ${KIND[g.kind][1]}${g.kind==="out"&&g.to?" · "+esc(g.to):""}${g.person?" · "+esc(g.person):""}${KH(g.kind)?" · "+esc(khTxt(g)):""}</b><span>${ftime(g.ts)} · ${esc(g.byName||"")}</span></div><div class="rt">${KH(g.kind)?"":rs(g.total)}</div></div>`).join("");
   const kh=window.SKH?SKH.cardHTML():"";
   if(!S.isOwner)return `<div class="card2" data-ds="paisa"><h3>💵 गल्ला</h3>
@@ -442,7 +443,7 @@ SG.liveData=function(now){now=now||Date.now();const st=SG.state(),isT=S.billsDat
     return {ts:g.ts,amt:n(g.total),exp:e,diff:g.kind==="open"?0:R(n(g.total)-e),by:g.byName||"",kind:g.kind}});
   const outs=st.outs.map(g=>({id:g.id,ts:g.ts,amt:n(g.total),to:g.to||"",person:g.person||"",by:g.byName||"",note:g.note||"",ok:!!g.ok,adv:!!g.adv,y:R(SG.expAt(g.ts).exp)}));
   const backs=st.L.filter(g=>g.kind==="back").map(g=>({ts:g.ts,amt:n(g.total),person:g.person||"",y:R(SG.expAt(g.ts).exp)}));
-  const spends=[...(S.kharch||[]).filter(k=>k.mode!=="upi"&&k.ts>t0&&k.ts<=tEnd).map(k=>({ts:k.ts,amt:n(k.amt),what:k.what||"खर्चा"})),
+  const spends=[...(S.kharch||[]).filter(k=>k.mode!=="upi"&&!k.adv&&k.ts>t0&&k.ts<=tEnd).map(k=>({ts:k.ts,amt:n(k.amt),what:k.what||"खर्चा"})),
     ...(window.SF&&SF.livePurch?SF.livePurch():[]).filter(p=>p.pay==="galla"&&p.ts>t0&&p.ts<=tEnd).map(p=>({ts:p.ts,amt:n(p.paid),what:"🛒 "+(p.vendor||p.party||"खरीद")}))].map(x=>({...x,y:R(SG.expAt(x.ts).exp)}));
   const nowE=SG.expAt(tEnd),last=counts.filter(c=>c.kind!=="open").slice(-1)[0]||null;
   let since=null;if(last&&!st.close){const a=SG.expAt(last.ts);since={cash:R(nowE.cash-a.cash+nowE.jama-a.jama),out:R(nowE.out-a.out+nowE.kh-a.kh+nowE.pu-a.pu),

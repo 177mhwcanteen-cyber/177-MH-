@@ -137,6 +137,21 @@ async def main():
           return {nums:/<b>(30|20|10|5|₹[0-9,]+)<\\/b>/.test(h),btn:h.includes('data-skh="cnt"'),ok,k:c&&c.kind,df:c&&c.df,exp:c&&c.exp,own:ho.includes('अंधी गिनती')&&ho.includes('100')}})()""")
         assert not r["nums"] and r["btn"] and r["ok"] is True and r["k"] == "kcnt" and r["df"] == -100 and r["exp"] == 1600 and r["own"], r
 
+        # 13) एडवांस का खाता: "गल्ले से" खरीद/खर्च खुले एडवांस से जुड़े, गल्ले से दोबारा न घटे; 3 दिन+ बाकी = ऑडिटर में लाल
+        r = await pg.evaluate("""(()=>{const now=Date.now(),old=new Date(now-4*864e5);S.galla=S.galla||[];S.purch=S.purch||[];S.kharch=S.kharch||[];
+          S.galla.push({id:'a1',kind:'out',adv:true,to:'🛒 खरीद के लिए साथी को',total:1000,person:'मनोहर',date:today(),ts:now-36e5,byName:'विक्रम जी'});
+          S.galla.push({id:'a2',kind:'out',adv:true,to:'🛒 खरीद के लिए साथी को',total:500,person:'रविंद्र',date:today(old),ts:old.getTime(),byName:'विक्रम जी'});
+          const e0=SG.expAt(now).exp;
+          const p={id:'pa1',date:today(),ts:now,pay:'galla',paid:700,total:700,supName:'राम किराना',byName:'मनोहर जी',lines:[{name:'X'}],photos:[]};const x1=SAD.linkPurch(p,'मनोहर जी');S.purch.push(p);
+          const k={id:'ka1',what:'चाय',amt:300,mode:'cash',ts:now,byName:'मनोहर'};const x2=SAD.linkKh(k,'मनोहर');S.kharch.push(k);
+          const e1=SG.expAt(now+1).exp;const A=SAD.acct(S.galla.find(g=>g.id==='a1'));const open=SG.openAdv().map(g=>g.id);
+          const R=SAU.rows(S.billsDate);const rv=R.find(o=>o.nm==='रविंद्र')||{};SAD.sheet();const sh=document.querySelector('#sheet').innerText;closeSheet();
+          S.galla=S.galla.filter(g=>!/^a[12]$/.test(g.id));S.purch=S.purch.filter(z=>z.id!=='pa1');S.kharch=S.kharch.filter(z=>z.id!=='ka1');
+          return {pay:p.pay,adv:p.adv,kadv:k.adv,x1:!!x1,x2:!!x2,same:Math.abs(e0-e1)<0.01,left:A.left,closed:A.closed,open,red:(rv.why||[]).join(' '),sh}})()""")
+        assert r["pay"] == "adv" and r["adv"] == "a1" and r["kadv"] == "a1" and r["x1"] and r["x2"], r
+        assert r["same"] and r["left"] == 0 and r["closed"] and "a1" not in r["open"] and "a2" in r["open"], r
+        assert "🔴" in r["red"] and "एडवांस" in r["red"] and "राम किराना" in r["sh"] and "रविंद्र" in r["sh"], r
+
         await br.close()
     bad = [e for e in errs if "firebase" not in e.lower()]
     assert not bad, bad

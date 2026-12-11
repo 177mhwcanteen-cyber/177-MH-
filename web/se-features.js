@@ -8,7 +8,7 @@ const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},se
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const dayAdd=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return today(x)};
 const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite(n)?n:0};
-const PAY={vikram:"विक्रम जी ने दिया",galla:"गल्ले से नकद",upi:"मेरे UPI से",udhar:"बाकी (उधार)",mh:"177 MH खाते में (ट्रांसफर)"};
+const PAY={vikram:"विक्रम जी ने दिया",galla:"गल्ले से नकद",adv:"🛒 एडवांस से",upi:"मेरे UPI से",udhar:"बाकी (उधार)",mh:"177 MH खाते में (ट्रांसफर)"};
 const MH="177 वेट कैंटीन";
 
 /* =============== डेटा =============== */
@@ -305,6 +305,8 @@ async function savePurchase(){
     return {id:l.id||"",name:it?it.name:String(l.name).trim(),unit:it?it.unit:(l.unit||"pc"),qty:r2(num(l.qty)*1000)/1000,rate:r2(num(l.rate)),amt:disc>0?r2(amt*f):amt,billAmt:amt,prev:lr?lr.rate:0,...(l.exp?{exp:l.exp}:{}),...(l.ctn?{ctn:l.ctn}:{})}});
   const pdate=P.day==="yday"?dayAdd(today(),-1):today();
   const doc={date:pdate,ts,...(P.day==="yday"?{late:true}:{}),...((window.SR&&SR.locNow&&SR.locNow())?{loc:SR.locNow()}:{}),by:S.uid||"",byName:biller(),supId:sup.id,supName:shop,supPhone:ph.length===10?ph:(ph||""),lines,gross,disc,total:net,pay:isMH?"mh":P.pay,paid:isMH?0:r2(paid),due:isMH?0:r2(net-paid),src:isMH?"mh":"shop",note:String(P.note||"").trim(),photos:[],photoPending:draftPhotos.length,cancelled:false};
+  /* 🛒 11-12 (फ़ैसला 13): "गल्ले से" + खरीदने वाले के नाम खुला एडवांस → एडवांस से जुड़े, गल्ले से दोबारा न घटे */
+  const advX=window.SAD&&SAD.linkPurch?SAD.linkPurch(doc,biller()):null;
   try{
     if(S.demo){S.purch.push({id,...doc});}
     else{
@@ -318,7 +320,7 @@ async function savePurchase(){
     await adjStock(lines.filter(l=>l.id&&(item(l.id)?.track||item(item(l.id)?.packOf||"")?.track)).map(l=>[l.id,l.qty]),"खरीद "+n+" · "+shop);
     for(const l of lines.filter(l=>l.id&&l.exp)){const bt={itemId:l.id,exp:l.exp,qty:l.qty,date:doc.date,ts,pid:id,src:doc.src};S.batches.push({id:"t"+uid(),...bt});if(!S.demo)S.db.collection("batches").doc("x"+uid()).set(bt).catch(()=>{})}
     P=blankP();draftPhotos=[];saveDraft();S.saving=false;closeSheet();SF.renderKharid(1);beep(true);
-    if(!isMH)toast("✓ खरीद "+n+" सेव · "+rs(net)+(disc>0?" (छूट "+rs(disc)+")":"")+" · माल स्टॉक में जुड़ा");
+    if(!isMH)toast("✓ खरीद "+n+" सेव · "+rs(net)+(disc>0?" (छूट "+rs(disc)+")":"")+" · माल स्टॉक में जुड़ा"+(window.SAD&&advX?SAD.note(advX):""));
     setTimeout(SF.flushPhotos,1500);
     if(isMH){P=blankP("mh");saveDraft();SF.renderKharid(1);mhSlip({id,...doc},n)}
   }catch(e){S.saving=false;toast("सेव नहीं हुई: "+(e.message||e.code||""))}
@@ -1784,6 +1786,6 @@ SF.udFilter=function(rows){const f=SF.uf,q=f.q.trim().toLowerCase();let L=rows.f
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ufm]");if(!b)return;SF.uf.mode=b.dataset.ufm;renderUdhar()});
 document.addEventListener("change",e=>{if(e.target.id==="ufS"){SF.uf.sort=e.target.value;renderUdhar()}});
 document.addEventListener("input",e=>{if(e.target.id!=="ufQ")return;SF.uf.q=e.target.value;clearTimeout(SF._ufT);SF._ufT=setTimeout(()=>{const pos=e.target.selectionStart;renderUdhar();const x=$("#ufQ");if(x){x.focus();try{x.setSelectionRange(pos,pos)}catch(y){}}},250)});
-SF.dayRows=dayRows;SF.lastRate=lastRate;SF.livePurch=livePurch;
+SF.dayRows=dayRows;SF.lastRate=lastRate;SF.livePurch=livePurch;SF.viewPurchase=viewPurchase;
 SF.bindKharid();SF.bindLabel();SF.bindDay();SF.bindLabelSettings();
 })();

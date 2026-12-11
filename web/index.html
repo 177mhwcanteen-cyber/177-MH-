@@ -2436,7 +2436,7 @@ function cashCalc(d){
   const sale=liveBills().filter(b=>b.mode!=="inst");
   const cashSale=r2(sale.reduce((a,b)=>a+(b.pay.cash||0),0));
   const jamaCash=r2(S.ledger.filter(l=>l.date===d&&l.type==="jama"&&l.mode!=="upi"&&l.mode!=="return").reduce((a,l)=>a+l.amt,0));
-  const khCash=r2(S.kharch.filter(k=>k.mode!=="upi").reduce((a,k)=>a+(+k.amt||0),0)+(window.SF?SF.gallaPaid():0)+(window.SF&&SF.gallaSupPay?SF.gallaSupPay(d):0));
+  const khCash=r2(S.kharch.filter(k=>k.mode!=="upi"&&!k.adv).reduce((a,k)=>a+(+k.amt||0),0)+(window.SF?SF.gallaPaid():0)+(window.SF&&SF.gallaSupPay?SF.gallaSupPay(d):0));
   const khAll=r2(S.kharch.reduce((a,k)=>a+(+k.amt||0),0));
   const cl=S.close||{};const G=window.SG?SG.forCalc():null;
   const float=G&&G.float!=null?G.float:cl.float!=null&&cl.float!==""?+cl.float:(+S.settings.float||0);
@@ -2525,7 +2525,8 @@ $("#p-day").addEventListener("click",async e=>{
     if(!biller()){openBiller();return}
     let ph="";if(window.SKP){ph=await SKP.gate(amt);if(ph===null){toast(SKP.MSG);return}}/* 🧾 11-12: ₹500+ पर पर्ची की फ़ोटो */
     const k={what,amt:r2(amt),mode:kMode,ts:Date.now(),by:S.uid||"",byName:biller(),...(ph?{ph}:{})};
-    try{if(S.demo)S.kharch.push({id:"k"+k.ts,...k});else await S.db.collection("days/"+S.billsDate+"/kharch").doc("k"+k.ts.toString(36)).set(k);toast(what+" "+rs(amt)+" जुड़ा");renderDay()}catch(err){toast("खर्चा सेव नहीं हुआ")}return}
+    const kAdv=window.SAD&&SAD.linkKh?SAD.linkKh(k,biller()):null;/* 🛒 11-12: नकद खर्च + खुला एडवांस = एडवांस से (गल्ले से दोबारा नहीं घटता) */
+    try{if(S.demo)S.kharch.push({id:"k"+k.ts,...k});else await S.db.collection("days/"+S.billsDate+"/kharch").doc("k"+k.ts.toString(36)).set(k);toast(what+" "+rs(amt)+" जुड़ा"+(kAdv?SAD.note(kAdv):""));renderDay()}catch(err){toast("खर्चा सेव नहीं हुआ")}return}
   const dk=e.target.closest("[data-delkh]");if(dk){if(dk.dataset.sure!=="1"){dk.dataset.sure="1";dk.textContent="पक्का?";return}
     if(!S.isOwner){toast("खर्चा सिर्फ़ विक्रम जी हटा सकते हैं");return}
     try{await S.db.doc("days/"+S.billsDate+"/kharch/"+dk.dataset.delkh).update({void:true,voidTs:Date.now(),voidBy:S.uid||"",voidByName:biller()||"मालिक"});toast("खर्चा हटाया — रिकॉर्ड में कटा हुआ रहेगा")}catch(err){toast("नहीं हटा")}return}
@@ -3048,7 +3049,7 @@ boot();
 <script src="se-tob.js"></script>
 <script src="se-audit.js"></script>
 <script src="se-parchi.js"></script>
-<script src="se-dena.js"></script><script src="se-foto.js"></script>
+<script src="se-dena.js"></script><script src="se-adv.js"></script><script src="se-foto.js"></script>
 <script src="se-saathi.js"></script>
 <script src="se-health.js"></script>
 <script src="se-polish.js"></script>

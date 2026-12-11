@@ -17,6 +17,7 @@ SAU.rows=function(d){if(!own())return [];d=d||S.repDate||S.billsDate;const M={};
   try{if(d===(typeof today==="function"?today():d)&&window.SB&&SB._rm)Object.values(SB._rm.e||{}).forEach(r=>{g(r.byName).rm++})}catch(e){}
   try{if(window.SG&&d===S.billsDate){const st=SG.state();const og=SG.openGap&&SG.openGap();if(og&&Math.abs(og.df)>20){const o=g(og.by);o.gl++;o.why.push("सुबह खोला "+RS(og.open)+", कल रात छोड़ा "+RS(og.keep)+" ("+(og.df<0?RS(-og.df)+" कम":"+"+RS(og.df))+")")}
     st.L.filter(x=>x.kind==="close"||x.kind==="count").forEach(x=>{const df=Math.round(n(x.total)-SG.expAt(x.ts).exp);if(df<-20){const o=g(x.byName);o.gl++;o.why.push((x.kind==="close"?"बंद":"गिनती")+" पर "+RS(-df)+" कम"+(x.note?" — "+x.note:" — कारण नहीं लिखा"))}});
+    if(window.SAD&&SAD.late)SAD.late().forEach(x=>{const o=g(x.a.person||x.a.byName);o.gl++;o.adv=1;o.why.push("🔴 🛒 एडवांस "+RS(x.a.total)+" ("+fdate(x.a.date)+") "+x.days+" दिन से बाकी — बचा "+RS(Math.max(0,x.left))+" न लौटा, न खरीद में जुड़ा")});
     (S.galla||[]).filter(x=>x.kind==="kcnt"&&!x.void&&x.date===d&&n(x.df)<-20).forEach(x=>{const o=g(x.byName);o.gl++;o.why.push("🪙 खुले के डिब्बे की अंधी गिनती में "+RS(-n(x.df))+" कम")});
     st.outs.filter(x=>!x.ok&&!x.note).forEach(x=>{const o=g(x.byName);o.gl++;o.why.push("📤 "+RS(n(x.total))+" बिना कारण")})}}catch(e){}
   try{if(window.SDN)SDN.short(d).forEach(p=>{const o=g(p.who);o.maal+=p.n;o.maalAmt+=p.amt;o.why.push("🎒 "+p.why.join(", ")+" ("+RS(p.amt)+")")})}catch(e){}

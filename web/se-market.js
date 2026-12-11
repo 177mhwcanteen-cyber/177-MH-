@@ -328,7 +328,7 @@ async function receive(b,btn){if(!RCV)return;btn.disabled=true;btn.textContent="
     if(lines.length){const t2=r2(lines.reduce((a,l)=>a+l.amt,0)),pid="pm"+b.no.replace(/\W/g,"");const pm=b.pay&&b.pay.mode;
       const pdoc={date,ts,by:S.uid||"",byName:biller(),supId:"",supName:b.shop||"बाज़ार",supPhone:b.phone||"",lines,gross:t2,disc:0,total:t2,pay:pm==="qr"?"vikram":pm==="galla"?"galla":pm==="udhar"?"udhar":"vikram",
         paid:pm==="udhar"?0:t2,due:pm==="udhar"?t2:0,src:"shop",note:"🛍️ बाज़ार खरीद "+b.no+" · खरीदा: "+(b.byName||""),photos:[],photoPending:0,cancelled:false,mp:b.no,buyer:b.byName||""};
-      if(!S.demo)await S.db.collection("purchases").doc(pid).set(pdoc);S.purchHist&&S.purchHist.push({id:pid,...pdoc})}
+      if(window.SAD&&SAD.linkPurch)SAD.linkPurch(pdoc,b.byName||"");/* 🛒 11-12: खरीदने वाले का खुला एडवांस */if(!S.demo)await S.db.collection("purchases").doc(pid).set(pdoc);S.purchHist&&S.purchHist.push({id:pid,...pdoc})}
     const recv={by:S.uid||"",byName:biller(),ts,lines:rl,diff};
     if(!S.demo)await S.db.collection("mbuys").doc(b.id).update({status:"recv",recv});b.status="recv";b.recv=recv;
     RCV=null;camAuto();draw();beep(!diff.length);toast(diff.length?"⚠ पक्का हुआ — "+diff.length+" में फर्क, विक्रम जी को दिखेगा":"✓ पक्का — स्टॉक बढ़ गया"+(nNew?" · "+nNew+" नया सामान बना":""))}
