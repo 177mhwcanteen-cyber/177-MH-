@@ -14,7 +14,9 @@ SV.listen=function(db){if(!db||SV._un)return;let first=true;
     S.returns=s.docs.map(d=>({id:d.id,...d.data()}));
     if(S.isOwner&&!first)S.returns.filter(r=>!prev.has(r.id)&&r.by!==S.uid).forEach(r=>toast("↩️ "+(r.byName||"")+": "+(r.kind==="sale"?"ग्राहक का माल वापस":"माल "+(r.supName||"दुकान")+" को लौटाया")+" · "+rs(r.total)+(r.why?" ("+r.why+")":"")));
     first=false;try{if(typeof renderPane==="function"&&["day","bills","kharid"].includes(S.tab))renderPane()}catch(e){}},()=>{})};
-/* 💵 11-12-2026 (विक्रम जी, फ़ैसला 9): साथी की ₹200+ नकद वापसी = मंज़ूरी बाकी (ask:1) — मालिक ✓ (okTs) तक न गल्ले में घटे, न स्टॉक में लौटे; ✕ = void */
+/* 💵 11-12-2026 (विक्रम जी, फ़ैसला 9): साथी की ₹200+ नकद वापसी पहले "मंज़ूरी बाकी" (ask:1) थी।
+   ⚖ 11-12 शाम (पत्थर का नियम "बिलिंग कभी न रुके"): अब वापसी तुरंत पूरी (गल्ला + स्टॉक), doc पर big:1 → साथी को पीली चेतावनी,
+   ऑडिटर कार्ड में लाल। पुराने ask:1 वाले doc के लिए pend/SV.approve वैसे ही रहते हैं। */
 SV.ASK=200;
 const pend=r=>!!(r&&r.ask&&!r.okTs&&!r.void);SV.isPend=pend;
 const live=()=>(S.returns||[]).filter(r=>!r.void&&!pend(r));
@@ -72,8 +74,8 @@ SV.saleSheet=function(b){
     if(!lines.length){toast("कितना लौटाया — मात्रा लिखें");return}if(!st.why){toast("वापसी की वजह चुनें");return}
     if(st.busy)return;st.busy=1;/* 23-11: दो बार दबने पर दो वापसी नहीं */
     const total=r2(lines.reduce((a,l)=>a+l.amt,0)),ts=Date.now();
-    const ask=!S.isOwner&&st.refund==="cash"&&total>=SV.ASK;
-    const doc={...(ask?{ask:1}:{}),kind:"sale",billNo:b.no,billDate:b.date||"",date:today(),ts,by:S.uid||"",byName:biller(),lines,total,refund:st.refund,why:st.why,good:st.good,
+    const ask=false,big=!S.isOwner&&st.refund==="cash"&&total>=SV.ASK;/* ⚖ 11-12: रोक नहीं — सिर्फ़ चेतावनी + रिपोर्ट */
+    const doc={...(big?{big:1}:{}),kind:"sale",billNo:b.no,billDate:b.date||"",date:today(),ts,by:S.uid||"",byName:biller(),lines,total,refund:st.refund,why:st.why,good:st.good,
       partyId:st.refund==="udhar"&&party?party.id:"",partyName:b.partyName||"",cost:r2(lines.reduce((a,l)=>{const bl=(b.lines||[])[+l.k.split("|")[0]];return a+num(bl&&bl.cost)*l.qty},0))};
     const id="v"+uid();
     try{
@@ -84,6 +86,7 @@ SV.saleSheet=function(b){
         if(S.demo)S.ledger.push({id:"r"+id,...le});else await S.db.collection("ledger").doc("r"+id).set(le)}
       closeSheet();try{beep(true)}catch(x){}
       if(ask){toast("⏳ "+rs(total)+" की नकद वापसी विक्रम जी की मंज़ूरी को गई — मंज़ूरी आने पर ही गल्ले से पैसा दें");return}
+      if(big){if(window.SB&&SB.warnBar)SB.warnBar("💵 "+rs(total)+" की नकद वापसी दर्ज — यह विक्रम जी की रिपोर्ट में जाएगी");}
       toast("↩️ वापसी दर्ज · "+rs(total)+(st.refund==="cash"?" — गल्ले से नकद लौटाएँ":st.refund==="upi"?" — UPI से लौटाएँ":" — उधार में कम हुआ")+(st.good?" · माल स्टॉक में":""));
     }catch(err){st.busy=0;toast("वापसी सेव नहीं हुई — नेट देखकर दोबारा दबाएँ")}
   };

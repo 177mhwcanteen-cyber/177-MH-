@@ -1404,8 +1404,8 @@ function priceAsk(it){const o=+it.oldSale||0;
   <div class="sh-head"><div><h3>💲 ${esc(SE.capNm(it.name))} — भाव पक्का करें</h3><span class="note">${o?`पहले (पुराने ऐप में) ${rs(o)}${it.unit==="kg"?"/किलो":""} में बिका`:"पहले का भाव नहीं मिला"}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
   <label class="fld">अब का भाव ₹${it.unit==="kg"?" / किलो":""}<input class="inp" id="paV" inputmode="decimal" placeholder="${o||""}" style="font-size:22px"></label>
   <div class="row2" style="margin-top:10px">${o?`<button class="big ghost" data-pakeep>✓ ${rs(o)} ही रखें</button>`:""}<button class="big" data-paok>नया भाव लगाएँ</button></div></div></div>`;
-  const done=async v=>{if(!(v>0)){toast("भाव लिखें");return}const old=+it.sale||0;if(window.SPC){const g=SPC.guard(it.cat!=="kirana"||!+it.mrp?{...it,mrp:0}:it,v);if(!g.ok){beep(false);toast(g.msg);return}}it.sale=v;if(it.cat!=="kirana"||!+it.mrp)it.mrp=v;
-    try{if(!S.demo){await S.db.collection("items").doc(it.id).update({sale:v,...(S.isOwner?{mrp:it.mrp}:{}),rateTs:Date.now(),rateBy:S.uid||"",rateByName:biller(),ratePrev:old});logPrice(it.id,"sale",old,v)}}catch(e){toast("सेव नहीं हुआ — "+(e.code||e.message||""));return}
+  const done=async v=>{if(!(v>0)){toast("भाव लिखें");return}const old=+it.sale||0;let gw="";if(window.SPC){const g=SPC.guard(it.cat!=="kirana"||!+it.mrp?{...it,mrp:0}:it,v);gw=g.warn||"";if(!g.ok){beep(false);toast(g.msg);return}}it.sale=v;if(it.cat!=="kirana"||!+it.mrp)it.mrp=v;
+    try{if(!S.demo){await S.db.collection("items").doc(it.id).update({sale:v,...(S.isOwner?{mrp:it.mrp}:{}),rateTs:Date.now(),rateBy:S.uid||"",rateByName:biller(),ratePrev:old});logPrice(it.id,"sale",old,v,gw)}}catch(e){toast("सेव नहीं हुआ — "+(e.code||e.message||""));return}
     closeSheet();toast("✓ "+it.name+" · "+rs(v));renderBill()};
   $("#sheet").onclick=e=>{if(e.target.matches("[data-close]")){closeSheet();return}if(e.target.closest("[data-pakeep]"))done(o);if(e.target.closest("[data-paok]"))done(parseFloat($("#paV").value)||0)};
   setTimeout(()=>{try{$("#paV").focus()}catch(e){}},50)}
@@ -1738,7 +1738,9 @@ function rasoiPush(bill){try{const RS=((window.SE_CONFIG||{}).stores||{}).rasoi;
 async function saveBill(){
   if(S.saving)return;
   const c=S.chk,tot=chkTotal(),party=S.parties.find(p=>p.id===S.partyId);
-  if(window.SB&&SB.discBlock&&SB.discBlock(S.cart,S.sxOrder&&+S.sxOrder.cpnOff===+c.disc?0:c.disc,S.mode))return;/* कूपन की छूट विक्रम जी की, सीमा में नहीं */
+  /* ⚖ 11-12 शाम (पत्थर का नियम, विक्रम जी): बिलिंग कभी न रुके — सीमा पार छूट/उधार/भाव पर सिर्फ़ पीली चेतावनी + बिल पर निशान → ऑडिटर कार्ड में लाल */
+  const _wb=m=>{try{if(window.SB&&SB.warnBar)SB.warnBar(m);else toast("⚠️ "+m)}catch(e){}};
+  const _dov=window.SB&&SB.discOver?SB.discOver(S.cart,S.sxOrder&&+S.sxOrder.cpnOff===+c.disc?0:c.disc,S.mode):null;/* कूपन की छूट विक्रम जी की, सीमा में नहीं */
   let pay={cash:0,upi:0,udhar:0};
   if(c.pay==="cash")pay.cash=tot;else if(c.pay==="upi")pay.upi=tot;else if(c.pay==="udhar")pay.udhar=tot;
   else if(c.pay==="split"){const cp=Math.min(tot,parseFloat(c.cashPart)||0);pay.cash=cp;pay.udhar=r2(tot-cp)}
@@ -1748,15 +1750,16 @@ async function saveBill(){
   const warn=[];
   if(!(tot>0)&&S.mode!=="inst"){toast("₹0 का बिल नहीं बनता — सामान और भाव देखें");return}
   if(S.mode==="udhar"&&party&&pay.udhar>0){const lim=+party.limit>0?+party.limit:UD_LIMIT,after=r2(bal(party.id)+pay.udhar);
-    if(after>lim){if(!S.isOwner){toast(`⛔ ${party.name} की उधार सीमा ₹${lim} है — बाकी ₹${after} हो जाएगा। विक्रम जी से सीमा बढ़वाएँ या नकद/UPI लें`);return}warn.push(`उधार सीमा पार: ${party.name} ₹${after} (सीमा ₹${lim})`)}}
+    if(after>lim){warn.push(`उधार सीमा पार: ${party.name} ₹${after} (सीमा ₹${lim})`);if(!S.isOwner)_wb(`${party.name} की उधार सीमा ₹${lim} पार (बाकी ₹${after}) — यह विक्रम जी की रिपोर्ट में जाएगी`)}}
   for(const l of lines){const it=S.items.find(x=>x.id===l.id),base=it?(+it.sale||0):0;
     if(!(l.rate>0)&&!l.free){toast(`"${l.name}" का भाव ₹0 है — बिल नहीं बनेगा`);return}
-    if(base>0&&(l.rate>base*3||l.rate<base/3)){if(!S.isOwner){toast(`"${l.name}" का भाव ₹${l.rate} गलत लगता है (असली ₹${base}) — विक्रम जी से पूछें`);return}warn.push(`भाव ${l.name}: ₹${l.rate} (असली ₹${base})`)}
+    if(base>0&&(l.rate>base*3||l.rate<base/3)){warn.push(`भाव ${l.name}: ₹${l.rate} (असली ₹${base})`);if(!S.isOwner)_wb(`"${l.name}" का भाव ₹${l.rate} (असली ₹${base}) — यह विक्रम जी की रिपोर्ट में जाएगी`)}
     const big=l.id!=="xyz"&&(l.unit==="kg"?l.qty>10:l.qty>50);/* 23-11: XYZ की "मात्रा" = रुपये — ₹100 पर "ज़्यादा मात्रा" नहीं */if(big)warn.push(`ज़्यादा मात्रा: ${l.name} ${l.qty}${l.unit==="kg"?" किलो":""}`)}
   /* 🚫 स्टॉक नहीं फिर भी बिक्री — बिलिंग कभी नहीं रुकती (विक्रम जी, 09-11-2026); लाइन पर ns = बिकते समय कितना था → मालिक की रिपोर्ट।
      बिलिंग चालू (settings.live) से पहले सिर्फ़ उन्हीं सामान पर जिनका स्टॉक-खाता है। रात को खरीद चढ़े तो स्टॉक अपने-आप सही (+) हो जाता है। */
   {const used={};for(const l of lines){if(l.free&&!(l.qty>0))continue;const [pid,q]=packMap(l.id,l.qty),pi=S.items.find(x=>x.id===pid);if(!pi||!pi.track||!(S.settings.live||S.pstock[pid]))continue;
     const have=r2((+(S.pstock[pid]?.qty)||0)-(used[pid]||0));used[pid]=(used[pid]||0)+q;if(have<q-1e-9)l.ns=have}}
+  if(_dov){warn.push(`छूट सीमा पार: ₹${_dov.disc} (सीमा ₹${_dov.cap})`);_wb(`छूट ₹${_dov.disc} (सीमा ₹${_dov.cap}) — यह छूट विक्रम जी की रिपोर्ट में जाएगी`)}
   const bigLines=warn.filter(w=>w.startsWith("ज़्यादा"));const wkey=bigLines.join("|");
   if(bigLines.length&&S.bigOk!==wkey){S.bigOk=wkey;toast("⚠️ "+bigLines[0]+" — सही है तो दोबारा सेव दबाएँ");return}S.bigOk="";
   const cph=S.mode==="walk"?S.cust.phone:"",cnm=S.mode==="walk"?S.cust.name:"";
@@ -1771,7 +1774,7 @@ async function saveBill(){
   const _l=window.SR&&SR.last&&Date.now()-SR.last.ts<15*60000?SR.last:null;
   const bill={...(_l?{loc:{lat:_l.lat,lng:_l.lng,acc:_l.acc||0}}:{}),no:c.no,ts:now,date,by:S.uid||"",byName:biller(),mode:S.mode,partyId:S.mode==="udhar"?S.partyId:"",partyName:S.mode==="udhar"?(party?.name||""):S.mode==="inst"?S.inst:(cnm||"VIP ग्राहक"),custPhone:cph,custName:cnm,
     lines,sub:cartTotal(),disc:+c.disc||0,total:S.mode==="inst"?cartTotal():tot,pay,payMode:c.pay,cost,
-    rateChanged:lines.some(l=>l.changed),cancelled:false,saveMs:Date.now()-_t0,...(_tok?{tok:_tok}:{}),...(warn.length?{warn}:{}),settled:c.pay!=="pending",...(c.photo?{photo:true}:{})};if(window.SR)SR.stamp(bill);if(window.SBC)SBC.onBill(lines);if(bill.mode==="inst"&&window.SB&&SB.instReprice)SB.instReprice(bill);
+    rateChanged:lines.some(l=>l.changed),cancelled:false,saveMs:Date.now()-_t0,...(_tok?{tok:_tok}:{}),...(warn.length?{warn}:{}),...(_dov?{discOver:_dov}:{}),settled:c.pay!=="pending",...(c.photo?{photo:true}:{})};if(window.SR)SR.stamp(bill);if(window.SBC)SBC.onBill(lines);if(bill.mode==="inst"&&window.SB&&SB.instReprice)SB.instReprice(bill);
   if(c.photo){const ph={d:c.photo,no:c.no,date,ts:now,by:S.uid||"",byName:biller()};S.billPhotos=S.billPhotos||{};S.billPhotos[c.no]=c.photo;if(!S.demo)S.db.collection("billPhotos").doc(c.no).set(ph).catch(()=>{})}
   S.saving=true;drawCheckout();
   if(S.demo){S.dayBills=[bill,...S.dayBills];if(pay.udhar>0)S.ledger.push({id:c.no,ts:now,date,partyId:bill.partyId,partyName:bill.partyName,type:"udhar",amt:pay.udhar,billNo:c.no,byName:biller()});await adjStock(trackedPairs(lines,-1),"बिल "+c.no);S.saving=false;closeCurTab();refreshAfterCart();if(bill.settled===false&&window.SB)SB.settleSheet(bill);else quickDone(bill,false);autoPrint(bill);return}
@@ -1781,7 +1784,8 @@ async function saveBill(){
     /* ⚡ 06-12 (भाग B3): 250 ms में सर्वर न माने तो बिल कतार (outbox) में, शीट तुरंत; भेजना पीछे (ऊपर छोटी पट्टी "☁️ भेजा जा रहा…") */
     if(await Promise.race([_run.then(()=>0),new Promise(r=>setTimeout(()=>r(1),Math.max(0,300-(Date.now()-_t0))))]))_bg=_run}
   catch(err){
-    if(err&&(err.code==="invalid_argument"||err.code==="permission-denied")){S.saving=false;drawCheckout();toast("बिल सेव करने की अनुमति नहीं है — विक्रम जी से खाता चालू करवाएँ");return}
+    /* ⚖ 11-12 शाम: अनुमति/कोई भी गलती आए — बिल फिर भी फोन की कतार (outbox) में, बाद में अपने-आप चढ़े (3 बार अटका → days/_obx → मालिक का फोन); गलती Sentry पर */
+    if(err&&(err.code==="invalid_argument"||err.code==="permission-denied")){bill.saveErr=String(err.code);try{if(window.SEW)SEW.report("bill-save "+err.code+" — बिल कतार में",{no:bill.no})}catch(x){}}
     offline=true;bill.pending=true;item.localStock=true;
     for(const [id,d] of trackedPairs(lines,-1)){const cur=+(S.pstock[id]?.qty)||0;S.pstock[id]={...(S.pstock[id]||{}),qty:r2(cur+d)}}
     const o=outbox();o.push(item);saveOutbox(o);
@@ -2523,8 +2527,8 @@ $("#p-day").addEventListener("click",async e=>{
   if(e.target.closest("[data-addkh]")){
     const what=$("#kName").value.trim(),amt=parseFloat($("#kAmt").value)||0;if(!what||amt<=0){toast("खर्चा किस चीज़ का और कितना, दोनों लिखें");return}
     if(!biller()){openBiller();return}
-    let ph="";if(window.SKP){ph=await SKP.gate(amt);if(ph===null){toast(SKP.MSG);return}}/* 🧾 11-12: ₹500+ पर पर्ची की फ़ोटो */
-    const k={what,amt:r2(amt),mode:kMode,ts:Date.now(),by:S.uid||"",byName:biller(),...(ph?{ph}:{})};
+    let ph="",noPh=false;if(window.SKP){ph=await SKP.gate(amt);if(ph===null){ph="";noPh=true;try{if(window.SB&&SB.warnBar)SB.warnBar(SKP.MSG);else toast(SKP.MSG)}catch(x){}}}/* 🧾 11-12: ₹500+ पर पर्ची की फ़ोटो — ⚖ 11-12 शाम: न हो तो भी सेव */
+    const k={what,amt:r2(amt),mode:kMode,ts:Date.now(),by:S.uid||"",byName:biller(),...(ph?{ph}:{}),...(noPh?{noPh:1}:{})};
     const kAdv=window.SAD&&SAD.linkKh?SAD.linkKh(k,biller()):null;/* 🛒 11-12: नकद खर्च + खुला एडवांस = एडवांस से (गल्ले से दोबारा नहीं घटता) */
     try{if(S.demo)S.kharch.push({id:"k"+k.ts,...k});else await S.db.collection("days/"+S.billsDate+"/kharch").doc("k"+k.ts.toString(36)).set(k);toast(what+" "+rs(amt)+" जुड़ा"+(kAdv?SAD.note(kAdv):""));renderDay()}catch(err){toast("खर्चा सेव नहीं हुआ")}return}
   const dk=e.target.closest("[data-delkh]");if(dk){if(dk.dataset.sure!=="1"){dk.dataset.sure="1";dk.textContent="पक्का?";return}
@@ -2810,7 +2814,7 @@ $("#p-set").addEventListener("click",async e=>{
       toast(name+" जुड़ गया · कोड "+code+(it.perPack>1&&pkR>0?" · 📦 पैकेट भी":""));renderSettings();if(window.SBC&&!bar)SBC.onNew(id)}catch(err){toast("नहीं जुड़ा — सिर्फ मालिक जोड़ सकते हैं")}
   }
 });
-async function logPrice(id,field,old,nw){if(S.demo)return;try{await S.db.collection("priceLog").doc("r"+Date.now().toString(36)).set({itemId:id,name:item(id)?.name||id,field,old,new:nw,ts:Date.now(),by:S.uid||"",byName:biller()})}catch(e){}}
+async function logPrice(id,field,old,nw,w){if(S.demo)return;try{await S.db.collection("priceLog").doc("r"+Date.now().toString(36)).set({itemId:id,name:item(id)?.name||id,field,old,new:nw,ts:Date.now(),by:S.uid||"",byName:biller(),...(w?{w:String(w).slice(0,80)}:{})})}catch(e){}}
 async function saveSetting(p){try{if(S.demo)Object.assign(S.settings,p);else{const ref=S.db.doc("settings/main");const g=await ref.get();if(g.exists)await ref.update(p);else await ref.set(p)}toast("सेव हुआ")}catch(e){toast("सेव नहीं हुआ")}}
 async function saveItem(id,p){try{if(S.demo)Object.assign(item(id),p);else await S.db.doc("items/"+id).update(p);toast("सेव हुआ")}catch(e){toast("सेव नहीं हुआ — सिर्फ मालिक रेट बदल सकते हैं")}}
 function shrink(file){return new Promise((res,rej)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const m=1000,sc=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(u);b?res(b):rej()},"image/jpeg",.86)};img.onerror=rej;img.src=u})}

@@ -166,18 +166,21 @@ SG.sheet=function(kind){
     if(!e.target.closest("[data-sgsave]"))return;
     const total=tot();
     if(kind==="out"&&!(total>0)){toast("कितने रुपये — यह लिखें");return}
-    if(kind==="out"&&!to){toast("पैसा किसे दिया — ऊपर चुनें");return}
-    if(kind==="out"&&!NOPER(to)&&!String(per).trim()){toast(to==="बैंक में जमा"?"किसने बैंक में जमा कराया — नाम लिखें":"कौन ले गया — नाम लिखें");return}
-    if(kind==="out"&&!NONOTE(to)&&!String(note).trim()){toast("किस लिए — यह भी लिखें (विक्रम जी को दिखेगा)");return}
+    /* ⚖ 11-12 शाम (पत्थर का नियम "बिलिंग कभी न रुके", विक्रम जी): नाम / किस लिए / किसे दिया / कल के लिए छोड़ा — खाली हो तो भी सेव,
+       doc पर inc:[खाली खाने] → साथी को पीली पट्टी, ऑडिटर कार्ड में लाल "अधूरा"। सिर्फ़ रकम ज़रूरी (₹0 का "पैसा दिया" कुछ नहीं होता)। */
+    const inc=[];
+    if(kind==="out"&&!to)inc.push("किसे दिया");
+    if(kind==="out"&&to&&!NOPER(to)&&!String(per).trim())inc.push(to==="बैंक में जमा"?"किसने जमा कराया":"कौन ले गया");
+    if(kind==="out"&&!NONOTE(to)&&!String(note).trim())inc.push("किस लिए");
     if(kind==="in"&&!(total>0)){toast("कितने रुपये — यह लिखें");return}
-    if(kind==="in"&&!String(per).trim()){toast("कहाँ से आए / किसने दिए — लिखें");return}
-    /* 11-12-2026 (फ़ैसला 12): बंदी पर "कल के लिए छोड़ा" ज़रूरी (0 भी चलेगा) — सुबह का मिलान इसी से */
-    if(kind==="close"&&String(keep).trim()===""){toast("कल के लिए गल्ले में कितना छोड़ा — लिखें (कुछ नहीं छोड़ा तो 0)");try{const k=document.getElementById("sgKeep");if(k)k.focus()}catch(x){}return}
+    if(kind==="in"&&!String(per).trim())inc.push("कहाँ से आए");
+    if(kind==="close"&&String(keep).trim()==="")inc.push("कल के लिए छोड़ा");
+    if(inc.length){try{if(window.SB&&SB.warnBar)SB.warnBar("अधूरा सेव हो रहा है ("+inc.join(", ")+" खाली) — यह विक्रम जी की रिपोर्ट में लाल दिखेगा")}catch(x){}}
     if(kind==="close"&&String(upi).trim()===""&&!confirm("📱 UPI में आज कितना आया — यह नहीं लिखा। बिना UPI लिखे बंद करें?"))return;
     if(!AM&&!(total>0)&&!confirm("गल्ले में कुछ नहीं है — फिर भी सेव करें?"))return;
     const notes={};NOTES.forEach(v=>{if(num(n[v])>0)notes[v]=num(n[v])});
     const doc={kind,total,ts:Date.now(),date:today(),by:S.uid||"",byName:biller(),
-      ...(kind==="in"?{person:String(per).trim().slice(0,30),note:String(note).trim().slice(0,120)}:kind==="out"?{to,note:String(note).trim().slice(0,120),...(String(per).trim()&&!NOPER(to)?{person:String(per).trim().slice(0,30)}:{}),...(to===ADV?{adv:true}:{})}:{notes,coins:num(coins),...(String(note).trim()?{note:String(note).trim().slice(0,120)}:{})}),...(kind==="close"&&String(keep).trim()!==""?{keep:num(keep)}:{}),...(!AM&&String(upi).trim()!==""?(kind==="open"?{upiY:num(upi)}:{upi:num(upi)}):{})};
+      ...(kind==="in"?{person:String(per).trim().slice(0,30),note:String(note).trim().slice(0,120)}:kind==="out"?{to:to||"",note:String(note).trim().slice(0,120),...(String(per).trim()&&!NOPER(to)?{person:String(per).trim().slice(0,30)}:{}),...(to===ADV?{adv:true}:{})}:{notes,coins:num(coins),...(String(note).trim()?{note:String(note).trim().slice(0,120)}:{})}),...(kind==="close"&&String(keep).trim()!==""?{keep:num(keep)}:{}),...(inc.length?{inc}:{}),...(!AM&&String(upi).trim()!==""?(kind==="open"?{upiY:num(upi)}:{upi:num(upi)}):{})};
     const id="g"+doc.ts.toString(36)+Math.random().toString(36).slice(2,5);
     const sb=e.target.closest("[data-sgsave]");if(sb.dataset.busy)return;sb.dataset.busy="1";sb.disabled=true;/* 23-11: "पैसा दिया"/गिनती दो बार दबने पर दो एंट्री नहीं (गल्ला कम दिखता था) — 24-11: रोक सिर्फ़ इसी बटन पर */
     try{if(S.demo)S.galla.push({id,...doc});else await S.db.collection("days/"+today()+"/galla").doc(id).set(doc);

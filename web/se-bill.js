@@ -249,19 +249,27 @@ SB.editSheet=function(b){
 };
 /* 💸 11-12-2026 (विक्रम जी, फ़ैसला 8): साथी की छूट की सीमा = बोर्ड-भाव के जोड़ का 5% या ₹50, जो कम हो।
    छूट = (बोर्ड भाव − बिल भाव) × मात्रा (सिर्फ़ घटाया भाव) + मुफ़्त पंक्ति + बिल की सीधी छूट। संस्था, मालिक, XYZ/खुले भाव (flex) वाले बाहर।
-   सीमा से ऊपर = बिल नहीं बनता, साथी को संदेश "विक्रम जी से" (मालिक अपने फ़ोन से वही बिल बना/बदल सकते हैं)। */
+   पहले: सीमा से ऊपर = बिल नहीं बनता था। अब (11-12 शाम): बिल बनता है, सिर्फ़ चेतावनी + रिपोर्ट (नीचे discOver)। */
 SB.discCap=function(lines,extra,mode){
   let base=0,disc=num(extra);(lines||[]).forEach(l=>{const it=typeof item==="function"?item(l.id):null;if(l.id==="xyz"||(it&&it.flex))return;
     const bd=num(l.board!=null?l.board:l.rate),q=num(l.qty);if(!(bd>0)||!(q>0))return;base+=bd*q;
     if(l.free)disc+=bd*q;else if(num(l.rate)<bd)disc+=(bd-num(l.rate))*q});
   const cap=Math.min(50,Math.floor(base*0.05));return {disc:r2(disc),cap,base:r2(base),over:mode!=="inst"&&disc>cap+0.5}};
-SB.discBlock=function(lines,extra,mode){if(typeof S!=="undefined"&&S.isOwner)return false;const d=SB.discCap(lines,extra,mode);if(!d.over)return false;
-  toast("💸 इस बिल में छूट "+rs(d.disc)+" है — साथी "+rs(d.cap)+" तक दे सकते हैं (5% या ₹50, जो कम हो)। ज़्यादा छूट सिर्फ़ विक्रम जी की मंज़ूरी से — बोर्ड वाला भाव लगाएँ या विक्रम जी से बनवाएँ।");try{beep(false)}catch(e){}return true};
+/* ⚖ 11-12 शाम (पत्थर का नियम "बिलिंग कभी न रुके", विक्रम जी): सीमा से ऊपर की छूट पर अब बिल नहीं रुकता —
+   साथी को पीली पट्टी "यह छूट विक्रम जी की रिपोर्ट में जाएगी", बिल पर discOver {disc,cap} → ऑडिटर कार्ड में लाल।
+   discBlock हमेशा false लौटाता है (पुराने बुलाने वाले न टूटें); discOver = साथी हो और सीमा पार हो तो {disc,cap}, नहीं तो null। */
+SB.discOver=function(lines,extra,mode){if(typeof S!=="undefined"&&S.isOwner)return null;const d=SB.discCap(lines,extra,mode);return d.over?{disc:d.disc,cap:d.cap}:null};
+SB.discBlock=function(lines,extra,mode){const d=SB.discOver(lines,extra,mode);if(d)SB.warnBar("💸 छूट "+rs(d.disc)+" (सीमा "+rs(d.cap)+") — यह छूट विक्रम जी की रिपोर्ट में जाएगी");return false};
+/* 🟨 पीली चेतावनी-पट्टी: काम नहीं रुकता, सिर्फ़ बताती है (7 से. या टैप पर हटे) */
+SB.warnBar=function(msg){try{let w=document.getElementById("sbWarn");if(!w){w=document.createElement("div");w.id="sbWarn";w.setAttribute("role","status");w.setAttribute("aria-live","polite");
+    w.style.cssText="position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:10050;background:var(--warn-bg,#fef3c7);color:var(--warn-ink,#78350f);border:2px solid var(--haldi,#d97706);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.18);min-height:38px";
+    w.onclick=()=>w.remove();document.body.appendChild(w)}
+  w.textContent="⚠️ "+msg;clearTimeout(SB._wbT);SB._wbT=setTimeout(()=>{try{w.remove()}catch(e){}},7000)}catch(e){}};
 async function saveEdit(b,E){
   const before=(b.lines||[]).map(l=>({id:l.id,name:l.name,unit:l.unit,qty:l.qty,amt:l.amt,rate:l.rate}));
   const lines=E.filter(l=>l.qty>0).map(l=>{const o={...l};delete o.added;return o});
   if(!lines.length){toast("सारे सामान हटाने हैं तो बिल रद्द की अर्ज़ी भेजें");return}
-  if(SB.discBlock(lines,b.disc,b.mode))return;
+  const _dov=SB.discOver(lines,b.disc,b.mode);if(_dov)SB.warnBar("💸 छूट "+rs(_dov.disc)+" (सीमा "+rs(_dov.cap)+") — यह छूट विक्रम जी की रिपोर्ट में जाएगी");
   const sig=L=>L.map(l=>l.id+":"+(+l.qty).toFixed(3)+":"+num(l.rate)).sort().join("|");
   if(sig(lines)===sig(before)){toast("कुछ नहीं बदला");SB.settleSheet(b);return}
   const subX=sumLines(lines),total=Math.round(subX),totalBefore=num(b.total);/* कुल रकम पूरे रुपये में — राउंड ऑफ = total − sub */
@@ -270,7 +278,7 @@ async function saveEdit(b,E){
   bm.forEach(o=>diff.push("− "+o.name+" "+fq(o.qty,o.unit)+" हटाया"));
   const ed={ts:Date.now(),by:S.uid||"",byName:biller(),before:before.map(lineTxt).join(", "),after:lines.map(lineTxt).join(", "),diff:diff.join("; "),totalBefore,totalAfter:total};
   const edits=[...(b.edits||[]),ed];
-  const ch={lines,sub:subX,total,cost:r2(lines.reduce((a,l)=>a+num(l.cost)*num(l.qty),0)),rateChanged:lines.some(l=>l.changed),edits,editCount:edits.length};
+  const ch={lines,sub:subX,total,cost:r2(lines.reduce((a,l)=>a+num(l.cost)*num(l.qty),0)),rateChanged:lines.some(l=>l.changed),edits,editCount:edits.length,...(_dov?{discOver:_dov}:{})};
   try{
     // गिने हुए (पीस) सामान का स्टॉक: पुराना वापस, नया घटाओ
     const oldP=trackedPairs(b.lines||[],1),newP=trackedPairs(lines,-1);

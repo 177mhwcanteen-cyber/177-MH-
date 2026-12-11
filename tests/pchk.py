@@ -47,7 +47,7 @@ async def main():
           out.g_ow_over=SPC.guard(b,60).ok;out.g_ow_loss1=SPC.guard(a,70).ok;out.g_ow_loss2=SPC.guard(a,70).ok;out.g_ow_ok=SPC.guard(c,80).ok;
           // पहरा — साथी
           S.isOwner=false;out.st_cnt_loss=('loss' in SPC.counts());const g1=SPC.guard(a,68);out.g_st_loss=[g1.ok,/घाटा/.test(g1.msg),/90/.test(g1.msg)];
-          out.g_st_32=SPC.guard({id:'x',mrp:100,cost:60},68).ok;out.g_st_32b=SPC.guard({id:'x',mrp:100,cost:60},68).ok;out.g_st_10=SPC.guard({id:'x',mrp:100,cost:60},90).ok;
+          out.g_st_32=SPC.guard({id:'x',mrp:100,cost:60},68).ok;out.g_st_32b=SPC.guard({id:'x',mrp:100,cost:60},68).ok;out.g_st_10=SPC.guard({id:'x',mrp:100,cost:60},90).ok;out.g_st_32w=SPC.guard({id:'x',mrp:100,cost:60},68).warn||'';out.g_bar=(document.getElementById('sbWarn')||{}).textContent||'';
           S.tab='day';showTab();await new Promise(r=>setTimeout(r,300));out.chip_st=!!document.querySelector('#p-day [data-spcopen]');
           S.isOwner=true;renderDay();await new Promise(r=>setTimeout(r,200));
           document.querySelector('#p-day [data-spcopen]').click();await new Promise(r=>setTimeout(r,250));
@@ -64,22 +64,23 @@ async def main():
         print(r)
         assert r["disc"]==32 and r["loss"], r
         assert r["over"] and r["d10"] and r["d20"] and r["e_id"] in r["d50"] and r["nomrp"] and r["bad"] and r["a_id"] in r["loss_"], r
-        assert r["g_ow_over"] is False and r["g_ow_loss1"] is False and r["g_ow_loss2"] is True and r["g_ow_ok"] is True, r
-        assert r["st_cnt_loss"] is False and r["g_st_loss"]==[False,True,False], r   # साथी को खरीद का अंक नहीं
-        assert r["g_st_32"] is False and r["g_st_32b"] is True and r["g_st_10"] is True, r
+        # ⚖ 11-12 शाम (पत्थर का नियम "बिलिंग कभी न रुके"): पहरा कभी नहीं रोकता — सिर्फ़ चेतावनी (warn) + पीली पट्टी
+        assert r["g_ow_over"] is True and r["g_ow_loss1"] is True and r["g_ow_loss2"] is True and r["g_ow_ok"] is True, r
+        assert r["st_cnt_loss"] is False and r["g_st_loss"]==[True,True,False], r   # साथी को खरीद का अंक नहीं
+        assert r["g_st_32"] is True and r["g_st_32b"] is True and r["g_st_10"] is True and "छूट" in r["g_st_32w"] and "रिपोर्ट" in r["g_bar"], r
         assert r["chip_st"] and r["rows_bad"]>=3 and r["prnBtn"] and r["mrpIn"] and r["cv"]==[384,True], r
         assert r["sent"]==["AA","bill","string"], r
         assert r["mrpSet"]==35 and not r["nomrpAfter"], r
         await pg.screenshot(path=os.path.join(SHOTS,"pchk.png"))
-        # ✏️ भाव बदलें में पहरा (साथी): 32% छूट → पहले रुकें
+        # ✏️ भाव बदलें में पहरा (साथी): 40% छूट → ⚖ 11-12 शाम: भाव बदल जाए, पीली पट्टी + priceLog में w
         t=await pg.evaluate("""async()=>{S.isOwner=false;const it=S.items.find(i=>i.id===%s);it.cost=0;it.mrp=100;it.sale=68;closeSheet();SR.rateSheet(it);await new Promise(r=>setTimeout(r,100));
           document.getElementById('rnIn').value='60';document.querySelector('[data-rnsave]').click();await new Promise(r=>setTimeout(r,200));
-          const t1=document.getElementById('toast').textContent,s1=it.sale;S.isOwner=true;return [t1,s1]}""" % json.dumps(r["a_id"]))
-        print(t); assert "छूट" in t[0] and t[1]==68, t
+          const t1=(document.getElementById('sbWarn')||{}).textContent||'',s1=it.sale;const pl=Object.values(window.__MOCK__['priceLog']||{}).filter(x=>x.itemId===it.id&&x.new===60);it.sale=68;S.isOwner=true;return [t1,s1,pl.map(x=>x.w||'')]}""" % json.dumps(r["a_id"]))
+        print(t); assert "छूट" in t[0] and "रिपोर्ट" in t[0] and t[1]==60 and t[2] and "छूट" in t[2][0], t
         # 🅲 भाग C: एक पॉपअप — साथी MRP+रैक बदले → priceLog 2 (mrp, rack); बिक्री > नया MRP पर रोक; मालिक कार्ड में तीनों चिप
         c=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const it=S.items.find(i=>i.id===%s);it.cost=50;it.mrp=100;it.sale=90;it.rack='';
           S.isOwner=false;closeSheet();SR.rateSheet(it);await W(100);o.pop=!!document.querySelector('.spc-ep')&&!!document.getElementById('rnMrp')&&!!document.getElementById('rnRk')&&!document.getElementById('rnCost');
-          document.getElementById('rnMrp').value='80';document.querySelector('[data-rnsave]').click();await W(250);o.t1=document.getElementById('toast').textContent;o.m1=it.mrp;
+          document.getElementById('rnMrp').value='80';document.querySelector('[data-rnsave]').click();await W(250);o.t1=(document.getElementById('sbWarn')||{}).textContent||'';o.m1=it.mrp;
           const n0=Object.values(window.__MOCK__['priceLog']||{}).length;
           document.getElementById('rnMrp').value='120';document.getElementById('rnRk').value='11-3';document.querySelector('[data-rnsave]').click();await W(400);
           const pl=Object.values(window.__MOCK__['priceLog']||{});o.pl=pl.length-n0;o.f=pl.slice(-2).map(x=>x.field).sort();o.it=[it.mrp,it.rack];
@@ -90,15 +91,15 @@ async def main():
           o.chips=rc?[...new Set([...rc.querySelectorAll('.sbb-fc')].map(x=>x.className.split(' ').pop()))].sort():[];
           SR.rateSheet(it);await W(80);o.ownCost=!!document.getElementById('rnCost');closeSheet();S.tab='bill';showTab();return o}""" % json.dumps(r["a_id"]))
         print(c)
-        assert c["pop"] and "पहले बिक्री" in c["t1"] and c["m1"]==100, c
+        assert c["pop"] and "MRP" in c["t1"] and "रिपोर्ट" in c["t1"] and c["m1"]==80, c   # ⚖ 11-12 शाम: रोक नहीं, चेतावनी
         assert c["pl"]==2 and c["f"]==["mrp","rack"] and c["it"]==[120,"11-3"] and c["db"][0]==120 and c["db"][1]=="11-3" and c["db"][2], c
         assert c["my"]>=2 and c["myList"] and c["ownCost"] and set(c["chips"])>={"mrp","rack","sale"}, c
         # 🅴 E1 सीमा सेटिंग + E2 सुधार में भाव-पहरा
         e=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.tab='set';showTab();await W(300);o.card=!!document.getElementById('spcSet');
           document.querySelector('[data-spcmax="30"]').click();await W(300);o.max=SPC.max();o.db=(window.__MOCK__['settings']||{}).main&&window.__MOCK__['settings'].main.pcMax;
-          const it=S.items.find(i=>!i.virtual&&+i.sale>0);it.mrp=100;it.sale=90;o.sud=window.SUD?await SUD.apply(it,{sale:150},'t'):null;o.sale=it.sale;
+          const it=S.items.find(i=>!i.virtual&&+i.sale>0);it.mrp=100;it.sale=90;o.sud=window.SUD?await SUD.apply(it,{sale:150},'t'):null;o.sale=it.sale;it.sale=90;
           document.querySelector('[data-spcmax="20"]').click();await W(200);S.tab='bill';showTab();return o}""")
-        print(e); assert e["card"] and e["max"]==30 and e["db"]==30 and e["sud"] is False and e["sale"]==90, e
+        print(e); assert e["card"] and e["max"]==30 and e["db"]==30 and e["sud"] and e["sale"]==150, e   # ⚖ 11-12 शाम: MRP से ऊपर भी सेव (चेतावनी + रिपोर्ट)
         # 💲 v2 (06-12 शाम): रैक-वार समूह ("रैक नहीं" ऊपर), नए फ़िल्टर, टैप = वहीं बदलें, साथी MRP+रैक सेव → सूची से हटे + सुधार-लॉग
         v=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.isOwner=false;
           const L=S.items.filter(i=>!i.virtual&&i.active!==false&&i.cat==='kirana').slice(10,16);

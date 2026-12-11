@@ -96,13 +96,13 @@ async def main():
         r = dn["r"]; assert r["give"] == 10 and r["sold"] == 3 and r["back"] == 1 and r["exp"] == 6 and r["cnt"] == 4 and r["short"] == 2, r
         assert abs(r["amt"] - dn["amt"]) <= 1 and dn["ui"] and dn["h"] and dn["st"] == 0, dn
         await pg.evaluate("S.dayBills=window._dbk")
-        # 🧾 11-12: ₹500+ ख़र्च पर पर्ची की फ़ोटो ज़रूरी — फ़ोटो न दी = सेव नहीं; दी = doc में ph; ऑडिटर में "बिना पर्ची"
+        # 🧾 11-12: ₹500+ ख़र्च पर पर्ची की फ़ोटो — ⚖ शाम: फ़ोटो न दी = फिर भी सेव (noPh) + लाल; दी = doc में ph; ऑडिटर में "बिना पर्ची"
         kp = await pg.evaluate("""(async()=>{const dm=S.demo;S.demo=true;S.isOwner=true;S.tab='day';showTab();await new Promise(r=>setTimeout(r,300));const n0=S.kharch.length;
-          SKP._test='';document.querySelector('#kName').value='TEST BHADA';document.querySelector('#kAmt').value='800';document.querySelector('[data-addkh]').click();await new Promise(r=>setTimeout(r,400));const n1=S.kharch.length;
+          SKP._test='';document.querySelector('#kName').value='TEST BHADA';document.querySelector('#kAmt').value='800';document.querySelector('[data-addkh]').click();await new Promise(r=>setTimeout(r,400));const n1=S.kharch.length,np=!!(S.kharch[S.kharch.length-1]||{}).noPh;
           SKP._test='data:image/jpeg;base64,/9j/4AAQ';document.querySelector('#kName').value='TEST BHADA';document.querySelector('#kAmt').value='800';document.querySelector('[data-addkh]').click();await new Promise(r=>setTimeout(r,400));
           const k=S.kharch[S.kharch.length-1];S.kharch.push({id:'kold',what:'OLD',amt:900,ts:Date.now(),byName:'मनोहर जी'});
-          SKP._test=null;const small=await SKP.gate(300);const h=SAU.html();const miss=SKP.miss().length;S.kharch.pop();S.demo=dm;return {n0,n1,n2:S.kharch.length,ph:!!k.ph,small,h:h.includes('बिना पर्ची'),miss}})()""")
-        assert kp["n1"] == kp["n0"] and kp["ph"] and kp["small"] == "" and kp["h"] and kp["miss"] == 1, kp
+          SKP._test=null;const small=await SKP.gate(300);const h=SAU.html();const miss=SKP.miss().length;S.kharch.pop();S.kharch.splice(n0,1);S.demo=dm;return {n0,n1,np,n2:S.kharch.length,ph:!!k.ph,small,h:h.includes('बिना पर्ची'),miss}})()""")
+        assert kp["n1"] == kp["n0"] + 1 and kp["np"] and kp["ph"] and kp["small"] == "" and kp["h"] and kp["miss"] == 2, kp
         # 📦 11-12: कार्टून→पीस का फ़र्क (पिछली बार 24, आज 20) + पैकेट पीसों की खरीद से सस्ता बिका
         pk = await pg.evaluate("""(()=>{const d=today(),t=Date.now();const lo={id:'t-pkl',name:'TEST LOOSE',unit:'pc',cost:5,sale:6,active:true},pt={id:'t-pkp',name:'TEST PACKET',unit:'pc',packOf:'t-pkl',perPack:10,sale:60,active:true};
           S.items.push(lo,pt);const ph=S.purchHist;S.purchHist=[{id:'pA',date:'2000-01-01',ts:t-3*864e5,byName:'दिनेश जी',lines:[{id:'t-pkl',name:'TEST LOOSE',qty:48,rate:5,ctn:{n:2,per:24}}]},{id:'pB',date:d,ts:t,byName:'मनोहर जी',lines:[{id:'t-pkl',name:'TEST LOOSE',qty:40,rate:5,ctn:{n:2,per:20}}]}];

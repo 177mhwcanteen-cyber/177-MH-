@@ -1,9 +1,9 @@
 """177 MH कैंटीन — विक्रम जी के फ़ैसले (11-12-2026) की जाँच
 6) साथी की गिनती में ₹200 या 5 पीस से बड़ा फ़र्क = मालिक की मंज़ूरी तक स्टॉक नहीं बदले
 7) सेटल-शीट में पहले से कुछ चुना नहीं — नकद/UPI/उधार ख़ुद चुनना
-8) साथी की छूट 5% या ₹50 (जो कम) तक, उससे ऊपर बिल नहीं बनता
-9) साथी की ₹200+ नकद वापसी = मालिक की मंज़ूरी तक न गल्ले में घटे, न स्टॉक में लौटे
-11) "पैसा निकाला" में किसे दिया ज़रूरी   12) बंदी पर "कल के लिए छोड़ा" ज़रूरी   15) XYZ का मुनाफ़ा 0
+8) साथी की छूट 5% या ₹50 (जो कम) से ऊपर = बिल फिर भी बने (⚖ 11-12 शाम), पीली पट्टी + bill.discOver
+9) साथी की ₹200+ नकद वापसी = तुरंत पूरी (big:1, गल्ले में घटे); पुराने ask:1 doc की मंज़ूरी वैसी ही
+11) "पैसा निकाला" में किसे दिया खाली = फिर भी सेव, inc   12) बंदी पर "कल के लिए छोड़ा" खाली = फिर भी सेव, inc   15) XYZ का मुनाफ़ा 0
 उपयोग: python3 tests/faisle.py <www फ़ोल्डर> <स्क्रीनशॉट फ़ोल्डर>"""
 import asyncio, os, sys, threading, http.server, functools
 from playwright.async_api import async_playwright
@@ -42,14 +42,15 @@ async def main():
         assert r[1]["disc"] == 60 and r[1]["over"], r[1]
         assert r[2]["cap"] == 10 and r[2]["over"], r[2]
         assert not r[3]["over"] and not r[4]["over"], r
-        # साथी: सीमा से ऊपर बिल नहीं बनता; मालिक: बनता (discBlock false)
+        # ⚖ 11-12 शाम: साथी की सीमा से ऊपर छूट पर भी बिल बनता है — पीली पट्टी "रिपोर्ट में जाएगी" + bill.discOver
         r = await pg.evaluate("""(()=>{let it=S.items.find(i=>i.active!==false&&!i.packOf&&+i.sale>0);if(!it){it={id:'fz1',name:'TEST ITEM',sale:100,mrp:100,unit:'pc',cat:'kirana',active:true};S.items.push(it)}const b=+it.sale;
-          const ln=[{id:it.id,qty:10,board:b,rate:b*0.8}];const own=SB.discBlock(ln,0,'cash');
-          S.isOwner=false;S.uid='u2';const sa=SB.discBlock(ln,0,'cash');const sa2=SB.discBlock([{id:it.id,qty:1,board:b,rate:b}],0,'cash');
-          const tst=document.getElementById('toast').textContent;
+          const ln=[{id:it.id,qty:10,board:b,rate:b*0.8}];const own=SB.discBlock(ln,0,'cash'),ownOv=SB.discOver(ln,0,'cash');
+          S.isOwner=false;S.uid='u2';const sa=SB.discBlock(ln,0,'cash'),saOv=!!SB.discOver(ln,0,'cash');const sa2=SB.discOver([{id:it.id,qty:1,board:b,rate:b}],0,'cash');
           S.cart=ln.map(l=>({...l,name:it.name,unit:it.unit||'pc',amt:l.qty*l.rate,cost:0}));S.chk={pay:'cash',disc:0};const n0=(S.dayBills||[]).length;
-          return saveBill().then(()=>{const n1=(S.dayBills||[]).length;S.isOwner=true;S.uid='own';S.cart=[];return {own,sa,sa2,tst,same:n0===n1}})})()""")
-        assert r["own"] is False and r["sa"] is True and r["sa2"] is False and "💸" in r["tst"] and r["same"], r
+          return saveBill().then(()=>{const B=S.dayBills||[];const n1=B.length;const nb=B.find(x=>x.discOver)||{};const w=(document.getElementById('sbWarn')||{}).textContent||'';
+            S.isOwner=true;S.uid='own';S.cart=[];return {own,ownOv,sa,saOv,sa2,made:n1===n0+1,dov:!!nb.discOver,w}})})()""")
+        assert r["own"] is False and r["ownOv"] is None and r["sa"] is False and r["saOv"] and r["sa2"] is None, r
+        assert r["made"] and r["dov"] and "रिपोर्ट" in r["w"], r
 
         # 7) सेटल-शीट: पहले से कुछ चुना नहीं, बटन बंद → नकद चुनते ही चालू
         await pg.evaluate("""S.isOwner=false;S.uid='u2';SB.settleSheet({no:'L11-9',id:'b9',date:today(),ts:Date.now(),total:120,sub:120,mode:'cash',by:'u2',byName:'मनोहर',lines:[{id:'zz',name:'T',qty:1,rate:120,amt:120}]})""")
@@ -73,9 +74,12 @@ async def main():
           const b=SV.cashAt(d,0,t+1),pn2=SV.pending().length;closeSheet();
           S.returns.unshift({id:'v3',ask:1,kind:'sale',billNo:'L11-3',date:d,ts:t,by:'u2',byName:'मनोहर',lines:[],total:250,refund:'cash',why:'ख़राब',good:false});
           await SV.approve('v3',false);const c=SV.cashAt(d,0,t+1);const v3=S.returns.find(x=>x.id==='v3');
-          S.returns=S.returns.filter(x=>!['v1','v2','v3'].includes(x.id));return {a,pn,ap,sa,sh,b,pn2,c,vd:!!v3.void}})()""")
+          S.returns.unshift({id:'v4',big:1,kind:'sale',billNo:'L11-4',date:d,ts:t,by:'u2',byName:'मनोहर',lines:[],total:300,refund:'cash',why:'ख़राब',good:false});
+          const e=SV.cashAt(d,0,t+1),pn3=SV.pending().length;const R=SAU.rows(d);const m=R.find(x=>x.nm==='मनोहर')||{};
+          S.returns=S.returns.filter(x=>!['v1','v2','v3','v4'].includes(x.id));return {a,pn,ap,sa,sh,b,pn2,c,vd:!!v3.void,e,pn3,bw:(m.why||[]).join(' '),lim:m.lim||0}})()""")
         assert r["a"] == -150 and r["pn"] == 1 and r["ap"] >= 1 and r["sa"] == 0 and r["sh"], r
         assert r["b"] == -450 and r["pn2"] == 0 and r["c"] == -450 and r["vd"], r
+        assert r["e"] == -750 and r["pn3"] == 0 and "नकद वापसी" in r["bw"] and r["lim"] >= 1, r
 
         # 6) साथी की गिनती: बड़ा फ़र्क (8 पीस) रुके, छोटा (2 पीस) लगे; मालिक ✓ के बाद बड़ा भी लगे
         r = await pg.evaluate("""(async()=>{const T=S.items.filter(i=>i.track&&!i.packOf&&i.active!==false).slice(0,2);
@@ -93,23 +97,24 @@ async def main():
         assert r["held"] == 1 and r["qa"] == 20 and r["qb"] == 18, r
         assert r["pend"] == 1 and r["apr"] and r["btn"] and r["qa2"] == 12 and r["pend2"] == 0, r
 
-        # 11) पैसा निकाला: किसे दिया ज़रूरी (पहले से कुछ चुना नहीं)
+        # 11) ⚖ 11-12 शाम: "पैसा निकाला" में किसे दिया खाली = फिर भी सेव, doc.inc + पीली पट्टी "अधूरा"
         await pg.evaluate("closeSheet();S.isOwner=false;S.uid='u2';S.staff='मनोहर जी';SG.sheet('out')"); await pg.wait_for_timeout(200)
         assert await pg.evaluate("[...document.querySelectorAll('[data-sgto]')].every(b=>b.getAttribute('aria-pressed')!=='true')")
-        await pg.fill("#sgAmt", "300"); await pg.click("[data-sgsave]"); await pg.wait_for_timeout(200)
-        assert "किसे दिया" in await pg.text_content("#toast")
-        await pg.click('[data-sgto="बैंक में जमा"]'); await pg.wait_for_timeout(150)
-        await pg.click("[data-sgsave]"); await pg.wait_for_timeout(200)
-        assert "बैंक" in await pg.text_content("#toast")
-        await pg.evaluate("closeSheet()")
+        n0 = await pg.evaluate("(S.galla||[]).length")
+        await pg.fill("#sgAmt", "300"); await pg.click("[data-sgsave]"); await pg.wait_for_timeout(300)
+        r = await pg.evaluate("(()=>{const g=S.galla[S.galla.length-1]||{};return {n:S.galla.length,inc:g.inc||[],k:g.kind,w:(document.getElementById('sbWarn')||{}).textContent||''}})()")
+        assert r["n"] == n0 + 1 and r["k"] == "out" and "किसे दिया" in r["inc"] and "अधूरा" in r["w"], r
+        await pg.evaluate("S.galla.pop();closeSheet()")
 
-        # 12) बंदी: "कल के लिए छोड़ा" ज़रूरी
+        # 12) ⚖ 11-12 शाम: बंदी पर "कल के लिए छोड़ा" खाली = फिर भी सेव, inc:["कल के लिए छोड़ा"]
         await pg.evaluate("SG.sheet('close')"); await pg.wait_for_timeout(200)
-        await pg.evaluate("document.querySelectorAll('.sheet input[inputmode]').forEach(i=>{if(i.id!=='sgKeep'&&i.id!=='sgUpi'){i.value='1';i.dispatchEvent(new Event('input',{bubbles:true}))}})")
-        await pg.click("[data-sgsave]"); await pg.wait_for_timeout(200)
-        assert "कल के लिए" in await pg.text_content("#toast"), await pg.text_content("#toast")
+        await pg.evaluate("document.querySelectorAll('.sheet input[inputmode]').forEach(i=>{if(i.id!=='sgKeep'){i.value='1';i.dispatchEvent(new Event('input',{bubbles:true}))}})")
+        n0 = await pg.evaluate("(S.galla||[]).length")
+        await pg.click("[data-sgsave]"); await pg.wait_for_timeout(300)
+        r = await pg.evaluate("(()=>{const g=S.galla[S.galla.length-1]||{};return {n:S.galla.length,inc:g.inc||[],k:g.kind}})()")
+        assert r["n"] == n0 + 1 and r["k"] == "close" and r["inc"] == ["कल के लिए छोड़ा"], r
         await pg.screenshot(path=os.path.join(SHOTS, "faisle-close.png"))
-        await pg.evaluate("closeSheet();S.isOwner=true;S.uid='own'")
+        await pg.evaluate("S.galla.pop();closeSheet();S.isOwner=true;S.uid='own'")
 
         # 14) पिछले दिन का "भुगतान बाकी" बिल भी सूची में (📅), आज नकद सेटल = आज के गल्ले में "📥" (उस दिन का नहीं)
         r = await pg.evaluate("""(async()=>{const x=new Date();x.setDate(x.getDate()-2);const d=today(x);

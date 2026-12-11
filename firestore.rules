@@ -1,8 +1,11 @@
 rules_version = '2';
-// 177 MH वेट कैंटीन — सर्वर के पक्के नियम
-// • रेट, सब्ज़ी, सेटिंग, कर्मचारी: सिर्फ़ मालिक (विक्रम जी) बदल सकते हैं
-// • बिल, उधार, स्टॉक का इतिहास: कर्मचारी सिर्फ़ नया जोड़ सकते हैं — मिटा या बदल नहीं सकते
-// • कोई भी बिल कभी नहीं मिटता (रद्द होने पर भी निशान रहता है)
+// 177 MH वेट कैंटीन — सर्वर के पक्के नियम (नया रूप 11-12-2026 शाम)
+// ⚖ पत्थर का नियम (विक्रम जी): बिलिंग कभी न रुके — बिल बनाना/सेव, स्टॉक घटना, गल्ला, ख़र्च, वापसी, भाव बदलना:
+//   चालू साथी का लिखना कभी permission-denied नहीं। ऐप सिर्फ़ चेतावनी देता है, रिपोर्ट विक्रम जी को।
+// • कसे गए सिर्फ़ ये: खरीद (purchases) साथी सिर्फ़ अपनी पढ़े · मंज़ूरी (days/*/meta के ok/ap/done) सिर्फ़ मालिक ·
+//   साथी दूसरों के बिल नहीं बदल सकता (सिर्फ़ भुगतान-बाकी बिल का भुगतान दर्ज) · pub/* में साथी खरीद भाव न लिखे ·
+//   itemCost/* (आगे खरीद भाव की अलग जगह) सिर्फ़ मालिक
+// • कोई भी बिल कभी नहीं मिटता (रद्द होने पर भी निशान रहता है); रद्द सिर्फ़ मालिक
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -20,6 +23,9 @@ service cloud.firestore {
     }
     function onlyKeys(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
     function noChange() { return request.resource.data.diff(resource.data).affectedKeys().size() == 0; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    // बिल की पहचान + रद्द — ये सिर्फ़ मालिक बदले
+    function billLock() { return ['by', 'byName', 'no', 'date', 'ts', 'cancelled', 'cancelledBy', 'cancelTs', 'cancelReason', 'restoredTs', 'restoredBy']; }
     // 11-12-2026 (विक्रम जी, फ़ैसला 3): days/*/meta में मंज़ूरी वाले खाने सिर्फ़ मालिक भरे —
     // cartrm.ok (✕ हटाए सामान की मंज़ूरी), rkchk.ap (रैक जाँच → स्टॉक), fixq.done (सुधार-कतार लगी)
     function metaOk(doc) {
@@ -40,12 +46,12 @@ service cloud.firestore {
     match /items/{id} {
       allow read: if active();
       allow create: if isOwner() || (active() && request.resource.data.pending == true && request.resource.data.addedBy == request.auth.uid);
-      // कर्मचारी किसी भी सामान का बिक्री भाव बदल सकते हैं — किसने, कब, पुराना भाव सब दर्ज, मालिक की रिपोर्ट में
-      allow update: if isOwner() || (active() && onlyKeys(['sale', 'rateTs', 'rateBy', 'rateByName', 'ratePrev', 'uts']) && request.resource.data.rateBy == request.auth.uid)
-        // 177 MH: रैक-वार गिनती में कर्मचारी सिर्फ़ रैक लिख सकते हैं
-        || (active() && onlyKeys(['rack', 'uts']))
-        // 🛠️ 02-12 सुधार: साथी MRP/खरीद भाव/हिंदी नाम/रैक/फोटो ठीक कर सकें — हर बदलाव पर अपना नाम (fixBy = खुद), मालिक की रिपोर्ट में
-        || (active() && onlyKeys(['mrp', 'cost', 'hi', 'rack', 'photo', 'photoBad', 'photoOk', 'photoSrc', 'fixTs', 'fixBy', 'fixByName', 'uts']) && request.resource.data.fixBy == request.auth.uid);
+      // ⚖ 11-12 शाम: साथी किसी भी सामान का भाव/MRP/रैक/फोटो बदल सकता है (रोक नहीं) — भाव बदला तो rateBy = खुद,
+      // MRP/खरीद बदली तो fixBy = खुद (किसने बदला, priceLog + मालिक की रिपोर्ट में)। सामान बंद/छिपाना/तम्बाकू-निशान सिर्फ़ मालिक।
+      allow update: if isOwner() || (active()
+        && !changed().hasAny(['active', 'pending', 'addedBy', 'hiddenBy', 'secret', 'tz'])
+        && (!changed().hasAny(['sale']) || request.resource.data.rateBy == request.auth.uid)
+        && (!changed().hasAny(['mrp', 'cost']) || request.resource.data.fixBy == request.auth.uid));
       allow delete: if isOwner();
     }
     // 🔥 07-12 कोटा-बचाव: uts = हर लिखाई का समय (सिर्फ़ बदला सामान पढ़ने को); rulesv = ऐप देखता है कि नए नियम चढ़े या नहीं
@@ -54,17 +60,22 @@ service cloud.firestore {
     // 🛠️ 02-12: साथी भी फोटो लगा/बदल सकें (≤20 KB, ऐप छोटा करता है); मिटाना सिर्फ़ मालिक
     match /photos/{id}   { allow read: if active(); allow create, update: if active() && request.resource.data.d is string && request.resource.data.d.size() < 60000; allow delete: if isOwner(); }
     match /priceLog/{id} { allow read: if isOwner(); allow create: if isOwner() || (active() && request.resource.data.by == request.auth.uid); }
+    // 🔐 खरीद भाव की आगे वाली अलग जगह (फ़ैसला 5) — सिर्फ़ मालिक पढ़े/लिखे
+    match /itemCost/{id} { allow read, write: if isOwner(); }
 
     match /days/{date}/bills/{no} {
       allow read: if active();
-      allow create: if active() && request.resource.data.by == request.auth.uid;
-      // कर्मचारी सिर्फ़ ग्राहक का नंबर जोड़ सकते हैं; रद्द सिर्फ़ मालिक
-      // सेटल होने से पहले बनाने वाला खुद बदल/सेटल कर सकता है (हर बदलाव edits में दर्ज); सेटल के बाद ताला
-      allow update: if isOwner() || (active() && (noChange() || onlyKeys(['custPhone'])))
-        || (active() && resource.data.get('settled', true) == false && resource.data.by == request.auth.uid
-            && onlyKeys(['lines', 'sub', 'total', 'cost', 'rateChanged', 'edits', 'editCount', 'pay', 'payMode', 'settled', 'settleTs', 'mode', 'partyId', 'partyName', 'custPhone', 'udChk']))
-        // 11-12-2026 (फ़ैसला 2): अपने उधार बिल पर "पर्ची भेजी" का निशान साथी खुद लगा सके
-        || (active() && resource.data.by == request.auth.uid && onlyKeys(['udSent']));
+      // ⚖ साथी का बिल हमेशा बने (by = खुद); मालिक का फोन अटके बिल (days/_obx) साथी के नाम से चढ़ा सके
+      allow create: if isOwner() || (active() && request.resource.data.by == request.auth.uid);
+      // ⚖ 11-12 शाम: अपना बिल — भुगतान से पहले सब कुछ (पहचान/रद्द छोड़कर), भुगतान के बाद सामान/रकम पर ताला;
+      // दूसरे साथी का बिल — सिर्फ़ ग्राहक का नंबर, और भुगतान-बाकी बिल का भुगतान दर्ज करना (बिलिंग न रुके); रद्द सिर्फ़ मालिक
+      allow update: if isOwner()
+        || (active() && (noChange() || onlyKeys(['custPhone'])))
+        || (active() && resource.data.by == request.auth.uid && resource.data.get('settled', true) == false && !changed().hasAny(billLock()))
+        || (active() && resource.data.by == request.auth.uid && !changed().hasAny(billLock())
+            && !changed().hasAny(['lines', 'sub', 'total', 'disc', 'cost', 'pay', 'payMode', 'mode', 'settled']))
+        || (active() && resource.data.get('settled', true) == false
+            && onlyKeys(['pay', 'payMode', 'settled', 'settleTs', 'mode', 'partyId', 'partyName', 'udChk', 'upiPayer', 'uts']));
       allow delete: if false;
     }
     match /days/{date}/meta/{doc}    { allow read: if active(); allow create, update: if isOwner() || (active() && metaOk(doc)); allow delete: if isOwner(); }
@@ -97,7 +108,8 @@ service cloud.firestore {
     // मंडी खरीद: कर्मचारी नई डाल सकते हैं, बाद में सिर्फ़ फोटो जुड़ सकती है — बदलना/मिटाना मालिक का
     // 🛍️ बाज़ार खरीद: खरीदार अपनी एंट्री भेजे · मालिक सब देखे/भुगतान करे · दूसरा साथी (बिलर) गिनकर पक्का करे
     // ── भैरव ऐप से आए: गल्ला, ओपनिंग स्टॉक, घर बैठे ऑर्डर, हिसाब-लिंक, माल वापसी (04-11-2026)
-    match /days/{date}/galla/{id}    { allow read: if active(); allow create: if active() && request.resource.data.by == request.auth.uid && request.resource.data.total is number; allow update, delete: if isOwner(); }
+    // ⚖ गल्ला: चालू साथी का हर लेन-देन सेव (नाम/कारण खाली हो तो भी — ऐप inc में लिखता है); क्लियर/मिटाना सिर्फ़ मालिक
+    match /days/{date}/galla/{id}    { allow read: if active(); allow create: if isOwner() || (active() && request.resource.data.by == request.auth.uid && request.resource.data.total is number); allow update, delete: if isOwner(); }
     match /openings/{id}  { allow read, write: if isOwner(); }
     match /orders/{id} {
       allow read, update: if active();
@@ -111,7 +123,9 @@ service cloud.firestore {
       allow delete: if isOwner();
     }
     // 11-12-2026 (फ़ैसला 4): सार्वजनिक doc सिर्फ़ उसका पूरा नाम जानने वाला पढ़े (QR/लिंक) — पूरी सूची कोई नहीं देख सकता
-    match /pub/{id} { allow get: if true; allow list: if isOwner(); allow write: if active(); }
+    // 🔐 11-12 शाम: साथी का फोन pub में खरीद भाव/मुनाफ़ा नहीं लिख सकता (तम्बाकू ऐप की SON.list छाँटती है)
+    match /pub/{id} { allow get: if true; allow list: if isOwner();
+      allow write: if isOwner() || (active() && !request.resource.data.keys().hasAny(['cost', 'costs', 'buy', 'profit', 'margin'])); }
     // ⭐ ग्राहक की राय (ऑर्डर-पेज से, बिना लॉगिन): सिर्फ़ नई राय बन सकती है; पढ़ना साथी, बदलना/हटाना मालिक (12-11-2026)
     match /reviews/{id} {
       allow read: if active();
@@ -124,7 +138,8 @@ service cloud.firestore {
         && request.resource.data.ts is int;
       allow update, delete: if isOwner();
     }
-    match /returns/{id}   { allow read: if active(); allow create: if active() && request.resource.data.by == request.auth.uid; allow update, delete: if isOwner(); }
+    // ⚖ वापसी तुरंत पूरी (₹200+ नकद पर सिर्फ़ big:1 निशान); पुरानी ask:1 की मंज़ूरी सिर्फ़ मालिक
+    match /returns/{id}   { allow read: if active(); allow create: if isOwner() || (active() && request.resource.data.by == request.auth.uid); allow update, delete: if isOwner(); }
     match /mbuys/{id} {
       allow read: if isOwner() || (active() && (resource.data.by == request.auth.uid || resource.data.status == 'sent'));
       allow create: if active() && request.resource.data.by == request.auth.uid && request.resource.data.status == 'sent';
@@ -138,8 +153,9 @@ service cloud.firestore {
     // 🌐 इंटरनेट से खोजे बारकोड — एक बार खोजा, सबके फ़ोन में काम आए
     match /bcache/{code} { allow read, create: if active(); allow update, delete: if isOwner(); }
     match /aikeys/{key} { allow read: if active(); allow create: if active(); allow update, delete: if false; }
+    // 🔐 11-12 शाम: खरीद भाव — साथी सिर्फ़ अपनी डाली खरीद पढ़े (ऐप साथी के फोन पर by==uid से माँगता है)
     match /purchases/{id} {
-      allow read: if active();
+      allow read: if isOwner() || (active() && resource.data.by == request.auth.uid);
       allow create: if active() && request.resource.data.by == request.auth.uid;
       allow update: if isOwner() || (active() && (noChange() || onlyKeys(['photos', 'photoPending'])));
       allow delete: if false;

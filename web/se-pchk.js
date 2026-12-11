@@ -59,12 +59,16 @@ SPC.badCount=()=>{try{const k=S.items,c=SPC._bc;if(c&&c.k===k&&c.n===k.length&&D
 
 /* ---------- पहरा: भाव लगाने से पहले ---------- */
 let SURE="";
-SPC.guard=function(it,v){if(!it||!(v>0))return {ok:true};const mrp=n(it.mrp),cost=costOf(it),key=it.id+":"+v;
-  if(mrp>0&&v>mrp+0.009)return {ok:false,msg:"⛔ MRP "+RS(mrp)+" से ज़्यादा भाव नहीं लग सकता"};
-  if(cost>0&&v<cost-0.009){if(!own())return {ok:false,msg:"📉 इस भाव पर दुकान को घाटा है — यह भाव विक्रम जी से ही बदलवाएँ"};
-    if(SURE!==key){SURE=key;return {ok:false,msg:"📉 खरीद "+RS(cost)+" से कम ("+RS(v)+") — सच में यही भाव है तो दोबारा दबाएँ"}}}
-  else if(mrp>0&&!own()){const d=(mrp-v)/mrp*100;if(d>=SPC.max()&&SURE!==key){SURE=key;return {ok:false,msg:"⚠ MRP "+RS(mrp)+" से "+Math.round(d)+"% छूट — सही है तो दोबारा दबाएँ (विक्रम जी की रिपोर्ट में जाएगा)"}}}
-  SURE="";return {ok:true}};
+/* ⚖ 11-12 शाम (पत्थर का नियम "बिलिंग कभी न रुके", विक्रम जी): भाव बदलना कभी नहीं रुकता — पहरा अब हमेशा ok:true,
+   गड़बड़ हो तो warn (छोटा कारण, priceLog में "w" बनकर ऑडिटर कार्ड में लाल) + साथी को पीली पट्टी "विक्रम जी को रिपोर्ट जाएगी"।
+   मालिक के फोन पर भी पट्टी, पर उनके बदलाव रिपोर्ट में लाल नहीं (ऑडिटर कार्ड साथी-वार है)। */
+SPC.guard=function(it,v){if(!it||!(v>0))return {ok:true};const mrp=n(it.mrp),cost=costOf(it);let w="";
+  if(mrp>0&&v>mrp+0.009)w="MRP "+RS(mrp)+" से ज़्यादा";
+  else if(cost>0&&v<cost-0.009)w="खरीद से कम (घाटा)";
+  else if(mrp>0&&!own()){const d=(mrp-v)/mrp*100;if(d>=SPC.max())w="MRP से "+Math.round(d)+"% छूट"}
+  if(!w)return {ok:true};
+  try{const m="💲 "+RS(v)+": "+w+(own()?"":" — विक्रम जी को रिपोर्ट जाएगी");if(window.SB&&SB.warnBar)SB.warnBar(m);else if(typeof toast==="function")toast("⚠️ "+m)}catch(e){}
+  return {ok:true,warn:own()?"":w,msg:w}};
 
 /* ---------- शीट ---------- */
 SPC.chipHTML=()=>{const c=SPC.badCount();return `<button type="button" class="chip spc-chip${c?" bad":""}" data-spcopen>💲 भाव जाँच${c?` <b>${c}</b>`:""}</button>`};
@@ -219,12 +223,12 @@ SPC.saveEdit=async function(it,opt){opt=opt||{};const $i=id=>document.getElement
   const bad=m=>{try{beep(false)}catch(x){}toast(m);return false};
   if(!Object.keys(ch).length){if(opt.inline){SPC.openId="";SPC.redraw()}else if(typeof closeSheet==="function")closeSheet();return true}
   if(ch.rack&&window.SRK&&SRK.parse){const p=SRK.parse(ch.rack);if(!p||!p.known)return bad("📍 "+ch.rack+" — ऐसा खाना नहीं है (जैसे 11-3)")}
-  /* MRP बदले और बिक्री उससे ऊपर रह जाए → रोक (दोनों साथ ठीक करें तो चलेगा) */
-  if(mrp>0&&sale>mrp+0.009)return bad(ch.mrp&&!ch.sale?"⛔ बिक्री "+RS(sale)+" नए MRP "+RS(mrp)+" से ज़्यादा — पहले बिक्री भाव ठीक करें":"⛔ MRP "+RS(mrp)+" से ज़्यादा भाव नहीं लग सकता");
-  if(ch.sale){const g=SPC.guard({...it,mrp,cost:own()?cost:it.cost},sale);if(!g.ok)return bad(g.msg);
+  /* MRP बदले और बिक्री उससे ऊपर रह जाए → ⚖ 11-12 शाम: रोक नहीं, सिर्फ़ चेतावनी + रिपोर्ट */
+  let gw="";if(mrp>0&&sale>mrp+0.009&&!ch.sale){gw="बिक्री "+RS(sale)+" नए MRP "+RS(mrp)+" से ज़्यादा";try{if(window.SB&&SB.warnBar)SB.warnBar("💲 "+gw+(own()?"":" — विक्रम जी को रिपोर्ट जाएगी"))}catch(e){}if(own())gw=""}
+  if(ch.sale){const g=SPC.guard({...it,mrp,cost:own()?cost:it.cost},sale);gw=g.warn||gw;
     if(ov.sale>0&&(sale>ov.sale*3||sale<ov.sale/3)&&SURE2!==it.id+":"+sale){SURE2=it.id+":"+sale;return bad("⚠️ "+RS(ov.sale)+" → "+RS(sale)+" बहुत बड़ा बदलाव है — सही है तो दोबारा दबाएँ")}}
   SURE2="";const now=Date.now(),by=typeof biller==="function"?biller():"",uid=(S.uid||"");
-  const log=(f,o,v)=>({itemId:it.id,name:it.name,field:f,old:o,new:v,ts:now,by:uid,byName:by});const logs=Object.keys(ch).map(f=>log(f,ov[f],ch[f]));
+  const log=(f,o,v)=>({itemId:it.id,name:it.name,field:f,old:o,new:v,ts:now,by:uid,byName:by});const logs=Object.keys(ch).map(f=>log(f,ov[f],ch[f]));if(gw){const lg=logs.find(x=>x.field==="sale")||logs.find(x=>x.field==="mrp");if(lg)lg.w=gw}
   try{if(!S.demo&&S.db){const ref=S.db.collection("items").doc(it.id);
       if(ch.sale)await ref.update({sale:ch.sale,rateTs:now,rateBy:uid,rateByName:by,ratePrev:ov.sale});
       const fx={};["mrp","rack","cost"].forEach(f=>{if(f in ch)fx[f]=ch[f]});if(Object.keys(fx).length)await ref.update({...fx,fixTs:now,fixBy:uid,fixByName:by});

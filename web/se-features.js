@@ -27,12 +27,13 @@ SF.onDb=function(db){
 /* पिछले 20 दिन की खरीद — भाव की तुलना और संस्था का खरीद भाव */
 async function loadHist(){
   if(S.demo||!S.db)return;
-  try{const q=await S.db.collection("purchases").where("date",">=",dayAdd(today(),-20)).get();S.purchHist=q.docs.map(d=>({id:d.id,...d.data()}))}catch(e){}
+  /* 🔐 11-12 शाम (नए Firebase नियम): साथी सिर्फ़ अपनी खरीद पढ़ सकते हैं (खरीद भाव मालिक का) — इसलिए साथी के फोन पर by==uid से माँगो, तारीख फोन में छाँटो (नया index नहीं चाहिए) */
+  try{const f0=dayAdd(today(),-20),C=S.db.collection("purchases");const q=S.isOwner?await C.where("date",">=",f0).get():await C.where("by","==",S.uid||"-").get();S.purchHist=q.docs.map(d=>({id:d.id,...d.data()})).filter(p=>S.isOwner||String(p.date||"")>=f0)}catch(e){}
 }
 SF.onDate=function(d){
   if(S.demo||!S.db)return;
   if(unsubP)try{unsubP()}catch(e){}
-  unsubP=S.db.collection("purchases").where("date","==",d).onSnapshot(s=>{
+  unsubP=(S.isOwner?S.db.collection("purchases"):S.db.collection("purchases").where("by","==",S.uid||"-")).where("date","==",d).onSnapshot(s=>{/* 🔐 11-12: साथी = सिर्फ़ अपनी खरीद */
     S.purch=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>a.ts-b.ts);
     S.purch.forEach(p=>{const i=S.purchHist.findIndex(h=>h.id===p.id);if(i>-1)S.purchHist[i]=p;else S.purchHist.push(p)});
     if(S.tab==="kharid")SF.renderKharid();else if(S.tab==="day"&&!$("#p-day").contains(document.activeElement))renderDay();

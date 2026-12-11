@@ -149,7 +149,7 @@ async def main():
         await pg.evaluate("S.rateMode=true;renderBill()"); await pg.click('[data-item="k1010"]'); await pg.wait_for_timeout(200)
         assert await pg.is_visible("#rnIn"), "staff should be able to open rate sheet"
         await pg.fill("#rnIn", "9999"); await pg.click("[data-rnsave]"); await pg.wait_for_timeout(200)
-        _t = await pg.text_content("#toast")  # 06-12: MRP से ज़्यादा = सीधा रोक (💲 SPC.guard), वरना 3 गुना पर दोबारा दबाना
+        _t = await pg.text_content("#toast")  # ⚖ 11-12 शाम: MRP से ज़्यादा = सिर्फ़ चेतावनी (💲 SPC.guard); 3 गुना पर दोबारा दबाना
         assert ("बहुत बड़ा" in _t) or ("MRP" in _t and "ज़्यादा" in _t), ("extreme rate needs 2nd press", _t)
         await pg.evaluate("closeSheet();S.rateMode=false;renderBill()")
         # टैप से जोड़ो / गिनती लिखो / माइनस से हटाओ

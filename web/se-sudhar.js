@@ -45,8 +45,9 @@ SUD.logFix=function(e){e={ts:Date.now(),by:S.uid||"",byName:who(),...e};SUD.log.
 SUD.apply=async function(it,patch,lbl){if(!it)return false;const id=it.id,old={};Object.keys(patch).forEach(k=>old[k]=it[k]);
   /* E2 (06-12): भाव/MRP बदलने पर भी भाव-पहरा — MRP से ऊपर बंद, साथी खरीद से नीचे बंद, ज़्यादा छूट पर दोबारा दबाना */
   if(window.SPC&&SPC.guard&&("sale" in patch||"mrp" in patch)){const nm=+("mrp" in patch?patch.mrp:it.mrp)||0,ns=+("sale" in patch?patch.sale:it.sale)||0;
-    if(nm>0&&ns>nm+0.009){toast("⛔ बिक्री ₹"+ns+" MRP ₹"+nm+" से ज़्यादा — पहले भाव ठीक करें");return false}
-    if("sale" in patch){const g=SPC.guard({...it,mrp:nm},ns);if(!g.ok){toast(g.msg);return false}}}
+    /* ⚖ 11-12 शाम: रोक नहीं — चेतावनी + priceLog में w (ऑडिटर कार्ड में लाल) */
+    if(nm>0&&ns>nm+0.009&&!("sale" in patch)){var _gw=S.isOwner?"":"बिक्री ₹"+ns+" MRP ₹"+nm+" से ज़्यादा";try{if(window.SB&&SB.warnBar)SB.warnBar("💲 बिक्री ₹"+ns+" MRP ₹"+nm+" से ज़्यादा"+(S.isOwner?"":" — विक्रम जी को रिपोर्ट जाएगी"))}catch(e){}}
+    if("sale" in patch){const g=SPC.guard({...it,mrp:nm},ns);_gw=g.warn||"";if(!g.ok){toast(g.msg);return false}}}
   let how="ok";
   if(!S.demo&&S.db){const meta={fixTs:Date.now(),fixBy:S.uid||"",fixByName:who()};
     try{if(!S.isOwner&&Object.keys(patch).length===1&&"sale"in patch){await S.db.doc("items/"+id).update({sale:patch.sale,rateTs:Date.now(),rateBy:S.uid||"",rateByName:who(),ratePrev:num(old.sale)})}
@@ -55,7 +56,7 @@ SUD.apply=async function(it,patch,lbl){if(!it)return false;const id=it.id,old={}
     catch(err){if(S.isOwner){toast("सेव नहीं हुआ — इंटरनेट देखें");return false}
       /* साथी — नियम अभी नहीं चिपके: कतार में, मालिक का फोन लगाएगा */
       try{await S.db.doc(META("fixq")).set({log:AU({id,patch,ts:Date.now(),by:S.uid||"",byName:who()})},{merge:true});how="q"}catch(e2){toast("सेव नहीं हुआ — इंटरनेट देखें");return false}}
-    if("sale"in patch&&typeof logPrice==="function"&&num(old.sale)!==num(patch.sale))try{logPrice(id,"sale",num(old.sale),num(patch.sale))}catch(e){}
+    if("sale"in patch&&typeof logPrice==="function"&&num(old.sale)!==num(patch.sale))try{logPrice(id,"sale",num(old.sale),num(patch.sale),typeof _gw!=="undefined"?_gw:"")}catch(e){}
     if("cost"in patch&&typeof logPrice==="function"&&S.isOwner&&num(old.cost)!==num(patch.cost))try{logPrice(id,"cost",num(old.cost),num(patch.cost))}catch(e){}}
   Object.assign(it,patch);/* ऐप में उसी पल */
   Object.keys(patch).filter(k=>!/^photo(Bad|Ok|Src)$/.test(k)).forEach(k=>SUD.logFix({id,name:it.name,k:lbl||k,from:k==="photo"?"":old[k]??"",to:k==="photo"?"📸 नई फोटो":patch[k],q:how==="q"?1:0}));

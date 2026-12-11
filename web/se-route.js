@@ -883,10 +883,10 @@ SR.rateSheet=function(it){
   $("#sheet").oninput=()=>{const n=num(I.value),m=$("#rnM");if(m&&n>0)m.innerHTML=`खरीद ${rs(cost)} → बिक्री ${rs(n)} · मुनाफ़ा <b style="color:${n>cost?"var(--leaf)":"var(--chili)"}">${Math.round((n-cost)/cost*100)}%</b>`};
   let sure="";
   const save=async()=>{const n=r2(num(I.value));if(!(n>0)){toast("नया भाव लिखें");return}if(n===old){closeSheet();return}
-    if(window.SPC){const g=SPC.guard(it,n);if(!g.ok){beep(false);toast(g.msg);return}}
+    let gw="";if(window.SPC){const g=SPC.guard(it,n);gw=g.warn||"";if(!g.ok){beep(false);toast(g.msg);return}}/* ⚖ 11-12: पहरा अब सिर्फ़ चेतावनी (w → ऑडिटर) */
     if(old>0&&(n>old*3||n<old/3)&&sure!==String(n)){sure=String(n);beep(false);toast("⚠️ "+rs(old)+" → "+rs(n)+" बहुत बड़ा बदलाव है — सही है तो दोबारा दबाएँ");return}
     try{if(!S.demo){await S.db.collection("items").doc(it.id).update({sale:n,rateTs:Date.now(),rateBy:S.uid||"",rateByName:biller(),ratePrev:old});
-        await S.db.collection("priceLog").doc("r"+Date.now().toString(36)).set({itemId:it.id,name:it.name,field:"sale",old,new:n,ts:Date.now(),by:S.uid||"",byName:biller()})}
+        await S.db.collection("priceLog").doc("r"+Date.now().toString(36)).set({itemId:it.id,name:it.name,field:"sale",old,new:n,ts:Date.now(),by:S.uid||"",byName:biller(),...(gw?{w:gw}:{})})}
       it.sale=n;/* 23-11: चालू बिलों में पहले से जुड़ी वही चीज़ भी नए भाव पर (पहले पुराना भाव ही रहता) */try{const rp=L=>(L||[]).forEach(l=>{if(l.id===it.id&&!l.changed&&!l.free&&S.mode!=="inst"){l.rate=n;l.board=n;l.amt=r2(num(l.qty)*n)}});rp(S.cart);(S.bt||[]).forEach(b=>{if(b.cart!==S.cart&&b.mode!=="inst")rp(b.cart)});if(typeof syncTab==="function")syncTab()}catch(x){}closeSheet();refreshAfterCart();toast("✏️ "+it.name+": "+rs(old)+" → "+rs(n))}
     catch(e){toast("भाव नहीं बदला: "+(e.code||""))}};
   $("#sheet").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();save()}};
