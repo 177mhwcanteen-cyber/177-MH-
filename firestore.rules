@@ -20,6 +20,14 @@ service cloud.firestore {
     }
     function onlyKeys(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
     function noChange() { return request.resource.data.diff(resource.data).affectedKeys().size() == 0; }
+    // 11-12-2026 (विक्रम जी, फ़ैसला 3): days/*/meta में मंज़ूरी वाले खाने सिर्फ़ मालिक भरे —
+    // cartrm.ok (✕ हटाए सामान की मंज़ूरी), rkchk.ap (रैक जाँच → स्टॉक), fixq.done (सुधार-कतार लगी)
+    function metaOk(doc) {
+      let ch = resource == null ? request.resource.data.keys().toSet() : request.resource.data.diff(resource.data).affectedKeys();
+      return !(doc == 'cartrm' && ch.hasAny(['ok']))
+        && !(doc == 'rkchk' && ch.hasAny(['ap']))
+        && !(doc == 'fixq' && ch.hasAny(['done']));
+    }
 
     // लॉगिन से पहले सिर्फ़ यह पता चलता है कि नंबर का कौन-सा खाता चालू है (नाम/PIN नहीं)
     match /staffIndex/{phone} { allow read: if true; allow write: if isOwner(); }
@@ -54,10 +62,12 @@ service cloud.firestore {
       // सेटल होने से पहले बनाने वाला खुद बदल/सेटल कर सकता है (हर बदलाव edits में दर्ज); सेटल के बाद ताला
       allow update: if isOwner() || (active() && (noChange() || onlyKeys(['custPhone'])))
         || (active() && resource.data.get('settled', true) == false && resource.data.by == request.auth.uid
-            && onlyKeys(['lines', 'sub', 'total', 'cost', 'rateChanged', 'edits', 'editCount', 'pay', 'payMode', 'settled', 'settleTs', 'mode', 'partyId', 'partyName', 'custPhone']));
+            && onlyKeys(['lines', 'sub', 'total', 'cost', 'rateChanged', 'edits', 'editCount', 'pay', 'payMode', 'settled', 'settleTs', 'mode', 'partyId', 'partyName', 'custPhone', 'udChk']))
+        // 11-12-2026 (फ़ैसला 2): अपने उधार बिल पर "पर्ची भेजी" का निशान साथी खुद लगा सके
+        || (active() && resource.data.by == request.auth.uid && onlyKeys(['udSent']));
       allow delete: if false;
     }
-    match /days/{date}/meta/{doc}    { allow read, create, update: if active(); allow delete: if isOwner(); }
+    match /days/{date}/meta/{doc}    { allow read: if active(); allow create, update: if isOwner() || (active() && metaOk(doc)); allow delete: if isOwner(); }
     match /days/{date}/kharch/{id}   { allow read, create: if active(); allow update, delete: if isOwner(); }
 
     match /ledger/{id} {
@@ -100,7 +110,8 @@ service cloud.firestore {
         && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 200));
       allow delete: if isOwner();
     }
-    match /pub/{id} { allow read: if true; allow write: if active(); }
+    // 11-12-2026 (फ़ैसला 4): सार्वजनिक doc सिर्फ़ उसका पूरा नाम जानने वाला पढ़े (QR/लिंक) — पूरी सूची कोई नहीं देख सकता
+    match /pub/{id} { allow get: if true; allow list: if isOwner(); allow write: if active(); }
     // ⭐ ग्राहक की राय (ऑर्डर-पेज से, बिना लॉगिन): सिर्फ़ नई राय बन सकती है; पढ़ना साथी, बदलना/हटाना मालिक (12-11-2026)
     match /reviews/{id} {
       allow read: if active();
