@@ -135,7 +135,7 @@ async def main():
           S.isOwner=false;S.uid='u2';const h=SKH.cardHTML();const ok=await SKH.blindSave({100:5,50:10,20:20,10:20});
           const c=SKH.cntToday()[0];S.isOwner=true;S.uid='own';const ho=SKH.cardHTML();
           return {nums:/<b>(30|20|10|5|₹[0-9,]+)<\\/b>/.test(h),btn:h.includes('data-skh="cnt"'),ok,k:c&&c.kind,df:c&&c.df,exp:c&&c.exp,own:ho.includes('अंधी गिनती')&&ho.includes('100')}})()""")
-        assert not r["nums"] and r["btn"] and r["ok"] is True and r["k"] == "kcnt" and r["df"] == -100 and r["exp"] == 1600 and r["own"], r
+        assert not r["nums"] and r["btn"] and r["ok"] is True and r["k"] == "kcnt" and r["df"] == -100 and r["exp"] == 1700 and r["own"], r
 
         # 5) चरण 1: खरीद भाव स्क्रीन पर सिर्फ़ मालिक को (हिसाब का lastRate वैसा ही)
         r = await pg.evaluate("""(()=>{const it=(S.items||[]).find(i=>!i.virtual)||{id:'fz5'};S.purchHist=S.purchHist||[];
