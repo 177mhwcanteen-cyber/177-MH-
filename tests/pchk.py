@@ -93,7 +93,7 @@ async def main():
         print(c)
         assert c["pop"] and "MRP" in c["t1"] and "रिपोर्ट" in c["t1"] and c["m1"]==80, c   # ⚖ 11-12 शाम: रोक नहीं, चेतावनी
         assert c["pl"]==2 and c["f"]==["mrp","rack"] and c["it"]==[120,"11-3"] and c["db"][0]==120 and c["db"][1]=="11-3" and c["db"][2], c
-        assert c["my"]>=2 and c["myList"] and c["ownCost"] and set(c["chips"])>={"mrp","rack","sale"}, c
+        assert c["my"]>=2 and c["myList"] and c["ownCost"] and set(c["chips"])>={"mrp","sale"}, c   # कार्ड पर ऊपर के 3 (पहली MRP भी अब दर्ज); rack ऊपर c["f"] में
         # 🅴 E1 सीमा सेटिंग + E2 सुधार में भाव-पहरा
         e=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};S.tab='set';showTab();await W(300);o.card=!!document.getElementById('spcSet');
           document.querySelector('[data-spcmax="30"]').click();await W(300);o.max=SPC.max();o.db=(window.__MOCK__['settings']||{}).main&&window.__MOCK__['settings'].main.pcMax;

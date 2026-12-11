@@ -82,12 +82,12 @@ async def main():
         print("2 भाव 4 गुना कम: बिल", no, "✓")
 
         # 3) Firebase permission-denied → बिल कतार में, बिल-सूची में, saveErr; रोक-संदेश नहीं
-        await pg.evaluate("window._rt=S.db.runTransaction.bind(S.db);S.db.runTransaction=async()=>{throw {code:'permission-denied',message:'Missing or insufficient permissions.'}}")
+        await pg.evaluate("window._rt=S.db.runTransaction.bind(S.db);S.db.runTransaction=async()=>{throw {code:'permission-denied',message:'Missing or insufficient permissions.'}};0")
         no=await bill(pg)
         r=await pg.evaluate(f"(()=>{{const b=S.dayBills.find(x=>x.no==='{no}')||{{}};return {{ob:outbox().map(x=>x.bill.no),err:b.saveErr||'',t:document.getElementById('toast').textContent}}}})()")
         assert no in r["ob"] and r["err"]=="permission-denied" and "अनुमति नहीं" not in r["t"], r
         print("3 permission-denied: बिल", no, "कतार में ✓")
-        await pg.evaluate("S.db.runTransaction=window._rt");await pg.evaluate("flushOutbox()")
+        await pg.evaluate("S.db.runTransaction=window._rt;0");await pg.evaluate("flushOutbox()")
         await pg.wait_for_function(f"!!(window.__MOCK__['days/{D}/bills']||{{}})['{no}']",timeout=10000)
         print("  अनुमति लौटते ही बिल सर्वर पर ✓")
 
