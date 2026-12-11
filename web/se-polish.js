@@ -372,6 +372,7 @@ html body #grid .card .tile.hasimg{background:color-mix(in srgb,var(--ink) 4%,va
 /* एक पंक्ति की सब टाइलें एक जैसी ऊँची (फोटो 1:1 और बिना फोटो 2.3:1 से बीच में बड़ी खाली जगह बनती थी) */
 html:not(.spl-q) body #grid.grid:not(.rows):not(.mela) .card .tile{aspect-ratio:4/3!important}
 /* पैकेट की फोटो पूरी दिखे (कटे नहीं) + पीछे उसी फोटो की धुंधली भराई — खाने का सामान पूरा भरे (food) */
+html body #grid .card .tile{isolation:isolate}/* फोटो "सिर्फ N पीस"/📍 पट्टी के ऊपर न चढ़े */
 html body #grid .card .tile .phbg{position:absolute;inset:-12px;z-index:0;background-size:cover;background-position:center;filter:blur(10px) saturate(1.25);opacity:.5;pointer-events:none}
 html body #grid .card .tile.hasimg:not(.food) img{z-index:1;object-fit:contain!important;padding:3px!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.18))}
 html body #grid.rows .card .tile .phbg{display:none}
