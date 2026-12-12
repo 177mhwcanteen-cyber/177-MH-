@@ -50,7 +50,9 @@ SPH.score=async function(url){const im=await loadImg(url),N=128,c=document.creat
     const L=4*g[i]-g[i-1]-g[i+1]-g[i-N]-g[i+N];n++;m+=L;m2+=L*L}
   const sharp=n?Math.round(m2/n-(m/n)*(m/n)):0,fill=cont/((N-2)*(N-2));
   const why=fill<.03?"खाली":lum<55?"अंधेरी":sharp<SPH.LIMIT?"धुंधली":(im.width<120?"बहुत छोटी":"");return {sharp,fill:Math.round(fill*100),lum:Math.round(lum),why}};
-SPH.isBad=i=>SPH.has(i)&&!i.photoOk&&(!!i.photoBad||!!((qGet()[i.id]||{}).why));
+/* 🌫️ 12-12: ये खेप वाली फोटो (p/) आँख से देखकर धुंधली पाईं — 📷 "धुंधली" सूची में आएँगी; दुकान में नई खींचते ही (SE.photos) अपने-आप हट जाएँगी */
+SPH.BLUR=new Set(["b8906187421497","g-supreme-register-180-pages","b8906100290780","g-metro-gold-fork-100pc","b8904461900041","g-ecodine-disposable-katori","g-kapda-brush-pbi","g-rony-large-tooth-picks-dibbi","g-zodiac-comb-5in"]);
+SPH.isBad=i=>SPH.has(i)&&!i.photoOk&&(!!i.photoBad||!!((qGet()[i.id]||{}).why)||(SPH.BLUR.has(i.id)&&!(SE.photos||{})[i.id]&&!!i.ph));
 SPH.isShop=i=>SPH.has(i)&&i.photoSrc==="shop"&&!i.photoOk&&!["mithai","fast"].includes(i.cat);/* पैकेट वाला सामान, फोटो दुकान में खींची — असली पैकेट फोटो से बदलो */
 /* जिनकी असली फोटो चाहिए: ① फोटो नहीं ② खराब/धुंधली ③ दुकान में खींची (पैकेट) */
 SPH.need=()=>{const A=S.items.filter(pub),r=[];A.forEach(i=>{if(!SPH.has(i))r.push({i,w:0});else if(SPH.isBad(i))r.push({i,w:1});else if(SPH.isShop(i))r.push({i,w:2})});return r};

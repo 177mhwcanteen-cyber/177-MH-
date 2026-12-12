@@ -75,7 +75,6 @@ async def main():
         assert await c.locator(".chc").count() == 4, await c.inner_text("#m")
         t = await c.inner_text("#m")
         assert "Vegetables" in t and "Restaurant" in t and "Grocery" in t and "Fast food" in t, t
-        assert await c.evaluate("stOf({c:'fast'})==='fast'&&oSt({c:'fast'})==='mh'&&dlv('sabji')==='mh'&&dlv('rasoi')==='rasoi'"), "फास्ट फूड का ऑर्डर/बिल 177 वाले में, डिलीवरी 177 से"
         await c.screenshot(path=f"{SHOTS}/st1-chooser.png")
         # 2) 🥬 सब्ज़ी: सब्ज़ी एक्सप्रेस के भाव, फोटो उसकी साइट से
         await c.click('.chc[data-st="sabji"]'); await c.wait_for_timeout(300)

@@ -109,6 +109,10 @@ async def main():
         await pg.set_input_files("#sphFile", zp); await pg.wait_for_timeout(4000)
         assert not await pg.evaluate(f"SPH.isBad(item('{it[0]['id']}'))"), "नई फोटो से सूची पूरी"
         await pg.evaluate("closeSheet()")
+        # 🌫️ 12-12: आँख से देखी धुंधली खेप-फोटो (SPH.BLUR) "धुंधली" सूची में, दुकान की नई फोटो (SE.photos) लगते ही बाहर
+        bl = await pg.evaluate("""(()=>{const i=S.items.find(x=>!x.virtual&&x.id!==%r);const id0=i.id;i.id='b8906187421497';i.ph='abc';i.photo='';delete SE.photos[i.id];
+          const a=SPH.isBad(i);SE.photos[i.id]='data:image/jpeg;base64,AAAA';const b=SPH.isBad(i);delete SE.photos[i.id];i.id=id0;delete i.ph;return [a,b]})()""" % it[0]["id"])
+        assert bl == [True, False], bl
         # 📝 STEP 2 सुधार: सिर्फ़ नाम-जानकारी, भाव/स्टॉक नहीं
         before = await pg.evaluate(f"(i=>({{sale:i.sale,stock:i.stock}}))(item('{it[2]['id']}'))")
         await pg.click("[data-sphfix]"); await pg.wait_for_selector("#sphFixT")
