@@ -120,6 +120,14 @@ async def main():
         assert await pg.evaluate("SRG.turn()") == "3" and await pg.evaluate("SRG.wait()") == 120
         assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-30e3})") is False
         assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-125e3})") is True
+        # 🍛→🛒 12-12 दोपहर: 177 का ऑर्डर जिसकी नकल स्वरूप जी के रसोई ऐप में गई ("🍛RK") — मालिक पर 2 मिनट बाद, और तभी जब नकल अब भी new;
+        # नकल नहीं गई (रात) → सीढ़ी 1 मिनट आगे (मालिक 1 मिनट बाद)
+        RK = "{id:'k%d',status:'new',note:'🛵|📱|⏰ Now|₹90|🍛RKxyz789¦',ts:Date.now()-%d,name:'राम',phone:'9876543210',items:[{n:'maggi',q:1,s:14}]}"
+        assert await pg.evaluate("SON.parse(%s).rk" % (RK % (1, 70000))) == "xyz789"
+        assert await pg.evaluate("SRG.due(%s)" % (RK % (1, 70000))) is False and await pg.evaluate("SRG.due(%s)" % (RK % (1, 125000))) is True
+        assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-65e3})") is True, "नकल नहीं गई तो मालिक 1 मिनट बाद"
+        await pg.evaluate("SON.rkSt['k2']='x177'")
+        assert await pg.evaluate("SRG.due(%s)" % (RK % (2, 300000))) is False, "स्वरूप जी ने स्वीकार कर लिया तो 177 के फ़ोन चुप"
         RS = "{status:'new',src:'web2:rasoi',note:'🔁RSabc123|🛵|📱|⏰ Now|₹250|🏬rasoi¦',ts:Date.now()-%d,name:'मोहन',phone:'9876543210',items:[{n:'dal baati',q:2,s:120}]}"
         assert await pg.evaluate("SON.parse(%s).rs" % (RS % 70000)) == "abc123"
         assert await pg.evaluate("SRG.due(%s)" % (RS % 300000)) is False, "मालिक पर रसोई-नकल नहीं (रसोई ऐप खुद बजाता है)"
@@ -129,7 +137,8 @@ async def main():
         last = (await pg.evaluate("__rc.filter(c=>c[0]==='start').pop()"))[1]
         assert last["wait"] == 60 and last["rs"] is True, last
         assert await pg.evaluate("SRG.due(%s)" % (RS % 30000)) is False and await pg.evaluate("SRG.due(%s)" % (RS % 70000)) is True
-        assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-30e3})") is False and await pg.evaluate("SRG.due({status:'new',ts:Date.now()-65e3})") is True
+        assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-5e3})") is True, "नकल नहीं गई (रात) → कैंटीन फ़ोन तुरंत"
+        assert await pg.evaluate("SRG.due(%s)" % (RK % (3, 30000))) is False and await pg.evaluate("SRG.due(%s)" % (RK % (3, 65000))) is True, "नकल गई → कैंटीन 1 मिनट बाद"
         # रसोई-नकल का पॉप-अप: स्वीकार-बटन नहीं — 📞 स्वरूप जी / 📲 रसोई को भेजें / ✓ बता दिया
         await pg.evaluate("SRG.popup(%s)" % (RS % 70000)); await pg.wait_for_timeout(200)
         t = await pg.inner_text("#srgPop")

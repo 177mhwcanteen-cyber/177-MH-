@@ -17,13 +17,20 @@ SRG.tone=()=>{const t=LS.get("srg_tone");return SRG.TONES.some(x=>x[0]===t)?t:"t
 /* 📶 12-12 (विक्रम जी): घंटी की सीढ़ी, 1-1 मिनट — हर फ़ोन की अपनी बारी। ऑर्डर कितनी देर पहले आया (ts) यह देखकर ही बजे;
    किसी ने स्वीकार कर लिया (status "new" नहीं रहा) तो आगे किसी फ़ोन पर नहीं। 🍛 रसोई का ऑर्डर: पहले रसोई ऐप (स्वरूप जी),
    1 मिनट में न उठे तो बारी 2 वाले फ़ोन (177 कैंटीन फ़ोन, "स्वरूप जी न्यू") पर, फिर मालिक (रसोई ऐप में 2 मिनट बाद)। APK: OrderRingService (wait, rs) */
-SRG.TURNS=[["1","1️⃣ मैनेजर (स्वरूप जी) — तुरंत",0,"नया ऑर्डर आते ही"],["2","2️⃣ 177 कैंटीन फ़ोन — 1 मिनट बाद",60,"मैनेजर 1 मिनट में न उठाए तो · 🍛 रसोई का बचा ऑर्डर भी"],["3","3️⃣ मालिक — 2 मिनट बाद",120,"कैंटीन फ़ोन पर भी कोई न उठाए तो"]];
+/* 🍛→🛒 12-12 दोपहर (विक्रम जी): "स्वरूप जी सिर्फ़ रसोई ऐप चलाते हैं — पहले 1 मिनट उनके पास, फिर MS कैंटीन फ़ोन, फिर मैं"।
+   177 के ऑर्डर की एक नकल रसोई ऐप में भी जाती है (नोट में "🍛RK<नकल id>") — स्वरूप जी वहीं तुरंत सुनते/स्वीकार करते हैं।
+   177 के फ़ोन: बारी आने पर भी तभी बजें जब रसोई-नकल अब भी "new" हो (SON.rkSt)। नकल न बनी (रात 10:30 के बाद / नेट) → सीढ़ी 1 मिनट आगे (कैंटीन तुरंत, मालिक 1 मिनट)। */
+SRG.TURNS=[["1","1️⃣ 177 का कोई और फ़ोन — 1 मिनट बाद",60,"कैंटीन फ़ोन के साथ ही · स्वरूप जी (रसोई ऐप) पहले"],["2","2️⃣ 177 कैंटीन फ़ोन — 1 मिनट बाद",60,"स्वरूप जी रसोई ऐप में 1 मिनट में न उठाएँ तो · 🍛 रसोई का बचा ऑर्डर भी"],["3","3️⃣ मालिक — 2 मिनट बाद",120,"कैंटीन फ़ोन पर भी कोई न उठाए तो"]];
+SRG.FIRST="0️⃣ स्वरूप जी — रसोई ऐप में तुरंत (दोनों दुकानों के ऑर्डर)";
 SRG.isOwn=()=>{try{return typeof S!=="undefined"&&!!S.isOwner}catch(e){return false}};
 SRG.turn=()=>{const t=LS.get("srg_turn");if(SRG.TURNS.some(x=>x[0]===t))return t;if(SRG.isOwn())return "3";return /न्यू|new/i.test(who())?"2":"1"};
 SRG.wait=()=>(SRG.TURNS.find(x=>x[0]===SRG.turn())||[])[2]||0;
 SRG.rsOn=()=>SRG.turn()==="2";
 SRG.isRS=o=>!!(window.SON&&SON.isRS&&SON.isRS(o));
-SRG.due=o=>{if(!o||o.status!=="new")return false;const age=Date.now()-(+o.ts||0);if(SRG.isRS(o))return SRG.rsOn()&&age>=60000&&age<3*3600000;return age>=SRG.wait()*1000};
+SRG.isRK=o=>!!(window.SON&&SON.parse&&SON.parse(o).rk);
+SRG.rkNew=o=>{const t=window.SON&&SON.rkSt&&SON.rkSt[o.id];return !t||t==="new"};
+SRG.due=o=>{if(!o||o.status!=="new")return false;const age=Date.now()-(+o.ts||0),w=SRG.wait();if(SRG.isRS(o))return SRG.rsOn()&&age>=60000&&age<3*3600000;
+  if(SRG.isRK(o))return age>=w*1000&&SRG.rkNew(o);return age>=Math.max(0,w-60)*1000};
 SRG.rsOpts=()=>{const rc=((window.SE_CONFIG||{}).stores||{}).rasoi||{};return {wait:SRG.wait(),rs:SRG.rsOn(),rsPid:String(rc.pid||""),rsKey:String(rc.key||"")}};
 SRG.key=()=>JSON.stringify(SRG.gOpts())+"|"+who()+"|"+SRG.turn();
 let au=null;SRG.play=function(t,loop){SRG.hush();if(!t||t==="sys")return;try{au=new Audio("sounds/"+t+".wav");au.loop=!!loop;au.play().catch(()=>{})}catch(e){}};
@@ -94,8 +101,8 @@ SRG.html=function(r){if(!SRG.native())return `<p class="note">यह घंट�
   ${on&&g.length?`<p class="note" style="margin:8px 0 4px"><b>पक्की घंटी के लिए ये ${g.length} इजाज़त दें</b> (एक-एक दबाकर "Allow / अनुमति दें"):</p>${g.map(([k,t,d])=>`<button type="button" class="srg-g" data-srgfix="${k}"><b>${t}</b><span>${d}</span><i>›</i></button>`).join("")}`:on?`<p class="note" style="margin:8px 0">✅ सारी इजाज़तें मिल गईं।</p>`:""}
   <div class="row2" style="margin:8px 0 0"><button type="button" class="big" data-srgtest ${on?"":"disabled"}>🔔 जाँच-घंटी बजाओ</button>${on&&SRG.mustRun()?`<span class="note" style="align-self:center">🔒 साथी के फोन पर घंटी हमेशा चालू (गल्ला-घंटी भी इसी से)</span>`:`<button type="button" class="big ghost" data-srgtoggle>${on?"⛔ इस फोन पर बंद करें":"✅ चालू करें"}</button>`}</div>
   <div class="srg-tn"><b>📶 इस फ़ोन की बारी</b> <span class="note">(एक के बाद एक, 1-1 मिनट)</span>
-    <div class="srg-tl">${SRG.TURNS.map(([k,t,w,d])=>`<button type="button" class="srg-to srg-tu${SRG.turn()===k?" on":""}" data-srgturn="${k}" aria-pressed="${SRG.turn()===k}"><span>${t}<small>${d}</small></span><i>${SRG.turn()===k?"✓":""}</i></button>`).join("")}</div>
-    ${(SRG.st||{}).ladder?"":`<p class="note" style="margin:4px 2px 0">⚠ ऐप बंद होने पर बारी के लिए <b>नई APK</b> चाहिए — पुरानी APK में हर फ़ोन तुरंत बजेगा।</p>`}</div>
+    <p class="note" style="margin:6px 2px 0">${SRG.FIRST}</p><div class="srg-tl">${SRG.TURNS.map(([k,t,w,d])=>`<button type="button" class="srg-to srg-tu${SRG.turn()===k?" on":""}" data-srgturn="${k}" aria-pressed="${SRG.turn()===k}"><span>${t}<small>${d}</small></span><i>${SRG.turn()===k?"✓":""}</i></button>`).join("")}</div>
+    ${(SRG.st||{}).ladder&&!(SRG.st||{}).rk?`<p class="note" style="margin:4px 2px 0">⚠ स्वरूप जी ने रसोई ऐप में ले लिया हो तब भी यह फ़ोन बजे, ऐसा न हो — इसके लिए <b>नई APK</b> डालें।</p>`:""}${(SRG.st||{}).ladder?"":`<p class="note" style="margin:4px 2px 0">⚠ ऐप बंद होने पर बारी के लिए <b>नई APK</b> चाहिए — पुरानी APK में हर फ़ोन तुरंत बजेगा।</p>`}</div>
   <div class="srg-tn"><b>🎵 घंटी की आवाज़</b> <span class="note">(दबाकर सुनें, ✓ से चुनें)</span>
     <div class="srg-tl">${SRG.TONES.map(([k,t])=>`<div class="srg-to${SRG.tone()===k?" on":""}"><button type="button" class="srg-pl" data-srgplay="${k}" aria-label="${t} सुनें">▶</button><span>${t}</span><button type="button" class="srg-pk" data-srgtone="${k}" aria-pressed="${SRG.tone()===k}">${SRG.tone()===k?"✓ चुनी":"चुनें"}</button></div>`).join("")}</div></div>
   <label class="srg-ck"><input type="checkbox" data-srgloud ${LS.get("srg_soft")==="1"?"":"checked"}> घंटी के समय फोन की अलार्म-आवाज़ तेज़ कर दो (बाद में पहले जैसी)</label>
