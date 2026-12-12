@@ -121,16 +121,15 @@ async def main():
         await c.fill("#qt", "12/B")
         await c.fill("#un", "177 MH")
         await c.click("#place"); await c.wait_for_timeout(1500)
-        assert len(posted) == 4, posted  # 177 + सब्ज़ी + रसोई + रसोई की नकल (177 में, घंटी के लिए) — 12-12 शाम: 177 की नकल रसोई ऐप में अब नहीं
-        t = await c.inner_text("#ov"); assert "Pay now" in t and "min. 30 min" in t and await c.locator("#ov a.upi[href^='upi://pay?pa=']").count() == 2, "ऑर्डर के बाद: अभी भुगतान (UPI) + दुकान-वार समय"
+        assert len(posted) == 3, posted  # 177 (किराना + सब्ज़ी एक ही ऑर्डर, 12-12 रात) + रसोई + रसोई की नकल (177 में, घंटी के लिए)
+        t = await c.inner_text("#ov"); assert "Pay now" in t and "min. 30 min" in t and await c.locator("#ov a.upi[href^='upi://pay?pa=']").count() == 1, "ऑर्डर के बाद: एक ही UPI (177) — एक ऑर्डर एक बिल"
         hs = await c.evaluate("[...document.querySelectorAll('#ov a.upi')].map(a=>decodeURIComponent(a.href))")
-        assert any("pa=9460409552@okbizaxis" in h and "VIKRAM CHARAN" in h for h in hs) and any("pa=6367183480@okbizaxis" in h for h in hs), hs  # 27-11: सब्ज़ी का पैसा सब्ज़ी के UPI पर
-        assert len(sxm) == 1, sxm; f = sxm[0]; assert set(f) <= {"name", "phone", "addr", "note", "items", "ts", "status", "src"} and f["status"]["stringValue"] == "new", f
-        si = f["items"]["arrayValue"]["values"]; assert si[0]["mapValue"]["fields"]["id"]["stringValue"] == "tamatar" and "UPI" in f["note"]["stringValue"] and "🆔O" in f["note"]["stringValue"], si  # सब्ज़ी ऐप के 📥 ऑर्डर में (🆔 = ट्रैकिंग)
+        assert any("pa=6367183480@okbizaxis" in h for h in hs) and not any("9460409552" in h for h in hs), hs  # 12-12 रात: सब्ज़ी 177 के बिल में → 177 का UPI
+        assert len(sxm) == 0, sxm  # 12-12 रात: सब्ज़ी ऐप में अलग नकल नहीं (दोहरा बिल न बने)
         assert (await c.evaluate("_orderT({id:'SXT',shop:'sabji'})"))["st"] == "out", "सब्ज़ी ऐप की ट्रैकिंग (pub/ot_) ग्राहक को दिखे"
         assert await c.locator("#ov a.wa[href*='wa.me/91']").count() == 1, "पेमेंट का स्क्रीनशॉट WhatsApp पर"
         me_ = await c.evaluate("JSON.parse(localStorage.getItem('mh_me'))"); assert me_.get("qt") == "12/B" and me_.get("un") == "177 MH" and "ll" not in me_, me_
-        await c.wait_for_timeout(600); assert await c.locator("[id^=pqr] img, [id^=pqr] canvas").count() >= 2, "भुगतान का QR"; await c.screenshot(path=f"{SHOTS}/st5b-pay.png", full_page=True)
+        await c.wait_for_timeout(600); assert await c.locator("[id^=pqr] img, [id^=pqr] canvas").count() >= 1, "भुगतान का QR"; await c.screenshot(path=f"{SHOTS}/st5b-pay.png", full_page=True)
         await c.click("#ov .x"); await c.wait_for_timeout(200); await c.locator("#m [data-p]").first.click(); await c.click("#cbar"); await c.wait_for_timeout(300); assert await c.locator("#ov .adr").count() == 1 and "Quarter 12/B" in await c.inner_text("#ov .adr") and await c.locator("#qt").count() == 0, "सेव पता दिखा, दोबारा नहीं पूछा"
         await c.screenshot(path=f"{SHOTS}/st5c-saved-addr.png"); await c.click("[data-aded]"); assert await c.input_value("#un") == "177 MH", "बदलें → खाने भरे हुए"; await c.click("#ov .x")
         rsp = [x for x in posted if "src" not in x]; posted177 = [x for x in posted if "src" in x]
@@ -140,12 +139,12 @@ async def main():
         assert any("/projects/mh177-canteen/" in u and "documentId=" in u for u in posted_urls), "177 का ऑर्डर पहले से चुनी id से"
         src = sorted(x["src"]["stringValue"] for x in posted177)
         # 🍛 रसोई का असली ऑर्डर सीधा मारवाड़ रसोई के ऐप में; 177 में सिर्फ़ उसकी नकल ("🔁RS<रसोई id>") — 1 मिनट न उठे तो 177 कैंटीन फ़ोन की घंटी (12-12)
-        assert src == ["web2", "web2:rasoi", "web2:sabji"], src
+        assert src == ["web2", "web2:rasoi"], src  # 🧺 12-12 रात: किराना + फास्ट फूड + सब्ज़ी = एक ही 177 ऑर्डर
         rm = [x for x in posted177 if x["src"]["stringValue"] == "web2:rasoi"][0]["note"]["stringValue"]
         assert rm.startswith("🔁RSO") and "🏬rasoi" in rm, rm
         for x in posted177:
             assert set(x) <= {"name", "phone", "addr", "note", "items", "ts", "status", "src"}, "Firestore नियम वाले खाने ही"
-            n = x["note"]["stringValue"]; assert "🧺" in n and "/3" in n, n
+            n = x["note"]["stringValue"]; assert "🧺" in n and "/2" in n, n
         assert len(rsp) == 1, rsp; rs = rsp[0]
         assert set(rs) <= {"kind", "call", "type", "table", "items", "total", "note", "by", "name", "phone", "addr", "ts", "status", "log"}, "रसोई के नियम वाले खाने ही: " + str(set(rs))
         assert rs["kind"]["stringValue"] == "order" and rs["by"]["stringValue"] == "customer" and rs["status"]["stringValue"] == "new" and rs["type"]["stringValue"] == "delivery", rs
@@ -153,8 +152,11 @@ async def main():
         ri = rs["items"]["arrayValue"]["values"]; assert len(ri) == 2 and all(set(v["mapValue"]["fields"]) == {"id", "n", "q", "s", "veg"} for v in ri), ri
         assert any("/projects/marwar-rasoi-24d56/" in u for u in posted_urls), posted_urls
         mh = [x for x in posted177 if x["src"]["stringValue"] == "web2"][0]
-        assert "₹30" in mh["note"]["stringValue"] and "₹50" not in mh["note"]["stringValue"], mh["note"]  # 12-12 शाम: फ़्री डिलीवरी (cfg fee 20 होने पर भी)
-        assert len(json.loads(await c.evaluate("localStorage.getItem('mh_orders')"))) == 3
+        mi = [v["mapValue"]["fields"] for v in mh["items"]["arrayValue"]["values"]]
+        assert {"a1", "sx-tamatar"} <= {f["id"]["stringValue"] for f in mi}, mi  # सब्ज़ी भी 177 के ऑर्डर में
+        import re as _re; want = round(sum(f["q"]["doubleValue"] * f["s"]["doubleValue"] for f in mi), 2); got = float(_re.search(r"₹([\d.]+)", mh["note"]["stringValue"]).group(1))
+        assert abs(got - want) < 0.01 and "🏬" not in mh["note"]["stringValue"].split("¦")[0], (want, mh["note"])  # फ़्री डिलीवरी (cfg fee 20 होने पर भी)
+        assert len(json.loads(await c.evaluate("localStorage.getItem('mh_orders')"))) == 2
         # 5a) बिना पासवर्ड: सिर्फ़ रेटिंग + पसंद (कोई पुराना ऑर्डर/पता नहीं) + WhatsApp से पासवर्ड माँगना
         await c.reload(); await c.wait_for_timeout(1500); await c.click("#myo"); await c.wait_for_selector("#mrreq")
         t = await c.inner_text("#ov"); assert "Respected Sir ji" in t and "4.9" in t and "Shahi Paneer" in t and "past orders" in t and "10 Nov" not in t and "Unit 60" not in t, t[:400]
@@ -191,8 +193,8 @@ async def main():
         await a.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={stores:{sabji:{pid:'sabji-express-9a8f0',key:'s',base:'https://x/'}}};", content_type="application/javascript"))
         await a.goto("http://127.0.0.1:8793/index.html"); await a.wait_for_timeout(1500)
         await a.evaluate("S.isOwner=true;S.demo=false;S.settings={...S.settings,online:{stores:{sabji:{ph:'9829011111'}}}};0")
-        sx = [x for x in posted177 if x["src"]["stringValue"] == "web2:sabji"][0]
-        o = {"id": "s1", "name": "Ramesh", "phone": "9876543210", "addr": "12/B", "src": "web2:sabji", "status": "new", "ts": 1, "note": sx["note"]["stringValue"],
+        # पुराने ढंग का अलग सब्ज़ी ऑर्डर (pub/rates.cfg.sxSplit=true या पहले के ऑर्डर) — ऐप में वैसे ही सब्ज़ी एक्सप्रेस को
+        o = {"id": "s1", "name": "Ramesh", "phone": "9876543210", "addr": "12/B", "src": "web2:sabji", "status": "new", "ts": 1, "note": "🛵|📱|⏰ Now|₹8|🏬sabji|🧺GTEST1/3¦",
              "items": [{"id": "sx-tamatar", "n": "TOMATO", "q": 0.25, "u": "kg", "s": 30}]}
         await a.evaluate("o=>{SX.orders=[o];SON.sheet()}", o); await a.wait_for_timeout(200)
         t = await a.inner_text("#sheet")

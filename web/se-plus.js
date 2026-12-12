@@ -179,18 +179,29 @@ SX.ordersSheet=function(){const L=SX.orders;$("#sheet").innerHTML=`<div class="s
     <div class="row2" style="margin-top:6px"><button class="big" data-sxobill="${esc(o.id)}">🧾 बिल बनाएँ</button><a class="big ghost" target="_blank" rel="noopener" href="${waLink(`🙏 नमस्ते ${o.name||""} जी, आपका ऑर्डर मिल गया — 177 वेट कैंटीन से आपका सामान जल्द पहुँचेगी 🚐🥬`,o.phone||"")}">✓ WhatsApp पुष्टि</a></div>
     <div class="row2" style="margin-top:6px"><button class="big ghost" data-sxodone="${esc(o.id)}">✓ पूरा हो गया</button><button class="big ghost" data-sxono="${esc(o.id)}" style="color:var(--chili)">✕ रद्द</button></div></div>`).join(""):'<div class="empty">अभी कोई ऑर्डर नहीं</div>'}
   <button class="big ghost" data-sxolink style="margin-top:6px">🔗 ऑर्डर-लिंक ग्राहकों को भेजें</button></div></div>`};
-SX.orderBill=async function(id){const o=SX.orders.find(x=>x.id===id);if(!o)return;closeSheet();S.tab="bill";showTab();
+SX.orderBill=async function(id){const o=(SX.orders||[]).find(x=>x.id===id)||(window.SOR&&SOR.get?SOR.get(id):null);if(!o)return;
+  /* 🥬 12-12 रात: एक ऑर्डर = एक बिल — सब्ज़ी (sx-) भी इसी ऑर्डर में; भाव अभी न आए हों तो पहले ले आओ */
+  if((o.items||[]).some(x=>/^sx-/.test(String(x.id||"")))&&window.SSX&&SSX.load)try{if(!SSX.list.length)await SSX.load(true);SSX.merge()}catch(e){}closeSheet();S.tab="bill";showTab();
   /* 23-11: चालू बिल में किसी और ग्राहक का सामान हो तो ऑर्डर नए बिल-टैब में (पहले उसी बिल में मिल जाता था) */
   if((S.cart||[]).length&&typeof newTab==="function")try{newTab()}catch(e){}
   if(S.rateMode)S.rateMode=false;if(S.lblMode)S.lblMode=false;
   if(String(o.phone||"").length===10){S.mode="walk";S.cust={phone:o.phone,name:o.name||""};try{if(typeof syncTab==="function")syncTab()}catch(e){}}
-  const xw=[];(o.items||[]).forEach(x=>{const it=item(x.id);if(it&&num(x.q)>0)try{quickAdd(it,num(x.q));if(typeof expInfo==="function"&&expInfo(it)?.d<0)xw.push(SE.capNm(it.short||it.name))}catch(e){}});
+  const xw=[],miss=[];/* 12-12 रात: id न मिले (जैसे 177 में उसी नाम का अपना सामान हो तो sx- नहीं बनता) तो नाम से ढूँढो; फिर भी न मिले तो बिलर को नाम बताओ */
+  const byNm=n=>{const u=String(n||"").toUpperCase().replace(/\s+/g," ").trim();if(!u)return null;const w=u.split(" ")[0];const A=(S.items||[]).filter(i=>i.active!==false);
+    return A.find(i=>String(i.name||"").toUpperCase()===u||String(i.short||"").toUpperCase()===u)||(w.length>=4?A.find(i=>i.cat==="sabzi"&&String(i.name||"").toUpperCase().split(" ")[0]===w):null)||null};
+  (o.items||[]).forEach(x=>{if(!(num(x.q)>0))return;const it=item(x.id)||byNm(x.n);if(!it){miss.push(SE.capNm(x.n||x.id));return}try{quickAdd(it,num(x.q));if(typeof expInfo==="function"&&expInfo(it)?.d<0)xw.push(SE.capNm(it.short||it.name))}catch(e){}});
+  if(miss.length)setTimeout(()=>toast("⚠ ये सामान ऐप में नहीं मिले, हाथ से जोड़ें: "+miss.slice(0,4).join(", "),6000),1200);
   try{if(!S.demo)await S.db.collection("orders").doc(id).update({status:"billing",byName:biller()||"",bts:Date.now()})}catch(e){}
   const cp=window.SON&&SON.parse?SON.parse(o):{};/* 🎟️ ऑनलाइन कूपन की छूट बिल में अपने-आप (बिलर बदल सकता है) */
   S.sxOrder={id,phone:o.phone,ts:Date.now(),cpn:cp.cpn||"",cpnOff:num(cp.cpnOff)};try{refreshAfterCart()}catch(e){}toast((cp.cpn?"📥 ऑर्डर बिल में — 🎟️ कूपन "+cp.cpn+" की ₹"+num(cp.cpnOff)+" छूट लग जाएगी":"📥 ऑर्डर का सामान बिल में — तौलकर मात्रा ठीक करें, फिर सेव करें")+(xw.length?" · ⚠ "+xw.slice(0,3).join(", ")+" — एक बार एक्सपायरी डेट चेक कर लें":""),xw.length?5000:0)};/* 24-11: एक्सपायरी से कोई सामान नहीं रुकता — पैक करते समय बस संदेश */
 SX.orderSet=async function(id,status,extra){try{if(!S.demo)await S.db.collection("orders").doc(id).update({status,dts:Date.now(),byName:biller()||"",...(extra||{})})}catch(e){toast("नहीं हुआ: "+(e.code||""))}};
 /* बिल सेव हुआ तो उसी ग्राहक का ऑर्डर अपने-आप पूरा */
-SX.checkOrderDone=function(){const o=S.sxOrder;if(!o)return;const b=(S.dayBills||[]).find(x=>!x.cancelled&&x.ts>o.ts&&(!o.phone||x.custPhone===o.phone));if(b){S.sxOrder=null;SX.orderSet(o.id,"done",{billNo:b.no});toast("✓ ऑर्डर पूरा — बिल "+b.no)}};
+/* 12-12 रात (विक्रम जी): "ऑर्डर तब तक दिखे जब तक बिल बनकर, डिलीवर होकर ✅ सेटल न दब जाए" — बिल बनते ही ऑर्डर पर बिल नंबर + "पैक" (पहले सीधा "पहुँचा" हो जाता था);
+   पहुँचाकर दाएँ पट्टी (se-orail.js) में ✅ सेटल। पहले से रास्ते में/पहुँचा हो तो वही रहे, बस बिल नंबर जुड़े। */
+SX.checkOrderDone=function(){const o=S.sxOrder;if(!o)return;const b=(S.dayBills||[]).find(x=>!x.cancelled&&x.ts>o.ts&&(!o.phone||x.custPhone===o.phone));if(b){S.sxOrder=null;
+  const cur=((SX.orders||[]).find(x=>x.id===o.id)||(window.SOR&&SOR.get?SOR.get(o.id):null)||{}).status||"";const st=cur==="out"||cur==="done"?cur:"pack";
+  [SX.orders||[],(window.SOR&&SOR.own)||[]].forEach(A=>A.forEach(x=>{if(x.id===o.id){x.billNo=b.no;x.status=st}}));
+  SX.orderSet(o.id,st,{billNo:b.no});toast("🧾 बिल "+b.no+" ऑर्डर पर जुड़ा — पहुँचाकर दाएँ पट्टी में ✅ सेटल दबाएँ",4000);try{if(window.SOR)SOR.render()}catch(e){}}};
 SX.pubRates=async function(force){if(S.demo||!S.db||!S.isOwner)return;const k="sx_pubr";const last=LS.get(k)||0;
   const L=S.items.filter(i=>i.active!==false&&!i.virtual&&!i.pending&&num(i.sale)>0&&i.id!=="xyz"&&!i.track).map(i=>{const ps=SE.photoSrc(i);return {id:i.id,n:i.name,e:window.SN&&SN.en?SN.en(i):"",u:i.unit,s:num(i.sale),c:i.cat||"",p:ps&&!/^data:/.test(ps)?ps:"",h:num(i.hue)}});
   const h=JSON.stringify(L.map(i=>[i.id,i.s,i.p]));if(!force&&Date.now()-last<6*3600e3&&LS.get("sx_pubh")===h)return;

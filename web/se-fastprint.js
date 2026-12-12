@@ -104,6 +104,8 @@ SFP.parts=u=>[u,...(u.more||[])];
 SFP.TOK_WAIT=[1200,1500,2500];   /* टोकन भेजने से पहले रुकना (ms) — हर नाकाम कोशिश के बाद अगला */
 const b64=u8=>{let s="";for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
 SFP.b64=b64;
+/* 12-12 रात: 🛵 ऑनलाइन ऑर्डर की पर्ची (se-orail.js) इन्हीं औज़ारों से बनती है */
+SFP.U={Buf,asc,pad,wrapTxt,qrRaster,qrNative,mny};
 
 /* ---------- छपाई में जोड़ना: 2 इंच की पर्ची (संस्था नहीं), ESC/POS प्रिंटर, सीधी छपाई ---------- */
 SFP.use=(b,o)=>!!(SFP.on()&&o&&o.slim&&b&&b.mode!=="inst"&&window.SE&&SE.canDirect&&SE.canDirect("bill")&&SE.printer&&SE.printer.addr&&SE.printer.type!=="tspl");
