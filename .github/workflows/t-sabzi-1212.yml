@@ -3,6 +3,8 @@ name: t-sabzi-1212
 on:
   push:
     branches: [claude/sabzi-board-12-12]
+permissions:
+  contents: write
 concurrency:
   group: t-sabzi-1212
   cancel-in-progress: true
@@ -45,9 +47,11 @@ jobs:
               if h>2600: im=im.crop((0,0,w,2600))
               im.save(p[:-4]+".jpg",quality=60,optimize=True);os.remove(p)
           PY
-      - uses: actions/upload-artifact@v4
+      - name: नतीजा अलग शाखा पर (हर दौर नई शाखा, force नहीं)
         if: always()
-        with:
-          name: out
-          path: out
-          retention-days: 3
+        run: |
+          git config user.name "t-bot"; git config user.email "t-bot@users.noreply.github.com"
+          cp -r out /tmp/out; B=t-sabzi-out-${{ github.run_id }}
+          git checkout --orphan $B && git rm -rq --cached . && git clean -fdxq -e node_modules
+          rm -rf node_modules www dist; cp -r /tmp/out/. .
+          git add -A && git commit -qm "जाँच का नतीजा [skip ci]" && git push origin $B
