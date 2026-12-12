@@ -57,6 +57,22 @@ SKT.html=function(){const [a,b]=SKT.rng(),f=SKT.f,multi=true;
 SKT.render=function(){const el=document.getElementById("p-udhar");if(!el)return;el.innerHTML=`<h2 class="sec">उधार खाता</h2>`+SKT.segHTML()+SKT.html()};
 SKT.waText=function(){const [a,b]=SKT.rng(),L=SKT.rows();const nm={ud:"उधार",inst:"संस्था",jama:"जमा"};
   return `*177 वेट कैंटीन — ${fdate(a)}${a!==b?" से "+fdate(b):""}*${SKT.f.q?"\n🔍 "+SKT.f.q:""}\n`+L.slice(0,60).map(r=>`${fdate(r.date).slice(0,5)} ${ftime(r.ts)} · ${r.party} · ${nm[r.t]} ₹${r.amt}${r.no?" · बिल "+r.no:""}`).join("\n")+(L.length>60?`\n…और ${L.length-60}`:"")};
+/* 🔒 12-12 (विक्रम जी: "उधार मज़बूत हो, ऐप डिलीट हो जाए तो दिक्कत न हो"): उधार-खाते के ऊपर भरोसा-पट्टी +
+   पूरी उधार-बही CSV (मालिक) + हर खाते का पूरा हिसाब WhatsApp पर। उधार/जमा Firebase बादल में — फोन नहीं, खाता असली जगह। */
+SKT.book=function(){const P={};(S.parties||[]).forEach(p=>P[p.id]=p);const L=(S.ledger||[]).slice().sort((a,b)=>String(a.partyId).localeCompare(String(b.partyId))||(a.ts||0)-(b.ts||0));
+  const out=[];let cur=null,run=0;L.forEach(l=>{if(l.partyId!==cur){cur=l.partyId;run=0}const a=num(l.amt);run=Math.round((run+(l.type==="udhar"?a:-a))*100)/100;
+    const p=P[l.partyId]||{},d=l.ts?new Date(l.ts):null;out.push({pid:l.partyId,nm:p.name||l.partyName||"",ph:p.phone||"",qtr:p.qtr||"",date:l.date||(d?today(d):""),tm:d?d.toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"}):"",type:l.type==="udhar"?"उधार":"जमा",amt:a,bill:l.billNo||"",by:l.byName||"",note:l.note||"",bal:run})});return out};
+SKT.csv=function(){const q=v=>{const x=String(v==null?"":v);return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
+  const R=SKT.book(),H=["खाता","मोबाइल","यूनिट","तारीख","समय","उधार/जमा","रकम","बिल नं","किसने","नोट","इसके बाद बाकी"];
+  return "﻿"+[H].concat(R.map(r=>[r.nm,r.ph,r.qtr,r.date,r.tm,r.type,r.amt,r.bill,r.by,r.note,r.bal])).map(x=>x.map(q).join(",")).join("\n")};
+SKT.stmtText=function(pid){const p=(S.parties||[]).find(x=>x.id===pid)||{},R=SKT.book().filter(r=>r.pid===pid),last=R.slice(-15),b=R.length?R[R.length-1].bal:0;
+  return `🧾 ${p.name||""} जी — उधार का पूरा हिसाब\n${R.length>15?"(आख़िरी 15 लेन-देन)\n":""}`+last.map(r=>`${r.date?fdate(r.date):""} ${r.type} ₹${r.amt}${r.bill?" · बिल "+r.bill:""} → बाकी ₹${r.bal}`).join("\n")+`\n\nकुल बाकी: ₹${b}\n🙏 धन्यवाद`};
+SKT.safeHTML=function(){const n=(S.ledger||[]).length,lastTs=(S.ledger||[]).reduce((m,l)=>Math.max(m,+l.ts||0),0),on=navigator.onLine!==false;
+  return `<div class="skt-safe" role="note"><span class="ic" aria-hidden="true">🔒</span><div><b>उधार पक्का सुरक्षित</b><small>हर उधार और जमा Firebase बादल में — फोन खोए या ऐप हट जाए तब भी सब वापस मिलता है (वही लॉगिन)। ${n} लेन-देन${lastTs?" · आख़िरी "+new Date(lastTs).toLocaleString("hi-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):""}${on?"":" · 📶 नेट नहीं — जमा फोन में रखी है, नेट आते ही अपने-आप चढ़ेगी"}</small>
+  ${S.isOwner?`<button type="button" class="chip" data-sktcsv>📥 पूरी उधार-बही (Excel)</button>`:""}</div></div>`};
+SKT.dl=async function(){const txt=SKT.csv(),nm="udhar-bahi-"+T();SKT.lastCsv=txt;
+  try{if(window.SX&&SX.shareBlob){await SX.shareBlob(new Blob([txt],{type:"text/csv"}),nm,"csv","text/csv","");return}}catch(x){}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv"}));a.download=nm+".csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast("📥 "+nm+".csv")}catch(x){toast("फ़ाइल नहीं बनी")}};
 /* 🧾 कहीं से भी बिल खोलो */
 SKT.open=async function(no,date){if(!no)return;let b=(S.dayBills||[]).find(x=>x.no===no);
   if(!b)for(const d in SKT.days){b=(SKT.days[d].b||[]).find(x=>x.no===no);if(b)break}
@@ -77,12 +93,17 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
   if((b=t.closest("[data-sktk]"))){SKT.f.kind=b.dataset.sktk;SKT.render();return}
   if((b=t.closest("[data-sktp]"))){SKT.f.q=SKT.f.q===b.dataset.sktp?"":b.dataset.sktp;SKT.render();return}
   if((b=t.closest("[data-sktparty]"))){if(b.dataset.sktparty&&typeof openParty==="function")openParty(b.dataset.sktparty);return}
+  if(t.closest("[data-sktcsv]")){SKT.dl();return}
+  if((b=t.closest("[data-sktst]"))){e.preventDefault();const pid=b.dataset.sktst,p=(S.parties||[]).find(x=>x.id===pid)||{};try{window.open(typeof waLink==="function"?waLink(SKT.stmtText(pid),p.phone):"https://wa.me/?text="+encodeURIComponent(SKT.stmtText(pid)),"_blank")}catch(x){}return}
   if(t.closest("[data-sktgo]")){SKT.go({from:T(),to:T(),kind:"all",q:""});return}
   if(t.closest("[data-sktwa]")){try{window.open("https://wa.me/?text="+encodeURIComponent(SKT.waText()),"_blank")}catch(x){}return}});
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="sktFrom"||t.id==="sktTo"){SKT.f[t.id==="sktFrom"?"from":"to"]=t.value||T();SKT.render();return}if(t.id==="sktW"){SKT.f.who=t.value;SKT.render()}});
 document.addEventListener("input",e=>{if(e.target.id!=="sktQ")return;SKT.f.q=e.target.value;clearTimeout(SKT._t);SKT._t=setTimeout(()=>{const pos=e.target.selectionStart;SKT.render();const x=document.getElementById("sktQ");if(x){x.focus();try{x.setSelectionRange(pos,pos)}catch(y){}}},250)});
 const st=document.createElement("style");st.textContent=`
 .skt-seg{display:grid;grid-template-columns:1fr 1.6fr;gap:6px;margin:0 0 10px}.skt-seg button{min-height:44px;border-radius:12px;border:1.5px solid var(--line,#e5e7eb);background:var(--surface,#fff);color:inherit;font-weight:800;font-size:13.5px;padding:6px}
+.skt-safe{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--leaf,#0f766e);background:color-mix(in srgb,var(--leaf,#0f766e) 9%,var(--surface,#fff))}
+.skt-safe .ic{font-size:22px;line-height:1}.skt-safe b{display:block;font-size:14px;color:var(--leaf-ink,var(--leaf,#0f766e))}.skt-safe small{display:block;font-size:12px;color:var(--muted,#64748b);line-height:1.35;margin:2px 0 6px}
+.skt-safe .chip{min-height:38px}
 .skt-seg button[aria-pressed="true"]{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border-color:#ea580c}
 .skt-dh{font-weight:800;font-size:13px;color:#475569;margin:10px 2px 4px;position:sticky;top:calc(var(--hdrh,0px) + 2px);z-index:1}
 .skt-r .rt{display:grid;justify-items:end;gap:1px}.skt-r .rt small{font-size:11.5px;color:#64748b;font-weight:700}

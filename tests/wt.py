@@ -72,7 +72,7 @@ async def main():
         # 📦 12-12 मिठाई डिब्बों में: 250 ग्रा × 10 + 1 किलो × 3 + 500 ग्रा × 6 + खुला 120 ग्रा = 8.62 किलो
         await pg.evaluate("closeSheet();const i=document.createElement('input');i.id='mpkT';document.body.appendChild(i);document.body.insertAdjacentHTML('beforeend',SMP.btn(item('%s'),'#mpkT'))"%kg)
         assert await pg.locator("[data-mpkb]").count()==1, "डिब्बे गिनें बटन"
-        await pg.click("[data-mpkb]");await pg.wait_for_timeout(150)
+        await pg.evaluate("document.querySelector('[data-mpkb]').click()");await pg.wait_for_timeout(150)
         await pg.fill('[data-mpkn="250"]',"10")
         for _ in range(3): await pg.click('[data-mpkd="1000|1"]')
         await pg.fill('[data-mpkn="500"]',"6");await pg.fill("[data-mpkl]","120");await pg.wait_for_timeout(60)

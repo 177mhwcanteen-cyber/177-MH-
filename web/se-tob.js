@@ -437,6 +437,7 @@ html body .tz-card.late{border-left-color:var(--tz-bad)}
 .tz-tabs,.tz-rtabs{display:flex;gap:4px;margin:10px 0 6px;padding:3px;border-radius:12px;background:var(--tz-acs)}
 .tz-tabs button,.tz-rtabs button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--tz-mut);font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;padding:0 4px}
 .tz-rtabs button{font-size:12.5px}
+.tz-rtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tz-rtabs button{font-size:13px}
 .tz-tabs [aria-selected="true"],.tz-rtabs [aria-selected="true"]{background:var(--tz-sf);color:var(--tz-ac);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .tz-slots{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 1px 4px}.tz-slots::-webkit-scrollbar{display:none}.tz-slots .chip{flex:none;min-height:38px;font-weight:800}
 .tz-tip{font-size:12.5px;color:var(--tz-mut);margin:6px 2px;line-height:1.45}

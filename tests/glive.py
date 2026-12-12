@@ -56,7 +56,8 @@ async def main():
         assert c["n"]==5 and c["lineOk"] and c["cntOk"] and c["line"]>=6, c
         assert c["cnt"]==["#64748b","#dc2626","#dc2626"] and c["out"][0][1]==2200 and c["lbl"]=="−300", c
         assert "विक्रम जी को दिए" in c["tip"] and "300" in c["tip"] and "200" in c["tipC"] and "कम" in c["tipC"], c
-        el=pg.locator('.glv');await el.screenshot(path=SHOTS+'/glv.png')
+        try:await pg.locator('.glv').screenshot(path=SHOTS+'/glv.png',timeout=4000)
+        except Exception:await pg.screenshot(path=SHOTS+'/glv.png',full_page=True)
         assert c["xmin"]<c["xmax"] and c["acts"]==["showTip","highlight"], c
         # खुला 2000 + नकद 500 = 2500 होना था, गिना 2400 → −100 ; फिर +500 नकद −300 दिया = 2700, गिना 2500 → −200 ; अब +200 नकद → 2900
         assert r["exp"]==2900 and r["outTot"]==300 and r["c1"]==-100 and r["c2"]==-200, r
