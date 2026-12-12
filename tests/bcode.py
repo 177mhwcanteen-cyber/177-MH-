@@ -205,6 +205,21 @@ async def main():
         assert await pg.evaluate(f"S.cart.some(l=>l.id==='{it1}')"), "सामान्य: बिल में जुड़े"
         await reset()
         print("मोड × रास्ता ok")
+        # 12-12: दूर पड़ा / चौखटे से बाहर का बारकोड न जुड़े
+        nr = await pg.evaluate("""()=>{const z={x0:100,y0:100,x1:300,y1:250,W:400};
+          const B=(x,y,w,h)=>({rawValue:'8901',boundingBox:{x,y,width:w,height:h}});
+          const C=(x,y,w,h)=>({rawValue:'8901',cornerPoints:[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]});
+          const dp=SE.boxCss(C(400,400,200,80),2);
+          return {mid:SE.scanNear(B(150,150,100,40),z),small:SE.scanNear(B(180,160,16,8),z),out:SE.scanNear(B(320,300,60,30),z),
+            big:SE.scanNear(B(250,240,150,60),z),cp:SE.scanNear(C(150,150,100,40),z),nobox:SE.scanNear({rawValue:'1'},z),
+            css:[dp.boundingBox.x,dp.boundingBox.width],pick:SE.pickCenter([B(10,10,60,30),B(180,160,60,30)],200,175).boundingBox.x}}""")
+        print("पास-दूर:", nr)
+        assert nr["mid"] and nr["cp"] and nr["big"] and nr["nobox"], nr
+        assert not nr["small"] and not nr["out"], nr
+        assert nr["css"] == [200, 100] and nr["pick"] == 180, nr
+        await pg.evaluate("localStorage.setItem('se_scfar','1')")
+        assert await pg.evaluate("SE.scanNear({boundingBox:{x:0,y:0,width:5,height:2}},{x0:100,y0:100,x1:300,y1:250,W:400})"), "पहरा बंद"
+        await pg.evaluate("localStorage.removeItem('se_scfar')")
         await br.close()
     assert not errs, errs
     print("✅ बारकोड-पहरा टेस्ट पास")

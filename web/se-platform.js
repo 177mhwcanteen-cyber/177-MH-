@@ -353,7 +353,7 @@ SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:900,zoom:1,max
     if(this.on)return true;this._seen={};
     if(SE.isNative){const B=N.BarcodeScanner,F=N.BarcodeFormat;
       const pm=await B.checkPermissions().catch(()=>({}));if(pm.camera!=="granted"){const r=await B.requestPermissions().catch(()=>({}));if(r.camera!=="granted")throw {msg:"कैमरे की अनुमति नहीं मिली — फोन की सेटिंग में 177 वेट कैंटीन को कैमरा दें"}}
-      this._h.push(await B.addListener("barcodesScanned",ev=>{const L=((ev&&ev.barcodes)||[]).filter(b=>b&&b.rawValue);if(!L.length)return;const L2=L.filter(x=>!/^(https?:|www\.)/i.test(String(x.rawValue)));if(!L2.length)return;const b=L2.length>1?SE.pickCenter(L2,window.innerWidth/2,(window.innerHeight)*.3):L2[0];this._emit(String(b.rawValue),cb,b.format)}));
+      this._h.push(await B.addListener("barcodesScanned",ev=>{const L=((ev&&ev.barcodes)||[]).filter(b=>b&&b.rawValue);if(!L.length)return;const L2=L.filter(x=>!/^(https?:|www\.)/i.test(String(x.rawValue)));if(!L2.length)return;const z=SE.camZone(),dp=window.devicePixelRatio||1;/* 12-12: ML Kit के कोने असली पिक्सल में — CSS पिक्सल में बदलो; खिड़की से बाहर/बहुत छोटा (दूर पड़ा) बारकोड छोड़ो */const L3=L2.map(x=>SE.boxCss(x,dp)).filter(x=>SE.scanNear(x,z));if(!L3.length){SE.camFar();return}const b=L3.length>1?SE.pickCenter(L3,(z.x0+z.x1)/2,(z.y0+z.y1)/2):L3[0];this._emit(String(b.rawValue),cb,b.format)}));
       document.documentElement.classList.add("camnative");
       await B.startScan({formats:[F.Ean13,F.Ean8,F.UpcA,F.UpcE,F.Code128,F.Code39,F.Code93,F.Itf,F.Codabar,F.QrCode,F.DataMatrix].filter(Boolean)});
       try{this.canTorch=!!(await B.isTorchAvailable()).available}catch(e){this.canTorch=false}
@@ -374,11 +374,16 @@ SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:900,zoom:1,max
       if(!busy&&!document.hidden&&video.readyState>=2){busy=true;n++;
         try{let src=video;
           // बीच का हिस्सा (कैमरा-खिड़की के चौखटे जितना) — हर 5वें फ्रेम में पूरा फ्रेम भी
-          if(roi&&n%3){const vw=video.videoWidth,vh=video.videoHeight,el=video.getBoundingClientRect();
+          let z=null,map=null;/* 12-12: z = चौखटे का हिस्सा (वीडियो पिक्सल), map = कैनवास→वीडियो */
+          if(roi){const vw=video.videoWidth,vh=video.videoHeight,el=video.getBoundingClientRect();
             if(vw&&vh&&el.width&&el.height){const sc=Math.max(el.width/vw,el.height/vh),visW=el.width/sc,visH=el.height/sc,ox=(vw-visW)/2,oy=(vh-visH)/2,r=roi();
-              const sx=ox+visW*r[0],sy=oy+visH*r[1],sw=visW*(r[2]-r[0]),sh=visH*(r[3]-r[1]),k=Math.min(1,960/sw);
-              cv.width=Math.round(sw*k);cv.height=Math.round(sh*k);cx.drawImage(video,sx,sy,sw,sh,0,0,cv.width,cv.height);src=cv}}
-          const r=await bd.detect(src);if(r&&r.length){const w=(src.videoWidth||src.width),h=(src.videoHeight||src.height);const r2=r.filter(x=>!/^(https?:|www\.)/i.test(String(x.rawValue)));if(r2.length){const b=r2.length>1?SE.pickCenter(r2,w/2,h/2):r2[0];this._emit(String(b.rawValue),cb,b.format)}}}catch(e){}
+              const sx=ox+visW*r[0],sy=oy+visH*r[1],sw=visW*(r[2]-r[0]),sh=visH*(r[3]-r[1]),k=Math.min(1,960/sw),mx=sw*.12,my=sh*.12;
+              z={x0:sx-mx,y0:sy-my,x1:sx+sw+mx,y1:sy+sh+my,W:visW};
+              if(n%3){cv.width=Math.round(sw*k);cv.height=Math.round(sh*k);cx.drawImage(video,sx,sy,sw,sh,0,0,cv.width,cv.height);src=cv;map={sx,sy,k}}}}
+          const r=await bd.detect(src);if(r&&r.length){const w=(src.videoWidth||src.width),h=(src.videoHeight||src.height);let r2=r.filter(x=>!/^(https?:|www\.)/i.test(String(x.rawValue)));
+            /* 12-12: दूर पड़ा / चौखटे से बाहर वाला बारकोड बिल में न जुड़े (पूरे फ्रेम वाली जाँच में भी) */
+            if(r2.length&&z){r2=r2.map(x=>map?SE.boxMap(x,map):x).filter(x=>SE.scanNear(x,z));if(!r2.length)SE.camFar()}
+            if(r2.length){const b=r2.length>1?(z?SE.pickCenter(r2,(z.x0+z.x1)/2,(z.y0+z.y1)/2):SE.pickCenter(r2,w/2,h/2)):r2[0];this._emit(String(b.rawValue),cb,b.format)}}}catch(e){}
         busy=false}
       this._t=setTimeout(tick,bd.zx?160:110)};tick();
     return true},
@@ -393,6 +398,24 @@ SE.pickCenter=function(L,cx,cy){let best=L[0],bd=1e18;for(const b of L){let x=nu
   if(bb&&bb.width!=null){x=(bb.x!=null?bb.x:bb.left)+bb.width/2;y=(bb.y!=null?bb.y:bb.top)+bb.height/2}
   else if(Array.isArray(cp)&&cp.length){x=0;y=0;cp.forEach(p=>{x+=(p.x!=null?p.x:p[0]);y+=(p.y!=null?p.y:p[1])});x/=cp.length;y/=cp.length}
   if(x==null)continue;const d=(x-cx)**2+(y-cy)**2;if(d<bd){bd=d;best=b}}return best};
+/* 12-12 (विक्रम जी: "काउंटर से दूर रखी चीज़ों का भी बारकोड पढ़ लेता है, फालतू 1-2 चीज़ें जुड़ जाती हैं"):
+   बारकोड का डिब्बा (x0..y1, चौड़ाई), कैमरा-खिड़की का हिस्सा z={x0,y0,x1,y1,W}। पास वाला = बड़ा (W का 30%+) या खिड़की के अंदर और W का 6%+।
+   बहुत छोटा (दूर पड़ा) या खिड़की से बाहर = छोड़ो। डिब्बा पता ही न चले = रोक नहीं (बिलिंग कभी न रुके)। ls se_scfar=1 = पहरा बंद। */
+SE.boxOf=function(b){const bb=b&&(b.boundingBox||b.bounds);if(bb&&bb.width!=null){const x=bb.x!=null?bb.x:bb.left,y=bb.y!=null?bb.y:bb.top;return {x0:x,y0:y,x1:x+bb.width,y1:y+bb.height}}
+  const cp=b&&b.cornerPoints;if(!Array.isArray(cp)||!cp.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const p of cp){const x=+(p.x!=null?p.x:p[0]),y=+(p.y!=null?p.y:p[1]);if(!isFinite(x)||!isFinite(y))continue;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  return x1>=x0?{x0,y0,x1,y1}:null};
+SE.boxMap=function(b,m){const o=SE.boxOf(b);if(!o)return b;const f=v=>v/m.k;return Object.assign({},b,{boundingBox:{x:m.sx+f(o.x0),y:m.sy+f(o.y0),width:f(o.x1-o.x0),height:f(o.y1-o.y0)},cornerPoints:undefined})};
+SE.boxCss=function(b,dp){const o=SE.boxOf(b);if(!o||!(dp>0))return b;return Object.assign({},b,{boundingBox:{x:o.x0/dp,y:o.y0/dp,width:(o.x1-o.x0)/dp,height:(o.y1-o.y0)/dp},cornerPoints:undefined})};
+SE.scanNear=function(b,z){if(!z||!(z.W>0))return true;try{if(localStorage.getItem("se_scfar")==="1")return true}catch(e){}
+  const o=SE.boxOf(b);if(!o)return true;const sz=Math.max(o.x1-o.x0,o.y1-o.y0)/z.W;if(sz>=.30)return true;if(sz<.06)return false;
+  const cx=(o.x0+o.x1)/2,cy=(o.y0+o.y1)/2;return cx>=z.x0&&cx<=z.x1&&cy>=z.y0&&cy<=z.y1};
+/* Android: कैमरा पूरी स्क्रीन के पीछे — चौखटा (.cfr) + 20% किनारा, CSS पिक्सल में */
+SE.camZone=function(){const W=window.innerWidth||360;const w=document.getElementById("camwin"),f=w&&w.querySelector(".cfr");const r=f&&f.getBoundingClientRect();
+  if(!r||!r.width){const a=w&&w.getBoundingClientRect();if(a&&a.width)return {x0:a.left,y0:a.top,x1:a.right,y1:a.bottom,W};return {x0:0,y0:0,x1:W,y1:(window.innerHeight||640)*.5,W}}
+  const mx=r.width*.2,my=r.height*.2;return {x0:r.left-mx,y0:r.top-my,x1:r.right+mx,y1:r.bottom+my,W}};
+/* दूर वाला छोड़ा → चौखटा पल भर पीला (कोई आवाज़ नहीं, कोई रोक नहीं) */
+SE.camFar=function(){const w=document.getElementById("camwin");if(!w)return;SE.cam.farN=(SE.cam.farN||0)+1;w.classList.add("far");clearTimeout(SE.camFar._t);SE.camFar._t=setTimeout(()=>w.classList.remove("far"),500)};
 SE.canLiveScan=()=>SE.isNative||!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);/* 24-11: BarcodeDetector न हो तो ZXing */
 /* null = बंद किया, undefined = यह फोन लाइव स्कैन नहीं कर सकता */
 SE.scan=async function(){
