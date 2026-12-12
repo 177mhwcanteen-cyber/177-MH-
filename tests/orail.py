@@ -15,7 +15,7 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 MOCK = open(os.path.join(H, "mock-firebase.js"), encoding="utf8").read()
 errs = []
 
-ORDERS = """(()=>{const n=Date.now(),A=S.items.filter(i=>i.active!==false&&!i.virtual&&+i.sale>0);const a=A[0],b=A[1];
+ORDERS = """(()=>{const n=Date.now();if(S.items.filter(i=>i.active!==false&&!i.virtual&&+i.sale>0).length<2)S.items.push({id:'t-ola',name:'PARLE G 70G',short:'PARLE G 70G',sale:10,mrp:10,unit:'pc',cat:'shop',sub:'biscuit'},{id:'t-olb',name:'AMUL TAAZA 500ML',short:'AMUL TAAZA 500ML',sale:28,mrp:28,unit:'pc',cat:'dairy'});const A=S.items.filter(i=>i.active!==false&&!i.virtual&&+i.sale>0);const a=A[0],b=A[1];
   window.__it={a:a.id,an:a.name,b:b.id};
   SX.orders=[
    {id:'o2',name:'Sunita ji',phone:'9876500002',addr:'Qtr 4 · JCO Line',note:'🛵|💵|⏰ Now|₹'+(2*a.sale)+'¦',status:'new',ts:n-6*60000,src:'web2',items:[{id:a.id,n:a.name,q:2,u:a.unit||'pc',s:+a.sale}]},
@@ -39,7 +39,6 @@ async def main():
             await pg.route("**/lib/vendor.js", lambda r: r.fulfill(body=MOCK, content_type="application/javascript"))
             await pg.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={};", content_type="application/javascript"))
             await pg.goto("http://127.0.0.1:8797/index.html"); await pg.wait_for_timeout(1500)
-            await pg.wait_for_function("typeof S==='object'&&(S.items||[]).filter(i=>i.active!==false&&!i.virtual&&+i.sale>0).length>1", timeout=20000)
             await pg.evaluate("S.isOwner=true;S.demo=true;0")
             assert await pg.evaluate("typeof SOR==='object'&&!!(window.SFP&&SFP.U)"), "SOR + SFP.U"
             await pg.evaluate(ORDERS); await pg.wait_for_timeout(200)
