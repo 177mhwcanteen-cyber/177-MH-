@@ -121,7 +121,7 @@ async def main():
         await c.fill("#qt", "12/B")
         await c.fill("#un", "177 MH")
         await c.click("#place"); await c.wait_for_timeout(1500)
-        assert len(posted) == 5, posted  # 177 + सब्ज़ी + रसोई + रसोई की नकल (177 में, घंटी के लिए) + 177 की नकल (स्वरूप जी के रसोई ऐप में, 12-12 दोपहर)
+        assert len(posted) == 4, posted  # 177 + सब्ज़ी + रसोई + रसोई की नकल (177 में, घंटी के लिए) — 12-12 शाम: 177 की नकल रसोई ऐप में अब नहीं
         t = await c.inner_text("#ov"); assert "Pay now" in t and "min. 30 min" in t and await c.locator("#ov a.upi[href^='upi://pay?pa=']").count() == 2, "ऑर्डर के बाद: अभी भुगतान (UPI) + दुकान-वार समय"
         hs = await c.evaluate("[...document.querySelectorAll('#ov a.upi')].map(a=>decodeURIComponent(a.href))")
         assert any("pa=9460409552@okbizaxis" in h and "VIKRAM CHARAN" in h for h in hs) and any("pa=6367183480@okbizaxis" in h for h in hs), hs  # 27-11: सब्ज़ी का पैसा सब्ज़ी के UPI पर
@@ -134,15 +134,9 @@ async def main():
         await c.click("#ov .x"); await c.wait_for_timeout(200); await c.locator("#m [data-p]").first.click(); await c.click("#cbar"); await c.wait_for_timeout(300); assert await c.locator("#ov .adr").count() == 1 and "Quarter 12/B" in await c.inner_text("#ov .adr") and await c.locator("#qt").count() == 0, "सेव पता दिखा, दोबारा नहीं पूछा"
         await c.screenshot(path=f"{SHOTS}/st5c-saved-addr.png"); await c.click("[data-aded]"); assert await c.input_value("#un") == "177 MH", "बदलें → खाने भरे हुए"; await c.click("#ov .x")
         rsp = [x for x in posted if "src" not in x]; posted177 = [x for x in posted if "src" in x]
-        # 🍛→🛒 12-12 दोपहर: 177 के ऑर्डर की नकल रसोई में (स्वरूप जी पहले सुनें) — रसोई के नियम वाले खाने, नोट "🛒177<177 id>", 177 के नोट में "🍛RK<नकल id>"
-        rkc = [x for x in rsp if x.get("note", {}).get("stringValue", "").startswith("🛒177")]; rsp = [x for x in rsp if x not in rkc]
-        assert len(rkc) == 1, rkc; k1 = rkc[0]
-        assert set(k1) <= {"kind", "call", "type", "table", "items", "total", "note", "by", "name", "phone", "addr", "ts", "status", "log"}, set(k1)
-        assert k1["kind"]["stringValue"] == "order" and k1["by"]["stringValue"] == "customer" and k1["status"]["stringValue"] == "new" and len(k1["note"]["stringValue"]) <= 200 and len(k1["addr"]["stringValue"]) <= 100, k1
-        rku = [u for u in posted_urls if "/projects/marwar-rasoi-24d56/" in u and "documentId=" in u]; assert len(rku) == 1, posted_urls
-        rkid = rku[0].split("documentId=")[1].split("&")[0]; assert len(rkid) == 20, rkid
-        mhn = [x for x in posted177 if x["src"]["stringValue"] == "web2"][0]["note"]["stringValue"]; assert ("🍛RK" + rkid) in mhn, mhn
-        assert all(("🍛RK" not in x["note"]["stringValue"]) for x in posted177 if x["src"]["stringValue"] != "web2"), "सब्ज़ी/रसोई-नकल में नहीं"
+        # 📶 12-12 शाम (विक्रम जी): किराना/फास्ट/सब्ज़ी सीधा दिनेश जी न्यू (177 फ़ोन) पर — रसोई ऐप में कोई नकल नहीं
+        assert not [x for x in rsp if x.get("note", {}).get("stringValue", "").startswith("🛒177")], "177 की नकल रसोई में नहीं"
+        assert all(("🍛RK" not in x["note"]["stringValue"]) for x in posted177), "कोई RK नहीं"
         assert any("/projects/mh177-canteen/" in u and "documentId=" in u for u in posted_urls), "177 का ऑर्डर पहले से चुनी id से"
         src = sorted(x["src"]["stringValue"] for x in posted177)
         # 🍛 रसोई का असली ऑर्डर सीधा मारवाड़ रसोई के ऐप में; 177 में सिर्फ़ उसकी नकल ("🔁RS<रसोई id>") — 1 मिनट न उठे तो 177 कैंटीन फ़ोन की घंटी (12-12)
@@ -159,7 +153,7 @@ async def main():
         ri = rs["items"]["arrayValue"]["values"]; assert len(ri) == 2 and all(set(v["mapValue"]["fields"]) == {"id", "n", "q", "s", "veg"} for v in ri), ri
         assert any("/projects/marwar-rasoi-24d56/" in u for u in posted_urls), posted_urls
         mh = [x for x in posted177 if x["src"]["stringValue"] == "web2"][0]
-        assert "₹50" in mh["note"]["stringValue"], mh["note"]  # 30 + 20 डिलीवरी शुल्क एक बार
+        assert "₹30" in mh["note"]["stringValue"] and "₹50" not in mh["note"]["stringValue"], mh["note"]  # 12-12 शाम: फ़्री डिलीवरी (cfg fee 20 होने पर भी)
         assert len(json.loads(await c.evaluate("localStorage.getItem('mh_orders')"))) == 3
         # 5a) बिना पासवर्ड: सिर्फ़ रेटिंग + पसंद (कोई पुराना ऑर्डर/पता नहीं) + WhatsApp से पासवर्ड माँगना
         await c.reload(); await c.wait_for_timeout(1500); await c.click("#myo"); await c.wait_for_selector("#mrreq")

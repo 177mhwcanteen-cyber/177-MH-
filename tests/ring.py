@@ -107,8 +107,8 @@ async def main():
         assert all(ok), ok
         # 🔑 लॉगिन की चाबी APK को (ऐप बंद हो तब भी लोकेशन/घंटी)
         assert "authSet" in await pg.evaluate("__rc.map(c=>c[0]).join()") or await pg.evaluate("window.__auth||0"), "authSet"
-        # 8) नेटिव घंटी चल रही → JS बीप नहीं; कोई नया नहीं बचा → चुप (इस फ़ोन की बारी 1 = तुरंत)
-        await pg.evaluate("localStorage.setItem('srg_turn','1');window.__beeps=0;window.beep=()=>{__beeps++};SX._seen=new Set();SX._oInit=1;SRG.st.running=true;SX.orders=[{id:'o2',name:'श्याम',items:[{n:'B',q:1}],status:'new',ts:Date.now()}];SX.orderPill()")
+        # 8) नेटिव घंटी चल रही → JS बीप नहीं; कोई नया नहीं बचा → चुप (इस फ़ोन की बारी 2 = दिनेश जी न्यू = तुरंत, 12-12 शाम)
+        await pg.evaluate("localStorage.setItem('srg_turn','2');window.__beeps=0;window.beep=()=>{__beeps++};SX._seen=new Set();SX._oInit=1;SRG.st.running=true;SX.orders=[{id:'o2',name:'श्याम',items:[{n:'B',q:1}],status:'new',ts:Date.now()}];SX.orderPill()")
         assert await pg.evaluate("__beeps") == 0
         await pg.evaluate("SRG.st.running=false;SX.orders=[{id:'o3',name:'गीता',items:[{n:'C',q:1}],status:'new',ts:Date.now()}];SX.orderPill()")
         await pg.wait_for_timeout(900)
@@ -120,6 +120,12 @@ async def main():
         assert await pg.evaluate("SRG.turn()") == "3" and await pg.evaluate("SRG.wait()") == 120
         assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-30e3})") is False
         assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-125e3})") is True
+        # 📶 12-12 शाम: बारी 1 (177 का कोई और फ़ोन) अब 1 मिनट बाद (मालिक के साथ) — पहले सिर्फ़ दिनेश जी न्यू (बारी 2) बजे
+        await pg.evaluate("localStorage.setItem('srg_turn','1')")
+        assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-20e3})") is False and await pg.evaluate("SRG.due({status:'new',ts:Date.now()-65e3})") is True
+        await pg.evaluate("localStorage.setItem('srg_turn','2')")
+        assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-1e3})") is True, "दिनेश जी न्यू = तुरंत"
+        await pg.evaluate("localStorage.removeItem('srg_turn')")
         # 🍛→🛒 12-12 दोपहर: 177 का ऑर्डर जिसकी नकल स्वरूप जी के रसोई ऐप में गई ("🍛RK") — मालिक पर 2 मिनट बाद, और तभी जब नकल अब भी new;
         # नकल नहीं गई (रात) → सीढ़ी 1 मिनट आगे (मालिक 1 मिनट बाद)
         RK = "{id:'k%d',status:'new',note:'🛵|📱|⏰ Now|₹90|🍛RKxyz789¦',ts:Date.now()-%d,name:'राम',phone:'9876543210',items:[{n:'maggi',q:1,s:14}]}"

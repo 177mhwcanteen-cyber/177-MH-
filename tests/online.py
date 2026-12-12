@@ -46,9 +46,11 @@ async def main():
           A[2].sale=30;A[2].noOnline=true;
           A[3].sale=24;A[3].sub='tob';A[3].name='Gold Flake Kings';
           A[4].sale=10;A[4].name='Classic Cigarette';A[4].secret='S-07';
-          const L=SON.list();return {ids:L.map(i=>i.id),a0:L.find(i=>i.id===A[0].id),a1:L.find(i=>i.id===A[1].id),hide:A[2].id,t1:A[3].id,t2:A[4].id,n:L.length}}""")
+          const X=A[A.length-1];X.sale=15;X.name='XYZ: Gutka mix';delete X.track;X.active=true;
+          const L=SON.list();return {xyz:X.id,ids:L.map(i=>i.id),a0:L.find(i=>i.id===A[0].id),a1:L.find(i=>i.id===A[1].id),hide:A[2].id,t1:A[3].id,t2:A[4].id,n:L.length}}""")
         assert r["t1"] not in r["ids"] and r["t2"] not in r["ids"], "🔒 तम्बाकू सार्वजनिक सूची में नहीं"
         assert r["hide"] not in r["ids"], "🌐 छिपाया सामान नहीं"
+        assert r["xyz"] not in r["ids"], "🅧 XYZ वाला सामान ग्राहक-पेज पर नहीं (12-12 शाम)"
         assert r["a0"]["k"] == 1 and r["a1"]["k"] == 0 and r["a0"]["m"] == 60 and r["a0"]["n"] == "PARLE-G BISCUIT 100G", r["a0"]
         rates = await pg.evaluate("({items:SON.list(),cfg:{...SON.cfg(),phone:'9829000000',freeAbove:200,fee:20,min:0},ts:Date.now(),phone:'9829000000'})")
         print("public list ok", r["n"], "items, tobacco & hidden excluded")
@@ -71,6 +73,21 @@ async def main():
         assert "नंबर बदला" in h and "9876543210" in h and "नया खाता" in h, h[:300]
         assert (await pg.evaluate("SON.parse({note:'🛵|💵|☎️9829011111|₹90¦'})"))["alt"] == "9829011111"
         await pg.screenshot(path=f"{SHOTS}/o1-shop-orders.png")
+        # 📒 12-12 शाम: मालिक का ऑनलाइन-ऑर्डर हिसाब — किसके पास गया, किसने कितनी देर में उठाया
+        D = await pg.evaluate("""(()=>{const n=Date.now();return SON.repData([
+          {id:'r1',name:'A',note:'🛵|💵|₹200¦',src:'web2:mh',status:'done',ts:n-60*60000,accTs:n-58*60000,doneTs:n-30*60000,byName:'दिनेश जी न्यू',items:[]},
+          {id:'r2',name:'B',note:'🛵|📱|🔁RSabc|₹300¦',src:'web2:rasoi',status:'rs',rsSt:'acc',rsBy:'स्वरूप जी',ts:n-40*60000,dts:n-39*60000,items:[]},
+          {id:'r3',name:'C',note:'🛵|💵|₹90¦',src:'web2:sabji',status:'new',ts:n-9*60000,items:[]},
+          {id:'r4',name:'D',note:'',src:'signup',status:'acct',ts:n}],n)})()""")
+        assert D["n"] == 3 and D["amt"] == 590 and D["late"] == 1 and D["open"] == 1 and D["avg"] == 1.5, D
+        r2 = [r for r in D["rows"] if r["id"] == "r2"][0]
+        assert "स्वरूप जी" in r2["who"] and "स्वरूप जी" in r2["ring"] and r2["acc"] == 1, r2
+        r1 = [r for r in D["rows"] if r["id"] == "r1"][0]
+        assert r1["who"] == "दिनेश जी न्यू" and r1["acc"] == 2 and "स्वरूप" not in r1["ring"], r1
+        await pg.evaluate("closeSheet()"); await pg.evaluate("SON.report(7)"); await pg.wait_for_timeout(300)
+        rt = await pg.text_content("#sheet")
+        assert "ऑनलाइन ऑर्डर का हिसाब" in rt and "घंटी" in rt and "रमेश जी" in rt, rt[:300]
+        await pg.screenshot(path=f"{SHOTS}/o1b-order-report.png")
         await pg.evaluate("closeSheet()")
         await pg.evaluate("S.tab='set';showTab()"); await pg.wait_for_timeout(200)
         await pg.click("#p-set [data-sopen]"); await pg.wait_for_timeout(100)
@@ -130,7 +147,8 @@ async def main():
         tiles = await c.locator(".t").count(); assert tiles > 3, tiles
         assert "GOLD FLAKE" not in (await c.text_content("#m")).upper() and "CLASSIC" not in (await c.text_content("#m")).upper()
         assert await c.locator(".t.out").count() == 0, "सिर्फ़ स्टॉक वाले चालू — ख़त्म वाला न दिखे"
-        assert "Free delivery" in await c.text_content("#trust")
+        assert "Free delivery" in await c.text_content("#eta") and await c.locator("#trust").count() == 0, "12-12 शाम: प्रचार-पट्टी नहीं, वादा ⚡ समय के नीचे"
+        assert await c.locator("#mnu").count() == 0 and await c.locator(".waf").count() == 0, "तैरते बटन ADD को न ढकें"
         await c.screenshot(path=f"{SHOTS}/o3-page.png")
         # खोज + ADD + स्टेपर
         await c.fill("#q", "parle"); await c.wait_for_timeout(350)
@@ -142,7 +160,8 @@ async def main():
         await c.screenshot(path=f"{SHOTS}/o4-added.png")
         # कार्ट
         await c.click("#cbar"); await c.wait_for_selector("#place")
-        assert "₹20" in await c.text_content(".sheet") and "Delivery fee" in await c.text_content(".sheet"), "₹200 से कम — डिलीवरी शुल्क"
+        assert "FREE" in await c.text_content(".sheet") and "Delivery fee" in await c.text_content(".sheet") and "Minimum order" not in await c.text_content(".sheet"), "12-12 शाम: हमेशा फ़्री डिलीवरी, कोई न्यूनतम नहीं (cfg में fee 20 हो तब भी)"
+        assert "Pay after delivery" in await c.text_content(".sheet"), "खाकर भुगतान का विकल्प"
         await c.screenshot(path=f"{SHOTS}/o5-cart.png", full_page=False)
         await c.click("#place"); await c.wait_for_timeout(150)
         assert not posted, "बिना पता/लोकेशन ऑर्डर नहीं जाना चाहिए"

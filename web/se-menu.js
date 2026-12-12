@@ -44,6 +44,7 @@ const ACTS=[
  {k:"sau",i:"🕵️",t:"ऑडिटर की नज़र",d:"किस साथी से क्या पूछना · अटके बिल · गायब बिल-नंबर",g:"nazar",o:1,run:()=>goRep("",".sau"),need:"SAU",kw:"auditor audit chori atke bill stuck gayab number पूछना"},
  {k:"spc",i:"💲",t:"भाव जाँच",d:"MRP से ज़्यादा · भारी छूट · बिना MRP — रैक-वार ठीक करें",g:"nazar",run:()=>SPC.open(),need:"SPC",kw:"bhav rate mrp chhoot discount price check"},
  {k:"sud",i:"🛠️",t:"सुधार-सूची",d:"बिना फोटो / भाव / रैक वाले सामान — वहीं ठीक करें",g:"nazar",run:()=>SUD.openSheet(),need:"SUD",kw:"sudhar fix kami missing photo rack"},
+ {k:"oreport",i:"📒",t:"ऑनलाइन ऑर्डर का हिसाब",d:"कौन-सा ऑर्डर किसके पास गया · किसने कितनी देर में उठाया",g:"malik",o:1,run:()=>SON.report(),need:"SON",kw:"online order report hisab swaroop dinesh ghanti ऑनलाइन ऑर्डर हिसाब"},
  {k:"sch",i:"📊",t:"चार्ट-घर",d:"भीड़ का समय · मुनाफ़ा · स्टॉक कितने दिन · साथी-वार",g:"malik",o:1,run:()=>goRep("charts"),need:"SCH",kw:"chart graph grafik bheed munafa"},
  {k:"report",i:"📈",t:"रिपोर्ट",d:"बिक्री · मुनाफ़ा · सामान-वार",g:"malik",tab:"report",kw:"report profit munafa bikri"},
  {k:"route",i:"🧭",t:"लोकेशन",d:"साथी कहाँ हैं · ग्राहक रजिस्टर",g:"malik",tab:"route",kw:"location map grahak customer"},
