@@ -1,0 +1,95 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-15",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 12-12 17:43: किचन किंग 50G (दोनों), गरम मसाला 50G, सांभर 50G, वीकफ़ील्ड कोको 50G, बेकिंग पाउडर 100G की फोटो",
+ "items": [
+  {
+   "id": "k-ev-kking",
+   "name": "EVEREST KITCHEN KING MASALA 50 G",
+   "short": "EVEREST KITCHEN KING MAS",
+   "ph": "20a12825",
+   "upd": {
+    "ph": {
+     "from": [
+      "b5b1f1e3"
+     ],
+     "to": "20a12825"
+    }
+   }
+  },
+  {
+   "id": "g-everest-kitchen-king-masala-50-g-old-mrp",
+   "name": "EVEREST KITCHEN KING MASALA 50 G (OLD MRP 48)",
+   "short": "EVEREST KITCHEN KING MAS",
+   "ph": "20a12825",
+   "upd": {
+    "ph": {
+     "from": [
+      "60fc8b32"
+     ],
+     "to": "20a12825"
+    }
+   }
+  },
+  {
+   "id": "b8901786100507",
+   "name": "EVEREST GARAM MASALA 50 G",
+   "short": "EVEREST GARAM MASALA 50 ",
+   "ph": "a60ca9cd",
+   "upd": {
+    "ph": {
+     "from": [
+      "35929cea"
+     ],
+     "to": "a60ca9cd"
+    }
+   }
+  },
+  {
+   "id": "b8901786080502",
+   "name": "EVEREST SAMBHAR MASALA 50 G",
+   "short": "EVEREST SAMBHAR MASALA 5",
+   "ph": "d9745b0c",
+   "upd": {
+    "ph": {
+     "from": [
+      "a3b7a8cf"
+     ],
+     "to": "d9745b0c"
+    }
+   }
+  },
+  {
+   "id": "b8901808000785",
+   "name": "WEIKFIELD COCOA POWDER UNSWEETENED 50 G",
+   "short": "WEIKFIELD COCOA POWDER U",
+   "ph": "8fd134e6",
+   "upd": {
+    "ph": {
+     "from": [
+      "f78cd9d6"
+     ],
+     "to": "8fd134e6"
+    }
+   }
+  },
+  {
+   "id": "b8901808000020",
+   "name": "WEIKFIELD BAKING POWDER 100 G",
+   "short": "WEIKFIELD BAKING POWDER ",
+   "ph": "db29d68b",
+   "upd": {
+    "ph": {
+     "from": [
+      "731950f2"
+     ],
+     "to": "db29d68b"
+    }
+   }
+  }
+ ]
+}
