@@ -38,19 +38,21 @@ async def main():
                    {id:'c2',kind:'count',ts:t-1*H,total:2500,byName:'मनजीत भाई'}];
           S.dayBills=[{no:'A',ts:t-4*H,pay:{cash:500},mode:'cash'},{no:'B',ts:t-90*60e3,pay:{cash:500},mode:'cash'},{no:'C',ts:t-30*60e3,pay:{cash:200},mode:'cash'},{no:'D',ts:t-20*60e3,pay:{cash:0,upi:999},mode:'upi'}];
           S.kharch=[];S.ledger=[];
-          const D=SG.liveData(t);S.tab='day';showTab();renderDay();const h=document.querySelector('.glv');
+          const D=SG.liveData(t),ST=SG.storyData(D);S.tab='day';showTab();renderDay();const h=document.querySelector('.glv');
           const first=document.querySelector('#p-day').innerHTML.indexOf('class="glv');const sar=document.querySelector('#p-day').innerHTML.indexOf('data-ds="sar"');
           return {exp:D.now.exp,outTot:D.outTot,c1:D.counts[1].diff,c2:D.counts[2].diff,since:D.since,outs:D.outs.length,hasCard:!!h,top:first>-1&&first<sar,
-            txt:h?h.innerText:'',rows:document.querySelectorAll('[data-glvo]').length,oy:D.outs[0].y}}""")
+            txt:h?h.innerText:'',rows:document.querySelectorAll('[data-glvo]').length,oy:D.outs[0].y,
+            st:ST.map(e=>[e.k,e.amt,e.bal,e.df||0]),sr:document.querySelectorAll('.gs-r').length}}""")
         print({k:v for k,v in r.items() if k!='txt'})
         # ECharts की जगह नकली (यहाँ build नहीं) — चार्ट को मिली हर सेटिंग जाँचो
         c=await pg.evaluate("""async()=>{let opt=null,acts=[];window.echarts={getInstanceByDom:()=>null,init:()=>({setOption:o=>{opt=o},resize(){},dispatchAction:a=>acts.push(a.type)})};
-          await SG.liveDraw();const s=opt&&opt.series||[];document.querySelector('[data-glvo]').click();
+          await SG.liveDraw();const skip=opt===null;document.querySelector('.glv-gd').open=true;await SG.liveDraw();const s=opt&&opt.series||[];document.querySelector('[data-glvo]').click();
           const ok=v=>Array.isArray(v)&&v.length===2&&isFinite(v[0])&&isFinite(v[1]);
-          return {n:s.length,names:s.map(x=>x.name),line:s[0].data.length,lineOk:s[0].data.every(ok),cnt:s[1].data.map(d=>d.itemStyle.color),cntOk:s[1].data.every(d=>ok(d.value)),
+          return {skip,n:s.length,names:s.map(x=>x.name),line:s[0].data.length,lineOk:s[0].data.every(ok),cnt:s[1].data.map(d=>d.itemStyle.color),cntOk:s[1].data.every(d=>ok(d.value)),
             out:s[2].data.map(d=>d.value),lbl:s[2].label.formatter({data:s[2].data[0]}),tip:opt.tooltip.formatter({seriesName:'📤 पैसा दिया',data:s[2].data[0],value:s[2].data[0].value}),
             tipC:opt.tooltip.formatter({seriesName:'💵 गिनती',data:s[1].data[2],value:s[1].data[2].value}),xmin:opt.xAxis.min,xmax:opt.xAxis.max,acts}}""")
         print({k:v for k,v in c.items() if k not in('tip','tipC')})
+        assert c["skip"], "ग्राफ़ बंद होने पर भी बना (सस्ते फोन पर भारी)"
         assert c["n"]==5 and c["lineOk"] and c["cntOk"] and c["line"]>=6, c
         assert c["cnt"]==["#64748b","#dc2626","#dc2626"] and c["out"][0][1]==2200 and c["lbl"]=="−300", c
         assert "विक्रम जी को दिए" in c["tip"] and "300" in c["tip"] and "200" in c["tipC"] and "कम" in c["tipC"], c
@@ -60,6 +62,10 @@ async def main():
         assert r["exp"]==2900 and r["outTot"]==300 and r["c1"]==-100 and r["c2"]==-200, r
         assert r["since"]["cash"]==200 and r["since"]["should"]==2700, r
         assert r["hasCard"] and r["top"] and r["rows"]==1 and r["oy"]==2200, r
+        # 📖 12-12 गल्ले की कहानी: खुला 2000 → +500 → गिना 2400 (−100) → −300 दिया → … → अभी 2900
+        st=r["st"];print("कहानी",st)
+        assert st[0][:3]==["open",2000,2000] and ["out",300,2200,0] in st and any(e[0]=="cnt" and e[3]==-100 for e in st) and st[-1][2]==2900 and r["sr"]==len(st), st
+        assert "गल्ले की कहानी" in r["txt"] and "100 कम" in r["txt"], r["txt"]
         assert "200 कम" in r["txt"] and "विक्रम जी को दिए" in r["txt"], r["txt"]
         assert not [e for e in errs if "404" not in e], errs
         print("✅ गल्ला-लाइव टेस्ट पास")

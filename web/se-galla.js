@@ -4,7 +4,7 @@
 (function(){
 "use strict";
 const SG=window.SG={};
-const NOTES=[2000,500,200,100,50,20,10];/* 11-12: ₹2000 भी (विक्रम जी — नोट-वार बंदी) */
+const NOTES=[500,200,100,50,20,10];/* 12-12 (विक्रम जी): ₹2000 का नोट बंद हो चुका — गिनती में नहीं (पुरानी गिनती का total वैसा ही) */
 const KIND={open:["🌅","गल्ला खोला"],count:["💵","गिनती"],out:["📤","पैसा दिया/निकाला"],close:["🔒","गल्ला बंद"],in:["📥","पैसा डाला"],back:["🔁","खरीद का हिसाब मिला"],
   khula:["🪙","खुले दिए (डिब्बा)"],krefill:["🪙","खुले का रिफिल"],kset:["🪙","खुले का डिब्बा सेट"],kcnt:["🙈","खुले का डिब्बा गिना"]};
 const KH=k=>k==="khula"||k==="krefill"||k==="kset"||k==="kcnt";
@@ -151,7 +151,7 @@ SG.sheet=function(kind){
     ${kind!=="open"?`<label class="fld" style="margin-top:8px">कुछ बताना हो — कम/ज़्यादा का कारण (चाहें तो)<input class="inp" id="sgNote" value="${esc(note)}" placeholder="जैसे: 200 खुले के डिब्बे में डाले"></label>`:""}`}
     <div class="amtline sg-tot"><span>कुल</span><b id="sgTot">${rs(tot())}</b></div>
     <button class="big" data-sgsave>✓ सेव करें</button></div></div>`;
-    const f=AM?$("#sgAmt"):document.querySelector('[data-sgn="2000"]');if(f)setTimeout(()=>f.focus(),60);
+    const f=AM?$("#sgAmt"):document.querySelector('[data-sgn="500"]');if(f)setTimeout(()=>f.focus(),60);
   };
   draw();const sh=$("#sheet");
   sh.oninput=e=>{const t=e.target;
@@ -452,6 +452,33 @@ SG.liveData=function(now){now=now||Date.now();const st=SG.state(),isT=S.billsDat
   let since=null;if(last&&!st.close){const a=SG.expAt(last.ts);since={cash:R(nowE.cash-a.cash+nowE.jama-a.jama),out:R(nowE.out-a.out+nowE.kh-a.kh+nowE.pu-a.pu),
     should:R(last.amt+(nowE.exp-a.exp))}}
   return {isT,open:!!st.open,closed:!!st.close,t0,tEnd,line,counts,outs,backs,spends,now:nowE,last,since,outTot:R(outs.reduce((a,o)=>a+o.amt,0))}};
+/* 📖 12-12 (विक्रम जी: "ग्राफ़ कुछ समझ नहीं आता"): गल्ले की कहानी — समय-क्रम में हर बात एक लाइन, साथ में "उस समय गल्ले में कितना" */
+SG.storyData=function(D){D=D||SG.liveData();const st=SG.state(),t0=D.t0,tEnd=D.tEnd,E=[];
+  if(st.open)E.push({ts:st.open.ts,k:"open",ic:"🌅",t:`गल्ला खुला${st.open.byName?" · "+st.open.byName:""}`,amt:n(st.open.total),sg:0});
+  const hb={};(S.dayBills||[]).filter(b=>!b.cancelled&&b.mode!=="inst"&&n(b.pay&&b.pay.cash)>0).forEach(b=>{const t=b.settleTs||b.ts;if(!t||t<=t0||t>tEnd)return;
+    const h=new Date(t);h.setMinutes(0,0,0);const k=+h;(hb[k]=hb[k]||{n:0,a:0,ts:0});hb[k].n++;hb[k].a+=n(b.pay.cash);hb[k].ts=Math.max(hb[k].ts,t)});
+  (S.ledger||[]).filter(l=>l.date===S.billsDate&&l.type==="jama"&&l.mode!=="upi"&&l.mode!=="return"&&l.ts>t0&&l.ts<=tEnd).forEach(l=>{const h=new Date(l.ts);h.setMinutes(0,0,0);const k=+h;
+    (hb[k]=hb[k]||{n:0,a:0,ts:0});hb[k].j=(hb[k].j||0)+n(l.amt);hb[k].ts=Math.max(hb[k].ts,l.ts)});
+  const hh=x=>{const d=new Date(+x),H=d.getHours();return (H%12||12)+(H<12?" बजे सुबह":H<16?" बजे दोपहर":H<19?" बजे शाम":" बजे रात")};
+  Object.keys(hb).forEach(k=>{const g=hb[k];E.push({ts:g.ts,k:"sale",ic:"🧾",t:`${hh(k)} का घंटा: ${g.n?g.n+" नकद बिल":""}${g.j?(g.n?" + ":"")+"उधार जमा "+ru(g.j):""}`,amt:R(g.a+(g.j||0)),sg:1})});
+  D.outs.forEach(o=>E.push({ts:o.ts,k:"out",ic:"📤",t:`${o.to||"पैसा दिया"}${o.person?" · "+o.person:""}${o.by?" (दर्ज: "+o.by+")":""}`,amt:o.amt,sg:-1}));
+  D.backs.forEach(o=>E.push({ts:o.ts,k:"back",ic:"🔁",t:`${o.person||"किसी"} ने लौटाए`,amt:o.amt,sg:1}));
+  D.spends.forEach(o=>E.push({ts:o.ts,k:"sp",ic:"🧺",t:o.what||"खर्च",amt:o.amt,sg:-1}));
+  D.counts.filter(c=>c.kind!=="open").forEach(c=>E.push({ts:c.ts,k:"cnt",ic:c.kind==="close"?"🌙":"💵",t:`${c.by||"किसी"} ने गिना — होना था ${ru(c.exp)}`,amt:c.amt,sg:0,df:c.diff,cl:c.kind==="close"}));
+  E.sort((a,b)=>a.ts-b.ts||(a.k==="cnt")-(b.k==="cnt"));
+  E.forEach(e=>{e.bal=e.k==="open"?e.amt:R(SG.expAt(e.ts).exp)});
+  return E};
+SG.storyHTML=function(D){let E;try{E=SG.storyData(D)}catch(e){return ""}if(!E.length)return "";
+  const mx=Math.max(1,...E.map(e=>e.bal),...E.filter(e=>e.k==="cnt").map(e=>e.amt));
+  const row=e=>{const bad=e.k==="cnt"&&Math.abs(e.df)>5,cls=e.k==="cnt"?(bad?(e.df<0?"r":"b"):"g"):e.sg<0?"m":e.sg>0?"p":"";
+    const amt=e.k==="cnt"?`<b class="sv ${cls}">गिना ${ru(e.amt)}</b><small class="${cls}">${bad?(e.df<0?"⚠ ":"")+ru(Math.abs(e.df))+(e.df<0?" कम":" ज़्यादा"):"✓ ठीक"}</small>`
+      :`<b class="sv ${cls}">${e.sg<0?"−":e.sg>0?"+":""}${ru(e.amt)}</b>`;
+    return `<li class="gs-r ${e.k} ${cls}"><time>${tm(e.ts)}</time><i>${e.ic}</i><span class="gs-t">${esc2(e.t)}</span><span class="gs-a">${amt}</span>
+      <span class="gs-b" aria-label="उस समय गल्ले में ${ru(e.bal)} होना चाहिए"><em style="width:${Math.max(3,Math.round(e.bal/mx*100))}%"></em><small>गल्ले में ${ru(e.bal)}</small></span></li>`};
+  const K=8,old=E.length>K?E.slice(0,E.length-K):[],nw=E.slice(-K);
+  return `<div class="gs" aria-label="गल्ले की कहानी"><h4 class="glv-oh">📖 आज गल्ले की कहानी <small>ऊपर सुबह · नीचे अभी</small></h4>
+    ${old.length?`<details class="gs-old"><summary>⬆ सुबह से देखें (${old.length} और)</summary><ol class="gs-l">${old.map(row).join("")}</ol></details>`:""}
+    <ol class="gs-l">${nw.map(row).join("")}</ol></div>`};
 SG.liveHTML=function(){if(!S.isOwner)return "";let D;try{D=SG.liveData()}catch(e){return ""}
   if(!D.open&&!D.counts.length&&!D.outs.length&&!(D.now.cash>0))return "";
   const L=D.last,df=L?L.diff:null;
@@ -463,11 +490,12 @@ SG.liveHTML=function(){if(!S.isOwner)return "";let D;try{D=SG.liveData()}catch(e
     <div class="glv-k"><div class="g1"><span>अभी होना चाहिए</span><b>${ru(D.now.exp)}</b></div>
       <div class="${df==null?"":Math.abs(df)<=5?"g":df<0?"r":"b"}"><span>आख़िरी गिनती${L?" · "+tm(L.ts):""}</span><b>${L?ru(L.amt):"—"}</b>${L&&Math.abs(df)>5?`<small>${df<0?"−":"+"}${ru(Math.abs(df))}</small>`:""}</div>
       <div><span>नकद बिक्री</span><b>${ru(D.now.cash)}</b></div><div class="${D.outTot?"o":""}"><span>दिया / निकाला</span><b>${ru(D.outTot)}</b>${D.outs.length?`<small>${D.outs.length} बार</small>`:""}</div></div>
-    ${alarm}${sn}<div class="glv-ch" role="img" aria-label="गल्ला — होना चाहिए, गिनती और पैसा ले जाने का समय"></div>
-    <div class="glv-lg"><span><i class="ln"></i>होना चाहिए</span><span><i style="background:#16a34a"></i>गिनती ठीक</span><span><i style="background:#dc2626"></i>गिनती कम</span><span><i class="tri"></i>📤 पैसा दिया</span><span><i style="background:#f59e0b"></i>गल्ले से खर्च/खरीद</span></div>
+    ${alarm}${sn}${SG.storyHTML(D)}
     <h4 class="glv-oh">📤 आज किसने पैसा लिया ${D.outs.length?`<small>${D.outs.length} बार · ${ru(D.outTot)}</small>`:""}</h4>
-    ${rows?`<div class="glv-ol">${rows}</div>`:`<p class="note" style="margin:2px 0">आज गल्ले से अभी तक कोई पैसा नहीं दिया गया</p>`}</section>`};
-SG.liveDraw=async function(){const el=document.querySelector(".glv-ch");if(!el||!window.GTK||!GTK.ec)return;let D;try{D=SG.liveData()}catch(e){return}
+    ${rows?`<div class="glv-ol">${rows}</div>`:`<p class="note" style="margin:2px 0">आज गल्ले से अभी तक कोई पैसा नहीं दिया गया</p>`}
+    <details class="glv-gd"><summary>📈 ग्राफ़ में देखें</summary><div class="glv-ch" role="img" aria-label="गल्ला — होना चाहिए, गिनती और पैसा ले जाने का समय"></div>
+    <div class="glv-lg"><span><i class="ln"></i>होना चाहिए</span><span><i style="background:#16a34a"></i>गिनती ठीक</span><span><i style="background:#dc2626"></i>गिनती कम</span><span><i class="tri"></i>📤 पैसा दिया</span><span><i style="background:#f59e0b"></i>गल्ले से खर्च/खरीद</span></div></details></section>`};
+SG.liveDraw=async function(){const el=document.querySelector(".glv-ch");if(!el||!window.GTK||!GTK.ec)return;if(el.closest("details:not([open])"))return;/* 12-12: ग्राफ़ सिर्फ़ खोलने पर — सस्ते फोन पर हल्का */let D;try{D=SG.liveData()}catch(e){return}
   try{await GTK.ec()}catch(e){el.innerHTML='<p class="note" style="margin:6px">चार्ट लोड नहीं हुआ — ऐप अपडेट करें</p>';return}
   const e=window.echarts;let c=e.getInstanceByDom(el);if(!c){c=e.init(el,null,{renderer:"canvas"});try{new ResizeObserver(()=>c.resize()).observe(el)}catch(x){}}
   const dot=(x,col,sym,sz)=>({value:[x.ts,x.y!=null?x.y:x.amt],x,itemStyle:{color:col,borderColor:"#fff",borderWidth:2},symbol:sym||"circle",symbolSize:sz||12});
@@ -490,7 +518,8 @@ SG.liveDraw=async function(){const el=document.querySelector(".glv-ch");if(!el||
   catch(err){console.warn("glv chart",err);el.innerHTML='<p class="note" style="margin:6px">चार्ट नहीं बना — ऊपर के आँकड़े सही हैं</p>';return}
   SG._lvc=c};
 /* सूची की पंक्ति दबाओ = चार्ट पर वही 📤 डॉट दिखे */
-document.addEventListener("click",ev=>{const b=ev.target.closest("[data-glvo]");if(!b||!SG._lvc)return;const ts=+b.dataset.glvo;
+document.addEventListener("toggle",ev=>{const d=ev.target;if(d&&d.classList&&d.classList.contains("glv-gd")&&d.open)SG.liveDraw()},true);
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-glvo]");if(!b)return;const gd=document.querySelector(".glv-gd");if(gd&&!gd.open){gd.open=true;return}if(!SG._lvc)return;const ts=+b.dataset.glvo;
   try{const D=SG.liveData(),i=D.outs.findIndex(o=>o.ts===ts);if(i<0)return;SG._lvc.dispatchAction({type:"showTip",seriesIndex:2,dataIndex:i});SG._lvc.dispatchAction({type:"highlight",seriesIndex:2,dataIndex:i});
     const ch=document.querySelector(".glv-ch");if(ch&&ch.scrollIntoView)ch.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}});
 const css=document.createElement("style");css.textContent=`
@@ -503,6 +532,15 @@ const css=document.createElement("style");css.textContent=`
 .glv-lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted)}.glv-lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:-1px}
 .glv-lg i.ln{width:14px;height:3px;border-radius:2px;background:#1e3a8a;vertical-align:2px}.glv-lg i.tri{width:0;height:0;border-radius:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid #dc2626}
 .glv-oh{margin:10px 0 4px;font-size:14.5px}.glv-oh small{color:var(--muted);font-weight:600;margin-left:4px}
+.gs{margin:8px 0 4px}.gs-l{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.gs-r{display:grid;grid-template-columns:42px 22px minmax(0,1fr) auto;column-gap:6px;row-gap:2px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:6px 9px;background:var(--surface)}
+.gs-r time{font-size:12px;font-weight:700;color:var(--muted)}.gs-r>i{font-style:normal;font-size:16px;text-align:center}
+.gs-t{font-size:13.5px;font-weight:600;line-height:1.25;min-width:0;overflow-wrap:anywhere}.gs-a{text-align:right;line-height:1.15}.gs-a b{font-size:15px;font-weight:800;white-space:nowrap}.gs-a small{display:block;font-size:11.5px;font-weight:700}
+.gs-b{grid-column:2/-1;display:flex;align-items:center;gap:6px}.gs-b em{display:block;height:6px;border-radius:4px;background:var(--hdr2,var(--leaf));opacity:.55;flex:none;max-width:60%}.gs-b small{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.gs-r .p{color:var(--leaf)}.gs-r .m{color:var(--chili)}.gs-r .g{color:var(--leaf)}.gs-r .r{color:var(--chili)}.gs-r .b{color:var(--sky)}
+.gs-r.cnt.r{border-color:var(--chili);border-width:2px}.gs-r.out{border-left:4px solid var(--chili)}.gs-r.cnt{border-left:4px solid var(--leaf)}.gs-r.open{border-left:4px solid var(--muted)}
+.gs-old>summary,.glv-gd>summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-weight:700;color:var(--hdr2,var(--ink));padding:2px 4px}
+.gs-old[open]>summary{margin-bottom:4px}.glv-gd{margin-top:8px;border-top:1px dashed var(--line);padding-top:4px}
 .glv-ol{display:grid;gap:5px}.glv-o{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line,#e5e7eb);background:var(--card,#fff);color:var(--ink);border-radius:12px;padding:8px 10px;font:inherit}
 .glv-o i{font-style:normal;font-size:18px}.glv-o span{flex:1;min-width:0}.glv-o b{display:block;font-size:14.5px}.glv-o small{color:var(--muted);font-size:12px}
 .glv-o em{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}.glv-o em.g{background:#dcfce7;color:#15803d}.glv-o em.o{background:#ffedd5;color:#c2410c}
