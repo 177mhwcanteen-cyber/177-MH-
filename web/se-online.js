@@ -117,7 +117,7 @@ if(window.SX)SX.orderSet=(id,status,extra)=>SON.step(id,status,extra);
 const ago=ts=>{const m=Math.floor((Date.now()-num(ts))/60000);return m<1?"अभी":m<60?m+" मि पहले":Math.floor(m/60)+" घं पहले"};
 SON.sheet=function(){if(window.SRG)SRG.silence();const L=SX.orders||[];const link=SON.link();
   const card=o=>{const p=SON.parse(o),st=o.status||"new",[ic,tx]=ST[st]||["",st],old=st==="new"&&Date.now()-num(o.ts)>3*60000;
-    const items=(window.SRK?SRK.sortItems(o.items||[]):(o.items||[])).map(x=>{const r=window.SRK?SRK.norm((item(x.id)||{}).rack):"";return `${r?`<i class="son-rk">📍${esc(r)}</i> `:""}${esc(SE.capNm(x.n))} <b>${fq(num(x.q),x.u||"pc")}</b>`}).join(" · ");/* 📍 रैक के क्रम में — एक चक्कर में पूरा ऑर्डर */
+    const items=(window.SRK?SRK.sortItems(o.items||[]):(o.items||[])).map(x=>{const r=window.SRK?SRK.norm((item(x.id)||{}).rack):"",ff=(item(x.id)||{}).cat==="fast";/* 🍕 12-12: फास्ट फूड = डोसा पॉइंट पर बनाना */return `${r?`<i class="son-rk">📍${esc(r)}</i> `:""}${ff?"🍕 ":""}${esc(SE.capNm(x.n))} <b>${fq(num(x.q),x.u||"pc")}</b>`}).join(" · ");/* 📍 रैक के क्रम में — एक चक्कर में पूरा ऑर्डर */
     const est=p.total||(o.items||[]).reduce((a,x)=>a+num(x.q)*num(x.s),0);const eta=o.etaTs?new Date(o.etaTs).toLocaleTimeString("hi-IN",{hour:"numeric",minute:"2-digit"}):"";
     const sk=SON.storeOf(o),so=SON.STORES[sk]||{i:"🏬",n:sk},sph=sk!=="mh"?SON.storePh(sk):"",gp=p.grp?String(p.grp).split("/"):null;
     return `<div class="card2 son-o ${st}${old?" late":""} son-s-${esc(sk)}"><div class="son-sb"><span>${so.i} ${esc(so.n)}</span>${gp?`<i>🧺 एक ही ग्राहक के ${esc(gp[1]||"")} ऑर्डर</i>`:""}</div><div class="son-h"><span class="son-st">${ic} ${tx}</span><b>${esc(o.name||"ग्राहक")}</b><small>${ago(o.ts)}${eta?" · ⏱️ "+eta:""}</small></div>

@@ -25,7 +25,8 @@ def fsv(v):
     return {"nullValue": None}
 
 
-MH = {"items": [{"id": "a1", "n": "AMUL KOOL CAFE 200ML", "u": "pc", "s": 30, "c": "daily", "k": 1}, {"id": "a2", "n": "20-20 KAJU 250G", "u": "pc", "s": 320, "c": "kirana", "k": 1}],
+MH = {"items": [{"id": "a1", "n": "AMUL KOOL CAFE 200ML", "u": "pc", "s": 30, "c": "daily", "k": 1}, {"id": "a2", "n": "20-20 KAJU 250G", "u": "pc", "s": 320, "c": "kirana", "k": 1},
+                {"id": "ff-dosa-masala", "n": "MASALA DOSA", "u": "plate", "s": 70, "c": "fast", "k": 1}],
       "cfg": {"on": True, "stockOnly": True, "fee": 20, "freeAbove": 0, "eta": 30, "open": "00:00", "close": "23:59", "del": True, "pick": True, "phone": "9829000000"}, "phone": "9829000000"}
 SX = {"items": [{"id": "tamatar", "n": "टमाटर", "e": "Tomato", "u": "kg", "s": 30, "c": "sabzi", "p": "img/tamatar.jpg"}, {"id": "palak", "n": "पालक", "e": "Spinach", "u": "kg", "s": 40, "c": "patta"}, {"id": "seb", "n": "सेब", "e": "Apple", "u": "kg", "s": 160, "c": "fal"}]}
 
@@ -70,17 +71,27 @@ async def main():
         await c.add_init_script("window.__rsClock='17:30';if(!localStorage.getItem('mh_acc'))localStorage.setItem('mh_acc',JSON.stringify({nm:'Ramesh',ph:'9876543210'}));localStorage.setItem('mh_me',JSON.stringify({nm:'Ramesh',ph:'9876543210',ll:'25.7461,71.3926'}))")
         await c.goto("http://127.0.0.1:8793/order/"); await c.wait_for_timeout(1500)
 
-        # 1) पहले "क्या मँगाना है?" — तीन दुकानें
-        assert await c.locator(".chc").count() == 3, await c.inner_text("#m")
+        # 1) पहले "क्या मँगाना है?" — चार दुकानें (🍕 फास्ट फूड 12-12 से अलग, बनता 177 कैंटीन में)
+        assert await c.locator(".chc").count() == 4, await c.inner_text("#m")
         t = await c.inner_text("#m")
-        assert "Vegetables" in t and "Restaurant" in t and "Grocery" in t, t
+        assert "Vegetables" in t and "Restaurant" in t and "Grocery" in t and "Fast food" in t, t
+        assert await c.evaluate("stOf({c:'fast'})==='fast'&&oSt({c:'fast'})==='mh'&&dlv('sabji')==='mh'&&dlv('rasoi')==='rasoi'"), "फास्ट फूड का ऑर्डर/बिल 177 वाले में, डिलीवरी 177 से"
         await c.screenshot(path=f"{SHOTS}/st1-chooser.png")
         # 2) 🥬 सब्ज़ी: सब्ज़ी एक्सप्रेस के भाव, फोटो उसकी साइट से
         await c.click('.chc[data-st="sabji"]'); await c.wait_for_timeout(300)
         t = await c.inner_text("#m")
         assert "TOMATO" in t and "SPINACH" in t and "APPLE" in t and "KOOL" not in t, t
         assert "sabji-express-app/img/tamatar.jpg" in await c.evaluate("document.querySelector('#m').innerHTML")
-        assert await c.locator('#stores [data-st]').count() == 3
+        assert await c.locator('#stores [data-st]').count() == 4
+        await c.click('#stores [data-st="fast"]'); await c.wait_for_timeout(300)
+        t = await c.inner_text("#m"); assert "MASALA DOSA" in t and "KOOL" not in t and "TOMATO" not in t, t
+        assert "Dosa" in await c.inner_text("#cats"), await c.inner_text("#cats")
+        await c.screenshot(path=f"{SHOTS}/st1b-fastfood.png")
+        # 🔎 दूसरी दुकान का सामान खोजने पर भी मिले
+        await c.fill("#q", "kool"); await c.wait_for_timeout(400)
+        t = await c.inner_text("#m"); assert "Found in other shops" in t and "KOOL" in t, t
+        await c.fill("#q", ""); await c.wait_for_timeout(300)
+        await c.click('#stores [data-st="sabji"]'); await c.wait_for_timeout(300)
         await c.click('#m [data-p="sx-tamatar"]'); await c.wait_for_timeout(150)
         # 3) 🍛 रसोई: पहली बार वेज/नॉन-वेज पूछे
         await c.click('#stores [data-st="rasoi"]'); await c.wait_for_timeout(400)
@@ -103,7 +114,7 @@ async def main():
         assert "4 items" in await c.inner_text("#cbar")
         # 5) कार्ट: दुकान-वार
         await c.click("#cbar"); await c.wait_for_timeout(300)
-        assert await c.locator("#ov .csh").count() == 3 and "3 shops" in await c.inner_text("#ov")
+        assert await c.locator("#ov .csh").count() == 3 and "2 separate deliveries" in await c.inner_text("#ov") and "दो अलग डिलीवरी" in await c.inner_text("#ov"), "177 + रसोई = दो अलग डिलीवरी"
         t = await c.inner_text("#ov"); assert "minimum 30 min" in t and "delivery partner is free" in t and "Marwar Rasoi · Your bill" in t and await c.locator('[data-pay="u"][aria-pressed="true"]').count() == 1, "15-11: दुकान-वार समय + बिल + UPI पहले से चुना"
         await c.screenshot(path=f"{SHOTS}/st5-cart.png", full_page=True)
         assert await c.locator("#loc").count() == 0, "लोकेशन (lat/lng) का बटन नहीं"
