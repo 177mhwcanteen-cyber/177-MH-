@@ -42,7 +42,7 @@ async def main():
         for k in ["sau", "spc", "sud", "sch", "khula"]:
             assert await pg.locator(f'#hmMain [data-hmgo="{k}"]').count() >= 1, k
         r = await pg.evaluate("""(async()=>{const W=t=>new Promise(r=>setTimeout(r,t));const o={};
-          S.presence=[{uid:'zz',nm:'मुकेश',pending:2,obErr:'permission-denied',ts:Date.now()}];
+          S.presence=[{uid:'zz',name:'मुकेश',pending:2,obErr:'permission-denied',ts:Date.now()}];
           SMN.closeHome();SMN.home();await W(150);o.att=!!document.querySelector('#hmMain .smn-attn[data-hmgo="sau"]');
           o.attTxt=(document.querySelector('#hmMain .smn-attn')||{}).textContent||'';
           document.querySelector('#hmMain [data-hmgo="sch"]').click();await W(400);o.tab=S.tab;o.sel=S.repSel;

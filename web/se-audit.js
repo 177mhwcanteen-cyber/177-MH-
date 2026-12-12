@@ -74,7 +74,8 @@ SAU.gapHTML=function(d){let G;try{G=SAU.gaps(d)}catch(e){return ""}if(!G.length)
   <ul>${G.slice(0,12).map(g=>`<li><b>#${g.s}</b> — ${E(g.prev.no)} (${E(nm(g.prev))} ${tm(g.prev)}) और ${E(g.next.no)} (${E(nm(g.next))} ${tm(g.next)}) के बीच${nm(g.prev)===nm(g.next)?` → <b>${E(nm(g.prev))}</b> से पूछें`:""}</li>`).join("")}${G.length>12?`<li>+${G.length-12} और</li>`:""}</ul></div>`};
 /* 🛟 12-12 (विक्रम जी: "अटके बिलों का सुधार", बिलिंग कभी न रुके): किस साथी के फोन में कितने बिल भेजने बाकी (presence.pending, पिछले 24 घंटे)
    + जो बचाए बिल (days/_obx) मालिक के फोन से भी नहीं चढ़े (OBR.left)। सिर्फ़ जानकारी + "अभी चढ़ाएँ" — कुछ नहीं रुकता, कुछ नहीं मिटता। */
-SAU.stuck=function(){const now=Date.now(),P=((typeof S!=="undefined"&&S.presence)||[]).filter(p=>p&&!p.owner&&(+p.pending||0)>0&&now-(+p.ts||0)<864e5)
+SAU.stuck=function(){let me="";try{me=typeof biller==="function"?biller():""}catch(e){}/* अपना फोन नहीं — उसकी कतार वहीं ऊपर पट्टी पर दिखती है */
+  const now=Date.now(),P=((typeof S!=="undefined"&&S.presence)||[]).filter(p=>p&&!p.owner&&(!me||p.name!==me)&&(+p.pending||0)>0&&now-(+p.ts||0)<864e5)
     .map(p=>({nm:p.name||"—",n:+p.pending||0,err:p.obErr||"",ts:+p.ts||0})).sort((a,b)=>b.n-a.n);
   const L=(window.OBR&&OBR.left)||[];return {P,L,n:P.reduce((s,p)=>s+p.n,0)+L.length}};
 SAU.stuckHTML=function(){let X;try{X=SAU.stuck()}catch(e){return ""}if(!X.n)return "";const ago=t=>typeof agoTxt==="function"&&t?agoTxt(t):"";
