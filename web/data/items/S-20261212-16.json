@@ -1,0 +1,818 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-16",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "12-12 रात स्टेशनरी (विक्रम जी की फोटो): DOMS/Flair/Shape/Pilot/Camlin/Nataraj/Elkos/Goldex किट-पेन-मार्कर-टेप; रैक बाद में; गिनती जितनी बताई; Apsara 58→60",
+ "items": [
+  {
+   "id": "b8904411802265",
+   "name": "DOMS SKETCH MAX WATER COLOUR PENS 14 SHADES",
+   "short": "DOMS SKETCH MAX 14 SHADE",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904411802265",
+   "mrp": 35,
+   "sale": 33,
+   "ph": "9a3b77e3",
+   "open": {
+    "qty": 10
+   }
+  },
+  {
+   "id": "b8904411812677",
+   "name": "DOMS SUPERMAN STATIONERY KIT",
+   "short": "DOMS SUPERMAN STAT KIT",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904411812677",
+   "mrp": 150,
+   "sale": 145,
+   "ph": "489d8f30"
+  },
+  {
+   "id": "b8906073775147",
+   "name": "DOMS ART STROKES ART KIT",
+   "short": "DOMS ART STROKES KIT",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906073775147",
+   "mrp": 145,
+   "sale": 136,
+   "ph": "a6d7dc88",
+   "open": {
+    "qty": 5
+   }
+  },
+  {
+   "id": "b8904411813216",
+   "name": "DOMS WONDER WOMAN STATIONERY KIT",
+   "short": "DOMS WONDER WOMAN KIT",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904411813216",
+   "mrp": 150,
+   "sale": 145,
+   "ph": "5e32163a"
+  },
+  {
+   "id": "b8904389824788",
+   "name": "SHAPE LITTLE EXPLORER 4 IN 1 PUZZLE SET",
+   "short": "SHAPE 4IN1 PUZZLE SET",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904389824788",
+   "mrp": 300,
+   "sale": 265,
+   "ph": "1871c52b",
+   "open": {
+    "qty": 2
+   }
+  },
+  {
+   "id": "b8901765098320",
+   "name": "FLAIR COLOUR COASTER KIT",
+   "short": "FLAIR COLOUR COASTER KIT",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8901765098320",
+   "mrp": 100,
+   "sale": 94,
+   "ph": "6da161bd",
+   "open": {
+    "qty": 5
+   }
+  },
+  {
+   "id": "b8906073787393",
+   "name": "DOMS LONG WAX CRAYONS 12 SHADES",
+   "short": "DOMS LONG WAX CRAYON 12",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906073787393",
+   "mrp": 20,
+   "sale": 19,
+   "ph": "9418135d",
+   "open": {
+    "qty": 20
+   }
+  },
+  {
+   "id": "b8904411800636",
+   "name": "DOMS FUN FIESTA ART KIT",
+   "short": "DOMS FUN FIESTA KIT",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904411800636",
+   "mrp": 100,
+   "sale": 94,
+   "ph": "81c1aab9",
+   "open": {
+    "qty": 5
+   }
+  },
+  {
+   "id": "b8906073774270",
+   "name": "DOMS AQUA COLOUR CAKES 12 SHADES",
+   "short": "DOMS AQUA COLOUR CAKE 12",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906073774270",
+   "mrp": 65,
+   "sale": 62,
+   "ph": "4402f7b4",
+   "open": {
+    "qty": 5
+   }
+  },
+  {
+   "id": "b8908000034457",
+   "name": "DOMS COLOUR PENCILS 12 SHADES",
+   "short": "DOMS COLOUR PENCIL 12",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8908000034457",
+   "mrp": 59,
+   "sale": 57,
+   "ph": "2b9d6bb1",
+   "open": {
+    "qty": 5
+   }
+  },
+  {
+   "id": "g-shape-highlighter-pc",
+   "name": "SHAPE MARK HIGHLIGHTER",
+   "short": "SHAPE HIGHLIGHTER",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 25,
+   "sale": 25,
+   "perPack": 5,
+   "ph": "1a7f8281",
+   "open": {
+    "qty": 10
+   },
+   "tag": 1
+  },
+  {
+   "id": "b8904389803172",
+   "name": "SHAPE HIGHLIGHTERS 5 PCS PACK",
+   "short": "SHAPE HIGHLIGHTER 5PC",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904389803172",
+   "mrp": 125,
+   "sale": 125,
+   "perPack": 5,
+   "packOf": "g-shape-highlighter-pc",
+   "track": false,
+   "ph": "1a7f8281"
+  },
+  {
+   "id": "b8906073788000",
+   "name": "DOMS WAX CRAYONS 10 SHADES",
+   "short": "DOMS WAX CRAYON 10",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906073788000",
+   "mrp": 10,
+   "sale": 10,
+   "ph": "5c0968d8",
+   "open": {
+    "qty": 10
+   }
+  },
+  {
+   "id": "g-doms-refilo-permanent-marker-pc",
+   "name": "DOMS REFILO PERMANENT MARKER PEN",
+   "short": "DOMS REFILO PERM MARKER",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 20,
+   "sale": 20,
+   "perPack": 10,
+   "ph": "1887c639",
+   "tag": 1
+  },
+  {
+   "id": "b8906073774140",
+   "name": "DOMS REFILO PERMANENT MARKER BOX (10 PC)",
+   "short": "DOMS REFILO PERM MKR 10",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906073774140",
+   "mrp": 200,
+   "sale": 200,
+   "perPack": 10,
+   "packOf": "g-doms-refilo-permanent-marker-pc",
+   "track": false,
+   "ph": "1887c639"
+  },
+  {
+   "id": "g-camlin-bold-e-whiteboard-marker-pc",
+   "name": "CAMLIN BOLD-E WHITEBOARD MARKER",
+   "short": "CAMLIN BOLD-E WB MARKER",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 28,
+   "sale": 25,
+   "perPack": 10,
+   "ph": "dd0051a5",
+   "tag": 1
+  },
+  {
+   "id": "g-camlin-bold-e-whiteboard-marker-box-10",
+   "name": "CAMLIN BOLD-E WHITEBOARD MARKER BOX (10 PC)",
+   "short": "CAMLIN BOLD-E WB 10PC",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 280,
+   "sale": 250,
+   "perPack": 10,
+   "packOf": "g-camlin-bold-e-whiteboard-marker-pc",
+   "track": false,
+   "ph": "dd0051a5",
+   "tag": 1
+  },
+  {
+   "id": "b8901425029954",
+   "name": "CAMLIN FINE TIP PERMANENT MARKER BLACK BOX (10 PC)",
+   "short": "CAMLIN FINE TIP BLK 10PC",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8901425029954",
+   "mrp": 100,
+   "sale": 100,
+   "perPack": 10,
+   "packOf": "g-camlin-fine-tip-permanent-marker-black-pc",
+   "track": false,
+   "ph": "82666e4a"
+  },
+  {
+   "id": "g-camlin-fine-tip-permanent-marker-black-pc",
+   "name": "CAMLIN FINE TIP PERMANENT MARKER BLACK",
+   "short": "CAMLIN FINE TIP PERMANEN",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 10,
+   "sale": 10,
+   "perPack": 10,
+   "inq": 20,
+   "bill": "12-12 विक्रम जी: 2 डिब्बे"
+  },
+  {
+   "id": "b8906073771248",
+   "name": "DOMS EXTRA LONG WAX CRAYONS 12+1",
+   "short": "DOMS XLONG WAX CRAYON 13",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906073771248",
+   "mrp": 30,
+   "sale": 29,
+   "ph": "b668b11c"
+  },
+  {
+   "id": "g-tirupati-double-side-foam-tape-pc",
+   "name": "TIRUPATI DOUBLE SIDE FOAM TAPE 1 YDS",
+   "short": "TIRUPATI FOAM TAPE 1YD",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 20,
+   "sale": 20,
+   "perPack": 12,
+   "ph": "316e4ee7",
+   "tag": 1
+  },
+  {
+   "id": "g-tirupati-double-side-foam-tape-pack-12",
+   "name": "TIRUPATI DOUBLE SIDE FOAM TAPE PACK (12 PC)",
+   "short": "TIRUPATI FOAM TAPE 12PC",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 240,
+   "sale": 240,
+   "perPack": 12,
+   "packOf": "g-tirupati-double-side-foam-tape-pc",
+   "track": false,
+   "ph": "316e4ee7",
+   "tag": 1
+  },
+  {
+   "id": "b8904411803026",
+   "name": "DOMS ACRYLIC COLOURS 12 SHADES 15ML TIN",
+   "short": "DOMS ACRYLIC 12X15ML",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904411803026",
+   "mrp": 250,
+   "sale": 231,
+   "ph": "5883a0f3",
+   "open": {
+    "qty": 2
+   }
+  },
+  {
+   "id": "g-kansuee-double-sided-foam-tape-pc",
+   "name": "KANSUEE DOUBLE SIDED FOAM TAPE",
+   "short": "KANSUEE FOAM TAPE",
+   "cat": "stationery",
+   "unit": "pc",
+   "sale": 10,
+   "perPack": 24,
+   "ph": "51340c1d",
+   "open": {
+    "qty": 48
+   },
+   "tag": 1
+  },
+  {
+   "id": "g-kansuee-double-sided-foam-tape-pack-24",
+   "name": "KANSUEE DOUBLE SIDED FOAM TAPE PACK (24 PC)",
+   "short": "KANSUEE FOAM TAPE 24PC",
+   "cat": "stationery",
+   "unit": "pc",
+   "sale": 240,
+   "perPack": 24,
+   "packOf": "g-kansuee-double-sided-foam-tape-pc",
+   "track": false,
+   "ph": "51340c1d",
+   "tag": 1
+  },
+  {
+   "id": "b8906136383593",
+   "name": "FIGO A9 HITECH PEN 0.6MM",
+   "short": "FIGO A9 HITECH PEN",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906136383593",
+   "mrp": 30,
+   "sale": 30,
+   "ph": "7151458c"
+  },
+  {
+   "id": "b8906073772733",
+   "name": "DOMS WHITENER CORRECTION PEN 7ML",
+   "short": "DOMS WHITENER PEN 7ML",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906073772733",
+   "mrp": 25,
+   "sale": 24,
+   "ph": "73a572a9",
+   "open": {
+    "qty": 10
+   }
+  },
+  {
+   "id": "b8901238910005",
+   "name": "KANGARO STAPLES NO.10-1M",
+   "short": "KANGARO STAPLES NO.10",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8901238910005",
+   "mrp": 12,
+   "sale": 10,
+   "ph": "876346c3",
+   "open": {
+    "qty": 20
+   }
+  },
+  {
+   "id": "b8908000034211",
+   "name": "DOMS DUST FREE ERASER",
+   "short": "DOMS DUST FREE ERASER",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8908000034211",
+   "mrp": 3,
+   "sale": 3,
+   "perPack": 20,
+   "ph": "849ab229"
+  },
+  {
+   "id": "b8908000034204",
+   "name": "DOMS DUST FREE ERASER BOX (20 PC)",
+   "short": "DOMS DUST FREE ERASER 20",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8908000034204",
+   "mrp": 60,
+   "sale": 60,
+   "perPack": 20,
+   "packOf": "b8908000034211",
+   "track": false,
+   "ph": "16547fb4"
+  },
+  {
+   "id": "g-nataraj-hidey-pencil-pc",
+   "name": "NATARAJ HIDEY CAMOUFLAGE PENCIL",
+   "short": "NATARAJ HIDEY PENCIL",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 7,
+   "sale": 7,
+   "perPack": 10,
+   "ph": "4918c2c0",
+   "open": {
+    "qty": 50
+   },
+   "tag": 1
+  },
+  {
+   "id": "b8901324062670",
+   "name": "NATARAJ HIDEY CAMOUFLAGE PENCILS (10 PC)",
+   "short": "NATARAJ HIDEY PENCIL 10",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8901324062670",
+   "mrp": 70,
+   "sale": 70,
+   "perPack": 10,
+   "packOf": "g-nataraj-hidey-pencil-pc",
+   "track": false,
+   "ph": "4918c2c0"
+  },
+  {
+   "id": "b8906168990035",
+   "name": "PILOT HI-TECPOINT V7 CARTRIDGE PEN BLUE",
+   "short": "PILOT V7 PEN BLUE",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906168990035",
+   "mrp": 60,
+   "sale": 60,
+   "ph": "37abe552",
+   "open": {
+    "qty": 6
+   }
+  },
+  {
+   "id": "b8906073784583",
+   "name": "DOMS MODELLING CLAY 8 SHADES 100G",
+   "short": "DOMS CLAY 8 SHADE 100G",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906073784583",
+   "mrp": 60,
+   "sale": 58,
+   "ph": "8a89d49b",
+   "open": {
+    "qty": 5
+   }
+  },
+  {
+   "id": "b8901765080493",
+   "name": "FLAIR GOOD LUCK KIT",
+   "short": "FLAIR GOOD LUCK KIT",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8901765080493",
+   "mrp": 20,
+   "sale": 20,
+   "ph": "fbb4152d",
+   "open": {
+    "qty": 10
+   }
+  },
+  {
+   "id": "b8908000034266",
+   "name": "DOMS EXTRA LONG PENCIL SHARPENER",
+   "short": "DOMS XLONG SHARPENER",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8908000034266",
+   "mrp": 5,
+   "sale": 5,
+   "perPack": 20,
+   "ph": "93b72a5e"
+  },
+  {
+   "id": "b8908000034259",
+   "name": "DOMS EXTRA LONG SHARPENER BOX (20 PC)",
+   "short": "DOMS XLONG SHARPENER 20",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8908000034259",
+   "mrp": 100,
+   "sale": 100,
+   "perPack": 20,
+   "packOf": "b8908000034266",
+   "track": false,
+   "ph": "93b72a5e"
+  },
+  {
+   "id": "b8906073779022",
+   "name": "DOMS WOW KIT",
+   "short": "DOMS WOW KIT",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906073779022",
+   "mrp": 49,
+   "sale": 46,
+   "ph": "12afde95",
+   "open": {
+    "qty": 6
+   }
+  },
+  {
+   "id": "b8906033571802",
+   "name": "TAPI JELLY BALL MIX FRUIT CANDY JAR (125 PC)",
+   "short": "TAPI JELLY BALL JAR 125",
+   "cat": "kirana",
+   "unit": "pc",
+   "barcode": "8906033571802",
+   "mrp": 125,
+   "sale": 120,
+   "ph": "a4d91431"
+  },
+  {
+   "id": "b8904411801756",
+   "name": "DOMS GEO TRON MATHEMATICAL DRAWING INSTRUMENTS",
+   "short": "DOMS GEOTRON GEOMETRY",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904411801756",
+   "mrp": 110,
+   "sale": 105,
+   "ph": "b07d153f"
+  },
+  {
+   "id": "b8904389805848",
+   "name": "SHAPE WHITE GLUE 45G",
+   "short": "SHAPE WHITE GLUE 45G",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904389805848",
+   "mrp": 25,
+   "sale": 25,
+   "ph": "60fce5dc"
+  },
+  {
+   "id": "b8904389805855",
+   "name": "SHAPE WHITE GLUE 100G",
+   "short": "SHAPE WHITE GLUE 100G",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904389805855",
+   "mrp": 60,
+   "sale": 60,
+   "ph": "4e7f04ab"
+  },
+  {
+   "id": "b8904389815809",
+   "name": "SHAPE GLUE STICK 8G",
+   "short": "SHAPE GLUE STICK 8G",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904389815809",
+   "mrp": 25,
+   "sale": 25,
+   "ph": "61258c4c"
+  },
+  {
+   "id": "b8906168999892",
+   "name": "PILOT HI-TECPOINT V7 CARTRIDGE PEN RED",
+   "short": "PILOT V7 PEN RED",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906168999892",
+   "mrp": 60,
+   "sale": 60,
+   "ph": "3f635b94",
+   "open": {
+    "qty": 6
+   }
+  },
+  {
+   "id": "b8906168990059",
+   "name": "PILOT HI-TECPOINT V5 CARTRIDGE PEN BLACK + FREE REFILL",
+   "short": "PILOT V5 PEN BLACK",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8906168990059",
+   "mrp": 60,
+   "sale": 60,
+   "ph": "faeeeb0a",
+   "open": {
+    "qty": 6
+   }
+  },
+  {
+   "id": "b8901324055795",
+   "name": "APSARA PLATINUM EXTRA DARK PENCILS 10 PC",
+   "short": "APSARA PLATINUM EXTRA DA",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 60,
+   "sale": 60,
+   "upd": {
+    "sale": {
+     "from": 58,
+     "to": 60
+    },
+    "mrp": {
+     "from": 58,
+     "to": 60
+    }
+   }
+  },
+  {
+   "id": "g-apsara-platinum-extra-dark-pencils-1-pc-pc",
+   "name": "APSARA PLATINUM EXTRA DARK PENCIL 1 PC",
+   "short": "APSARA PLATINUM EXTRA DA",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 6,
+   "sale": 6,
+   "upd": {
+    "sale": {
+     "from": 5.8,
+     "to": 6
+    },
+    "mrp": {
+     "from": 5.8,
+     "to": 6
+    }
+   }
+  },
+  {
+   "id": "g-tirupati-double-side-foam-tape-24mm-roll",
+   "name": "TIRUPATI DOUBLE SIDE FOAM TAPE 24MM ROLL",
+   "short": "TIRUPATI FOAM TAPE 24MM",
+   "cat": "stationery",
+   "unit": "pc",
+   "sale": 60,
+   "ph": "bd2abcb6",
+   "tag": 1
+  },
+  {
+   "id": "b8908000034563",
+   "name": "DOMS TEMPERA COLOURS 12 SHADES",
+   "short": "DOMS TEMPERA COLOUR 12",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8908000034563",
+   "mrp": 20,
+   "sale": 20,
+   "ph": "cf2020e3"
+  },
+  {
+   "id": "g-transparent-packing-tape-roll",
+   "name": "TRANSPARENT PACKING TAPE ROLL",
+   "short": "TRANSPARENT PACKING TAPE",
+   "cat": "stationery",
+   "unit": "pc",
+   "sale": 50,
+   "ph": "f2da4fc9",
+   "open": {
+    "qty": 6
+   },
+   "tag": 1
+  },
+  {
+   "id": "g-transparent-tape-small-roll",
+   "name": "TRANSPARENT TAPE SMALL ROLL",
+   "short": "TRANSPARENT TAPE SMALL",
+   "cat": "stationery",
+   "unit": "pc",
+   "sale": 25,
+   "ph": "6d3c9d62",
+   "open": {
+    "qty": 20
+   },
+   "tag": 1
+  },
+  {
+   "id": "g-flair-mr-grip-ball-pen-blue-pc",
+   "name": "FLAIR MR. GRIP BALL PEN BLUE",
+   "short": "FLAIR MR GRIP PEN BLUE",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 7,
+   "sale": 5,
+   "perPack": 5,
+   "ph": "4a63f71f",
+   "tag": 1
+  },
+  {
+   "id": "b8901765118387",
+   "name": "FLAIR MR. GRIP BALL PEN BLUE (5 PC)",
+   "short": "FLAIR MR GRIP PEN 5PC",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8901765118387",
+   "mrp": 35,
+   "sale": 25,
+   "perPack": 5,
+   "packOf": "g-flair-mr-grip-ball-pen-blue-pc",
+   "track": false,
+   "ph": "4a63f71f"
+  },
+  {
+   "id": "g-elkos-better-ball-pen-blue-pc",
+   "name": "ELKOS BETTER BALL PEN BLUE",
+   "short": "ELKOS BETTER PEN BLUE",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 7,
+   "sale": 5,
+   "perPack": 5,
+   "ph": "3d9766ec",
+   "tag": 1
+  },
+  {
+   "id": "b8904314000508",
+   "name": "ELKOS BETTER BALL PEN BLUE (5 PC)",
+   "short": "ELKOS BETTER PEN 5PC",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904314000508",
+   "mrp": 35,
+   "sale": 25,
+   "perPack": 5,
+   "packOf": "g-elkos-better-ball-pen-blue-pc",
+   "track": false,
+   "ph": "3d9766ec"
+  },
+  {
+   "id": "g-goldex-klassy-ball-pen-red-pc",
+   "name": "GOLDEX KLASSY BALL PEN RED",
+   "short": "GOLDEX KLASSY RED",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 6,
+   "sale": 6,
+   "perPack": 5,
+   "ph": "75293328",
+   "tag": 1
+  },
+  {
+   "id": "b8904146800536",
+   "name": "GOLDEX KLASSY BALL PEN RED (5 PC)",
+   "short": "GOLDEX KLASSY RED 5PC",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904146800536",
+   "mrp": 30,
+   "sale": 30,
+   "perPack": 5,
+   "packOf": "g-goldex-klassy-ball-pen-red-pc",
+   "track": false,
+   "ph": "75293328"
+  },
+  {
+   "id": "g-doms-inxtra-ball-pen-black-pc",
+   "name": "DOMS INXTRA 0.7 BALL PEN BLACK",
+   "short": "DOMS INXTRA BLACK",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 6,
+   "sale": 6,
+   "perPack": 5,
+   "ph": "d3b2b886",
+   "tag": 1
+  },
+  {
+   "id": "b8904411803866",
+   "name": "DOMS INXTRA 0.7 BALL PEN BLACK (5 PC)",
+   "short": "DOMS INXTRA BLACK 5PC",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904411803866",
+   "mrp": 30,
+   "sale": 30,
+   "perPack": 5,
+   "packOf": "g-doms-inxtra-ball-pen-black-pc",
+   "track": false,
+   "ph": "d3b2b886"
+  },
+  {
+   "id": "g-elkos-clear-ball-pen-black-pc",
+   "name": "ELKOS CLEAR BALL PEN BLACK",
+   "short": "ELKOS CLEAR BLACK",
+   "cat": "stationery",
+   "unit": "pc",
+   "mrp": 5,
+   "sale": 5,
+   "perPack": 5,
+   "ph": "fa66374d",
+   "tag": 1
+  },
+  {
+   "id": "b8904314002175",
+   "name": "ELKOS CLEAR BALL PEN BLACK (5 PC)",
+   "short": "ELKOS CLEAR BLACK 5PC",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8904314002175",
+   "mrp": 25,
+   "sale": 25,
+   "perPack": 5,
+   "packOf": "g-elkos-clear-ball-pen-black-pc",
+   "track": false,
+   "ph": "fa66374d"
+  }
+ ]
+}
