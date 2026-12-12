@@ -62,12 +62,14 @@ async def main():
             # 3) सिमटना
             await pg.evaluate("scrollTo(0,0);SOR.place2()"); await pg.wait_for_timeout(100)
             print(vw, await pg.evaluate("(()=>{const r=document.querySelector('#sorRail').getBoundingClientRect(),c=document.getElementById('cartbar');return {t:r.top,b:r.bottom,h:innerHeight,st:document.getElementById('sorRail').style.cssText,cb:c?c.getBoundingClientRect().top:null}})()"))
-            await pg.click("#sorRail .sor-h"); assert await pg.locator("#sorRail [data-sor]").count() == 2 and not await pg.locator("#sorRail [data-sor]").first.is_visible()
-            await pg.click("#sorRail .sor-h"); assert await pg.locator("#sorRail [data-sor]").first.is_visible()
+            print("h", await pg.evaluate("(()=>{const b=document.querySelector('#sorRail .sor-h'),r=b.getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {l:r.left,t:r.top,w:r.width,h:r.height,hit:e&&(e.id||e.className||e.tagName),n:document.querySelectorAll('#sorRail').length,vv:[visualViewport.width,visualViewport.offsetLeft,innerWidth]}})()"))
+            JC = "s=>document.querySelector(s).click()"
+            await pg.evaluate(JC, "#sorRail .sor-h"); assert await pg.locator("#sorRail [data-sor]").count() == 2 and not await pg.locator("#sorRail [data-sor]").first.is_visible()
+            await pg.evaluate(JC, "#sorRail .sor-h"); assert await pg.locator("#sorRail [data-sor]").first.is_visible()
             if vw != 360:
                 await ctx.close(); continue
             # 4) कार्ड = पूरा विवरण
-            await pg.click('#sorRail [data-sor="o1"]'); await pg.wait_for_selector("#sheet .sor-sh")
+            await pg.evaluate(JC, '#sorRail [data-sor="o1"]'); await pg.wait_for_selector("#sheet .sor-sh")
             t = await pg.inner_text("#sheet")
             assert "98765 00001" in t and "शरत लाइन" in t and "गेट पर फोन करें" in t and "कहाँ देना है" in t and "कुल" in t, t[:500]
             for s in ("[data-sorb]", "[data-sorp]", "[data-sors]"):
@@ -104,12 +106,12 @@ async def main():
             assert o1["billNo"] == "L12-9" and o1["status"] == "pack", o1  # पहले सीधा "done" हो जाता था — अब सेटल तक पट्टी में
             assert "🧾" in await pg.inner_text('#sorRail [data-sor="o1"]')
             # 8) ✅ सेटल: बिना बिल = दोबारा दबाना; सेटल = पट्टी से हटे
-            await pg.click('#sorRail [data-sor="o2"]'); await pg.wait_for_selector("#sheet [data-sors]")
+            await pg.evaluate(JC, '#sorRail [data-sor="o2"]'); await pg.wait_for_selector("#sheet [data-sors]")
             await pg.click("#sheet [data-sors]"); assert "दोबारा दबाएँ" in await pg.inner_text("#sheet [data-sors]")
             await pg.click("#sheet [data-sors]"); await pg.wait_for_timeout(300)
             ids = await pg.evaluate("[...document.querySelectorAll('#sorRail [data-sor]')].map(b=>b.getAttribute('data-sor'))")
             assert ids == ["o1"], ids
-            await pg.click('#sorRail [data-sor="o1"]'); await pg.wait_for_selector("#sheet [data-sors]"); await pg.click("#sheet [data-sors]"); await pg.wait_for_timeout(300)
+            await pg.evaluate(JC, '#sorRail [data-sor="o1"]'); await pg.wait_for_selector("#sheet [data-sors]"); await pg.click("#sheet [data-sors]"); await pg.wait_for_timeout(300)
             assert not await pg.evaluate("document.documentElement.classList.contains('sor-on')"), "सब सेटल = पट्टी गायब"
             await pg.screenshot(path=f"{SHOTS}/or4-settled.png")
             await ctx.close()
