@@ -1,0 +1,53 @@
+# अस्थायी (सिर्फ़ शाखा claude/sabzi-board-12-12): सब्ज़ी बोर्ड की जाँच — main पर कभी नहीं
+name: t-sabzi-1212
+on:
+  push:
+    branches: [claude/sabzi-board-12-12]
+concurrency:
+  group: t-sabzi-1212
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: Asia/Kolkata
+      TESTS: "sabji bbar wt a11y layout look kabhi"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q playwright pillow numpy opencv-python-headless openpyxl==3.1.5
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-noto-core fonts-noto-color-emoji > /dev/null
+      - name: जाँच
+        run: |
+          mkdir -p out/shots
+          prep(){ rm -rf /tmp/w && cp -r www /tmp/w && mkdir -p /tmp/w/data/items && [ -f /tmp/w/data/items/index.json ] || echo '[]' > /tmp/w/data/items/index.json; }
+          prep && (python tests/layout.py /tmp/w out/shots --report out/layout.md --strict > out/layout.log 2>&1; echo "layout exit $?" >> out/summary.txt) || true
+          prep && (ONLY= python tests/a11y.py /tmp/w out/a11y > out/a11y.log 2>&1; echo "a11y exit $?" >> out/summary.txt) || true
+          for n in sabji bbar wt look kabhi; do
+            prep; if ONLY= timeout 600 python tests/$n.py /tmp/w out/t-$n > out/t-$n.log 2>&1; then echo "PASS $n" >> out/summary.txt; else echo "FAIL $n — $(tail -n 3 out/t-$n.log | tr '\n' ' ' | cut -c1-300)" >> out/summary.txt; fi
+          done
+          python - <<'PY'
+          import glob,os
+          from PIL import Image
+          for p in glob.glob("out/**/*.png",recursive=True):
+              im=Image.open(p).convert("RGB");w,h=im.size
+              if h>2600: im=im.crop((0,0,w,2600))
+              im.save(p[:-4]+".jpg",quality=60,optimize=True);os.remove(p)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out
+          path: out
+          retention-days: 3
