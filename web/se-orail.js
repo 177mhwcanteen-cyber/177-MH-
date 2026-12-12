@@ -79,8 +79,9 @@ html.sor-on body.hasside main{padding-right:calc(var(--sorw,78px) + 4px)}
 SOR.el=function(){let r=document.getElementById("sorRail");if(r)return r;SOR.css();r=document.createElement("aside");r.id="sorRail";r.setAttribute("aria-label","ऑनलाइन ऑर्डर");document.body.appendChild(r);
   r.addEventListener("click",e=>{const h=e.target.closest(".sor-h");if(h){const m=ls.get("se_sorMin")==="1"?"0":"1";ls.set("se_sorMin",m);SOR.render();return}
     const c=e.target.closest("[data-sor]");if(c)SOR.open(c.getAttribute("data-sor"))});return r};
-SOR.place2=function(){const r=document.getElementById("sorRail");if(!r)return;try{const h=document.querySelector("header");const top=h?Math.max(0,h.getBoundingClientRect().bottom):0;
-  const cb=document.getElementById("cartbar");let bot=0;if(cb&&getComputedStyle(cb).display!=="none"){const q=cb.getBoundingClientRect();if(q.height>0)bot=Math.max(0,innerHeight-q.top)}
+SOR.place2=function(){const r=document.getElementById("sorRail");if(!r)return;try{const h=document.querySelector("header");const H=innerHeight;let top=h?Math.max(0,h.getBoundingClientRect().bottom):0;
+  const cb=document.getElementById("cartbar");let bot=0;if(cb&&getComputedStyle(cb).display!=="none"){const q=cb.getBoundingClientRect();if(q.height>0&&q.top>H*.5&&q.top<H)bot=H-q.top}
+  if(top>H*.4)top=0;if(H-top-bot<120){bot=0;if(H-top<120)top=0}
   r.style.top=top+"px";r.style.bottom=bot+"px"}catch(e){}};
 SOR.render=function(){try{if(typeof S==="undefined"||!document.body)return;const L=SOR.list(),root=document.documentElement;
   const on=S.tab==="bill"&&L.length>0&&!String(S.q||"").trim()&&!S.lblMode;

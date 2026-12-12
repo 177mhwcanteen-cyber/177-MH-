@@ -60,6 +60,8 @@ async def main():
             await pg.evaluate("S.tab='bill';showTab()")
             assert await pg.evaluate("document.documentElement.classList.contains('sor-on')"), "बिलिंग पर वापस"
             # 3) सिमटना
+            await pg.evaluate("scrollTo(0,0);SOR.place2()"); await pg.wait_for_timeout(100)
+            print(vw, await pg.evaluate("(()=>{const r=document.querySelector('#sorRail').getBoundingClientRect(),c=document.getElementById('cartbar');return {t:r.top,b:r.bottom,h:innerHeight,st:document.getElementById('sorRail').style.cssText,cb:c?c.getBoundingClientRect().top:null}})()"))
             await pg.click("#sorRail .sor-h"); assert await pg.locator("#sorRail [data-sor]").count() == 2 and not await pg.locator("#sorRail [data-sor]").first.is_visible()
             await pg.click("#sorRail .sor-h"); assert await pg.locator("#sorRail [data-sor]").first.is_visible()
             if vw != 360:
