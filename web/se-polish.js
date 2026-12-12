@@ -435,6 +435,7 @@ html body .grid .card .pr .nopr{font-style:normal;font-size:12px;font-weight:700
 html body .grid .card.off .pr:has(.nopr){background:none!important;padding-left:8px}
 html body #cats2 .chip .subx{font-style:normal;font-size:11px;opacity:.75;margin-left:2px}
 html body .qpop .qn .qrt{font-weight:800;color:var(--ink)}
+html:not(.spl-q) body #grid.grid .card.addnew .pr::after{display:none}/* "नया सामान" कार्ड पूरा ही बटन है — कटा "+ A" नहीं */
 `;
 function addCss(){if($("#spl-css"))return;const st=document.createElement("style");st.id="spl-css";st.textContent=css;document.head.appendChild(st)}
 
