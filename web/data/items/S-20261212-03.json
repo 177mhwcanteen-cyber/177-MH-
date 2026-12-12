@@ -1,0 +1,50 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-03",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "12-12 गलत फोटो छिपाई (विक्रम जी: हाँ) — लाल मिर्च पर सलाद, Appleton काजू पर रैक, गोंद लड्डू पर सफ़ेद लड्डू। फोटो फ़ाइल p/ में वैसी ही रखी; सही फोटो आने पर upd photo none→null + नया ph",
+ "items": [
+  {
+   "id": "b709351303876",
+   "name": "SABUT LAL MIRCH PACKET",
+   "short": "SABUT LAL MIRCH PKT",
+   "cat": "kirana",
+   "unit": "pc",
+   "upd": {
+    "photo": {
+     "from": null,
+     "to": "none"
+    }
+   }
+  },
+  {
+   "id": "b8908019008142",
+   "name": "APPLETON ROASTED & SALTED CASHEW 250 G",
+   "short": "APPLETON ROAST KAJU 250G",
+   "cat": "kirana",
+   "unit": "pc",
+   "upd": {
+    "photo": {
+     "from": null,
+     "to": "none"
+    }
+   }
+  },
+  {
+   "id": "ms-gond-laddu",
+   "name": "GOND LADDU",
+   "short": "GOND LADDU",
+   "cat": "mithai",
+   "unit": "kg",
+   "upd": {
+    "photo": {
+     "from": null,
+     "to": "none"
+    }
+   }
+  }
+ ]
+}
