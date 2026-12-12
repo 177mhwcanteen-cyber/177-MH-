@@ -387,6 +387,20 @@ html.spl-q body #grid .card.addnew .nm{align-self:center;margin:0 8px!important;
 /* बिल-टाइप (ग्राहक/उधार/संस्था) पट्टी पतली — पहली टाइल ऊपर आए */
 html body #p-bill .modes{padding:2px!important;border-radius:11px}
 html body #p-bill .modes>button{padding:4px 8px!important;min-height:34px;font-size:13px}
+/* ✨ 12-12 दौर 2 (विक्रम जी "सामान जल्दी दिखे"): ऊपर का हिस्सा कसा —
+   बिल-टाइप (⭐VIP·📒उधार·🏢संस्था) अब श्रेणी-पट्टी के बाएँ उसी एक लाइन में; बिल-चिप पंक्ति 64→54px */
+html body #p-bill:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:6px;align-items:center}
+html body #p-bill>*{grid-column:1/-1;order:5;min-width:0}
+html body #p-bill>#greet,html body #p-bill>#demo{order:1}
+html body #p-bill>#modes{order:2;grid-column:1}html body #p-bill>#cats{order:3;grid-column:2}html body #p-bill>#custbox{order:4}
+html body #p-bill>#modes:not([hidden]){display:flex!important;width:auto!important;max-width:none!important;margin:0 0 6px!important;gap:1px;padding:2px!important}
+html body #p-bill>#modes>button{padding:3px 7px!important;min-height:34px;font-size:12.5px;flex:none;letter-spacing:-.01em}
+html body #p-bill>#cats{margin:0 0 6px!important;align-self:center}
+html body #btabs.sbb-bar.sbb-bar{height:54px;padding:2px 0 5px!important}
+html body #btabs.sbb-bar.sbb-bar #bts{padding:5px 3px 1px}
+html body #btabs.sbb-bar.sbb-bar .sbb-ch{padding:2px 7px!important}
+html body #btabs.sbb-bar.sbb-bar .sbb-ch>small b{font-size:15px}
+html body #btabs.sbb-bar.sbb-bar .sbb-t span{font-size:17px}
 `;
 function addCss(){if($("#spl-css"))return;const st=document.createElement("style");st.id="spl-css";st.textContent=css;document.head.appendChild(st)}
 
