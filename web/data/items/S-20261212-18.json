@@ -1,0 +1,25 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-18",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "12-12 India Gate 10KG का छोटा नाम ठीक (कटा था)",
+ "items": [
+  {
+   "id": "b690225104203",
+   "name": "INDIA GATE MINI MOGRA II BASMATI RICE 10 KG",
+   "short": "INDIA GATE MINI MOGRA II",
+   "cat": "kirana",
+   "unit": "pc",
+   "sale": 560,
+   "upd": {
+    "short": {
+     "from": "INDIA GATE MINI MOGRA2 1",
+     "to": "IG MINI MOGRA II 10KG"
+    }
+   }
+  }
+ ]
+}
