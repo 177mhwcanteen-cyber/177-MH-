@@ -68,6 +68,15 @@ async def main():
         assert r["tile"] and r["sheet"] and r["rings"]==3 and "बैटरी-बचत" in r["warn"] and "कैश" in r["warn"], r
         assert "300 MB" in r["done"] and "→ 5 MB" in r["done"], r
         assert r["kept"]==[True,True,True,True] and r["wx"] is None and r["sw"]==0 and r["srr"]==0, r
+        # 🪶 12-12: कमज़ोर फोन पर हल्का मोड अपने-आप (सिर्फ़ पहली बार; "0" चुना हो तो कभी नहीं)
+        w=await pg.evaluate("""()=>{const o={},k=localStorage.getItem('se_lite'),wk=SHL.weak;SHL.weak=()=>true;
+          localStorage.removeItem('se_lite');o.a=SHL.autoLite();o.on=document.documentElement.classList.contains('se-lite');
+          o.b=SHL.autoLite();SHL.setLite(false);o.c=SHL.autoLite();o.off=!document.documentElement.classList.contains('se-lite');
+          SHL.weak=()=>false;localStorage.removeItem('se_lite');o.d=SHL.autoLite();SHL.weak=wk;
+          const css=[...document.styleSheets].map(s=>{try{return [...s.cssRules].map(r=>r.cssText).join('')}catch(e){return ''}}).join('');o.css=css.includes('se-lite')&&css.includes('phbg');
+          if(k==null)localStorage.removeItem('se_lite');else localStorage.setItem('se_lite',k);SHL.setLite(SHL.lite());return o}""")
+        print("auto-lite",w)
+        assert w["a"] and w["on"] and not w["b"] and not w["c"] and w["off"] and not w["d"] and w["css"], w
         assert "सुलभता" in r["help"] and r["lite"] and not r["lite2"] and r["who"] and r["liteCh"], r
         assert r["calls"].startswith("h") and "c" in r["calls"] and "f" in r["calls"] and "p" in r["calls"], r
         w=await pg.evaluate(WHO);print("मालिक 👤",{k:v for k,v in w.items() if k not in("t1","t2")})

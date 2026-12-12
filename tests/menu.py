@@ -36,6 +36,19 @@ async def main():
         assert await pg.evaluate("[...document.querySelectorAll('#hmMain .hm-t')].every(t=>t.querySelector('b').textContent.trim()&&t.querySelector('small').textContent.trim().length>8)")
         assert await pg.evaluate("document.getElementById('hmMain').scrollWidth<=document.getElementById('hmMain').clientWidth+1")
         await pg.screenshot(path=f"{SHOTS}/m1-home.png")
+        # 🧩 12-12: काम के हिसाब से घर — पैसा · निगरानी; ऑडिटर/भाव जाँच/सुधार/चार्ट-घर एक जगह; ⚠ आज ध्यान दें
+        hh = await pg.evaluate("[...document.querySelectorAll('#hmMain .hm-h')].map(h=>h.textContent)")
+        assert any("पैसा और गिनती" in h for h in hh) and any("निगरानी और जाँच" in h for h in hh), hh
+        for k in ["sau", "spc", "sud", "sch", "khula"]:
+            assert await pg.locator(f'#hmMain [data-hmgo="{k}"]').count() >= 1, k
+        r = await pg.evaluate("""(async()=>{const W=t=>new Promise(r=>setTimeout(r,t));const o={};
+          S.presence=[{uid:'zz',nm:'मुकेश',pending:2,obErr:'permission-denied',ts:Date.now()}];
+          SMN.closeHome();SMN.home();await W(150);o.att=!!document.querySelector('#hmMain .smn-attn[data-hmgo="sau"]');
+          o.attTxt=(document.querySelector('#hmMain .smn-attn')||{}).textContent||'';
+          document.querySelector('#hmMain [data-hmgo="sch"]').click();await W(400);o.tab=S.tab;o.sel=S.repSel;
+          S.repSel='';S.presence=[];S.tab='bill';showTab();return o})()""")
+        assert r["att"] and "2 बिल अटके" in r["attTxt"] and r["tab"] == "report" and r["sel"] == "charts", r
+        await pg.click("#smnBtn"); await pg.wait_for_selector("#smnHome")
         # खोज: काम + सेटिंग के हिस्से (अंदर लिखे शब्द से भी)
         await pg.fill("#hmQ", "उधार"); await pg.wait_for_timeout(150)
         assert await pg.locator('#hmMain [data-hmgo="udhar"]').count() == 1 and await pg.locator("#hmMain .hm-t").count() <= 3
@@ -115,6 +128,7 @@ async def main():
         await pg.evaluate("S.isOwner=false;S.demo=false;S.tab='bill';showTab()"); await pg.wait_for_timeout(200)
         acts = await pg.evaluate("SMN.acts().map(a=>a.k)")
         assert "bill" in acts and "set" not in acts and "report" not in acts, acts
+        assert "sau" not in acts and "sch" not in acts, acts   # ऑडिटर/चार्ट सिर्फ़ मालिक
         assert await pg.evaluate("SMN.openSet('rc')") is False
         await pg.click("#smnBtn"); await pg.fill("#hmQ", "प्रिंटर"); await pg.wait_for_timeout(150)
         assert await pg.locator("#hmMain [data-hmset]").count() == 0

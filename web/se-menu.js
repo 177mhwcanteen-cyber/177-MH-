@@ -15,7 +15,12 @@ const flat=()=>!!window.__SET_FLAT__;
 const norm=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim();
 
 /* ================= ① 🏠 सब काम ================= */
-const GRP=[["roz","🧾 रोज़ का काम"],["maal","📦 माल और जगह"],["chhap","🏷️ छपाई"],["malik","📈 हिसाब और सेटिंग"],["aur","☰ और — कम इस्तेमाल"]];
+/* 🧩 12-12 (विक्रम जी: "फ़ीचर अलग-अलग जगह फैले हैं, मैं कंफ्यूज होता हूँ") — काम के हिसाब से 6 घर: रोज़ · पैसा · माल · छपाई · निगरानी · हिसाब;
+   दूसरे मॉड्यूल के जोड़े काम (sdn, tz, ssw…) GMOVE से सही घर में; मालिक को सबसे ऊपर "⚠ आज ध्यान दें" (अटके बिल, भाव गड़बड़)। */
+const GRP=[["roz","🧾 रोज़ का काम"],["paisa","💵 पैसा और गिनती"],["maal","📦 माल और जगह"],["chhap","🏷️ छपाई और प्रिंटर"],["nazar","👀 निगरानी और जाँच"],["malik","📈 हिसाब और सेटिंग"],["aur","☰ और — कम इस्तेमाल"]];
+const GMOVE={khula:"paisa",tz:"paisa",tzr:"paisa",sdn:"paisa",sft:"maal",siv:"maal",health:"nazar",ssw:"nazar",sdl:"nazar"};
+const gOf=a=>GMOVE[a.k]||a.g;
+const goRep=(sel,el)=>{S.tab="report";S.repSel=sel||"";showTab();if(el)setTimeout(()=>{const x=document.querySelector(el);if(x)x.scrollIntoView({block:"start",behavior:"smooth"});else if(typeof toast==="function")toast("आज यहाँ कुछ नहीं मिला ✓")},350)};
 const ACTS=[
  {k:"bill",i:"🧾",t:"बिलिंग",d:"सामान बेचें · बिल बनाएँ",g:"roz",tab:"bill",kw:"bill sale bechna बेचना"},
  {k:"bills",i:"📋",t:"आज के बिल",d:"बिल देखें · दोबारा छापें · वापसी",g:"roz",tab:"bills",kw:"return wapsi reprint पुराना बिल"},
@@ -36,13 +41,17 @@ const ACTS=[
  {k:"prn",i:"🖨️",t:"प्रिंटर जोड़ें",d:"इस फोन में बिल / लेबल प्रिंटर चुनें",g:"chhap",run:()=>prnGo(),need:"prnGo",kw:"printer printar प्रिंटर bluetooth naya नया label bill"},
  {k:"sbc",i:"🔖",t:"बारकोड पहरा",d:"जिन पर बारकोड नहीं — छापें, लगाएँ",g:"chhap",run:()=>SBC.open("need"),need:"SBC",kw:"barcode pehra"},
  {k:"sbcslip",i:"🧾",t:"बारकोड सूची (2 इंच)",d:"क्या छपा, क्या बाकी · अगले 20 की पर्ची",g:"chhap",run:()=>{SBC.open("need");setTimeout(()=>SBC.listSlip(),150)},need:"SBC",kw:"barcode list parchi 2 inch slip suchi"},
+ {k:"sau",i:"🕵️",t:"ऑडिटर की नज़र",d:"किस साथी से क्या पूछना · अटके बिल · गायब बिल-नंबर",g:"nazar",o:1,run:()=>goRep("",".sau"),need:"SAU",kw:"auditor audit chori atke bill stuck gayab number पूछना"},
+ {k:"spc",i:"💲",t:"भाव जाँच",d:"MRP से ज़्यादा · भारी छूट · बिना MRP — रैक-वार ठीक करें",g:"nazar",run:()=>SPC.open(),need:"SPC",kw:"bhav rate mrp chhoot discount price check"},
+ {k:"sud",i:"🛠️",t:"सुधार-सूची",d:"बिना फोटो / भाव / रैक वाले सामान — वहीं ठीक करें",g:"nazar",run:()=>SUD.openSheet(),need:"SUD",kw:"sudhar fix kami missing photo rack"},
+ {k:"sch",i:"📊",t:"चार्ट-घर",d:"भीड़ का समय · मुनाफ़ा · स्टॉक कितने दिन · साथी-वार",g:"malik",o:1,run:()=>goRep("charts"),need:"SCH",kw:"chart graph grafik bheed munafa"},
  {k:"report",i:"📈",t:"रिपोर्ट",d:"बिक्री · मुनाफ़ा · सामान-वार",g:"malik",tab:"report",kw:"report profit munafa bikri"},
  {k:"route",i:"🧭",t:"लोकेशन",d:"साथी कहाँ हैं · ग्राहक रजिस्टर",g:"malik",tab:"route",kw:"location map grahak customer"},
  {k:"set",i:"⚙️",t:"सेटिंग",d:"भाव, साथी, प्रिंटर, डिज़ाइन, बैकअप",g:"malik",tab:"set",kw:"setting rate bhav"}
 ];
 const tabsNow=()=>{try{return typeof tabsList==="function"?tabsList().map(x=>x[0]):[]}catch(e){return []}};
 SMN.ACTS=ACTS;/* 07-12: दूसरे मॉड्यूल अपना काम जोड़ सकें (se-transfer चालान) */
-SMN.acts=function(){const T=tabsNow();return ACTS.filter(a=>a.tab?T.includes(a.tab):!!window[a.need])};
+SMN.acts=function(){const T=tabsNow(),O=own();return ACTS.filter(a=>(!a.o||O)&&(a.tab?T.includes(a.tab):!!window[a.need]))};
 const HV={open:false,q:""};
 function bump(k){const U=LS.get("smn_use",{});U[k]=(U[k]||0)+1;LS.set("smn_use",U)}
 SMN.go=function(k){const a=ACTS.find(x=>x.k===k);if(!a)return false;bump(k);SMN.closeHome();
@@ -57,14 +66,19 @@ function rozRow(){const G=window.SG,L=[];
   if(G&&typeof G.sheet==="function")ROZ.forEach(([k,i,t])=>L.push(`<button type="button" class="smn-roz" data-hmroz="${k}"><i>${i}</i>${H(t)}</button>`));
   const kh=ACTS.find(x=>x.k==="khula");if(kh&&window[kh.need]&&typeof window[kh.need].sheet==="function")L.push(`<button type="button" class="smn-roz" data-hmroz="khula"><i>🪙</i>खुले का डिब्बा</button>`);
   return L.length?`<h4 class="hm-h">🔁 रोज़ के काम</h4><div class="smn-rozr">${L.join("")}</div>`:""}
+/* ⚠ आज ध्यान दें (12-12, सिर्फ़ मालिक) — जो अभी देखना ज़रूरी है, एक टैप पर; कुछ न हो तो पंक्ति ही नहीं */
+function attnRow(){if(!own())return "";const L=[];
+  try{if(window.SAU&&SAU.stuck){const n=SAU.stuck().n;if(n)L.push(`<button type="button" class="smn-roz smn-attn" data-hmgo="sau"><i>🛟</i>${n} बिल अटके</button>`)}}catch(e){}
+  try{if(window.SPC&&SPC.badCount){const n=SPC.badCount();if(n)L.push(`<button type="button" class="smn-roz smn-attn" data-hmgo="spc"><i>💲</i>${n} भाव गड़बड़</button>`)}}catch(e){}
+  return L.length?`<h4 class="hm-h">⚠ आज ध्यान दें</h4><div class="smn-rozr">${L.join("")}</div>`:""}
 const srow=m=>`<button type="button" class="hm-r" data-hmset="${H(m.key)}"><i>${m.i}</i><span><b>${H(m.n)}</b><small>${H(m.d)}</small></span><u>›</u></button>`;
 function homeBody(){const A=SMN.acts(),q=norm(HV.q);
   if(q){const L=A.filter(a=>norm(a.t+" "+a.d+" "+(a.kw||"")).includes(q)),M=own()?setSearch(q):[];
     return (L.length?`<div class="hm-grid">${L.map(tile).join("")}</div>`:"")+(M.length?`<h4 class="hm-h">⚙️ सेटिंग में</h4><div class="hm-list">${M.map(srow).join("")}</div>`:"")||`<p class="hm-none">"${H(HV.q)}" नहीं मिला — दूसरे शब्द से खोजें (जैसे: लेबल, उधार, प्रिंटर)</p>`}
   const U=LS.get("smn_use",{}),top=A.filter(a=>U[a.k]>=2).sort((a,b)=>U[b.k]-U[a.k]).slice(0,4);
-  const grp=([g,t])=>{const L=A.filter(a=>a.g===g);if(!L.length)return "";const G=`<div class="hm-grid">${L.map(tile).join("")}</div>`;
+  const grp=([g,t])=>{const L=A.filter(a=>gOf(a)===g);if(!L.length)return "";const G=`<div class="hm-grid">${L.map(tile).join("")}</div>`;
     return g==="aur"?`<details class="hm-aur"><summary class="hm-h">${t} (${L.length})</summary>${G}</details>`:`<h4 class="hm-h">${t}</h4>${G}`};
-  return rozRow()+(top.length>=2?`<h4 class="hm-h">⭐ आप ज़्यादा यही करते हैं</h4><div class="hm-grid">${top.map(tile).join("")}</div>`:"")+
+  return attnRow()+rozRow()+(top.length>=2?`<h4 class="hm-h">⭐ आप ज़्यादा यही करते हैं</h4><div class="hm-grid">${top.map(tile).join("")}</div>`:"")+
     GRP.map(grp).join("")}
 function homeDraw(){let h=$("#smnHome");
   if(!h){h=document.createElement("div");h.id="smnHome";h.setAttribute("role","dialog");h.setAttribute("aria-label","सब काम");
@@ -210,6 +224,7 @@ html.smnon{overflow:hidden}
 .hm-t small,.hm-r small,.smn-row small{display:block;font-size:12px;color:var(--muted);line-height:1.3;margin-top:2px}
 .smn-rozr{display:flex;flex-wrap:wrap;gap:8px}
 .smn-roz{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:0;border-radius:12px;background:var(--surface,#fff);color:var(--ink);font-size:14px;font-weight:800;box-shadow:var(--shadow)}
+.smn-attn{box-shadow:inset 0 0 0 2px var(--red,#dc2626),var(--shadow)}
 .smn-roz i{font-style:normal;font-size:18px;line-height:1}.smn-roz:active{transform:scale(.97);background:var(--surface2,#f2f2f5)}
 .hm-aur summary{cursor:pointer;list-style:none;min-height:38px;display:flex;align-items:center}.hm-aur summary::-webkit-details-marker{display:none}
 .hm-aur summary::after{content:"›";margin-left:auto;color:var(--muted);font-size:20px;transition:transform .15s}.hm-aur[open] summary::after{transform:rotate(90deg)}

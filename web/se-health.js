@@ -20,7 +20,13 @@ SHL.KEEP=/^(se_outbox|se_tabs|se_cnt_|se_tok_|se_spare_no|se_dev|se_prn|se_print
 SHL.SAFE=["se_wx"];/* दोबारा बन जाने वाली */
 SHL.lite=()=>{try{return localStorage.getItem("se_lite")==="1"}catch(e){return false}};
 SHL.setLite=function(on){try{localStorage.setItem("se_lite",on?"1":"0")}catch(e){}document.documentElement.classList.toggle("se-lite",!!on)};
-SHL.setLite(SHL.lite());
+/* 12-12 (विक्रम जी: "सस्ता मोबाइल भी स्मूद चले"): कमज़ोर फोन (RAM ≤4 GB, navigator.deviceMemory) पर हल्का मोड अपने-आप चालू — सिर्फ़ पहली बार,
+   जब फोन में कोई चुनाव न हो; साथी/मालिक ने बंद किया ("0") तो कभी दोबारा नहीं। सिर्फ़ दिखावट हल्की, कोई काम नहीं रुकता। */
+SHL.weak=()=>{const m=+navigator.deviceMemory||0;return m>0&&m<=4&&!navigator.webdriver};
+SHL.autoLite=function(){let v=null;try{v=localStorage.getItem("se_lite")}catch(e){}if(v!=null||!SHL.weak())return false;
+  SHL.setLite(true);try{localStorage.setItem("se_lite_auto","1")}catch(e){}
+  setTimeout(()=>{try{typeof toast==="function"&&toast("🪶 यह फोन हल्का है — हल्का मोड अपने-आप चालू (👤 → 📱 फोन की सेहत से बंद कर सकते हैं)")}catch(e){}},4000);return true};
+SHL.setLite(SHL.lite());SHL.autoLite();
 /* ---------- जानकारी ---------- */
 SHL.info=async function(){const o={native:false};
   if(has("deviceHealth")){try{Object.assign(o,await P().deviceHealth(),{native:true})}catch(e){}}
@@ -169,6 +175,8 @@ html[data-theme="dark"] .shl-w{background:#3b1111;color:#fecaca;border-color:#7f
 html.se-lite *,html.se-lite *::before,html.se-lite *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.se-lite body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.se-lite body .card,html.se-lite body .card2,html.se-lite body .srp-c,html.se-lite body .sheet{box-shadow:none!important}
-html.se-lite .confetti{display:none!important}`;
+html.se-lite .confetti{display:none!important}
+/* 12-12: हर टाइल के पीछे धुंधली फोटो (blur) सस्ते फोन पर स्क्रॉल भारी करती है — हल्के मोड में सादी हल्की भराई */
+html.se-lite body #grid .card .tile .phbg,html.se-lite body .dp-sh .dp-b .dp-bl{filter:none!important;opacity:.14!important;transform:none!important}`;
 document.head.appendChild(css);
 })();
