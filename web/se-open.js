@@ -45,7 +45,7 @@ SO.render=function(){
     <h3 class="so-nm">${esc(SE.capNm(it.name))}</h3>
     <p class="note so-meta">#${esc(it.code||"")}${it.barcode?" · "+esc(String(it.barcode).split(",")[0]):""}${+it.mrp?" · MRP ₹"+(+it.mrp):""} · बिक्री ₹${+it.sale||0}</p>
     <div class="so-q-l">कितने हैं? स्कैन करें या संख्या लिखें</div>
-    <div class="so-q"><button type="button" data-so="dec" aria-label="एक कम">−</button><input class="inp" id="soQ" inputmode="decimal" value="${q!=null?q:""}" placeholder="—" aria-label="${esc(SE.capNm(it.name))} कितने हैं" autocomplete="off"><button type="button" data-so="inc" aria-label="एक और">+</button></div>
+    <div class="so-q"><button type="button" data-so="dec" aria-label="एक कम">−</button><input class="inp" id="soQ" inputmode="decimal" value="${q!=null?q:""}" placeholder="—" aria-label="${esc(SE.capNm(it.name))} कितने हैं" autocomplete="off"><button type="button" data-so="inc" aria-label="एक और">+</button></div>${window.SMP&&it.unit==="kg"?`<div style="margin:6px 0 0;text-align:center">${SMP.btn(it,"#soQ")}</div>`:""}
     <div class="row2" style="margin:8px 0 0"><label class="fld">एक्सपायरी (हो तो)<input class="inp" id="soE" type="date" value="${esc(e)}"></label><label class="fld">खरीद भाव ₹<input class="inp" id="soC" inputmode="decimal" value="${esc(String(c))}" placeholder="पता हो तो"></label></div>
     <p class="note so-old">ऐप में पहले: ${fq(qOf(it),it.unit)}${oldExp?" · पुरानी एक्सपायरी "+fdate(oldExp):""}${s==="off"?' · <b style="color:var(--chili)">🚫 बंद किया</b>':""}</p>
     <button class="big" data-so="next">✓ अगला${q!=null?" ("+q+")":""}</button>

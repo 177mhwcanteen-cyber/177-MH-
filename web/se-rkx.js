@@ -184,7 +184,7 @@ function composeHTML(it){const L=SRX.locs(it),f=L.find(l=>l.k===V.from)||L[0],to
   ${placed?`<h4 class="rx-h"><i>1</i> कहाँ से उठाना है</h4>
   <div class="rx-locs">${L.map(l=>`<button type="button" class="rx-loc${V.from===l.k?" on":""}" data-rxfrom="${H(l.k)}" aria-pressed="${V.from===l.k}"><span class="rx-k">${H(l.k)}</span><b>${l.q==null?"?":H(Qn(l.q,it))}</b><small>${l.main?"मुख्य जगह":"दूसरी जगह"}</small></button>`).join("")}</div>
   <h4 class="rx-h"><i>2</i> कितने ले जाने हैं</h4>
-  <div class="rx-card rx-qty"><div class="rx-n"><button type="button" data-rxn="${-st}" aria-label="कम">−</button><input id="srxN" inputmode="decimal" value="${H(V.n)}" placeholder="0" aria-label="कितने"><button type="button" data-rxn="${st}" aria-label="ज़्यादा">＋</button><span>${H(U(it))}</span></div>${chips?`<div class="rx-qc">${chips}</div>`:""}</div>`
+  <div class="rx-card rx-qty"><div class="rx-n"><button type="button" data-rxn="${-st}" aria-label="कम">−</button><input id="srxN" inputmode="decimal" value="${H(V.n)}" placeholder="0" aria-label="कितने"><button type="button" data-rxn="${st}" aria-label="ज़्यादा">＋</button><span>${H(U(it))}</span></div>${chips?`<div class="rx-qc">${chips}</div>`:""}${window.SMP?SMP.btn(it,"#srxN"):""}</div>`
   :`<div class="rx-pre">📍 इस सामान की अभी कोई जगह नहीं लगी — नीचे खाना चुनें, वही इसका घर बनेगा</div>`}
   <h4 class="rx-h"><i>${placed?3:1}</i> कहाँ रखना है</h4>
   <div class="rx-card rx-to"><div class="rx-tor"><span class="rx-pin">📍</span><input id="srxTo" class="code" placeholder="6-2" value="${H(V.to)}" autocomplete="off" autocapitalize="characters" aria-label="किस खाने में"><span class="rx-toh" id="rxToh">${tohHTML()}</span></div>

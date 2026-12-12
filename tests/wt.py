@@ -69,6 +69,17 @@ async def main():
         # बिल सेव पहरा (250 किलो)
         r=await pg.evaluate(f"[SWT.check([{{id:'{kg}',unit:'kg',qty:250,amt:210000,name:'X'}}]),SWT.check([{{id:'{kg}',unit:'kg',qty:250,amt:210000,name:'X'}}]),SWT.check([{{id:'{kg}',unit:'kg',qty:2,amt:1680}}])]")
         assert r==[False,True,True], r
+        # 📦 12-12 मिठाई डिब्बों में: 250 ग्रा × 10 + 1 किलो × 3 + 500 ग्रा × 6 + खुला 120 ग्रा = 8.62 किलो
+        await pg.evaluate("closeSheet();const i=document.createElement('input');i.id='mpkT';document.body.appendChild(i);document.body.insertAdjacentHTML('beforeend',SMP.btn(item('%s'),'#mpkT'))"%kg)
+        assert await pg.locator("[data-mpkb]").count()==1, "डिब्बे गिनें बटन"
+        await pg.click("[data-mpkb]");await pg.wait_for_timeout(150)
+        await pg.fill('[data-mpkn="250"]',"10")
+        for _ in range(3): await pg.click('[data-mpkd="1000|1"]')
+        await pg.fill('[data-mpkn="500"]',"6");await pg.fill("[data-mpkl]","120");await pg.wait_for_timeout(60)
+        await pg.screenshot(path=os.path.join(SHOTS,"wt-mpk.png"))
+        await pg.click(".mpk-p .mpk-tip");assert await pg.locator(".mpk-sc").count()==1, "अंदर दबाने पर बंद नहीं होना चाहिए"
+        await pg.click("[data-mpkok]");await pg.wait_for_timeout(100)
+        v=await pg.input_value("#mpkT");print("डिब्बे →",v);assert abs(float(v)-8.62)<1e-6 and await pg.locator(".mpk-sc").count()==0, v
         await b.close()
     assert not errs, errs
     print("✅ पूरा टेस्ट पास — वज़न-पहरा")
