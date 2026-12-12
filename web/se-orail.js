@@ -51,9 +51,8 @@ SOR.css=function(){if(document.getElementById("sorCss"))return;const st=document
 #sorRail{position:fixed;right:0;z-index:5;width:var(--sorw,78px);display:none;flex-direction:column;gap:6px;padding:6px 5px;box-sizing:border-box;
   background:var(--surface,#fff);border-left:1px solid var(--line,#e2e8f0);box-shadow:-4px 0 14px rgba(15,23,42,.08);overflow:hidden}
 html.sor-on #sorRail{display:flex}
-html.sor-on body:not(.hasside) main{padding-right:calc(var(--sorw,78px) + 4px)}
-html.sor-on body.hasside #sorRail{right:360px}
-html.sor-on body.hasside main{padding-right:calc(var(--sorw,78px) + 4px)}
+html.sor-on main{padding-right:calc(var(--sorw,78px) + 4px)}
+@media(min-width:1100px){html.sor-on body.hasside #sorRail{right:360px}}
 #sorRail .sor-h{all:unset;box-sizing:border-box;cursor:pointer;min-height:38px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:10px;
   background:var(--leaf,#4f46e5);color:var(--leaf-ink,#fff);font-weight:800;font-size:14px;text-align:center}
 #sorRail .sor-l{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
