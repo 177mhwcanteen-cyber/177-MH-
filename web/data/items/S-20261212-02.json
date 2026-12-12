@@ -1,0 +1,67 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-02",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "12-12 फोटो सुधार — S-20261212-01 में 4 सामानों पर गलत फोटो लगी थी (कार कैंडी पर गुलाब जामुन की स्क्रीनशॉट आदि); सही फोटो",
+ "items": [
+  {
+   "id": "b8934489454509",
+   "name": "LUVCUSH DONUT CAKE STRAWBERRY VANILLA",
+   "short": "LUVCUSH DONUT CAKE STRAW",
+   "cat": "kirana",
+   "unit": "pc",
+   "ph": "9a0f22fc",
+   "upd": {
+    "ph": {
+     "from": "afef76cb",
+     "to": "9a0f22fc"
+    }
+   }
+  },
+  {
+   "id": "g-shri-mahalaxmi-rewri",
+   "name": "SHRI MAHALAXMI REWRI",
+   "short": "SHRI MAHALAXMI REWRI",
+   "cat": "kirana",
+   "unit": "pc",
+   "ph": "fc9fb224",
+   "upd": {
+    "ph": {
+     "from": "84783637",
+     "to": "fc9fb224"
+    }
+   }
+  },
+  {
+   "id": "g-toy-car-candy-5",
+   "name": "TOY CAR CANDY ₹5",
+   "short": "TOY CAR CANDY ₹5",
+   "cat": "kirana",
+   "unit": "pc",
+   "ph": "48566289",
+   "upd": {
+    "ph": {
+     "from": "5d7973f9",
+     "to": "48566289"
+    }
+   }
+  },
+  {
+   "id": "b8901652140200",
+   "name": "PRIYAGOLD CLASSIC CREME CHOCO BISCUIT",
+   "short": "PRIYAGOLD CLASSIC CREME ",
+   "cat": "kirana",
+   "unit": "pc",
+   "ph": "a05d9941",
+   "upd": {
+    "ph": {
+     "from": "632b6f4b",
+     "to": "a05d9941"
+    }
+   }
+  }
+ ]
+}
