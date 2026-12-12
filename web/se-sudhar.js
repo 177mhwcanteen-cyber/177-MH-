@@ -28,8 +28,63 @@ SUD.FL=[
  {k:"hi",t:"✍️ हिंदी नाम नहीं",fx:"text",f:"hi",test:it=>!String(it.hi||"").trim()&&!tob(it)},
  {k:"overmrp",t:"⚠ भाव MRP से ज़्यादा",fx:"num",f:"sale",test:it=>num(it.mrp)>0&&num(it.sale)>num(it.mrp)},
  {k:"loss",t:"📉 बिक्री भाव खरीद से कम",fx:"num",f:"sale",own:1,test:it=>num(it.sale)>0&&cost(it)>0&&num(it.sale)<cost(it)},
- {k:"pend",t:"⏳ मंज़ूरी बाकी (साथी ने जोड़ा)",fx:"ok",own:1,test:it=>!!it.pending}
+ {k:"pend",t:"⏳ मंज़ूरी बाकी (साथी ने जोड़ा)",fx:"ok",own:1,test:it=>!!it.pending},
+ {k:"cat",t:"🗂️ श्रेणी / उप-श्रेणी ठीक नहीं",fx:"cat",own:1,test:it=>!!SUD.catProp(it)}
 ];
+/* 🗂️ 12-12 (विक्रम जी: "हर आइटम की कैटेगरी, सब-कैटेगरी बेस्ट कर दीजिए"): नाम से सुझाव — लगता सिर्फ़ मालिक के ✓ / "सारे लगाएँ" दबाने पर;
+   हर बदलाव fixlog में (पुराना → नया)। जो उप-श्रेणी पहले से सही है उसे कभी नहीं छूते। फास्ट फूड/मेला/सब्ज़ी/कोड वाले (तम्बाकू) बाहर। */
+const CATKW=[
+ ["mithai","mithai",/kaju katli|katli|barfi|burfi|ladd?oo|laddu|peda|rasgull|gulab jamun|jalebi|halwa|mithai|मिठाई|बर्फी|लड्डू|पेड़ा|रसगुल्ला|गुलाब जामुन|कतली|घेवर|ghewar|rabri|रबड़ी|soan cake|milk cake|kalakand|कलाकंद/],
+ ["mithai","bakery",/pastry|cake \d|cake 1|pound|bread|ब्रेड|\bpav\b|\bbun\b|बन\b|pastri/],
+ ["fast","nashta",/burger|sandwich|samosa|समोसा|kachori|कचौरी|patt?ies|पैटीज़|vada pav|pakod|पकौड़/],
+ ["kirana","tob",/\bcigarett|gold flake|classic mild|marlboro|wills|\bbidi|beedi|बीड़ी|gutkha|गुटखा|vimal|विमल|rajnigandha|tulsi|pan masala|पान मसाला|tobacco|तम्बाकू|khaini|खैनी|zarda/],
+ ["kirana","ice",/ice ?cream|आइसक्रीम|kulfi|कुल्फी|sundae|\bcone\b|cornetto|choco bar|ice candy/],
+ ["kirana","dairy",/\bmilk\b|दूध|\bcurd|dahi|दही|paneer|पनीर|butter|मक्खन|cheese|चीज़|lassi|लस्सी|chaach|छाछ|buttermilk|cream 200|fresh cream/],
+ ["kirana","dryfruit",/cashew|\bkaju\b|काजू|almond|badam|बादाम|kishmish|किशमिश|raisin|pista|पिस्ता|walnut|akhrot|अखरोट|anjeer|अंजीर|khajur|खजूर|\bdates\b|makhana|मखाना|dry ?fruit/],
+ ["kirana","namkeen",/namkeen|नमकीन|chips|चिप्स|bhujia|भुजिया|kurkure|\blays\b|mixture|मिक्सचर|\bsev\b|papad|पापड़|khakhra|chakli|fryums|haldiram|bikaji|bikano|moong dal namkeen|chana jor|peanut masala|popcorn/],
+ ["kirana","sweet",/biscuit|बिस्किट|cookie|wafer|chocolate|चॉकलेट|\bchoco|dairy milk|kit ?kat|munch|5 ?star|snickers|toffee|टॉफी|candy|rusk|bourbon|parle|good ?day|marie|oreo|hide ?& ?seek|cake \d+g|fruit cake|\bpuff\b|lollipop|eclairs|gems/],
+ ["kirana","drinks",/\bchai\b|\btea\b|चाय|coffee|कॉफी|nescafe|\bbru\b|sharbat|शरबत|juice|जूस|\bcola\b|pepsi|sprite|frooti|maaza|thums|limca|\bsoda\b|\bwater\b|पानी|bisleri|kinley|aquafina|energy drink|red ?bull|sting|horlicks|bournvita|boost|rooh ?afza|tang|rasna|glucon|electral/],
+ ["kirana","masala",/masala|मसाला|haldi|हल्दी|turmeric|jeera|जीरा|cumin|dhaniya|धनिया|coriander|chilli powder|chilli pwd|mirch|मिर्च|garam|kitchen king|\bhing\b|हींग|ajwain|अजवाइन|methi|मेथी|\brai\b|राई|kasuri|elaichi|इलायची|laung|लौंग|black pepper|kali mirch|dalchini|tej patta/],
+ ["kirana","achar",/pickle|achar|अचार|sauce|सॉस|ketchup|vinegar|सिरका|soya sauce|chutney|चटनी|mayo|\bjam\b|honey|शहद/],
+ ["kirana","oil",/\bghee\b|घी|refined|kachi ghani|mustard oil|sarson tel|soya(bean)? oil|sunflower oil|til oil|groundnut oil|cooking oil|vanaspati|dalda/],
+ ["kirana","rashan",/\batta\b|आटा|\bdal\b|दाल|\brice\b|चावल|basmati|sugar|चीनी|shakkar|\bgud\b|गुड़|jaggery|besan|बेसन|suji|sooji|सूजी|maida|मैदा|poha|पोहा|pasta|macaroni|vermicelli|seviyan|सेवइयां|custard|\bsalt\b|namak|नमक|rajma|राजमा|chana|चना|moong|मूंग|\boats\b|daliya|दलिया|noodles|maggi|yippee/],
+ ["kirana","pooja",/agarbatti|अगरबत्ती|incense|dhoop|धूप|\bcandle|मोमबत्ती|kapoor|कपूर|camphor|\bdiya\b|दीया|pooja|puja|पूजा|roli|janeu|guggal|kalawa|chunari/],
+ ["kirana","disposal",/disposable|paper cup|plate pack|thali pack|tissue|napkin|aluminium foil|\bfoil\b|straw|spoon pack|glass pack|dona|pattal|cling/],
+ ["daily","hair",/hair ?oil|बालों|hair|shampoo|शैम्पू|kangha|कंघा|\bcomb\b|mehndi|मेहंदी|henna|hair dye|black rose|godrej expert|parachute|navratna|clinic plus|head ?& ?shoulders/],
+ ["daily","personal",/tooth ?paste|toothbrush|\bbrush\b|colgate|pepsodent|close ?up|dant kanti|\bsoap\b|साबुन|lifebuoy|lux|dettol|santoor|face ?wash|\bcream\b|lotion|powder|पाउडर|\bdeo\b|perfume|razor|\bblade|shaving|gillette|sanitary|whisper|stayfree|diaper|vaseline|boroplus|\beno\b|balm|vicks|band ?aid|odomos|talc|lip ?balm|ponds|fair ?& ?lovely|glow/],
+ ["daily","clean",/detergent|surf|ariel|\btide\b|\brin\b|wheel|nirma|ghadi|\bvim\b|harpic|lizol|phenyl|फिनाइल|toilet|floor clean|glass cl|colin|scrub|bartan|dish ?wash|odonil|naphthalene|broom|jhadu|झाड़ू|\bmop\b|pocha|pril|exo/],
+ ["daily","elec",/battery|बैटरी|\bcell\b|bulb|बल्ब|\bled\b|torch|टॉर्च|charger|चार्जर|data cable|usb|earphone|extension|\bplug\b|adapter/],
+ ["daily","tools",/scissor|कैंची|knife|चाकू|peeler|m-?seal|screw ?driver|nail ?cutter|plier|hammer/],
+ ["daily","home",/bucket|बाल्टी|\bmug\b|मग|mosquito|मच्छर|\bcoil\b|good ?knight|all ?out|\bhit\b|maxo|matchbox|माचिस|lighter|toothpick|rope|रस्सी|hanger|\block\b|ताला|tiffin|container|plastic|polythene|garbage bag|dustbin/],
+ ["stationery","pen",/\bpen\b|पेन|pencil|पेंसिल|eraser|rubber|sharpener|marker|highlighter|refill|correction/],
+ ["stationery","copy",/\bcopy\b|कॉपी|notebook|register|रजिस्टर|diary|डायरी|drawing book|long book/],
+ ["stationery","office",/\bfile\b|फ़ाइल|folder|stapler|\bpin\b|clip|glue|fevicol|fevibond|fevikwik|fevistick|envelope|लिफ़ाफ़ा|calculator|cello ?tape|\btape\b|punch/],
+ ["stationery","art",/colou?r|crayon|paint|sketch|craft|\bkit\b|chart paper|glitter/],
+ ["gift","party",/gift|birthday|balloon|गुब्बारा|party|ribbon|wrapping|greeting card/],
+ ["gift","toys",/\btoy|खिलौना|doll|गुड़िया|\bball\b|teddy|puzzle|car toy|gun toy/],
+ ["gift","decor",/showpiece|decor|सजावट|photo ?frame|\bvase\b|idol|मूर्ति|wall hanging/],
+ ["gift","army",/army|regiment|regimental|\bindian army\b|सेना|memento|badge|insignia/],
+ ["kapde","inner",/banian|baniyan|बनियान|vest|socks|मोज़े|towel|तौलिया|handkerchief|रुमाल|rumal|underwear|brief|बनियाइन/],
+ ["kapde","men",/t-?shirt|shirt|trouser|lower|track ?pant|jacket|cap\b|टोपी/]
+];
+const SUBOK=(c,sub)=>{try{return !!(typeof SUBS!=="undefined"&&SUBS[c]&&SUBS[c].some(x=>x[0]===sub))}catch(e){return false}};
+const CATOK=c=>{try{return typeof CATS!=="undefined"&&CATS.some(x=>x[0]===c&&c!=="all")}catch(e){return false}};
+SUD.catGuess=function(it){const k=((it.name||"")+" "+(it.short||"")+" "+(it.hi||"")+" "+(it.brand||"")).toLowerCase();for(const [c,sb,re] of CATKW)if(re.test(k))return {cat:c,sub:sb};return null};
+SUD.catProp=function(it){if(!it||it.sx||it.virtual||tob(it))return null;const raw=it.cat||"",c=mc(it);if(["fast","mela","sabzi"].includes(c)&&CATOK(raw))return null;
+  const okCat=CATOK(raw)||(typeof OLDCAT!=="undefined"&&OLDCAT[raw]),hasSubs=typeof SUBS!=="undefined"&&SUBS[c];
+  if(okCat&&(!hasSubs||SUBOK(c,it.sub)))return null;/* पहले से सही — कभी नहीं छूते */
+  const g=SUD.catGuess(it);
+  if(g&&g.cat==="kirana"&&g.sub==="tob")return null;/* कोड वाले हाथ से */
+  if(g&&okCat&&g.cat!==c&&!(c==="kirana"&&typeof SUB2CAT!=="undefined"&&SUB2CAT[g.sub]===g.cat))/* श्रेणी सही, सिर्फ़ उप-श्रेणी नहीं — उसी श्रेणी में ढूँढो */
+    {const k2=CATKW.filter(x=>x[0]===c).find(x=>x[2].test(((it.name||"")+" "+(it.short||"")+" "+(it.hi||"")).toLowerCase()));return {cat:c,sub:k2?k2[1]:"",sure:!!k2,why:k2?"नाम से":"उप-श्रेणी चुनें"}}
+  if(g)return {...g,sure:true,why:"नाम से"};
+  return {cat:okCat?c:"kirana",sub:"",sure:false,why:okCat?"उप-श्रेणी चुनें":"श्रेणी चुनें"}};
+SUD.catOpts=function(cur){let h='<option value="">— चुनें —</option>';try{CATS.filter(x=>x[0]!=="all").forEach(([c,t])=>{const L=(SUBS[c]||[]);h+=`<optgroup label="${H(t)}">`+(L.length?L.map(([sb,st])=>`<option value="${c}|${sb}"${cur===c+"|"+sb?" selected":""}>${H(t.replace(/^\S+\s/,""))} › ${H(st)}</option>`).join(""):`<option value="${c}|"${cur===c+"|"?" selected":""}>${H(t)}</option>`)+"</optgroup>"})}catch(e){}return h};
+SUD.catLbl=function(c,sb){try{const t=(CATS.find(x=>x[0]===c)||[c,c])[1],u=((SUBS[c]||[]).find(x=>x[0]===sb)||[sb,sb||""])[1];return t+(u?" › "+u:"")}catch(e){return c+(sb?" › "+sb:"")}};
+SUD.catAll=async function(){const L=base().map(it=>[it,SUD.catProp(it)]).filter(([it,p])=>p&&p.sure&&p.sub);if(!L.length){toast("कोई पक्का सुझाव नहीं बचा");return 0}
+  if(!confirm(L.length+" सामान की श्रेणी/उप-श्रेणी बदलेगी (पुराना सुधार-लॉग में रहेगा)। लगाएँ?"))return 0;let n=0;
+  for(const [it,p] of L){const patch={};if(it.cat!==p.cat)patch.cat=p.cat;if(it.sub!==p.sub)patch.sub=p.sub;if(Object.keys(patch).length&&await SUD.apply(it,patch))n++}
+  SUD._tc=null;toast("🗂️ "+n+" सामान सही श्रेणी में");SUD.render();try{if(typeof renderBill==="function"&&S.tab==="bill")renderBill()}catch(e){}return n};
 const vis=()=>SUD.FL.filter(x=>!x.own||S.isOwner);
 SUD.list=k=>{const F=SUD.FL.find(x=>x.k===k);return F?base().filter(F.test):[]};
 SUD.counts=()=>{const o={};vis().forEach(F=>o[F.k]=base().filter(F.test).length);return o};
@@ -88,6 +143,7 @@ const fixUI=(F,it)=>{const id=H(it.id);
   if(F.fx==="text"||F.fx==="rack")return `<div class="sd-fx"><input class="inp" data-sdin="${id}" placeholder="${F.fx==="rack"?"जैसे 7-4":"हिंदी नाम"}" ${F.fx==="rack"?'autocapitalize="characters"':""} aria-label="${H(F.t)}"><button type="button" data-sdok="${id}">✓</button></div>`;
   if(F.fx==="photo")return `<div class="sd-fx"><button type="button" class="sd-cam" data-sdph="${id}">📷 ${(window.SPH&&SPH.has?SPH.has(it):it.photo)?"नई फोटो":"फोटो लगाएँ"}</button>${F.k==="blur"&&S.isOwner?`<button type="button" class="sd-ok2" data-sdpok="${id}">✓ ठीक है</button>`:""}</div>`;
   if(F.fx==="label"){const inQ=window.SL&&SL.list&&SL.list().some(r=>r.id===it.id);return `<div class="sd-fx"><button type="button" class="sd-cam${inQ?" on":""}" data-sdlbl="${id}">${inQ?"✓ लेबल-सूची में":"🏷️ लेबल में जोड़ें"}</button></div>`}
+  if(F.fx==="cat"){const p=SUD.catProp(it)||{},cur=p.cat?p.cat+"|"+(p.sub||""):"";return `<div class="sd-fx sd-cat"><small>${H(SUD.catLbl(mc(it),it.sub))} → <b>${p.sure&&p.sub?H(SUD.catLbl(p.cat,p.sub)):"चुनें"}</b></small><select class="inp" data-sdin="${id}" aria-label="नई श्रेणी">${SUD.catOpts(p.sure?cur:"")}</select><button type="button" data-sdok="${id}">✓</button></div>`}
   if(F.fx==="ok")return `<div class="sd-fx"><button type="button" class="sd-ok2" data-sdapp="${id}">✓ मंज़ूर</button></div>`;return ""};
 SUD.html=function(){const C=SUD.counts(),F=vis(),cur=F.find(x=>x.k===SUD.f)||null,q=SUD.q.trim().toLowerCase();
   const fq=it=>!q||((it.name||"")+" "+(it.short||"")+" "+(it.hi||"")+" "+(it.code||"")+" "+(it.rack||"")).toLowerCase().includes(q);
@@ -100,10 +156,10 @@ SUD.html=function(){const C=SUD.counts(),F=vis(),cur=F.find(x=>x.k===SUD.f)||nul
   return `<div class="sd-top"><button type="button" class="sd-back" data-sdclose aria-label="बंद">‹</button><div><b>🛠️ सुधार</b><span>${tot?tot+" कमियाँ बाकी — फ्री हों तो एक-एक ठीक करें":"🎉 सब ठीक है"}</span></div><button type="button" class="sd-back" data-sdclose aria-label="बंद करें">✕</button></div>
   <div class="sd-grid">${F.map(x=>`<button type="button" class="sd-f${SUD.f===x.k?" on":""}${C[x.k]?"":" zero"}" data-sdf="${x.k}" aria-pressed="${SUD.f===x.k}"><span>${H(x.t)}</span><b>${C[x.k]}</b></button>`).join("")}</div>
   ${cur?`<div class="sd-tools"><input class="inp" id="sdQ" type="search" placeholder="🔍 इस सूची में खोजें (नाम / कोड / रैक)" value="${H(SUD.q)}" autocomplete="off">
-    ${cur.k==="blur"?`<button type="button" class="chip" data-sdscan>🔍 सारी फोटो जाँचें</button>`:""}${cur.k==="bc"?`<button type="button" class="chip" data-sdprint>🖨️ लेबल छापें (${window.SL&&SL.count?SL.count():0})</button>`:""}</div>
+    ${cur.k==="blur"?`<button type="button" class="chip" data-sdscan>🔍 सारी फोटो जाँचें</button>`:""}${cur.k==="cat"?`<button type="button" class="chip" data-sdcatall>✅ सारे पक्के सुझाव लगाएँ (${base().filter(it=>{const p=SUD.catProp(it);return p&&p.sure&&p.sub}).length})</button>`:""}${cur.k==="bc"?`<button type="button" class="chip" data-sdprint>🖨️ लेबल छापें (${window.SL&&SL.count?SL.count():0})</button>`:""}</div>
     <div class="sd-list">${rows}</div>`:`<p class="sd-lead">ऊपर कोई कमी चुनें — उसकी सूची नीचे खुलेगी। वहीं भाव/MRP/रैक लिखें, फोटो लगाएँ या लेबल-सूची में डालें। ठीक होते ही सामान सूची से हट जाएगा और विक्रम जी को रिपोर्ट में दिखेगा।</p>`}
   ${SUD.log.length?`<h4 class="sd-h">✅ आज के सुधार (${SUD.log.length})</h4><div class="sd-log">${SUD.log.slice(0,12).map(e=>`<div><b>${H(e.name||"")}</b><span>${H(lblK(e.k))}: ${e.from!==""&&e.from!=null?H(e.from)+" → ":""}${H(e.to)} · ${H(e.byName||"")}${e.q?" · ⏳ विक्रम जी के फोन पर लगेगा":""}</span></div>`).join("")}</div>`:""}`};
-const lblK=k=>({sale:"भाव",mrp:"MRP",cost:"खरीद भाव",rack:"रैक",hi:"हिंदी नाम",photo:"फोटो",pending:"मंज़ूरी"})[k]||k;
+const lblK=k=>({cat:"श्रेणी",sub:"उप-श्रेणी",sale:"भाव",mrp:"MRP",cost:"खरीद भाव",rack:"रैक",hi:"हिंदी नाम",photo:"फोटो",pending:"मंज़ूरी"})[k]||k;
 SUD.render=function(){let s=document.getElementById("sudSheet");if(!SUD.open){if(s)s.remove();return}
   if(!s){s=document.createElement("div");s.id="sudSheet";s.setAttribute("role","dialog");s.setAttribute("aria-label","सुधार");document.body.appendChild(s)}
   const y=s.scrollTop,a=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.sdin:null;s.innerHTML=SUD.html();s.scrollTop=y};
@@ -113,6 +169,8 @@ async function okRow(id){const it=item(id),F=SUD.FL.find(x=>x.k===SUD.f);if(!it|
   if(F.fx==="num"){const n=num(v);if(!(n>0)){toast("रकम लिखें");inp&&inp.focus();return}
     if(F.f==="sale"&&num(it.mrp)>0&&n>num(it.mrp)){toast("भाव MRP (₹"+it.mrp+") से ज़्यादा नहीं");return}
     if(F.f==="mrp"&&num(it.sale)>0&&n<num(it.sale)&&!confirm("MRP ₹"+n+" बिक्री भाव ₹"+it.sale+" से कम है — फिर भी लगाएँ?"))return;v=n}
+  else if(F.fx==="cat"){if(!v){toast("श्रेणी चुनें");return}const [c,sb]=v.split("|");const patch={};if(it.cat!==c)patch.cat=c;if((it.sub||"")!==(sb||""))patch.sub=sb||"";
+    if(!Object.keys(patch).length){rowDone(id);return}const r=await SUD.apply(it,patch);if(r){toast("🗂️ "+SUD.catLbl(c,sb));rowDone(id)}return}
   else if(F.fx==="rack"){v=window.SRK&&SRK.canon?SRK.canon(v):v.toUpperCase();if(!v){toast("खाना लिखें, जैसे 7-4");return}}
   else if(!v){toast("लिखें");return}
   const r=await SUD.apply(it,{[F.f]:v});if(r){toast(r==="q"?"✓ लग गया — विक्रम जी के फोन पर पक्का होगा":"✓ ठीक हुआ — ऐप में लग गया");try{if(navigator.vibrate)navigator.vibrate(25)}catch(e){}rowDone(id)}}
@@ -129,6 +187,7 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t||!t.closest)r
   if((b=t.closest("[data-sdapp]"))){const it=item(b.dataset.sdapp);if(await SUD.apply(it,{pending:false},"pending")){rowDone(it.id)}return}
   if((b=t.closest("[data-sdlbl]"))){const it=item(b.dataset.sdlbl);if(it&&window.SL){SL.add(it.id,SL.defN?SL.defN(it):1);toast("🏷️ "+NM(it)+" लेबल-सूची में");SUD.render()}return}
   if(t.closest("[data-sdprint]")){SUD.open=false;SUD.render();if(!S.lblMode){const c=document.querySelector("[data-lblmode]");if(c)c.click();else{S.lblMode=true;if(typeof renderBill==="function")renderBill()}}return}
+  if(t.closest("[data-sdcatall]")){SUD.catAll();return}
   if(t.closest("[data-sdscan]")){if(window.SPH&&SPH.scan){toast("🔍 फोटो जाँच रहे हैं…");await SPH.scan();SUD.render()}return}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.sdin){e.preventDefault();okRow(e.target.dataset.sdin)}});
 document.addEventListener("input",e=>{if(e.target.id!=="sdQ")return;SUD.q=e.target.value;clearTimeout(SUD._t);SUD._t=setTimeout(()=>{const p=e.target.selectionStart;SUD.render();const x=document.getElementById("sdQ");if(x){x.focus();try{x.setSelectionRange(p,p)}catch(y){}}},250)});
@@ -155,7 +214,7 @@ const st=document.createElement("style");st.textContent=`
 .sd-list{display:grid;gap:7px}.sd-row{display:grid;grid-template-columns:72px 1fr;gap:9px;align-items:center;background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);border-radius:14px;padding:7px;transition:opacity .35s,transform .35s}
 .sd-row.gone{opacity:0;transform:translateX(40px)}.sd-row .tile{width:72px;border-radius:12px;aspect-ratio:1/1!important}
 .sd-mid{display:grid;gap:3px;min-width:0}.sd-mid b{font-size:14.5px;line-height:1.2}.sd-mid small{font-size:12px;opacity:.75}
-.sd-fx{display:flex;gap:6px;align-items:center}.sd-fx span{font-weight:800}.sd-fx .inp{flex:1;min-height:42px;font-size:16px;padding:6px 10px;min-width:0}
+.sd-fx{display:flex;gap:6px;align-items:center}.sd-cat{flex-wrap:wrap}.sd-cat small{flex:1 1 100%;font-size:12px;color:var(--muted,#64748b);line-height:1.3}.sd-cat small b{color:var(--leaf-ink,var(--leaf,#0f766e))}.sd-cat select.inp{font-size:14px}.sd-fx span{font-weight:800}.sd-fx .inp{flex:1;min-height:42px;font-size:16px;padding:6px 10px;min-width:0}
 .sd-fx button{border:0;border-radius:12px;min-height:42px;min-width:48px;font-weight:800;font-size:15px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;padding:0 12px}
 .sd-fx .sd-cam{flex:1;background:#eef2ff;color:#1e3a8a;border:1.5px solid #c7d2fe}.sd-fx .sd-cam.on{background:#ccfbf1;color:#115e59;border-color:#5eead4}.sd-fx .sd-ok2{background:#0f766e}
 .sd-lead{font-size:14px;opacity:.85;background:var(--surface,#fff);border-radius:12px;padding:10px}.sd-done{text-align:center;padding:24px;font-weight:800;color:#0f766e}
