@@ -1,0 +1,67 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-08",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 12-12 17:14: तेल-घी की 4 फोटो बदलीं — कंपनी वाली साफ़ फोटो (उनके भेजे स्क्रीनशॉट से)। पुरानी फोटो git इतिहास में रहती है",
+ "items": [
+  {
+   "id": "b8906013663923",
+   "name": "TILONI TIL KA TEL (SESAME OIL) 500 ML",
+   "short": "TILONI TIL KA TEL (SESAM",
+   "ph": "ffbd95e2",
+   "upd": {
+    "ph": {
+     "from": [
+      "5c72f5f1"
+     ],
+     "to": "ffbd95e2"
+    }
+   }
+  },
+  {
+   "id": "b8906061250168",
+   "name": "VIBHOR PREMIUM KACHI GHANI MUSTARD OIL 800 G",
+   "short": "VIBHOR PREMIUM KACHI GHA",
+   "ph": "2f76eb7f",
+   "upd": {
+    "ph": {
+     "from": [
+      "91cf9d26"
+     ],
+     "to": "2f76eb7f"
+    }
+   }
+  },
+  {
+   "id": "b8901262030564",
+   "name": "AMUL COW GHEE 200 ML JAR",
+   "short": "AMUL COW GHEE 200 ML JAR",
+   "ph": "2887f021",
+   "upd": {
+    "ph": {
+     "from": [
+      "9acb1886"
+     ],
+     "to": "2887f021"
+    }
+   }
+  },
+  {
+   "id": "b8901262031059",
+   "name": "AMUL PURE GHEE 500 ML CARTON",
+   "short": "AMUL PURE GHEE 500 ML CA",
+   "ph": "f3053065",
+   "upd": {
+    "ph": {
+     "from": [
+      "f20df74d"
+     ],
+     "to": "f3053065"
+    }
+   }
+  }
+ ]
+}
