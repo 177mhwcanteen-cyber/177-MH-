@@ -1,0 +1,27 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-06",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "मनजीत की फोटो 12-12: श्री महालक्ष्मी मुरैना गजक 450 G — MRP 180, बिक्री 170 (श्रीनाथ वाली गजक से अलग)",
+ "items": [
+  {
+   "id": "b0794712251859",
+   "name": "SHRI MAHALAXMI MURENA GAJAK 450 G",
+   "short": "MAHALAXMI MURENA GAJAK 4",
+   "hi": "श्री महालक्ष्मी मुरैना गजक 450 ग्राम",
+   "brand": "SHRI MAHALAXMI",
+   "alias": "murena gajak mahalaxmi gajjak मुरैना गजक",
+   "cat": "kirana",
+   "sub": "sweets",
+   "unit": "pc",
+   "barcode": "0794712251859",
+   "mrp": 180,
+   "sale": 170,
+   "cost": 0,
+   "ph": "0048f935"
+  }
+ ]
+}
