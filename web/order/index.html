@@ -188,7 +188,8 @@ const TX={mh:[{s:"Grocery & Kitchen",h:"किराना और रसोई",
   ["salt","Salt, Sugar & Jaggery","🧂",i=>(i.sb==="rashan"||i.sb==="masala")&&has(i,/SALT|SUGAR|CHEENI|\bGUD\b|JAGGERY|MISHRI/)],
   ["atta","Atta, Rice & Dal","🌾",i=>i.sb==="rashan"&&has(i,/ATTA|RICE|ROZZANA|MOGRA|BASMATI|\bDAL\b|BESAN|MAIDA|SUJI|SOOJI|POHA|DALIA|SABUDANA|RAWA|RAJMA|MOONG|CHANA/)],
   ["oil","Oil & Ghee","🫗",i=>i.sb==="oil"],["masala","Masala & Spices","🌶️",i=>i.sb==="masala"&&!has(i,/\bESS\b|ESSENCE/)],
-  ["dry","Dry Fruits & Seeds","🥜",i=>i.sb==="dryfruit"],["pasta","Pasta & Vermicelli","🍝",i=>i.sb==="rashan"||i.sb==="masala"],
+  ["dry","Dry Fruits & Seeds","🥜",i=>i.sb==="dryfruit"],["pasta","Pasta & Noodles","🍝",i=>(i.sb==="rashan"||i.sb==="masala")&&has(i,/PASTA|VERMICELLI|SEVAI|SEVIYAN|NOODLE|MAGGI|MACARONI|YIPPEE|CHOWMEIN/)],
+  /* 12-12 रात: पहले बचा हुआ हर किराना "Pasta & Vermicelli" में चला जाता था — अब सही नाम */["groc","More Grocery","🛒",i=>i.sb==="rashan"||i.sb==="masala"],
   ["sauce","Sauces & Pickles","🥫",i=>i.sb==="achar"],["dairy","Dairy & Paneer","🧀",i=>i.sb==="dairy"],["fruit","Fresh Fruits","🍎",i=>i.c==="sabzi"]]},
  {s:"Snacks & Drinks",h:"नाश्ता और पेय",c:[
   ["namkeen","Chips & Namkeen","🍟",i=>i.sb==="namkeen"],
@@ -228,7 +229,10 @@ const cinfo=k=>{for(const st in TX)for(const S of TX[st])for(const c of S.c)if(c
 const stOn=k=>{if(k==="sabji"&&!SC.pid)return false;/* 🚫 भैरव: सब्ज़ी की दुकान नहीं (07-12) */const o=(CF.stores||{})[k];return k==="mh"?CF.on!==false:k==="fast"?CF.on!==false&&!(o&&o.on===false)&&L.some(i=>stOf(i)==="fast"):!(o&&o.on===false)};
 const stOf=i=>i.st||(i.c==="fast"?"fast":"mh");
 /* 🧾 ऑर्डर किस दुकान का बने: फास्ट फूड = 177 वाला ही (एक बिल, एक पैकेट) · 🚚 डिलीवरी: 177 + सब्ज़ी + फास्ट फूड एक साथ (177 से), रसोई अलग (2 किमी) */
-const oSt=i=>stOf(i)==="fast"?"mh":stOf(i),dlv=k=>k==="rasoi"?"rasoi":"mh";
+/* 🧺 12-12 रात (विक्रम जी): "किराना + फास्ट फूड + सब्ज़ी एक ऑर्डर में आएँ तो 177 में एक ही बिल" — सब्ज़ी भी 177 के ऑर्डर में (sx- सामान, 177 ऐप में SSX से उसी भाव पर);
+   सब्ज़ी ऐप में अलग नकल (sxMirror) अब नहीं, नहीं तो दोहरा बिल। पुराना अलग तरीका चाहिए तो pub/rates.cfg.sxSplit=true। 🍛 रसोई हमेशा अलग। */
+const ONE=()=>CF.sxSplit!==true;
+const oSt=i=>{const k=stOf(i);return k==="fast"||(k==="sabji"&&ONE())?"mh":k},dlv=k=>k==="rasoi"?"rasoi":"mh";
 const vegDot=i=>stOf(i)==="rasoi"?`<i class="vd ${i.veg?"v":"nv"}" title="${i.veg?"Veg":"Non-veg"}"></i>`:"";
 /* 🍛 मारवाड़ रसोई का अपना ऐप (13-11-2026): रसोई के ऑर्डर सीधे उसके Firebase में — मैनेजर के फोन पर घंटी, 3 मिनट में न उठे तो मालिक को। हालत भी वहीं से।
    ⏰ समय (विक्रम जी): रात 10:30–सुबह 8:00 ऑर्डर बंद; 9 PM के बाद "जल्दी करें"; रसोई चालू न हो तो "रसोई __ पर शुरू — सबसे पहले आपका ऑर्डर"। */
@@ -302,11 +306,15 @@ function heads(){waBtn();const sw=$("#stores");if(sw)sw.innerHTML=SEG?Object.ent
   {const k=SEG||"mh",sh=(RJ&&RJ.shop)||{},tt=$("#ttl"),sb=$("#sub");if(tt)tt.textContent="Marwar Rasoi"; /* विक्रम जी 15-11: पूरे पेज का नाम मारवाड़ रसोई; नीचे की लाइन में अभी की दुकान */
    if(sb)sb.textContent=(SEG?STS[k].ic+" "+STS[k].n+" · ":"")+(k==="rasoi"?((sh.tag||STS.rasoi.d)+(sh.freeDelivery?" · 🛵 Free delivery":"")):k==="sabji"?STS.sabji.d:"Barmer")+ratT()}
   const q=$("#q");if(q)q.placeholder=SEG==="sabji"?"Search — tomato, palak, apple…":SEG==="rasoi"?"Search — paneer, biryani, naan…":SEG==="fast"?"Search — dosa, pizza, momos…":"Search — milk, Parle, ice cream…"}
+/* 📏 12-12 रात (विक्रम जी: "मात्रा/साइज़ साफ़"): नाम से साइज़ — "AMUL KOOL CAFE 200ML" → "200 ml", "20-20 KAJU 250G" → "250 g" */
+const SZU="(KGS?|GMS?|GRAMS?|G|MLS?|LTRS?|LITRES?|L|PCS?|N)(?![A-Z])",SZf=(n,u)=>{u=u.toUpperCase();return n+" "+(/^K/.test(u)?"kg":/^(G|GM|GMS|GRAM|GRAMS)$/.test(u)?"g":/^ML/.test(u)?"ml":/^(L|LTR|LTRS|LITRE|LITRES)$/.test(u)?"L":"pcs")};
+const SZ=i=>{const t=String(i.n||""),k=new RegExp("(\\d+)\\s*[X×]\\s*(\\d+(?:\\.\\d+)?)\\s*"+SZU,"i").exec(t);if(k)return k[1]+" × "+SZf(k[2],k[3]);
+  const m=new RegExp("(\\d+(?:\\.\\d+)?)\\s*"+SZU,"i").exec(t);return m?SZf(m[1],m[2]):""};
 function card(i){const q=Q[i.id]||0,off=i.m>i.s?Math.round((i.m-i.s)/i.m*100):0,out=i.k===0,pk=stOf(i)==="mh"&&i.c!=="mithai"&&i.c!=="fast";
   /* 🛍️ 12-12 शाम (विक्रम जी: Blinkit/Zomato जैसा): फोटो → छूट का फीता फोटो पर → नाम → हिंदी → साइज़ → नीचे भाव + ADD एक सीध में */
   const btn=out?`<span class="nostock">Sold out</span>`:q?`<div class="stp"><button type="button" data-m="${esc(i.id)}" aria-label="Less">−</button><span>${fq(q,i.u)}</span><button type="button" data-p="${esc(i.id)}" aria-label="More">+</button></div>`:`<button type="button" class="add" data-p="${esc(i.id)}" ${CF.on===false?"disabled":""}>ADD</button>`;
   return `<div class="t${out?" out":""}${pk?" pk":""}"><div class="ph" style="${bg(i)}"${photo(i)?` data-em="${esc(i.em||(cinfo(ocat(i))[0][2])||EM[i.c]||"🛍️")}"`:""}>${photo(i)?"":(i.em||(cinfo(ocat(i))[0][2])||EM[i.c]||"🛍️")}</div>${off>=3?`<span class="off">${off}%<small>OFF</small></span>`:""}<button type="button" class="fav${FAV().includes(i.id)?" on":""}" data-fav="${esc(i.id)}" aria-label="Favourite">❤️</button>
-  <div class="b">${isTop(i)?`<span class="bst">🔥 Bestseller</span>`:""}<div class="nm">${vegDot(i)}${esc(i.n)}</div>${i.hi?`<div class="hi">${esc(i.hi)}</div>`:""}<div class="un">${i.u==="kg"?"per kg":esc(i.sz||"1 "+(U[i.u]||i.u))}</div>${i.u==="kg"&&!out&&stOf(i)==="sabji"?`<div class="wq">${[[.25,"250g"],[.5,"500g"],[1,"1kg"]].map(([w,l])=>`<button type="button" data-w="${w}" data-wi="${esc(i.id)}" class="${q===w?"on":""}">${l}</button>`).join("")}</div>`:""}
+  <div class="b">${isTop(i)?`<span class="bst">🔥 Bestseller</span>`:""}<div class="nm">${vegDot(i)}${esc(i.n)}</div>${i.hi?`<div class="hi">${esc(i.hi)}</div>`:""}<div class="un">${i.u==="kg"?"per kg":esc(i.sz||SZ(i)||"1 "+(U[i.u]||i.u))}</div>${i.u==="kg"&&!out&&stOf(i)==="sabji"?`<div class="wq">${[[.25,"250g"],[.5,"500g"],[1,"1kg"]].map(([w,l])=>`<button type="button" data-w="${w}" data-wi="${esc(i.id)}" class="${q===w?"on":""}">${l}</button>`).join("")}</div>`:""}
   <div class="pr"><div class="pp"><b>${rs(i.s)}</b>${off?`<s>${rs(i.m)}</s>`:""}</div>${btn}</div></div></div>`}
 /* 🧩 श्रेणी-टाइलें: हर हिस्से में 2×2 फोटो + "+N more" (Blinkit जैसा) */
 function tiles(F){return secs(SEG).map(S=>{const cs=S.c.map(c=>[c,F.filter(i=>ocat(i)===c[0])]).filter(x=>x[1].length);if(!cs.length)return "";
@@ -377,7 +385,7 @@ const PAYH=()=>(me.pay||"u")==="c"?"🏠 Enjoy your order first — pay cash or 
 function cart(){const I=L.filter(i=>Q[i.id]>0);if(!I.length){close();draw();return}const sub=tot(),fe=fee(sub),dc=disc(sub),total=sub+fe-dc,min=0;
   const minOk=sub>=min,GS=Object.keys(STS).filter(k=>I.some(i=>stOf(i)===k));
   const DV=[...new Set(GS.map(dlv))];
-  sheet("🛒 Your cart",`${DV.length>1?`<div class="dlv2" role="note"><b>🚚 These will be 2 separate deliveries</b><span>यह दो अलग डिलीवरी होंगी</span><small>1️⃣ 177 Canteen — ${GS.filter(k=>dlv(k)==="mh").map(k=>STS[k].t.toLowerCase()).join(", ")} · 2️⃣ Marwar Rasoi — food (2 km away, cooked fresh). Each comes with its own bill.</small></div>`:GS.length>1?`<p class="hint" style="margin:0 2px 8px">📦 One delivery — packed together at 177 Canteen, with a separate bill for each shop.</p>`:""}${GS.map(k=>{const G=I.filter(i=>stOf(i)===k);return `<div class="box"><h3 class="csh">${STS[k].ic} ${esc(STS[k].n)}<span>${rs(G.reduce((a,i)=>a+Q[i.id]*i.s,0))}</span></h3><p class="eta2">${ETA2(k)}</p>${G.map(i=>`<div class="ci"><div class="ph" style="${bg(i)}"${photo(i)?` data-em="${esc(i.em||EM[i.c]||"🛍️")}"`:""}>${photo(i)?"":(i.em||EM[i.c]||"🛍️")}</div><div><div class="nm">${esc(i.n)}</div><div class="un">${rs(i.s)} / ${U[i.u]||i.u}</div></div>
+  sheet("🛒 Your cart",`${DV.length>1?`<div class="dlv2" role="note"><b>🚚 These will be 2 separate deliveries</b><span>यह दो अलग डिलीवरी होंगी</span><small>1️⃣ 177 Canteen — ${GS.filter(k=>dlv(k)==="mh").map(k=>STS[k].t.toLowerCase()).join(", ")} · 2️⃣ Marwar Rasoi — food (2 km away, cooked fresh). Each comes with its own bill.</small></div>`:GS.length>1?`<p class="hint" style="margin:0 2px 8px">${ONE()?"📦 One order · one bill — packed together at 177 Canteen.":"📦 One delivery — packed together at 177 Canteen, with a separate bill for each shop."}</p>`:""}${GS.map(k=>{const G=I.filter(i=>stOf(i)===k);return `<div class="box"><h3 class="csh">${STS[k].ic} ${esc(STS[k].n)}<span>${rs(G.reduce((a,i)=>a+Q[i.id]*i.s,0))}</span></h3><p class="eta2">${ETA2(k)}</p>${G.map(i=>`<div class="ci"><div class="ph" style="${bg(i)}"${photo(i)?` data-em="${esc(i.em||EM[i.c]||"🛍️")}"`:""}>${photo(i)?"":(i.em||EM[i.c]||"🛍️")}</div><div><div class="nm">${esc(i.n)}</div><div class="un">${rs(i.s)} / ${U[i.u]||i.u}</div></div>
     <div class="stp"><button type="button" data-m="${esc(i.id)}">−</button><span>${fq(Q[i.id],i.u)}</span><button type="button" data-p="${esc(i.id)}">+</button></div><div class="amt">${rs(Q[i.id]*i.s)}</div></div>`).join("")}</div>`}).join("")}
   <div class="box bill"><h3>🧾 Marwar Rasoi · Your bill</h3>${GS.map(k=>`<div class="row"><span>${STS[k].ic} ${esc(STS[k].n)}</span><span>${rs(I.filter(i=>stOf(i)===k).reduce((a,i)=>a+Q[i.id]*i.s,0))}</span></div>`).join("")}<div class="row"><span>Items total</span><span>${rs(sub)}</span></div>
     ${mode()==="d"?`<div class="row"><span>Delivery fee</span>${fe?`<span>${rs(fe)}</span>`:`<span class="fr">FREE</span>`}</div>`:""}
