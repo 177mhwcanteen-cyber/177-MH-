@@ -1,0 +1,25 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-11",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 12-12 17:29: इंडिया गेट मोगरा 5 किलो की फोटो बदली",
+ "items": [
+  {
+   "id": "b690225106092",
+   "name": "INDIA GATE MOGRA BASMATI RICE 5 KG",
+   "short": "INDIA GATE MOGRA BASMATI",
+   "ph": "59da8bb9",
+   "upd": {
+    "ph": {
+     "from": [
+      "eadea33b"
+     ],
+     "to": "59da8bb9"
+    }
+   }
+  }
+ ]
+}
