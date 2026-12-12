@@ -404,8 +404,8 @@ async function place(){const A=ACC();if(!A.ph){welcome(false);return}const nm=A.
   if(GS.includes("rasoi")&&!rsState().ok){toast("🌙 Marwar Rasoi takes orders 8:00 AM – 10:30 PM — please remove the restaurant items for now");return}
   const btn=$("#place");btn.disabled=true;btn.textContent="⏳ Placing order…";
   const S=v=>({stringValue:String(v)});const ts=Date.now(),ids=[],byShop={};
-  try{for(let ci=0;ci<CH.length;ci++){const [k,I]=CH[ci],first=ci===0,st=Math.round(I.reduce((a,i)=>a+Q[i.id]*i.s,0)*100)/100,total=Math.round((st+(first?fe-Math.min(dc,st):0))*100)/100;
-      const meta=[mode()==="d"?"🛵":"🏪",(me.pay||"u")==="u"?"📱":"💵","⏰ "+(me.when||"Now"),"",alt&&alt!==ph?"☎️"+alt:"","₹"+total,first&&dc?"🎟"+String(me.cp).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12)+"-₹"+Math.min(dc,st):"",k!=="mh"?"🏬"+k:"",grp?"🧺"+grp+"/"+CH.length:""].filter(Boolean).join("|");
+  try{for(let ci=0;ci<CH.length;ci++){const [k,I]=CH[ci],first=ci===0,oid=k==="rasoi"?"":gid(),rk=(k==="mh"||k==="fast")&&RB&&RS.key&&rsState().ok?gid():"",st=Math.round(I.reduce((a,i)=>a+Q[i.id]*i.s,0)*100)/100,total=Math.round((st+(first?fe-Math.min(dc,st):0))*100)/100;
+      const meta=[mode()==="d"?"🛵":"🏪",(me.pay||"u")==="u"?"📱":"💵","⏰ "+(me.when||"Now"),"",alt&&alt!==ph?"☎️"+alt:"","₹"+total,first&&dc?"🎟"+String(me.cp).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12)+"-₹"+Math.min(dc,st):"",k!=="mh"?"🏬"+k:"",grp?"🧺"+grp+"/"+CH.length:"",rk?"🍛RK"+rk:""].filter(Boolean).join("|");
       const note=(meta+"¦"+nt).slice(0,200);
       const body={fields:{name:S(nm.slice(0,40)),phone:S(ph),addr:S((mode()==="d"?ad:"Pickup from shop").slice(0,80)),note:S(note),ts:{integerValue:String(ts)},status:S("new"),src:S(k==="mh"?"web2":"web2:"+k),
         items:{arrayValue:{values:I.map(i=>({mapValue:{fields:{id:S(i.id),n:S(i.n),q:{doubleValue:Q[i.id]},u:S(i.u),s:{doubleValue:+i.s}}}}))}}}};
@@ -413,14 +413,23 @@ async function place(){const A=ACC();if(!A.ph){welcome(false);return}const nm=A.
       const rb=toRs?{fields:FV({kind:"order",type:mode()==="d"?"delivery":"parcel",table:0,by:"customer",status:"new",ts,name:nm.slice(0,40),phone:ph,addr:(mode()==="d"?ad:"").slice(0,90),total,
         items:I.map(i=>({id:i.id,n:i.n,q:Math.round(Q[i.id]),s:+i.s,veg:!!i.veg})),log:[{s:"new",ts,by:"customer"}],
         note:[(me.pay||"u")==="u"?"📱 UPI":"💵 Cash",me.when&&me.when!=="Now"?"⏰ "+me.when:"","",alt&&alt!==ph?"☎️"+alt:"",grp?"🧺 +"+(CH.length-1)+" more order":"",nt].filter(Boolean).join(" · ").slice(0,200)}).mapValue.fields}:null;
-      const r=await fetch(toRs?RB+"orders?key="+RS.key:B+"orders?key="+C.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(toRs?rb:body)});if(!r.ok)throw new Error(r.status);
+      const r=await fetch(toRs?RB+"orders?key="+RS.key:B+"orders?"+(oid?"documentId="+oid+"&":"")+"key="+C.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(toRs?rb:body)});if(!r.ok)throw new Error(r.status);
       const j=await r.json();const id=String(j.name||"").split("/").pop();ids.push(id);
       const mine=LS.get("mh_orders",[]);mine.unshift({id,ts,total,n:I.length,items:I.map(i=>[i.id,Q[i.id]]),mode:mode(),st:k,shop:k});LS.set("mh_orders",mine.slice(0,30));
-      byShop[k]=Math.round(((byShop[k]||0)+total)*100)/100;if(k==="sabji")sxMirror(body,nm,ph,total,id);if(toRs)rsMirror(body,id);
+      byShop[k]=Math.round(((byShop[k]||0)+total)*100)/100;if(k==="sabji")sxMirror(body,nm,ph,total,id);if(toRs)rsMirror(body,id);if(rk)rkCopy(rk,id,k,I,{nm,ph,ad,total,ts,alt,nt});
       I.forEach(i=>delete Q[i.id]);LS.set("mh_cart",Q);PART=true;paid+=total}
     Q={};LS.set("mh_cart",Q);PART=false;NT="";draw();PAYDUE=(me.pay||"u")==="u"?{amt:Math.round(paid*100)/100,ref:String(ids[0]).slice(-6).toUpperCase(),gs:GS,parts:payParts(byShop)}:{gs:GS};track(ids[0],true);if(ids.length>1)setTimeout(()=>toast("✅ "+ids.length+" orders placed — one per shop"),600)}
   catch(e){btn.disabled=false;btn.textContent="✓ Place order";bar();toast(ids.length?"Some orders sent ("+ids.length+") — tap Place order again for the rest":"Order not sent — check internet and try again")}}
 
+/* 🍛→🛒 12-12 दोपहर (विक्रम जी): "स्वरूप जी सिर्फ़ रसोई ऐप चलाते हैं — 177 का ऑर्डर भी पहले 1 मिनट उनके पास, फिर MS कैंटीन फ़ोन, फिर मैं"।
+   177 का ऑर्डर पहले से चुनी id से बनता है (नोट में "🍛RK<नकल id>"), फिर उसकी नकल रसोई के orders में (रसोई के firestore.rules के खाने ही; note "🛒177<177 id>")।
+   रसोई ऐप इसे बिक्री/TMBill में नहीं गिनता — सिर्फ़ "✅ स्वीकार"। नकल फेल हो तो भी 177 का ऑर्डर पक्का — तब 177 के फ़ोन बिना इंतज़ार बजते हैं। */
+const gid=()=>{const c="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",a=new Uint8Array(20);crypto.getRandomValues(a);return Array.from(a,b=>c[b%62]).join("")};
+function rkCopy(rk,oid,k,I,x){try{const pay=(me.pay||"u")==="u"?"📱 UPI":"💵 Cash";
+  const b={fields:FV({kind:"order",type:mode()==="d"?"delivery":"parcel",table:0,by:"customer",status:"new",ts:x.ts,name:String(x.nm).slice(0,40),phone:x.ph,addr:String(mode()==="d"?x.ad:"").slice(0,90),total:x.total,
+    items:I.map(i=>({id:String(i.id),n:String(i.n),q:+Q[i.id]||1,s:+i.s||0,u:String(i.u||"")})),log:[{s:"new",ts:x.ts,by:"customer"}],
+    note:["🛒177"+oid,k==="fast"?"🍕 Fast food (177)":"🛒 177 MH Canteen",pay,me.when&&me.when!=="Now"?"⏰ "+me.when:"",x.alt&&x.alt!==x.ph?"☎️"+x.alt:"",x.nt].filter(Boolean).join(" · ").slice(0,200)}).mapValue.fields};
+  fetch(RB+"orders?documentId="+rk+"&key="+RS.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b),keepalive:true}).catch(()=>{})}catch(e){}}
 /* 🔁 12-12 (विक्रम जी): रसोई का ऑर्डर रसोई ऐप में जाता है (स्वरूप जी)। उसकी एक नकल 177 के orders में भी ("🔁RS<रसोई id>") —
    ताकि 1 मिनट तक रसोई में कोई न उठाए तो 177 कैंटीन फ़ोन पर घंटी बजे। नकल फेल हो तो भी ऑर्डर पक्का (रसोई में जा चुका) — ग्राहक को कुछ नहीं दिखता */
 function rsMirror(body,rid){try{const F=body.fields,n=String((F.note&&F.note.stringValue)||"");

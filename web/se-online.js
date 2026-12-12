@@ -61,9 +61,17 @@ if(window.SX)SX.pubRates=SON.publish;
 /* ================= 📥 ऑर्डर ================= */
 const ACTIVE=["new","billing","acc","pack","out"];
 SON.parse=function(o){const n=String(o.note||"");if(!n.includes("¦"))return {note:n};const [meta,rest]=n.split("¦");const p=meta.split("|");const r={note:rest||""};
-  p.forEach(x=>{if(x==="🛵")r.mode="d";else if(x==="🏪")r.mode="p";else if(x==="💵")r.pay="नकद";else if(x==="📱")r.pay="UPI";else if(x.startsWith("⏰"))r.when=x.slice(1).trim();else if(x.startsWith("📍"))r.ll=x.slice(2);else if(x.startsWith("☎️"))r.alt=x.slice(2).replace(/\D/g,"");else if(x.startsWith("₹"))r.total=num(x.slice(1));else if(x.startsWith("🎟")){const m=x.slice(2).split("-₹");r.cpn=m[0];r.cpnOff=num(m[1])}else if(x.startsWith("🏬"))r.store=x.slice(2).trim();else if(x.startsWith("🧺"))r.grp=x.slice(2).trim();else if(x.startsWith("🔁RS"))r.rs=x.replace(/^🔁RS/,"").replace(/[^A-Za-z0-9]/g,"")});return r};
+  p.forEach(x=>{if(x==="🛵")r.mode="d";else if(x==="🏪")r.mode="p";else if(x==="💵")r.pay="नकद";else if(x==="📱")r.pay="UPI";else if(x.startsWith("⏰"))r.when=x.slice(1).trim();else if(x.startsWith("📍"))r.ll=x.slice(2);else if(x.startsWith("☎️"))r.alt=x.slice(2).replace(/\D/g,"");else if(x.startsWith("₹"))r.total=num(x.slice(1));else if(x.startsWith("🎟")){const m=x.slice(2).split("-₹");r.cpn=m[0];r.cpnOff=num(m[1])}else if(x.startsWith("🏬"))r.store=x.slice(2).trim();else if(x.startsWith("🧺"))r.grp=x.slice(2).trim();else if(x.startsWith("🔁RS"))r.rs=x.replace(/^🔁RS/,"").replace(/[^A-Za-z0-9]/g,"");else if(x.startsWith("🍛RK"))r.rk=x.replace(/^🍛RK/,"").replace(/[^A-Za-z0-9]/g,"")});return r};
 /* 🔁 12-12 (विक्रम जी): रसोई के ऑर्डर की नकल 177 में ("🔁RS<रसोई id>") — असली ऑर्डर रसोई ऐप में; 1 मिनट तक वहाँ कोई न उठाए तो 177 कैंटीन फ़ोन पर घंटी */
 SON.isRS=o=>!!SON.parse(o).rs;
+/* 🍛→🛒 12-12 दोपहर: 177 के ऑर्डर की नकल स्वरूप जी के रसोई ऐप में ("🍛RK<नकल id>")। यहाँ सिर्फ़ पढ़ते हैं — नकल रसोई में अब भी "new"?
+   SON.rkSt[177 id] = new / x177 (स्वरूप जी ने स्वीकार किया) … — घंटी (SRG.due) और कार्ड पर निशान इसी से। 177 का ऑर्डर कभी नहीं बदलता। */
+SON.isRK=o=>!!SON.parse(o).rk;SON.rkSt={};SON._rkAt={};
+SON.rkSync=async function(){const rc=((window.SE_CONFIG||{}).stores||{}).rasoi||{};if(!rc.pid||!rc.key)return;
+  for(const o of (SX.orders||[]).filter(o=>o.status==="new"&&SON.isRK(o))){if(SON.rkSt[o.id]&&SON.rkSt[o.id]!=="new")continue;if(Date.now()-(SON._rkAt[o.id]||0)<20000)continue;SON._rkAt[o.id]=Date.now();
+    try{const r=await fetch("https://firestore.googleapis.com/v1/projects/"+rc.pid+"/databases/(default)/documents/orders/"+encodeURIComponent(SON.parse(o).rk)+"?key="+rc.key,{cache:"no-store"});
+      if(r.ok){const j=await r.json(),st=((j.fields||{}).status||{}).stringValue||"new",by=((j.fields||{}).aby||{}).stringValue||"";SON.rkSt[o.id]=st;if(by)SON.rkBy=Object.assign(SON.rkBy||{},{[o.id]:by})}}catch(e){}}
+  try{if(SX.orderPill)SX.orderPill()}catch(e){}};
 /* 🛍️ तीन दुकानें एक पेज पर (11-11-2026): 🛒 177 MH (यही) · 🥬 सब्ज़ी एक्सप्रेस · 🍛 मारवाड़ रसोई — हर दुकान का अलग ऑर्डर/बिल */
 SON.STORES={mh:{i:"🛒",n:"177 वेट कैंटीन"},sabji:{i:"🥬",n:"सब्ज़ी एक्सप्रेस",ph:"6367183480"},rasoi:{i:"🍛",n:"मारवाड़ रसोई",ph:"8696283600",mgr:"9166753417",mgrN:"स्वरूप जी"}};
 SON.storeOf=o=>{const s=String(o.src||"");return s.startsWith("web2:")?s.slice(5):(SON.parse(o).store||"mh")};
@@ -82,7 +90,7 @@ SON.watch=function(){if(S.demo||!S.db||SON._un)return;
   try{SON._un=S.db.collection("orders").where("status","in",ACTIVE).onSnapshot(s=>{const all=s.docs.map(d=>({id:d.id,...d.data()}));
     /* 👤 नया खाता / नंबर बदला — ऑर्डर नहीं: अलार्म नहीं, सूचना + "acct" */
     all.filter(o=>o.src==="signup"&&o.status==="new").forEach(o=>{SON.seenAcct(o);S.db.collection("orders").doc(o.id).update({status:"acct",seenTs:Date.now()}).catch(()=>{})});
-    SX.orders=all.filter(o=>o.src!=="signup").sort((a,b)=>num(b.ts)-num(a.ts));SX.orderPill();SON.rsSync();
+    SX.orders=all.filter(o=>o.src!=="signup").sort((a,b)=>num(b.ts)-num(a.ts));SX.orderPill();SON.rsSync();SON.rkSync();if(!SON._rkT)SON._rkT=setInterval(()=>{if(!document.hidden)SON.rkSync()},20000);
     if($("#sheet .son-sheet"))SON.sheet()},()=>{});
     SON._ua=S.db.collection("orders").where("src","==","signup").onSnapshot(s=>{SON.accts=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>num(b.ts)-num(a.ts)).slice(0,200)},()=>{})}catch(e){}};
 /* 🔁 रसोई-नकल: रसोई ऐप में ऑर्डर उठ गया (status "new" नहीं रहा) या 3 घंटे पुराना → 177 की नकल "rs" (सूची से हटे, घंटी चुप) */
@@ -125,6 +133,7 @@ SON.sheet=function(){if(window.SRG)SRG.silence();const L=SX.orders||[];const lin
     ${o.addr&&p.mode!=="p"?`<div class="son-a">📍 ${esc(o.addr)}${p.ll?` · <a href="https://www.google.com/maps/search/?api=1&query=${esc(p.ll)}" target="_blank" rel="noopener">नक्शा ↗</a>`:""}</div>`:""}
     <div class="son-i">${items}</div>${p.note?`<div class="son-a">📝 ${esc(p.note)}</div>`:""}${p.alt?`<div class="son-a">☎️ कॉल के लिए: <a href="tel:+91${esc(p.alt)}">${esc(p.alt)}</a></div>`:""}${o.rider?`<div class="son-a">🛵 ${esc(o.rider)}</div>`:""}
     ${SON.isRS(o)?`<div class="son-a son-rs" style="background:#fff7ed;border-left:4px solid #d97706;border-radius:8px;padding:6px 8px">🍛 <b>यह ऑर्डर रसोई ऐप में है</b> — वहाँ 1 मिनट में किसी ने नहीं उठाया। ${esc(so.mgrN||"मैनेजर")} को कॉल करें या रसोई को भेजें, फिर "✓ रसोई को बता दिया" दबाएँ।</div>`:""}
+    ${SON.isRK(o)&&st==="new"?(SON.rkSt[o.id]&&SON.rkSt[o.id]!=="new"?`<div class="son-a son-rkx" style="background:#f0fdf4;border-left:4px solid #16a34a;border-radius:8px;padding:6px 8px">✅ <b>${esc((SON.rkBy||{})[o.id]||"स्वरूप जी")}</b> ने रसोई ऐप में स्वीकार किया — अब सामान तैयार करें</div>`:`<div class="son-a son-rkx" style="background:#fffbeb;border-left:4px solid #d97706;border-radius:8px;padding:6px 8px">🍛 स्वरूप जी के रसोई ऐप में भी बज रहा है</div>`):""}
     <div class="son-b">${SON.isRS(o)?`${so.mgr?`<a class="g" href="tel:+91${esc(so.mgr)}">📞 ${esc(so.mgrN||"मैनेजर")}</a>`:""}<button data-sonrs="${esc(o.id)}">✓ रसोई को बता दिया</button>`:st==="new"?`<span class="son-l">स्वीकार:</span>${[15,30,45].map(m=>`<button data-sona="${esc(o.id)}" data-mins="${m}">✓ ${m} मि</button>`).join("")}`
       :st==="acc"||st==="billing"?`<button data-sonst="pack" data-id="${esc(o.id)}">📦 पैक हो गया</button>`
       :st==="pack"?(p.mode==="p"?`<button data-sonst="done" data-id="${esc(o.id)}">✅ ग्राहक ले गया</button>`:`<button data-sonout="${esc(o.id)}">🛵 भेज दिया</button>`)

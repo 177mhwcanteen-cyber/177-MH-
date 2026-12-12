@@ -417,6 +417,7 @@ public class BtPrinterPlugin extends Plugin {
         o.put("lastErr", OrderRingService.lastErr);
         o.put("checks", OrderRingService.checks);
         o.put("opened", OrderRingService.opened);
+        o.put("rk", true); // 🍛→🛒 12-12 दोपहर: स्वरूप जी (रसोई ऐप) ने ले लिया तो 177 के फ़ोन चुप
         o.put("ladder", true); // 📶 12-12: इस APK में घंटी की बारी (wait) + रसोई-नकल (rs)
         o.put("wait", p.getInt("wait", 0));
         o.put("rs", p.getBoolean("rs", false));
