@@ -2,7 +2,7 @@
    "ग्राहक का नाम-नंबर वाली जगह कोई इस्तेमाल नहीं करता — वहाँ जाँच के बटन; नाम-नंबर बिल बनाते समय बिल के ऊपर;
     ज़्यादा लोग आएँ तो साथी घबराता है — स्वाइप से नया बिल, ऊपर सब बिल दिखें; साथी ने भाव बदला तो रिपोर्ट में सबसे ऊपर ग्राफ़िक्स से;
     लंबी रिपोर्ट नहीं — छोटी, पूरा खोलें दबाकर"
-   1) पट्टी (#bcust, सिर्फ़ walk): [👤 ग्राहक] [💲 भाव जाँच (गिनती)] [📍 रैक जाँच] — renderBcust की जगह SBB.bcustHTML
+   1) पट्टी (#bcust, सिर्फ़ walk): [＋] [🔍 जाँच (💲 भाव / 📍 रैक, गिनती)] [🥬 सब्ज़ी-फल] (12-12) — renderBcust की जगह SBB.bcustHTML
       👤 = छोटा पॉपअप (मोबाइल + नाम, 10 अंक पर पुराना ग्राहक खुद भरे) · बिल बनाते समय शीट के ऊपर भी यही दो खाने (SBB.ckBox)
    2) कई ग्राहक: बिलिंग में बाएँ स्वाइप ← = अगला बिल (आख़िरी हो तो नया ग्राहक, 6 तक), दाएँ स्वाइप → = पिछला बिल;
       ऊपर टैब पर "1/3" गिनती, बदलते ही बड़ी पर्ची "🧾 बिल 2 / 3"। स्क्रॉल होने वाली पट्टियों/ट्रे/इनपुट/खुली शीट पर स्वाइप नहीं।
@@ -17,8 +17,8 @@ const RS=v=>typeof rs==="function"?rs(v):"₹"+v;
 const n=v=>{const x=parseFloat(v);return isFinite(x)?x:0};
 const own=()=>typeof S!=="undefined"&&!!S.isOwner;
 /* ---------- 1) ऊपर की पट्टी — एक ही लाइन (06-12 दोपहर, योजना भाग A; विक्रम जी: "4 ग्राहक पर पट्टी 3 लाइन — ⛔ ऐसा कभी नहीं")
-   [बिल-चिप्स (बग़ल में खिसके)] [＋] [💲 भाव जाँच] [📍 रैक जाँच] [🥡 डिस्पोज़ल] · 👤 ऊपर से हटा (नाम/मोबाइल बिल बनते समय शीट पर)
-   एक से ज़्यादा बिल या चालू बिल में सामान → 💲/📍 छिपें (चिप्स फैलें); एक खाली बिल बचे → वापस। ---------- */
+   [बिल-चिप्स (बग़ल में खिसके)] [＋] [🔍 जाँच] [🥬 सब्ज़ी-फल] [🅧 XYZ] (12-12) · 👤 ऊपर से हटा (नाम/मोबाइल बिल बनते समय शीट पर)
+   एक से ज़्यादा बिल या चालू बिल में सामान → 🔍 छिपे (चिप्स फैलें; 🥬 रहे — सब्ज़ी उसी बिल में जुड़े); एक खाली बिल बचे → वापस। ---------- */
 SBB.busy=()=>typeof S!=="undefined"&&((S.bt||[]).length>1||(S.cart||[]).length>0);
 SBB.chipLabel=function(t,i){const p=(S.parties||[]).find(x=>x.id===t.partyId);
   if(t.mode==="udhar")return p?"📒 "+p.name:"📒 खाता चुनें";if(t.mode==="inst")return "🏠 "+(t.inst||"संस्था");
@@ -26,10 +26,29 @@ SBB.chipLabel=function(t,i){const p=(S.parties||[]).find(x=>x.id===t.partyId);
 SBB.chipsHTML=function(){const many=S.bt.length>1;return S.bt.map((t,i)=>{const cart=i===S.ai?S.cart:(t.cart||[]),tot=cart.reduce((a,l)=>a+n(l.amt),0),cn=cart.length;
   const ago=cn&&many&&window.SA&&SA.ago?SA.ago(t.ts):"";
   return `<div class="btab sbb-ch" role="button" tabindex="0" data-bt="${i}" aria-pressed="${i===S.ai}" aria-label="${E(SBB.chipLabel(t,i))} ${RS(tot)}"><span>${E(SBB.chipLabel(t,i))}</span><small><b>${RS(Math.round(tot))}</b><i>${cn?cn+" सामान":"खाली"}${ago?" · "+E(ago):""}</i></small>${many?`<button type="button" class="bx" data-btx="${i}" aria-label="यह बिल बंद करें">✕</button>`:""}</div>`}).join("")};
-SBB.bcustHTML=function(){const pc=window.SPC&&SPC.badCount?SPC.badCount():0,hide=SBB.busy();
+/* 🔍🥬 12-12 (विक्रम जी): 💲 भाव जाँच + 📍 रैक जाँच = एक "🔍 जाँच" बटन (दोनों नाम छोटे, लाल गिनती वहीं; दबाते ही छोटा पॉपअप SBB.jpPop);
+   खाली जगह पर "🥬 सब्ज़ी-फल" (SBB.sxGo → सब्ज़ी एक्सप्रेस वाला SSX बोर्ड, सीधे बिल में) — मॉकअप docs/बिलिंग-पट्टी-जाँच-और-सब्ज़ी-बटन-मॉकअप-12-12.md */
+SBB.sxOn=function(){const sc=((window.SE_CONFIG||{}).stores||{}).sabji||{};return !!(window.SSX&&sc.pid&&sc.key&&typeof S!=="undefined"&&!(S.settings||{}).sxOff)};
+SBB.bcustHTML=function(){const pc=window.SPC&&SPC.badCount?SPC.badCount():0,hide=SBB.busy(),sx=SBB.sxOn(),sxp=sx&&S.cat==="sabzi"&&!S.flt&&!String(S.q||"").trim();
   return `<button type="button" class="sbb-t sbb-new" data-btnew aria-label="नया ग्राहक" title="नया ग्राहक"><span aria-hidden="true">＋</span></button>
-    <button type="button" class="sbb-t${hide?" sbb-off":""}" data-spcopen aria-label="भाव जाँच"${hide?' tabindex="-1" aria-hidden="true"':""}><span aria-hidden="true">💲</span><small>भाव जाँच</small>${pc?`<b>${pc}</b>`:""}</button>
-    <button type="button" class="sbb-t${hide?" sbb-off":""}" data-sbbrack aria-label="रैक जाँच"${hide?' tabindex="-1" aria-hidden="true"':""}><span aria-hidden="true">📍</span><small>रैक जाँच</small></button>`};
+    <button type="button" class="sbb-t sbb-jp${hide?" sbb-off":""}" data-sbbjp aria-haspopup="dialog" aria-label="जाँच — भाव जाँच या रैक जाँच${pc?", "+pc+" भाव गड़बड़":""}"${hide?' tabindex="-1" aria-hidden="true"':""}><span aria-hidden="true">🔍</span><small>भाव जाँच</small><small>रैक जाँच</small>${pc?`<b>${pc>999?"999+":pc}</b>`:""}</button>
+    ${sx?`<button type="button" class="sbb-t sbb-sx" data-sbbsx aria-pressed="${sxp}" aria-label="सब्ज़ी-फल बोर्ड — सब्ज़ी एक्सप्रेस के भाव पर सीधे बिल में"><span aria-hidden="true">🥬</span><small>सब्ज़ी-फल</small></button>`:""}`};
+SBB.jpPop=function(){const sh=document.getElementById("sheet");if(!sh)return;const pc=window.SPC&&SPC.badCount?SPC.badCount():0;
+  const bt=document.getElementById("btabs"),top=bt?Math.max(8,Math.round(bt.getBoundingClientRect().bottom)+6):80;
+  sh.innerHTML=`<div class="qscrim" data-close></div><div class="qpop sbb-jpop" style="top:${top}px" role="dialog" aria-label="क्या जाँचना है">
+    <div class="sbb-jh"><b>🔍 क्या जाँचना है?</b><button type="button" class="x" data-close aria-label="बंद करें">✕</button></div>
+    <div class="sbb-jg"><button type="button" class="sbb-jo" data-sbbjo="pc"><span aria-hidden="true">💲</span><b>भाव जाँच</b><small>MRP से ऊपर · छूट · MRP नहीं</small>${pc?`<em aria-label="${pc} गड़बड़">${pc>999?"999+":pc}</em>`:""}</button>
+      <button type="button" class="sbb-jo rk" data-sbbjo="rk"><span aria-hidden="true">📍</span><b>रैक जाँच</b><small>खाना स्कैन करें · गिनती</small></button></div></div>`;
+  sh.oninput=null;sh.onchange=null;sh.onkeydown=null;
+  sh.onclick=e=>{const o=e.target.closest("[data-sbbjo]");const cl=()=>{if(typeof closeSheet==="function")closeSheet();else{sh.innerHTML="";sh.onclick=null}};
+    if(o){const k=o.dataset.sbbjo;cl();if(k==="pc"){if(window.SPC&&SPC.open)SPC.open();else toast("ऐप अपडेट करें")}else{if(window.SRX&&SRX.open)SRX.open(null,{tab:"jch"});else toast("ऐप अपडेट करें")}return}
+    if(e.target.closest("[data-close]"))cl()};
+  setTimeout(()=>{const f=sh.querySelector("[data-sbbjo]");if(f)try{f.focus({preventScroll:true})}catch(x){}},30)};
+SBB.sxGo=function(){if(typeof S==="undefined")return;
+  if(typeof clearSearch==="function")clearSearch();else if(S.q){S.q="";const q=document.getElementById("q");if(q)q.value=""}
+  S.cat="sabzi";S.sub="all";S.flt="";try{if(window.SSX&&SSX.load)SSX.load()}catch(e){}
+  try{renderBill()}catch(e){}
+  const g=document.getElementById("grid");if(g&&g.getBoundingClientRect().top<0)try{g.scrollIntoView({block:"start"})}catch(e){}};
 const _old=typeof renderBcust==="function"?renderBcust:null;
 if(_old){renderBcust=function(){const b=document.getElementById("bcust");if(!b||b.contains(document.activeElement)&&b.querySelector("input"))return;
   b.className="bcust sbb";const h=SBB.bcustHTML();if(b._h!==h||!b.innerHTML.length){b._h=h;b.innerHTML=h}}}
@@ -87,6 +106,8 @@ document.addEventListener("input",e=>{const t=e.target;if(t.id!=="sbbPh2"&&t.id!
 document.addEventListener("click",e=>{if(e.target.closest("#btabs [data-btnew]")&&typeof S!=="undefined"&&S.bt.length>=SBB.MAXT){e.preventDefault();e.stopPropagation();toast("एक साथ "+SBB.MAXT+" बिल — पहले किसी को पूरा करें")}},true);
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-sbbcust]")){e.preventDefault();SBB.custPop();return}
+  if(e.target.closest("#btabs [data-sbbjp]")){e.preventDefault();SBB.jpPop();return}
+  if(e.target.closest("#btabs [data-sbbsx]")){e.preventDefault();SBB.sxGo();return}
   if(e.target.closest("[data-sbbrack]")){e.preventDefault();if(window.SRX&&SRX.open)SRX.open(null,{tab:"jch"});else toast("ऐप अपडेट करें");return}
 });
 /* ---------- 2) कई ग्राहक — स्वाइप ---------- */
@@ -235,6 +256,18 @@ html body #btabs.sbb-bar .sbb-t span{font-size:19px;line-height:1.05}
 html body #btabs.sbb-bar .sbb-t small{font-size:11px;font-weight:800;line-height:1.05;text-align:center;white-space:normal}
 html body #btabs.sbb-bar .sbb-t b{position:absolute;top:-6px;right:-4px;min-width:19px;height:19px;padding:0 4px;border-radius:99px;background:#dc2626;color:#fff;font-size:11px;line-height:19px;font-weight:900;border:1.5px solid #fff}
 html body #btabs.sbb-bar .sbb-new{width:40px;border-style:dashed;background:transparent}html body #btabs.sbb-bar .sbb-new span{font-size:24px;font-weight:800}
+html body #btabs.sbb-bar .sbb-jp{gap:0;padding:2px 1px}html body #btabs.sbb-bar .sbb-jp span{font-size:15px;line-height:1.1;margin-bottom:1px}
+html body #btabs.sbb-bar .sbb-jp small{font-size:10px;font-weight:800;line-height:1.12;white-space:nowrap}
+html body #btabs.sbb-bar .sbb-sx{border-color:rgba(134,239,172,.75);background:rgba(34,197,94,.24)}
+html body #btabs.sbb-bar .sbb-sx small{font-size:10.5px;line-height:1.05;word-break:keep-all}
+html body #btabs.sbb-bar .sbb-sx[aria-pressed="true"]{background:#15803d;border-color:#bbf7d0;box-shadow:0 3px 10px rgba(21,128,61,.45)}
+.sbb-jpop{max-width:420px}.sbb-jh{display:flex;align-items:center;justify-content:space-between;gap:8px}.sbb-jh b{font-size:16px;color:var(--ink)}
+.sbb-jh .x{min-width:40px;min-height:40px}
+.sbb-jg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sbb-jo{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:96px;padding:10px 6px;border-radius:14px;border:1.5px solid var(--line,#e3e5f0);background:var(--surface,#fff);color:var(--ink);text-align:center;cursor:pointer;font:inherit}
+.sbb-jo span{font-size:26px;line-height:1.1}.sbb-jo b{font-size:15.5px;font-weight:800}.sbb-jo small{font-size:12px;color:var(--muted);line-height:1.25}
+.sbb-jo:active{transform:scale(.97)}.sbb-jo:focus-visible{outline:3px solid var(--accent,#ff7a1a);outline-offset:2px}
+.sbb-jo em{position:absolute;top:6px;right:6px;min-width:24px;height:22px;padding:0 6px;border-radius:99px;background:#c42f28;color:#fff;font:900 12px/22px inherit;font-style:normal}
 html body #btabs.sbb-bar .sbb-t.sbb-off{opacity:0;width:0;padding:0;border-width:0;margin-left:-6px;pointer-events:none;overflow:hidden}
 html body #btabs.sbb-bar .ptsp{align-self:center}
 html body #btabs.sbb-bar #xyBtn{width:58px!important;min-height:0!important;margin:0!important;align-self:stretch}

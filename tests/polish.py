@@ -42,7 +42,7 @@ async def main():
               const tabs=[...document.querySelectorAll('#tabs [data-tab]')];
               return {sel:tabs.filter(t=>t.getAttribute('aria-selected')==='true').every(t=>v(t.querySelector('.tn'))),
                 other:tabs.filter(t=>t.getAttribute('aria-selected')!=='true').every(t=>v(t.querySelector('.tn'))&&t.getAttribute('aria-label')),
-                lg:v(document.getElementById('lgBtn')),ph:(document.getElementById('custPh')||document.querySelector('[data-spcopen]')).getBoundingClientRect().width,nm:(document.getElementById('custNm')||document.querySelector('[data-sbbrack]')).getBoundingClientRect().width,
+                lg:v(document.getElementById('lgBtn')),ph:(document.getElementById('custPh')||document.querySelector('#btabs [data-sbbjp]')).getBoundingClientRect().width,nm:(document.getElementById('custNm')||(document.querySelector('#btabs [data-sbbsx]')||document.querySelector('#btabs [data-sbbjp]'))).getBoundingClientRect().width,
                 wide:document.documentElement.scrollWidth<=innerWidth+1,css:!!document.getElementById('spl-css'),tab:document.documentElement.dataset.tab}}""")
             ok(r["sel"] and r["other"], f"[{theme}] टैब: हर टैब पर चिह्न + नाम (04-12 दोपहर)")
             ok(not r["lg"] and r["tab"] == "bill", f"[{theme}] स्कैनर-लोगो छिपा, टैब को जगह")

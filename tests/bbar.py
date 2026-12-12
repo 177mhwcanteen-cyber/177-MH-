@@ -6,7 +6,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
 srv=http.server.ThreadingHTTPServer(("127.0.0.1",PORT),functools.partial(Q,directory=WWW));threading.Thread(target=srv.serve_forever,daemon=True).start()
 MOCK=open(H+"/mock-firebase.js",encoding="utf8").read()+"\ntry{firebase.firestore.FieldValue.delete=firebase.firestore.FieldValue.delete||(()=>null)}catch(e){}\n"+open(os.path.join(R,"node_modules/jsbarcode/dist/JsBarcode.all.min.js"),encoding="utf8").read()
-CFG="""window.SE_CONFIG={org:"mh177",firebase:{apiKey:"TEST",projectId:"t"},ownerHash:"465bf0ff70fca5f4025f1dab7dd7a1ad8298b39f1635f64b0ad3cfa0bb78c334",ownerName:"विक्रम जी",updateUrl:"",photoUrl:""};"""
+CFG="""window.SE_CONFIG={org:"mh177",firebase:{apiKey:"TEST",projectId:"t"},ownerHash:"465bf0ff70fca5f4025f1dab7dd7a1ad8298b39f1635f64b0ad3cfa0bb78c334",ownerName:"विक्रम जी",updateUrl:"",photoUrl:"",stores:{sabji:{pid:"x",key:"y",base:"https://ex.com/"}}};"""
 errs=[]
 async def page(b,mock,users):
     ctx=await b.new_context(viewport={"width":400,"height":860},service_workers="block")
@@ -51,7 +51,15 @@ async def main():
           switchTab(0);await W(50);if(typeof openCheckout==='function')openCheckout();else document.querySelector('[data-checkout],#ckBtn,.ckbtn')?.click();await W(300);
           o.ck=!!document.querySelector('#sheet .sbb-ck');if(window.SB&&SB.settleSheet){const fb={no:'L06-9',date:today(),mode:'walk',total:50,lines:[],pay:{}};SB.settleSheet(fb);await W(200);const p2=document.getElementById('sbbPh2');o.st=!!p2;if(p2){p2.value='9123456780';p2.dispatchEvent(new Event('input',{bubbles:true}));o.stph=fb.custPhone}}closeSheet();
           // रैक जाँच (एक खाली बिल पर ही दिखे)
-          S.bt=[blankTab()];loadTab(0);refreshAfterCart();await W(50);document.querySelector('[data-sbbrack]').click();await W(300);o.rack=!!document.getElementById('srxSheet');SRX.close();
+          S.bt=[blankTab()];loadTab(0);refreshAfterCart();await W(50);
+          // 🔍 जाँच (12-12): एक बटन → छोटा पॉपअप → 📍 रैक जाँच / 💲 भाव जाँच
+          const jb=document.querySelector('#btabs [data-sbbjp]');o.jp=[...jb.querySelectorAll('small')].map(x=>x.textContent.trim());jb.click();await W(120);
+          o.jpop=document.querySelectorAll('#sheet .sbb-jpop [data-sbbjo]').length;document.querySelector('#sheet [data-sbbjo="rk"]').click();await W(300);o.rack=!!document.getElementById('srxSheet')&&!document.querySelector('#sheet .sbb-jpop');SRX.close();await W(100);
+          document.querySelector('#btabs [data-sbbjp]').click();await W(120);document.querySelector('#sheet [data-sbbjo="pc"]').click();await W(250);o.pc=!!document.querySelector('#sheet .sheet.spc');closeSheet();
+          document.querySelector('#btabs [data-sbbjp]').click();await W(120);document.querySelector('#sheet .qscrim').click();await W(60);o.jclose=!document.querySelector('#sheet .sbb-jpop');
+          // 🥬 सब्ज़ी-फल: खोज साफ़ + सब्ज़ी बोर्ड
+          const q0=document.getElementById('q');q0.value='xyz';q0.dispatchEvent(new Event('input',{bubbles:true}));await W(60);S.cat='all';
+          document.querySelector('#btabs [data-sbbsx]').click();await W(150);o.sx=[S.cat,S.q||'',document.getElementById('q').value,document.querySelector('#btabs [data-sbbsx]').getAttribute('aria-pressed'),!!document.getElementById('sxbarw')];S.cat='all';renderBill();await W(60);
           // रिपोर्ट
           const a=S.items.find(i=>!i.virtual&&+i.sale>0);a.mrp=100;a.cost=80;
           S.priceLog=[{itemId:a.id,name:a.name,field:'sale',old:95,new:68,ts:Date.now()-3600e3,byName:'दिनेश जी'},{itemId:a.id,name:a.name,field:'sale',old:60,new:90,ts:Date.now()-7200e3,byName:'मनजीत भाई'}];
@@ -60,7 +68,7 @@ async def main():
           S.repSel='rates';renderReport();await W(150);o.rl=document.querySelectorAll('#p-report .rp-body .sbb-rr').length;
           S.repSel='';renderReport();return o}""")
         print(r)
-        assert len(r["btns"])==3 and r["btns"][0].startswith("＋") and r["nocust"], r
+        assert len(r["btns"])==3 and r["btns"][0].startswith("＋") and r["btns"][1].startswith("🔍") and r["btns"][2].startswith("🥬") and r["nocust"], r
         assert r["cust"][0]=="9876543210" and r["cust"][1]=="RAMESH" and "RAMESH" in r["cust"][2], r
         assert r["empty"] is False and r["n1"]==1 and r["g1"] is True and r["n2"]==2 and r["ai2"]==1 and r["cust2"]=="", r
         assert r["fx"][0].startswith("on new") and r["fx"][1] and r["fx"][2], r["fx"]  # 🎨 नया बिल: रसीद-कार्ड + खाली पट्टी
@@ -68,6 +76,8 @@ async def main():
         assert r["cnt"]=="2/2" and "2 / 2" in r["flash"], r
         assert r["g0"] is True and r["ai0"]==0 and r["back"]=="RAMESH" and r["swipe"]==1, r
         assert r["rack"] and r["ck"] and r["st"] and r["stph"]=="9123456780", r
+        assert r["jp"]==["भाव जाँच","रैक जाँच"] and r["jpop"]==2 and r["pc"] and r["jclose"], r  # 🔍 एक बटन, दोनों नाम, पॉपअप
+        assert r["sx"]==["sabzi","","","true",True], r["sx"]  # 🥬 बोर्ड खुले, खोज साफ़
         assert r["rc"]==[True,2,True,True] and r["rl"]==2, r
         g=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.tab='bill';showTab();S.bt=[blankTab()];loadTab(0);refreshAfterCart();
           const it=S.items.find(i=>!i.virtual&&i.active!==false&&+i.sale>0&&isPc(i.unit));quickAdd(it,1);await W(30);SBB.go(1);await W(60);const o={e1:!!document.getElementById('sbbEmpty')};
@@ -82,7 +92,8 @@ async def main():
           a=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.tab='bill';showTab();S.bt=[blankTab()];loadTab(0);refreshAfterCart();await W(60);
             const it=S.items.find(i=>!i.virtual&&i.active!==false&&+i.sale>0&&isPc(i.unit));const vis=s=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect();return r.width>8&&getComputedStyle(e).opacity>0.5};
             const m=()=>{const b=document.getElementById('btabs').getBoundingClientRect(),ch=[...document.querySelectorAll('#bts .sbb-ch,#bcust .sbb-new,#xyBtn')].map(x=>{const r=x.getBoundingClientRect();return Math.round(r.top+r.height/2)});
-              return {h:Math.round(b.height),row:Math.max(...ch)-Math.min(...ch),spc:vis('[data-spcopen]'),rk:vis('[data-sbbrack]'),dp:vis('#xyBtn'),wide:document.documentElement.scrollWidth<=innerWidth+1}};
+              return {h:Math.round(b.height),row:Math.max(...ch)-Math.min(...ch),spc:vis('[data-sbbjp]'),rk:vis('[data-sbbjp]'),sx:vis('[data-sbbsx]'),dp:vis('#xyBtn'),wide:document.documentElement.scrollWidth<=innerWidth+1,
+                small:[...document.querySelectorAll('#bcust .sbb-t,#xyBtn')].filter(x=>x.getBoundingClientRect().width>8&&getComputedStyle(x).opacity>0.5).map(x=>{const r=x.getBoundingClientRect();return Math.min(Math.round(r.width),Math.round(r.height))}).filter(v=>v<38)}};
             const o={one:m()};quickAdd(it,1);await W(40);o.cart=m();
             for(let k=2;k<=6;k++){document.querySelector('#btabs [data-btnew]').click();await W(40);quickAdd(it,1);await W(30);if(k===2||k===4||k===6)o['n'+k]=m()}
             document.querySelector('#btabs [data-btnew]').click();await W(40);o.max=S.bt.length;o.t=document.getElementById('toast').textContent;
@@ -90,7 +101,7 @@ async def main():
             S.bt=[blankTab()];loadTab(0);refreshAfterCart();await W(60);o.back=m();return o}""")
           print(vw,a)
           for k in ("one","cart","n2","n4","n6","back"):
-            assert a[k]["h"]<=70 and a[k]["row"]<=2 and a[k]["dp"] and a[k]["wide"], (vw,k,a[k])
+            assert a[k]["h"]<=70 and a[k]["row"]<=2 and a[k]["dp"] and a[k]["wide"] and a[k]["sx"] and not a[k]["small"], (vw,k,a[k])  # 🥬 हमेशा, हर बटन ≥38px
           assert a["one"]["spc"] and a["one"]["rk"] and a["back"]["spc"] and a["back"]["rk"], a
           assert not a["cart"]["spc"] and not a["n4"]["spc"] and not a["n6"]["rk"], a
           assert a["max"]==6 and "6 बिल" in a["t"] and "₹" in a["chip"] and "सामान" in a["chip"], a
