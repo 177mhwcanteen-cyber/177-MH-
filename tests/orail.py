@@ -39,6 +39,7 @@ async def main():
             await pg.route("**/lib/vendor.js", lambda r: r.fulfill(body=MOCK, content_type="application/javascript"))
             await pg.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={};", content_type="application/javascript"))
             await pg.goto("http://127.0.0.1:8797/index.html"); await pg.wait_for_timeout(1500)
+            await pg.wait_for_function("typeof S==='object'&&(S.items||[]).filter(i=>i.active!==false&&!i.virtual&&+i.sale>0).length>1", timeout=20000)
             await pg.evaluate("S.isOwner=true;S.demo=true;0")
             assert await pg.evaluate("typeof SOR==='object'&&!!(window.SFP&&SFP.U)"), "SOR + SFP.U"
             await pg.evaluate(ORDERS); await pg.wait_for_timeout(200)
