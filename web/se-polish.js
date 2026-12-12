@@ -401,6 +401,13 @@ html body #btabs.sbb-bar.sbb-bar #bts{padding:5px 3px 1px}
 html body #btabs.sbb-bar.sbb-bar .sbb-ch{padding:2px 7px!important}
 html body #btabs.sbb-bar.sbb-bar .sbb-ch>small b{font-size:15px}
 html body #btabs.sbb-bar.sbb-bar .sbb-t span{font-size:17px}
+/* 💻 लैपटॉप (≥1100px): खोज-पंक्ति और बिल-चिप पंक्ति एक ही लाइन में — ऊपर ~55px बचे */
+@media (min-width:1100px){
+html body header.px{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+html body header.px>*{grid-column:1/-1;min-width:0}
+html body header.px>#sbar{grid-column:1}
+html body header.px>#btabs.sbb-bar.sbb-bar{grid-column:2;max-width:46vw;min-width:0}
+}
 `;
 function addCss(){if($("#spl-css"))return;const st=document.createElement("style");st.id="spl-css";st.textContent=css;document.head.appendChild(st)}
 
