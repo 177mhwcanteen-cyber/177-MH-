@@ -1412,8 +1412,9 @@ function priceAsk(it){const o=+it.oldSale||0;
   setTimeout(()=>{try{$("#paV").focus()}catch(e){}},50)}
 function renderBill(){setTimeout(qOverlay,0);setTimeout(()=>{try{const t=$("#ctray");if(t&&S.tab==="bill"&&S.cart.length&&t.classList.contains("qmin")!==!!(S.q&&S.q.trim()&&!S._ctQShow))ctray(true)}catch(e){}},0);setTimeout(()=>{try{window.SSX&&SSX.syncBar()}catch(e){}},0);
   $("#demo").hidden=!S.demo;syncTab();renderBillTabs();
-  setH($("#modes"),[["walk","⭐ VIP ग्राहक",""],["udhar","उधार / क्रेडिट","ud"],["inst","अपनी संस्था","inst"]]
-    .map(([k,v,c])=>`<button class="chip ${c}" aria-pressed="${S.mode===k}" data-mode="${k}">${v}</button>`).join(""));
+  /* 12-12 दौर 2: छोटे नाम (पट्टी श्रेणी-पंक्ति में), पूरा नाम aria-label/title में */
+  setH($("#modes"),[["walk","⭐ VIP","","VIP ग्राहक"],["udhar","📒 उधार","ud","उधार / क्रेडिट"],["inst","🏢 संस्था","inst","अपनी संस्था"]]
+    .map(([k,v,c,f])=>`<button class="chip ${c}" aria-pressed="${S.mode===k}" data-mode="${k}" aria-label="${f}" title="${f}">${v}</button>`).join(""));
   let cb="";
   if(S.mode==="udhar"){
     const ps=[...S.parties].sort((a,b)=>a.name.localeCompare(b.name,"hi"));

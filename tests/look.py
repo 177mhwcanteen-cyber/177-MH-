@@ -38,6 +38,12 @@ async def main():
         await pg.evaluate("S.tab='bill';showTab();renderBill()");await pg.wait_for_timeout(900)
         top=await pg.evaluate("(()=>{const c=document.querySelector('#grid .card');return c?Math.round(c.getBoundingClientRect().top+scrollY):0})()")
         print("पहली टाइल ऊपर से",top,"px")
+        # 12-12 दौर 2: बिल-टाइप पट्टी श्रेणी-पंक्ति के बाएँ उसी लाइन में, भिड़े नहीं
+        mc=await pg.evaluate("""()=>{const m=document.getElementById('modes').getBoundingClientRect(),c=document.getElementById('cats').getBoundingClientRect();
+          return {mt:Math.round(m.top),ct:Math.round(c.top),mr:Math.round(m.right),cl:Math.round(c.left),mh:Math.round(m.height)}}""")
+        print("बिल-टाइप/श्रेणी",mc)
+        assert abs(mc["mt"]-mc["ct"])<=12 and mc["mr"]<=mc["cl"], ("बिल-टाइप पट्टी श्रेणी के साथ एक लाइन में नहीं/भिड़ी", mc)
+        assert top<=215, ("ऊपर का हिस्सा भारी — पहली टाइल 215px से नीचे", top)
         await pg.screenshot(path=os.path.join(SHOTS,"look-grid-light.png"))
         # भाव और + Add एक लाइन (OFF वाली टाइल भी)
         chk="""()=>[...document.querySelectorAll('#grid .card:not(.off):not(.addnew)')].slice(0,30).map(c=>{const pr=c.querySelector('.pr'),b=pr&&pr.querySelector('b');if(!pr||!b)return null;
@@ -68,6 +74,23 @@ async def main():
         await pg.screenshot(path=os.path.join(SHOTS,"look-search-dark.png"))
         await pg.evaluate("document.documentElement.setAttribute('data-theme','light')")
         await pg.fill("#q","");await pg.wait_for_timeout(400)
+        # उधार चुना तो खाता-चुनाव पूरी चौड़ाई में नीचे
+        await pg.click('[data-mode="udhar"]');await pg.wait_for_timeout(300)
+        await pg.evaluate("document.querySelectorAll('.toast').forEach(x=>x.remove())")
+        await pg.screenshot(path=os.path.join(SHOTS,"look-udhar-light.png"))
+        ps=await pg.evaluate("(()=>{const s=document.getElementById('partySel');return s?Math.round(s.getBoundingClientRect().width):0})()")
+        assert ps>=200, ("उधार खाता-चुनाव पतला", ps)
+        await pg.click('[data-mode="walk"]');await pg.wait_for_timeout(300)
+        # 💻 लैपटॉप 1280px: ग्रिड + ट्रे
+        await pg.set_viewport_size({"width":1280,"height":800});await pg.wait_for_timeout(600)
+        await pg.evaluate("document.querySelectorAll('.toast').forEach(x=>x.remove())")
+        await pg.screenshot(path=os.path.join(SHOTS,"look-laptop-light.png"))
+        lp=await pg.evaluate("""()=>{const g=document.getElementById('grid'),c=g.querySelector('.card').getBoundingClientRect();return {cols:getComputedStyle(g).gridTemplateColumns.split(' ').length,w:Math.round(c.width),top:Math.round(c.top+scrollY),sw:document.documentElement.scrollWidth}}""")
+        print("लैपटॉप",lp)
+        await pg.evaluate("S.cart=[];refreshAfterCart()");await pg.wait_for_timeout(400)
+        await pg.screenshot(path=os.path.join(SHOTS,"look-laptop-empty.png"))
+        assert lp["sw"]<=1282, ("लैपटॉप पर आड़ी खिसकन", lp)
+        await pg.set_viewport_size({"width":360,"height":800});await pg.wait_for_timeout(300)
         assert not errs, errs
         assert all(x["out"]<=0 for x in sp), ("खोज-पॉपअप में −/＋ टाइल से बाहर", sp)
         assert not (an and an["ov"]), ("नया सामान पंक्ति भिड़ी", an)
