@@ -1,0 +1,27 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-07",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "मनजीत की फोटो 12-12 16:48: जलानी जलजीरा 100 G — MRP 47, बिक्री 45 (20 G वाले से अलग)",
+ "items": [
+  {
+   "id": "b8906003510077",
+   "name": "JALANI JALJIRA 100 G",
+   "short": "JALANI JALJIRA 100G",
+   "hi": "जलानी जलजीरा 100 ग्राम",
+   "brand": "JALANI",
+   "alias": "jalani jaljira jal jeera 100g जलजीरा",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8906003510077",
+   "mrp": 47,
+   "sale": 45,
+   "cost": 0,
+   "ph": "31732028"
+  }
+ ]
+}
