@@ -403,11 +403,16 @@ async function place(){const A=ACC();if(!A.ph){welcome(false);return}const nm=A.
       const r=await fetch(toRs?RB+"orders?key="+RS.key:B+"orders?key="+C.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(toRs?rb:body)});if(!r.ok)throw new Error(r.status);
       const j=await r.json();const id=String(j.name||"").split("/").pop();ids.push(id);
       const mine=LS.get("mh_orders",[]);mine.unshift({id,ts,total,n:I.length,items:I.map(i=>[i.id,Q[i.id]]),mode:mode(),st:k,shop:k});LS.set("mh_orders",mine.slice(0,30));
-      byShop[k]=Math.round(((byShop[k]||0)+total)*100)/100;if(k==="sabji")sxMirror(body,nm,ph,total,id);
+      byShop[k]=Math.round(((byShop[k]||0)+total)*100)/100;if(k==="sabji")sxMirror(body,nm,ph,total,id);if(toRs)rsMirror(body,id);
       I.forEach(i=>delete Q[i.id]);LS.set("mh_cart",Q);PART=true;paid+=total}
     Q={};LS.set("mh_cart",Q);PART=false;NT="";draw();PAYDUE=(me.pay||"u")==="u"?{amt:Math.round(paid*100)/100,ref:String(ids[0]).slice(-6).toUpperCase(),gs:GS,parts:payParts(byShop)}:{gs:GS};track(ids[0],true);if(ids.length>1)setTimeout(()=>toast("✅ "+ids.length+" orders placed — one per shop"),600)}
   catch(e){btn.disabled=false;btn.textContent="✓ Place order";bar();toast(ids.length?"Some orders sent ("+ids.length+") — tap Place order again for the rest":"Order not sent — check internet and try again")}}
 
+/* 🔁 12-12 (विक्रम जी): रसोई का ऑर्डर रसोई ऐप में जाता है (स्वरूप जी)। उसकी एक नकल 177 के orders में भी ("🔁RS<रसोई id>") —
+   ताकि 1 मिनट तक रसोई में कोई न उठाए तो 177 कैंटीन फ़ोन पर घंटी बजे। नकल फेल हो तो भी ऑर्डर पक्का (रसोई में जा चुका) — ग्राहक को कुछ नहीं दिखता */
+function rsMirror(body,rid){try{const F=body.fields,n=String((F.note&&F.note.stringValue)||"");
+  const pl={fields:{...F,note:{stringValue:("🔁RS"+rid+"|"+n).slice(0,200)}}};
+  fetch(B+"orders?key="+C.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(pl),keepalive:true}).catch(()=>{})}catch(e){}}
 /* 🛵 हर दुकान का समय (विक्रम जी, 15-11): रसोई — कम से कम 30 मिनट (ताज़ा बनता है); कैंटीन/सब्ज़ी — डिलीवरी पार्टनर फ्री होते ही अलग से */
 const ETA2=k=>k==="rasoi"?"🍳 Cooked fresh after you order · delivery in about 30–40 min (minimum 30 min)":"🛵 Comes separately — sent as soon as our delivery partner is free";
 /* 📱 अभी भुगतान: UPI ऐप सीधा खुले (रकम भरी) + QR (दूसरे फोन से स्कैन) — दुकान का वही UPI जो 177 के बिल पर है */

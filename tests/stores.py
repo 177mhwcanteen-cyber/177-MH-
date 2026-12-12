@@ -111,7 +111,7 @@ async def main():
         await c.fill("#qt", "12/B")
         await c.fill("#un", "177 MH")
         await c.click("#place"); await c.wait_for_timeout(1500)
-        assert len(posted) == 3, posted
+        assert len(posted) == 4, posted  # 177 + सब्ज़ी + रसोई + रसोई की नकल (177 में, घंटी के लिए)
         t = await c.inner_text("#ov"); assert "Pay now" in t and "min. 30 min" in t and await c.locator("#ov a.upi[href^='upi://pay?pa=']").count() == 2, "ऑर्डर के बाद: अभी भुगतान (UPI) + दुकान-वार समय"
         hs = await c.evaluate("[...document.querySelectorAll('#ov a.upi')].map(a=>decodeURIComponent(a.href))")
         assert any("pa=9460409552@okbizaxis" in h and "VIKRAM CHARAN" in h for h in hs) and any("pa=6367183480@okbizaxis" in h for h in hs), hs  # 27-11: सब्ज़ी का पैसा सब्ज़ी के UPI पर
@@ -125,7 +125,10 @@ async def main():
         await c.screenshot(path=f"{SHOTS}/st5c-saved-addr.png"); await c.click("[data-aded]"); assert await c.input_value("#un") == "177 MH", "बदलें → खाने भरे हुए"; await c.click("#ov .x")
         rsp = [x for x in posted if "src" not in x]; posted177 = [x for x in posted if "src" in x]
         src = sorted(x["src"]["stringValue"] for x in posted177)
-        assert src == ["web2", "web2:sabji"], src  # 🍛 रसोई का ऑर्डर अब 177 के Firestore में नहीं — सीधा मारवाड़ रसोई के ऐप में
+        # 🍛 रसोई का असली ऑर्डर सीधा मारवाड़ रसोई के ऐप में; 177 में सिर्फ़ उसकी नकल ("🔁RS<रसोई id>") — 1 मिनट न उठे तो 177 कैंटीन फ़ोन की घंटी (12-12)
+        assert src == ["web2", "web2:rasoi", "web2:sabji"], src
+        rm = [x for x in posted177 if x["src"]["stringValue"] == "web2:rasoi"][0]["note"]["stringValue"]
+        assert rm.startswith("🔁RSO") and "🏬rasoi" in rm, rm
         for x in posted177:
             assert set(x) <= {"name", "phone", "addr", "note", "items", "ts", "status", "src"}, "Firestore नियम वाले खाने ही"
             n = x["note"]["stringValue"]; assert "🧺" in n and "/3" in n, n

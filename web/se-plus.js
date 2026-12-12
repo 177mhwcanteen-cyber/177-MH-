@@ -164,12 +164,14 @@ SX.orderPill=function(){let el=document.getElementById("sxOrd");const n=SX.order
   if(!m){if(el)el.remove();return}if(!el){el=document.createElement("button");el.id="sxOrd";el.className="sx-ord";el.type="button";el.setAttribute("data-sxorders","1");document.body.appendChild(el)}
   el.innerHTML=`📥 ऑर्डर <b>${m}</b>${n?'<i></i>':""}`;
   /* 🔔 हर नए ऑर्डर पर: बीप ×3 + कंपन + नाम के साथ सूचना (पहले सिर्फ़ एक बार बीप होती थी) */
-  const seen=SX._seen||(SX._seen=new Set());const fresh=SX.orders.filter(o=>o.status==="new"&&!seen.has(o.id));fresh.forEach(o=>seen.add(o.id));
+  /* 📶 12-12: इस फ़ोन की बारी (SRG.due) आने पर ही — बारी 2/3 वाले फ़ोन पर 1/2 मिनट बाद; रसोई-नकल सिर्फ़ बारी 2 पर। बाकी के लिए हर 15 सेकंड फिर देखो */
+  const due=o=>window.SRG&&SRG.due?SRG.due(o):o.status==="new";const seen=SX._seen||(SX._seen=new Set());const fresh=SX.orders.filter(o=>due(o)&&!seen.has(o.id));fresh.forEach(o=>seen.add(o.id));
+  clearTimeout(SX._dueT);if(SX.orders.some(o=>o.status==="new"&&!seen.has(o.id)))SX._dueT=setTimeout(()=>{try{SX.orderPill()}catch(e){}},15000);
   if(!n&&window.SRG&&SRG.st&&SRG.st.ringing)SRG.silence();
   if(fresh.length&&SX._oInit){if(!(window.SRG&&SRG.running())){try{beep(true);setTimeout(()=>beep(true),350);setTimeout(()=>beep(true),700)}catch(e){}try{if(navigator.vibrate)navigator.vibrate([200,100,200,100,300])}catch(e){}}
     if(window.SRG&&SRG.popup)SRG.popup(fresh[0]);
     toast("📥 नया ऑर्डर: "+fresh.map(o=>(o.name||"ग्राहक")+" ("+(o.items||[]).length+" सामान)").join(", ")+" — ऊपर 📥 दबाएँ")}
-  else if(n&&!SX._oInit){try{beep(true)}catch(e){}}SX._oInit=1};
+  else if(!SX._oInit&&SX.orders.some(due)){try{beep(true)}catch(e){}}SX._oInit=1};
 SX.ordersSheet=function(){const L=SX.orders;$("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="ऑर्डर"><div class="grab"></div>
   <div class="sh-head"><div><h3>📥 ग्राहकों के ऑर्डर (${L.length})</h3><span class="note">ऑर्डर-लिंक: ${esc(pubBase()+"order/")}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
   ${L.length?L.map(o=>`<div class="card2 sx-o"><div class="rr-h"><b>${esc(o.name||"ग्राहक")} · ${esc(o.phone||"")}</b><small class="note">${ftime(o.ts)}${o.status==="billing"?" · 🧾 बिल बन रहा":""}</small></div>

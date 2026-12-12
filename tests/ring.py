@@ -54,6 +54,8 @@ async def main():
         assert starts, rc
         o = starts[0][1]
         assert o["rt"] == "RT-123" and o["key"] == "AIzaTEST" and o["pid"] == "mh177-canteen" and o["every"] == 20 and o["open"] == 480 and o["close"] == 1260 and o["loud"] is True, o
+        # 📶 12-12: मालिक का फ़ोन = बारी 3 (2 मिनट बाद), रसोई-नकल नहीं
+        assert o["wait"] == 120 and o["rs"] is False, o
         # 3) इजाज़तें कम → शीट (दिन में एक बार) में सूची
         await pg.wait_for_timeout(2800)
         assert await pg.locator(".srg-sheet").count() == 1, "पहली बार इजाज़त-शीट"
@@ -105,14 +107,42 @@ async def main():
         assert all(ok), ok
         # 🔑 लॉगिन की चाबी APK को (ऐप बंद हो तब भी लोकेशन/घंटी)
         assert "authSet" in await pg.evaluate("__rc.map(c=>c[0]).join()") or await pg.evaluate("window.__auth||0"), "authSet"
-        # 8) नेटिव घंटी चल रही → JS बीप नहीं; कोई नया नहीं बचा → चुप
-        await pg.evaluate("window.__beeps=0;window.beep=()=>{__beeps++};SX._seen=new Set();SX._oInit=1;SRG.st.running=true;SX.orders=[{id:'o2',name:'श्याम',items:[{n:'B',q:1}],status:'new',ts:Date.now()}];SX.orderPill()")
+        # 8) नेटिव घंटी चल रही → JS बीप नहीं; कोई नया नहीं बचा → चुप (इस फ़ोन की बारी 1 = तुरंत)
+        await pg.evaluate("localStorage.setItem('srg_turn','1');window.__beeps=0;window.beep=()=>{__beeps++};SX._seen=new Set();SX._oInit=1;SRG.st.running=true;SX.orders=[{id:'o2',name:'श्याम',items:[{n:'B',q:1}],status:'new',ts:Date.now()}];SX.orderPill()")
         assert await pg.evaluate("__beeps") == 0
         await pg.evaluate("SRG.st.running=false;SX.orders=[{id:'o3',name:'गीता',items:[{n:'C',q:1}],status:'new',ts:Date.now()}];SX.orderPill()")
         await pg.wait_for_timeout(900)
         assert await pg.evaluate("__beeps") == 3, "नेटिव न हो तो पुरानी 3 बीप"
         await pg.evaluate("__rc=[];SRG.st.ringing=true;SX.orders=[{id:'o3',status:'billing',items:[],ts:Date.now()}];SX.orderPill()"); await pg.wait_for_timeout(200)
         assert ["silence"] in await pg.evaluate("__rc.map(c=>[c[0]])"), "स्वीकार होते ही घंटी चुप"
+        # 📶 12-12 घंटी की सीढ़ी: बारी 3 (मालिक) → नया ऑर्डर 2 मिनट तक नहीं, 2 मिनट पुराना → हाँ; रसोई-नकल सिर्फ़ बारी 2 पर, 1 मिनट बाद
+        await pg.evaluate("localStorage.removeItem('srg_turn')")
+        assert await pg.evaluate("SRG.turn()") == "3" and await pg.evaluate("SRG.wait()") == 120
+        assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-30e3})") is False
+        assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-125e3})") is True
+        RS = "{status:'new',src:'web2:rasoi',note:'🔁RSabc123|🛵|📱|⏰ Now|₹250|🏬rasoi¦',ts:Date.now()-%d,name:'मोहन',phone:'9876543210',items:[{n:'dal baati',q:2,s:120}]}"
+        assert await pg.evaluate("SON.parse(%s).rs" % (RS % 70000)) == "abc123"
+        assert await pg.evaluate("SRG.due(%s)" % (RS % 300000)) is False, "मालिक पर रसोई-नकल नहीं (रसोई ऐप खुद बजाता है)"
+        await pg.evaluate("SRG.sheet()"); await pg.wait_for_timeout(300)
+        assert await pg.locator("[data-srgturn]").count() == 3
+        await pg.evaluate("__rc=[]"); await pg.evaluate("s=>document.querySelector(s).click()", '[data-srgturn="2"]'); await pg.wait_for_timeout(400)
+        last = (await pg.evaluate("__rc.filter(c=>c[0]==='start').pop()"))[1]
+        assert last["wait"] == 60 and last["rs"] is True, last
+        assert await pg.evaluate("SRG.due(%s)" % (RS % 30000)) is False and await pg.evaluate("SRG.due(%s)" % (RS % 70000)) is True
+        assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-30e3})") is False and await pg.evaluate("SRG.due({status:'new',ts:Date.now()-65e3})") is True
+        # रसोई-नकल का पॉप-अप: स्वीकार-बटन नहीं — 📞 स्वरूप जी / 📲 रसोई को भेजें / ✓ बता दिया
+        await pg.evaluate("SRG.popup(%s)" % (RS % 70000)); await pg.wait_for_timeout(200)
+        t = await pg.inner_text("#srgPop")
+        assert "रसोई ऐप" in t and "स्वरूप जी" in t and await pg.locator("#srgPop [data-spacc]").count() == 0 and await pg.locator("#srgPop [data-sprs]").count() == 1, t
+        assert await pg.locator("#srgPop a[href^='https://wa.me/?text=']").count() == 1, "📲 ग्रुप"
+        await pg.evaluate("SRG.popClose()")
+        # ऑर्डर-शीट: हर ऑर्डर पर 📲 ग्रुप में भेजें; रसोई-नकल पर नारंगी पट्टी + ✓ रसोई को बता दिया
+        await pg.evaluate("SX.orders=[%s,{id:'m1',status:'new',name:'सीता',phone:'9999999999',note:'🛵|💵|⏰ Now|₹80¦',items:[{n:'maggi',q:1,s:14}],ts:Date.now()}];SX.orders[0].id='r1';Promise.all(SX.orders.map(o=>firebase.firestore().collection('orders').doc(o.id).set(Object.assign({},o)))).then(()=>SON.sheet())" % (RS % 70000)); await pg.wait_for_timeout(300)
+        assert await pg.locator("#sheet .son-o").count() == 2 and await pg.locator("#sheet a[href^='https://wa.me/?text=']").count() == 2
+        assert await pg.locator("#sheet .son-rs").count() == 1 and await pg.locator("#sheet [data-sonrs]").count() == 1
+        await pg.evaluate("s=>document.querySelector(s).click()", "[data-sonrs]"); await pg.wait_for_timeout(400)
+        assert (await pg.evaluate("firebase.firestore().collection('orders').doc('r1').get().then(d=>d.data()&&d.data().status)")) == "rs"
+        await pg.evaluate("document.querySelector('#sheet').innerHTML='';localStorage.setItem('srg_turn','1')")
         # 9) ☰ में 🔔, ऑनलाइन सेटिंग में बटन
         assert "ring" in await pg.evaluate("SMN.acts().map(a=>a.k)")
         assert "data-srgopen" in await pg.evaluate("SON.settingsHTML()")

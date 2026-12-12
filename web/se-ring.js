@@ -14,6 +14,18 @@ SRG.native=()=>!!(N().isNative&&BP());
 /* 🎵 10 अलर्ट-धुनें (APK: res/raw/order_tN.wav · ऐप में सुनने को: sounds/tN.wav) + फोन का अपना अलार्म */
 SRG.TONES=[["t1","🚨 सायरन"],["t2","🛎️ होटल की घंटी"],["t3","📢 तेज़ बीप-बीप"],["t4","🔔 डिंग-डोंग"],["t5","⏰ अलार्म घड़ी"],["t6","🚓 दो सुर (पुलिस)"],["t7","🎵 चढ़ती धुन"],["t8","📱 पुराना फोन"],["t9","✨ तिहरी झंकार"],["t10","⚡ इमरजेंसी"],["sys","📲 फोन का अपना अलार्म"]];
 SRG.tone=()=>{const t=LS.get("srg_tone");return SRG.TONES.some(x=>x[0]===t)?t:"t1"};
+/* 📶 12-12 (विक्रम जी): घंटी की सीढ़ी, 1-1 मिनट — हर फ़ोन की अपनी बारी। ऑर्डर कितनी देर पहले आया (ts) यह देखकर ही बजे;
+   किसी ने स्वीकार कर लिया (status "new" नहीं रहा) तो आगे किसी फ़ोन पर नहीं। 🍛 रसोई का ऑर्डर: पहले रसोई ऐप (स्वरूप जी),
+   1 मिनट में न उठे तो बारी 2 वाले फ़ोन (177 कैंटीन फ़ोन, "स्वरूप जी न्यू") पर, फिर मालिक (रसोई ऐप में 2 मिनट बाद)। APK: OrderRingService (wait, rs) */
+SRG.TURNS=[["1","1️⃣ मैनेजर (स्वरूप जी) — तुरंत",0,"नया ऑर्डर आते ही"],["2","2️⃣ 177 कैंटीन फ़ोन — 1 मिनट बाद",60,"मैनेजर 1 मिनट में न उठाए तो · 🍛 रसोई का बचा ऑर्डर भी"],["3","3️⃣ मालिक — 2 मिनट बाद",120,"कैंटीन फ़ोन पर भी कोई न उठाए तो"]];
+SRG.isOwn=()=>{try{return typeof S!=="undefined"&&!!S.isOwner}catch(e){return false}};
+SRG.turn=()=>{const t=LS.get("srg_turn");if(SRG.TURNS.some(x=>x[0]===t))return t;if(SRG.isOwn())return "3";return /न्यू|new/i.test(who())?"2":"1"};
+SRG.wait=()=>(SRG.TURNS.find(x=>x[0]===SRG.turn())||[])[2]||0;
+SRG.rsOn=()=>SRG.turn()==="2";
+SRG.isRS=o=>!!(window.SON&&SON.isRS&&SON.isRS(o));
+SRG.due=o=>{if(!o||o.status!=="new")return false;const age=Date.now()-(+o.ts||0);if(SRG.isRS(o))return SRG.rsOn()&&age>=60000&&age<3*3600000;return age>=SRG.wait()*1000};
+SRG.rsOpts=()=>{const rc=((window.SE_CONFIG||{}).stores||{}).rasoi||{};return {wait:SRG.wait(),rs:SRG.rsOn(),rsPid:String(rc.pid||""),rsKey:String(rc.key||"")}};
+SRG.key=()=>JSON.stringify(SRG.gOpts())+"|"+who()+"|"+SRG.turn();
 let au=null;SRG.play=function(t,loop){SRG.hush();if(!t||t==="sys")return;try{au=new Audio("sounds/"+t+".wav");au.loop=!!loop;au.play().catch(()=>{})}catch(e){}};
 SRG.hush=function(){try{if(au){au.pause();au.src=""}}catch(e){}au=null};
 /* 01-12 (विक्रम जी): साथी के फोन पर घंटी-सेवा ही गल्ला-घंटी भी बजाती है — इसलिए साथी के फोन पर "बंद" तभी माना जाए जब मालिक ने
@@ -27,8 +39,8 @@ SRG.status=async function(consume){if(!SRG.native())return null;try{const r=awai
 SRG.start=async function(ask){if(!SRG.native()||SRG.unsupported)return null;
   try{const u=firebase.auth().currentUser;if(!u)return null;const fc=(window.SE_CONFIG||{}).firebase||{};
     const c=window.SON&&SON.cfg?SON.cfg():{};
-    const r=await BP().ringStart({rt:u.refreshToken||"",key:fc.apiKey||"",pid:fc.projectId||"",every:20,open:mins(c.open),close:mins(c.close),loud:LS.get("srg_soft")!=="1",tone:SRG.tone(),name:who(),ask:ask!==false,...SRG.gOpts()});
-    SRG.st=r;SRG.ok=true;SRG._gk=JSON.stringify(SRG.gOpts())+"|"+who();return r}catch(e){if(isUnimpl(e))SRG.unsupported=true;return null}};
+    const r=await BP().ringStart({rt:u.refreshToken||"",key:fc.apiKey||"",pid:fc.projectId||"",every:20,open:mins(c.open),close:mins(c.close),loud:LS.get("srg_soft")!=="1",tone:SRG.tone(),name:who(),ask:ask!==false,...SRG.gOpts(),...SRG.rsOpts()});
+    SRG.st=r;SRG.ok=true;SRG._gk=SRG.key();return r}catch(e){if(isUnimpl(e))SRG.unsupported=true;return null}};
 /* ⏰ हर घंटे गल्ला गिनती की घंटी (APK 20-11-2026 से; पुरानी APK इन्हें अनदेखा करती है) — मालिक को 15 मिनट बाद, साथी को 2 मिनट बाद */
 SRG.gOpts=function(){try{const st=(typeof S!=="undefined"&&S.settings)||{},w=window.SG&&SG.win?SG.win():[7,22],on=st.gallaAlarm!==false&&(!window.SG||SG.hrs()===1)&&!(typeof S!=="undefined"&&S.isOwner);/* 06-12 (विक्रम जी): मालिक के फोन पर गल्ला-बज़र कभी नहीं — सिर्फ़ साथी; मालिक को ऐप खोलने पर चुप पट्टी */
   const cd=+(localStorage.getItem("sg_cd")||0);return {gOn:!!on,gFrom:w[0],gTo:w[1],gWait:2,gOwner:!!(typeof S!=="undefined"&&S.isOwner),...(cd>Date.now()?{gSnz:cd}:{})}}catch(e){return {}}};
@@ -53,20 +65,21 @@ SRG.boot=async function(){if(SRG._boot||!SRG.native()||S.demo)return;SRG._boot=1
 SRG.nag=async function(){if(SRG.off()||!SRG.ok)return;const r=await SRG.status();if(!r)return;const g=SRG.gaps(r);if(!g.length)return;
   const d=typeof today==="function"?today():new Date().toISOString().slice(0,10);/* 23-11: भारत की तारीख (UTC से रात 12–5:30 में दो बार पूछता था) */if(LS.get("srg_nag")===d)return;LS.set("srg_nag",d);SRG.sheet()};
 /* 🔔 सूचना से ऐप खुला → सीधे ऑर्डर दिखाओ, घंटी चुप */
-SRG.checkOpened=async function(){const r=await SRG.status(true);if(r&&r.opened){const n=((window.SX&&SX.orders)||[]).filter(o=>o.status==="new");if(n.length)SRG.popup(n[0],true);else{try{if(window.SX&&SX.ordersSheet)SX.ordersSheet()}catch(e){}SRG.silence()}}};
+SRG.checkOpened=async function(){const r=await SRG.status(true);if(r&&r.opened){const n=((window.SX&&SX.orders)||[]).filter(o=>o.status==="new"&&(!SRG.isRS(o)||SRG.rsOn()));/* सूचना तभी आई जब बारी आई — इसलिए यहाँ समय नहीं देखते */if(n.length)SRG.popup(n[0],true);else{try{if(window.SX&&SX.ordersSheet)SX.ordersSheet()}catch(e){}SRG.silence()}}};
 /* 🛵 नया ऑर्डर आते ही पूरी स्क्रीन का पॉप-अप (Blinkit राइडर जैसा) — स्वीकार / सब ऑर्डर / बाद में */
 SRG.popup=function(o,fromNote){if(!o)return;let el=document.getElementById("srgPop");
-  const all=((window.SX&&SX.orders)||[]).filter(x=>x.status==="new"),more=all.filter(x=>x.id!==o.id).length,p=window.SON&&SON.parse?SON.parse(o):{};
+  const rs=SRG.isRS(o),all=((window.SX&&SX.orders)||[]).filter(SRG.due),more=all.filter(x=>x.id!==o.id).length,p=window.SON&&SON.parse?SON.parse(o):{};
   const items=(o.items||[]),est=p.total||items.reduce((a,x)=>a+(+x.q||0)*(+x.s||0),0),cap=t=>window.SE&&SE.capNm?SE.capNm(t):t;
   if(!el){el=document.createElement("div");el.id="srgPop";el.className="srg-pop";el.setAttribute("role","alertdialog");el.setAttribute("aria-label","नया ऑर्डर");document.body.appendChild(el)}
   el.dataset.id=o.id;
-  el.innerHTML=`<div class="sp-box"><div class="sp-ring" aria-hidden="true">🛵</div><div class="sp-k">${(()=>{try{const k=SON.storeOf(o),m=SON.STORES[k];return k!=="mh"&&m?m.i+" "+m.n+" · ":""}catch(e){return ""}})()}नया ऑर्डर${more?` <i>+${more} और</i>`:""}</div>
+  el.innerHTML=`<div class="sp-box"><div class="sp-ring" aria-hidden="true">🛵</div><div class="sp-k">${(()=>{try{const k=SON.storeOf(o),m=SON.STORES[k];return k!=="mh"&&m?m.i+" "+m.n+" · ":""}catch(e){return ""}})()}${rs?"1 मिनट से किसी ने नहीं उठाया":"नया ऑर्डर"}${more?` <i>+${more} और</i>`:""}</div>
     <h2>${esc(o.name||"ग्राहक")}</h2><div class="sp-m">${p.mode==="p"?"🏪 दुकान से लेंगे":"🛵 घर पहुँचाना"}${p.pay?" · "+(p.pay==="UPI"?"📱 UPI":"💵 नकद"):""} · ⏰ ${esc(p.when||"अभी")}</div>
     ${o.addr&&p.mode!=="p"?`<div class="sp-a">📍 ${esc(o.addr)}</div>`:""}
     <div class="sp-i">${items.slice(0,8).map(x=>`<div><span>${esc(cap(x.n||""))}</span><b>${esc(x.q)} ${esc(x.u||"")}</b></div>`).join("")}${items.length>8?`<div><span>…और ${items.length-8} सामान</span></div>`:""}</div>
     <div class="sp-t"><span>${items.length} सामान</span><b>≈ ₹${Math.round(est).toLocaleString("en-IN")}</b></div>
-    <div class="sp-acc">${[15,30,45].map(m=>`<button type="button" data-spacc="${m}">✓ ${m} मिनट</button>`).join("")}</div>
-    <div class="sp-b"><button type="button" class="g" data-spall>📥 सब ऑर्डर</button>${o.phone?`<a class="g" href="tel:+91${esc(o.phone)}">📞 कॉल</a>`:""}<button type="button" class="g" data-splater>बाद में</button></div></div>`;
+    ${rs?(()=>{const m=(window.SON&&SON.STORES.rasoi)||{};return `<p class="sp-a">🍛 यह ऑर्डर <b>रसोई ऐप</b> में है। ${esc(m.mgrN||"मैनेजर")} को कॉल करें या रसोई को भेजें।</p><div class="sp-acc sp-rs">${m.mgr?`<a href="tel:+91${esc(m.mgr)}">📞 ${esc(m.mgrN||"मैनेजर")}</a>`:""}<a target="_blank" rel="noopener" href="https://wa.me/91${esc(m.ph||"")}?text=${encodeURIComponent(SON.storeText(o))}">📲 रसोई को भेजें</a><button type="button" data-sprs>✓ बता दिया</button></div>`})()
+      :`<div class="sp-acc">${[15,30,45].map(m=>`<button type="button" data-spacc="${m}">✓ ${m} मिनट</button>`).join("")}</div>`}
+    <div class="sp-b"><button type="button" class="g" data-spall>📥 सब ऑर्डर</button>${o.phone?`<a class="g" href="tel:+91${esc(o.phone)}">📞 कॉल</a>`:""}${window.SON&&SON.groupText?`<a class="g" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(SON.groupText(o))}">📲 ग्रुप</a>`:""}<button type="button" class="g" data-splater>बाद में</button></div></div>`;
   el.hidden=false;try{if(document.activeElement)document.activeElement.blur()}catch(e){}
   if(!(SRG.st&&SRG.st.running))SRG.play(SRG.tone()==="sys"?"t1":SRG.tone(),true);clearTimeout(SRG._pt);SRG._pt=setTimeout(SRG.hush,60000)};
 SRG.popClose=function(){const el=document.getElementById("srgPop");if(el)el.hidden=true;SRG.hush();SRG.silence()};
@@ -80,6 +93,9 @@ SRG.html=function(r){if(!SRG.native())return `<p class="note">यह घंट�
     <span>${live?`आख़िरी जाँच ${age<60?age+" सेकंड":Math.round(age/60)+" मिनट"} पहले · ऐप बंद करके भी बजेगी`:r.lastErr?"⚠ "+esc(r.lastErr):on?"कुछ सेकंड रुकें":"ग्राहक ऑर्डर करे तो इस फोन पर नहीं बजेगी"}</span>${r.pending?`<span>🛵 अभी ${r.pending} नया ऑर्डर रुका है</span>`:""}</div>
   ${on&&g.length?`<p class="note" style="margin:8px 0 4px"><b>पक्की घंटी के लिए ये ${g.length} इजाज़त दें</b> (एक-एक दबाकर "Allow / अनुमति दें"):</p>${g.map(([k,t,d])=>`<button type="button" class="srg-g" data-srgfix="${k}"><b>${t}</b><span>${d}</span><i>›</i></button>`).join("")}`:on?`<p class="note" style="margin:8px 0">✅ सारी इजाज़तें मिल गईं।</p>`:""}
   <div class="row2" style="margin:8px 0 0"><button type="button" class="big" data-srgtest ${on?"":"disabled"}>🔔 जाँच-घंटी बजाओ</button>${on&&SRG.mustRun()?`<span class="note" style="align-self:center">🔒 साथी के फोन पर घंटी हमेशा चालू (गल्ला-घंटी भी इसी से)</span>`:`<button type="button" class="big ghost" data-srgtoggle>${on?"⛔ इस फोन पर बंद करें":"✅ चालू करें"}</button>`}</div>
+  <div class="srg-tn"><b>📶 इस फ़ोन की बारी</b> <span class="note">(एक के बाद एक, 1-1 मिनट)</span>
+    <div class="srg-tl">${SRG.TURNS.map(([k,t,w,d])=>`<button type="button" class="srg-to srg-tu${SRG.turn()===k?" on":""}" data-srgturn="${k}" aria-pressed="${SRG.turn()===k}"><span>${t}<small>${d}</small></span><i>${SRG.turn()===k?"✓":""}</i></button>`).join("")}</div>
+    ${(SRG.st||{}).ladder?"":`<p class="note" style="margin:4px 2px 0">⚠ ऐप बंद होने पर बारी के लिए <b>नई APK</b> चाहिए — पुरानी APK में हर फ़ोन तुरंत बजेगा।</p>`}</div>
   <div class="srg-tn"><b>🎵 घंटी की आवाज़</b> <span class="note">(दबाकर सुनें, ✓ से चुनें)</span>
     <div class="srg-tl">${SRG.TONES.map(([k,t])=>`<div class="srg-to${SRG.tone()===k?" on":""}"><button type="button" class="srg-pl" data-srgplay="${k}" aria-label="${t} सुनें">▶</button><span>${t}</span><button type="button" class="srg-pk" data-srgtone="${k}" aria-pressed="${SRG.tone()===k}">${SRG.tone()===k?"✓ चुनी":"चुनें"}</button></div>`).join("")}</div></div>
   <label class="srg-ck"><input type="checkbox" data-srgloud ${LS.get("srg_soft")==="1"?"":"checked"}> घंटी के समय फोन की अलार्म-आवाज़ तेज़ कर दो (बाद में पहले जैसी)</label>
@@ -96,6 +112,8 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if((b=t.closest("[data-srgplay]"))){const k=b.dataset.srgplay;if(k==="sys"){say("📲 फोन का अलार्म — \"जाँच-घंटी\" दबाकर सुनें");return}SRG.play(k,false);return}
   if((b=t.closest("[data-srgtone]"))){LS.set("srg_tone",b.dataset.srgtone);SRG.hush();if(SRG.st&&SRG.st.on&&!SRG.off())await SRG.start(false);say("🎵 आवाज़ बदली — "+(SRG.TONES.find(x=>x[0]===b.dataset.srgtone)||[])[1]);redraw();return}
   if((b=t.closest("[data-spacc]"))){const el=document.getElementById("srgPop"),id=el&&el.dataset.id;if(id&&window.SON&&SON.step){b.disabled=true;const ok=await SON.step(id,"acc",{mins:+b.dataset.spacc});if(ok){SRG.popClose();const n=((window.SX&&SX.orders)||[]).filter(o=>o.status==="new"&&o.id!==id);if(n.length)setTimeout(()=>SRG.popup(n[0]),400)}else b.disabled=false}return}
+  if((b=t.closest("[data-srgturn]"))){LS.set("srg_turn",b.dataset.srgturn);if(SRG.st&&SRG.st.on&&!SRG.off())await SRG.start(false);say("📶 इस फ़ोन की बारी: "+((SRG.TURNS.find(x=>x[0]===b.dataset.srgturn)||[])[1]||""));redraw();try{if(window.SX&&SX.orderPill)SX.orderPill()}catch(x){}return}
+  if(t.closest("[data-sprs]")){const el=document.getElementById("srgPop"),id=el&&el.dataset.id;if(id&&typeof S!=="undefined"&&S.db){try{await S.db.collection("orders").doc(id).update({status:"rs",rsSt:"told",byName:who(),dts:Date.now()});say("✓ ठीक — रसोई को बता दिया")}catch(x){say("नहीं हुआ — नेट देखें");return}}SRG.popClose();return}
   if(t.closest("[data-spall]")){SRG.popClose();try{SX.ordersSheet()}catch(e){}return}
   if(t.closest("[data-splater]")){SRG.popClose();return}
   if(t.closest("[data-srgtest]")){try{await BP().ringTest();say("🔔 घंटी 8 सेकंड बजेगी — स्क्रीन बंद करके भी देख सकते हैं")}catch(err){say("घंटी नहीं बजी — पहले इजाज़तें दें")}return}
@@ -125,7 +143,9 @@ try{const st=document.createElement("style");st.textContent=`
 .sp-i{margin:10px 0 0;border-top:1px dashed var(--line,#ddd)}.sp-i div{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px dashed var(--line,#ddd);font-size:14.5px}.sp-i b{white-space:nowrap}
 .sp-t{display:flex;justify-content:space-between;align-items:baseline;margin:8px 2px 12px}.sp-t span{color:var(--muted,#555)}.sp-t b{font-size:22px}
 .sp-acc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sp-acc button{border:0;border-radius:14px;padding:15px 4px;background:#16a34a;color:#fff;font-weight:900;font-size:16px;cursor:pointer}
-.sp-b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.sp-b .g{border:1.5px solid var(--line,#ddd);background:var(--bg,#f4f4f5);color:inherit;border-radius:12px;padding:11px 4px;font-weight:800;text-align:center;text-decoration:none;font-size:14px;cursor:pointer}
+.sp-b{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:8px}.sp-b .g{border:1.5px solid var(--line,#ddd);background:var(--bg,#f4f4f5);color:inherit;border-radius:12px;padding:11px 4px;font-weight:800;text-align:center;text-decoration:none;font-size:14px;cursor:pointer}
+.srg-tu{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--bg);padding:9px 10px}.srg-tu span{display:grid;gap:1px}.srg-tu small{font-size:12px;font-weight:500;color:var(--muted)}.srg-tu i{font-style:normal;font-weight:900;color:#16a34a;font-size:18px}
+.sp-rs a,.sp-rs button{border:0;border-radius:14px;padding:13px 4px;background:#d97706;color:#fff;font-weight:900;font-size:14.5px;text-align:center;text-decoration:none;cursor:pointer}
 .srg-warn{background:#fff7ed;border:1.5px solid #d97706;border-radius:12px;padding:12px;font-size:14px}`;document.head.appendChild(st)}catch(e){}
 /* लॉगिन होते ही अपने-आप */
 /* 01-12: पहले 10 मिनट बाद लॉगिन देखना छोड़ देता था (देर से लॉगिन = घंटी शुरू ही नहीं) — अब हमेशा, 10 मिनट बाद धीरे */
@@ -133,7 +153,7 @@ let tries=0;(function chk(){tries++;try{if(typeof S!=="undefined"&&S.db&&!S.demo
 /* ⏰ 01-12: पहरेदार — सेटिंग (गल्ला-घंटी/समय/1 घंटा) बदले या सेवा बंद मिले तो फिर चालू; हर फोन अपना हाल meta/ring में (मालिक देखें) */
 SRG._gk="";SRG._hb=0;
 SRG.watch=async function(){if(!SRG._boot||!SRG.native()||SRG.unsupported||typeof S==="undefined"||S.demo)return;
-  try{const k=JSON.stringify(SRG.gOpts())+"|"+who();const r=await SRG.status();
+  try{const k=SRG.key();const r=await SRG.status();
     if(!SRG.off()&&(k!==SRG._gk||(r&&!r.running))){SRG._gk=k;await SRG.start(false)}
     if(Date.now()-SRG._hb>10*60000)SRG.beat()}catch(e){}};
 SRG.beat=async function(){try{if(!S.db||!S.uid)return;SRG._hb=Date.now();const r=SRG.st||{},g=SRG.gOpts(),d=typeof today==="function"?today():"";if(!d)return;

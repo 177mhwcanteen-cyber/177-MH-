@@ -417,6 +417,9 @@ public class BtPrinterPlugin extends Plugin {
         o.put("lastErr", OrderRingService.lastErr);
         o.put("checks", OrderRingService.checks);
         o.put("opened", OrderRingService.opened);
+        o.put("ladder", true); // 📶 12-12: इस APK में घंटी की बारी (wait) + रसोई-नकल (rs)
+        o.put("wait", p.getInt("wait", 0));
+        o.put("rs", p.getBoolean("rs", false));
         o.put("notif", Build.VERSION.SDK_INT < 33 || getPermissionState("notif") == PermissionState.GRANTED);
         boolean bat = true;
         try {
@@ -467,6 +470,11 @@ public class BtPrinterPlugin extends Plugin {
         e.putInt("gTo", call.getInt("gTo", 22));
         e.putInt("gWait", call.getInt("gWait", 2));
         e.putBoolean("gOwner", call.getBoolean("gOwner", false));
+        // 📶 12-12 (विक्रम जी): घंटी की सीढ़ी — यह फ़ोन ऑर्डर आने के कितने सेकंड बाद बजे (0 / 60 / 120); rs = रसोई का बचा ऑर्डर भी
+        e.putInt("wait", Math.max(0, Math.min(900, call.getInt("wait", 0))));
+        e.putBoolean("rs", call.getBoolean("rs", false));
+        e.putString("rsPid", call.getString("rsPid", ""));
+        e.putString("rsKey", call.getString("rsKey", ""));
         // ⏳ 06-12: साथी ने ऐप में "20 मिनट बाद" दबाया → उतनी देर चुप (उलटी गिनती की सूचना)
         try { Double gz = call.getDouble("gSnz"); if (gz != null && gz > 0) e.putLong("gSnz", gz.longValue()); } catch (Exception ignore) { }
         e.putBoolean("on", true);
