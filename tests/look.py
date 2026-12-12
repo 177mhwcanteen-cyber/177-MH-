@@ -91,6 +91,18 @@ async def main():
         await pg.screenshot(path=os.path.join(SHOTS,"look-laptop-empty.png"))
         assert lp["sw"]<=1282, ("लैपटॉप पर आड़ी खिसकन", lp)
         await pg.set_viewport_size({"width":360,"height":800});await pg.wait_for_timeout(300)
+        # 🧰 12-12: औज़ार दबाते ही VIP/उधार/संस्था छिपें, सारे औज़ार बिना स्क्रॉल सामने
+        if await pg.query_selector("#cats [data-tools]"):
+            await pg.click("#cats [data-tools]");await pg.wait_for_timeout(400)
+            await pg.evaluate("document.querySelectorAll('.toast').forEach(x=>x.remove())")
+            await pg.screenshot(path=os.path.join(SHOTS,"look-tools-light.png"))
+            tp=await pg.evaluate("""()=>{const m=document.getElementById('modes'),p=document.querySelector('#cats .tlpanel');if(!p)return {none:1};const b=[...p.children].map(x=>x.getBoundingClientRect());
+              return {modes:m.offsetParent!==null,n:b.length,out:b.filter(r=>r.right>innerWidth+1||r.left<-1||r.height<38).length,sw:document.getElementById('cats').scrollWidth-document.getElementById('cats').clientWidth}}""")
+            print("औज़ार-पैनल",tp)
+            assert not tp.get("none") and not tp["modes"] and tp["n"]>=2 and tp["out"]==0 and tp["sw"]<=2, ("औज़ार-पैनल", tp)
+            await pg.click("#cats [data-tools]");await pg.wait_for_timeout(300)
+            mv=await pg.evaluate("document.getElementById('modes').offsetParent!==null")
+            assert mv, "औज़ार बंद करने पर VIP/उधार वापस नहीं"
         assert not errs, errs
         assert all(x["out"]<=0 for x in sp), ("खोज-पॉपअप में −/＋ टाइल से बाहर", sp)
         assert not (an and an["ov"]), ("नया सामान पंक्ति भिड़ी", an)

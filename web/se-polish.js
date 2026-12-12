@@ -401,6 +401,21 @@ html body #btabs.sbb-bar.sbb-bar #bts{padding:5px 3px 1px}
 html body #btabs.sbb-bar.sbb-bar .sbb-ch{padding:2px 7px!important}
 html body #btabs.sbb-bar.sbb-bar .sbb-ch>small b{font-size:15px}
 html body #btabs.sbb-bar.sbb-bar .sbb-t span{font-size:17px}
+/* 🧰 12-12: औज़ार-पैनल — VIP/उधार/संस्था और उप-श्रेणी छिपें, औज़ार पूरी चौड़ाई में बड़ी टाइलें */
+html body #p-bill.tl-on>#modes,html body #p-bill.tl-on>#cats2{display:none!important}
+html body #p-bill.tl-on>#cats{grid-column:1/-1!important;flex-wrap:wrap!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;padding-right:0!important;gap:8px!important}
+html body #p-bill.tl-on #cats>.toolbtn{background:var(--leaf)!important;color:var(--leaf-ink)!important;box-shadow:0 3px 10px var(--glow,rgba(0,0,0,.2))!important}
+html body #p-bill .tlpanel{flex:1 0 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;animation:tlIn .18s ease-out}
+@media (min-width:700px){html body #p-bill .tlpanel{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@keyframes tlIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+html body #p-bill .tlpanel>.chip{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:58px!important;margin:0!important;padding:8px 12px!important;border-radius:14px!important;
+  white-space:normal!important;text-align:left;font-size:15px!important;font-weight:800;line-height:1.2;background:var(--surface)!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;border-left:5px solid var(--tlc,var(--leaf))!important;box-shadow:var(--shadow)!important}
+html body #p-bill .tlpanel>.chip::after{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.2}
+html body #p-bill .tlpanel>.ratechip{--tlc:var(--haldi)}html body #p-bill .tlpanel>.ratechip::after{content:"सामान दबाकर भाव/MRP बदलें"}
+html body #p-bill .tlpanel>.lblchip{--tlc:var(--sky)}html body #p-bill .tlpanel>.lblchip::after{content:"सामान दबाएँ, लेबल छापें"}
+html body #p-bill .tlpanel>.rkxchip{--tlc:var(--leaf)}html body #p-bill .tlpanel>.rkxchip::after{content:"खाना-वार गिनती, जगह बदलें"}
+html body #p-bill .tlpanel>.sudchip{--tlc:var(--chili)}html body #p-bill .tlpanel>.sudchip::after{content:"नाम/फोटो/भाव की कमियाँ ठीक करें"}
+html body #p-bill .tlpanel>.chip:active{transform:scale(.97)}
 /* 💻 लैपटॉप (≥1100px): खोज-पंक्ति और बिल-चिप पंक्ति एक ही लाइन में — ऊपर ~55px बचे */
 @media (min-width:1100px){
 html body header.px{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
