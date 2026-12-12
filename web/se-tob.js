@@ -87,7 +87,7 @@ STZ.soldIn=function(days,t1,t2){const sold={},xyz=[];
 /* ───────── मालिक का हिसाब ───────── */
 /* पुराने दिन लाओ, जब तक दोनों जगह की कोई गिनती न मिले (ज़्यादा से ज़्यादा 7 दिन) */
 STZ.prep=async function(){const t=T();await STZ.load(t);const days=[t];const need={dr:STZ.items("dr").length>0,gd:STZ.items("gd").length>0};
-  for(let i=1;i<=7&&(need.dr||need.gd);i++){const d=dayAdd(t,-i);await STZ.load(d);days.unshift(d);const E=STZ.evs([d]).filter(e=>e.k==="count");if(E.some(e=>e.loc==="dr"))need.dr=false;if(E.some(e=>e.loc==="gd"))need.gd=false}
+  for(let i=1;i<=7&&(need.dr||need.gd||i<=2);i++)/* 12-12: कम से कम 3 दिन — दिन-वार हिसाब */{const d=dayAdd(t,-i);await STZ.load(d);days.unshift(d);const E=STZ.evs([d]).filter(e=>e.k==="count");if(E.some(e=>e.loc==="dr"))need.dr=false;if(E.some(e=>e.loc==="gd"))need.gd=false}
   /* बिल: जिन दिनों के बीच गिनतियाँ हैं + औसत बिक्री के लिए पिछले 3 दिन */
   const bd=new Set(days);for(let i=1;i<=3;i++)bd.add(dayAdd(t,-i));await Promise.all([...bd].map(d=>STZ.bills(d)));
   STZ._days=days;STZ._bdays=[...bd].sort();STZ._prepTs=Date.now();return days};
@@ -167,7 +167,7 @@ STZ.redraw=function(noCalc){try{const c=document.getElementById("tzCard");if(c){
 /* ───────── शीट: गिनती (अंधी) ───────── */
 const CS={loc:"dr",slot:"am",v:{},ph:null,phUrl:"",done:null};
 /* 10-12: खेप वाली साफ़ फोटो (p/<id>.jpg) पहले — पुरानी Firestore फोटो (photos संग्रह) बाद में */
-const photo=it=>{let s="";try{if(window.SE&&SE.photoSrc){if(it&&it.ph&&it.photo!=="none")s=SE.photoSrc({ph:it.ph,phid:it.phid||it.id,phdir:it.phdir,id:"_tz_"+it.id});if(!s)s=SE.photoSrc(it)}}catch(e){}
+const photo=it=>{let s="";try{if(window.SE&&SE.photoSrc){if(it&&it.photoSrc==="shop")s=SE.photoSrc(it);/* 12-12: मालिक ने बदली फोटो सबसे पहले */if(!s&&it&&it.ph&&it.photo!=="none")s=SE.photoSrc({ph:it.ph,phid:it.phid||it.id,phdir:it.phdir,id:"_tz_"+it.id});if(!s)s=SE.photoSrc(it)}}catch(e){}
   return s?`<img src="${H(s)}" alt="" loading="lazy" onerror="this.remove()">`:`<i aria-hidden="true">${tobOf(it)?(/cigar|सिगरेट|flake|classic|connect|burst/i.test(it.name+(it.alias||""))?"🚬":"🌿"):"💎"}</i>`};
 const rowHTML=(it,v,mode)=>{const p=STZ.per(it),kg=it.unit==="kg",u=pu(it),f=v&&(v.p!==""||v.l!=="")&&v!=null;
   const box=(k,lbl,val)=>`<label class="tz-in"><small>${lbl}</small><span><button type="button" data-tzst="${H(it.id)}|${k}|-1" aria-label="${H(nm(it))} ${lbl} एक कम">−</button><input inputmode="${kg?"decimal":"numeric"}" data-tzv="${H(it.id)}|${k}" value="${H(val==null?"":val)}" placeholder="${mode==="count"?"?":"0"}" aria-label="${H(nm(it))} ${lbl}"><button type="button" data-tzst="${H(it.id)}|${k}|1" aria-label="${H(nm(it))} ${lbl} एक और">+</button></span></label>`;
@@ -255,17 +255,31 @@ function barsSVG(r,C){const P=C.map(c=>{const rr=c.rows.find(z=>z.id===r.id);ret
   const mx=Math.max(...P.map(p=>p.q),1),W=P.length*38+8,Hh=74;
   return `<svg class="tz-gr" viewBox="0 0 ${W} ${Hh+28}" width="100%" height="${Hh+28}" preserveAspectRatio="xMinYMid meet" role="img" aria-label="${H(r.name)} की गिनतियाँ">${P.map((p,i)=>{const h=Math.max(3,Math.round(p.q/mx*Hh)),x0=6+i*38;
     return `<rect x="${x0}" y="${Hh-h+12}" width="28" height="${h}" rx="5" fill="${p.bad?"var(--tz-bad)":"var(--tz-ac)"}" opacity="${i===P.length-1?1:.55}"/><text x="${x0+14}" y="${Hh-h+8}" text-anchor="middle" font-size="10" font-weight="800" fill="var(--tz-ink)">${H(STZ.per(r.it)>1&&p.q>=STZ.per(r.it)?R3(p.q/STZ.per(r.it))+"प":String(R3(p.q)))}</text><text x="${x0+14}" y="${Hh+24}" text-anchor="middle" font-size="9" fill="var(--tz-mut)">${H(dd(p.t).replace(/\s.*$/,""))}</text>`}).join("")}</svg>`}
+/* 📅 12-12 (विक्रम जी): दिन-वार — 2 दिन पहले / कल / आज, हर गिनती का समय और मात्रा, दिन के आख़िर में कितना घटा-बढ़ा */
+const dLbl=d=>{const t=T();return d===t?"आज":d===dayAdd(t,-1)?"कल":d===dayAdd(t,-2)?"2 दिन पहले":d.slice(8,10)+"-"+d.slice(5,7)};
+STZ.hist=function(id,x){x=x||STZ._last;if(!x)return [];const by={};for(const c of x.counts){if(!c.c||!(id in c.c))continue;(by[c.d]=by[c.d]||[]).push({ts:c.ts,loc:c.loc,q:N(c.c[id]),bn:c.bn||"",diff:(c.rows.find(r=>r.id===id)||{}).diff})}
+  const D=Object.keys(by).sort();let prev=null;return D.map(d=>{const L=by[d].sort((a,b)=>a.ts-b.ts);const end={};L.forEach(z=>end[z.loc]=z.q);const tot=R3((end.dr||0)+(end.gd||0));
+    const ch=prev==null?null:R3(tot-prev);prev=tot;return {d,lbl:dLbl(d),L,tot,ch}})};
+const histHTML=(r,x)=>{const Hs=STZ.hist(r.id,x).slice(-4);if(!Hs.length)return "";
+  return `<div class="tz-hi" aria-label="${H(r.name)} — दिन-वार गिनती">${Hs.map(h=>`<div class="tz-hd"><b>${H(h.lbl)}</b><span class="tz-hc">${h.L.map(z=>`<em class="${z.diff!=null&&z.diff<-0.001?"bad":""}">${H(tm(z.ts))} · ${z.loc==="dr"?"द":"गो"} ${H(STZ.fq(r.it,z.q))}</em>`).join("")}</span>
+    <i class="${h.ch==null?"":h.ch<0?"dn":h.ch>0?"up":"eq"}">${h.ch==null?"":h.ch<0?"▼ "+H(STZ.fq(r.it,-h.ch))+" घटा":h.ch>0?"▲ "+H(STZ.fq(r.it,h.ch))+" बढ़ा":"= बराबर"}</i></div>`).join("")}</div>`};
+function dayTab(x){const t=T(),D=[dayAdd(t,-2),dayAdd(t,-1),t];
+  const rows=x.stock.map(r=>{const Hm={};STZ.hist(r.id,x).forEach(h=>Hm[h.d]=h);return {r,c:D.map(d=>Hm[d]||null)}});
+  return `<p class="tz-tip">ℹ हर दिन की <b>आख़िरी गिनती</b> (दराज़ + गोदाम) और पिछले दिन से कितना घटा/बढ़ा। सामान दबाएँ = उस दिन की हर गिनती का समय।</p>
+  <div class="tz-dt" role="table"><div class="tz-dr h" role="row"><span role="columnheader">सामान</span>${D.map(d=>`<span role="columnheader">${H(dLbl(d))}</span>`).join("")}</div>
+  ${rows.map(({r,c})=>`<details class="tz-drw"><summary class="tz-dr" role="row"><span class="nm" role="cell"><b>${H(r.name)}</b></span>${c.map(h=>`<span role="cell">${h?`<b>${H(STZ.fq(r.it,h.tot))}</b>${h.ch!=null&&h.ch!==0?`<small class="${h.ch<0?"dn":"up"}">${h.ch<0?"▼":"▲"}${H(STZ.fq(r.it,Math.abs(h.ch)))}</small>`:""}<small>${h.L.length} बार</small>`:`<small>—</small>`}</span>`).join("")}</summary>${histHTML(r,x)}</details>`).join("")}</div>`}
 function itemCard(r,x){const C=x.counts.filter(c=>c.c&&r.id in c.c),aq=appQ(r.id),vq=r.known?r.tot:null,df=aq!=null&&vq!=null?R3(vq-aq):null,p=STZ.per(r.it);
   const box=(cls,ic,lb,q,sm)=>`<div class="tz-k ${cls}"><small>${ic} ${lb}</small><b>${q==null?"—":H(STZ.fq(r.it,q))}</b><i>${H(sm||"")}</i></div>`;
-  return `<div class="tz-it2${r.low?" low":""}"><div class="tz-ph lg">${photo(r.it)}</div><div class="tz-itb"><b>${H(r.name)}</b><small>${p>1?"1 पैकेट = "+p+" "+H(pu(r.it)):""}${r.days!=null?` · ≈ <b>${r.days}</b> दिन चलेगा`:""}</small></div>
+  return `<div class="tz-it2${r.low?" low":""}"><div class="tz-phw"><button type="button" class="tz-ph lg" data-tzbig="${H(r.id)}" aria-label="${H(r.name)} की बड़ी फोटो">${photo(r.it)}</button><label class="tz-chph" role="button" tabindex="0">📸 फोटो बदलें<input type="file" accept="image/*" capture="environment" data-tzchph="${H(r.id)}" hidden></label></div><div class="tz-itb"><b>${H(r.name)}</b><small>${p>1?"1 पैकेट = "+p+" "+H(pu(r.it)):""}${r.days!=null?` · ≈ <b>${r.days}</b> दिन चलेगा`:""}</small></div>
     <div class="tz-k3">${box("v","🔐","तिजोरी",vq,r.known?"दराज़ "+(r.dr==null?"—":STZ.fq(r.it,r.dr))+" · गोदाम "+(r.gd==null?"—":STZ.fq(r.it,r.gd)):"गिनती नहीं")}${box("a","🏪","ऐप का स्टॉक",aq,aq==null?"स्टॉक नहीं डला":"बिल/खरीद से")}${df==null?box("d","⚖️","फ़र्क",null,"दोनों चाहिए"):box(df<-0.001?"d bad":df>0.001?"d up":"d ok","⚖️","फ़र्क",Math.abs(df),df<-0.001?"तिजोरी में कम":df>0.001?"तिजोरी में ज़्यादा":"बराबर ✓")}</div>
-    ${barsSVG(r,C)}</div>`}
+    ${barsSVG(r,C)}${histHTML(r,x)}</div>`}
 function repBody(){const x=STZ._last;if(!x)return `<p class="tz-mut">हिसाब बन रहा है…</p>`;
   if(RP.tab==="line"){const C=x.counts.slice().reverse();
     const ins=x.moves.slice().reverse().slice(0,12);
     return `${lineSVG(x.counts.slice(-12))}${C.length?C.map(c=>countHTML(c,RP.open===c.id)).join(""):`<p class="tz-mut">अभी कोई गिनती नहीं — 🔢 दराज़ गिनें से शुरू करें</p>`}
       ${ins.length?`<h4 class="tz-h4">📥 हलचल</h4><ul class="tz-rows">${ins.map(m=>`<li><em class="tz-d na">${KIND[m.k][0]}</em><span><b>${H(KIND[m.k][1])}${m.note?" · "+H(m.note):""}</b><small>${H(dd(m.ts))} ${H(tm(m.ts))} · ${H(m.bn||"")} · ${Object.entries(m.c||{}).map(([id,q])=>H(nm(it_(id))||id)+" "+H(STZ.fq(it_(id),q))).join(", ")}</small></span><button type="button" class="tz-x" data-tzvoid="${H(m.id)}|${H(m.d)}" aria-label="रद्द">✕</button></li>`).join("")}</ul>`:""}`}
   if(RP.tab==="item"){return `<p class="tz-tip">ℹ 🔐 तिजोरी = दराज़ + गोदाम की आख़िरी गिनती · 🏪 ऐप = बिल/खरीद से ऐप का स्टॉक · ग्राफ़ = आख़िरी गिनतियाँ</p><div class="tz-items">${x.stock.map(r=>itemCard(r,x)).join("")}</div>`}
+  if(RP.tab==="day")return dayTab(x);
   if(RP.tab==="low"){const L=x.stock.filter(r=>r.known).sort((a,b)=>(a.days==null?999:a.days)-(b.days==null?999:b.days));
     return `<p class="tz-tip">ℹ पिछले ${(STZ._bdays||[]).length} दिन की बिक्री से रोज़ की औसत — दराज़ + गोदाम मिलाकर।</p>
       <ul class="tz-rows">${L.map(r=>`<li class="${r.low?"low":""}"><em class="tz-d ${r.low?"bad":"ok"}">${r.days==null?"—":r.days+" दिन"}</em><span><b>${H(r.name)}</b><small>अभी ≈ ${H(STZ.fq(r.it,r.tot))} ${H(pu(r.it))} · रोज़ ≈ ${H(R3(r.perDay))}${r.min?" · कम से कम "+H(r.min):""}</small></span></li>`).join("")||"<p class='tz-mut'>पहले गिनती करें</p>"}</ul>
@@ -291,7 +305,7 @@ function setHTML(){const c=STZ.cfg(),L=STZ.items(),q=(RP.sq||"").toLowerCase();
 STZ.report=async function(tab,open){if(!own())return;RP.tab=tab||"line";RP.open=open||"";const sh=document.getElementById("sheet");if(!sh)return;
   const draw=()=>{sh.innerHTML=`<div class="scrim" data-close><div class="sheet px tz-sh tz-rep" role="dialog" aria-label="तम्बाकू-तिजोरी का हिसाब"><div class="grab"></div>
     <div class="tz-sh-h">${VAULT}<b>तिजोरी का हिसाब</b><button type="button" class="tz-ib" data-tzwa aria-label="WhatsApp सार">📤</button><button class="x" data-close aria-label="बंद करें">✕</button></div>
-    <div class="tz-rtabs" role="tablist">${[["line","🧭 गिनतियाँ"],["item","📦 सामान"],["low","📉 खत्म"],["ppl","👤 साथी"],["set","⚙️ सूची"]].map(([k,t])=>`<button type="button" role="tab" aria-selected="${RP.tab===k}" data-tzrt="${k}">${t}</button>`).join("")}</div>
+    <div class="tz-rtabs" role="tablist">${[["line","🧭 गिनतियाँ"],["item","📦 सामान"],["day","📅 दिन-वार"],["low","📉 खत्म"],["ppl","👤 साथी"],["set","⚙️ सूची"]].map(([k,t])=>`<button type="button" role="tab" aria-selected="${RP.tab===k}" data-tzrt="${k}">${t}</button>`).join("")}</div>
     <div id="tzRepBody">${repBody()}</div></div></div>`;sh.onclick=e=>{if(e.target.matches("[data-close]"))closeSheet()}};
   draw();STZ._lastTs=0;await STZ.refreshOwner();const b=document.getElementById("tzRepBody");if(b){b.innerHTML=repBody();if(RP.open){const el=document.getElementById("tzc-"+RP.open);if(el)el.scrollIntoView({block:"start"})}}};
 STZ.waText=function(){const x=STZ._last;if(!x)return "";const t=new Date();let s=`🔐 तम्बाकू-तिजोरी — ${t.toLocaleDateString("en-IN")}\nआज की कमी: ${x.shortToday>0?RS(x.shortToday):"₹0 ✓"} · गिनतियाँ: ${x.todayC.length}\n`;
@@ -322,6 +336,8 @@ document.addEventListener("click",async e=>{const tq=e.target instanceof Element
   if(t.closest("[data-tzsave]")){STZ.saveCount();return}
   if(t.closest("[data-tzmsave]")){STZ.saveMove();return}
   if(!own())return;
+  if((b=t.closest("[data-tzbig]"))){const it=it_(b.dataset.tzbig);const im=b.querySelector("img");if(!im)return;const o=document.createElement("div");o.className="tz-big";o.setAttribute("role","dialog");o.setAttribute("aria-label",nm(it)+" की फोटो");
+    o.innerHTML=`<img src="${H(im.src)}" alt="${H(nm(it))}"><b>${H(nm(it))}</b><button type="button" class="tz-b">✕ बंद</button>`;o.onclick=()=>o.remove();document.body.appendChild(o);return}
   if((b=t.closest("[data-tzrt]"))){RP.tab=b.dataset.tzrt;document.querySelectorAll("[data-tzrt]").forEach(x=>x.setAttribute("aria-selected",x===b));const r=document.getElementById("tzRepBody");if(r)r.innerHTML=repBody();return}
   if((b=t.closest("[data-tzopen]"))){RP.open=RP.open===b.dataset.tzopen?"":b.dataset.tzopen;const r=document.getElementById("tzRepBody");if(r)r.innerHTML=repBody();return}
   if((b=t.closest("[data-tzok]"))){const note=(typeof prompt==="function"?prompt("नोट (चाहें तो) — जैसे: ग्राहक को उधार दिया","")||"":"");STZ.put({k:"ok",ref:b.dataset.tzok,ts:Date.now(),by:S.uid||"",bn:who(),note:note.slice(0,80)});STZ._last=STZ.calc();const r=document.getElementById("tzRepBody");if(r)r.innerHTML=repBody();return}
@@ -349,6 +365,9 @@ document.addEventListener("input",e=>{const t=e.target;if(!(t instanceof Element
 });
 document.addEventListener("change",async e=>{const t=e.target;if(!(t instanceof Element))return;
   if(t.matches("[data-tzph]")){const f=t.files&&t.files[0];if(!f)return;try{CS.phUrl=window.SPH&&SPH.compress?await SPH.compress(f):await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)})}catch(x){toast("फोटो नहीं बनी");return}drawCount();return}
+  if(t.matches("[data-tzchph]")&&own()){const f=t.files&&t.files[0],it=it_(t.dataset.tzchph);if(!f||!it)return;
+    if(!(window.SUD&&SUD.photo)){toast("फोटो बदलना अभी नहीं हो पाया — ऐप अपडेट करें");return}
+    toast("📸 फोटो लग रही है…");const ok=await SUD.photo(it,f);if(ok){it.photoSrc="shop";toast("✓ नई फोटो लग गई");const r=document.getElementById("tzRepBody");if(r)r.innerHTML=repBody()}return}
   if(t.matches("[data-tzper]")&&own()){const v=Math.round(N(t.value));await updItem(t.dataset.tzper,{perPack:v>1?v:0});toast("✓ 1 पैकेट = "+(v>1?v:"—"));return}
   if(t.matches("[data-tzmin]")&&own()){await updItem(t.dataset.tzmin,{min:N(t.value)});toast("✓ कम से कम "+N(t.value));return}
 });
@@ -375,10 +394,18 @@ const css=document.createElement("style");css.textContent=`
 html body .qstrip.qs5{grid-template-columns:repeat(5,1fr);gap:6px}html body .qstrip.qs5 button span{font-size:11.5px;line-height:1.15;text-align:center}
 .tz-qb{position:relative}.tz-qb .tz-dot{position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--chili,#c42f28)}
 .tz-flash{outline:3px solid var(--tz-ac);outline-offset:2px;transition:outline-color 1.5s}
-.tz-it2{display:grid;grid-template-columns:104px 1fr;gap:10px 12px;padding:12px;border-radius:16px;border:1.5px solid var(--tz-line);background:var(--tz-sf);margin:0 0 10px}
+.tz-it2{display:grid;grid-template-columns:136px 1fr;gap:10px 12px;padding:12px;border-radius:16px;border:1.5px solid var(--tz-line);background:var(--tz-sf);margin:0 0 10px}
 .tz-it2.low{border-color:var(--tz-bad)}
 .tz-it2 .tz-itb b{display:block;font-size:15px;line-height:1.25}.tz-it2 .tz-itb small{color:var(--tz-mut);font-size:12.5px}
-.tz-it2 .tz-ph.lg{grid-area:auto;width:104px;height:104px;border-radius:16px}
+.tz-it2 .tz-ph.lg{grid-area:auto;width:136px;height:136px;border-radius:16px;padding:0;border:1.5px solid var(--tz-line);cursor:zoom-in}.tz-it2 .tz-ph.lg img{width:100%;height:100%;object-fit:contain;background:#fff}
+.tz-phw{display:grid;gap:6px;align-content:start}.tz-chph{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:10px;border:1.5px solid var(--tz-line);background:var(--tz-sf);font-size:12.5px;font-weight:700;cursor:pointer}
+.tz-big{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:grid;place-items:center;align-content:center;gap:10px;padding:16px}.tz-big img{max-width:96vw;max-height:76vh;object-fit:contain;border-radius:14px;background:#fff}.tz-big b{color:#fff;font-size:17px;text-align:center}
+.tz-hi{grid-column:1/-1;display:grid;gap:4px;margin-top:2px}.tz-hd{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:6px;align-items:center;border-top:1px dashed var(--tz-line);padding-top:4px}
+.tz-hd>b{font-size:12.5px}.tz-hc{display:flex;flex-wrap:wrap;gap:4px}.tz-hc em{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 6px;border-radius:8px;background:var(--tz-acs);white-space:nowrap}.tz-hc em.bad{background:var(--tz-bad);color:#fff}
+.tz-hd>i,.tz-dr small.dn,.tz-dr small.up{font-style:normal;font-size:11.5px;font-weight:800;white-space:nowrap}.tz-hd>i.dn,.tz-dr .dn{color:var(--tz-bad)}.tz-hd>i.up,.tz-dr .up{color:var(--tz-ok)}.tz-hd>i.eq{color:var(--tz-mut)}
+.tz-dt{display:grid;gap:4px}.tz-dr{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:4px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--tz-sf);border:1px solid var(--tz-line);list-style:none;cursor:pointer;min-height:44px}
+.tz-dr::-webkit-details-marker{display:none}.tz-dr.h{background:none;border:0;font-size:12px;font-weight:800;color:var(--tz-mut);cursor:default;min-height:0}.tz-dr>span{display:grid;text-align:center;min-width:0}.tz-dr>span.nm{text-align:left}.tz-dr .nm b{font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.tz-dr>span>b{font-size:13.5px}.tz-dr small{font-size:10.5px;color:var(--tz-mut)}.tz-drw[open]>.tz-dr{border-color:var(--tz-ac)}.tz-drw>.tz-hi{padding:4px 6px 8px}
 .tz-k3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .tz-k{border-radius:12px;padding:7px 8px;background:var(--tz-acs);display:grid;gap:1px;min-width:0}
 .tz-k small{font-size:11.5px;font-weight:800;color:var(--tz-mut)}.tz-k b{font-size:17px;line-height:1.2;color:var(--tz-ink)}.tz-k i{font-style:normal;font-size:10.5px;color:var(--tz-mut);overflow-wrap:anywhere}

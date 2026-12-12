@@ -104,7 +104,7 @@ async def main():
         body=await pg.inner_text("#tzRepBody");assert "बिका" in body and "3 पाउच कम" in body, body[:600]
         for vw in (360,412):
             await pg.set_viewport_size({"width":vw,"height":800})
-            for tab in ("line","item","low","ppl","set"):
+            for tab in ("line","item","day","low","ppl","set"):
                 await pg.click(f'[data-tzrt="{tab}"]');await pg.wait_for_timeout(120)
                 ok=await pg.evaluate("(()=>{const s=document.querySelector('.tz-rep');return s.scrollWidth<=s.clientWidth+1})()");assert ok,("आड़ी",vw,tab)
                 if vw==360:await pg.screenshot(path=os.path.join(SHOTS,f"tob-rep-{tab}.png"))
@@ -113,7 +113,16 @@ async def main():
         await pg.click('[data-tzrt="item"]');await pg.wait_for_timeout(150);it=await pg.inner_text("#tzRepBody")
         assert "तिजोरी" in it and "ऐप का स्टॉक" in it and "SCRUBBER" not in it and "RAJNI" not in it.upper(), it[:500]
         assert await pg.locator("#tzRepBody .tz-it2 svg.tz-gr").count()>=1, "गिनतियों का ग्राफ़"
-        pw=await pg.evaluate("document.querySelector('#tzRepBody .tz-it2 .tz-ph').getBoundingClientRect().width");assert pw>=100, pw
+        pw=await pg.evaluate("document.querySelector('#tzRepBody .tz-it2 .tz-ph').getBoundingClientRect().width");assert pw>=130, pw
+        # 📸 12-12: फोटो बदलने का बटन + 📅 हर सामान का दिन-वार हिसाब
+        assert await pg.locator("#tzRepBody [data-tzchph]").count()>=1, "फोटो बदलें बटन नहीं"
+        assert await pg.locator("#tzRepBody .tz-it2 .tz-hi .tz-hd").count()>=1 and "आज" in it, "दिन-वार हिसाब नहीं"
+        hs=await pg.evaluate("STZ.hist('t-vimal').map(h=>[h.lbl,h.L.length,h.tot,h.ch])");print("दिन-वार VIMAL",hs);assert hs and hs[-1][0]=="आज" and hs[-1][1]>=2, hs
+        await pg.click('[data-tzrt="day"]');await pg.wait_for_timeout(150);dt=await pg.inner_text("#tzRepBody")
+        assert "2 दिन पहले" in dt and "कल" in dt and "आज" in dt and "VIMAL" in dt.upper(), dt[:400]
+        await pg.locator("#tzRepBody .tz-drw summary").first.click();await pg.wait_for_timeout(100)
+        assert await pg.locator("#tzRepBody .tz-drw[open] .tz-hd").count()>=1, "दिन-वार पंक्ति खोलने पर गिनती के समय नहीं"
+        await pg.screenshot(path=os.path.join(SHOTS,"tob-day.png"))
         await pg.screenshot(path=os.path.join(SHOTS,"tob-items.png"))
         await pg.click('[data-tzrt="ppl"]');pp=await pg.inner_text("#tzRepBody");assert "मनजीत" in pp and "रोहित" in pp, pp
         # सेटिंग: कीमती जोड़ें
