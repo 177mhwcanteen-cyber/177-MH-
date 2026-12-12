@@ -55,7 +55,7 @@ async def main():
         o = starts[0][1]
         assert o["rt"] == "RT-123" and o["key"] == "AIzaTEST" and o["pid"] == "mh177-canteen" and o["every"] == 20 and o["open"] == 480 and o["close"] == 1260 and o["loud"] is True, o
         # 📶 12-12: मालिक का फ़ोन = बारी 3 (2 मिनट बाद), रसोई-नकल नहीं
-        assert o["wait"] == 120 and o["rs"] is False, o
+        assert o["wait"] == 60 and o["rs"] is False, o
         # 3) इजाज़तें कम → शीट (दिन में एक बार) में सूची
         await pg.wait_for_timeout(2800)
         assert await pg.locator(".srg-sheet").count() == 1, "पहली बार इजाज़त-शीट"
@@ -117,9 +117,9 @@ async def main():
         assert ["silence"] in await pg.evaluate("__rc.map(c=>[c[0]])"), "स्वीकार होते ही घंटी चुप"
         # 📶 12-12 घंटी की सीढ़ी: बारी 3 (मालिक) → नया ऑर्डर 2 मिनट तक नहीं, 2 मिनट पुराना → हाँ; रसोई-नकल सिर्फ़ बारी 2 पर, 1 मिनट बाद
         await pg.evaluate("localStorage.removeItem('srg_turn')")
-        assert await pg.evaluate("SRG.turn()") == "3" and await pg.evaluate("SRG.wait()") == 120
+        assert await pg.evaluate("SRG.turn()") == "3" and await pg.evaluate("SRG.wait()") == 60
         assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-30e3})") is False
-        assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-125e3})") is True
+        assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-65e3})") is True
         RS = "{status:'new',src:'web2:rasoi',note:'🔁RSabc123|🛵|📱|⏰ Now|₹250|🏬rasoi¦',ts:Date.now()-%d,name:'मोहन',phone:'9876543210',items:[{n:'dal baati',q:2,s:120}]}"
         assert await pg.evaluate("SON.parse(%s).rs" % (RS % 70000)) == "abc123"
         assert await pg.evaluate("SRG.due(%s)" % (RS % 300000)) is False, "मालिक पर रसोई-नकल नहीं (रसोई ऐप खुद बजाता है)"
@@ -127,9 +127,9 @@ async def main():
         assert await pg.locator("[data-srgturn]").count() == 3
         await pg.evaluate("__rc=[]"); await pg.evaluate("s=>document.querySelector(s).click()", '[data-srgturn="2"]'); await pg.wait_for_timeout(400)
         last = (await pg.evaluate("__rc.filter(c=>c[0]==='start').pop()"))[1]
-        assert last["wait"] == 60 and last["rs"] is True, last
+        assert last["wait"] == 0 and last["rs"] is True, last
         assert await pg.evaluate("SRG.due(%s)" % (RS % 30000)) is False and await pg.evaluate("SRG.due(%s)" % (RS % 70000)) is True
-        assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()-30e3})") is False and await pg.evaluate("SRG.due({status:'new',ts:Date.now()-65e3})") is True
+        assert await pg.evaluate("SRG.due({status:'new',ts:Date.now()})") is True, "कैंटीन फ़ोन: 177 का ऑर्डर तुरंत"
         # रसोई-नकल का पॉप-अप: स्वीकार-बटन नहीं — 📞 स्वरूप जी / 📲 रसोई को भेजें / ✓ बता दिया
         await pg.evaluate("SRG.popup(%s)" % (RS % 70000)); await pg.wait_for_timeout(200)
         t = await pg.inner_text("#srgPop")
