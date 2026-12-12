@@ -2350,10 +2350,15 @@ var OBR={
         await withTimeout(S.db.collection("days/_obx/meta").doc(OBR.key(it.bill.no)).set({item:clean,by:S.uid||"",byName:biller(),ts:Date.now(),err:it.err}),9000);
         saveOutbox(outbox().filter(x=>x.bill.no!==it.bill.no));n++}catch(e){break}}
     if(n){netbar();toast("🛟 "+n+" अटके बिल विक्रम जी के फोन से चढ़ेंगे — बिक्री सुरक्षित")}return n},
-  async owner(){if(S.demo||!S.db||!S.isOwner||OBR._run)return 0;OBR._run=1;let n=0,bad=0;
+  /* 12-12 (विक्रम जी: अटके बिलों का सुधार): मालिक को दिखे — कौन-से बचाए बिल अब भी नहीं चढ़े (OBR.left), कितने चढ़े (OBR.done), आख़िरी कोशिश कब */
+  left:[],done:0,lastRun:0,
+  async owner(){if(S.demo||!S.db||!S.isOwner||OBR._run)return 0;OBR._run=1;let n=0,bad=0;const left=[];
     try{const s=await S.db.collection("days/_obx/meta").get();
       for(const d of s.docs){const x=d.data()||{},it=x.item;if(!it||!it.bill||!it.bill.no){continue}
-        try{await commitBill({bill:it.bill,done:it.done||{},localStock:true});await d.ref.delete();n++}catch(e){bad++;try{window.SEW&&SEW.report("मालिक-बचाव भी अटका: "+String(e&&(e.code||e.message)||e),{bill:it.bill.no})}catch(x){}}}}
+        try{await commitBill({bill:it.bill,done:it.done||{},localStock:true});await d.ref.delete();n++}catch(e){bad++;const c=String(e&&(e.code||e.message)||e).slice(0,80);
+          left.push({no:it.bill.no,byName:x.byName||it.bill.byName||"",total:+it.bill.total||0,ts:x.ts||0,err:c});
+          try{window.SEW&&SEW.report("मालिक-बचाव भी अटका: "+c,{bill:it.bill.no})}catch(x){}}}
+      OBR.left=left;OBR.done+=n;OBR.lastRun=Date.now()}
     catch(e){}finally{OBR._run=0}
     if(n)toast("🛟 "+n+" अटके बिल (साथी के फोन से) चढ़ा दिए"+(bad?" · "+bad+" अब भी अटके":""));return n}
 };

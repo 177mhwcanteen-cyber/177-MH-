@@ -72,8 +72,21 @@ SAU.gapHTML=function(d){let G;try{G=SAU.gaps(d)}catch(e){return ""}if(!G.length)
   const tm=b=>typeof ftime==="function"?ftime(b.ts):"";const nm=b=>b.byName||"—";
   return `<div class="sau-gap"><b>🔢 बीच से गायब बिल-नंबर: ${G.length}</b> <small class="note">— नंबर ट्रे में सामान आते ही लिया जाता है; बिल न बने तो नंबर छूटता है। पूछें: वह सामान बिका, लौटा या बिना बिल गया?</small>
   <ul>${G.slice(0,12).map(g=>`<li><b>#${g.s}</b> — ${E(g.prev.no)} (${E(nm(g.prev))} ${tm(g.prev)}) और ${E(g.next.no)} (${E(nm(g.next))} ${tm(g.next)}) के बीच${nm(g.prev)===nm(g.next)?` → <b>${E(nm(g.prev))}</b> से पूछें`:""}</li>`).join("")}${G.length>12?`<li>+${G.length-12} और</li>`:""}</ul></div>`};
+/* 🛟 12-12 (विक्रम जी: "अटके बिलों का सुधार", बिलिंग कभी न रुके): किस साथी के फोन में कितने बिल भेजने बाकी (presence.pending, पिछले 24 घंटे)
+   + जो बचाए बिल (days/_obx) मालिक के फोन से भी नहीं चढ़े (OBR.left)। सिर्फ़ जानकारी + "अभी चढ़ाएँ" — कुछ नहीं रुकता, कुछ नहीं मिटता। */
+SAU.stuck=function(){const now=Date.now(),P=((typeof S!=="undefined"&&S.presence)||[]).filter(p=>p&&!p.owner&&(+p.pending||0)>0&&now-(+p.ts||0)<864e5)
+    .map(p=>({nm:p.name||"—",n:+p.pending||0,err:p.obErr||"",ts:+p.ts||0})).sort((a,b)=>b.n-a.n);
+  const L=(window.OBR&&OBR.left)||[];return {P,L,n:P.reduce((s,p)=>s+p.n,0)+L.length}};
+SAU.stuckHTML=function(){let X;try{X=SAU.stuck()}catch(e){return ""}if(!X.n)return "";const ago=t=>typeof agoTxt==="function"&&t?agoTxt(t):"";
+  const why=c=>!c?"नेट मिलते ही अपने-आप जाएँगे":window.OBR&&OBR.hard(c)?"अनुमति/डेटा की रुकावट ("+c+") — 3 कोशिश के बाद आपके फोन से चढ़ेंगे":c==="resource-exhausted"?"Firebase की आज की सीमा भर गई":"नेट धीमा ("+c+")";
+  return `<div class="sau-gap sau-stk" role="group" aria-label="अटके बिल"><b>🛟 भेजने बाकी / अटके बिल: ${X.n}</b> <small class="note">— बिलिंग चालू है, बिल फोन में सुरक्षित हैं; यह सिर्फ़ जानकारी है।</small>
+  <ul>${X.P.map(p=>`<li><b>${E(p.nm)}</b> के फोन में ${p.n} बिल — ${E(why(p.err))}${p.ts?` <small class="note">(${E(ago(p.ts))})</small>`:""}</li>`).join("")}
+  ${X.L.map(b=>`<li>बचाया बिल <b>${E(b.no)}</b> (${E(b.byName||"—")}${b.total?" · "+RS(b.total):""}) आपके फोन से भी नहीं चढ़ा — ${E(b.err)}</li>`).join("")}</ul>
+  ${X.L.length?`<button type="button" class="chip" data-saustk>🛟 अभी फिर चढ़ाएँ</button>`:""}</div>`};
+document.addEventListener("click",async e=>{if(!e.target.closest("[data-saustk]"))return;const b=e.target.closest("[data-saustk]");b.disabled=true;b.textContent="🛟 चढ़ा रहे हैं…";
+  try{if(window.OBR)await OBR.owner()}catch(x){}try{if(typeof showTab==="function")showTab()}catch(x){}});
 SAU.count=d=>SAU.rows(d).filter(o=>o.score>=3).length;
-SAU.html=function(ctx){if(!own())return "";let R;try{R=SAU.rows()}catch(e){return ""}const GH=SAU.gapHTML();if(!R.length&&!GH)return "";
+SAU.html=function(ctx){if(!own())return "";let R;try{R=SAU.rows()}catch(e){return ""}const GH=SAU.stuckHTML()+SAU.gapHTML();if(!R.length&&!GH)return "";
   const cell=(o,k)=>{const v=o[k];if(!v)return `<td class="sau-0">·</td>`;const red=k==="lim"||k==="canc"||k==="edit"||k==="gl"||k==="maal"||k==="pk"||k==="kp"||k==="cnt"||k==="khd"||(k==="ret"&&o.retCash>0)||(k==="rm"&&v>3)||(k==="ns"&&v>2);
     return `<td class="${red?"sau-r":"sau-y"}">${v}${k==="maal"&&o.maalAmt?`<small>${RS(o.maalAmt)}</small>`:""}${k==="cnt"&&o.cntAmt?`<small>${RS(o.cntAmt)}</small>`:""}${k==="wst"&&o.wstAmt?`<small>${RS(o.wstAmt)}</small>`:""}${k==="pk"&&o.pkAmt?`<small>${RS(o.pkAmt)}</small>`:""}${k==="disc"&&o.discAmt?`<small>${RS(o.discAmt)}</small>`:""}${k==="ret"&&o.retCash?`<small>नकद ${RS(o.retCash)}</small>`:""}</td>`};
   return `<div class="card2 sau" role="region" aria-label="ऑडिटर की नज़र"><h3>🕵️ ऑडिटर की नज़र — ${E(S.repDate||"")} <small class="note">(सिर्फ़ आपको)</small></h3>

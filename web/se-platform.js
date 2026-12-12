@@ -569,7 +569,7 @@ SE.escpos=canvasToEscPos;
 /* 💻 21-11: सीधी छपाई — फोन में ब्लूटूथ (APK), लैपटॉप में Web Serial (se-desk.js SDK) */
 SE.canDirect=r=>SE.isNative||!!(window.SDK&&SDK.has(r));
 /* 04-12: धीमी, पक्की छपाई — टुकड़ा/विराम (नया APK इन्हें मानता है; पुराना अनदेखा करता है) · docs/पर्ची-छपाई-मज़बूत-प्रॉम्प्ट-04-12.txt */
-SE.PACE={safe:[128,25],slow:[96,40],fast:[256,15]};
+SE.PACE={safe:[128,25],slow:[96,40],mid:[192,20],fast:[256,15]};/* 12-12: mid ≈ 9.6 KB/s — 🖨️ प्रिंटर-शीट में चुनें (SFP) */
 SE.prnPace=function(){const k=ls.get("se_prnPace")||"safe";return SE.PACE[k]||SE.PACE.safe};
 /* 🛡️ 06-12 (विक्रम जी: टोकन की जगह उल्टे-सीधे अक्षर, QR का नीचे का हिस्सा बिगड़ा): छपाई ख़त्म होते ही Bluetooth बंद → आख़िरी कुछ बाइट
    प्रिंटर तक पहुँचे ही नहीं → QR अधूरा → अगले काम (टोकन) की शुरुआत QR में खप गई, बाकी टोकन-तस्वीर अक्षर बनकर छपी।
@@ -590,7 +590,10 @@ SE._rawPrint=async function(addr,data,r){const t0=Date.now();const rep=(m,x)=>{t
       catch(e1){if(!SE.btRetryable(e1))throw e1;await new Promise(z=>setTimeout(z,800));res=await N.BtPrinter.print({address:addr,data,chunk,delay})}}
     else res=await SDK.send(r||"label",data);
     /* 09-12: छपाई 8 से.+ = Sentry में "छपाई धीमी" (विक्रम जी: प्रिंट मुश्किल से) · 11-12: साथ में QR-तरीका और रफ़्तार, ताकि कारण दिखे */
-    if(Date.now()-t0>8000)rep("छपाई धीमी "+Math.round((Date.now()-t0)/1000)+" से. ("+(r||"")+")",{qm:ls.get("se_qrmode")||"img",pace:ls.get("se_prnPace")||"safe"});return res}
+    /* 12-12: नया APK बताता है जुड़ने (conn) और भेजने (send) में कितना समय गया — कारण साफ़ दिखे; फोन में आख़िरी छपाई का हाल se_prnLast */
+    const tm=res&&typeof res==="object"&&res.conn!=null?{conn:res.conn,send:res.send,insec:res.insec?1:0}:{};
+    try{ls.set("se_prnLast",JSON.stringify({ms:Date.now()-t0,kb:Math.round(((data&&data.length)||0)*3/4/1024),r:r||"",ts:Date.now(),...tm}))}catch(e){}
+    if(Date.now()-t0>8000)rep("छपाई धीमी "+Math.round((Date.now()-t0)/1000)+" से. ("+(r||"")+")",{qm:ls.get("se_qrmode")||"img",pace:ls.get("se_prnPace")||"safe",...tm});return res}
   catch(e){rep("छपाई नहीं हुई ("+(r||"")+"): "+String(e&&(e.message||e.code)||e).slice(0,120));throw e}};
 /* QR का नाप = मॉड्यूल-गिनती का पूरा गुणज — हर मॉड्यूल बराबर डॉट (धूसर/आधा डॉट नहीं) */
 SE.qrFit=function(qr,s){const n=qr&&qr.width||0;if(!n||!qr.dataset||!qr.dataset.crisp)return s;const m=Math.max(1,Math.floor(s/n));return m*n};

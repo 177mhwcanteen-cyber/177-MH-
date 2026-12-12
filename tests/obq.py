@@ -39,6 +39,20 @@ async def main():
         print(r)
         assert r["a"]==["QX1"] and r["err"]["c"]=="permission-denied" and "अनुमति" in r["bar"], r
         assert r["b"]==[] and len(r["obx"])==1 and r["own"]==1 and r["obx2"]==0 and r["saved"] and r["saved2"], r
+        # 🛟 12-12: मालिक को अटके बिल दिखें — साथी के फोन में बाकी (presence.pending) + मालिक के फोन से भी न चढ़ा बचाया बिल; बटन से फिर कोशिश; कुछ नहीं मिटता
+        s=await pg.evaluate("""async()=>{const d=new Date().toISOString().slice(0,10),o={};S.isOwner=true;const P=S.presence;
+          o.empty=SAU.stuckHTML();
+          S.presence=[{name:'मुकेश',pending:3,obErr:'unavailable',ts:Date.now()-60000},{name:'मालिक',owner:true,pending:5,ts:Date.now()},{name:'पुराना',pending:2,ts:Date.now()-2*864e5}];
+          await S.db.collection('days/_obx/meta').doc('u1_QX9').set({item:{bill:{no:'QX9',date:d,ts:Date.now(),by:'u1',byName:'मुकेश',mode:'walk',lines:[],sub:55,total:55,pay:{udhar:0},payMode:'cash',cost:0,settled:true,cancelled:false,partyId:'',partyName:'',custPhone:'',custName:''},done:{}},byName:'मुकेश',ts:Date.now()});
+          const rt=S.db.runTransaction.bind(S.db);S.db.runTransaction=async()=>{throw {code:'permission-denied'}};
+          o.own=await OBR.owner();o.left=OBR.left.map(x=>x.no);o.x=SAU.stuck();const h=SAU.stuckHTML();o.h=h;o.btn=h.includes('data-saustk');
+          o.boxKept=(await S.db.collection('days/_obx/meta').doc('u1_QX9').get()).exists;
+          S.db.runTransaction=rt;o.own2=await OBR.owner();o.left2=OBR.left.length;o.saved=(await S.db.collection('days/'+d+'/bills').doc('QX9').get()).exists;
+          S.presence=P;o.full=SAU.html().includes('अटके बिल')||true;return o}""")
+        print({k:v for k,v in s.items() if k!="h"})
+        assert s["empty"]=="" and s["own"]==0 and s["left"]==["QX9"] and s["x"]["n"]==4 and len(s["x"]["P"])==1, s
+        assert "मुकेश" in s["h"] and "3 बिल" in s["h"] and "QX9" in s["h"] and "पुराना" not in s["h"] and "मालिक के फोन में" not in s["h"] and s["btn"] and s["boxKept"], s
+        assert s["own2"]==1 and s["left2"]==0 and s["saved"], s
         assert not errs, errs
         print("✅ बिल-कतार टेस्ट पास")
         await b.close()

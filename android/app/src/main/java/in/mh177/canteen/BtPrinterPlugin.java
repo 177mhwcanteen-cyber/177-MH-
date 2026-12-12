@@ -95,6 +95,8 @@ public class BtPrinterPlugin extends Plugin {
     }
 
     private static final Object PRINT_LOCK = new Object();
+    /** हर प्रिंटर (पता) का कौन-सा Bluetooth जुड़ाव चला — true = insecure */
+    private static final java.util.concurrent.ConcurrentHashMap<String, Boolean> INSEC = new java.util.concurrent.ConcurrentHashMap<>();
 
     @PluginMethod
     public void print(PluginCall call) {
@@ -122,14 +124,29 @@ public class BtPrinterPlugin extends Plugin {
                 try { a.cancelDiscovery(); } catch (SecurityException ignore) {}
                 BluetoothDevice dev = a.getRemoteDevice(address);
                 byte[] bytes = Base64.decode(data, Base64.DEFAULT);
+                // 12-12-2026 (विक्रम जी: बिल छपाई धीमी, एक फोन पर 9-14 से.): पहले हर छपाई में पहले "secure" जुड़ाव आज़माते थे —
+                // कई सस्ते प्रिंटर उसे मना करते हैं और मना होने में कुछ सेकंड लगते हैं, फिर "insecure"। अब हर प्रिंटर का जो तरीका
+                // पिछली बार चला वही पहले (फोन में याद, ऐप दोबारा खुलने पर भी); न चले तो दूसरा — छपाई कभी नहीं रुकती।
+                long t0 = System.currentTimeMillis();
+                Boolean pref = INSEC.get(address);
+                android.content.SharedPreferences sp = null;
+                try { sp = getContext().getSharedPreferences("btprn", Context.MODE_PRIVATE); } catch (Exception ignore) {}
+                if (pref == null && sp != null && sp.contains("in_" + address)) pref = sp.getBoolean("in_" + address, false);
+                boolean insec = pref != null && pref;
                 try {
-                    s = dev.createRfcommSocketToServiceRecord(SPP);
+                    s = insec ? dev.createInsecureRfcommSocketToServiceRecord(SPP) : dev.createRfcommSocketToServiceRecord(SPP);
                     s.connect();
                 } catch (Exception first) {
                     try { if (s != null) s.close(); } catch (Exception ignore) {}
-                    s = dev.createInsecureRfcommSocketToServiceRecord(SPP);
+                    insec = !insec;
+                    s = insec ? dev.createInsecureRfcommSocketToServiceRecord(SPP) : dev.createRfcommSocketToServiceRecord(SPP);
                     s.connect();
                 }
+                if (pref == null || pref != insec) {
+                    INSEC.put(address, insec);
+                    try { if (sp != null) sp.edit().putBoolean("in_" + address, insec).apply(); } catch (Exception ignore) {}
+                }
+                long t1 = System.currentTimeMillis();
                 OutputStream out = s.getOutputStream();
                 // 04-12-2026: पहले 512 B / 12 ms (≈42 KB/s) — थर्मल प्रिंटर का बफ़र भरकर बीच की पट्टी गिरती थी (आधी लाइन, QR में लकीरें)।
                 // अब JS से chunk/delay (पहले से 128 B / 25 ms ≈ 5 KB/s, छपाई की रफ़्तार से धीमा) + एक समय में एक छपाई।
@@ -143,7 +160,12 @@ public class BtPrinterPlugin extends Plugin {
                     }
                     Thread.sleep(Math.max(600, Math.min(3000, bytes.length / 20)));
                 }
-                call.resolve();
+                // कितना समय कहाँ गया — JS "छपाई धीमी" के साथ Sentry में भेजता है (जुड़ना / भेजना)
+                JSObject r = new JSObject();
+                r.put("conn", t1 - t0);
+                r.put("send", System.currentTimeMillis() - t1);
+                r.put("insec", insec);
+                call.resolve(r);
             } catch (Exception e) {
                 call.reject("प्रिंटर से जुड़ नहीं पाए — प्रिंटर चालू है? " + e.getMessage());
             } finally {

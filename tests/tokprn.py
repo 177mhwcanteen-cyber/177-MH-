@@ -59,6 +59,15 @@ async def main():
           return {len:p.length,mid:p.slice(L,L+7)==='\x1b@HELLO',lead:[...p.slice(0,L)].every(c=>c==='\x00'),tail:[...p.slice(L+7)].every(c=>c==='\x00'),T,L,rp:(SE._rawPrint||SE.rawPrint._orig||SE.rawPrint).toString().includes('padJob'),go,gs}}""")
         print(z)
         assert z["len"]==z["L"]+7+z["T"] and z["mid"] and z["lead"] and z["tail"] and z["rp"] and z["go"] is False, z
+        # ⚡ 12-12: भेजने की रफ़्तार चुनना (🐢/⚖️/⚡) + पिछली पर्ची का समय (नया APK: जुड़ना/भेजना)
+        y=await pg.evaluate("""()=>{const o={};o.def=SFP.pace();localStorage.setItem('se_prnPace','mid');o.mid=SE.prnPace().join(',');o.p2=SFP.pace();
+          localStorage.setItem('se_prnPace','junk');o.junk=SE.prnPace().join(',');o.p3=SFP.pace();localStorage.removeItem('se_prnPace');
+          localStorage.removeItem('se_prnLast');o.none=SFP.lastTxt();localStorage.setItem('se_prnLast',JSON.stringify({ms:3240,kb:6,conn:1100,send:2140}));o.last=SFP.lastTxt();
+          localStorage.setItem('se_prnLast',JSON.stringify({ms:2500,kb:4}));o.old=SFP.lastTxt();localStorage.removeItem('se_prnLast');
+          o.code=(SE._rawPrint||'').toString().includes('se_prnLast');return o}""")
+        print(y)
+        assert y["def"]=="safe" and y["mid"]=="192,20" and y["p2"]=="mid" and y["junk"]=="128,25" and y["p3"]=="safe" and "अभी कोई" in y["none"], y
+        assert "3.2 से." in y["last"] and "जुड़ना 1.1 से." in y["last"] and "भेजना 2.1 से." in y["last"] and "जुड़ना" not in y["old"] and y["code"], y
         assert not errs, errs
         print("✅ टोकन-छपाई टेस्ट पास")
         await b.close()

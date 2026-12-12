@@ -118,15 +118,23 @@ function hook(){if(!window.SE||!SE._printReceipt||SE._printReceipt._sfp)return f
     return orig.call(this,b,o)};f._sfp=1;SE._printReceipt=f;return true}
 
 /* ---------- 🖨️ प्रिंटर-शीट में: तेज़ पर्ची चालू/बंद + QR का तरीका + QR जाँच ---------- */
+/* 12-12 (विक्रम जी: बिल छपाई धीमी): भेजने की रफ़्तार चुनना (पहले कोई बटन नहीं था, हमेशा 🐢) + पिछली पर्ची में कितना समय (नया APK: जुड़ना/भेजना) */
+SFP.pace=()=>({safe:1,mid:1,fast:1}[ls.get("se_prnPace")]?ls.get("se_prnPace"):"safe");
+SFP.lastTxt=()=>{let x=null;try{x=JSON.parse(ls.get("se_prnLast")||"null")}catch(e){}if(!x||!x.ms)return "पिछली पर्ची का समय: अभी कोई छपाई नहीं";
+  const s=v=>(Math.round(v/100)/10)+" से.";return "पिछली पर्ची: "+s(x.ms)+(x.conn!=null?" (जुड़ना "+s(x.conn)+" · भेजना "+s(x.send)+")":"")+(x.kb?" · "+x.kb+" KB":"")};
 function prnUI(){const s=document.querySelector(".prn-sh");if(!s||s.querySelector(".sfp-box"))return;const t=s.querySelector("[data-prntest2]");if(!t)return;
-  const qm=SFP.qrMode(),d=document.createElement("div");d.className="sfp-box";
+  const qm=SFP.qrMode(),pc=SFP.pace(),d=document.createElement("div");d.className="sfp-box";
   d.innerHTML=`<label class="chk"><input type="checkbox" data-sfpon ${SFP.on()?"checked":""}> ⚡ तेज़ पर्ची — प्रिंटर के अपने अक्षर (10-20 गुना कम डेटा, लाइन कभी नहीं कटती)</label>
   <div class="sfp-q"><span class="note">QR कैसे छपे:</span><button type="button" class="chip" data-sfpq="img" aria-pressed="${qm==="img"}">A तस्वीर</button><button type="button" class="chip" data-sfpq="img4" aria-pressed="${qm==="img4"}">B हल्की तस्वीर</button><button type="button" class="chip" data-sfpq="native" aria-pressed="${qm==="native"}">C प्रिंटर का QR</button></div>
   <button type="button" class="big ghost" data-sfpqtest>🧪 QR जाँच — A, B, C तीनों छापें</button>
-  <p class="note" style="margin:2px 0 0">जाँच-पर्ची में जो QR साफ़ छपे और फोन से स्कैन हो, वही चुनें (C सबसे तेज़ — पर कुछ प्रिंटर में नहीं चलता)।</p>`;
+  <p class="note" style="margin:2px 0 0">जाँच-पर्ची में जो QR साफ़ छपे और फोन से स्कैन हो, वही चुनें (C सबसे तेज़ — पर कुछ प्रिंटर में नहीं चलता)।</p>
+  <div class="sfp-q"><span class="note">भेजने की रफ़्तार:</span>${[["safe","🐢 पक्की"],["mid","⚖️ बीच"],["fast","⚡ तेज़"]].map(([k,l])=>`<button type="button" class="chip" data-sfpp="${k}" aria-pressed="${pc===k}">${l}</button>`).join("")}</div>
+  <p class="note" style="margin:2px 0 0">तेज़ चुनने के बाद पर्ची में अधूरी लाइन या QR में लकीर दिखे तो वापस 🐢 पक्की।</p>
+  <p class="note sfp-last" style="margin:2px 0 0">${SFP.lastTxt()}</p>`;
   t.before(d)}
 document.addEventListener("change",e=>{const c=e.target.closest("[data-sfpon]");if(c){ls.set("se_fastprn",c.checked?"1":"0");if(typeof toast==="function")toast(c.checked?"⚡ तेज़ पर्ची चालू":"तस्वीर वाली पर्ची")}});
-document.addEventListener("click",async e=>{const q=e.target.closest("[data-sfpq]");if(q){ls.set("se_qrmode",q.dataset.sfpq);document.querySelectorAll("[data-sfpq]").forEach(b=>b.setAttribute("aria-pressed",String(b===q)));if(typeof toast==="function")toast("QR: "+q.textContent);return}
+document.addEventListener("click",async e=>{const pp=e.target.closest("[data-sfpp]");if(pp){ls.set("se_prnPace",pp.dataset.sfpp);document.querySelectorAll("[data-sfpp]").forEach(b=>b.setAttribute("aria-pressed",String(b===pp)));if(typeof toast==="function")toast("भेजने की रफ़्तार: "+pp.textContent);return}
+  const q=e.target.closest("[data-sfpq]");if(q){ls.set("se_qrmode",q.dataset.sfpq);document.querySelectorAll("[data-sfpq]").forEach(b=>b.setAttribute("aria-pressed",String(b===q)));if(typeof toast==="function")toast("QR: "+q.textContent);return}
   if(e.target.closest("[data-sfpqtest]")){try{if(!SE.printer.addr)throw {msg:"पहले ऊपर से प्रिंटर चुनें"};const qr=SF.qrCanvas(1,"TEST");if(!qr)throw {msg:"UPI नहीं मिला"};const W=SE.printer.width||384,B=Buf();
       B.raw(0x1b,0x40);[["A","img"],["B","img4"],["C","native"]].forEach(([n,m])=>{B.raw(0x1b,0x61,1,0x1b,0x45,1);B.txt("--- QR "+n+" ---");B.raw(0x1b,0x45,0,0x0a);
         B.raw(m==="native"?qrNative(qr.dataset.text,W):qrRaster(qr,W,m==="img4"));B.raw(0x0a,0x1b,0x61,0)});B.raw(0x1b,0x64,4,0x1d,0x56,0x42,0);
