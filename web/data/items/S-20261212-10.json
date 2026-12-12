@@ -1,0 +1,109 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-10",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 12-12 17:27: दाल-चावल की 7 फोटो बदलीं (मसूर, चना दाल, चित्रा राजमा, साबूदाना, IG मिनी मोगरा 5/10 किलो, फॉर्च्यून बेसन 500) — पुरानी git इतिहास में",
+ "items": [
+  {
+   "id": "g-masoor-dal-500-g-packed",
+   "name": "MASOOR DAL 500 G (PACKED)",
+   "short": "MASOOR DAL 500 G (PACKED",
+   "ph": "86a0c559",
+   "upd": {
+    "ph": {
+     "from": [
+      "527a1af8"
+     ],
+     "to": "86a0c559"
+    }
+   }
+  },
+  {
+   "id": "g-chana-dal-500-g-packed",
+   "name": "CHANA DAL 500 G (PACKED)",
+   "short": "CHANA DAL 500 G (PACKED)",
+   "ph": "bdd453ab",
+   "upd": {
+    "ph": {
+     "from": [
+      "7d9eea43"
+     ],
+     "to": "bdd453ab"
+    }
+   }
+  },
+  {
+   "id": "g-chitra-rajma-500-g-packed",
+   "name": "CHITRA RAJMA 500 G (PACKED)",
+   "short": "CHITRA RAJMA 500 G (PACK",
+   "ph": "2940ed06",
+   "upd": {
+    "ph": {
+     "from": [
+      "7ec99eb0"
+     ],
+     "to": "2940ed06"
+    }
+   }
+  },
+  {
+   "id": "b8908002879148",
+   "name": "ROYAL RATAN SACHAMOTI SABUDANA 500G",
+   "short": "ROYAL RATAN SACHAMOTI SA",
+   "ph": "c72023eb",
+   "upd": {
+    "ph": {
+     "from": [
+      "090497a9"
+     ],
+     "to": "c72023eb"
+    }
+   }
+  },
+  {
+   "id": "b690225106771",
+   "name": "INDIA GATE MINI MOGRA BASMATI RICE 5 KG",
+   "short": "INDIA GATE MINI MOGRA BA",
+   "ph": "7ae8fadd",
+   "upd": {
+    "ph": {
+     "from": [
+      "6a69b645"
+     ],
+     "to": "7ae8fadd"
+    }
+   }
+  },
+  {
+   "id": "b690225104197",
+   "name": "INDIA GATE MINI MOGRA BASMATI RICE 10 KG",
+   "short": "INDIA GATE MINI MOGRA BA",
+   "ph": "7ae8fadd",
+   "upd": {
+    "ph": {
+     "from": [
+      "aef1b10e"
+     ],
+     "to": "7ae8fadd"
+    }
+   }
+  },
+  {
+   "id": "b8906007285018",
+   "name": "FORTUNE BESAN 500G",
+   "short": "FORTUNE BESAN 500G",
+   "ph": "dc888b6b",
+   "upd": {
+    "ph": {
+     "from": [
+      "cb36f4a3"
+     ],
+     "to": "dc888b6b"
+    }
+   }
+  }
+ ]
+}
