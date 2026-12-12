@@ -423,6 +423,18 @@ html body header.px>*{grid-column:1/-1;min-width:0}
 html body header.px>#sbar{grid-column:1}
 html body header.px>#btabs.sbb-bar.sbb-bar{grid-column:2;max-width:46vw;min-width:0}
 }
+/* 🥬 12-12 रात (विक्रम जी, सब्ज़ी बोर्ड): भाव कभी "…"/"⁝" नहीं — भाव पूरा, इकाई उसके नीचे छोटी, "⚖ तौलें" उसी सीध में */
+html body .grid .card .pr .pv{display:inline-flex;flex-direction:column;align-items:flex-start;flex:none;min-width:0;line-height:1.05}
+html body .grid .card .pr .pu{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;letter-spacing:0}
+html body #grid.rows .card .pr .pv,html.spl-q body #grid .card .pr .pv{flex-direction:row;align-items:baseline;gap:3px}
+html:not(.spl-q) body #grid.grid .card .pr b{flex:none;overflow:visible;text-overflow:clip;font-size:15px}
+html:not(.spl-q) body #grid.grid .card .pr{gap:0 4px}
+html:not(.spl-q) body #grid.grid .card.u-kg:not(.off) .pr::after{content:"⚖ तौलें";padding:0 6px;font-size:11px;flex:none}
+html:not(.spl-q) body #grid.grid .card.u-kg .pr{padding-right:5px;padding-left:7px}
+html body .grid .card .pr .nopr{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);opacity:.75}
+html body .grid .card.off .pr:has(.nopr){background:none!important;padding-left:8px}
+html body #cats2 .chip .subx{font-style:normal;font-size:11px;opacity:.75;margin-left:2px}
+html body .qpop .qn .qrt{font-weight:800;color:var(--ink)}
 `;
 function addCss(){if($("#spl-css"))return;const st=document.createElement("style");st.id="spl-css";st.textContent=css;document.head.appendChild(st)}
 
