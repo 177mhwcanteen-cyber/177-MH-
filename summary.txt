@@ -1,0 +1,16 @@
+3
+==> out/t-orail.log <==
+127.0.0.1 - - [12/Dec/2026 21:20:44] "GET /lib/leaflet.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 21:20:44] "GET /lib/leaflet.css HTTP/1.1" 200 -
+✅ ऑनलाइन ऑर्डर पट्टी + पर्ची टेस्ट पास
+
+==> out/t-receipt.log <==
+themes × widths × toggles ok 45
+settings ok
+✅ बिल टेस्ट पास
+
+==> out/t-tokprn.log <==
+{'len': 1799, 'mid': True, 'lead': True, 'tail': True, 'T': 1536, 'L': 256, 'rp': True, 'go': False, 'gs': True}
+{'def': 'safe', 'mid': '192,20', 'p2': 'mid', 'junk': '128,25', 'p3': 'safe', 'none': 'पिछली पर्ची का समय: अभी कोई छपाई नहीं', 'last': 'पिछली पर्ची: 3.2 से. (जुड़ना 1.1 से. · भेजना 2.1 से.) · 6 KB', 'old': 'पिछली पर्ची: 2.5 से. · 4 KB', 'code': True}
+✅ टोकन-छपाई टेस्ट पास
+0707888a1bbdd2be3ee94f43c9cba581a65526af Sat Dec 12 15:50:59 UTC 2026

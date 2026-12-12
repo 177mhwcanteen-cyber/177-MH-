@@ -1,0 +1,7 @@
+/home/runner/work/177-MH-/177-MH-/tests/tokprn.py:42: SyntaxWarning: invalid escape sequence '\|'
+  can:s.charCodeAt(0)===0x18,len:s.length,rasters:(s.match(/\x1dv0/g)||[]).length,hi:SFP.lastTokHi||'',qrB:(()=>{const k=s.indexOf('KITCHEN TOKEN');let i=-1,n=0;while((i=s.indexOf('\x1dv0',i+1))>=0&&i<k){n+=8+(s.charCodeAt(i+4)+256*s.charCodeAt(i+5))*(s.charCodeAt(i+6)+256*s.charCodeAt(i+7))}return n})(),enRows:(s.slice(s.indexOf('KITCHEN TOKEN')).match(/\| \d+(\.\d+)? x /g)||[]).length,prev:(()=>{try{return SRc.kotTxtCanvas(b,o2,384).toDataURL()}catch(e){return ''}})(),afterTok:s.lastIndexOf('\x1dv0')>s.indexOf('KITCHEN TOKEN'),tok:SFP.lastTok,theme:SRc.tokTheme()}}
+{'how0': 'serial', 'how1': 'serial', 'c1': 2, 'tok1': {'no': 'TK1-1797090656821', 'ok': 1}, 'how2': 'serial', 'c2': 1, 'n2': 4, 'tok2': {'no': 'TK2-1797090656953', 'ok': 0}}
+सादा टोकन: {'n': 1, 'kot': True, 'num': True, 'inv': False, 'can': True, 'len': 12671, 'rasters': 13, 'hi': '280x104', 'qrB': 8280, 'enRows': 0, 'afterTok': True, 'tok': {'no': 'TK0-1797090656799', 'ok': 1, 'txt': 1}, 'theme': 'txt'}
+{'len': 1799, 'mid': True, 'lead': True, 'tail': True, 'T': 1536, 'L': 256, 'rp': True, 'go': False, 'gs': True}
+{'def': 'safe', 'mid': '192,20', 'p2': 'mid', 'junk': '128,25', 'p3': 'safe', 'none': 'पिछली पर्ची का समय: अभी कोई छपाई नहीं', 'last': 'पिछली पर्ची: 3.2 से. (जुड़ना 1.1 से. · भेजना 2.1 से.) · 6 KB', 'old': 'पिछली पर्ची: 2.5 से. · 4 KB', 'code': True}
+✅ टोकन-छपाई टेस्ट पास
