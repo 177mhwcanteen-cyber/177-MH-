@@ -1,0 +1,53 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-09",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 12-12 17:21: नमक-गुड़ की 3 फोटो बदलीं (Tata Salt, True Story गुड़ पाउडर, मिश्री डली) — पुरानी फोटो git इतिहास में",
+ "items": [
+  {
+   "id": "b8904043901015",
+   "name": "TATA SALT 1KG",
+   "short": "TATA SALT 1KG",
+   "ph": "6a8a0e02",
+   "upd": {
+    "ph": {
+     "from": [
+      "9aa69519"
+     ],
+     "to": "6a8a0e02"
+    }
+   }
+  },
+  {
+   "id": "b8906014888868",
+   "name": "TRUE STORY ORGANIC JAGGERY POWDER 500 G",
+   "short": "TRUE STORY ORGANIC JAGGE",
+   "ph": "783129bf",
+   "upd": {
+    "ph": {
+     "from": [
+      "7c820527"
+     ],
+     "to": "783129bf"
+    }
+   }
+  },
+  {
+   "id": "g-mishri-dali-rock-sugar-crystal-200-g",
+   "name": "MISHRI DALI (ROCK SUGAR CRYSTAL) 200 G",
+   "short": "MISHRI DALI (ROCK SUGAR ",
+   "ph": "a604920a",
+   "upd": {
+    "ph": {
+     "from": [
+      "1f0d95f4"
+     ],
+     "to": "a604920a"
+    }
+   }
+  }
+ ]
+}
