@@ -1,0 +1,7 @@
+layout exit 0
+a11y exit 0
+PASS sabji
+PASS bbar
+PASS wt
+PASS look
+PASS kabhi
