@@ -1,0 +1,31 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-04",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी (12-12): GAJVAR SAMRAT खजूर 500 G — MRP ₹180, बिक्री ₹109 (पहले MRP 115, बिक्री 100)।",
+ "items": [
+  {
+   "id": "b0648564085172",
+   "name": "GAJVAR SAMRAT SEEDLESS DATES (KHAJOOR) 500 G",
+   "short": "GAJVAR SAMRAT KHAJOOR 50",
+   "unit": "pc",
+   "upd": {
+    "sale": {
+     "from": [
+      100
+     ],
+     "to": 109
+    },
+    "mrp": {
+     "from": [
+      115
+     ],
+     "to": 180
+    }
+   }
+  }
+ ]
+}
