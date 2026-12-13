@@ -65,9 +65,10 @@ async def main():
           SMN.hub();await W(100);document.querySelector('#sheet [data-hubgo="rack"]').click();await W(300);o.spc=SPC.f;closeSheet();
           SMN.hub();await W(100);document.querySelector('#sheet .hub .x').click();await W(100);o.closed=!document.querySelector('#sheet .sheet.hub');
           /* छिपाना: ☰ में नहीं, खोज में हाँ, ACTS में रहता है */
-          const a=SMN.ACTS.find(x=>x.k==='rkv');a.hid=1;SMN.home();await W(120);o.hidGrid=!!document.querySelector('#hmMain [data-hmgo="rkv"]');
+          SMN.home();await W(120);o.hidGrid=['rkv','rki','sbcslip'].some(k=>!!document.querySelector('#hmMain [data-hmgo="'+k+'"]'));o.rkx=!!document.querySelector('#hmMain [data-hmgo="rkx"]');
+          o.orIcon=(document.querySelector('#hmMain [data-hmgo="oreport"] i')||{textContent:'🛵'}).textContent;o.udIcon=(document.querySelector('#hmMain [data-hmgo="udhar"] i')||{}).textContent;
           const q=document.getElementById('hmQ');q.value='रैक देखें';q.dispatchEvent(new Event('input',{bubbles:true}));await W(120);o.hidSearch=!!document.querySelector('#hmMain [data-hmgo="rkv"]');
-          delete a.hid;q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));SMN.closeHome();
+          q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));SMN.closeHome();
           S.isOwner=false;SMN.home();await W(120);o.staffHub=!!document.querySelector('#hmMain .smn-hub, #hmMain [data-hmgo="hub"]');SMN.closeHome();S.isOwner=true;
           S.dayBills=old;S.tab='bill';showTab();return o})()""")
         assert r["row"] and r["first"] and r["open"] and not r["home"], r
@@ -75,7 +76,7 @@ async def main():
         assert r["n"] == 3 and r["sale"] == 250 and r["h11"] == 200 and r["h14"] == 50 and "250" in r["aaj"] and "3 बिल" in r["aajS"], r
         assert "11–12" in r["info"] and r["ovf"] and r["tileOvf"] and r["links"] == ["sch", "report", "sau"], r
         assert r["siv"] and r["spc"] == "norack" and r["closed"], r
-        assert not r["hidGrid"] and r["hidSearch"] and not r["staffHub"], r
+        assert not r["hidGrid"] and r["hidSearch"] and r["rkx"] and r["orIcon"] == "🛵" and r["udIcon"] == "📒" and not r["staffHub"], r
         print("  ✓ 🏛️ मालिक का केंद्र (6 खाने, घंटे-वार, टैप = वही स्क्रीन) + छिपे काम सिर्फ़ खोज में")
         await pg.click("#smnBtn"); await pg.wait_for_selector("#smnHome")
         # खोज: काम + सेटिंग के हिस्से (अंदर लिखे शब्द से भी)
@@ -91,7 +92,7 @@ async def main():
         # टाइल = सीधा काम
         await pg.click("#smnBtn"); await pg.click('[data-hmgo="stock"]'); await pg.wait_for_timeout(300)
         assert await pg.evaluate("S.tab") == "stock" and await pg.locator("#smnHome").count() == 0
-        await pg.click("#smnBtn"); await pg.click('[data-hmgo="rkv"]'); await pg.wait_for_timeout(300)
+        await pg.click("#smnBtn"); await pg.fill("#hmQ", "रैक देखें"); await pg.wait_for_timeout(150); await pg.click('#hmMain [data-hmgo="rkv"]'); await pg.wait_for_timeout(300)  # 13-12: ☰ में छिपा, खोज से
         assert await pg.evaluate("SRX.isOpen()") and (await pg.locator("#rxMain .rx-rack").count() > 5 or "नक्शा अभी नहीं बना" in await pg.inner_text("#rxMain"))
         assert await pg.evaluate("SMN.back()") == "srx" and not await pg.evaluate("SRX.isOpen()")
         # ⭐ ज़्यादा इस्तेमाल वाले ऊपर
