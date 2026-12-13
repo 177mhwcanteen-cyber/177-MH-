@@ -225,7 +225,10 @@ SE.photos={};
 SE.photoSrc=function(it){if(!it)return "";if(it.sx)return it.sxImg||"";/* 🥬 सब्ज़ी एक्सप्रेस की फोटो (se-sabji.js) */if(SE.photos[it.id])return SE.photos[it.id];if(it.photo!=="none"&&SE.bundled.has(it.id))return "img/"+it.id+".jpg";
   /* 📦 GitHub खेप वाली असली फोटो — Pages से (CDN), OTA ज़िप में नहीं */
   if(it.ph&&it.photo!=="none")return (SE.isNative&&CFG.updateUrl?CFG.updateUrl.replace(/\/?$/,"/"):"")+(it.phdir?it.phdir+"/":"p/")/* 07-12: 177 की पहचान-सूची वाली फोटो data/pehchan/p/ */+encodeURIComponent(it.phid||it.id)+".jpg?v="+encodeURIComponent(it.ph)+SE.PFIX;/* 02-12: PFIX = सारी फोटो एक साथ साफ़ हुईं (scripts/photo_fix.py) तो पुराना कैश छूटे */return ""};
-SE.watchPhotos=function(onChange){if(!db)return;db.collection("photos").onSnapshot(s=>{SE.photos={};s.docs.forEach(d=>{const x=d.data();if(x&&x.d)SE.photos[d.id]=x.d});onChange&&onChange()},()=>{})};
+/* 📸 13-12 महा-जाँच चरण 7 ("SDL.listen ही, सीधा पूरा onSnapshot नहीं"): कोटा-बचाव चालू हो तो फ़ोन की याद + सिर्फ़ बदली फोटो; बंद हो तो पहले जैसा */
+SE.watchPhotos=function(onChange){if(!db)return;const h=s=>{SE.photos={};s.docs.forEach(d=>{const x=d.data();if(x&&x.d)SE.photos[d.id]=x.d});onChange&&onChange()};
+  if(window.SDL&&SDL.listen&&SDL.COLS&&SDL.COLS.includes("photos")&&typeof S!=="undefined"&&S.db)return SDL.listen("photos",h,()=>{});
+  return db.collection("photos").onSnapshot(h,()=>{})};
 SE.savePhoto=async function(id,blob,max,q){
   /* ऐप में फोटो छोटी (लगभग 8-12 KB) — ताकि ऐप हल्का रहे */
   const url=await new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(blob);img.onload=()=>{const m=max||240,sc=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",q||.7))};img.onerror=rej;img.src=u});

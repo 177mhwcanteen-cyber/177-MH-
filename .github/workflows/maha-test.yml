@@ -1,0 +1,74 @@
+# 🎨 डिज़ाइन-जाँच (06-12-2026): layout.py --strict + a11y.py + e2e.py GitHub पर चलें — नतीजा + छोटी फोटो शाखा `design-jaanch` पर
+# (Claude के फोन/क्लाउड में node_modules नहीं बनते — इसलिए जाँच यहाँ)। हाथ से: Actions → design-check → Run
+name: maha-test (अस्थायी, 13-12 — main पर नहीं जाएगा)
+on:
+  push:
+    branches: [claude/maha-7-13-12]
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "सिर्फ़ ये स्क्रीन (जैसे bill,day) — खाली = सब"
+        required: false
+        default: ""
+      tests:
+        description: "सिर्फ़ ये टेस्ट (जैसे: galla slow) — खाली = सारे; दिए हों तो layout/a11y/e2e तभी जब नाम में हों"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: maha-test7-1312
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      TZ: Asia/Kolkata  # 07-12: फोन भारत के समय पर चलते हैं — गल्ला-घंटी (सुबह 7–रात 10) वाला टेस्ट UTC पर सुबह फेल होता था
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: playwright + हिंदी फ़ॉन्ट (फोन जैसा दिखे)
+        run: |
+          pip install -q playwright pillow numpy opencv-python-headless openpyxl==3.1.5
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-noto-core fonts-noto-color-emoji > /dev/null
+      - name: जाँच
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+          TESTS: ${{ github.event.inputs.tests }}
+        run: |
+          mkdir -p out/shots
+          prep(){ rm -rf /tmp/w && cp -r www /tmp/w && mkdir -p /tmp/w/data/items && [ -f /tmp/w/data/items/index.json ] || echo '[]' > /tmp/w/data/items/index.json; }
+          want(){ [ -z "$TESTS" ] || [[ " $TESTS " == *" $1 "* ]]; }
+          want layout && prep && (python tests/layout.py /tmp/w out/shots --report out/layout.md --strict > out/layout.log 2>&1; echo "layout exit $?" >> out/summary.txt) || true
+          want a11y && prep && (ONLY= python tests/a11y.py /tmp/w out/a11y > out/a11y.log 2>&1; echo "a11y exit $?" >> out/summary.txt) || true
+          want e2e && prep && (ONLY= python tests/e2e.py /tmp/w out/e2e > out/e2e.log 2>&1; echo "e2e exit $?" >> out/summary.txt) || true
+          # सारे टेस्ट (हर एक नई नकल पर — packs/org नकली खेप लिखते हैं)
+          for f in tests/*.py; do n=$(basename $f .py); case $n in layout|a11y|e2e|audit) continue;; esac; want $n || continue
+            prep; if ONLY= timeout 600 python $f /tmp/w /tmp/tsh-$n > out/t-$n.log 2>&1; then echo "PASS $n" >> out/tests.txt; else echo "FAIL $n — $(tail -n 2 out/t-$n.log | tr '\n' ' ' | cut -c1-200)" >> out/tests.txt; fi
+          done
+          [ -d /tmp/tsh-look ] && cp -r /tmp/tsh-look out/look || true
+          (grep -c PASS out/tests.txt || true) >> out/summary.txt; grep FAIL out/tests.txt >> out/summary.txt || true
+          tail -n 3 out/*.log | head -c 4000 >> out/summary.txt
+          python - <<'EOF'
+          import glob,os
+          from PIL import Image
+          for p in glob.glob("out/**/*.png",recursive=True):
+              im=Image.open(p).convert("RGB");w,h=im.size
+              if h>2600: im=im.crop((0,0,w,2600))
+              im.save(p[:-4]+".jpg",quality=55,optimize=True);os.remove(p)
+          EOF
+      - name: नतीजा (सिर्फ़ इस शाखा का — design-jaanch नहीं छूता)
+        run: |
+          cat out/summary.txt; echo ---; cat out/tests.txt
+          ! grep -q FAIL out/tests.txt
+          ! grep -E "^(layout|a11y|e2e) exit [1-9]" out/summary.txt

@@ -889,7 +889,9 @@ SF.auditData=async function(d,X){
     kharch:(S.kharch||[]).map(k=>[k.what||k.note||k.name||"",num(k.amt),k.mode==="upi"?"upi":"cash",k.byName||""]),
     stock,neg,flags:{noCost:L("cost").length,noMrp:L("mrp").length,noRack:L("rack").length,overMrp:L("overmrp").map(i=>[i.name,num(i.sale),num(i.mrp)]),loss:L("loss").map(i=>[i.name,num(i.sale)])},
     /* 📊 13-12 महा-जाँच चरण 4: तैयारी (जगह · MRP · फोटो) — हिसाब-रिपो में दिन-ब-दिन घटती "बाकी" दिखे; नई पढ़ाई नहीं */
-    prep:(()=>{try{const p=window.SPC&&SPC.prog?SPC.prog():null;return p?{rk:p.rk,mrp:p.mrp,ph:p.ph,low:p.racks.slice(0,6).map(g=>[g.k,g.ok,g.n])}:null}catch(e){return null}})()};
+    prep:(()=>{try{const p=window.SPC&&SPC.prog?SPC.prog():null;return p?{rk:p.rk,mrp:p.mrp,ph:p.ph,low:p.racks.slice(0,6).map(g=>[g.k,g.ok,g.n])}:null}catch(e){return null}})(),
+    /* 🔥 13-12 महा-जाँच चरण 7: Firebase पढ़ाई (सब फ़ोन मिलाकर, presence.rd से — कोई नई पढ़ाई नहीं) */
+    fb:(()=>{try{if(!window.SRD||!SRD.total)return null;const T=SRD.total();return {d:SRD.qday(),r:T.r,w:T.w,n:T.n,ring:SRD.ringEst?SRD.ringEst(Math.max(1,T.n)):0,top:SRD.parts(T.P).slice(0,8),ph:T.P.map(p=>[p.name,p.r,p.w])}}catch(e){return null}})()};
 };
 const dOf=ts=>today(new Date(ts));
 SF.auditCopy=async function(){
