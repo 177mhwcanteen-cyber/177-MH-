@@ -10,7 +10,9 @@
       तब तक सब पहले जैसा (पूरा पढ़ना) — कुछ भी टूटता नहीं। बंद: settings/main.sdl.off = true।
    ⛔ बिलिंग पर कोई रोक नहीं; स्टॉक/भाव का हर बदलाव uts के साथ ही जाता है। जाँच: tests/delta.py */
 (()=>{if(window.SDL)return;
-const SDL=window.SDL={COLS:["items","pstock","customers","ledger","parties"],FREE:{pstock:1,customers:1},
+/* 📸 13-12 महा-जाँच चरण 7: photos भी — पहले हर फ़ोन हर बार खुलने पर सारी फोटो (हर doc = 1 पढ़ाई) पढ़ता था (SE.watchPhotos का सीधा onSnapshot)।
+   photos के नियम खुले (हर सक्रिय साथी लिख सकता है) → FREE: हर लिखाई में uts। बंद हो तो पहले जैसा पूरा। */
+const SDL=window.SDL={COLS:["items","pstock","customers","ledger","parties","photos"],FREE:{pstock:1,customers:1,photos:1},
   MARGIN:15*60e3,FULLDAYS:3,CAP:6000,off:0,raw:{},mode:{},st:"",reads:{}};
 const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const hasS=()=>typeof S!=="undefined";
@@ -85,7 +87,7 @@ SDL.tryOn=async function(){if(!hasS()||!S.isOwner||S.demo||!S.db||SDL._busy)retu
     if(old.length){SDL.st="⏳ इन फोन में ऐप अपडेट बाकी: "+old.join(", ");return}
     const d=today();let used=0;try{const o=JSON.parse(LS.g("sdl_bf")||"{}");if(o.d===d)used=+o.n||0}catch(e){}
     let left=0;for(const col of SDL.COLS){const docs=SDL.raw[col];if(!docs){SDL.st="⏳ सूची आ रही है";return}
-      const need=docs.filter(x=>!(+((x.data()||{}).uts)));left+=need.length;
+      const need=docs.filter(x=>{const v=x.data()||{};return !(+v.uts)&&(col!=="photos"||(typeof v.d==="string"&&v.d.length<60000))});/* photos: नियम d माँगता है — बिना d वाला छोड़ो, वरना पूरा batch रुके */left+=need.length;
       for(let i=0;i<need.length&&used<SDL.CAP;i+=400){const b=S.db.batch(),part=need.slice(i,i+400).slice(0,SDL.CAP-used);
         part.forEach(x=>b.set(S.db.doc(col+"/"+x.id),{uts:SDL.now()},{merge:true}));await b.commit();used+=part.length;left-=part.length;LS.s("sdl_bf",JSON.stringify({d,n:used}))}}
     if(left>0){SDL.st="⏳ पुराने सामान में निशान भर रहे — बाकी "+left+" (कल पूरे)";return}

@@ -39,6 +39,10 @@ async def main():
         await pg.evaluate(f"(async()=>{{await S.db.doc('items/{iid}').update({{sale:77}});const b=S.db.batch();b.set(S.db.doc('pstock/{iid}'),{{qty:SE.inc(5)}},{{merge:true}});await b.commit();await S.db.runTransaction(async t=>{{t.set(S.db.doc('customers/9999999999'),{{name:'राम'}},{{merge:true}})}});await S.db.collection('ledger').add({{party:'x',amt:10,ts:Date.now()}});await S.db.doc('days/2026-01-01/meta/x').set({{a:1}})}})()")
         u=await pg.evaluate(f"[__MOCK__.items['{iid}'].uts,__MOCK__.pstock['{iid}'].uts,__MOCK__.customers['9999999999'].uts,Object.values(__MOCK__.ledger).every(l=>l.uts>0),('uts' in (__MOCK__['days/2026-01-01/meta']||{{}}).x)]")
         print("uts:",u);assert all(isinstance(x,(int,float)) and x>0 for x in u[:3]) and u[3] is True and u[4] is False, u
+        # 📸 13-12 महा-जाँच चरण 7: photos भी कोटा-बचाव में — हर फोटो-लिखाई में uts
+        await pg.evaluate("S.db.doc('photos/p1').set({d:'data:image/jpeg;base64,AAAA',ts:1})");await pg.wait_for_timeout(200)
+        pu=await pg.evaluate("[(__MOCK__.photos&&__MOCK__.photos.p1||{}).uts,SDL.COLS.includes('photos'),!!SE.photos.p1]");print("photos:",pu)
+        assert isinstance(pu[0],(int,float)) and pu[0]>0 and pu[1] and pu[2], pu
         # 2️⃣ पुराना ऐप वाला फोन → चालू नहीं
         await pg.evaluate("S.presence=[{name:'पुराना फोन',ts:Date.now(),owner:false}];SDL.raw.items&&0")
         await pg.evaluate("SDL.tryOn()");st=await pg.evaluate("SDL.st");print("जाँच 1:",st);assert "अपडेट बाकी" in st and "पुराना फोन" in st
@@ -46,7 +50,7 @@ async def main():
         # 3️⃣ सब नए → पुराने doc में uts भरे, settings.sdl.on
         await pg.evaluate("S.presence=[{name:'दिनेश जी',ts:Date.now(),owner:false,dv:1}]")
         await pg.evaluate("SDL.tryOn()");await pg.wait_for_timeout(500);st=await pg.evaluate("SDL.st");print("जाँच 2:",st)
-        ok=await pg.evaluate("({on:!!(__MOCK__.settings.main.sdl&&__MOCK__.settings.main.sdl.on),miss:['items','pstock','customers','ledger','parties'].map(c=>Object.values(__MOCK__[c]||{}).filter(d=>!(d.uts>0)).length),ls:localStorage.getItem('sdl_on')})")
+        ok=await pg.evaluate("({on:!!(__MOCK__.settings.main.sdl&&__MOCK__.settings.main.sdl.on),miss:['items','pstock','customers','ledger','parties','photos'].map(c=>Object.values(__MOCK__[c]||{}).filter(d=>!(d.uts>0)).length),ls:localStorage.getItem('sdl_on')})")
         print(ok);assert ok["on"] and sum(ok["miss"])==0 and ok["ls"]=="1", ok
         # ⏪ समय बीता: सारे uts 2 घंटे पीछे (ताकि "बदला ही" में 0 आए)
         await pg.evaluate("for(const c of SDL.COLS)Object.values(__MOCK__[c]||{}).forEach((d,i)=>{d.uts=Date.now()-2*3600e3-i*20*60e3})")
@@ -60,6 +64,8 @@ async def main():
         assert r["mode"]["items"]=="बदला ही" and r["n"]>=n_items-1, r
         assert all(x[2]<=1 for x in r["reads"] if x[1].startswith("uts")), r["reads"]  # सबसे नया 1 (15 मिनट की छूट) ही
         assert not any(x[1]=="" for x in r["reads"]), ("पूरा पढ़ा!",r["reads"])
+        ph=await pg.evaluate("({m:SDL.mode.photos,full:__MOCK_READS.filter(x=>x[0]==='photos'&&x[1]==='').length,has:!!SE.photos.p1})");print("photos दोबारा:",ph)
+        assert ph["m"]=="बदला ही" and ph["full"]==0 and ph["has"], ph
         # 5️⃣ बदलाव पहुँचे (भाव) + बिल (pstock) + मिटाया उधार हटे
         await pg.evaluate(f"S.db.doc('items/{iid}').update({{sale:91}})");await pg.wait_for_timeout(400)
         assert await pg.evaluate(f"item('{iid}').sale")==91
