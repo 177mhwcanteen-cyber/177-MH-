@@ -573,7 +573,9 @@ SE.PACE={safe:[128,25],slow:[96,40],mid:[192,20],fast:[256,15]};/* 12-12: mid �
 /* 🔌 13-12 (Sentry CANTEEN-1: बिल छपाई 9-14 से., उसमें 5.9 से. सिर्फ़ Bluetooth जुड़ना): जुड़ाव कितनी देर खुला रहे —
    se_prnKeep (ms) फोन में, पहले से 60 से.; "0" = पुराना तरीका (हर बार जोड़ो-बंद करो, जैसे एक प्रिंटर कई फोन से)।
    SE.prnWarm() = बिल में सामान आते ही पहले से जोड़ दो (20 से. में एक बार, छपाई चलते नहीं) — पुराने APK में warm नहीं, चुपचाप छोड़ो। */
-SE.prnKeep=function(){const v=ls.get("se_prnKeep");if(v==null||v==="")return 60000;const n=+v;return n>0?Math.min(180000,Math.max(5000,n)):0};
+/* 🤝 13-12 (विक्रम जी: "सारी बिलिंग दिनेश जी के फ़ोन से, कभी-कभी मैं अपने फ़ोन से उसी प्रिंटर पर"): मालिक का फ़ोन जुड़ाव नहीं पकड़ता
+   (छापो और छोड़ो) — वरना दिनेश जी के बिल 1 मिनट रुकते। साथी का फ़ोन 60 से.। se_prnKeep भरा हो तो वही। */
+SE.prnKeep=function(){const v=ls.get("se_prnKeep");if(v==null||v==="")return(typeof S!=="undefined"&&S&&S.isOwner)?0:60000;const n=+v;return n>0?Math.min(180000,Math.max(5000,n)):0};
 SE._warmAt=0;
 SE.prnWarm=function(){try{if(!SE.isNative||!SE.printer||!SE.printer.addr||SE.printer.type==="tspl"||SE.printBusy)return false;
   const k=SE.prnKeep();if(!k)return false;const now=Date.now();if(now-SE._warmAt<20000)return false;SE._warmAt=now;
@@ -590,6 +592,27 @@ SE.padJob=function(data){try{const bin=atob(data),n=bin.length,L=SE.PAD.lead,T=S
 /* 09-12: एक समय में एक ही छपाई (दो काम साथ = एक ही प्रिंटर से दो जुड़ाव → Broken pipe → लेबल खिसका) */
 SE.btRetryable=e=>/read failed|socket might closed/i.test(String(e&&(e.message||e.code)||e))&&!/broken pipe/i.test(String(e&&(e.message||e.code)||e));
 SE._pq=Promise.resolve();SE.printBusy=0;
+/* 🤝 13-12 (विक्रम जी: "प्रिंटर दूसरे फ़ोन से जुड़ा हो तो मेरा बिल रुके नहीं, कतार में रहकर अपने-आप छप जाए, कोई बिल न अटके, न दो बार छपे"):
+   नया APK जुड़ न पाने पर गलती "NOCONN" देता है — तब प्रिंटर तक एक भी बाइट नहीं गई, इसलिए दोबारा भेजना सुरक्षित (पर्ची दो बार नहीं)।
+   बिल कतार में रहता है: छोटा संदेश, हर 1.5-3 से. दोबारा जुड़ना, 90 से. तक। मालिक का फ़ोन settings/main.prnWant लिखता है →
+   जिस साथी-फ़ोन का जुड़ाव खुला है वह छोड़ देता है (SE.prnRelease)। बिलिंग पर कोई असर नहीं — छपाई पहले से अलग चलती है। */
+SE.prnNoConn=e=>!!e&&e.code==="NOCONN";
+SE.PRN_WAIT=90000;SE.PRN_GAP=[1500,1500,3000];SE._askAt=0;
+SE.prnMsg=function(m){try{if(typeof toast==="function")toast(m)}catch(e){}};
+SE.prnAsk=function(addr){try{if(typeof S==="undefined"||!S||!S.isOwner||S.demo||!S.db)return false;const now=Date.now();if(now-SE._askAt<10000)return false;SE._askAt=now;
+  Promise.resolve(S.db.doc("settings/main").set({prnWant:{a:addr,ts:now,by:S.uid||""}},{merge:true})).catch(()=>{});return true}catch(e){return false}};
+SE._relSeen=null;
+SE.prnRelease=function(w){try{if(!w||!w.a||!w.ts||w.ts===SE._relSeen)return false;SE._relSeen=w.ts;
+  if(!SE.isNative||!SE.printer||w.a!==SE.printer.addr)return false;if(typeof S!=="undefined"&&S&&w.by&&w.by===S.uid)return false;
+  SE._warmAt=Date.now()+15000;/* कुछ देर पहले से न जोड़ो — मालिक का बिल पहले */
+  try{if(window.SEW)SEW.crumb("prn","दूसरे फ़ोन को प्रिंटर दिया")}catch(e){}
+  if(N.BtPrinter&&typeof N.BtPrinter.release==="function")Promise.resolve(N.BtPrinter.release({address:w.a})).catch(()=>{});return true}catch(e){return false}};
+SE._prnWait=async function(addr,tryP,e0){const t0=Date.now();let n=0,last=e0;
+  SE.prnMsg("प्रिंटर दूसरे फ़ोन से जुड़ा है, छप रहा है…");SE.prnAsk(addr);
+  while(Date.now()-t0<SE.PRN_WAIT){await new Promise(z=>setTimeout(z,SE.PRN_GAP[Math.min(n,SE.PRN_GAP.length-1)]));n++;SE.prnAsk(addr);
+    try{const res=await tryP();if(res&&typeof res==="object"){res.wait=Date.now()-t0;res.tries=n}SE.prnMsg("✓ बिल छप गया");return res}
+    catch(x){last=x;if(!SE.prnNoConn(x))throw x}}
+  throw last};
 SE.rawPrint=function(addr,data,r){SE.printBusy++;const run=()=>SE._rawPrint(addr,data,r);const p=SE._pq.then(run,run);SE._pq=p.catch(()=>{});p.then(()=>SE.printBusy--,()=>SE.printBusy--);return p};
 SE._rawPrint=async function(addr,data,r){const t0=Date.now();const rep=(m,x)=>{try{if(window.SEW)SEW.report(m,{r:r||"",ms:Date.now()-t0,kb:Math.round(((data&&data.length)||0)*3/4/1024),...(x||{})})}catch(e){}};
   try{let res;if(SE.isNative){const [chunk,delay]=SE.prnPace();if(r==="bill"&&!(SE.printer&&SE.printer.type==="tspl"))data=SE.padJob(data);
@@ -598,13 +621,15 @@ SE._rawPrint=async function(addr,data,r){const t0=Date.now();const rep=(m,x)=>{t
       /* 13-12: बिल-प्रिंटर का जुड़ाव 60 से. खुला (keep) — अगला बिल बिना 6 से. जुड़े; lead = आगे की खाली बाइट (टूटा पुराना जुड़ाव
          इन्हीं के अंदर पकड़ा जाए तो APK नया जुड़ाव बनाकर पूरा काम एक बार भेजता है — पर्ची दो बार नहीं)। पुराना APK दोनों अनदेखा करता है। */
       const isBill=r==="bill"&&!(SE.printer&&SE.printer.type==="tspl"),keep=isBill?SE.prnKeep():0,lead=isBill?SE.PAD.lead:0;
-      try{res=await N.BtPrinter.print({address:addr,data,chunk,delay,keep,lead})}
-      catch(e1){if(!SE.btRetryable(e1))throw e1;await new Promise(z=>setTimeout(z,800));res=await N.BtPrinter.print({address:addr,data,chunk,delay,keep,lead})}
+      const tryP=()=>N.BtPrinter.print({address:addr,data,chunk,delay,keep,lead});
+      try{res=await tryP()}
+      catch(e1){if(isBill&&SE.prnNoConn(e1))res=await SE._prnWait(addr,tryP,e1);
+        else{if(!SE.btRetryable(e1))throw e1;await new Promise(z=>setTimeout(z,800));res=await tryP()}}
       if(isBill&&keep)SE._warmAt=Date.now()}
     else res=await SDK.send(r||"label",data);
     /* 09-12: छपाई 8 से.+ = Sentry में "छपाई धीमी" (विक्रम जी: प्रिंट मुश्किल से) · 11-12: साथ में QR-तरीका और रफ़्तार, ताकि कारण दिखे */
     /* 12-12: नया APK बताता है जुड़ने (conn) और भेजने (send) में कितना समय गया — कारण साफ़ दिखे; फोन में आख़िरी छपाई का हाल se_prnLast */
-    const tm=res&&typeof res==="object"&&res.conn!=null?{conn:res.conn,send:res.send,insec:res.insec?1:0,...(res.reuse!=null?{reuse:res.reuse?1:0,again:res.again?1:0}:{})}:{};
+    const tm=res&&typeof res==="object"&&res.conn!=null?{conn:res.conn,send:res.send,insec:res.insec?1:0,...(res.reuse!=null?{reuse:res.reuse?1:0,again:res.again?1:0}:{}),...(res.wait?{wait:res.wait,tries:res.tries}:{})}:{};
     try{ls.set("se_prnLast",JSON.stringify({ms:Date.now()-t0,kb:Math.round(((data&&data.length)||0)*3/4/1024),r:r||"",ts:Date.now(),...tm}))}catch(e){}
     if(Date.now()-t0>8000)rep("छपाई धीमी "+Math.round((Date.now()-t0)/1000)+" से. ("+(r||"")+")",{qm:ls.get("se_qrmode")||"img",pace:ls.get("se_prnPace")||"safe",...tm});return res}
   catch(e){rep("छपाई नहीं हुई ("+(r||"")+"): "+String(e&&(e.message||e.code)||e).slice(0,120));throw e}};

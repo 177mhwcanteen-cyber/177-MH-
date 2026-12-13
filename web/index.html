@@ -3003,7 +3003,7 @@ async function boot(){
      अब पहली बार तुरंत, बाद के बदलाव 60ms में जोड़कर एक बार */
   const _itApply=s=>{S.items=sortItems(s.docs.map(d=>({id:d.id,...d.data()})));bootMark(s);if(window.SR)SR.addVirtual();if(window.SSX)SSX.merge();if(S.isOwner&&window.SF&&S.items.some(i=>!i.plu&&!i.virtual))SF.ensurePLU();S.cart.forEach(l=>{const it=item(l.id);if(it&&!l.changed&&!l.free){l.board=priceOf(it);l.rate=l.board;l.cost=+it.cost||0;l.amt=r2(l.qty*l.rate)}});paneSoon();renderCart()};
   SDL.listen("items",s=>{if(!S._itFirst){S._itFirst=1;_itApply(s);return}S._itSnap=s;if(S._itT)return;S._itT=setTimeout(()=>{S._itT=0;_itApply(S._itSnap)},60)},()=>toast("सामान की लिस्ट लोड नहीं हुई"));
-  db.doc("settings/main").onSnapshot(s=>{S.settings=s.exists?s.data():{};if(window.SDL)SDL.sync();checkLock();if(s.exists&&S.isOwner&&window.SF&&SF.lblPush)SF.lblPush();if(S.tab!=="set")paneSoon()});
+  db.doc("settings/main").onSnapshot(s=>{S.settings=s.exists?s.data():{};if(window.SDL)SDL.sync();try{if(window.SE&&SE.prnRelease)SE.prnRelease(S.settings.prnWant)}catch(e){}checkLock();if(s.exists&&S.isOwner&&window.SF&&SF.lblPush)SF.lblPush();if(S.tab!=="set")paneSoon()});
   if(S.isOwner)db.collection("presence").onSnapshot(s=>{S.presence=s.docs.map(d=>d.data());if(S.tab==="bills"&&!paneTyping($("#p-bills")))renderBills()},()=>{});
   setTimeout(()=>{flushOutbox();beat();netbar()},1500);
   if(S.isOwner)setTimeout(()=>guardQ(guardInit),2500);

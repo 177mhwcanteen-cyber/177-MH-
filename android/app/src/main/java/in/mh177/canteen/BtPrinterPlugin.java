@@ -222,6 +222,25 @@ public class BtPrinterPlugin extends Plugin {
         }).start();
     }
 
+    /** 🤝 13-12 (विक्रम जी: बिल-प्रिंटर ज़्यादातर दिनेश जी के फ़ोन से, कभी-कभी मेरे फ़ोन से): दूसरा फ़ोन (मालिक) छापना चाहे और यह फ़ोन
+        जुड़ाव पकड़े बैठा हो → खुला जुड़ाव छोड़ दो (छपाई चल रही हो तो नहीं — वह पूरी होगी)। कभी गलती नहीं फेंकता। */
+    @PluginMethod
+    public void release(final PluginCall call) {
+        final String address = call.getString("address");
+        new Thread(() -> {
+            JSObject r = new JSObject();
+            boolean had = false;
+            if (address != null) {
+                synchronized (CONN_LOCK) {
+                    if (!PRINTING.contains(address)) { had = LIVE.containsKey(address); dropLive(address); }
+                    else r.put("busy", true);
+                }
+            }
+            r.put("ok", true); r.put("had", had);
+            call.resolve(r);
+        }).start();
+    }
+
     @SuppressLint("MissingPermission")
     private void doPrint(final PluginCall call) {
         final String address = call.getString("address");
@@ -232,6 +251,9 @@ public class BtPrinterPlugin extends Plugin {
         new Thread(() -> {
             BluetoothSocket s = null;
             boolean held = false;
+            // 13-12: true = अभी जुड़ ही रहे हैं, प्रिंटर तक एक भी असली बाइट नहीं गई → गलती "NOCONN" (JS बिल को कतार में रखकर दोबारा जुड़ता है,
+            // पर्ची दो बार नहीं छप सकती)। लिखना शुरू होने के बाद की गलती पर दोबारा नहीं।
+            boolean connecting = true;
             PRINTING.add(address);
             try {
                 byte[] bytes = Base64.decode(data, Base64.DEFAULT);
@@ -252,6 +274,7 @@ public class BtPrinterPlugin extends Plugin {
                     }
                     LIVE.remove(address); LIVE_TILL.remove(address);
                 }
+                connecting = false;
                 long t1 = System.currentTimeMillis();
                 boolean again = false;
                 synchronized (PRINT_LOCK) {
@@ -261,9 +284,11 @@ public class BtPrinterPlugin extends Plugin {
                         // पुराना जुड़ाव टूटा था — कागज़ पर कुछ नहीं छपा (गलती खाली बाइट के अंदर) → नया जुड़ाव, पूरा काम एक बार
                         try { s.close(); } catch (Exception ignore) {}
                         again = true;
+                        connecting = true;
                         boolean[] ins = new boolean[1];
                         s = openSocket(device(address), address, ins);
                         insec = ins[0];
+                        connecting = false;
                         t1 = System.currentTimeMillis();
                         writeAll(s.getOutputStream(), bytes, chunk, delay, -1);
                     }
@@ -280,7 +305,8 @@ public class BtPrinterPlugin extends Plugin {
                 r.put("again", again);
                 call.resolve(r);
             } catch (Exception e) {
-                call.reject("प्रिंटर से जुड़ नहीं पाए — प्रिंटर चालू है? " + e.getMessage());
+                if (connecting) call.reject("प्रिंटर से जुड़ नहीं पाए — प्रिंटर चालू है? " + e.getMessage(), "NOCONN");
+                else call.reject("प्रिंटर से जुड़ नहीं पाए — प्रिंटर चालू है? " + e.getMessage());
             } finally {
                 PRINTING.remove(address);
                 if (!held) { try { if (s != null) s.close(); } catch (Exception ignore) {} }
