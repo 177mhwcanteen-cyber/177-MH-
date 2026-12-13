@@ -479,6 +479,10 @@ SG.storyHTML=function(D){let E;try{E=SG.storyData(D)}catch(e){return ""}if(!E.le
   return `<div class="gs" aria-label="गल्ले की कहानी"><h4 class="glv-oh">📖 आज गल्ले की कहानी <small>ऊपर सुबह · नीचे अभी</small></h4>
     ${old.length?`<details class="gs-old"><summary>⬆ सुबह से देखें (${old.length} और)</summary><ol class="gs-l">${old.map(row).join("")}</ol></details>`:""}
     <ol class="gs-l">${nw.map(row).join("")}</ol></div>`};
+/* 📱 13-12 महा-जाँच चरण 3 (विक्रम जी: "गल्ला एक कार्ड में — UPI मिलान भी"): लाइव कार्ड में UPI — ऐप के बिल बनाम साथी का लिखा (कोई नई पढ़ाई नहीं) */
+SG.upiLiveHTML=function(){try{const st=SG.state(),u=SG.upiApp(),lw=[...st.L].reverse().find(g=>g.upi!=null);if(!u.tot&&!lw)return "";
+  const df=lw?R(n(lw.upi)-SG.upiApp(lw.ts).tot):null,cls=df==null?"":Math.abs(df)<=5?"g":df<0?"r":"b";
+  return `<div class="glv-sn glv-upi ${cls}">📱 UPI — ऐप में <b>${ru(u.tot)}</b>${lw?` · ${esc2(lw.byName||"साथी")} ने ${tm(lw.ts)} पर लिखा <b>${ru(n(lw.upi))}</b> → ${Math.abs(df)<=5?"✓ मिला":(df<0?"⚠ "+ru(-df)+" कम":ru(df)+" ज़्यादा")}`:" · साथी ने अभी UPI नहीं लिखा"}</div>`}catch(e){return ""}};
 SG.liveHTML=function(){if(!S.isOwner)return "";let D;try{D=SG.liveData()}catch(e){return ""}
   if(!D.open&&!D.counts.length&&!D.outs.length&&!(D.now.cash>0))return "";
   const L=D.last,df=L?L.diff:null;
@@ -490,7 +494,7 @@ SG.liveHTML=function(){if(!S.isOwner)return "";let D;try{D=SG.liveData()}catch(e
     <div class="glv-k"><div class="g1"><span>अभी होना चाहिए</span><b>${ru(D.now.exp)}</b></div>
       <div class="${df==null?"":Math.abs(df)<=5?"g":df<0?"r":"b"}"><span>आख़िरी गिनती${L?" · "+tm(L.ts):""}</span><b>${L?ru(L.amt):"—"}</b>${L&&Math.abs(df)>5?`<small>${df<0?"−":"+"}${ru(Math.abs(df))}</small>`:""}</div>
       <div><span>नकद बिक्री</span><b>${ru(D.now.cash)}</b></div><div class="${D.outTot?"o":""}"><span>दिया / निकाला</span><b>${ru(D.outTot)}</b>${D.outs.length?`<small>${D.outs.length} बार</small>`:""}</div></div>
-    ${alarm}${sn}${SG.storyHTML(D)}
+    ${alarm}${sn}${SG.upiLiveHTML()}${SG.storyHTML(D)}
     <h4 class="glv-oh">📤 आज किसने पैसा लिया ${D.outs.length?`<small>${D.outs.length} बार · ${ru(D.outTot)}</small>`:""}</h4>
     ${rows?`<div class="glv-ol">${rows}</div>`:`<p class="note" style="margin:2px 0">आज गल्ले से अभी तक कोई पैसा नहीं दिया गया</p>`}
     <details class="glv-gd"><summary>📈 ग्राफ़ में देखें</summary><div class="glv-ch" role="img" aria-label="गल्ला — होना चाहिए, गिनती और पैसा ले जाने का समय"></div>
@@ -528,7 +532,7 @@ const css=document.createElement("style");css.textContent=`
 .glv-k span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glv-k b{font-size:19px;font-weight:800}.glv-k small{margin-left:5px;font-weight:700;font-size:12px}
 .glv-k .g1{background:#1e3a8a;color:#fff;border-color:#1e3a8a}.glv-k .g1 span{color:#dbeafe}.glv-k .g b,.glv-k .g small{color:#15803d}.glv-k .r b,.glv-k .r small{color:#dc2626}.glv-k .b small{color:#2563eb}.glv-k .o b{color:#c2410c}
 .glv-al{margin:8px 0 0;padding:8px 10px;border-radius:12px;font-size:13.5px;line-height:1.4}.glv-al.r{background:#fee2e2;color:#7f1d1d}.glv-al.b{background:#dbeafe;color:#1e3a8a}.glv-al.g{background:#dcfce7;color:#14532d}.glv-al.o{background:#ffedd5;color:#7c2d12}
-.glv-sn{margin:6px 0 0;font-size:13px;color:var(--ink)}.glv-ch{height:230px;margin:6px -4px 0}
+.glv-sn{margin:6px 0 0;font-size:13px;color:var(--ink)}.glv-upi.r{color:var(--red,#dc2626)}.glv-ch{height:230px;margin:6px -4px 0}
 .glv-lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted)}.glv-lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:-1px}
 .glv-lg i.ln{width:14px;height:3px;border-radius:2px;background:#1e3a8a;vertical-align:2px}.glv-lg i.tri{width:0;height:0;border-radius:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid #dc2626}
 .glv-oh{margin:10px 0 4px;font-size:14.5px}.glv-oh small{color:var(--muted);font-weight:600;margin-left:4px}
