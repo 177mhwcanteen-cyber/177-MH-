@@ -90,8 +90,8 @@ async def main():
         S_ok = await pg.evaluate("(async()=>{const t=await SF.auditPack();return t.length>200&&!t.includes('3b नहीं बना')&&t.includes('## 4. माल खरीद')})()"); assert S_ok, "ऑडिट पैक (3b गिने माल का हिसाब) टूटा"
         # 🔎 13-12 महा-जाँच: गल्ला की "पैसा दिया"/वापसी लाइनें, मुनाफ़ा "अनजान", मशीन-डेटा JSON
         J = await pg.evaluate("""(async()=>{const t=await SF.auditPack();const m=t.match(/<!--JSON\\n([\\s\\S]*?)\\nJSON-->/);if(!m)return ['नहीं',t.slice(-300)];
-          const o=JSON.parse(m[1]);return [o.v,typeof o.sale.tot,!!o.hrs,!!o.items,!!o.flags,t.includes('## 2. गल्ला मिलान'),typeof SF.boardSale]})()""")
-        assert J == [1, "number", True, True, True, True, "function"], J
+          const o=JSON.parse(m[1]);return [o.v,typeof o.sale.tot,!!o.hrs,!!o.items,!!o.flags,t.includes('## 2. गल्ला मिलान'),typeof SF.boardSale,!!(o.prep&&o.prep.rk.length===2&&o.prep.mrp[1]>=o.prep.mrp[0])]})()""")
+        assert J == [1, "number", True, True, True, True, "function", True], J
         print("✓ ऑडिट पैक मशीन-डेटा")
         print("✓ Claude-डिब्बा")
 
