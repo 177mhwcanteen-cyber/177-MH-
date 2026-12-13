@@ -2474,7 +2474,7 @@ function cashCalc(d){
   const rvCash=window.SV?SV.cashAt(d,0,Infinity):0;/* ↩️ वापसी: नकद लौटाया (−) / मिला (+) */
   const expected=r2(float+cashSale+jamaCash-khCash-out+rvCash);
   const counted=G&&G.counted!=null?G.counted:cl.counted!=null&&cl.counted!==""?+cl.counted:null;
-  return {cashSale,jamaCash,khCash,khAll,float,out,expected,counted,diff:counted==null?null:r2(counted-expected)};
+  return {cashSale,jamaCash,khCash,khAll,float,out,rv:r2(rvCash),expected,counted,diff:counted==null?null:r2(counted-expected)};/* 13-12 महा-जाँच: rv भी — पैक में दिखे */
 }
 function diffPill(diff){if(diff==null)return '<span class="pill blue">अभी गिना नहीं</span>';if(Math.abs(diff)<=5)return '<span class="pill green">✓ पूरा मिला</span>';return diff<0?`<span class="pill red">${rs(-diff)} कम है</span>`:`<span class="pill blue">${rs(diff)} ज़्यादा है</span>`}
 /* 📊 मालिक की लाइव रिपोर्ट: श्रेणी-वार बिक्री, टॉप सामान, चेतावनियाँ — और AI के लिए एक लाइन वाला हिसाब */

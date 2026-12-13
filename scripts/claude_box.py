@@ -28,7 +28,7 @@ def rest(doc):
     try:
         return json.load(urllib.request.urlopen(rq, timeout=30))
     except Exception as e:
-        print("नहीं मिला", doc, e); return None
+        print("नहीं मिला", doc, e); rest.err = f"{doc}: {e}"[:160]; return None
 
 
 def val(v):
@@ -39,9 +39,27 @@ def val(v):
     return None
 
 
+def raasta(d, err, newest=None):
+    """13-12 महा-जाँच (f): रास्ते की हालत claude/in/_raasta.json में — सिर्फ़ हालत बदले तब लिखो (हर 15 मिनट commit नहीं)।
+    Firebase सीमा (429) या कोई गलती = Actions पर ⚠ ; हिसाब-रिपो इसे पढ़कर reports/raasta.md में लाल दिखाता है।"""
+    p = f"{d}/claude/in/_raasta.json"; os.makedirs(os.path.dirname(p), exist_ok=True)
+    old = json.load(open(p)) if os.path.exists(p) else {}
+    now = int(time.time() * 1000)
+    if err:
+        print(f"::warning title=ऐप से हिसाब नहीं आया::{err}")
+        if "429" in err: print("::warning::Firebase की आज की मुफ़्त सीमा भर गई — पैक नहीं पढ़ पाए (सीमा दोपहर 1:30 बजे IST खुलती है)")
+        if old.get("err") and old.get("errKind") == ("429" if "429" in err else "x"): return
+        o = {"ok": False, "err": err, "errKind": "429" if "429" in err else "x", "since": now, "lastOk": old.get("lastOk"), "newest": old.get("newest")}
+    else:
+        if old.get("ok") and old.get("newest") == newest: return
+        o = {"ok": True, "lastOk": now, "newest": newest}
+    json.dump(o, open(p, "w"), ensure_ascii=False)
+
+
 def fetch(d):
+    rest.err = ""
     ix = rest("cx_idx")
-    if not ix: return
+    if not ix: raasta(d, rest.err or "cx_idx खाली"); return
     dates = val({"mapValue": {"fields": ix.get("fields", {})}}).get("d", {}) or {}
     os.makedirs(f"{d}/claude/in", exist_ok=True)
     for day, ts in sorted(dates.items())[-15:]:
@@ -51,6 +69,7 @@ def fetch(d):
         if not doc: continue
         o = {k: val(v) for k, v in doc.get("fields", {}).items()}
         json.dump(o, open(p, "w"), ensure_ascii=False); print("नया:", day)
+    raasta(d, rest.err, max(dates.values()) if dates else None)
 
 
 def keys(pem):
