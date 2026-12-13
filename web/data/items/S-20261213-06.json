@@ -1,0 +1,23 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261213-06",
+ "date": "2026-12-13",
+ "by": "विक्रम जी",
+ "note": "13-12 विक्रम जी: हाजमोला Mr आम ₹10 एक पीस (जार 8901207046933 का पूरा भाव/गिनती बाकी)",
+ "items": [
+  {
+   "id": "g-hajmola-mr-aam-pc",
+   "name": "DABUR HAJMOLA MR AAM 1 PC",
+   "short": "HAJMOLA MR AAM 1 PC",
+   "cat": "kirana",
+   "sub": "candy",
+   "unit": "pc",
+   "mrp": 10,
+   "sale": 10,
+   "ph": "b7ec8b88",
+   "tag": 1
+  }
+ ]
+}
