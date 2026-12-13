@@ -122,7 +122,7 @@ function hook(){if(!window.SE||!SE._printReceipt||SE._printReceipt._sfp)return f
 /* ---------- 🖨️ प्रिंटर-शीट में: तेज़ पर्ची चालू/बंद + QR का तरीका + QR जाँच ---------- */
 /* 12-12 (विक्रम जी: बिल छपाई धीमी): भेजने की रफ़्तार चुनना (पहले कोई बटन नहीं था, हमेशा 🐢) + पिछली पर्ची में कितना समय (नया APK: जुड़ना/भेजना) */
 SFP.pace=()=>({safe:1,mid:1,fast:1}[ls.get("se_prnPace")]?ls.get("se_prnPace"):"safe");
-SFP.lastTxt=()=>{let x=null;try{x=JSON.parse(ls.get("se_prnLast")||"null")}catch(e){}if(!x||!x.ms)return "पिछली पर्ची का समय: अभी कोई छपाई नहीं";
+SFP.lastTxt=()=>{let x=null;try{x=JSON.parse(ls.get("se_prnLast")||"null")}catch(e){}if(!x||x.ms==null)return "पिछली पर्ची का समय: अभी कोई छपाई नहीं";
   const s=v=>(Math.round(v/100)/10)+" से.";return "पिछली पर्ची: "+s(x.ms)+(x.conn!=null?" ("+(x.reuse?"पहले से जुड़ा":"जुड़ना "+s(x.conn))+" · भेजना "+s(x.send)+")":"")+(x.kb?" · "+x.kb+" KB":"")};
 function prnUI(){const s=document.querySelector(".prn-sh");if(!s||s.querySelector(".sfp-box"))return;const t=s.querySelector("[data-prntest2]");if(!t)return;
   const qm=SFP.qrMode(),pc=SFP.pace(),d=document.createElement("div");d.className="sfp-box";
