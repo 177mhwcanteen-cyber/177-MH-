@@ -30,7 +30,36 @@ SPH.compress=async function(blob){const u=URL.createObjectURL(blob);let im;try{i
     x.drawImage(im,box[0],box[1],box[2],box[3],(side-dw)/2,(side-dh)/2,dw,dh);
     for(let q=.84;q>=.4;q-=.08){const url=c.toDataURL("image/jpeg",q);if(url.length*.75<=MAXB)return url}}
   const c=document.createElement("canvas");c.width=c.height=160;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,160,160);x.drawImage(im,0,0,160,160);return c.toDataURL("image/jpeg",.5)};
-SPH.save=async function(id,blob){const url=await SPH.compress(blob);SE.photos[id]=url;
+/* 🕘 13-12 महा-जाँच चरण 5 (विक्रम जी "पुराना रूप रहे"): photos/<id> बदलने से पहले पुरानी फोटो days/<आज>/meta/phold में (एक दिन = एक doc, नक्शा)।
+   कोई पढ़ाई नहीं — पुरानी फोटो फोन की याद (SE.photos) से; GitHub वाली (p/) तो रिपो में रहती ही है। साथी भी लिख सकते हैं (meta नियम)।
+   d पहले await से पहले पढ़ते हैं, इसलिए बुलाने वाला इंतज़ार न करे तब भी सही पुरानी फोटो बचती है। doc भर जाए (1 MB) तो phold_<ts> अलग doc। */
+SPH._old=[];
+SPH.keepOld=function(id,why){const d=(SE.photos||{})[id];if(!d||!/^data:image\//.test(d)||d.length>60000)return Promise.resolve(false);
+  const ts=Date.now(),k=String(id).replace(/[.~*\/\[\]#$]/g,"_")+"__"+ts.toString(36),e={id,d,ts,by:S.uid||"",byName:typeof biller==="function"?biller():"",why:why||""};
+  if(S.demo||!(SE.db||S.db)){SPH._old.unshift(e);return Promise.resolve(true)}
+  const db=SE.db||S.db,dd="days/"+today()+"/meta/";
+  return db.doc(dd+"phold").set({[k]:e},{merge:true}).then(()=>true,()=>db.doc(dd+"phold_"+ts.toString(36)).set({[k]:e}).then(()=>true,()=>false))};
+/* मालिक: पिछले n दिन की पुरानी फोटो (दबाने पर ही — दिन की 1 पढ़ाई; phold_ वाले अलग doc तभी, जब मुख्य भर गया हो) */
+SPH.olds=async function(n){n=n||7;if(S.demo||!(SE.db||S.db))return SPH._old.slice();const db=SE.db||S.db,out=[];
+  for(let i=0;i<n;i++){const x=new Date();x.setDate(x.getDate()-i);const d=today(x);
+    try{const g=await db.doc("days/"+d+"/meta/phold").get();if(g.exists)Object.values(g.data()||{}).forEach(e=>{if(e&&e.d&&e.id)out.push(e)})}catch(e){}}
+  return out.sort((a,b)=>b.ts-a.ts)};
+/* ↩ पुरानी फोटो वापस — अभी वाली भी पहले बचती है (कुछ नहीं खोता) */
+SPH.restore=async function(e){const it=item(e.id);if(!it||!e.d)return false;SPH.keepOld(e.id,"वापस लगाने से पहले");SE.photos[e.id]=e.d;
+  const p={photo:"fs"+Date.now(),photoBad:0,photoOk:1,photoSrc:"old"};Object.assign(it,p);
+  if(!S.demo&&(SE.db||S.db)){const db=SE.db||S.db;try{await db.doc("photos/"+e.id).set({d:e.d,ts:Date.now(),kb:Math.round(e.d.length*.75/1024)});await db.doc("items/"+e.id).update(p)}catch(x){toast("वापस नहीं लगी — इंटरनेट देखें");return false}}
+  try{const q=qGet();delete q[e.id];LSx.set(QK,JSON.stringify(q))}catch(x){}return true};
+SPH.oldView=async function(){$("#sheet").innerHTML=`<div class="qscrim" data-close></div><div class="qpop" style="top:56px;max-height:84vh;overflow:auto" role="dialog" aria-label="पुरानी फोटो"><div class="sl-ah"><b>🕘 पुरानी फोटो</b><span></span><button class="x" data-close aria-label="बंद करें">✕</button></div><p class="note">⏳ ला रहा हूँ…</p></div>`;
+  const L=(await SPH.olds(7)).filter(e=>item(e.id));const box=document.querySelector(".qpop");if(!box)return;
+  box.innerHTML=`<div class="sl-ah"><b>🕘 पुरानी फोटो (7 दिन) · ${L.length}</b><span></span><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    <p class="note" style="margin:0">बाएँ पुरानी, दाएँ अभी वाली। "↩ वापस" दबाने पर अभी वाली भी यहीं बच जाती है।</p>
+    <div class="list">${L.map((e,k)=>{const it=item(e.id),cur=SPH.has(it)?SE.photoSrc(it):"";return `<div class="li sph-old" style="gap:8px;align-items:center"><img src="${esc(e.d)}" alt="पुरानी" style="width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px;flex:none">
+      ${cur?`<img src="${esc(cur)}" alt="अभी" style="width:44px;height:44px;object-fit:contain;background:#fff;border-radius:8px;flex:none;opacity:.8">`:""}
+      <div class="mid"><b>${esc(SE.capNm(it.short||it.name))}</b><span>${esc(new Date(e.ts).toLocaleString("hi-IN",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))}${e.byName?" · "+esc(e.byName):""}${e.why?" · "+esc(e.why):""}</span></div>
+      <button type="button" class="chip" data-sphold="${k}">↩ वापस</button></div>`}).join("")||'<p class="note">पिछले 7 दिन में कोई फोटो नहीं बदली</p>'}</div>`;
+  $("#sheet").onclick=async ev=>{if(ev.target.closest("[data-close]")){closeSheet();return}const b=ev.target.closest("[data-sphold]");if(!b)return;b.disabled=true;
+    if(await SPH.restore(L[+b.dataset.sphold])){b.textContent="✓ लगी";toast("↩ पुरानी फोटो वापस लगी")}else b.disabled=false}};
+SPH.save=async function(id,blob){const url=await SPH.compress(blob);SPH.keepOld(id,"नई फोटो");SE.photos[id]=url;
   if(!S.demo&&(SE.db||S.db))await (SE.db||S.db).doc("photos/"+id).set({d:url,ts:Date.now(),kb:Math.round(url.length*.75/1024)});return "fs"+Date.now()};
 /* कैमरे/गैलरी से लगने वाली हर फोटो भी इसी रास्ते (पहले 240px, कोई सीमा नहीं थी) */
 SE.savePhoto=function(id,blob){return SPH.save(id,blob)};
@@ -189,9 +218,9 @@ SPH.view=function(f){f=f||"all";const q=qGet(),A=S.items.filter(i=>pub(i)&&SPH.h
   $("#sheet").innerHTML=`<div class="qscrim" data-close></div><div class="qpop" style="top:56px;max-height:84vh;overflow:auto" role="dialog" aria-label="फोटो देखें">
     <div class="sl-ah"><b>👀 ${L.length} फोटो</b><span></span><button class="x" data-close aria-label="बंद करें">✕</button></div>
     <div class="row2" style="margin:0"><button class="big ${f==="all"?"":"ghost"}" data-sphvf="all">सब</button><button class="big ${f==="bad"?"":"ghost"}" data-sphvf="bad">🔁 खराब (${A.filter(SPH.isBad).length})</button></div>
-    <p class="note" style="margin:0">फोटो पर टैप करें: लाल = बदलवानी है (अगले प्रॉम्प्ट में आएगी), फिर टैप = ठीक है।</p>
+    <p class="note" style="margin:0">फोटो पर टैप करें: लाल = बदलवानी है (अगले प्रॉम्प्ट में आएगी), फिर टैप = ठीक है।</p>${S.isOwner||S.demo?'<button type="button" class="big ghost" data-spholdv>🕘 पुरानी फोटो (बदली हुई, 7 दिन) — वापस लगा सकते हैं</button>':""}
     <div class="sphg">${L.map(i=>{const b=SPH.isBad(i),w=(q[i.id]||{}).why||"";return `<button type="button" class="sphc ${b?"bad":""}" data-sphmk="${esc(i.id)}"><img src="${esc(SE.photoSrc(i))}" alt="" loading="lazy"><span>${esc(SE.capNm(i.short||i.name).slice(0,18))}</span>${b?`<i>🔁 ${esc(i.photoBad?"बदलो":w)}</i>`:""}</button>`}).join("")||'<p class="note">कोई फोटो नहीं</p>'}</div></div>`;
-  $("#sheet").onclick=async e=>{if(e.target.closest("[data-close]")){closeSheet();try{renderSettings()}catch(x){}return}const v=e.target.closest("[data-sphvf]");if(v){SPH.view(v.dataset.sphvf);return}
+  $("#sheet").onclick=async e=>{if(e.target.closest("[data-close]")){closeSheet();try{renderSettings()}catch(x){}return}const v=e.target.closest("[data-sphvf]");if(v){SPH.view(v.dataset.sphvf);return}if(e.target.closest("[data-spholdv]")){SPH.oldView();return}
     const m=e.target.closest("[data-sphmk]");if(m){const it=item(m.dataset.sphmk);if(!it)return;await mark(it.id,SPH.isBad(it)?{photoBad:0,photoOk:1}:{photoBad:1,photoOk:0});SPH.view(f)}}};
 /* 📝 STEP 2 का सुधार: {"app":"mh177","mode":"fix","items":[{"barcode"|"id","name","hi","brand","size",...}]} — सिर्फ़ नाम-जानकारी, स्टॉक/भाव नहीं */
 SPH.fix=function(t){let s=String(t||"");const f=s.match(/```(?:json)?\s*([\s\S]*?)```/);if(f)s=f[1];const a=s.indexOf("{"),b=s.lastIndexOf("}");if(a<0||b<a)throw new Error("{ } नहीं मिला");

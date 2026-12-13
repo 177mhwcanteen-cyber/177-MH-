@@ -171,6 +171,19 @@ async def main():
         await pg.click("[data-sftstop]"); await pg.wait_for_selector(".sft-sh [data-sftf]")
         await pg.evaluate("closeSheet()")
         print("📸 फ़ोटो लगाएँ ok", c0)
+        # 🕘 13-12 महा-जाँच चरण 5: पुरानी फोटो बचती है + ↩ वापस, 🪞 एक फोटो कई सामान
+        h = await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const L=S.items.filter(i=>i.active!==false&&!i.virtual&&!i.sx&&!SE.photos[i.id]).slice(0,2);const [a,b]=L;
+          const mk=async col=>{const c=document.createElement('canvas');c.width=c.height=200;const x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,200,200);x.fillStyle='#fff';x.fillRect(50,50,100,100);return await new Promise(r=>c.toBlob(r,'image/jpeg',.9))};
+          SPH._old=[];const n0=(await SPH.olds()).length;await SPH.save(a.id,await mk('#c00'));await W(80);const first=SE.photos[a.id];await SPH.save(a.id,await mk('#00c'));await W(150);
+          const L1=(await SPH.olds()).filter(e=>e.id===a.id);const o={n0,kept:L1.length,same:!!L1[0]&&L1[0].d===first,newer:SE.photos[a.id]!==first};
+          o.back=await SPH.restore(L1[0]);await W(150);o.isFirst=SE.photos[a.id]===first;o.kept2=(await SPH.olds()).filter(e=>e.id===a.id).length;
+          SE.photos[b.id]=SE.photos[a.id];SPC._dp=null;o.dup=SPC.dupSet().has(a.id)&&SPC.dupSet().has(b.id);o.cnt=SPC.counts().dupph>=2;
+          delete SE.photos[b.id];SPC._dp=null;o.dup2=SPC.dupSet().has(a.id);
+          const wo=S.isOwner;S.isOwner=true;SPH.view('all');await W(200);const bt=document.querySelector('[data-spholdv]');o.btn=!!bt;if(bt)bt.click();await W(400);o.rows=document.querySelectorAll('[data-sphold]').length;S.isOwner=wo;closeSheet();return o}""")
+        print(h)
+        assert h["kept"] == 1 and h["same"] and h["newer"] and h["back"] and h["isFirst"] and h["kept2"] == 2, h
+        assert h["dup"] and h["cnt"] and h["dup2"] is False and h["btn"] and h["rows"] >= 2, h
+        print("✓ पुरानी फोटो बचती है + 🪞 एक फोटो कई सामान")
         await br.close()
     assert not errs, errs
     print("✅ फोटो टेस्ट पास")
