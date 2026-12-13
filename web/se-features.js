@@ -877,7 +877,7 @@ SF.auditData=async function(d,X){
       const o=items[id]||(items[id]={n:(it&&it.name)||l.realName||l.name,u:(it&&it.unit)||l.unit||"",c:(it&&(typeof mcat==="function"?mcat(it):it.cat))||"",q:0,a:0,bd:0,ca:0,ka:0});
       o.q=r2((o.q+num(l.qty))*1000)/1000;o.a=r2(o.a+(l.free?0:num(l.amt)));o.bd=r2(o.bd+num(l.qty)*bd);if(c>0){o.ka=r2(o.ka+(l.free?0:num(l.amt)));o.ca=r2(o.ca+num(l.qty)*c)}})});
   all.filter(b=>b.cancelled).forEach(b=>{ex.cancel[0]++;ex.cancel[1]=r2(ex.cancel[1]+num(b.total))});
-  let stock=null,neg=[];try{if(window.SNT&&d===today()){await SNT.load();const x=SNT.calc();stock={};(x.stock||[]).forEach(r=>{stock[r.id||r.name]=[r.name,num(r.now),num(r.sold),num(r.in),r.unit||""]});neg=(x.stock||[]).filter(r=>num(r.now)<0).map(r=>[r.name,num(r.now),num(r.in),num(r.sold)])}}catch(e){}
+  let stock=null,neg=[];try{if(window.SNT&&d===today()){await SNT.load();const x=SNT.calc();stock={};(x.stock||[]).forEach(r=>{stock[r.id||r.name]=[r.name,num(r.now),num(r.sold),num(r.in),r.unit||""]});neg=(x.stock||[]).filter(r=>num(r.now)<0).map(r=>{let w="";try{const it=r.id&&item(r.id);w=it&&window.SIV&&SIV.negWhy?(SIV.negWhy(it)||{}).t||"":""}catch(e){}return [r.name,num(r.now),num(r.in),num(r.sold),w]})}}catch(e){}
   const L=k=>{try{return window.SUD&&SUD.list?SUD.list(k):[]}catch(e){return []}};
   const G=window.SG&&SG.list?SG.list():[];
   return {v:1,org:(window.SE_CONFIG&&SE_CONFIG.org)||"",d,ts:Date.now(),ver:(window.SE&&SE.version)||"",
