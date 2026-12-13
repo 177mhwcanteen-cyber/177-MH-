@@ -97,11 +97,11 @@ SRD.html=function(){try{const T=SRD.total(),re=SRD.ringEst(Math.max(1,T.n));cons
     <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:8px"><tr><th style="text-align:left">फ़ोन</th><th style="text-align:right">पढ़ाई</th><th style="text-align:right">लिखाई</th></tr>${ph}</table>
     <div class="note" style="margin-top:6px">आधी सीमा (25,000 पढ़ाई या 10,000 लिखाई) पर ऊपर पीली पट्टी आएगी। बिलिंग कभी नहीं रुकती — सीमा भरे तो बिल फ़ोन में रुककर दोपहर 1:30 के बाद अपने-आप चढ़ते हैं।</div></div>`}catch(e){return ""}};
 /* ⚠ चेतावनी — सिर्फ़ मालिक, हर स्तर दिन में एक बार, कभी रोक नहीं */
-SRD.level=function(t){const fr=Math.max((t.r+SRD.ringEst(Math.max(1,t.n)))/SRD.LIM.r,t.w/SRD.LIM.w);return fr>=.8?80:fr>=.5?50:0};
+SRD.level=function(t){const fr=Math.max((t.r+SRD.ringEst(Math.max(1,t.n)))/SRD.LIM.r,t.w/SRD.LIM.w);return fr>=.8?80:fr>=.7?70:fr>=.5?50:0}; /* 13-12 (विक्रम जी): 70% पर पहले से पीली चेतावनी — भरने से पहले पता चले */
 SRD.check=function(){if(!own())return 0;const t=SRD.total(),lv=SRD.level(t);if(!lv)return 0;const k="srd_warn_"+SRD.qday();let done=0;try{done=+localStorage.getItem(k)||0}catch(e){}
   if(done>=lv||document.getElementById("srdNag"))return lv;try{localStorage.setItem(k,String(lv))}catch(e){}
   const el=document.createElement("div");el.id="srdNag";el.className="sgnag";el.setAttribute("role","status");
-  el.innerHTML=`<b>🔥 Firebase की आज की ${lv===80?"80%":"आधी"} सीमा पूरी (पढ़ाई ${fmt(t.r)} · लिखाई ${fmt(t.w)}) — बिलिंग चालू है, देखें कौन ज़्यादा पढ़ रहा है</b><div><button class="nag-go" data-srd="open">🔥 देखें</button><button data-srd="x">ठीक</button></div>`;
+  el.innerHTML=`<b>🔥 Firebase की आज की ${lv===80?"80%":lv===70?"70%":"आधी"} सीमा पूरी (पढ़ाई ${fmt(t.r)} · लिखाई ${fmt(t.w)}) — बिलिंग चालू है, देखें कौन ज़्यादा पढ़ रहा है${lv>=70&&window.SBK&&SBK.quotaOpen?" · भरी तो "+SBK.quotaOpen().txt+" खुलेगी":""}</b><div><button class="nag-go" data-srd="open">🔥 देखें</button><button data-srd="x">ठीक</button></div>`;
   const m=document.getElementById("main");if(m)m.prepend(el);return lv};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-srd]");if(!b)return;const g=document.getElementById("srdNag");if(g)g.remove();if(b.dataset.srd==="open"&&window.SDL&&SDL.open)SDL.open()});
 setInterval(()=>{try{if(!document.hidden)SRD.check()}catch(e){}},5*60000);

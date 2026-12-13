@@ -21,6 +21,11 @@ window.SE_CONFIG = {
   peer: { name: "भैरव कैंटीन", project: "bhairav-canteen", key: "AIzaSyDjDe0x6qL1HNABh9QJs3T4xH1ar07uu3k" },
   photoUrl: "",
   updateUrl: "https://177mhwcanteen-cyber.github.io/177-MH-/",
+  // 📲 13-12-2026 (विक्रम जी): ऐप के अंदर से नया APK — सिर्फ़ इसी संस्था का पक्का releases/latest (भैरव का अलग; कभी न मिलें)
+  apk: { repo: "177mhwcanteen-cyber/177-MH-", name: "mh-wet-canteen.apk", pkg: "in.mh177.canteen" },
+  // 🔐 रुके बिलों का ताले वाला बैकअप: हिसाब-रिपो mh177-hisab की सार्वजनिक चाबी (chabi/pub.json; निजी हिस्सा सिर्फ़ उसके Action में, Secret CX_PASS)
+  bkp: { kid: "k1796985447", pub: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjN5VEMtuJLSSLpYqTPG1HcZSwleJ2mZ5znqe8m5pmTb2P+isStrisqt8Z96FbtOsQ8Od0YNOBkbOpBvJCXRVRgEo23zjex0rXzDiTRWMcWlqvbzt1igmPDLDvvwnLrp8D6YmGpDPAL8SJOArrZpTvVmt/igAOswhrJdRjkvaqq0afxom51yKpF4VLWPVJG01NYqQJlw0hdLJ96qEV5zrBuxr2nDlh6AVO96yWzYEd7RgLh1Lf6gspsGkxyQxLnrQHeBloXalYdSPz0nfNDZaoVVxmw8raWLE2zEWZD+pmvHP9LTXaD/5tFuMslhEYUCAOrulNuydS+v6wv0RAeiaPQIDAQAB" },
+  bkpWa: "9509553600", // 📤 रुके बिल की फ़ाइल WhatsApp पर इसी नंबर (मालिक) को
   // 🛍️ एक ऑर्डर-पेज पर तीन दुकानें (11-11-2026): 🛒 177 MH (यही) · 🥬 सब्ज़ी एक्सप्रेस (उसका सार्वजनिक भाव pub/rates) · 🍛 मारवाड़ रसोई (order/rasoi.json)
   // 💬 ग्राहक-पेज का WhatsApp बटन सिर्फ़ इसी नंबर पर खुले (विक्रम जी खुद सब सँभालते हैं, 12-11-2026)
   wa: "6367183480",

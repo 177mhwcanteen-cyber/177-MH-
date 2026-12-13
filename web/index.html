@@ -490,6 +490,17 @@ header{background:color-mix(in srgb,var(--leaf) 90%,transparent);-webkit-backdro
 /* net status */
 .netbar{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13px;font-weight:700;border-radius:12px;padding:6px 10px;margin-bottom:8px}
 .netbar.off{background:var(--chili-bg);color:var(--chili)}.netbar.sync{background:var(--sky-bg);color:var(--sky)}.netbar.ok{background:var(--ok-bg);color:var(--leaf)}
+/* ⏳ रुके बिल: कारण + क्या करें + बटन · 📲 नया APK पट्टी (13-12) */
+.netbar.nbk{flex-direction:column;align-items:stretch;text-align:left;gap:4px}
+.nbk-do{font-weight:500;font-size:12.5px}.nbk-s{font-weight:500;font-size:11.5px;opacity:.85}
+.nbk-b{display:flex;flex-wrap:wrap;gap:6px}.nbk-b button{flex:1 1 auto;min-height:44px;border-radius:10px;border:1px solid currentColor;background:var(--surface);color:inherit;font:inherit;font-size:12.5px;font-weight:700;padding:6px 8px}
+.sakbar{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border-radius:12px;padding:6px 10px;margin-bottom:8px;background:var(--sky-bg);color:var(--sky)}
+.sakbar>span{flex:1}.sakbar.zr{background:var(--chili-bg);color:var(--chili)}
+.sakbar .sak-go{min-height:44px;border-radius:10px;border:0;background:var(--sky);color:var(--surface);padding:6px 10px;font:inherit;font-weight:800}.sakbar.zr .sak-go{background:var(--chili)}
+.sakbar .sak-x{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:16px}
+.sakcard .sak-row{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 0}.sakcard .sak-btns{display:grid;gap:6px;margin-top:6px}
+.sak-red{color:var(--chili)}.sak-zbtn{background:var(--chili)!important}.sak-steps{margin:6px 0 10px;padding-left:22px;line-height:1.6}
+.sak-tbl{width:100%;border-collapse:collapse;font-size:13.5px}.sak-tbl th{text-align:left}.sak-tbl td,.sak-tbl th{padding:4px 2px;border-bottom:1px solid var(--line,rgba(0,0,0,.08))}.sak-tbl tr.sak-old td:first-child{color:var(--chili)}
 /* live */
 .live{display:grid;gap:8px;margin-bottom:14px}
 .livep{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow)}
@@ -1024,6 +1035,7 @@ html .ob-g>div{background:var(--surface2)}
 
 <main class="px" id="main">
   <div class="netbar" id="netbar" hidden></div>
+  <div class="sakbar" id="sakBar" hidden></div>
   <section id="p-bill">
     <div id="greet" class="greet"></div>
     <div id="demo" class="demo" hidden>डेमो मोड: यहाँ बने बिल सेव नहीं होंगे। Firebase जुड़ते ही असली ऐप चलेगा।</div>
@@ -2332,7 +2344,7 @@ async function commitBill(item){
 function bgCommit(item,run){
   S._inflight=S._inflight||{};const no=item.bill.no;S._inflight[no]=Date.now();item._ob=1;
   try{const o=outbox();if(!o.find(x=>x.bill.no===no)){o.push({...item,done:{...item.done}});saveOutbox(o)}}catch(e){}netbar();
-  run.then(()=>{saveOutbox(outbox().filter(x=>x.bill.no!==no))},()=>{const cur=outbox(),i=cur.findIndex(x=>x.bill.no===no);if(i>-1){cur[i].done={...item.done};saveOutbox(cur)}})
+  run.then(()=>{saveOutbox(outbox().filter(x=>x.bill.no!==no));try{window.SBK&&SBK.ok(no)}catch(x){}},()=>{const cur=outbox(),i=cur.findIndex(x=>x.bill.no===no);if(i>-1){cur[i].done={...item.done};saveOutbox(cur)}})
     .finally(()=>{delete S._inflight[no];netbar()});
 }
 let flushing=false;
@@ -2344,7 +2356,7 @@ async function flushOutbox(){
      और गलती कहीं दिखती नहीं थी। अब: पक्की गलती (अनुमति/गलत डेटा) वाला बिल अलग, बाकी आगे भेजो; कारण पट्टी पर + Sentry में;
      3 बार अटका बिल मालिक के फोन से चढ़ता है (OBR)। सिर्फ़ नेट/कोटा वाली गलती पर रुको। ब्योरा docs/बिल-कतार-अटकी-प्रॉम्प्ट-10-12.txt */
   for(const item of [...o]){if(S._inflight&&S._inflight[item.bill.no]&&Date.now()-S._inflight[item.bill.no]<60000)continue;/* ⚡ पीछे पहले से भेजा जा रहा — दोबारा नहीं (स्टॉक दोहरा न कटे) */
-    try{await commitBill(item);o=outbox().filter(x=>x.bill.no!==item.bill.no);saveOutbox(o);sent++;S.obErr=""}
+    try{await commitBill(item);o=outbox().filter(x=>x.bill.no!==item.bill.no);saveOutbox(o);sent++;S.obErr="";try{window.SBK&&SBK.ok(item.bill.no)}catch(x){}}
     catch(e){const code=String(e&&(e.code||e.name)||"unknown"),msg=String(e&&(e.message||e.msg)||e||"").slice(0,140),hard=OBR.hard(code);S.obErr=code;
       const cur=outbox();const i=cur.findIndex(x=>x.bill.no===item.bill.no);
       if(i>-1){const pe=cur[i].err||{};cur[i].done=item.done;cur[i].err={c:code,m:msg,ts:Date.now(),n:(pe.c===code?(+pe.n||0):0)+1};saveOutbox(cur);
@@ -2361,7 +2373,7 @@ var OBR={
   async rescue(){if(S.demo||!S.db||S.isOwner||navigator.onLine===false)return 0;const o=outbox(),L=o.filter(x=>x.err&&OBR.hard(x.err.c)&&(+x.err.n||0)>=3&&!(S._inflight||{})[x.bill.no]);if(!L.length)return 0;let n=0;
     for(const it of L){try{const clean=JSON.parse(JSON.stringify({bill:it.bill,done:it.done||{},localStock:!!it.localStock}));
         await withTimeout(S.db.collection("days/_obx/meta").doc(OBR.key(it.bill.no)).set({item:clean,by:S.uid||"",byName:biller(),ts:Date.now(),err:it.err}),9000);
-        saveOutbox(outbox().filter(x=>x.bill.no!==it.bill.no));n++}catch(e){break}}
+        saveOutbox(outbox().filter(x=>x.bill.no!==it.bill.no));n++;try{window.SBK&&SBK.ok(it.bill.no)}catch(x){}}catch(e){break}}
     if(n){netbar();toast("🛟 "+n+" अटके बिल विक्रम जी के फोन से चढ़ेंगे — बिक्री सुरक्षित")}return n},
   /* 12-12 (विक्रम जी: अटके बिलों का सुधार): मालिक को दिखे — कौन-से बचाए बिल अब भी नहीं चढ़े (OBR.left), कितने चढ़े (OBR.done), आख़िरी कोशिश कब */
   left:[],done:0,lastRun:0,
@@ -2380,6 +2392,8 @@ function netbar(mode){
   const el=$("#netbar");if(!el)return;const n=outbox().length,off=navigator.onLine===false;
   if(mode==="sync"&&n){el.className="netbar sync";el.textContent="🔄 "+n+" बिल भेज रहे हैं…";el.hidden=false;return}
   {const fl=Object.keys(S._inflight||{}).length;if(n&&!off&&fl>=n){el.className="netbar sync";el.textContent="☁️ बिल भेजा जा रहा…";el.hidden=false;return}}
+  /* ⏳ 13-12 (विक्रम जी: "कोई बिल कभी न अटके"): रुके बिल हों तो साफ़ कारण + क्या करें + 🔁/📶/📤 बटन (web/se-bkp.js) */
+  if(n&&window.SBK&&SBK.barHTML){el.className="netbar off nbk";el.innerHTML=SBK.barHTML(n);el.hidden=false;return}
   if(off){el.className="netbar off";el.textContent="📴 इंटरनेट नहीं है — बिलिंग चालू है"+(n?" · "+n+" बिल फोन में सेव":"");el.hidden=false;return}
   if(n){const E=S.obErr||(outbox().find(x=>x.err)||{err:{}}).err.c||"";el.className="netbar off";el.textContent="⏳ "+n+" बिल भेजने बाकी"+(E?" — रुकावट: "+(OBR.hard(E)?"अनुमति/डेटा ("+E+") · 3 कोशिश के बाद विक्रम जी के फोन से चढ़ेंगे":E==="resource-exhausted"?"Firebase की आज की सीमा भर गई":"नेट धीमा ("+E+")"):" — इंटरनेट मिलते ही अपने-आप जाएँगे");el.hidden=false;return}
   el.hidden=true;
@@ -2771,7 +2785,7 @@ function renderSettings(){
   ${window.SA?SA.bkHTML():""}
   ${window.SRc?SRc.settingsHTML():""}${window.SRc&&SRc.slimSettingsHTML?SRc.slimSettingsHTML():""}
   ${window.SF?SF.labelSettingsHTML():""}
-  <div class="card2"><h3>🔄 ऐप अपडेट</h3>${updBoxHTML()}</div>
+  <div class="card2"><h3>🔄 ऐप की जाँच — ऐप अपडेट</h3>${updBoxHTML()}${window.SAK?SAK.cardHTML():""}${window.SBK?`<div style="margin-top:8px">${SBK.cardHTML()}</div>`:""}</div>
   <div class="card2"><h3>🤖 Google AI (Gemini) — अनजान बारकोड व पैकेट की फोटो</h3><p class="note" style="margin:0 0 6px">aistudio.google.com से बनी मुफ़्त चाबी (AIza… या AQ.… से शुरू) यहाँ चिपकाएँ। चाबी सिर्फ़ आपके Firebase में रहती है, GitHub/कोड में नहीं।</p>
     <div class="row2" style="margin:0"><input class="inp" id="aiKey" type="password" autocomplete="off" value="${esc(SE._ogk||S.settings.gk||"")}" placeholder="AIza… / AQ.…"><button class="big ghost" data-aikey>सेव + जाँचें</button></div><p class="note" id="aiMsg" style="margin:6px 0 0">${SE._ogk||S.settings.gk?"✓ चाबी लगी है — जाँचने के लिए फिर दबाएँ":"अभी चाबी नहीं लगी"}</p>
     <label class="note lsw" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="aiShare" ${S.settings.aiShare?"checked":""}> साथियों के फोन पर भी सीधा AI (चाबी उनके फोन में जाएगी) — बंद हो तो चाबी सिर्फ़ आपके फोन में, साथियों का AI Apps Script से</label><p class="note" style="margin:2px 0 0;opacity:.7">ऐप संस्करण ${esc(SE.version)} · फोटो: Gemini Pro (सीमा खत्म तो Flash) · बारकोड: Flash + Google खोज</p></div>
@@ -2950,7 +2964,7 @@ function openBiller(next){
   <button class="big" data-ok>सेव करें</button></div></div>`;
   $("#sheet").onclick=e=>{if(e.target.matches("[data-close]")){closeSheet();return}if(e.target.closest("[data-ok]")){const v=$("#bName").value.trim();if(!v){toast("नाम लिखें");return}S.staff=v;lsSet("se_staff",v);closeSheet();renderTabs();next&&next()}};
 }
-$("#who").onclick=()=>{if(!S.demo){$("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="बिलर"><div class="grab"></div><div class="sh-head"><h3>👤 ${esc(biller())}</h3><button class="x" data-close aria-label="बंद करें">✕</button></div><p class="note">इस फोन पर अभी आपके नाम से बिल बन रहे हैं${S.isOwner?" (मालिक)":""}।</p>${window.SB&&SB.whoBoxHTML?SB.whoBoxHTML():""}${updBoxHTML()}${bootTxt()?`<p class="note" style="margin:4px 0">${bootTxt()}</p>`:""}${window.SHL?SHL.whoBoxHTML():""}<button class="big ghost" data-prngo>🖨️ इस फोन का प्रिंटर (बिल / लेबल)</button><button class="big ghost" data-logout>लॉग-आउट — दूसरा व्यक्ति</button><p class="verline">ऐप संस्करण ${esc(SE.version)}${SE.isNative?" · Android":" · वेब"}</p></div></div>`;$("#sheet").onclick=e=>{if(e.target.matches("[data-close]")||e.target.closest("[data-close].x")){closeSheet();return}if(e.target.closest("[data-updnow]")){runUpdate();return}if(e.target.closest("[data-logout]")){closeSheet();logoutStaff()}};return}openBiller()};
+$("#who").onclick=()=>{if(!S.demo){$("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="बिलर"><div class="grab"></div><div class="sh-head"><h3>👤 ${esc(biller())}</h3><button class="x" data-close aria-label="बंद करें">✕</button></div><p class="note">इस फोन पर अभी आपके नाम से बिल बन रहे हैं${S.isOwner?" (मालिक)":""}।</p>${window.SB&&SB.whoBoxHTML?SB.whoBoxHTML():""}${updBoxHTML()}${window.SAK&&SE.isNative?SAK.cardHTML():""}${bootTxt()?`<p class="note" style="margin:4px 0">${bootTxt()}</p>`:""}${window.SHL?SHL.whoBoxHTML():""}<button class="big ghost" data-prngo>🖨️ इस फोन का प्रिंटर (बिल / लेबल)</button><button class="big ghost" data-logout>लॉग-आउट — दूसरा व्यक्ति</button><p class="verline">ऐप संस्करण ${esc(SE.version)}${SE.isNative?" · Android":" · वेब"}</p></div></div>`;$("#sheet").onclick=e=>{if(e.target.matches("[data-close]")||e.target.closest("[data-close].x")){closeSheet();return}if(e.target.closest("[data-updnow]")){runUpdate();return}if(e.target.closest("[data-logout]")){closeSheet();logoutStaff()}};return}openBiller()};
 
 /* ---------- data ---------- */
 function subBills(){
@@ -3083,6 +3097,8 @@ boot();
 <script src="se-dena.js"></script><script src="se-adv.js"></script><script src="se-foto.js"></script><script src="se-inv.js"></script>
 <script src="se-saathi.js"></script>
 <script src="se-health.js"></script>
+<script src="se-bkp.js"></script>
+<script src="se-apk.js"></script>
 <script src="se-polish.js"></script>
 <script src="se-fastprint.js"></script>
 <script src="se-orail.js"></script>

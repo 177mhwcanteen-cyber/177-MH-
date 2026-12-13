@@ -26,7 +26,7 @@ SSW.dev=function(){const u=navigator.userAgent||"";const a=(u.match(/Android\s[\
 let BAT=null;try{navigator.getBattery&&navigator.getBattery().then(b=>{const f=()=>{BAT={l:Math.round(b.level*100),c:!!b.charging}};f();b.onlevelchange=f;b.onchargingchange=f}).catch(()=>{})}catch(e){}
 SSW.extra=function(){if(typeof S==="undefined")return {};let li=0,cr=0;try{const u=firebase.auth().currentUser;if(u&&u.metadata){li=Date.parse(u.metadata.lastSignInTime)||0;cr=Date.parse(u.metadata.creationTime)||0}}catch(e){}
   const nc=navigator.connection||{};
-  return {uid:S.uid||"",ip:IP.v||"",dev:SSW.dev(),ver:(window.SE&&SE.version)||"",bat:BAT,net:navigator.onLine===false?"off":(nc.effectiveType||"on"),day:TODAY(),day1:SSW.day1(),login:li,made:cr,tab:S.tab||"",away:0,acts:SSW.acts().slice(-8)}};
+  return {uid:S.uid||"",ip:IP.v||"",dev:SSW.dev(),ver:(window.SE&&SE.version)||"",apk:(window.SAK&&SAK.myCode&&SAK.myCode())||0,bat:BAT,net:navigator.onLine===false?"off":(nc.effectiveType||"on"),day:TODAY(),day1:SSW.day1(),login:li,made:cr,tab:S.tab||"",away:0,acts:SSW.acts().slice(-8)}};
 async function awayBeat(){if(typeof S==="undefined"||S.demo||!S.db||S.isOwner||typeof biller!=="function"||!biller())return;
   try{await S.db.collection("presence").doc(hkey(biller())).set({away:Date.now(),acts:SSW.acts().slice(-8),ts:Date.now()},{merge:true})}catch(e){}}
 function hooks(){if(SSW._hk)return;SSW._hk=1;

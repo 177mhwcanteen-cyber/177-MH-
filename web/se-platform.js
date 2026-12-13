@@ -748,7 +748,7 @@ SE.checkUpdate=async function(toast){
     const r=await fetch(CFG.updateUrl.replace(/\/?$/,"/")+"update/version.json?t="+Date.now(),{cache:"no-store"});
     if(!r.ok)return;const v=await r.json();
     if(!v||!v.version||v.version===SE.version)return;
-    if(v.minNative&&+v.minNative>+(window.SE_NATIVE_MIN||1)){toast&&toast("नई APK आई है — विक्रम जी से नया ऐप लें");return}
+    if(v.minNative&&+v.minNative>+(window.SE_NATIVE_MIN||1)){toast&&toast("📲 नया APK आया है — ऊपर ⬇ डाउनलोड करें दबाएँ");try{window.SAK&&SAK.check(true)}catch(e){}return}
     const pend=ls.get("se_upd_ready");
     let b;
     if(pend===v.version){try{const l=await U.list();b=(l.bundles||[]).find(x=>x.version===v.version&&x.status!=="error")}catch(e){}}
@@ -834,7 +834,7 @@ SE.updateNow=async function(say){
   let v;try{v=await SE.latest()}catch(e){say("GitHub से जवाब नहीं आया — थोड़ी देर बाद दबाएँ","bad");return}
   if(!v||!v.version){say("संस्करण नहीं मिला","bad");return}
   if(v.version===SE.version){say("✅ ऐप पूरा नया है — संस्करण "+SE.version,"ok");return}
-  if(SE.isNative&&v.minNative&&+v.minNative>+(window.SE_NATIVE_MIN||1)){say("नई APK चाहिए — GitHub Releases से mh-wet-canteen.apk डाउनलोड करके इंस्टॉल करें","bad");return}
+  if(SE.isNative&&v.minNative&&+v.minNative>+(window.SE_NATIVE_MIN||1)){say("नई APK चाहिए — ऊपर ⬇ डाउनलोड करें दबाएँ (☰ → 🔄 ऐप की जाँच) — ऊपर से इंस्टॉल, डेटा सुरक्षित","bad");try{window.SAK&&SAK.check(true)}catch(e){}return}
   if(SE.isNative&&N.CapacitorUpdater){const U=N.CapacitorUpdater;let h=null;
     try{h=await U.addListener("download",e=>{const pc=Math.round(+e.percent||0);say("⬇️ नया संस्करण "+v.version+" आ रहा है… "+pc+"%","busy",pc)})}catch(e){}
     /* 🩺 हर कदम का असली कारण पकड़ो (पहले सिर्फ़ "नेटवर्क" लिखा आता था) — Sentry में भी जाता है */
@@ -856,7 +856,7 @@ SE.updateNow=async function(say){
     }catch(e){try{h&&h.remove()}catch(x){}const why=(D.steps.filter(x=>!/ ok$/.test(x)).pop()||String(e.message||e).slice(0,120)).replace(/\?t=\d+/,"")+(D.probe?" · फ़ाइल: "+D.probe:"");
       try{window.SEW&&SEW.report("OTA अपडेट नहीं हुआ: "+why,D)}catch(x){}try{ls.set("se_upd_diag",JSON.stringify({...D,ts:Date.now()}))}catch(x){}
       say("अपडेट नहीं हुआ — कारण: "+why+" · 1 मिनट बाद दोबारा दबाएँ, या नीचे से पूरा नया ऐप लें","bad");
-      const bx=document.querySelector(".updbox");if(bx&&!bx.querySelector(".apkl")){const a2=document.createElement("a");a2.className="big ghost apkl";a2.style.cssText="display:block;text-align:center;text-decoration:none;margin-top:8px";a2.href="https://github.com/177mhwcanteen-cyber/177-MH-/releases/latest/download/mh-wet-canteen.apk";a2.target="_blank";a2.rel="noopener";a2.textContent="📲 पूरा नया ऐप (APK) डाउनलोड करें — डेटा सुरक्षित रहेगा";bx.appendChild(a2)}}
+      const bx=document.querySelector(".updbox");if(bx&&!bx.querySelector(".apkl")&&window.SAK&&SAK.link()){const a2=document.createElement("a");a2.className="big ghost apkl";a2.style.cssText="display:block;text-align:center;text-decoration:none;margin-top:8px";a2.href=SAK.link();/* 13-12: हर संस्था का अपना पक्का लिंक (config.js apk) */a2.target="_blank";a2.rel="noopener";a2.textContent="📲 पूरा नया ऐप (APK) डाउनलोड करें — डेटा सुरक्षित रहेगा";bx.appendChild(a2)}}
     return}
   // वेब (Chrome): पुराना कैश हटाकर नया पेज
   say("✨ नया संस्करण "+v.version+" लग रहा है…","ok",100);try{SE.beforeUpdate&&SE.beforeUpdate()}catch(e){}
