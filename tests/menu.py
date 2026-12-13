@@ -48,6 +48,36 @@ async def main():
           document.querySelector('#hmMain [data-hmgo="sch"]').click();await W(400);o.tab=S.tab;o.sel=S.repSel;
           S.repSel='';S.presence=[];S.tab='bill';showTab();return o})()""")
         assert r["att"] and "2 बिल अटके" in r["attTxt"] and r["tab"] == "report" and r["sel"] == "charts", r
+        # 🏛️ 13-12 महा-जाँच चरण 6: मालिक का केंद्र (☰ में सबसे ऊपर, 6 खाने, घंटे-वार चार्ट, कोई नई पढ़ाई नहीं) + छिपे काम सिर्फ़ खोज में
+        r = await pg.evaluate("""(async()=>{const W=t=>new Promise(r=>setTimeout(r,t));const o={};const old=S.dayBills;const t0=new Date();t0.setHours(11,5,0,0);
+          S.dayBills=[{id:'h1',total:120,ts:+t0,lines:[],pay:{cash:120}},{id:'h2',total:80,ts:+t0+60000,lines:[],pay:{cash:80}},{id:'h3',total:50,ts:+t0+3*3600000,lines:[],pay:{cash:50}},{id:'h4',total:999,ts:+t0,cancelled:true,lines:[],pay:{cash:999}}];
+          window.__RD__=0;const fs=window.firebase&&firebase.firestore&&firebase.firestore();
+          SMN.closeHome();SMN.home();await W(150);o.row=!!document.querySelector('#hmMain .smn-hub[data-hmgo="hub"]');o.first=document.querySelector('#hmMain').firstElementChild.classList.contains('smn-hub');
+          document.querySelector('#hmMain .smn-hub').click();await W(700);
+          o.open=!!document.querySelector('#sheet .sheet.hub');o.home=!!document.getElementById('smnHome');
+          o.tiles=[...document.querySelectorAll('#sheet .hub-t')].map(b=>b.dataset.hubgo);
+          o.aaj=(document.querySelector('#sheet [data-hubgo="aaj"] b')||{}).textContent||'';o.aajS=(document.querySelector('#sheet [data-hubgo="aaj"] small')||{}).textContent||'';
+          o.info=(document.getElementById('hubInfo')||{}).textContent||'';const D=SMN.hubData();o.n=D.n;o.sale=D.sale;o.h11=D.hours[11];o.h14=D.hours[14];
+          const sh=document.querySelector('#sheet .sheet.hub');o.ovf=sh.scrollWidth<=sh.clientWidth+1;
+          o.tileOvf=[...document.querySelectorAll('#sheet .hub-t')].every(b=>b.scrollWidth<=b.clientWidth+1);
+          o.links=[...document.querySelectorAll('#sheet .hub-l [data-hubgo]')].map(b=>b.dataset.hubgo);
+          document.querySelector('#sheet [data-hubgo="stock"]').click();await W(400);o.siv=!!(window.SIV&&SIV.isOpen&&SIV.isOpen());try{SIV.close&&SIV.close()}catch(e){}closeSheet();
+          SMN.hub();await W(100);document.querySelector('#sheet [data-hubgo="rack"]').click();await W(300);o.spc=SPC.f;closeSheet();
+          SMN.hub();await W(100);document.querySelector('#sheet .hub .x').click();await W(100);o.closed=!document.querySelector('#sheet .sheet.hub');
+          /* छिपाना: ☰ में नहीं, खोज में हाँ, ACTS में रहता है */
+          SMN.home();await W(120);o.hidGrid=['rkv','rki','sbcslip'].some(k=>!!document.querySelector('#hmMain [data-hmgo="'+k+'"]'));o.rkx=!!document.querySelector('#hmMain [data-hmgo="rkx"]');
+          o.orIcon=(document.querySelector('#hmMain [data-hmgo="oreport"] i')||{textContent:'🛵'}).textContent;o.udIcon=(document.querySelector('#hmMain [data-hmgo="udhar"] i')||{}).textContent;
+          const q=document.getElementById('hmQ');q.value='रैक देखें';q.dispatchEvent(new Event('input',{bubbles:true}));await W(120);o.hidSearch=!!document.querySelector('#hmMain [data-hmgo="rkv"]');
+          q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));SMN.closeHome();
+          S.isOwner=false;SMN.home();await W(120);o.staffHub=!!document.querySelector('#hmMain .smn-hub, #hmMain [data-hmgo="hub"]');SMN.closeHome();S.isOwner=true;
+          S.dayBills=old;S.tab='bill';showTab();return o})()""")
+        assert r["row"] and r["first"] and r["open"] and not r["home"], r
+        assert r["tiles"] == ["aaj", "galla", "stock", "gadbad", "mangana", "rack"], r
+        assert r["n"] == 3 and r["sale"] == 250 and r["h11"] == 200 and r["h14"] == 50 and "250" in r["aaj"] and "3 बिल" in r["aajS"], r
+        assert "11–12" in r["info"] and r["ovf"] and r["tileOvf"] and r["links"] == ["sch", "report", "sau"], r
+        assert r["siv"] and r["spc"] == "norack" and r["closed"], r
+        assert not r["hidGrid"] and r["hidSearch"] and r["rkx"] and r["orIcon"] == "🛵" and r["udIcon"] == "📒" and not r["staffHub"], r
+        print("  ✓ 🏛️ मालिक का केंद्र (6 खाने, घंटे-वार, टैप = वही स्क्रीन) + छिपे काम सिर्फ़ खोज में")
         await pg.click("#smnBtn"); await pg.wait_for_selector("#smnHome")
         # खोज: काम + सेटिंग के हिस्से (अंदर लिखे शब्द से भी)
         await pg.fill("#hmQ", "उधार"); await pg.wait_for_timeout(150)
@@ -62,7 +92,7 @@ async def main():
         # टाइल = सीधा काम
         await pg.click("#smnBtn"); await pg.click('[data-hmgo="stock"]'); await pg.wait_for_timeout(300)
         assert await pg.evaluate("S.tab") == "stock" and await pg.locator("#smnHome").count() == 0
-        await pg.click("#smnBtn"); await pg.click('[data-hmgo="rkv"]'); await pg.wait_for_timeout(300)
+        await pg.click("#smnBtn"); await pg.fill("#hmQ", "रैक देखें"); await pg.wait_for_timeout(150); await pg.click('#hmMain [data-hmgo="rkv"]'); await pg.wait_for_timeout(300)  # 13-12: ☰ में छिपा, खोज से
         assert await pg.evaluate("SRX.isOpen()") and (await pg.locator("#rxMain .rx-rack").count() > 5 or "नक्शा अभी नहीं बना" in await pg.inner_text("#rxMain"))
         assert await pg.evaluate("SMN.back()") == "srx" and not await pg.evaluate("SRX.isOpen()")
         # ⭐ ज़्यादा इस्तेमाल वाले ऊपर
