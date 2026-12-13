@@ -3,7 +3,7 @@
 name: maha-test (अस्थायी, 13-12 — main पर नहीं जाएगा)
 on:
   push:
-    branches: [claude/maha-4-13-12]
+    branches: [claude/maha-5-13-12]
   workflow_dispatch:
     inputs:
       only:
@@ -17,7 +17,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: maha-test4-1312
+  group: maha-test5-1312
   cancel-in-progress: true
 jobs:
   check:

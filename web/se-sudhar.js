@@ -117,7 +117,7 @@ SUD.apply=async function(it,patch,lbl){if(!it)return false;const id=it.id,old={}
   Object.keys(patch).filter(k=>!/^photo(Bad|Ok|Src)$/.test(k)).forEach(k=>SUD.logFix({id,name:it.name,k:lbl||k,from:k==="photo"?"":old[k]??"",to:k==="photo"?"📸 नई फोटो":patch[k],q:how==="q"?1:0}));
   return how};
 SUD.photo=async function(it,blob){if(!it||!blob||!window.SPH)return false;let url;try{url=await SPH.compress(blob)}catch(e){toast("फोटो नहीं बनी");return false}
-  const was=(window.SPH&&SPH.has?SPH.has(it):it.photo)?"replace":"new";SE.photos[it.id]=url;
+  const was=(window.SPH&&SPH.has?SPH.has(it):it.photo)?"replace":"new";if(SPH.keepOld)SPH.keepOld(it.id,"सुधार");SE.photos[it.id]=url;
   try{const q=JSON.parse(localStorage.getItem("sph_q")||"{}");delete q[it.id];localStorage.setItem("sph_q",JSON.stringify(q))}catch(e){}
   if(S.demo||!S.db){Object.assign(it,{photo:"fs"+Date.now(),photoBad:0,photoOk:0});SUD.logFix({id:it.id,name:it.name,k:"photo",to:was==="new"?"📸 नई फोटो":"📸 फोटो बदली"});return true}
   const tag="fs"+Date.now(),kb=Math.round(url.length*.75/1024);
@@ -131,7 +131,7 @@ SUD.applyQueue=async function(){if(!S.isOwner||S.demo||!S.db)return 0;let n=0;co
       for(const e of (D.log||[])){const k=e.ts+"_"+e.id;if(done[k])continue;const it=item(e.id);if(it){try{await S.db.doc("items/"+e.id).update({...e.patch,fixTs:e.ts,fixBy:e.by||"",fixByName:e.byName||""});n++}catch(x){continue}}
         await S.db.doc("days/"+d+"/meta/fixq").set({done:{[k]:Date.now()}},{merge:true})}}catch(e){}
     try{const q=await S.db.collection("days/"+d+"/meta").get();for(const doc of q.docs){if(!/^fixph_/.test(doc.id))continue;const x=doc.data();if(x.applied||!x.d||!item(x.id))continue;
-        await S.db.doc("photos/"+x.id).set({d:x.d,ts:x.ts,kb:x.kb||0});await S.db.doc("items/"+x.id).update({photo:"fs"+x.ts,photoBad:0,photoOk:0,photoSrc:"shop"});SE.photos[x.id]=x.d;
+        if(window.SPH&&SPH.keepOld)SPH.keepOld(x.id,"साथी की फोटो "+(x.byName||""));await S.db.doc("photos/"+x.id).set({d:x.d,ts:x.ts,kb:x.kb||0});await S.db.doc("items/"+x.id).update({photo:"fs"+x.ts,photoBad:0,photoOk:0,photoSrc:"shop"});SE.photos[x.id]=x.d;
         await doc.ref.set({applied:Date.now()},{merge:true});n++}}catch(e){}}
   if(n&&typeof toast==="function")toast("🛠️ साथियों के "+n+" सुधार ऐप में लग गए");return n};
 SUD.loadLog=async function(d){d=d||S.billsDate||today();if(S.demo||!S.db)return SUD.log;if(Date.now()-SUD.logT<60000&&SUD._ld===d)return SUD.log;
