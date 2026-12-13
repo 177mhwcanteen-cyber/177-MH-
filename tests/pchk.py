@@ -125,9 +125,19 @@ async def main():
         assert v["groups"][0].startswith("❔") and v["order"][2]<v["order"][4]<v["order"][1]<v["order"][3]<v["order"][0], v
         assert v["rks"]>=3 and v["open"] and v["saved"]==[30,"11-3"] and v["gone"] and v["fix"]==["mrp","rack"] and "आज आपने" in v["dn"] and v["quick"], v
         assert v["norackFirst"].startswith("❔") and v["ph"]=="true", v
+        # 📊 13-12 महा-जाँच चरण 4: तैयारी (जगह · MRP · फोटो) + रैक-वार
+        pg4=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const it=S.items.find(i=>!i.virtual&&i.active!==false&&i.cat==='kirana'&&i.sale>0);const was=it.rack;
+          it.rack='';SPC._pg=null;const p1=SPC.prog();it.rack='11-5';SPC._pg=null;const p2=SPC.prog();it.rack=was;SPC._pg=null;
+          closeSheet();SPC.pgOpen=false;SPC.open('bad');await W(250);const s=document.querySelector('.spc-prog summary');const sum=s?s.textContent:'';if(s)s.click();await W(150);
+          const b=document.querySelector('.spc-pb[data-spcf="norack"]');if(b)b.click();await W(250);
+          return {sum,p:[p1.rk[0]+1===p2.rk[0],p1.rk[1]===p2.rk[1],p2.racks.some(g=>g.k==='11')],bars:document.querySelectorAll('.spc-pb').length,rb:document.querySelectorAll('.spc-rb').length,f:SPC.f,open:!!document.querySelector('.spc-prog[open]')}}""")
+        print(pg4)
+        assert "तैयारी" in pg4["sum"] and "%" in pg4["sum"] and pg4["p"]==[True,True,True], pg4
+        assert pg4["bars"]==3 and pg4["rb"]>=1 and pg4["f"]=="norack" and pg4["open"], pg4
+        print("✓ तैयारी (रैक-वार प्रगति)")
         for th,vw in (("light",360),("dark",412)):
             await pg.set_viewport_size({"width":vw,"height":820})
-            await pg.evaluate(f"document.documentElement.dataset.theme='{th}';SPC.open('nomrp');SPC.openId=document.querySelector('.spc-l [data-spcrow]').dataset.spcrow;SPC.redraw()");await pg.wait_for_timeout(400)
+            await pg.evaluate(f"document.documentElement.dataset.theme='{th}';SPC.pgOpen=true;SPC.open('nomrp');SPC.openId=document.querySelector('.spc-l [data-spcrow]').dataset.spcrow;SPC.redraw()");await pg.wait_for_timeout(400)
             await pg.screenshot(path=os.path.join(SHOTS,f"pchk-v2-{th}.png"))
             ov=await pg.evaluate("(()=>{const s=document.querySelector('.sheet.spc');if(s.scrollWidth<=s.clientWidth+1)return false;const W=s.getBoundingClientRect().right;return [...s.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>W+1).slice(0,4).map(e=>e.className+'|'+e.tagName+'|'+Math.round(e.getBoundingClientRect().right))})()")
             assert not ov, ("भाव जाँच चौड़ाई से बाहर",ov)

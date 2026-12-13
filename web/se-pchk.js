@@ -56,6 +56,23 @@ SPC.list=function(f,q){const fn=(F[f]||F.bad)[1];q=String(q||"").trim().toLowerC
 SPC.groups=function(L){const G=[],ix={};L.forEach(x=>{const k=x.rk?SPC.rkMajor(x.rk)||x.rk:"";if(!(k in ix)){ix[k]=G.length;G.push({k,L:[]})}G[ix[k]].L.push(x)});return G};
 /* ⚡ 07-12 (पूरी-जाँच): हर स्कैन पर ऊपर की पट्टी यह गिनती 1500 सामान पर दोबारा करती थी (सस्ते फोन पर ~100ms) → सामान-सूची वही हो तो 4 से. तक याद */
 SPC.badCount=()=>{try{const k=S.items,c=SPC._bc;if(c&&c.k===k&&c.n===k.length&&Date.now()-c.t<4000)return c.v;const v=SPC.counts().bad||0;SPC._bc={k,n:k.length,t:Date.now(),v};return v}catch(e){return 0}};
+/* 📊 13-12 (महा-जाँच चरण 4, विक्रम जी "बिना रैक सूची घटती दिखे, रैक-वार प्रगति"): तैयारी — जगह · MRP · फोटो।
+   सिर्फ़ फोन में पहले से मौजूद सामान से (नई Firebase पढ़ाई नहीं); 4 से. याद। रैक-वार = उस रैक के कितने सामान में MRP + फोटो दोनों पूरे। */
+SPC.prog=function(){try{const k=S.items,c=SPC._pg;if(c&&c.k===k&&c.n===k.length&&Date.now()-c.t<4000)return c.v}catch(e){}
+  const A=SPC.all(),loose=x=>x.it.unit==="kg"||NOMRP_CAT.has(mcOf(x.it));
+  const R=A.filter(x=>!NORACK_CAT.has(mcOf(x.it))),M=A.filter(x=>x.sale>0&&!loose(x)),P=A.filter(x=>!isTobI(x.it)),G={};
+  A.forEach(x=>{if(!x.rk)return;const k=SPC.rkMajor(x.rk)||x.rk,g=G[k]||(G[k]={k,n:0,ok:0});g.n++;if(!x.noMrp&&(isTobI(x.it)||hasPh(x.it)))g.ok++});
+  const v={rk:[R.filter(x=>x.rk).length,R.length],mrp:[M.filter(x=>x.mrp>0).length,M.length],ph:[P.filter(x=>hasPh(x.it)).length,P.length],
+    racks:Object.values(G).sort((a,b)=>(a.ok/a.n-b.ok/b.n)||(b.n-a.n)||(+a.k-+b.k))};
+  try{SPC._pg={k:S.items,n:S.items.length,t:Date.now(),v}}catch(e){}return v};
+const pc=a=>a[1]?Math.round(a[0]/a[1]*100):100,tone=p=>p>=90?"g":p>=50?"y":"r";
+SPC.progHTML=function(){const p=SPC.prog();
+  const bar=(ic,t,a,f)=>`<button type="button" class="spc-pb ${tone(pc(a))}" data-spcf="${f}" aria-label="${t}: ${a[1]} में से ${a[0]} — बाकी देखें"><span>${ic} ${t}</span><i aria-hidden="true"><s style="width:${pc(a)}%"></s></i><b>${pc(a)}%</b><small>${a[1]-a[0]} बाकी</small></button>`;
+  const rk=p.racks.map(g=>{const q=Math.round(g.ok/g.n*100);return `<span class="spc-rb ${tone(q)}" title="रैक ${E(g.k)}: ${g.n} में ${g.ok} पूरे"><i aria-hidden="true"><s style="height:${Math.max(4,q)}%"></s></i><small>${E(g.k)}</small></span>`}).join("");
+  return `<details class="spc-prog"${SPC.pgOpen?" open":""}><summary data-spcpg>📊 तैयारी · 📍 ${pc(p.rk)}% · 🏷️ ${pc(p.mrp)}% · 📸 ${pc(p.ph)}%</summary>
+    <div class="spc-pbs">${bar("📍","जगह",p.rk,"norack")}${bar("🏷️","MRP",p.mrp,"nomrp")}${bar("📸","फोटो",p.ph,"nophoto")}</div>
+    ${rk?`<p class="spc-pn">रैक-वार (MRP + फोटो दोनों पूरे) — सबसे कम बाएँ</p><div class="spc-prk" role="img" aria-label="रैक-वार तैयारी">${rk}</div>`:""}</details>`};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-spcpg]"))SPC.pgOpen=!SPC.pgOpen});
 
 /* ---------- पहरा: भाव लगाने से पहले ---------- */
 let SURE="";
@@ -109,6 +126,7 @@ SPC.bodyHTML=function(){const c=SPC.counts(),L=SPC.list(SPC.f,SPC.q),G=SPC.group
   return `<div class="spc-f" role="toolbar" aria-label="फ़िल्टर">${chips}</div>
     <div class="spc-top"><input class="inp spc-q" id="spcQ" placeholder="🔍 नाम / कोड / बारकोड / रैक" value="${E(SPC.q)}" autocomplete="off" aria-label="सामान खोजें">
       ${L.length?`<button type="button" class="spc-pr" data-spcprn aria-label="${L.length} सामान की 2 इंच पर्ची छापें">🖨️</button>`:""}</div>
+    ${SPC.progHTML()}
     ${dn?`<div class="spc-dn">✅ आज आपने <b>${dn}</b> सुधार किए — विक्रम जी की रिपोर्ट में</div>`:""}
     ${rks}
     <datalist id="spcRkL">${SPC.cells().map(c=>`<option value="${c}">`).join("")}</datalist>
@@ -279,6 +297,19 @@ const css=document.createElement("style");css.textContent=`
 .spc-mrp{display:flex;gap:6px;margin-top:3px}.spc-mrp input{width:96px;padding:7px 8px;border-radius:10px;border:1px solid var(--line,#ddd);font-size:16px;background:var(--card,#fff);color:var(--ink)}
 /* ---- v2 (06-12 शाम): रैक-वार, iPhone जैसी सूची ---- */
 .sheet.spc{padding-top:6px}
+.spc-prog{margin:0 0 6px;border:1px solid var(--line,#e5e7eb);border-radius:14px;background:var(--surface,#fff);padding:0 10px}
+.spc-prog summary{cursor:pointer;font-size:13.5px;font-weight:800;padding:8px 0;list-style:none;min-height:24px}.spc-prog summary::-webkit-details-marker{display:none}
+.spc-prog summary::after{content:" ▾";color:var(--muted)}.spc-prog[open] summary::after{content:" ▴"}
+.spc-pbs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 6px}
+.spc-pb{display:grid;grid-template-columns:1fr auto;gap:2px 4px;align-items:center;min-width:0;padding:6px 8px;border:1.5px solid var(--line,#e5e7eb);border-radius:12px;background:var(--surface,#fff);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.spc-pb span{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.spc-pb b{font-size:15px}
+.spc-pb i{grid-column:1/-1;display:block;height:6px;border-radius:99px;background:var(--line,#e5e7eb);overflow:hidden}.spc-pb i s{display:block;height:100%;border-radius:99px;background:currentColor}
+.spc-pb small{grid-column:1/-1;font-size:11px;color:var(--muted)}
+.spc-pb.g i s,.spc-rb.g i s{background:#16a34a}.spc-pb.y i s,.spc-rb.y i s{background:#f59e0b}.spc-pb.r i s,.spc-rb.r i s{background:#dc2626}
+.spc-pn{font-size:11.5px;color:var(--muted);margin:2px 0 4px}
+.spc-prk{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 0 8px}.spc-prk::-webkit-scrollbar{display:none}
+.spc-rb{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:24px}.spc-rb i{display:flex;align-items:flex-end;width:14px;height:40px;border-radius:5px;background:var(--line,#e5e7eb);overflow:hidden}
+.spc-rb i s{display:block;width:100%}.spc-rb small{font-size:11px;font-weight:800;color:var(--muted)}
 .spc .spc-f{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:2px 0 6px;padding:2px 0;scroll-snap-type:x proximity}.spc .spc-f::-webkit-scrollbar{display:none}
 .spc .spc-f .chip{flex:none;white-space:nowrap;min-height:38px;scroll-snap-align:start}.spc .spc-f .chip.z{opacity:.5}
 .spc .spc-f .chip[aria-pressed="true"]{background:var(--haldi,#f59e0b);color:var(--haldi-ink,#1c1300);border-color:transparent;opacity:1}
