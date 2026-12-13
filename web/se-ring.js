@@ -100,7 +100,7 @@ SRG.popClose=function(){const el=document.getElementById("srgPop");if(el)el.hidd
 
 /* ⚙️ घंटी की शीट (☰ → 🔔, ऑर्डर-शीट, ऑनलाइन सेटिंग से) */
 SRG.html=function(r){if(!SRG.native())return `<p class="note">यह घंटी सिर्फ़ फोन वाले ऐप (APK) में बजती है — वेब/ब्राउज़र में नहीं।</p>`;
-  if(SRG.unsupported)return `<div class="srg-warn">📲 इसके लिए <b>नया ऐप (APK)</b> चाहिए — एक बार डाउनलोड करके इंस्टॉल करें, फिर यहाँ "चालू" दिखेगा।<br><a class="big" style="display:block;text-align:center;margin-top:8px;text-decoration:none" href="https://github.com/177mhwcanteen-cyber/177-MH-/releases/latest/download/mh-wet-canteen.apk" target="_blank" rel="noopener">⬇️ नया ऐप डाउनलोड करें</a></div>`;
+  if(SRG.unsupported)return `<div class="srg-warn">📲 इसके लिए <b>नया ऐप (APK)</b> चाहिए — एक बार डाउनलोड करके इंस्टॉल करें, फिर यहाँ "चालू" दिखेगा।<br><button type="button" class="big" style="display:block;width:100%;margin-top:8px" data-sak="get">⬇️ नया ऐप डाउनलोड करें</button></div>`;
   r=r||SRG.st||{};const on=!!r.on&&!SRG.off(),g=SRG.gaps(r),age=r.lastOk?Math.round((Date.now()-r.lastOk)/1000):-1;
   const live=on&&r.running&&age>=0&&age<180;
   return `<div class="srg-top ${live?"ok":on?"wait":"off"}"><b>${live?"✅ घंटी चालू है":on?"⏳ घंटी चालू हो रही है…":"⛔ इस फोन पर घंटी बंद"}</b>

@@ -16,7 +16,7 @@ const MB=b=>b==null?"—":b>=1073741824?(b/1073741824).toFixed(1)+" GB":Math.max
 const P=()=>{try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BtPrinter}catch(e){return null}};
 const has=f=>{const p=P();return !!(p&&typeof p[f]==="function"&&window.SE&&SE.isNative)};
 /* कभी न मिटने वाली चाबियाँ (फोन-याद) */
-SHL.KEEP=/^(se_outbox|se_tabs|se_cnt_|se_tok_|se_spare_no|se_dev|se_prn|se_printer|se_auth|se_pin|se_user|se_biller|se_settings|firebase|se_night|se_lite|se_srr|rep_|smn_|se_swhint)/;
+SHL.KEEP=/^(se_outbox|se_bkp_|sak_me|se_tabs|se_cnt_|se_tok_|se_spare_no|se_dev|se_prn|se_printer|se_auth|se_pin|se_user|se_biller|se_settings|firebase|se_night|se_lite|se_srr|rep_|smn_|se_swhint)/;
 SHL.SAFE=["se_wx"];/* दोबारा बन जाने वाली */
 SHL.lite=()=>{try{return localStorage.getItem("se_lite")==="1"}catch(e){return false}};
 SHL.setLite=function(on){try{localStorage.setItem("se_lite",on?"1":"0")}catch(e){}document.documentElement.classList.toggle("se-lite",!!on)};
@@ -108,7 +108,7 @@ SHL.open=async function(){const sh=document.getElementById("sheet");if(!sh)retur
   sh.innerHTML=`<div class="scrim" data-close><div class="sheet shl" role="dialog" aria-label="फोन की सेहत"><div class="grab"></div>
     <div class="sh-head"><div><h3>📱 फोन की सेहत</h3><span class="note">धीमा लगे तो यहीं से ठीक करें</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
     <div id="shlBody"><p class="note">⏳ फोन की जाँच…</p></div></div></div>`;
-  const o=await SHL.info();const b=document.getElementById("shlBody");if(b)b.innerHTML=SHL.bodyHTML(o)};
+  const o=await SHL.info();const b=document.getElementById("shlBody");if(b)b.innerHTML=SHL.bodyHTML(o)+(window.SAK&&S.isOwner?`<div class="card2" style="margin-top:10px"><h3>📲 सब फ़ोन के संस्करण</h3>${SAK.phonesHTML()}</div>`:"")};
 const redraw=async()=>{const b=document.getElementById("shlBody"),w=document.getElementById("shlWhoBody");if(!b&&!w)return;const o=await SHL.info();if(b)b.innerHTML=SHL.bodyHTML(o);if(w)w.innerHTML=SHL.whoBodyHTML(o)};
 SHL.redraw=redraw;
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-shl]");if(!b)return;e.preventDefault();const k=b.dataset.shl;
