@@ -34,6 +34,10 @@ SRG.isRK=o=>!!(window.SON&&SON.parse&&SON.parse(o).rk);
 SRG.rkNew=o=>{const t=window.SON&&SON.rkSt&&SON.rkSt[o.id];return !t||t==="new"};
 SRG.due=o=>{if(!o||o.status!=="new")return false;const age=Date.now()-(+o.ts||0),w=SRG.wait();if(SRG.isRS(o))return SRG.rsOn()&&age>=60000&&age<3*3600000;
   if(SRG.isRK(o))return age>=w*1000&&SRG.rkNew(o);return age>=Math.max(0,w-60)*1000};
+/* 🔥 13-12 (विक्रम जी, कोटा भरा): घंटी-सेवा हर पूछताछ पर Firebase की कम-से-कम 1 पढ़ाई खाती है (खाली नतीजा भी) — हर फ़ोन पर
+   हर 20 से. = दिन के ≈2,700 × 6-8 फ़ोन ≈ 20 हज़ार (मुफ़्त सीमा 50 हज़ार)। अब बारी 2 (दिनेश जी न्यू, तुरंत वाला) हर 30 से., बाकी
+   (बारी 1 और मालिक — इनकी घंटी वैसे भी 1-2 मिनट बाद) हर 60 से.। APK नहीं बदलता — अंतराल JS से जाता है। */
+SRG.every=()=>SRG.turn()==="2"?30:60;
 SRG.rsOpts=()=>{const rc=((window.SE_CONFIG||{}).stores||{}).rasoi||{};return {wait:SRG.wait(),rs:SRG.rsOn(),rsPid:String(rc.pid||""),rsKey:String(rc.key||"")}};
 SRG.key=()=>JSON.stringify(SRG.gOpts())+"|"+who()+"|"+SRG.turn();
 let au=null;SRG.play=function(t,loop){SRG.hush();if(!t||t==="sys")return;try{au=new Audio("sounds/"+t+".wav");au.loop=!!loop;au.play().catch(()=>{})}catch(e){}};
@@ -49,7 +53,7 @@ SRG.status=async function(consume){if(!SRG.native())return null;try{const r=awai
 SRG.start=async function(ask){if(!SRG.native()||SRG.unsupported)return null;
   try{const u=firebase.auth().currentUser;if(!u)return null;const fc=(window.SE_CONFIG||{}).firebase||{};
     const c=window.SON&&SON.cfg?SON.cfg():{};
-    const r=await BP().ringStart({rt:u.refreshToken||"",key:fc.apiKey||"",pid:fc.projectId||"",every:20,open:mins(c.open),close:mins(c.close),loud:LS.get("srg_soft")!=="1",tone:SRG.tone(),name:who(),ask:ask!==false,...SRG.gOpts(),...SRG.rsOpts()});
+    const r=await BP().ringStart({rt:u.refreshToken||"",key:fc.apiKey||"",pid:fc.projectId||"",every:SRG.every(),open:mins(c.open),close:mins(c.close),loud:LS.get("srg_soft")!=="1",tone:SRG.tone(),name:who(),ask:ask!==false,...SRG.gOpts(),...SRG.rsOpts()});
     SRG.st=r;SRG.ok=true;SRG._gk=SRG.key();return r}catch(e){if(isUnimpl(e))SRG.unsupported=true;return null}};
 /* ⏰ हर घंटे गल्ला गिनती की घंटी (APK 20-11-2026 से; पुरानी APK इन्हें अनदेखा करती है) — मालिक को 15 मिनट बाद, साथी को 2 मिनट बाद */
 SRG.gOpts=function(){try{const st=(typeof S!=="undefined"&&S.settings)||{},w=window.SG&&SG.win?SG.win():[7,22],on=st.gallaAlarm!==false&&(!window.SG||SG.hrs()===1)&&!(typeof S!=="undefined"&&S.isOwner);/* 06-12 (विक्रम जी): मालिक के फोन पर गल्ला-बज़र कभी नहीं — सिर्फ़ साथी; मालिक को ऐप खोलने पर चुप पट्टी */

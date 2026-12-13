@@ -53,7 +53,10 @@ async def main():
         starts = [c for c in rc if c[0] == "start"]
         assert starts, rc
         o = starts[0][1]
-        assert o["rt"] == "RT-123" and o["key"] == "AIzaTEST" and o["pid"] == "mh177-canteen" and o["every"] == 20 and o["open"] == 480 and o["close"] == 1260 and o["loud"] is True, o
+        assert o["rt"] == "RT-123" and o["key"] == "AIzaTEST" and o["pid"] == "mh177-canteen" and o["every"] == 60 and o["open"] == 480 and o["close"] == 1260 and o["loud"] is True, o
+        # 🔥 13-12: मालिक (बारी 3) हर 60 से. पूछे (पहले 20 से. = कोटा भरा); बारी 2 हर 30 से.
+        assert await pg.evaluate("localStorage.setItem('srg_turn','2'),SRG.every()") == 30
+        await pg.evaluate("localStorage.removeItem('srg_turn')")
         # 📶 12-12: मालिक का फ़ोन = बारी 3 (2 मिनट बाद), रसोई-नकल नहीं
         assert o["wait"] == 120 and o["rs"] is False, o
         # 3) इजाज़तें कम → शीट (दिन में एक बार) में सूची

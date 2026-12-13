@@ -17,6 +17,7 @@
 <script src="lib/vendor.js"></script>
 <script src="se-platform.js"></script>
 <script src="se-delta.js"></script>
+<script src="se-reads.js"></script>
 <script src="se-nutri.js"></script>
 <style>
 /* Layout: mandi-cart POS — sticky header + tabs, photo-tile grid, haldi-yellow total bar fixed at the bottom, sheets slide up */
@@ -2272,7 +2273,11 @@ function myToday(){const me=biller();const bl=liveBills().filter(b=>b.byName===m
 async function beat(){
   if(S.demo||!S.db||!biller()||document.hidden)return;
   const t=myToday();
-  try{await S.db.collection("presence").doc(hkey(biller())).set({name:biller(),ts:Date.now(),owner:!!S.isOwner,cart:cartTotal(),tabs:S.bt.length,n:t.n,amt:t.amt,pending:outbox().length,obErr:S.obErr||"",dv:1,...(window.SSW&&SSW.extra?SSW.extra():{})})}catch(e){}
+  const d={name:biller(),ts:Date.now(),owner:!!S.isOwner,cart:cartTotal(),tabs:S.bt.length,n:t.n,amt:t.amt,pending:outbox().length,obErr:S.obErr||"",dv:1,...(window.SSW&&SSW.extra?SSW.extra():{}),...(window.SRD&&SRD.beat?SRD.beat():{})};
+  /* 🔥 13-12 (कोटा भरा): हाज़िरी की हर लिखाई मालिक के फ़ोन की 1 पढ़ाई भी है — कुछ बदला न हो तो 45 से. नहीं, 2.5 मिनट में एक बार
+     ("चालू" 3 मिनट तक माना जाता है)। बिल/कतार/गलती/टैब/काम बदले तो तुरंत। बैटरी/नेट/रोज़ की पढ़ाई-गिनती अकेले बदलें तो नहीं। */
+  const k=JSON.stringify({...d,ts:0,bat:0,net:0,ip:0,rd:0});if(k===beat._k&&Date.now()-(beat._t||0)<150000)return;
+  try{await S.db.collection("presence").doc(hkey(biller())).set(d);beat._k=k;beat._t=Date.now()}catch(e){}
 }
 function agoTxt(ts){const m=Math.round((Date.now()-ts)/60000);return m<1?"अभी":m<60?m+" मिनट पहले":Math.round(m/60)+" घंटे पहले"}
 function liveHTML(){

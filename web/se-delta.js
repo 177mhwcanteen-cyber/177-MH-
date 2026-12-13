@@ -101,9 +101,9 @@ SDL.text=function(){const r=SDL.reads||{},tot=SDL.COLS.reduce((a,c)=>a+(+r[c]||0
   return SDL.COLS.map(c=>`${c}: ${SDL.mode[c]||"—"} · आज ${+r[c]||0}`).join("\n")+`\nकुल (इस फोन, आज): ${tot}`};
 const sheet=h=>{const sh=document.getElementById("sheet");if(sh)sh.innerHTML=`<div class="scrim" data-close><div class="sheet px sdl" role="dialog" aria-label="Firebase पढ़ाई">${h}</div></div>`};
 SDL.open=function(){try{const r=SDL.reads||{};const rows=SDL.COLS.map(c=>`<tr><td>${c}</td><td>${SDL.mode[c]||"—"}</td><td style="text-align:right">${+r[c]||0}</td></tr>`).join("");
-  const on=SDL.flag();sheet(`<div class="grab"></div><div class="sh-head"><div><h3>🔥 Firebase पढ़ाई (कोटा-बचाव)</h3><span class="note">फ्री प्लान: रोज़ 50,000 पढ़ाई सब फोन मिलाकर</span></div><button class="x" aria-label="बंद" onclick="closeSheet()">✕</button></div>
+  const on=SDL.flag();sheet(`<div class="grab"></div><div class="sh-head"><div><h3>🔥 Firebase पढ़ाई (कोटा-बचाव)</h3><span class="note">फ्री प्लान: रोज़ 50,000 पढ़ाई · 20,000 लिखाई, सब फोन मिलाकर</span></div><button class="x" aria-label="बंद" onclick="closeSheet()">✕</button></div>
   <div style="padding:10px 2px"><b>${on?"✅ चालू — फोन की याद + सिर्फ़ बदला सामान":"⏸️ अभी पहले जैसा (पूरा पढ़ना)"}</b><div class="note">${SDL.st||""}</div></div>
-  <table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left">संग्रह</th><th style="text-align:left">तरीका</th><th style="text-align:right">आज पढ़ा</th></tr>${rows}</table>
+  <table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left">संग्रह</th><th style="text-align:left">तरीका</th><th style="text-align:right">आज पढ़ा</th></tr>${rows}</table>${window.SRD&&SRD.html?SRD.html():""}
   <div class="srp-btns" style="margin-top:12px"><button class="big ghost" onclick="SDL.fresh()">🔄 सामान पूरा ताज़ा करें</button>${S.isOwner?`<button class="big" onclick="SDL.tryOn().then(()=>SDL.open())">🔁 फिर जाँचें</button>`:""}</div>`)}catch(e){}};
 
 /* शुरू: listeners index.html से (SDL.listen); यहाँ — मिटाए-निशान, घड़ी, मालिक की जाँच हर 30 मिनट */
