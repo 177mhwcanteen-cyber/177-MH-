@@ -44,11 +44,28 @@ SBB.jpPop=function(){const sh=document.getElementById("sheet");if(!sh)return;con
     if(o){const k=o.dataset.sbbjo;cl();if(k==="pc"){if(window.SPC&&SPC.open)SPC.open();else toast("ऐप अपडेट करें")}else{if(window.SRX&&SRX.open)SRX.open(null,{tab:"jch"});else toast("ऐप अपडेट करें")}return}
     if(e.target.closest("[data-close]"))cl()};
   setTimeout(()=>{const f=sh.querySelector("[data-sbbjo]");if(f)try{f.focus({preventScroll:true})}catch(x){}},30)};
-SBB.sxGo=function(){if(typeof S==="undefined")return;
+SBB.sxGo=function(){if(typeof S==="undefined")return;const hadQ=!!String(S.q||"").trim();
   if(typeof clearSearch==="function")clearSearch();else if(S.q){S.q="";const q=document.getElementById("q");if(q)q.value=""}
-  S.cat="sabzi";S.sub="all";S.flt="";try{if(window.SSX&&SSX.load)SSX.load()}catch(e){}
+  /* 13-12 (विक्रम जी): सब्ज़ी खुली हो तो दोबारा दबाने पर बंद = "सब" */
+  const back=S.cat==="sabzi"&&!S.flt&&!hadQ;S.cat=back?"all":"sabzi";S.sub="all";S.flt="";try{if(window.SSX&&SSX.load)SSX.load()}catch(e){}
   try{renderBill()}catch(e){}
   const g=document.getElementById("grid");if(g&&g.getBoundingClientRect().top<0)try{g.scrollIntoView({block:"start"})}catch(e){}};
+/* 13-12 (विक्रम जी): "सब" पर लौटते ही सामान सबसे ऊपर से दिखे — नीचे स्क्रॉल करके ढूँढना न पड़े */
+SBB.toTop=function(){const g=document.getElementById("grid");if(g&&g.getBoundingClientRect().top<0)try{g.scrollIntoView({block:"start"})}catch(e){}};
+/* 13-12: 🍜 फास्ट · 🍬 मिठाई · 🥡 डिस्पोज़ल — शीट खुली हो और वही बटन दोबारा दबे तो शीट बंद (window पर capture = se-fast/se-disp से पहले) */
+SBB.SHT={dpBtn:".dp-sh",ffBtn:".ff-sh:not(.dp-sh)",mtBtn:".ff-sh:not(.dp-sh)"};
+window.addEventListener("click",e=>{const t=e.target instanceof Element?e.target.closest("#dpBtn,#ffBtn,#mtBtn"):null;if(!t)return;
+  const sh=document.getElementById("sheet");if(!sh||!sh.querySelector(SBB.SHT[t.id]))return;
+  e.preventDefault();e.stopImmediatePropagation();try{closeSheet()}catch(x){sh.innerHTML=""}},true);
+/* 13-12: कुछ देर (2 मिनट) फ़ोन न छुआ जाए तो बिलिंग अपने-आप "सब" श्रेणी पर — बिल/ट्रे/खोज/खुली शीट को कभी नहीं छूता */
+SBB.IDLE=120e3;SBB._t=Date.now();
+["pointerdown","keydown","input","wheel"].forEach(ev=>window.addEventListener(ev,()=>{SBB._t=Date.now()},{capture:true,passive:true}));
+SBB.idleTick=function(){if(typeof S==="undefined"||S.tab!=="bill"||Date.now()-SBB._t<SBB.IDLE)return false;
+  if(S.cat==="all"&&S.sub==="all"&&!S.flt)return false;if(String(S.q||"").trim()||S.toolsOpen)return false;
+  const sh=document.getElementById("sheet");if(sh&&sh.children.length)return false;
+  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;
+  S.cat="all";S.sub="all";S.flt="";try{renderBill()}catch(e){}SBB.toTop();return true};
+setInterval(()=>{try{SBB.idleTick()}catch(e){}},10e3);
 const _old=typeof renderBcust==="function"?renderBcust:null;
 if(_old){renderBcust=function(){const b=document.getElementById("bcust");if(!b||b.contains(document.activeElement)&&b.querySelector("input"))return;
   b.className="bcust sbb";const h=SBB.bcustHTML();if(b._h!==h||!b.innerHTML.length){b._h=h;b.innerHTML=h}}}

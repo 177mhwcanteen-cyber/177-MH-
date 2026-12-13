@@ -1,0 +1,31 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-17",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "12-12 रात मनजीत भाई की फोटो: India Gate Mini Mogra II 10 KG नया ₹560; Snakker वेफ़र ₹5 पीस पर कंपनी बारकोड",
+ "items": [
+  {
+   "id": "b690225104203",
+   "name": "INDIA GATE MINI MOGRA II BASMATI RICE 10 KG",
+   "short": "INDIA GATE MINI MOGRA2 1",
+   "cat": "kirana",
+   "unit": "pc",
+   "barcode": "690225104203",
+   "sale": 560,
+   "ph": "541124bf"
+  },
+  {
+   "id": "g-priyagold-snakker-choco-wafer-20-g-box-3-pc",
+   "name": "PRIYAGOLD SNAKKER CHOCO WAFER 20 G 1 PC",
+   "short": "PRIYAGOLD SNAKKER CHOCO ",
+   "cat": "kirana",
+   "unit": "pc",
+   "barcode": "8906029790033",
+   "mrp": 5,
+   "sale": 5
+  }
+ ]
+}

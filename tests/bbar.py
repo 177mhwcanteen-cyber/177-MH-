@@ -85,6 +85,27 @@ async def main():
           quickAdd(it,1);await W(60);o.e3=!!document.getElementById('sbbEmpty');SBB.go(-1);await W(40);o.back=(document.getElementById('sbbFlash')||{}).className;
           SBB.doneFx({total:120,tok:7});await W(100);o.done=(document.getElementById('sbbDone')||{}).textContent;S.bt=[blankTab()];loadTab(0);refreshAfterCart();return o}""")
         print(g);assert g["e1"] and not g["e2"] and not g["e3"] and g["back"].startswith("on back") and "बिल" in g["done"] and "#7" in g["done"], g
+        # 13-12 (विक्रम जी): चुनी श्रेणी दोबारा दबाएँ = "सब"; 🥬 दोबारा = "सब"; 2 मिनट बेकार = अपने-आप "सब"; 🥡 दोबारा = शीट बंद
+        t=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.tab='bill';showTab();S.cat='all';S.sub='all';S.flt='';renderBill();await W(80);const o={};
+          const ch=[...document.querySelectorAll('#cats [data-cat]')].map(x=>x.dataset.cat).find(k=>k!=='all'&&k!=='mela');o.k=ch;
+          document.querySelector('#cats [data-cat="'+ch+'"]').click();await W(80);o.c1=S.cat;document.querySelector('#cats [data-cat="'+ch+'"]').click();await W(80);o.c2=S.cat;
+          document.querySelector('#cats [data-cat="all"]').click();await W(60);o.c3=S.cat;
+          document.querySelector('#btabs [data-sbbsx]').click();await W(120);o.s1=S.cat;document.querySelector('#btabs [data-sbbsx]').click();await W(120);o.s2=S.cat;
+          S.cat=ch;renderBill();SBB._t=Date.now()-60e3;o.i1=SBB.idleTick();o.i1c=S.cat;
+          SBB._t=Date.now()-130e3;const q=document.getElementById('q');q.value='bik';q.dispatchEvent(new Event('input',{bubbles:true}));await W(80);SBB._t=Date.now()-130e3;o.i2=SBB.idleTick();
+          q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));await W(80);if(document.activeElement)document.activeElement.blur();S.cat=ch;renderBill();SBB._t=Date.now()-130e3;o.i3=SBB.idleTick();o.i3c=S.cat;
+          return o}""")
+        print("toggle",t)
+        assert t["c1"]==t["k"] and t["c2"]=="all" and t["c3"]=="all", t
+        assert t["s1"]=="sabzi" and t["s2"]=="all", t
+        assert t["i1"] is False and t["i1c"]==t["k"] and t["i2"] is False and t["i3"] is True and t["i3c"]=="all", t
+        if await pg.evaluate("!!document.getElementById('dpBtn')&&!document.getElementById('dpBtn').hidden"):
+            await pg.click("#dpBtn");await pg.wait_for_timeout(250)
+            assert await pg.evaluate("!!document.querySelector('#sheet .dp-sh')"),"🥡 शीट खुली"
+            bx=await pg.evaluate("(()=>{const r=document.getElementById('dpBtn').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()")
+            await pg.mouse.click(bx[0],bx[1]);await pg.wait_for_timeout(250)
+            assert await pg.evaluate("!document.querySelector('#sheet .dp-sh')"),"🥡 दोबारा दबाने पर शीट बंद"
+            print("🥡 दोबारा = बंद ✓")
         await pg.screenshot(path=os.path.join(SHOTS,"bbar-rep.png"))
         # 🅰 भाग A: 1,2,4,6 बिल पर पट्टी एक ही लाइन (≤70px), 💲/📍 सिर्फ़ एक खाली बिल पर
         for vw in (360,400):

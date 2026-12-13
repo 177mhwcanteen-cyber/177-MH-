@@ -163,7 +163,7 @@ SOR.slipBytes=function(o,W){const U=window.SFP&&SFP.U;if(!U)return null;W=W||((w
     if(qm==="native"&&qr.dataset&&qr.dataset.text){B.raw(U.qrNative(qr.dataset.text,W));B.raw(0x0a)}
     else if(qr.dataset&&qr.dataset.crisp)B.raw(U.qrRaster(qr,W,qm==="img4"));
     B.raw(ESC,0x61,1);B.txt("UPI - 177 Wet Canteen");B.raw(0x0a)}
-  B.raw(ESC,0x61,1);B.txt("Thank you! - 177 Canteen");B.raw(0x0a,ESC,0x61,0);
+  B.raw(ESC,0x61,1);B.txt("Thank you! - 177 Wet Canteen");B.raw(0x0a,ESC,0x61,0);
   B.raw(ESC,0x64,4,GS,0x56,0x42,0);
   const u8=new Uint8Array(B.a);u8.textBytes=body;return u8};
 SOR.print=async function(id){const o=SOR.get(id);if(!o)return;

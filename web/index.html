@@ -1489,7 +1489,7 @@ $("#p-bill").addEventListener("click",e=>{
   const ni=e.target.closest("[data-newitem]");if(ni&&window.SR){SR.newItemSheet(ni.dataset.newitem);return}
   const m=e.target.closest("[data-mode]");if(m){setMode(m.dataset.mode);return}
   if(e.target.closest("[data-catset]")){openCatSet();return}
-  const c=e.target.closest("[data-cat]");if(c){if(c.dataset.cat==="mela"&&!melaOn()){if(S.isOwner)openCatSet();else toast("🎪 मेला अभी बंद है");return}S.cat=c.dataset.cat;S.sub="all";S.flt="";renderBill();return}
+  const c=e.target.closest("[data-cat]");if(c){if(c.dataset.cat==="mela"&&!melaOn()){if(S.isOwner)openCatSet();else toast("🎪 मेला अभी बंद है");return}{const k=c.dataset.cat;/* 13-12 (विक्रम जी): चुनी श्रेणी दोबारा दबाएँ = बंद, अपने-आप "सब" */S.cat=k!=="all"&&!S.flt&&S.cat===k?"all":k}S.sub="all";S.flt="";renderBill();if(S.cat==="all"&&window.SBB&&SBB.toTop)SBB.toTop();return}
   const sb=e.target.closest("[data-sub]");if(sb){S.sub=sb.dataset.sub;renderBill();return}
   const fl=e.target.closest("[data-flt]");if(fl){S.flt=S.flt===fl.dataset.flt?"":fl.dataset.flt;renderBill();return}
   const dc=e.target.closest("[data-dec]");if(dc){decItem(dc.dataset.dec);return}
