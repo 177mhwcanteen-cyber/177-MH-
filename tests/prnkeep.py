@@ -44,8 +44,8 @@ async def main():
           await SE.rawPrint('AA:BB:CC',btoa('\x1b@BILL'),'bill');o.k1=pc[0].keep;o.l1=pc[0].lead;o.L=SE.PAD.lead;
           /* 2) दूसरा बिल पुराने जुड़ाव पर — se_prnLast में "पहले से जुड़ा" */
           await SE.rawPrint('AA:BB:CC',btoa('\x1b@BILL2'),'bill');o.last=SFP.lastTxt();o.n2=pc.length;
-          /* 3) लेबल (TSPL/label) पर keep नहीं — पहले जैसा छापो-बंद करो */
-          await SE.rawPrint('AA:BB:CC',btoa('SIZE'),'label');o.k3=pc[2].keep;o.l3=pc[2].lead;
+          /* 3) लेबल (TSPL/label) पर keep नहीं — पहले जैसा छापो-बंद करो (अलग पता: बिल-प्रिंटर पर लेबल = प्रिंटर-पहरा SPG पूछता है) */
+          await SE.rawPrint('DD:EE:FF',btoa('SIZE'),'label');o.k3=pc[2].keep;o.l3=pc[2].lead;
           /* 4) se_prnKeep=0 → पुराना तरीका */
           localStorage.setItem('se_prnKeep','0');await SE.rawPrint('AA:BB:CC',btoa('\x1b@B'),'bill');o.k4=pc[3].keep;o.w0=SE.prnWarm();localStorage.removeItem('se_prnKeep');
           /* 5) जुड़ना फेल (कुछ छपा नहीं) → एक बार दोबारा, वही keep — पर्ची एक ही बार */
@@ -62,7 +62,7 @@ async def main():
           await W(100);o.cartN=S.cart.length;o.w8=wc.length-w8;
           localStorage.setItem('se_autoprn','0');SE._warmAt=0;const w9=wc.length;renderCart();await W(100);o.w9=wc.length-w9;localStorage.removeItem('se_autoprn');
           S.cart=[];renderCart();SE.isNative=was;localStorage.removeItem('se_prn');localStorage.removeItem('se_prn_t');localStorage.removeItem('se_prnLast');return o}""")
-        print(r)
+        print(r,flush=True)
         assert r["k1"]==60000 and r["l1"]==r["L"]==256, r
         assert r["n2"]==2 and "पहले से जुड़ा" in r["last"], r
         assert r["k3"]==0 and r["l3"]==0, r
