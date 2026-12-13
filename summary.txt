@@ -1,0 +1,11 @@
+layout exit 0
+e2e exit 0
+a11y exit 0
+PASS bbar
+PASS sabji
+PASS fast
+PASS menu
+PASS kabhi
+PASS polish
+PASS xyz
+PASS wt

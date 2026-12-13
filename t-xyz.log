@@ -1,0 +1,7 @@
+360 light {'sb': ['q', 'ffBtn', 'mtBtn', 'dpBtn'], 'last': 'xyBtn', 'search': 172, 'xy': [58, 48], 'ff': [46, 46, 46], 'row': 2, 'wide': True}
+360 dark {'sb': ['q', 'ffBtn', 'mtBtn', 'dpBtn'], 'last': 'xyBtn', 'search': 172, 'xy': [58, 48], 'ff': [46, 46, 46], 'row': 2, 'wide': True}
+412 light {'sb': ['q', 'ffBtn', 'mtBtn', 'dpBtn'], 'last': 'xyBtn', 'search': 224, 'xy': [58, 48], 'ff': [46, 46, 46], 'row': 2, 'wide': True}
+412 dark {'sb': ['q', 'ffBtn', 'mtBtn', 'dpBtn'], 'last': 'xyBtn', 'search': 224, 'xy': [58, 48], 'ff': [46, 46, 46], 'row': 2, 'wide': True}
+{'n': {'LOLLIPOP': {'n': 'LOLLIPOP', 'r': 20, 'c': 1, 's': 20, 'ts': 1797129736880, 'bn': 'विक्रम जी'}, 'थैली': {'n': 'थैली', 'r': 2, 'c': 1, 's': 2, 'ts': 1797129736880, 'bn': 'विक्रम जी'}}}
+XYZ ऊँचाई 260.1875
+✅ पूरा टेस्ट पास — XYZ
