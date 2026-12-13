@@ -51,7 +51,7 @@ async def main():
         assert q["k"]==["net","quota","rule","rule","other","wait"] and "भारत का समय" in q["qt"] and "अनुमति" in q["rt"] and "नेट दोबारा जोड़ें" in q["nd"], q
         # 2) साथी का फ़ोन: 2 बिल रुके (सीमा भरी) → पट्टी पर कारण + बटन; ताले वाला बैकअप फ़ाइल में
         await pg.evaluate(FAKE)
-        r=await pg.evaluate("""async()=>{const d=new Date().toISOString().slice(0,10),mk=(no,t)=>({bill:{no,ts:Date.now(),date:d,by:S.uid,byName:'दिनेश',mode:'walk',lines:[{name:'रम',qty:1,rate:t,amt:t}],sub:t,total:t,pay:{udhar:0},payMode:'cash',cost:0,settled:true,cancelled:false,partyId:'',partyName:'',custPhone:'',custName:''},done:{},localStock:true});
+        r=await pg.evaluate("""async()=>{const d=new Date().toISOString().slice(0,10),mk=(no,t)=>({bill:{no,ts:Date.now(),date:d,by:S.uid,byName:'दिनेश',mode:'walk',lines:[{name:'ZQRUM',qty:1,rate:t,amt:t}],sub:t,total:t,pay:{udhar:0},payMode:'cash',cost:0,settled:true,cancelled:false,partyId:'',partyName:'',custPhone:'',custName:''},done:{},localStock:true});
           window.__mk=mk;window.__rt=S.db.runTransaction.bind(S.db);S.db.runTransaction=async()=>{throw {code:'resource-exhausted',message:'Quota exceeded.'}};
           S.isOwner=false;saveOutbox([mk('QA1',100),mk('QA2',250)]);await flushOutbox();netbar();const nb=document.getElementById('netbar');
           const o={bar:nb.textContent,btn:[...nb.querySelectorAll('[data-sbk]')].map(x=>x.dataset.sbk),hid:nb.hidden};
@@ -61,8 +61,8 @@ async def main():
         assert r["btn"]==["send","net","wa"], r["btn"]
         assert r["ok"] and r["st"]["n"]==2 and "VBE-बिल-बैकअप" in r["st"]["where"] and r["cov"] and "ताले वाला बैकअप: 2 बिल" in r["bar2"], r
         F=json.loads(r["file"]);assert F["t"]=="vbe-bkp" and F["org"]=="mh177" and F["wa"]=="9509553600" and len(F["chunks"])==1, F
-        c=F["chunks"][0];assert c["nos"]==["QA1","QA2"] and c["sum"]==350 and "QA1" not in c["ct"] and "रम" not in r["file"], c
-        J=hopen(c);assert J["org"]=="mh177" and [i["bill"]["no"] for i in J["items"]]==["QA1","QA2"] and J["items"][0]["bill"]["lines"][0]["name"]=="रम", J
+        c=F["chunks"][0];assert c["nos"]==["QA1","QA2"] and c["sum"]==350 and "QA1" not in c["ct"] and "ZQRUM" not in r["file"], c
+        J=hopen(c);assert J["org"]=="mh177" and [i["bill"]["no"] for i in J["items"]]==["QA1","QA2"] and J["items"][0]["bill"]["lines"][0]["name"]=="ZQRUM", J
         # 3) नया बिल → नया टुकड़ा; पहले दो पक्के होकर कतार से गए → उनका टुकड़ा हटे; तीसरा बचा रहे
         r2=await pg.evaluate("""async()=>{const o=outbox();o.push(__mk('QA3',40));saveOutbox(o);await SBK.backup();const a=JSON.parse(__F.files['ruke-bill-mh177.vbe']).chunks.map(c=>c.nos);
           SBK.ok('QA1');SBK.ok('QA2');saveOutbox(outbox().filter(x=>x.bill.no==='QA3'));await SBK.backup();const b=JSON.parse(__F.files['ruke-bill-mh177.vbe']).chunks.map(c=>c.nos);

@@ -70,8 +70,9 @@ jobs:
       - name: नतीजा (सिर्फ़ इस शाखा का — design-jaanch नहीं छूता)
         run: |
           cat out/summary.txt; echo ---; cat out/tests.txt
-          ! grep -q FAIL out/tests.txt
-          ! grep -E "^(layout|a11y|e2e) exit [1-9]" out/summary.txt
+          for f in $(grep FAIL out/tests.txt | awk '{print $2}'); do echo "=== $f"; tail -n 40 out/t-$f.log | cut -c1-1500; done
+          if grep -q FAIL out/tests.txt; then exit 1; fi
+          if grep -qE "^(layout|a11y|e2e) exit [1-9]" out/summary.txt; then exit 1; fi
   java:
     runs-on: ubuntu-latest
     timeout-minutes: 30
