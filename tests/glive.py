@@ -68,6 +68,12 @@ async def main():
         assert st[0][:3]==["open",2000,2000] and ["out",300,2200,0] in st and any(e[0]=="cnt" and e[3]==-100 for e in st) and st[-1][2]==2900 and r["sr"]==len(st), st
         assert "गल्ले की कहानी" in r["txt"] and "100 कम" in r["txt"], r["txt"]
         assert "200 कम" in r["txt"] and "विक्रम जी को दिए" in r["txt"], r["txt"]
+        # 📱 13-12 चरण 3: लाइव कार्ड में UPI मिलान (ऐप बनाम साथी का लिखा)
+        u=await pg.evaluate("""()=>{const t=Date.now();const a=SG.upiLiveHTML();S.galla.push({id:'c3',kind:'count',ts:t,total:2900,upi:999,byName:'दिनेश जी'});const b=SG.upiLiveHTML();
+          S.galla.find(g=>g.id==='c3').upi=500;const c=SG.upiLiveHTML();S.galla=S.galla.filter(g=>g.id!=='c3');renderDay();
+          return {a,b,c,card:(document.querySelector('.glv')||{}).innerHTML||''}}""")
+        print("UPI",u["a"][-90:],"|",u["c"][-60:])
+        assert "999" in u["a"] and "अभी UPI नहीं लिखा" in u["a"] and "मिला" in u["b"] and "499 कम" in u["c"] and "glv-upi" in u["card"], u
         assert not [e for e in errs if "404" not in e], errs
         print("✅ गल्ला-लाइव टेस्ट पास")
         await b.close()
