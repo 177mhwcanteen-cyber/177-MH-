@@ -526,14 +526,18 @@ function dayMoney(rows){
   const cogs=r2(openVal+buyAll-instVal-closeVal);
   const sales=sum(sale,b=>b.total);let profit=r2(sales-cogs),noCostAmt=0;
   /* 04-12 (#79): दुकान का माल (रोज़ की गिनती वाली पंक्तियाँ नहीं) — मुनाफ़ा बिल-पंक्तियों के खरीद भाव से; जिसका खरीद भाव नहीं, उसकी बिक्री नहीं गिनी */
-  const byBills=!rows.length&&SF.billProfit;if(byBills){profit=0;sale.forEach(b=>{const x=SF.billProfit(b);if(x){profit+=x.p;noCostAmt+=x.missAmt||0}});profit=r2(profit);noCostAmt=r2(noCostAmt)}
-  const expSale=r2(rows.reduce((a,r)=>{const used=r.avail-r.instQ-(r.close!=null?r.close:Math.max(0,r.expect))-r.waste;return a+Math.max(0,used)*(+r.it.sale||0)},0));
+  /* 13-12 महा-जाँच (b/c): 177 में हर सामान की रात की गिनती नहीं होती → कल/आज रात = 0, लागत 0, मुनाफ़ा = पूरी बिक्री (12-12: ₹40,850) दिखता था।
+     अब रात की गिनती/कल रात का माल न हो तो मुनाफ़ा बिल-पंक्तियों के खरीद भाव से; खरीद भाव न हो तो वह बिक्री "अनजान"; बोर्ड भाव भी बिल-पंक्तियों से। */
+  const noNight=!rows.some(r=>r.close!=null||r.prev>0);
+  const byBills=(!rows.length||noNight)&&SF.billProfit;if(byBills){profit=0;sale.forEach(b=>{const x=SF.billProfit(b);if(x){profit+=x.p;noCostAmt+=x.missAmt||0}});profit=r2(profit);noCostAmt=r2(noCostAmt)}
+  const expSale=byBills?SF.boardSale(sale):r2(rows.reduce((a,r)=>{const used=r.avail-r.instQ-(r.close!=null?r.close:Math.max(0,r.expect))-r.waste;return a+Math.max(0,used)*(+r.it.sale||0)},0));
   const gap=r2(expSale-sales);
   const html=`<div class="card2"><h3>📊 आज का पूरा हिसाब ${allClosed?"":'<span class="pill blue">रात का स्टॉक बाकी — अभी अंदाज़ा</span>'}</h3>
-    <div class="stkmeta"><span>कल रात बचा माल (खरीद भाव)</span><b>${rs(openVal)}</b></div>
+    ${byBills?`<p class="note" style="margin:0 0 4px">रात की गिनती नहीं — मुनाफ़ा हर बिल-पंक्ति के खरीद भाव से</p>
+    <div class="stkmeta"><span>आज की खरीद (${livePurch().length} बिल)</span><b>${rs(buyAll)}</b></div>`:`<div class="stkmeta"><span>कल रात बचा माल (खरीद भाव)</span><b>${rs(openVal)}</b></div>
     <div class="stkmeta"><span>+ आज की खरीद (${livePurch().length} बिल)</span><b>${rs(buyAll)}</b></div>
     <div class="stkmeta"><span>− संस्थाओं को दिया</span><b>${rs(instVal)}</b></div>
-    <div class="stkmeta"><span>− आज रात बचा माल</span><b>${rs(closeVal)}</b></div>
+    <div class="stkmeta"><span>− आज रात बचा माल</span><b>${rs(closeVal)}</b></div>`}
     <div class="amtline" style="margin:0"><span>= ग्राहकों को बिका माल (लागत)</span><b>${rs(byBills?r2(sales-noCostAmt-profit):cogs)}</b></div>
     <div class="stkmeta"><span>ग्राहकों से बिक्री</span><b>${rs(sales)}</b></div>
     <div class="amtline" style="margin:0;background:${profit>=0?"var(--leaf-bg,#e7f5ec)":"var(--chili-bg)"}"><span>असली मुनाफ़ा</span><b style="color:${profit>=0?"var(--leaf)":"var(--chili)"}">${rs(profit)}</b></div>
@@ -541,8 +545,11 @@ function dayMoney(rows){
     <div class="stkmeta"><span>मैनेजर के भाव पर बिक्री होनी चाहिए थी</span><b>${rs(expSale)}</b></div>
     ${Math.abs(gap)>=20?`<div class="${gap>0?"warn":"note"}" style="margin:0">${gap>0?`⚠ ${rs(gap)} की बिक्री कम आई — कम भाव, मुफ्त, खराब या माल कम`:`बोर्ड भाव से ${rs(-gap)} ज़्यादा बिका`}</div>`:'<span class="pill green">✓ बिक्री भाव के हिसाब से ठीक</span>'}
   </div>`;
-  return {html,openVal,buyAll,instVal,closeVal,cogs,sales,profit,expSale,gap};
+  return {html,openVal,buyAll,instVal,closeVal,cogs,sales,profit,expSale,gap,byBills:!!byBills,noCostAmt,known:r2(sales-noCostAmt)};
 }
+/* 13-12 महा-जाँच: बोर्ड भाव पर कितनी बिक्री होनी थी — बिल-पंक्तियों से (मात्रा × बोर्ड/बिक्री भाव; XYZ नहीं, मुफ्त भी गिना) */
+SF.boardSale=function(sale){let a=0;(sale||[]).forEach(b=>(b.lines||[]).forEach(l=>{if(l.id==="xyz")return;const it=l.id?item(l.id):null;
+  const bd=num(l.board)||num(it&&it.sale)||num(l.rate);a+=num(l.qty)*bd}));return r2(a)};
 SF.dayKpi=()=>{const rows=dayRows().filter(r=>r.active);return {buy:dayMoney(rows).buyAll,short:r2(rows.reduce((a,r)=>a+(r.flag?r.short*(+r.it.sale||0):0),0))}};
 /* 🌙 रात का स्टॉक — साथी एक बार लिखे (बिना "होना चाहिए" देखे); फर्क की जानकारी सिर्फ़ मालिक को, फैसला मालिक का */
 const nTol=r=>r.it.unit==="kg"?Math.max(0.2,r2(r.avail*0.03)):0.99;
@@ -743,10 +750,12 @@ F. **कौन सा आँकड़ा अधूरा है** — जो ऐ
 - कुल बिल: ${all.length} (रद्द ${all.length-bills.length}) · ग्राहक बिल ${sale.length} · संस्था बिल ${inst.length}
 - ग्राहकों से बिक्री: ₹${M.sales} · नकद ₹${sum(sale,b=>b.pay&&b.pay.cash)} · UPI ₹${sum(sale,b=>b.pay&&b.pay.upi)} · उधार ₹${sum(sale,b=>b.pay&&b.pay.udhar)}
 - संस्था को दिया: ₹${M.instVal}
-- माल खरीद: ₹${M.buyAll} (${livePurch().length} बिल)
-- कल रात का माल (खरीद भाव): ₹${M.openVal} · आज रात का माल: ₹${M.closeVal}${rows.length&&rows.every(r=>r.close!=null)?"":" ⚠ (रात का स्टॉक पूरा नहीं लिखा — अंदाज़ा)"}
-- ऐप का निकाला मुनाफ़ा (खर्च घटाए बिना): ₹${M.profit}
-- बोर्ड भाव से बिक्री होनी चाहिए थी: ₹${M.expSale} · असल ₹${M.sales} · फर्क ₹${M.gap}
+- माल खरीद (ऐप में चढ़ी): ₹${M.buyAll} (${livePurch().length} बिल)${livePurch().length?"":" ⚠ आज ऐप में कोई खरीद नहीं चढ़ी — खरीद-बही (GitHub) वाली अलग है"}
+${M.byBills?`- 🌙 रात की गिनती नहीं हुई → मुनाफ़ा हर बिल-पंक्ति के खरीद भाव से
+- असली मुनाफ़ा (जिन सामान का खरीद भाव पता है): ₹${M.profit} — ₹${M.known} की बिक्री पर
+- ⚠ मुनाफ़ा अनजान: ₹${M.noCostAmt} की बिक्री के सामान का खरीद भाव नहीं (इसे मुनाफ़ा मत मानो)`:`- कल रात का माल (खरीद भाव): ₹${M.openVal} · आज रात का माल: ₹${M.closeVal}${rows.length&&rows.every(r=>r.close!=null)?"":" ⚠ (रात का स्टॉक पूरा नहीं लिखा — अंदाज़ा)"}
+- ऐप का निकाला मुनाफ़ा (खर्च घटाए बिना): ₹${M.profit}`}
+- बोर्ड भाव से बिक्री होनी चाहिए थी: ₹${M.expSale} · असल ₹${M.sales} · फर्क ₹${M.gap}${M.byBills?" (बिल-पंक्तियों से: मात्रा × बोर्ड भाव)":""}
 `;
   if(C)t+=`
 ## 2. गल्ला मिलान (नकद)
@@ -754,10 +763,16 @@ F. **कौन सा आँकड़ा अधूरा है** — जो ऐ
 - + नकद बिक्री: ₹${C.cashSale}
 - + उधारी की नकद वसूली: ₹${C.jamaCash}
 - − नकद खर्च + गल्ले से खरीद: ₹${C.khCash}
-- = गल्ले में होना चाहिए: ₹${C.expected}
+- − गल्ले से पैसा दिया/निकाला (वापस आया घटाकर): ₹${C.out||0}
+- ± ↩️ वापसी (ग्राहक को नकद लौटाया − / मिला +): ₹${C.rv||0}
+- = गल्ले में होना चाहिए: ₹${C.expected}${Math.abs(r2(C.float+C.cashSale+C.jamaCash-C.khCash-(C.out||0)+(C.rv||0))-C.expected)>0.5?" ⚠ जोड़ मेल नहीं खाता":" (जोड़ ✓)"}${SF.gallaRowsText()}
 - गिना हुआ: ${C.counted==null?"⚠ गिना ही नहीं गया":"₹"+C.counted+(S.close&&S.close.byName?" ("+S.close.byName+" ने "+ftime(S.close.ts)+" पर गिना)":"")}
 - फर्क: ${C.diff==null?"—":"₹"+C.diff}
 - कुल खर्च (नकद+UPI): ₹${C.khAll}
+`;
+  else t+=`
+## 2. गल्ला मिलान (नकद)
+⚠ आज गल्ला न खोला गया, न गिना गया
 `;
   t+=`
 ## 3. माल का मिलान (हर सामान)
@@ -840,7 +855,39 @@ ${SF.copyAuditText()}
 ---
 (ऊपर की हिदायत के हिसाब से A से F तक जवाब दें।)
 `;
+  try{t+="\n## 13. 🤖 मशीन-डेटा (हिसाब-रिपो का aaj.json इसी से — AI इसे न पढ़े, ऊपर की तालिकाएँ पढ़े)\n<!--JSON\n"+JSON.stringify(await SF.auditData(d,{all,bills,sale,inst,rows,M,C}))+"\nJSON-->\n"}catch(e){t+="\n(मशीन-डेटा नहीं बना: "+String(e&&e.message||e).slice(0,60)+")\n"}
   return t;
+};
+/* 13-12 महा-जाँच: गल्ले की हर एंट्री — किसने, कब, क्या (पैक में) */
+SF.gallaRowsText=function(){try{const L=(window.SG&&SG.list?SG.list():[]).filter(g=>g.kind!=="count");if(!L.length)return "";
+  const K={open:"खोला",close:"बंद/गिना",out:"पैसा दिया",in:"गल्ले में डाला",back:"बचे पैसे वापस",khula:"खुले का डिब्बा",krefill:"खुले भरे",kset:"खुले तय",kcnt:"खुले गिने"};
+  return "\n- गल्ले की एंट्री: "+L.map(g=>ftime(g.ts)+" "+(K[g.kind]||g.kind)+" ₹"+num(g.total)+" ("+(g.byName||"")+(g.to||g.person?" → "+(g.to||"")+" "+(g.person||""):"")+(g.note?" · "+g.note:"")+")").join("; ")}catch(e){return ""}};
+/* 13-12 महा-जाँच: हिसाब-रिपो के लिए साफ़ आँकड़े (ताले में ही जाते हैं; हिसाब-रिपो निजी) */
+SF.auditData=async function(d,X){
+  const {all,sale,inst,rows,M,C}=X;const sum=(a,f)=>r2(a.reduce((x,y)=>x+num(f(y)),0));
+  const hrs={},items={},staff={},ex={xyz:[0,0],disc:[0,0],free:[0,0],chg:[0,0],cancel:[0,0],edit:0,due:[0,0]};
+  sale.forEach(b=>{const h=new Date(b.ts).getHours(),o=hrs[h]||(hrs[h]=[0,0]);o[0]++;o[1]=r2(o[1]+num(b.total))});
+  (X.bills||[]).forEach(b=>{const k=b.byName||"—",o=staff[k]||(staff[k]={n:0,sale:0,cash:0,upi:0,ud:0,inst:0,first:b.ts,last:b.ts});o.n++;o.first=Math.min(o.first,b.ts);o.last=Math.max(o.last,b.ts);
+    if(b.mode==="inst")o.inst=r2(o.inst+num(b.total));else{o.sale=r2(o.sale+num(b.total));o.cash=r2(o.cash+num(b.pay&&b.pay.cash));o.upi=r2(o.upi+num(b.pay&&b.pay.upi));o.ud=r2(o.ud+num(b.pay&&b.pay.udhar))}
+    if(num(b.disc)>0){ex.disc[0]++;ex.disc[1]=r2(ex.disc[1]+num(b.disc))}if(b.settled===false){ex.due[0]++;ex.due[1]=r2(ex.due[1]+num(b.total))}ex.edit+=(b.edits||[]).length;
+    (b.lines||[]).forEach(l=>{if(l.id==="xyz"){ex.xyz[0]++;ex.xyz[1]=r2(ex.xyz[1]+num(l.amt));return}
+      const it=l.id?item(l.id):null,bd=num(l.board)||num(it&&it.sale)||num(l.rate);
+      if(l.free){ex.free[0]++;ex.free[1]=r2(ex.free[1]+num(l.qty)*bd)}else if(l.changed){ex.chg[0]++;ex.chg[1]=r2(ex.chg[1]+(num(l.board)-num(l.rate))*num(l.qty))}
+      if(b.mode==="inst")return;const c=SF.lineCost(l,b.date||d),id=l.id||("n:"+l.name);
+      const o=items[id]||(items[id]={n:(it&&it.name)||l.realName||l.name,u:(it&&it.unit)||l.unit||"",c:(it&&(typeof mcat==="function"?mcat(it):it.cat))||"",q:0,a:0,bd:0,ca:0,ka:0});
+      o.q=r2((o.q+num(l.qty))*1000)/1000;o.a=r2(o.a+(l.free?0:num(l.amt)));o.bd=r2(o.bd+num(l.qty)*bd);if(c>0){o.ka=r2(o.ka+(l.free?0:num(l.amt)));o.ca=r2(o.ca+num(l.qty)*c)}})});
+  all.filter(b=>b.cancelled).forEach(b=>{ex.cancel[0]++;ex.cancel[1]=r2(ex.cancel[1]+num(b.total))});
+  let stock=null,neg=[];try{if(window.SNT&&d===today()){await SNT.load();const x=SNT.calc();stock={};(x.stock||[]).forEach(r=>{stock[r.id||r.name]=[r.name,num(r.now),num(r.sold),num(r.in),r.unit||""]});neg=(x.stock||[]).filter(r=>num(r.now)<0).map(r=>[r.name,num(r.now),num(r.in),num(r.sold)])}}catch(e){}
+  const L=k=>{try{return window.SUD&&SUD.list?SUD.list(k):[]}catch(e){return []}};
+  const G=window.SG&&SG.list?SG.list():[];
+  return {v:1,org:(window.SE_CONFIG&&SE_CONFIG.org)||"",d,ts:Date.now(),ver:(window.SE&&SE.version)||"",
+    sale:{tot:M.sales,n:sale.length,cash:sum(sale,b=>b.pay&&b.pay.cash),upi:sum(sale,b=>b.pay&&b.pay.upi),ud:sum(sale,b=>b.pay&&b.pay.udhar),inst:M.instVal,instN:inst.length,board:M.expSale,profit:M.profit,known:M.known!=null?M.known:r2(M.sales-(M.noCostAmt||0)),noCost:M.noCostAmt||0,byBills:!!M.byBills},
+    purch:{n:livePurch().length,amt:M.buyAll},hrs,items,staff,ex,
+    galla:C?{float:C.float,cashSale:C.cashSale,jama:C.jamaCash,kh:C.khCash,out:C.out||0,rv:C.rv||0,exp:C.expected,counted:C.counted,diff:C.diff,rows:G.filter(g=>g.kind!=="count").map(g=>[g.kind,num(g.total),g.byName||"",g.to||g.person||"",g.ts])}:null,
+    price:(S.priceLog||[]).filter(l=>dOf(l.ts)===d&&l.field!=="cost").map(l=>[l.name,num(l.old),num(l.new),l.byName||"",l.ts]),
+    night:{done:!!(S.stock&&S.stock.nightTs),by:(S.stock&&S.stock.nightBy)||""},
+    kharch:(S.kharch||[]).map(k=>[k.what||k.note||k.name||"",num(k.amt),k.mode==="upi"?"upi":"cash",k.byName||""]),
+    stock,neg,flags:{noCost:L("cost").length,noMrp:L("mrp").length,noRack:L("rack").length,overMrp:L("overmrp").map(i=>[i.name,num(i.sale),num(i.mrp)]),loss:L("loss").map(i=>[i.name,num(i.sale)])}};
 };
 const dOf=ts=>today(new Date(ts));
 SF.auditCopy=async function(){
