@@ -58,6 +58,20 @@ async def main():
         assert r["x"][:3]==[300,2,1] and r["x"][3]=="CHAI PATTI" and r["x"][4]==2, r
         assert r["g"]==[True,True,False] and r["k"]==[True,1,2] and r["sc"]==[True,7], r
         assert r["cr"]==["no","ok","ok"], r
+        # ---- ➖ 13-12 चरण 2: माइनस की जड़ (नई पढ़ाई नहीं, स्टॉक अपने-आप नहीं बदलता) ----
+        r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const Bi=item('k1002'),C=item('k1003'),bn=Bi.name;
+          S.purchHist=[];S.purch=[];o.w1=SIV.negWhy(C).k;
+          Bi.name=C.name+' (1 PC)';const w=SIV.negWhy(C);o.w2=[w.k,w.sib];Bi.name=bn;
+          S.purchHist=[{id:'p1',date:today(),lines:[{id:'k1003',qty:5}]},{id:'p2',cancelled:true,lines:[{id:'k1003',qty:50}]}];S.purch=[{id:'p1',lines:[{id:'k1003',qty:5}]}];
+          const w3=SIV.negWhy(C);o.w3=[w3.k,w3.b];S.purchHist=[];S.purch=[];
+          const s0=S.pstock.k1003.qty;await SIV.open('gap');await W(300);document.querySelector('.siv-sh [data-sivg="neg"]').click();await W(150);
+          o.row=!!document.querySelector('.siv-sh tr[data-negk="nobuy"]');o.why=(document.querySelector('.siv-sh .siv-why')||{}).innerText||'';
+          document.querySelector('.siv-sh [data-sivcnt="k1003"]').click();await W(200);o.cnt=!!document.getElementById('sivN');o.same=S.pstock.k1003.qty===s0;
+          if(typeof closeSheet==='function')closeSheet();await W(100);return o}""")
+        print(r)
+        assert r["w1"]=="nobuy" and r["w2"]==["link","k1002"] and r["w3"]==["more",5], r
+        assert r["row"] and "खरीद" in r["why"] and r["cnt"] and r["same"], r
+        print("✓ माइनस की जड़ (जुड़वाँ/खरीद नहीं/ज़्यादा बिका) + 🔢 गिनें")
         # ---- मालिक: शीट, सब टैब, गिनती + स्कैन ----
         r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};
           o.menu=!!(window.SMN&&SMN.ACTS.find(a=>a.k==='siv'));
