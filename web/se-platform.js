@@ -570,6 +570,15 @@ SE.escpos=canvasToEscPos;
 SE.canDirect=r=>SE.isNative||!!(window.SDK&&SDK.has(r));
 /* 04-12: धीमी, पक्की छपाई — टुकड़ा/विराम (नया APK इन्हें मानता है; पुराना अनदेखा करता है) · docs/पर्ची-छपाई-मज़बूत-प्रॉम्प्ट-04-12.txt */
 SE.PACE={safe:[128,25],slow:[96,40],mid:[192,20],fast:[256,15]};/* 12-12: mid ≈ 9.6 KB/s — 🖨️ प्रिंटर-शीट में चुनें (SFP) */
+/* 🔌 13-12 (Sentry CANTEEN-1: बिल छपाई 9-14 से., उसमें 5.9 से. सिर्फ़ Bluetooth जुड़ना): जुड़ाव कितनी देर खुला रहे —
+   se_prnKeep (ms) फोन में, पहले से 60 से.; "0" = पुराना तरीका (हर बार जोड़ो-बंद करो, जैसे एक प्रिंटर कई फोन से)।
+   SE.prnWarm() = बिल में सामान आते ही पहले से जोड़ दो (20 से. में एक बार, छपाई चलते नहीं) — पुराने APK में warm नहीं, चुपचाप छोड़ो। */
+SE.prnKeep=function(){const v=ls.get("se_prnKeep");if(v==null||v==="")return 60000;const n=+v;return n>0?Math.min(180000,Math.max(5000,n)):0};
+SE._warmAt=0;
+SE.prnWarm=function(){try{if(!SE.isNative||!SE.printer||!SE.printer.addr||SE.printer.type==="tspl"||SE.printBusy)return false;
+  const k=SE.prnKeep();if(!k)return false;const now=Date.now();if(now-SE._warmAt<20000)return false;SE._warmAt=now;
+  if(!N.BtPrinter||typeof N.BtPrinter.warm!=="function")return false;
+  Promise.resolve(N.BtPrinter.warm({address:SE.printer.addr,keep:k})).catch(()=>{});return true}catch(e){return false}};
 SE.prnPace=function(){const k=ls.get("se_prnPace")||"safe";return SE.PACE[k]||SE.PACE.safe};
 /* 🛡️ 06-12 (विक्रम जी: टोकन की जगह उल्टे-सीधे अक्षर, QR का नीचे का हिस्सा बिगड़ा): छपाई ख़त्म होते ही Bluetooth बंद → आख़िरी कुछ बाइट
    प्रिंटर तक पहुँचे ही नहीं → QR अधूरा → अगले काम (टोकन) की शुरुआत QR में खप गई, बाकी टोकन-तस्वीर अक्षर बनकर छपी।
@@ -586,12 +595,16 @@ SE._rawPrint=async function(addr,data,r){const t0=Date.now();const rep=(m,x)=>{t
   try{let res;if(SE.isNative){const [chunk,delay]=SE.prnPace();if(r==="bill"&&!(SE.printer&&SE.printer.type==="tspl"))data=SE.padJob(data);
       /* 11-12 (ऑडिट-2 बात 23, Sentry CANTEEN-3): Bluetooth का पहला जुड़ाव कभी-कभी "read failed, socket might closed" — तब कुछ छपा ही नहीं,
          इसलिए 0.8 से. रुककर एक बार फिर। "Broken pipe" (आधा छपा) पर दोबारा नहीं — वरना पर्ची/लेबल दो बार। */
-      try{res=await N.BtPrinter.print({address:addr,data,chunk,delay})}
-      catch(e1){if(!SE.btRetryable(e1))throw e1;await new Promise(z=>setTimeout(z,800));res=await N.BtPrinter.print({address:addr,data,chunk,delay})}}
+      /* 13-12: बिल-प्रिंटर का जुड़ाव 60 से. खुला (keep) — अगला बिल बिना 6 से. जुड़े; lead = आगे की खाली बाइट (टूटा पुराना जुड़ाव
+         इन्हीं के अंदर पकड़ा जाए तो APK नया जुड़ाव बनाकर पूरा काम एक बार भेजता है — पर्ची दो बार नहीं)। पुराना APK दोनों अनदेखा करता है। */
+      const isBill=r==="bill"&&!(SE.printer&&SE.printer.type==="tspl"),keep=isBill?SE.prnKeep():0,lead=isBill?SE.PAD.lead:0;
+      try{res=await N.BtPrinter.print({address:addr,data,chunk,delay,keep,lead})}
+      catch(e1){if(!SE.btRetryable(e1))throw e1;await new Promise(z=>setTimeout(z,800));res=await N.BtPrinter.print({address:addr,data,chunk,delay,keep,lead})}
+      if(isBill&&keep)SE._warmAt=Date.now()}
     else res=await SDK.send(r||"label",data);
     /* 09-12: छपाई 8 से.+ = Sentry में "छपाई धीमी" (विक्रम जी: प्रिंट मुश्किल से) · 11-12: साथ में QR-तरीका और रफ़्तार, ताकि कारण दिखे */
     /* 12-12: नया APK बताता है जुड़ने (conn) और भेजने (send) में कितना समय गया — कारण साफ़ दिखे; फोन में आख़िरी छपाई का हाल se_prnLast */
-    const tm=res&&typeof res==="object"&&res.conn!=null?{conn:res.conn,send:res.send,insec:res.insec?1:0}:{};
+    const tm=res&&typeof res==="object"&&res.conn!=null?{conn:res.conn,send:res.send,insec:res.insec?1:0,...(res.reuse!=null?{reuse:res.reuse?1:0,again:res.again?1:0}:{})}:{};
     try{ls.set("se_prnLast",JSON.stringify({ms:Date.now()-t0,kb:Math.round(((data&&data.length)||0)*3/4/1024),r:r||"",ts:Date.now(),...tm}))}catch(e){}
     if(Date.now()-t0>8000)rep("छपाई धीमी "+Math.round((Date.now()-t0)/1000)+" से. ("+(r||"")+")",{qm:ls.get("se_qrmode")||"img",pace:ls.get("se_prnPace")||"safe",...tm});return res}
   catch(e){rep("छपाई नहीं हुई ("+(r||"")+"): "+String(e&&(e.message||e.code)||e).slice(0,120));throw e}};
