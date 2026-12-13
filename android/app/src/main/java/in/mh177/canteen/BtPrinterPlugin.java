@@ -110,68 +110,199 @@ public class BtPrinterPlugin extends Plugin {
         doPrint(call);
     }
 
+    /* 13-12-2026 (विक्रम जी: बिल छपने में 9-14 से., Sentry CANTEEN-1 — conn 5.9 से. + send 2.7 से.): हर छपाई पर नया Bluetooth जुड़ाव
+       ही देरी की जड़ था। अब जुड़ाव "keep" ms तक खुला रहता है (JS बिल के लिए 60 से. भेजता है), अगला बिल उसी पर सीधा छपता है;
+       warm() पहला सामान डालते ही पहले से जोड़ देता है। पुराना जुड़ाव टूटा मिले तो सिर्फ़ तब दोबारा जुड़कर पूरा काम दोबारा भेजते हैं
+       जब गलती आगे वाली खाली (NUL) बाइट ("lead") के अंदर आई — यानी कागज़ पर कुछ छपा ही नहीं, इसलिए पर्ची कभी दो बार नहीं।
+       keep न भेजा (लेबल/पुराना JS) = पहले जैसा: छापो और बंद। docs/बिल-छपाई-तेज़-जुड़ाव-खुला-प्रॉम्प्ट-13-12.txt */
+    private static final java.util.concurrent.ConcurrentHashMap<String, BluetoothSocket> LIVE = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.concurrent.ConcurrentHashMap<String, Long> LIVE_TILL = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Object CONN_LOCK = new Object();
+    private static final java.util.concurrent.ScheduledExecutorService IDLE = java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> { Thread t = new Thread(r, "bt-idle"); t.setDaemon(true); return t; });
+
+    private static void dropLive(String address) {
+        BluetoothSocket old = LIVE.remove(address);
+        LIVE_TILL.remove(address);
+        try { if (old != null) old.close(); } catch (Exception ignore) {}
+    }
+
+    /** जुड़ाव रखो — keep ms बाद (बीच में नई छपाई न हो तो) बंद */
+    private static void holdLive(final String address, BluetoothSocket s, long keep) {
+        final long till = System.currentTimeMillis() + keep;
+        LIVE.put(address, s);
+        LIVE_TILL.put(address, till);
+        IDLE.schedule(() -> {
+            synchronized (CONN_LOCK) {
+                Long t = LIVE_TILL.get(address);
+                if (t != null && t <= System.currentTimeMillis() && !PRINTING.contains(address)) dropLive(address);
+            }
+        }, keep + 500, java.util.concurrent.TimeUnit.MILLISECONDS);
+    }
+    /** प्रिंटर बंद हुआ / दूर गया (फ़ोन को पता चला) → खुला जुड़ाव तुरंत छोड़ो, ताकि अगला बिल नया जुड़ाव बनाए */
+    private android.content.BroadcastReceiver aclRx;
+    @Override
+    public void load() {
+        super.load();
+        try {
+            aclRx = new android.content.BroadcastReceiver() {
+                @Override public void onReceive(Context c, Intent i) {
+                    try {
+                        BluetoothDevice d = i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                        if (d != null) { synchronized (CONN_LOCK) { if (!PRINTING.contains(d.getAddress())) dropLive(d.getAddress()); } }
+                    } catch (Exception ignore) {}
+                }
+            };
+            android.content.IntentFilter f = new android.content.IntentFilter(BluetoothDevice.ACTION_ACL_DISCONNECTED);
+            if (Build.VERSION.SDK_INT >= 33) getContext().registerReceiver(aclRx, f, Context.RECEIVER_NOT_EXPORTED);
+            else getContext().registerReceiver(aclRx, f);
+        } catch (Exception ignore) {}
+    }
+    private static final Set<String> PRINTING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** नया जुड़ाव — पिछली बार जो तरीका (secure/insecure) चला वही पहले; न चले तो दूसरा */
+    @SuppressLint("MissingPermission")
+    private BluetoothSocket openSocket(BluetoothDevice dev, String address, boolean[] insecOut) throws Exception {
+        Boolean pref = INSEC.get(address);
+        android.content.SharedPreferences sp = null;
+        try { sp = getContext().getSharedPreferences("btprn", Context.MODE_PRIVATE); } catch (Exception ignore) {}
+        if (pref == null && sp != null && sp.contains("in_" + address)) pref = sp.getBoolean("in_" + address, false);
+        boolean insec = pref != null && pref;
+        BluetoothSocket s = null;
+        try {
+            s = insec ? dev.createInsecureRfcommSocketToServiceRecord(SPP) : dev.createRfcommSocketToServiceRecord(SPP);
+            s.connect();
+        } catch (Exception first) {
+            try { if (s != null) s.close(); } catch (Exception ignore) {}
+            insec = !insec;
+            s = insec ? dev.createInsecureRfcommSocketToServiceRecord(SPP) : dev.createRfcommSocketToServiceRecord(SPP);
+            s.connect();
+        }
+        if (pref == null || pref != insec) {
+            INSEC.put(address, insec);
+            try { if (sp != null) sp.edit().putBoolean("in_" + address, insec).apply(); } catch (Exception ignore) {}
+        }
+        insecOut[0] = insec;
+        return s;
+    }
+
+    private BluetoothDevice device(String address) throws Exception {
+        BluetoothAdapter a = adapter();
+        if (a == null || !a.isEnabled()) throw new Exception("फोन का Bluetooth चालू करें");
+        // Android 12+ पर cancelDiscovery को BLUETOOTH_SCAN चाहिए — हम खोज करते ही नहीं, इसलिए न मिले तो छोड़ दो
+        try { a.cancelDiscovery(); } catch (SecurityException ignore) {}
+        return a.getRemoteDevice(address);
+    }
+
+    /** 🔌 13-12: पहले से जोड़ दो (बिल में पहला सामान आते ही) — कुछ भेजता नहीं, कभी गलती नहीं फेंकता */
+    @PluginMethod
+    public void warm(final PluginCall call) {
+        final String address = call.getString("address");
+        final long keep = Math.max(5000, Math.min(180000, call.getInt("keep", 60000)));
+        if (address == null || needPerm()) { JSObject r = new JSObject(); r.put("ok", false); call.resolve(r); return; }
+        new Thread(() -> {
+            JSObject r = new JSObject();
+            long t0 = System.currentTimeMillis();
+            try {
+                synchronized (CONN_LOCK) {
+                    BluetoothSocket live = LIVE.get(address);
+                    if (live != null && live.isConnected()) {
+                        Long t = LIVE_TILL.get(address);
+                        if (t == null || t < System.currentTimeMillis() + keep) holdLive(address, live, keep);
+                        r.put("ok", true); r.put("had", true);
+                    } else if (!PRINTING.contains(address)) {
+                        dropLive(address);
+                        boolean[] ins = new boolean[1];
+                        BluetoothSocket s = openSocket(device(address), address, ins);
+                        holdLive(address, s, keep);
+                        r.put("ok", true); r.put("conn", System.currentTimeMillis() - t0);
+                    } else r.put("ok", true);
+                }
+            } catch (Exception e) { r.put("ok", false); r.put("err", String.valueOf(e.getMessage())); }
+            call.resolve(r);
+        }).start();
+    }
+
     @SuppressLint("MissingPermission")
     private void doPrint(final PluginCall call) {
         final String address = call.getString("address");
         final String data = call.getString("data");
         if (address == null || data == null) { call.reject("प्रिंटर या डेटा नहीं"); return; }
+        final long keep = Math.max(0, Math.min(180000, call.getInt("keep", 0)));
+        final int lead = Math.max(0, call.getInt("lead", 0));
         new Thread(() -> {
             BluetoothSocket s = null;
+            boolean held = false;
+            PRINTING.add(address);
             try {
-                BluetoothAdapter a = adapter();
-                if (a == null || !a.isEnabled()) throw new Exception("फोन का Bluetooth चालू करें");
-                // Android 12+ पर cancelDiscovery को BLUETOOTH_SCAN चाहिए — हम खोज करते ही नहीं, इसलिए न मिले तो छोड़ दो
-                try { a.cancelDiscovery(); } catch (SecurityException ignore) {}
-                BluetoothDevice dev = a.getRemoteDevice(address);
                 byte[] bytes = Base64.decode(data, Base64.DEFAULT);
-                // 12-12-2026 (विक्रम जी: बिल छपाई धीमी, एक फोन पर 9-14 से.): पहले हर छपाई में पहले "secure" जुड़ाव आज़माते थे —
-                // कई सस्ते प्रिंटर उसे मना करते हैं और मना होने में कुछ सेकंड लगते हैं, फिर "insecure"। अब हर प्रिंटर का जो तरीका
-                // पिछली बार चला वही पहले (फोन में याद, ऐप दोबारा खुलने पर भी); न चले तो दूसरा — छपाई कभी नहीं रुकती।
-                long t0 = System.currentTimeMillis();
-                Boolean pref = INSEC.get(address);
-                android.content.SharedPreferences sp = null;
-                try { sp = getContext().getSharedPreferences("btprn", Context.MODE_PRIVATE); } catch (Exception ignore) {}
-                if (pref == null && sp != null && sp.contains("in_" + address)) pref = sp.getBoolean("in_" + address, false);
-                boolean insec = pref != null && pref;
-                try {
-                    s = insec ? dev.createInsecureRfcommSocketToServiceRecord(SPP) : dev.createRfcommSocketToServiceRecord(SPP);
-                    s.connect();
-                } catch (Exception first) {
-                    try { if (s != null) s.close(); } catch (Exception ignore) {}
-                    insec = !insec;
-                    s = insec ? dev.createInsecureRfcommSocketToServiceRecord(SPP) : dev.createRfcommSocketToServiceRecord(SPP);
-                    s.connect();
-                }
-                if (pref == null || pref != insec) {
-                    INSEC.put(address, insec);
-                    try { if (sp != null) sp.edit().putBoolean("in_" + address, insec).apply(); } catch (Exception ignore) {}
-                }
-                long t1 = System.currentTimeMillis();
-                OutputStream out = s.getOutputStream();
                 // 04-12-2026: पहले 512 B / 12 ms (≈42 KB/s) — थर्मल प्रिंटर का बफ़र भरकर बीच की पट्टी गिरती थी (आधी लाइन, QR में लकीरें)।
                 // अब JS से chunk/delay (पहले से 128 B / 25 ms ≈ 5 KB/s, छपाई की रफ़्तार से धीमा) + एक समय में एक छपाई।
                 int chunk = Math.max(32, Math.min(1024, call.getInt("chunk", 128)));
                 int delay = Math.max(5, Math.min(200, call.getInt("delay", 25)));
-                synchronized (PRINT_LOCK) {
-                    for (int i = 0; i < bytes.length; i += chunk) {
-                        out.write(bytes, i, Math.min(chunk, bytes.length - i));
-                        out.flush();
-                        Thread.sleep(delay);
+                long t0 = System.currentTimeMillis();
+                boolean reused = false, insec = false;
+                synchronized (CONN_LOCK) {
+                    BluetoothSocket live = LIVE.get(address);
+                    if (live != null && live.isConnected()) { s = live; reused = true; Boolean p = INSEC.get(address); insec = p != null && p; }
+                    else {
+                        dropLive(address);
+                        boolean[] ins = new boolean[1];
+                        s = openSocket(device(address), address, ins);
+                        insec = ins[0];
                     }
-                    Thread.sleep(Math.max(600, Math.min(3000, bytes.length / 20)));
+                    LIVE.remove(address); LIVE_TILL.remove(address);
                 }
-                // कितना समय कहाँ गया — JS "छपाई धीमी" के साथ Sentry में भेजता है (जुड़ना / भेजना)
+                long t1 = System.currentTimeMillis();
+                boolean again = false;
+                synchronized (PRINT_LOCK) {
+                    try {
+                        writeAll(s.getOutputStream(), bytes, chunk, delay, reused ? lead : -1);
+                    } catch (SafeRetry sr) {
+                        // पुराना जुड़ाव टूटा था — कागज़ पर कुछ नहीं छपा (गलती खाली बाइट के अंदर) → नया जुड़ाव, पूरा काम एक बार
+                        try { s.close(); } catch (Exception ignore) {}
+                        again = true;
+                        boolean[] ins = new boolean[1];
+                        s = openSocket(device(address), address, ins);
+                        insec = ins[0];
+                        t1 = System.currentTimeMillis();
+                        writeAll(s.getOutputStream(), bytes, chunk, delay, -1);
+                    }
+                    // जुड़ाव बंद करना हो तो आख़िरी बाइट प्रिंटर तक पहुँचने दो (06-12); खुला रहे तो छोटा विराम काफ़ी — बंद 60 से. बाद होगा
+                    Thread.sleep(keep > 0 ? 150 : Math.max(600, Math.min(3000, bytes.length / 20)));
+                }
+                if (keep > 0) { synchronized (CONN_LOCK) { holdLive(address, s, keep); } held = true; }
+                // कितना समय कहाँ गया — JS "छपाई धीमी" के साथ Sentry में भेजता है (जुड़ना / भेजना / पुराना जुड़ाव काम आया)
                 JSObject r = new JSObject();
                 r.put("conn", t1 - t0);
                 r.put("send", System.currentTimeMillis() - t1);
                 r.put("insec", insec);
+                r.put("reuse", reused && !again);
+                r.put("again", again);
                 call.resolve(r);
             } catch (Exception e) {
                 call.reject("प्रिंटर से जुड़ नहीं पाए — प्रिंटर चालू है? " + e.getMessage());
             } finally {
-                try { if (s != null) s.close(); } catch (Exception ignore) {}
+                PRINTING.remove(address);
+                if (!held) { try { if (s != null) s.close(); } catch (Exception ignore) {} }
             }
         }).start();
+    }
+
+    /** पुराने जुड़ाव पर लिखते समय गलती, पर अभी तक सिर्फ़ खाली (NUL) बाइट गए थे */
+    private static class SafeRetry extends Exception { SafeRetry(Throwable c) { super(c); } }
+
+    /** safeUpTo >= 0: पुराना जुड़ाव — इतने बाइट तक (आगे की खाली बाइट; कम से कम पहला टुकड़ा) गलती आए तो SafeRetry */
+    private static void writeAll(OutputStream out, byte[] bytes, int chunk, int delay, int safeUpTo) throws Exception {
+        for (int i = 0; i < bytes.length; i += chunk) {
+            try {
+                out.write(bytes, i, Math.min(chunk, bytes.length - i));
+                out.flush();
+            } catch (java.io.IOException io) {
+                if (safeUpTo >= 0 && (i == 0 || i + chunk <= safeUpTo)) throw new SafeRetry(io);
+                throw io;
+            }
+            Thread.sleep(delay);
+        }
     }
 
     @PluginMethod

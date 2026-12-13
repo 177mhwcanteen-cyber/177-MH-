@@ -49,7 +49,9 @@ SDL.count=function(col,n){if(!n)return;const d=today();let o={};try{o=JSON.parse
 const served=s=>{if(!s||(s.metadata&&s.metadata.fromCache))return 0;try{if(typeof s.docChanges==="function")return s.docChanges().length}catch(e){}return (s.docs||[]).length};
 
 /* ---------- 2. सुनना ---------- */
-SDL.listen=function(col,fn,err){const db=S.db;let un=null,dead=0;
+SDL.listen=function(col,fn0,err){const db=S.db;let un=null,dead=0;
+  /* 🐢 13-12: डेटा आने पर स्क्रीन बनाने में 0.3 से.+ लगे तो निशान (se-watch "फोन अटका" रिपोर्ट में दिखे कौन-सा संग्रह) */
+  const fn=s=>{const t=performance.now();try{return fn0(s)}finally{const d=performance.now()-t;if(d>300)try{window.SEW&&SEW.crumb&&SEW.crumb("data",col+" "+((s&&s.size)||0)+" · "+Math.round(d)+" ms")}catch(e){}}};
   const full=why=>{SDL.mode[col]="पूरा"+(why?" ("+why+")":"");return db.collection(col).onSnapshot(s=>{
       SDL.raw[col]=s.docs;SDL.count(col,served(s));if(!(s.metadata&&s.metadata.fromCache)){LS.s("sdl_f_"+col,Date.now());LS.s("sdl_n_"+col,s.docs.length)}fn(s)},err)};
   if(!SDL.useDelta())return full("");

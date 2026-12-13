@@ -1632,6 +1632,8 @@ document.addEventListener("keydown",e=>{
 function renderCart(){
   renderSide();
   const show=S.tab==="bill"&&S.cart.length>0;$("#cartbar").hidden=!show;renderBillTabs();ctray(show);if(!show)return;
+  /* 🔌 13-12: सामान आते ही बिल-प्रिंटर से पहले से जुड़ो (SE.prnWarm, 20 से. में एक बार) — "बिल बनते ही छापें" चालू हो तभी; बिलिंग पर कोई असर नहीं */
+  try{if(S.mode!=="inst"&&window.SRc&&SRc.autoPrn&&SRc.autoPrn())setTimeout(()=>{try{SE.prnWarm()}catch(e){}},0)}catch(e){}
   $("#cartc").innerHTML=`${S.cart.length} चीज़ें<br>${S.mode==="inst"?"संस्था बिल":S.mode==="udhar"?"उधार खाता":"VIP ग्राहक"}`;
   $("#cartt").textContent=rs(S.mode==="inst"?cartTotal():Math.round(cartTotal()));
 }
