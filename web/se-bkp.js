@@ -130,7 +130,7 @@ SBK.backup=async function(force){if(SBK._bk)return SBK._bk;SBK._bk=(async()=>{tr
     const got=new Set();(B?B.chunks:[]).forEach(c=>(c.nos||[]).forEach(n=>got.add(n)));
     if(!o.every(x=>got.has(x.bill.no)))throw new Error("फ़ाइल पढ़कर मिलान नहीं हुआ")}
   const n=F.chunks.reduce((s,c)=>s+(c.n||0),0);SBK.st={at:Date.now(),n,where,file:!!has("bkpWrite")};LS("se_bkp_st",JSON.stringify(SBK.st));return true}
-  catch(e){SBK.st.err=String(e&&e.message||e).slice(0,80);return false}finally{setTimeout(()=>{SBK._bk=null},0)}})();return SBK._bk};
+  catch(e){SBK.st.err=String(e&&e.message||e).slice(0,80);return false}finally{SBK._bk=null}})();return SBK._bk};
 /* इस फ़ोन के हर रुके बिल का बैकअप पक्का? */
 SBK.covered=async function(){const o=OB();if(!o.length)return true;const F=await SBK.readFile();const got=new Set();F.chunks.forEach(c=>(c.nos||[]).forEach(n=>got.add(n)));
   if(!has("bkpWrite")){/* पुराना APK/ब्राउज़र: फ़ाइल WhatsApp से मालिक को गई हो तो पक्का */let w={};try{w=JSON.parse(LS("se_bkp_wa")||"{}")}catch(e){}const s=new Set(w.nos||[]);return o.every(x=>s.has(x.bill.no))}

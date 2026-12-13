@@ -69,7 +69,7 @@ async def main():
           o.orIcon=(document.querySelector('#hmMain [data-hmgo="oreport"] i')||{textContent:'🛵'}).textContent;o.udIcon=(document.querySelector('#hmMain [data-hmgo="udhar"] i')||{}).textContent;
           const q=document.getElementById('hmQ');q.value='रैक देखें';q.dispatchEvent(new Event('input',{bubbles:true}));await W(120);o.hidSearch=!!document.querySelector('#hmMain [data-hmgo="rkv"]');
           q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));SMN.closeHome();
-          S.isOwner=false;SMN.home();await W(120);o.staffHub=!!document.querySelector('#hmMain .smn-hub, #hmMain [data-hmgo="hub"]');SMN.closeHome();S.isOwner=true;
+          const dm=S.demo;S.isOwner=false;S.demo=false;SMN.home();await W(120);o.staffHub=!!document.querySelector('#hmMain .smn-hub, #hmMain [data-hmgo="hub"]');SMN.closeHome();S.isOwner=true;S.demo=dm;
           S.dayBills=old;S.tab='bill';showTab();return o})()""")
         assert r["row"] and r["first"] and r["open"] and not r["home"], r
         assert r["tiles"] == ["aaj", "galla", "stock", "gadbad", "mangana", "rack"], r
