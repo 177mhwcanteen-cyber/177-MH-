@@ -94,7 +94,7 @@ async def main():
           await SDM.open('co','_local');for(let i=0;i<20&&SDM.prog;i++)await W(100);await W(300);o.local=document.querySelectorAll('.sdm-sh .sdm-card').length;o.lh=[...document.querySelectorAll('.sdm-sh .sdm-h')].map(h=>h.textContent);
           return o}""")
         print(r)
-        assert r["jo"]==["pc","rk","dm"] and r["sheet"] and r["menu"], r
+        assert r["jo"]==["pc","rk","dm","aj"] and r["sheet"] and r["menu"], r
         # 14-12: कल (da1) = बिल पढ़कर गिना पर dsale न पढ़ा, न लिखा, न याद में; dsale सिर्फ़ ≤ आज−2 (28 लिखे, 29 पढ़े)
         assert r["reads"]["bills"]==29 and r["reads"]["dsale"]==29 and r["w"]==28 and r["keep"]==1 and r["ds"]==[1,2,1,True,False] and not r["d1"] and r["ls"]==[False,True], r
         assert "BIKAJI" in r["cos"] and "🏷 लोकल / खुला" in r["cos"] and r["cos"].count("BIKAJI")==1 and r["wk"], r
