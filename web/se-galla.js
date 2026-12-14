@@ -8,7 +8,7 @@ const NOTES=[500,200,100,50,20,10];/* 12-12 (विक्रम जी): ₹2000
 const KIND={open:["🌅","गल्ला खोला"],count:["💵","गिनती"],out:["📤","पैसा दिया/निकाला"],close:["🔒","गल्ला बंद"],in:["📥","पैसा डाला"],back:["🔁","खरीद का हिसाब मिला"],
   khula:["🪙","खुले दिए (डिब्बा)"],krefill:["🪙","खुले का रिफिल"],kset:["🪙","खुले का डिब्बा सेट"],kcnt:["🙈","खुले का डिब्बा गिना"]};
 const KH=k=>k==="khula"||k==="krefill"||k==="kset"||k==="kcnt";
-const khTxt=g=>{const f=o=>Object.entries(o||{}).sort((a,b)=>b[0]-a[0]).map(([v,c])=>c+"×₹"+v).join(" + ");return g.kind==="kset"?"डिब्बा "+rs(g.amt||0):g.kind==="kcnt"?"गिना "+rs(g.amt||0)+(S.isOwner?(Math.abs(+g.df||0)<=0.5?" · ✅ पूरा मिला":" · "+((+g.df)<0?rs(-g.df)+" कम":"+"+rs(g.df)+" ज़्यादा")):""):f(g.in)+" डाले → "+f(g.out)+" निकाले"};
+const khTxt=g=>{const f=o=>Object.entries(o||{}).sort((a,b)=>b[0]-a[0]).map(([v,c])=>c+"×₹"+v).join(" + ");return g.kind==="kset"?(S.isOwner?"डिब्बा "+rs(g.amt||0):"डिब्बा सेट"):g.kind==="kcnt"?(S.isOwner?"गिना "+rs(g.amt||0):"गिना")+(S.isOwner?(Math.abs(+g.df||0)<=0.5?" · ✅ पूरा मिला":" · "+((+g.df)<0?rs(-g.df)+" कम":"+"+rs(g.df)+" ज़्यादा")):""):f(g.in)+" डाले → "+f(g.out)+" निकाले"};
 const ADV="🛒 खरीद के लिए साथी को";
 const SELF="🙋 साथी ने अपने लिए लिया";
 const OUT_TO=[ADV,"विक्रम जी को दिए",SELF,"बैंक में जमा","दूसरी दुकान को","दूसरा काम"];
@@ -32,25 +32,44 @@ SG.slots=function(){const [f,t]=SG.win(),L=SG.list().filter(g=>g.kind==="open"||
     out.push({h,e:last,n:e.length,st:last?"ok":afterClose?"off":past?"miss":cur?"now":"later"})}
   return out};
 /* 01-12: ऐप खुलते ही आज की आख़िरी गिनती/खुला/बंद से meta/gh पक्का (पुराने दिनों में छूटी हो तो भी) */
-SG.ghSync=function(){try{if(S.demo||!S.db||!Array.isArray(S.galla))return;const L=S.galla.filter(g=>g&&g.date===today()&&/^(open|count|close)$/.test(g.kind)&&g.ts).sort((a,b)=>a.ts-b.ts);const g=L[L.length-1];if(g)SG.ghMark(g)}catch(e){}};
-SG.ghMark=function(doc){try{if(S.demo||!S.db)return;const h=new Date(doc.ts).getHours();S.db.doc("days/"+today()+"/meta/gh").set({d:today(),h,ts:doc.ts,by:doc.byName||"",closed:doc.kind==="close"},{merge:true}).catch(()=>{})}catch(e){}};
+SG.ghSync=function(){try{if(S.demo||!S.db||!Array.isArray(S.galla))return;const L=S.galla.filter(g=>g&&g.date===today()&&/^(open|count|close)$/.test(g.kind)&&g.ts).sort((a,b)=>a.ts-b.ts);const g=L[L.length-1];if(g&&!(SG.gh&&+SG.gh.ts>=g.ts))SG.ghMark(g)}catch(e){}};
+/* 🙈 14-12 (विक्रम जी, भाग 5): meta/gh में कोई रकम नहीं — सिर्फ़ कब खुला/गिना/बंद हुआ और खुले एडवांस (किसे, कितना) — साथी का फ़ोन गल्ले की बाकी एंट्री नहीं पढ़ सकता */
+SG.ghMark=function(doc){try{if(S.demo||!S.db)return;if(SG.gh&&+SG.gh.ts>doc.ts)return;const h=new Date(doc.ts).getHours();S.db.doc("days/"+today()+"/meta/gh").set({d:today(),h,ts:doc.ts,by:doc.byName||"",closed:doc.kind==="close",hs:{[h]:{ts:doc.ts,by:doc.byName||""}},...(doc.kind==="open"?{o:doc.ts,oBy:doc.byName||""}:{})},{merge:true}).catch(()=>{})}catch(e){}};
+SG.ghAdv=function(id,doc,done){try{if(S.demo||!S.db)return;const d=done?(doc.refDate||today()):today();S.db.doc("days/"+d+"/meta/gh").set({adv:{[done?doc.ref:id]:done?{done:1}:{p:doc.person||"",t:num(doc.total),ts:doc.ts,by:doc.byName||""}}},{merge:true}).catch(()=>{})}catch(e){}};
+/* साथी के फ़ोन पर: अपनी एंट्री + meta/gh से बिना रकम के निशान (कब खुला/आख़िरी गिनती/बंद) + खुले एडवांस */
+const ghStub=(gh,d,own)=>{const R=[];if(!gh)return R;const has=ts=>own.some(g=>g.ts===ts);
+  if(gh.o&&!own.some(g=>g.kind==="open"))R.push({id:"_go"+d,kind:"open",ts:+gh.o,date:d,byName:gh.oBy||"",_s:1});
+  /* हर घंटे की गिनती का निशान (hs) — सिर्फ़ समय + नाम, रकम नहीं */
+  Object.entries(gh.hs||{}).forEach(([h,x])=>{if(!x||!x.ts||+x.ts===+gh.o||+x.ts===+gh.ts||has(+x.ts))return;R.push({id:"_gh"+h,kind:"count",ts:+x.ts,date:d,byName:x.by||"",_s:1})});
+  if(gh.ts&&+gh.ts!==+gh.o&&!has(+gh.ts))R.push({id:"_gl"+d,kind:gh.closed?"close":"count",ts:+gh.ts,date:d,byName:gh.by||"",_s:1});
+  Object.entries(gh.adv||{}).forEach(([id,a])=>{if(!a||!a.ts||own.some(g=>g.id===id))return;R.push({id,kind:"out",adv:true,to:ADV,person:a.p||"",total:num(a.t),ts:+a.ts,date:d,byName:a.by||"",_s:1});if(a.done)R.push({id:"_gb"+id,kind:"back",ref:id,ts:+a.ts+1,date:d,_s:1})});
+  return R};
 const hh=h=>{const a=h%12||12;return a+(h<12?" AM":" PM")};
 /* 📈 हर घंटे का ग्राफ़ — बार = उस घंटे गिना पैसा; मालिक को "होना चाहिए" की लाइन भी; छूटे घंटे लाल */
-SG.graphHTML=function(own){const sl=SG.slots();if(!sl.length)return "";const vals=sl.map(x=>x.e?num(x.e.total):0);
+SG.staffStatus=function(){const st=SG.state(),isT=S.billsDate===today();if(!isT)return null;
+  if(st.close)return {k:"close",t:"🔒 आज का गल्ला बंद हो गया",s:ftime(st.close.ts)+(st.close.byName?" · "+st.close.byName:"")};
+  if(!st.open)return {k:"due",t:"❌ अभी गिनती बाकी — आज गल्ला खोलना है",s:""};
+  const now=SG.hrs()===1?SG.slots().find(x=>x.st==="now"):null,last=st.last;
+  const due=SG.hrs()===1?!!(now&&!now.e):!!(last&&Date.now()-last.ts>=SG.hrs()*36e5);
+  if(due)return {k:"due",t:"❌ अभी गिनती बाकी",s:last?"पिछली गिनती "+ftime(last.ts):""};
+  const mine=(S.galla||[]).filter(g=>!g.void&&g.by===S.uid&&/^(open|count|close)$/.test(g.kind)).sort((a,b)=>b.ts-a.ts)[0];
+  return mine&&last&&mine.ts>=last.ts?{k:"ok",t:"✅ आपकी गिनती दर्ज हो गई",s:ftime(mine.ts)}:{k:"ok",t:"✅ इस बार की गिनती दर्ज हो गई",s:last?ftime(last.ts)+(last.byName?" · "+last.byName:""):""}};
+SG.staffStatusHTML=function(){const x=SG.staffStatus();if(!x)return "";return `<div class="sg-st ${x.k}" role="status"><b>${esc(x.t)}</b>${x.s?`<span>${esc(x.s)}</span>`:""}</div>`};
+SG.graphHTML=function(own){const sl=SG.slots();if(!sl.length)return "";const vals=sl.map(x=>x.e?(own?num(x.e.total):1):0);/* 🙈 14-12: साथी के चार्ट में रकम नहीं — सिर्फ़ गिना/छूटा */
   const ex=own?sl.map(x=>x.e?SG.expAt(x.e.ts).exp:null):[];const mx=Math.max(100,...vals,...ex.filter(v=>v!=null));
   const W=sl.length*30+30,H=150,bh=v=>Math.round(v/mx*(H-40));
   let prev=null;const bars=sl.map((x,i)=>{const X=20+i*30,v=vals[i],c=x.st==="ok"?"#16a34a":x.st==="miss"?"#dc2626":x.st==="now"?"#f59e0b":"#d1d5db";
     const d=x.e&&prev!=null?v-prev:null;if(x.e)prev=v;
-    return `<g><rect x="${X}" y="${H-20-(x.e?bh(v):6)}" width="22" height="${x.e?Math.max(2,bh(v)):6}" rx="4" fill="${c}"><title>${hh(x.h)} · ${x.e?rs(v)+" · "+esc(x.e.byName||""):x.st==="miss"?"गिनती नहीं हुई":""}</title></rect>
+    return `<g><rect x="${X}" y="${H-20-(x.e?bh(v):6)}" width="22" height="${x.e?Math.max(2,bh(v)):6}" rx="4" fill="${c}"><title>${hh(x.h)} · ${x.e?(own?rs(v)+" · ":"गिना · ")+esc(x.e.byName||""):x.st==="miss"?"गिनती नहीं हुई":""}</title></rect>
       <text x="${X+11}" y="${H-6}" font-size="9" text-anchor="middle" fill="#6b7280">${x.h%12||12}</text>
-      ${x.e?`<text x="${X+11}" y="${H-24-bh(v)}" font-size="8.5" text-anchor="middle" fill="${d==null?"#374151":d<0?"#dc2626":"#15803d"}">${d==null?Math.round(v/100)/10+"k":(d>=0?"+":"")+Math.round(d)}</text>`:x.st==="miss"?`<text x="${X+11}" y="${H-30}" font-size="11" text-anchor="middle">✗</text>`:""}</g>`}).join("");
+      ${x.e&&own?`<text x="${X+11}" y="${H-24-bh(v)}" font-size="8.5" text-anchor="middle" fill="${d==null?"#374151":d<0?"#dc2626":"#15803d"}">${d==null?Math.round(v/100)/10+"k":(d>=0?"+":"")+Math.round(d)}</text>`:x.st==="miss"?`<text x="${X+11}" y="${H-30}" font-size="11" text-anchor="middle">✗</text>`:""}</g>`}).join("");
   const exL=own&&ex.some(v=>v!=null)?`<polyline fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3" points="${sl.map((x,i)=>ex[i]==null?null:(31+i*30)+","+(H-20-bh(ex[i]))).filter(Boolean).join(" ")}"/>`:"";
   const miss=sl.filter(x=>x.st==="miss"),ok=sl.filter(x=>x.st==="ok").length;
   return `<div class="sg-graph"><div class="sg-gh"><b>⏰ हर घंटे की गिनती</b><span>${ok}/${sl.filter(x=>x.st!=="later"&&x.st!=="off").length} हुई${miss.length?` · <b style="color:#dc2626">${miss.length} छूटी</b>`:""}</span></div>
     <div class="sg-gw"><svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block;max-height:${H}px" role="img" aria-label="हर घंटे का गल्ला">${bars}${exL}</svg></div>
-    <div class="sg-leg"><span><i style="background:#16a34a"></i>गिना</span><span><i style="background:#dc2626"></i>छूटा</span><span><i style="background:#f59e0b"></i>अभी</span>${own?`<span><i style="background:#2563eb"></i>होना चाहिए</span>`:""}<span>ऊपर का अंक = पिछली गिनती से बढ़ा/घटा</span></div>
+    <div class="sg-leg"><span><i style="background:#16a34a"></i>गिना</span><span><i style="background:#dc2626"></i>छूटा</span><span><i style="background:#f59e0b"></i>अभी</span>${own?`<span><i style="background:#2563eb"></i>होना चाहिए</span>`:""}${own?"<span>ऊपर का अंक = पिछली गिनती से बढ़ा/घटा</span>":""}</div>
     ${miss.length?`<div class="warn" style="margin-top:6px">✗ गिनती नहीं हुई: ${miss.map(x=>hh(x.h)).join(", ")}</div>`:""}</div>`};
-SG.list=()=>(S.galla||[]).filter(g=>!g.void).slice().sort((a,b)=>a.ts-b.ts);
+SG.list=()=>{const L=(S.galla||[]).filter(g=>!g.void);return (!S.isOwner&&SG.gh&&S.billsDate===today()?L.concat(ghStub(SG.gh,today(),L)):L.slice()).sort((a,b)=>a.ts-b.ts)};
 SG.state=function(){const L=SG.list();const open=L.find(g=>g.kind==="open")||null;const closes=L.filter(g=>g.kind==="close");
   const counts=L.filter(g=>g.kind==="open"||g.kind==="count"||g.kind==="close");const last=counts.length?counts[counts.length-1]:null;
   return {L,open,close:closes.length?closes[closes.length-1]:null,last,outs:L.filter(g=>g.kind==="out"),ins:L.filter(g=>g.kind==="in")}};
@@ -80,8 +99,11 @@ SG.upiRow=function(g){if(g.upi==null)return "";const a=SG.upiApp(g.ts).tot,df=r2
 SG.upiOpenRow=function(g){if(g.upiY==null)return "";const C=OLD.filter(x=>x.kind==="close"&&!x.void&&x.date!==g.date&&x.upi!=null).sort((a,b)=>b.ts-a.ts)[0];
   return ` · 📱 कल का UPI बैंक में ${rs(g.upiY)}${C?`, कल रात बंदी में लिखा ${rs(C.upi)}${Math.abs(r2(num(g.upiY)-num(C.upi)))>20?` <b style="color:#b91c1c">(फ़र्क ${rs(Math.abs(r2(num(g.upiY)-num(C.upi))))})</b>`:" ✓"}`:""}`};
 /* 🛒 खरीद के लिए गल्ले से दिया पैसा = "हिसाब बाकी" जब तक "🔁 हिसाब मिला" (बिल कितने का + कितने वापस) न दर्ज हो — 3 दिन तक पीछा */
-let OLD=[];SG.loadOld=async function(){if(S.demo||!S.db)return;const L=[];for(const k of [1,2,3,4,5,6,7]){/* 11-12: एडवांस 3 दिन+ बाकी = लाल, इसलिए 7 दिन */const d=dayAdd(today(),-k);try{const q=await S.db.collection("days/"+d+"/galla").get();q.docs.forEach(x=>L.push({id:x.id,...x.data()}))}catch(e){}}OLD=L};
-SG.advAll=()=>[...OLD,...(S.galla||[])].filter(g=>!g.void);
+let OLD=[];SG.loadOld=async function(){if(S.demo||!S.db)return;const L=[],own=!S.isOwner;for(const k of [1,2,3,4,5,6,7]){/* 11-12: एडवांस 3 दिन+ बाकी = लाल, इसलिए 7 दिन */const d=dayAdd(today(),-k);
+  try{const c=S.db.collection("days/"+d+"/galla");const q=await (own?c.where("by","==",S.uid):c).get();const M=q.docs.map(x=>({id:x.id,...x.data()}));M.forEach(x=>L.push(x));
+    /* 🙈 14-12: साथी दूसरों की गल्ला-एंट्री नहीं पढ़ता — दूसरे दिनों के खुले एडवांस meta/gh से */
+    if(own){const g=await S.db.doc("days/"+d+"/meta/gh").get();if(g.exists)ghStub({adv:(g.data()||{}).adv},d,M).forEach(x=>L.push(x))}}catch(e){}}OLD=L};
+SG.advAll=()=>{const T=(S.galla||[]).filter(g=>!g.void);return [...OLD,...T,...(!S.isOwner&&SG.gh?ghStub({adv:SG.gh.adv},today(),T):[])].filter(g=>!g.void)};
 SG.openAdv=function(){const A=SG.advAll(),done=new Set(A.filter(g=>g.kind==="back").map(g=>g.ref));return A.filter(g=>g.kind==="out"&&g.adv&&!done.has(g.id)&&!(window.SAD&&SAD.spent(g))).sort((a,b)=>a.ts-b.ts)};
 SG.backSheet=function(ref){if(!biller()){openBiller(()=>SG.backSheet(ref));return}const L=SG.openAdv();if(!L.length){toast("कोई हिसाब बाकी नहीं ✅");return}
   let sel=L.find(x=>x.id===ref)||L[0],buy="",back="",note="";
@@ -103,19 +125,22 @@ SG.backSheet=function(ref){if(!biller()){openBiller(()=>SG.backSheet(ref));retur
     const doc={kind:"back",total:r2(num(back)),buy:r2(num(buy)),ref:sel.id,refDate:sel.date||today(),person:sel.person||"",given:num(sel.total),fark:r2(num(sel.total)-num(buy)-num(back)),note:String(note).trim().slice(0,120),ts:Date.now(),date:today(),by:S.uid||"",byName:biller()};
     const id="g"+doc.ts.toString(36)+Math.random().toString(36).slice(2,5);
     const bb=e.target.closest("[data-sgbsave]");if(bb.dataset.busy)return;bb.dataset.busy="1";bb.disabled=true;/* 23-11: दो बार दबने पर दो एंट्री नहीं — रोक सिर्फ़ इसी बटन पर (24-11: नेट न हो तो बाकी गल्ला-काम न रुके) */
-    try{if(!S.demo)await S.db.collection("days/"+today()+"/galla").doc(id).set(doc);S.galla.push({id,...doc});closeSheet();beep(Math.abs(doc.fark)<=1);
+    try{if(!S.demo)await S.db.collection("days/"+today()+"/galla").doc(id).set(doc);S.galla.push({id,...doc});SG.ghAdv(id,doc,true);closeSheet();beep(Math.abs(doc.fark)<=1);
       toast(Math.abs(doc.fark)<=1?"✓ हिसाब पूरा — "+esc(doc.person):"⚠ हिसाब में "+rs(doc.fark)+" फ़र्क — विक्रम जी को दिखेगा");if(S.tab==="day"&&typeof renderDay==="function")renderDay();const nb=document.getElementById("sgNag");if(nb)nb.remove()}
     catch(err){delete bb.dataset.busy;bb.disabled=false;toast("सेव नहीं हुआ — नेट देखें")}}};
 /* cashCalc (दिन का हिसाब) के लिए: खोला/बंद/दिया */
 SG.forCalc=function(){const st=SG.state();if(!st.open&&!st.close&&!st.outs.length)return null;
   return {float:st.open?num(st.open.total):null,counted:st.close?num(st.close.total):null,out:r2(st.outs.reduce((a,o)=>a+num(o.total),0)-st.L.filter(g=>g.kind==="back"||g.kind==="in").reduce((a,g)=>a+num(g.total),0)),closeBy:st.close?st.close.byName:""}};
 
-SG.listen=function(d){S.galla=[];if(S.demo||!S.db)return ()=>{};let first=true;
-  return S.db.collection("days/"+d+"/galla").onSnapshot(s=>{
+SG.listen=function(d){S.galla=[];SG.gh=null;if(S.demo||!S.db)return ()=>{};let first=true;
+  /* 🙈 14-12 (विक्रम जी, भाग 5): साथी का फ़ोन सिर्फ़ अपनी गल्ला-एंट्री पढ़ता है (Firebase नियम भी यही) + meta/gh (बिना रकम) */
+  const own=!S.isOwner,c=S.db.collection("days/"+d+"/galla");let u2=()=>{};
+  if(own)u2=S.db.doc("days/"+d+"/meta/gh").onSnapshot(s=>{SG.gh=s.exists?s.data():null;if(S.tab==="day"&&typeof renderDay==="function")renderDay()},()=>{});
+  const u1=(own?c.where("by","==",S.uid):c).onSnapshot(s=>{
     const prev=new Set((S.galla||[]).map(g=>g.id));S.galla=s.docs.map(x=>({id:x.id,...x.data()}));
     if(S.isOwner&&!first)S.galla.filter(g=>!prev.has(g.id)&&g.by!==S.uid&&g.kind!=="open").forEach(alertOwner);
     if(first&&d===today())SG.ghSync();first=false;if(S.tab==="day"&&typeof renderDay==="function")renderDay();SG.nag();
-  },()=>{})};
+  },()=>{});return ()=>{try{u1()}catch(e){}try{u2()}catch(e){}}};
 function alertOwner(g){setTimeout(()=>{try{
   if(KH(g.kind)){toast("🪙 "+(g.byName||"")+": "+khTxt(g));return}
   if(g.kind==="out"){toast("📤 "+(g.byName||"")+": "+rs(g.total)+" — "+(g.to||"दिए")+(g.person?" · "+g.person:"")+(g.note?" · "+g.note:"")+" · ✓ क्लियर करें");try{beep(false)}catch(x){}return}
@@ -185,9 +210,9 @@ SG.sheet=function(kind){
     const sb=e.target.closest("[data-sgsave]");if(sb.dataset.busy)return;sb.dataset.busy="1";sb.disabled=true;/* 23-11: "पैसा दिया"/गिनती दो बार दबने पर दो एंट्री नहीं (गल्ला कम दिखता था) — 24-11: रोक सिर्फ़ इसी बटन पर */
     try{if(S.demo)S.galla.push({id,...doc});else await S.db.collection("days/"+today()+"/galla").doc(id).set(doc);
       if(!S.galla.some(g=>g.id===id))S.galla.push({id,...doc});
-      if(!AM)SG.ghMark(doc);/* ⏰ 01-12: फोन की घंटी-सेवा को "इस घंटे की गिनती हो गई" — इसके बिना घंटी गिनने के बाद भी बजती रहती थी (docs/चार-काम-01-12-प्रॉम्प्ट.txt) */
+      if(!AM)SG.ghMark(doc);if(doc.adv)SG.ghAdv(id,doc,false);/* ⏰ 01-12: फोन की घंटी-सेवा को "इस घंटे की गिनती हो गई" — इसके बिना घंटी गिनने के बाद भी बजती रहती थी (docs/चार-काम-01-12-प्रॉम्प्ट.txt) */
       LSg.set("sg_last_"+today(),String(doc.ts));if(!AM){LSg.set("sg_cd","0");SG.cdDraw();if(window.SRG&&SRG.start&&SE.isNative)setTimeout(()=>{try{SRG.start(false)}catch(x){}},300)}closeSheet();beep(true);
-      toast(kind==="in"?"✓ गल्ले में "+rs(total)+" डाले — दर्ज":kind==="out"?"✓ "+rs(total)+" दर्ज हुए"+(doc.adv?" — लौटने पर 🔁 हिसाब ज़रूर दर्ज करें":""):"✓ गल्ला "+(kind==="open"?"खुला":kind==="close"?"बंद हुआ":"गिनती सेव")+" · कुल "+rs(total)+" — धन्यवाद 🙏");
+      toast(kind==="in"?"✓ गल्ले में "+rs(total)+" डाले — दर्ज":kind==="out"?"✓ "+rs(total)+" दर्ज हुए"+(doc.adv?" — लौटने पर 🔁 हिसाब ज़रूर दर्ज करें":""):S.isOwner?"✓ गल्ला "+(kind==="open"?"खुला":kind==="close"?"बंद हुआ":"गिनती सेव")+" · कुल "+rs(total)+" — धन्यवाद 🙏":"✅ आपकी गिनती दर्ज हो गई — धन्यवाद 🙏");
       if(kind==="close"&&doc.keep!=null&&S.isOwner)saveSetting({float:doc.keep});
       if(S.tab==="day")renderDay();const nb=document.getElementById("sgNag");if(nb)nb.remove();
     }catch(err){delete sb.dataset.busy;sb.disabled=false;toast("सेव नहीं हुआ — नेट देखें और दोबारा दबाएँ")}
@@ -200,9 +225,10 @@ SG.dayHTML=function(){
   const btns=isT?`<div class="sg-btns">${!st.open?`<button class="big" data-sg="open">🌅 गल्ला खोलें</button>`:`<button class="big" data-sg="count">💵 अभी गिनें</button>`}
     <button class="big ghost" data-sg="out">📤 पैसा दिया</button><button class="big ghost" data-sg="in">📥 पैसा डाला</button>${window.SAD&&SAD.all().length?`<button class="big ghost" data-sadopen>🛒 एडवांस खाता</button>`:""}${SG.openAdv().length?`<button class="big" data-sgback>🔁 खरीद का हिसाब (${SG.openAdv().length} बाकी)</button>`:""}${st.open&&!st.close?`<button class="big ghost" data-sg="close">🔒 गल्ला बंद</button>`:""}</div>`:"";
   const advL=SG.openAdv(),advH=window.SAD&&SAD.stripHTML?SAD.stripHTML():advL.length?`<div class="warn">🛒 हिसाब बाकी: ${advL.map(x=>`${esc(x.person||"साथी")} ${rs(x.total)} (${x.date!==today()?fdate(x.date)+" ":""}${ftime(x.ts)})`).join(" · ")}</div>`:"";
-  const rowsStaff=st.L.filter(g=>KIND[g.kind]).map(g=>`<div class="li"><div class="mid"><b>${KIND[g.kind][0]} ${KIND[g.kind][1]}${g.kind==="out"&&g.to?" · "+esc(g.to):""}${g.person?" · "+esc(g.person):""}${KH(g.kind)?" · "+esc(khTxt(g)):""}</b><span>${ftime(g.ts)} · ${esc(g.byName||"")}</span></div><div class="rt">${KH(g.kind)?"":rs(g.total)}</div></div>`).join("");
+  const rowsStaff=st.L.filter(g=>KIND[g.kind]&&!(g._s&&g.kind==="back")).map(g=>`<div class="li"><div class="mid"><b>${KIND[g.kind][0]} ${KIND[g.kind][1]}${g.kind==="out"&&g.to?" · "+esc(g.to):""}${g.person?" · "+esc(g.person):""}${KH(g.kind)?" · "+esc(khTxt(g)):""}</b><span>${ftime(g.ts)} · ${esc(g.byName||"")}</span></div><div class="rt">${g.kind==="out"&&g.adv&&g.total?rs(g.total):g.by===S.uid&&/^(open|count|close)$/.test(g.kind)?"✅":""}</div></div>`).join("");
   const kh=window.SKH?SKH.cardHTML():"";
-  if(!S.isOwner)return `<div class="card2" data-ds="paisa"><h3>💵 गल्ला</h3>
+  /* 🙈 14-12 (विक्रम जी, भाग 5): साथी को गल्ले की कोई रकम नहीं — न होना चाहिए, न पहले की गिनती/जमा/फ़र्क — सिर्फ़ ✅ दर्ज / ❌ बाकी */
+  if(!S.isOwner)return `<div class="card2" data-ds="paisa"><h3>💵 गल्ला</h3>${SG.staffStatusHTML()}
     <p class="note" style="margin:0 0 8px">सुबह खोलें, ${SG.hrs()===1?"हर घंटे":"हर "+SG.hrs()+" घंटे में"} एक बार नोट गिनें, रात को बंद करें — बस इतना। गल्ले से कोई पैसा ले जाए तो "📤 पैसा दिया" में नाम और काम लिखें। खुले का डिब्बा गिनती में नहीं गिनें।</p>${advH}${btns}${kh}
     ${isT&&st.open?SG.graphHTML(false):""}${rowsStaff?`<div class="list" style="margin:8px 0 0">${rowsStaff}</div>`:""}</div>`;
   const rows=st.L.map(g=>{if(g.kind==="back")return `<div class="li"><div class="mid"><b>🔁 ${esc(g.person||"")} · खरीद ${rs(g.buy)} + वापस ${rs(g.total)}</b><span>${ftime(g.ts)} · ${esc(g.byName||"")} · दिए थे ${rs(g.given)}${g.note?" · "+esc(g.note):""}</span></div><div class="rt">${Math.abs(g.fark||0)<=1?'<span class="pill green">✓ पूरा</span>':`<span class="pill red">${rs(g.fark)} फ़र्क</span>`}</div></div>`;
@@ -393,6 +419,7 @@ html.camon .sgnag{display:none}
 .sg-flt{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}.sg-flt .chip{padding:6px 11px;font-size:13px}
 .sg-dt{position:relative;display:inline-flex;align-items:center;gap:4px}.sg-dt input{border:0;background:transparent;font:inherit;color:inherit;width:9.2em;min-width:0;padding:0}
 .kpis.sg-k{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.sg-k .kpi b{font-size:17px}.sg-e{opacity:.6}.sg-e .mid b{font-size:14px}.sg-dr .mid span{line-height:1.5}
+.sg-st{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-height:44px;padding:10px 12px;margin:0 0 8px;border-radius:12px;font-size:15px;border:1px solid var(--line,#e5e7eb);background:var(--card,#fff)}.sg-st span{font-size:13px;color:var(--muted)}.sg-st.ok{border-color:var(--ok,#16a34a)}.sg-st.due{border-color:var(--bad,#dc2626)}.sg-st.due b{color:var(--bad,#dc2626)}.sg-st.ok b{color:var(--ok,#16a34a)}
 .sg-graph{min-width:0;max-width:100%;overflow:hidden;margin:8px 0;border:1px solid var(--line,#e5e7eb);border-radius:14px;padding:8px 10px;background:var(--card,#fff)}
 .sg-gh{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:4px}.sg-gh span{color:var(--muted)}
 .sg-leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted)}.sg-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:3px;vertical-align:-1px}
@@ -410,11 +437,11 @@ document.head.appendChild(css);
 /* 📊 02-12: साझा पहरा-मॉड्यूल (web/se-gtk.js) — 177 में घंटी SG.nag + APK की; GTK सिर्फ़ लॉग + मालिक का ECharts चार्ट */
 if(window.GTK){/* 11-12: यह हिस्सा ऊपर के (function) के बाहर है — num/r2 यहाँ अपने (पहले गिनती होते ही चार्ट नहीं बनता था) */
   const num=v=>{const n=parseFloat(String(v==null?"":v).replace(/[^\d.\-]/g,""));return isFinite(n)?n:0},r2=v=>Math.round(v*100)/100;
-  const cnt=L=>L.filter(g=>!g.void&&/^(open|count|close)$/.test(g.kind)&&g.ts).map(g=>({ts:g.ts,amt:num(g.total),by:g.byName||"",diff:(()=>{if(g.kind==="open")return null;try{const e=SG.expAt(g.ts);return e&&e.exp!=null?r2(num(g.total)-num(e.exp)):null}catch(x){return null}})()}));
+  const cnt=L=>L.filter(g=>!g.void&&/^(open|count|close)$/.test(g.kind)&&g.ts).map(g=>({ts:g.ts,amt:S.isOwner?num(g.total):0,by:g.byName||"",diff:(()=>{if(g.kind==="open"||!S.isOwner)return null;try{const e=SG.expAt(g.ts);return e&&e.exp!=null?r2(num(g.total)-num(e.exp)):null}catch(x){return null}})()}));
   const old={};GTK.use({app:"mh177",wins:()=>[SG.win()],who:()=>typeof biller==="function"?biller():"",openCount:()=>SG.sheet("count"),canRing:()=>false,
     counts:d=>d===S.billsDate?cnt(S.galla||[]):(old[d]||[]),
     countsAsync:async d=>{if(d===S.billsDate)return cnt(S.galla||[]);if(old[d])return old[d];if(S.demo||!S.db)return [];
-      try{const q=await S.db.collection("days/"+d+"/galla").get();old[d]=cnt(q.docs.map(x=>x.data()))}catch(e){old[d]=[]}return old[d]}})}
+      try{const c=S.db.collection("days/"+d+"/galla"),q=await (S.isOwner?c:c.where("by","==",S.uid)).get();/* 🙈 14-12: साथी सिर्फ़ अपनी */old[d]=cnt(q.docs.map(x=>x.data()))}catch(e){old[d]=[]}return old[d]}})}
 
 /* ======================================================================================================
    💹 06-12-2026 (विक्रम जी): "गल्ला लाइव" — दिन के हिसाब में सबसे ऊपर (सिर्फ़ मालिक)

@@ -110,7 +110,8 @@ service cloud.firestore {
     // 🛍️ बाज़ार खरीद: खरीदार अपनी एंट्री भेजे · मालिक सब देखे/भुगतान करे · दूसरा साथी (बिलर) गिनकर पक्का करे
     // ── भैरव ऐप से आए: गल्ला, ओपनिंग स्टॉक, घर बैठे ऑर्डर, हिसाब-लिंक, माल वापसी (04-11-2026)
     // ⚖ गल्ला: चालू साथी का हर लेन-देन सेव (नाम/कारण खाली हो तो भी — ऐप inc में लिखता है); क्लियर/मिटाना सिर्फ़ मालिक
-    match /days/{date}/galla/{id}    { allow read: if active(); allow create: if isOwner() || (active() && request.resource.data.by == request.auth.uid && request.resource.data.total is number); allow update, delete: if isOwner(); }
+    // 🙈 14-12 (विक्रम जी, भाग 5): गल्ले की रकम सिर्फ़ मालिक — साथी सिर्फ़ अपनी गिनती पढ़े (ऐप where("by","==",uid) से माँगता है); सबको दिखने वाला हाल meta/gh में बिना रकम
+    match /days/{date}/galla/{id}    { allow read: if isOwner() || (active() && resource.data.by == request.auth.uid); allow create: if isOwner() || (active() && request.resource.data.by == request.auth.uid && request.resource.data.total is number); allow update, delete: if isOwner(); }
     match /openings/{id}  { allow read, write: if isOwner(); }
     match /orders/{id} {
       allow read, update: if active();
