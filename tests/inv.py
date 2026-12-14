@@ -86,7 +86,7 @@ async def main():
           o.stock=S.pstock.k1001.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get();const L=(g.data()||{}).log||[];o.log=L.map(e=>[e.id,e.cnt,e.app,e.d,e.own,e.rk]);
           const ps=await S.db.doc('pstock/k1001').get();o.dbq=(ps.data()||{}).qty;return o}""")
         print(r)
-        assert r["menu"] and r["score"] and r["tabs"]==["aud","aaj","rack","buy","fast","xyz","gap","cnt"] and all(r["seen"].values()), r
+        assert r["menu"] and r["score"] and r["tabs"]==["aud","aaj","rack","buy","fast","xyz","gap","slh","cnt"] and all(r["seen"].values()), r
         assert r["rackItems"] and r["rk73"] in r["rk"] and r["card"], r
         assert r["stock"]==7 and r["log"] and r["log"][-1][:5]==["k1001",7,3,4,1] and r["log"][-1][5]==r["rk73"], r
         await pg.screenshot(path=os.path.join(SHOTS,"inv-owner.png"),full_page=False)
