@@ -1,4 +1,4 @@
-Wed Nov  4 18:13:49 UTC 2026
+Mon Dec 14 18:38:03 UTC 2026
 == authorized domains ==
 {
   "projectId": "1053363286177",
@@ -55,32 +55,33 @@ Wed Nov  4 18:13:49 UTC 2026
 == pages ==
 index 200
 projectId: "mh177-canteen"
-window.SE_BUILD="1.39.1104";window.SE_NATIVE_MIN=1;window.SE_PHOTOS=["ff-chowmein","ff-dabeli","ff-dhokla","ff-dosa-masala","ff-kachori","ff-mogar-kachori","ff-momos-fried","ff-momos","ff-patties","ff-pav-bhaji","ff-pizza-paneer","ff-samosa","ff-sandwich","ms-anjeer","ms-besan-barfi","ms-besan-laddu","ms-cake-1kg","ms-cake-half","ms-choco-barfi","ms-choco-peda","ms-coconut","ms-df-katli","ms-df-roll","ms-doda","ms-gajar-halwa","ms-gud-pak","ms-gulab-jamun","ms-jalebi","ms-kaju-katli","ms-kaju-roll","ms-kalakand","ms-kesar-peda","ms-mathura-peda","ms-mawa-roll","ms-milk-cake","ms-mohanthal","ms-motichoor","ms-mysore-pak","ms-paneer","ms-pastry","ms-rasmalai","ms-rose-barfi","ms-royal-kaju","ms-special-peda"];
+window.SE_BUILD="1.529.1214";window.SE_NATIVE_MIN=1;window.SE_PHOTOS=["ff-chowmein","ff-dabeli","ff-dhokla","ff-dosa-masala","ff-dosa-mix","ff-dosa-paneer","ff-dosa-plain","ff-extra-pav","ff-kachori","ff-mogar-kachori","ff-momos-fried","ff-momos","ff-patties","ff-pav-bhaji","ff-pizza-marg","ff-pizza-onion","ff-pizza-paneer","ff-samosa","ff-sandwich","m-chowmein","m-msl-dosa","m-pavbhaji","m-pnr-dosa","ms-anjeer","ms-besan-barfi","ms-besan-laddu","ms-cake-1kg","ms-cake-half","ms-choco-barfi","ms-choco-peda","ms-coconut","ms-df-katli","ms-df-roll","ms-doda","ms-gajar-halwa","ms-gud-pak","ms-gulab-jamun","ms-jalebi","ms-kaju-katli","ms-kaju-roll","ms-kalakand","ms-kesar-peda","ms-mathura-peda","ms-mawa-roll","ms-milk-cake","ms-mohanthal","ms-motichoor","ms-mysore-pak","ms-paneer","ms-pastry","ms-rasmalai","ms-rose-barfi","ms-royal-kaju","ms-special-peda"];
 
 == update ==
 {
- "version": "1.39.1104",
- "url": "update/bundle-1.39.1104.zip",
+ "version": "1.529.1214",
+ "url": "update/bundle-1.529.1214.zip",
  "minNative": 1,
- "built": "2026-11-04T17:41:03.983Z"
+ "built": "2026-12-14T18:25:07.193Z",
+ "checksum": "75d5f81694ecc459a8fc222b212a2a910c5a8a739ba53ff14115053d27252156"
 }
-zip 200 2144705 bytes application/x-zip-compressed
+zip 200 6339463 bytes application/x-zip-compressed
 HTTP/2 200 
 server: GitHub.com
 content-type: application/x-zip-compressed
-x-origin-cache: HIT
-last-modified: Wed, 04 Nov 2026 17:50:10 GMT
+last-modified: Mon, 14 Dec 2026 18:25:23 GMT
 access-control-allow-origin: *
 strict-transport-security: max-age=31556952
-etag: "6aeb7052-20b9c1"
-expires: Wed, 04 Nov 2026 18:23:54 GMT
+etag: "6b203493-60bb87"
+expires: Mon, 14 Dec 2026 18:48:08 GMT
 cache-control: max-age=600
 x-proxy-cache: MISS
-x-github-request-id: 2CD2:16F56A:6B40:CA6F:6AEB75E1
-   150824  2026-11-04 17:41   se-route.js
+x-github-request-id: 810E:12BE82:7F2E6:910F0:6B20378F
+x-github-edge-region: iad
+    38922  2026-12-14 18:25   se-kharid.js
 ---------                     -------
-  4418298                     91 files
+ 11238714                     364 files
 == gemini reachability (no key, expect 403/400 quickly) ==
-models 403 0.085777s
+models 403 0.072589s
 == sentry test event ==
-{"id":"b75bfc737d5e4055a1c86c2168ec23ac"} sentry 200
+{"id":"4dded1d086c5418bb16bf697b5e74799"} sentry 200
