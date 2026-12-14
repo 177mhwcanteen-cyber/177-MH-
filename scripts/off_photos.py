@@ -6,9 +6,16 @@
 400px तक छोटी, ≤20 KB JPEG बनाकर शाखा `foto-off` में `off/<id>.jpg` + `off/index.json` रखता है।
 web/p को कभी नहीं छूता — Claude हर फोटो आँख से जाँचकर ही web/p में लगाता है (docs/फोटो-सुधार-प्रॉम्प्ट-08-12.txt)।
 लाइसेंस: Open Food Facts की फोटो CC BY-SA — ऐप में "फोटो: Open Food Facts" लिखा रहना ज़रूरी।
-उपयोग: python3 scripts/off_photos.py <रिपो> <बाहर-फ़ोल्डर> [--only id1,id2]
+उपयोग: python3 scripts/off_photos.py <रिपो> <बाहर-फ़ोल्डर> [--only id1,id2] [--new]  (--new = सिर्फ़ नए बारकोड)
 """
 import io, json, os, re, sys, time, glob, urllib.request, urllib.error
+
+# ⛔ 14-12 (विक्रम जी): तम्बाकू/सिगरेट/गुटखा की फोटो कभी नहीं — sub tob / secret / नाम से
+TOB = re.compile(r"CIGAR|BIDI|BEEDI|GUTKA|GUTKHA|TOBAC|KHAINI|ZARDA|PAN ?MASALA|VIMAL|RAJNIGANDHA|TULSI ?MIX|NEVLA|COOL ?LIP|तम्बाकू|गुटखा|बीड़ी|सिगरेट|पान मसाला", re.I)
+
+
+def is_tob(i):
+    return i.get("sub") == "tob" or bool(i.get("secret")) or bool(TOB.search(f"{i.get('name', '')} {i.get('hi', '')} {i.get('brand', '')}"))
 
 UA = "MH177-Canteen-App/1.0 (+https://github.com/177mhwcanteen-cyber/177-MH-)"
 HOSTS = ["https://world.openfoodfacts.org", "https://in.openfoodfacts.org"]
@@ -33,6 +40,8 @@ def load_items(repo):
         pass
     out = []
     for i in items.values():
+        if is_tob(i):
+            continue
         bc = str(i.get("barcode") or i.get("code") or "").strip()
         if re.fullmatch(r"\d{8,14}", bc) and not bc.startswith(("2", "02")):  # 2… = दुकान का अपना बारकोड
             out.append({"id": i["id"], "bc": bc, "name": i.get("name", ""), "brand": i.get("brand", ""), "size": i.get("size", "")})
@@ -96,6 +105,9 @@ def main():
     idx_p = os.path.join(out, "off", "index.json")
     idx = json.load(open(idx_p, encoding="utf-8")) if os.path.exists(idx_p) else {}
     items = load_items(repo)
+    if "--new" in sys.argv:  # 14-12: सिर्फ़ वे बारकोड जो index में कभी नहीं आए
+        items = [i for i in items if i["id"] not in idx]
+        print(f"🆕 नए बारकोड: {len(items)}", flush=True)
     if only:
         items = [i for i in items if i["id"] in only]
     found = miss = 0
