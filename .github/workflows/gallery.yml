@@ -1,0 +1,38 @@
+# 🖼️ ऑनलाइन ऑर्डर पेज की फोटो-गैलरी (14-12-2026 रात, विक्रम जी) → शाखा foto-gallery (g/<id>_1..5.jpg + g/index.json)
+# ऐप की मुख्य फोटो (web/p) को कभी नहीं छूता। विक्रम जी की हाँ के बाद ही Claude फोटो web/order/g में लगाता है।
+# चलाना: Actions → gallery → Run (limit=50 offset=0 पहले 50 सामान; या ids=a,b)। पुरानी फोटो कभी नहीं मिटती · ⛔ तम्बाकू कभी नहीं
+name: gallery
+on:
+  workflow_dispatch:
+    inputs:
+      limit: { description: "कितने सामान", required: false, default: "50" }
+      offset: { description: "कहाँ से (0 = पहले)", required: false, default: "0" }
+      ids: { description: "सिर्फ़ ये id (कॉमा से)", required: false, default: "" }
+permissions:
+  contents: write
+concurrency: { group: gallery, cancel-in-progress: false }
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - name: foto-gallery शाखा
+        run: |
+          git fetch origin foto-gallery:foto-gallery 2>/dev/null || true
+          if git show-ref --quiet refs/heads/foto-gallery; then git worktree add /tmp/fg foto-gallery; else git worktree add --orphan -b foto-gallery /tmp/fg; fi
+      - run: pip install pillow
+      - name: फोटो लाओ
+        timeout-minutes: 140
+        continue-on-error: true
+        env: { LIM: "${{ github.event.inputs.limit }}", OFF: "${{ github.event.inputs.offset }}", IDS: "${{ github.event.inputs.ids }}" }
+        run: |
+          A="--limit ${LIM:-50} --offset ${OFF:-0}"; [ -n "$IDS" ] && A="$A --ids $IDS"
+          python3 scripts/gallery_photos.py . /tmp/fg $A
+      - name: सहेजो
+        if: always()
+        run: |
+          cd /tmp/fg
+          git config user.name "gallery bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "🖼️ गैलरी फोटो $(date -u +%F)" || echo "कुछ नया नहीं"
+          for k in 1 2 3; do git push -q origin foto-gallery && break; git pull -q --rebase origin foto-gallery || true; sleep 5; done
