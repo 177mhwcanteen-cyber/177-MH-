@@ -25,7 +25,8 @@
   "name": "EVEREST CHAAT MASALA 100G",
   "files": [],
   "pages": {
-   "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/": "HTTP 403"
+   "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/": "HTTP 403",
+   "https://www.bigbasket.com/pd/268937/everest-chaat-masala-100-g-carton/": "HTTP 403"
   },
   "rej": {},
   "why": "कोई फोटो नहीं मिली"
@@ -262,7 +263,9 @@
  "b8906015342345": {
   "name": "EVEREST SOYA DRESSING CULINARY SAUCE 750 G",
   "files": [],
-  "pages": {},
+  "pages": {
+   "https://www.fast24delivery.com/product/1465": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
   "rej": {},
   "why": "कोई फोटो नहीं मिली"
  },
@@ -2473,5 +2476,689 @@
   },
   "rej": {},
   "why": ""
+ },
+ "b8901262200622": {
+  "name": "AMUL MASTI DAHI POUCH 390 G",
+  "files": [
+   {
+    "f": "b8901262200622_1.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/01heroimageamulmastidahi380g.jpg.8f130ec823.jpg",
+    "page": "https://www.jiomart.com/product/amul-masti-dahi-390-g-mfphw1-7566383",
+    "host": "www.jiomart.com",
+    "w": 3000,
+    "h": 3000,
+    "kb": 37.8,
+    "dh": "607549594d6d6c60",
+    "sha": "2d0718ee",
+    "ts": 1797274532
+   },
+   {
+    "f": "b8901262200622_2.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/03bopamulmastidahi380g.jpg.ce555daf15.jpg",
+    "page": "https://www.jiomart.com/product/amul-masti-dahi-390-g-mfphw1-7566383",
+    "host": "www.jiomart.com",
+    "w": 3000,
+    "h": 3000,
+    "kb": 38.1,
+    "dh": "3737337955579500",
+    "sha": "9503f7cb",
+    "ts": 1797274536
+   },
+   {
+    "f": "b8901262200622_3.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/06ingredientsamulmastidahi380g.jpg.d0fdf42df4.jpg",
+    "page": "https://www.jiomart.com/product/amul-masti-dahi-390-g-mfphw1-7566383",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 22.1,
+    "dh": "7000000101000000",
+    "sha": "e3ff9452",
+    "ts": 1797274540
+   },
+   {
+    "f": "b8901262200622_4.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/08storagenormsamulmastidahi380g.jpg.c4eb5e85b3.jpg",
+    "page": "https://www.jiomart.com/product/amul-masti-dahi-390-g-mfphw1-7566383",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.2,
+    "dh": "7000001b23030000",
+    "sha": "9571f6b7",
+    "ts": 1797274547
+   },
+   {
+    "f": "b8901262200622_5.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/09manufacturer4.jpg.d1737c14a9.jpg",
+    "page": "https://www.jiomart.com/product/amul-masti-dahi-390-g-mfphw1-7566383",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 37.9,
+    "dh": "0006161696110100",
+    "sha": "b841af33",
+    "ts": 1797274551
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40179763/amul-masti-dahi-400-g-pouch/": "HTTP 403",
+   "https://www.jiomart.com/product/amul-masti-dahi-390-g-mfphw1-7566383": "8 फोटो-लिंक"
+  },
+  "rej": {
+   "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/07nitableamulmastidahi380g.jpg.4cefcf38da.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8901262070331": {
+  "name": "AMUL MILK CHOCOLATE 20 G",
+  "files": [
+   {
+    "f": "b8901262070331_1.jpg",
+    "url": "https://menucards.s3.ap-south-1.amazonaws.com/user_delivery_confirmation/android-ChattyBao-img-M77K7Y37HAPls2bDni8F_h-1782889276.jpg",
+    "page": "https://bighypermart.in/product/341a3be0-390c-11ef-86ed-e5106fdaa48e",
+    "host": "bighypermart.in",
+    "w": 3000,
+    "h": 3000,
+    "kb": 39.6,
+    "dh": "056765796363472b",
+    "sha": "37f62c8b",
+    "ts": 1797274560
+   },
+   {
+    "f": "b8901262070331_2.jpg",
+    "url": "https://menucards.s3.amazonaws.com/product_images/product_t86o2q4v.webp",
+    "page": "https://bighypermart.in/product/341a3be0-390c-11ef-86ed-e5106fdaa48e",
+    "host": "bighypermart.in",
+    "w": 770,
+    "h": 627,
+    "kb": 17.2,
+    "dh": "061e1e1e1e161616",
+    "sha": "ece2fc70",
+    "ts": 1797274563
+   }
+  ],
+  "pages": {
+   "https://bighypermart.in/product/341a3be0-390c-11ef-86ed-e5106fdaa48e": "2 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901262176446": {
+  "name": "AMUL PISTA MALAI KULFI 60 ML",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40344370/amul-pista-malai-kulfi-ice-cream-stick-60-ml/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262200004": {
+  "name": "AMUL PROBIOTIC BUTTERMILK (CHHACH) POUCH",
+  "files": [
+   {
+    "f": "b8901262200004_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/xl/40371151_1-amul-probiotic-buttermilk.jpg",
+    "page": "https://www.bigbasket.com/pd/40371151/amul-probiotic-buttermilk-500-ml-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 600,
+    "h": 600,
+    "kb": 37.2,
+    "dh": "c8377673530b2798",
+    "sha": "aa1524da",
+    "ts": 1797274604
+   },
+   {
+    "f": "b8901262200004_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40371151-2_1-amul-probiotic-buttermilk.jpg",
+    "page": "https://www.bigbasket.com/pd/40371151/amul-probiotic-buttermilk-500-ml-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.9,
+    "dh": "c43333139c931384",
+    "sha": "93158340",
+    "ts": 1797274621
+   },
+   {
+    "f": "b8901262200004_3.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40371151-3_1-amul-probiotic-buttermilk.jpg",
+    "page": "https://www.bigbasket.com/pd/40371151/amul-probiotic-buttermilk-500-ml-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 21.2,
+    "dh": "3800010371480000",
+    "sha": "ef0a4f77",
+    "ts": 1797274634
+   },
+   {
+    "f": "b8901262200004_4.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40371151-4_1-amul-probiotic-buttermilk.jpg",
+    "page": "https://www.bigbasket.com/pd/40371151/amul-probiotic-buttermilk-500-ml-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.7,
+    "dh": "7023232313130700",
+    "sha": "8d5d9afa",
+    "ts": 1797274646
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40371151/amul-probiotic-buttermilk-500-ml-pouch/": "12 फोटो-लिंक",
+   "https://www.zepto.com/pn/amul-probiotic-buttermilk-pouch/pvid/25cd4cf4-8e4b-4a1c-905c-aa9bcde93423": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40371151_1-amul-probiotic-buttermilk.jpg?tr=w-500,h-500,q-80": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40371151_1-amul-probiotic-buttermilk.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/xxl/40371151_1-amul-probiotic-buttermilk.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/xl/40371151-2_1-amul-probiotic-buttermilk.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/xxl/40371151-2_1-amul-probiotic-buttermilk.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/xl/40371151-3_1-amul-probiotic-buttermilk.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/xxl/40371151-3_1-amul-probiotic-buttermilk.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/xl/40371151-4_1-amul-probiotic-buttermilk.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8901262030571": {
+  "name": "AMUL PURE GHEE 1 L JAR",
+  "files": [],
+  "pages": {
+   "https://shop.amul.com/en/product/amul-pure-ghee-1-l": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://shop.amul.com/s/62fa94df8c13af2e242eba16/632c0a030a4b84e22b4994cc/webp/asset-1-480x480.png": "300px से छोटी (480×164)"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262171090": {
+  "name": "AMUL RAJBHOG 750 ML (BUY 1 GET 1 — SINGLE PC)",
+  "files": [
+   {
+    "f": "b8901262171090_1.jpg",
+    "url": "https://www.spsfrozenmart.com/uploaded_files/521/thumb_cache/thumb_1024_1024_amul-rajbhog-750-ml.jpeg",
+    "page": "https://www.spsfrozenmart.com/amul-dairy-and-frozen/amul-rajbhog-750-ml",
+    "host": "www.spsfrozenmart.com",
+    "w": 720,
+    "h": 337,
+    "kb": 35.8,
+    "dh": "00003b616d290000",
+    "sha": "eb816527",
+    "ts": 1797274667
+   }
+  ],
+  "pages": {
+   "https://www.spsfrozenmart.com/amul-dairy-and-frozen/amul-rajbhog-750-ml": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901262177139": {
+  "name": "AMUL TRICONE CHOCO CRUNCH 120 ML",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40196308/amul-tricone-choco-crunch-ice-cream-120-ml/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262300568": {
+  "name": "AMUL TRICONE CHOCOLATE GOLD 120 ML",
+  "files": [],
+  "pages": {
+   "https://qkart.in/product/6a50c2f184f0d/": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262070843": {
+  "name": "AMUL TROPICAL ORANGE CHOCOLATE 150G",
+  "files": [
+   {
+    "f": "b8901262070843_1.jpg",
+    "url": "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35487386654357_s.jpg?v=759",
+    "page": "https://www.suvidhasupermart.com/products/amul-tropical-orange-150g",
+    "host": "www.suvidhasupermart.com",
+    "w": 600,
+    "h": 600,
+    "kb": 30.8,
+    "dh": "1e0e06160e061e1e",
+    "sha": "647b102d",
+    "ts": 1797274732
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40059136/amul-tropical-orange-dark-chocolate-infused-with-orange-extracts-from-netherlands-150-g/": "HTTP 403",
+   "https://www.suvidhasupermart.com/products/amul-tropical-orange-150g": "10 फोटो-लिंक"
+  },
+  "rej": {
+   "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35487386654357_m.jpg?v=759": "दोहरी फोटो",
+   "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35487386654357_l.jpg?v=759": "दोहरी फोटो",
+   "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35488609546224_l.jpg?v=759": "दोहरी फोटो",
+   "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35488609546224_m.jpg?v=759": "दोहरी फोटो",
+   "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35489752246460_l.jpg?v=759": "दोहरी फोटो",
+   "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35489752246460_m.jpg?v=759": "दोहरी फोटो",
+   "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35487386654357_l.jpg?v=759?param=1": "दोहरी फोटो",
+   "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35488609546224_l.jpg?v=759?param=2": "दोहरी फोटो",
+   "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35489752246460_l.jpg?v=759?param=3": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8901262300612": {
+  "name": "AMUL TRU TENDER COCONUT ICE CREAM CUP 125 ML",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40344388/amul-tender-coconut-ice-cream-125-ml/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262173216": {
+  "name": "AMUL VANILLA ROYALE 750 ML (BUY 1 GET 1 — SINGLE PC)",
+  "files": [
+   {
+    "f": "b8901262173216_1.jpg",
+    "url": "http://www.starquik.com/cdn/shop/files/SQ113550_9af8b1e4-fa43-46c4-94a8-aaa6698d53ab.jpg?v=1794917503",
+    "page": "https://www.starquik.com/products/amul-vanilla-royale-ice-cream-750-750ml-sc-m107",
+    "host": "www.starquik.com",
+    "w": 500,
+    "h": 500,
+    "kb": 27.8,
+    "dh": "0000b1a3494f7000",
+    "sha": "a5cb510a",
+    "ts": 1797274816
+   }
+  ],
+  "pages": {
+   "https://www.starquik.com/products/amul-vanilla-royale-ice-cream-750-750ml-sc-m107": "3 फोटो-लिंक",
+   "https://blinkit.com/prn/amul-vanilla-royale-ice-cream-brick/prid/772380": "HTTP 403"
+  },
+  "rej": {
+   "https://www.starquik.com/cdn/shop/files/SQ113550_9af8b1e4-fa43-46c4-94a8-aaa6698d53ab.jpg?v=1794917503": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0734/0566/1405/files/SQ113550_9af8b1e4-fa43-46c4-94a8-aaa6698d53ab.jpg?v=1794917503": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8901262072625": {
+  "name": "AMUL VELVETT MILK CHOCOLATE 35 G",
+  "files": [
+   {
+    "f": "b8901262072625_1.jpg",
+    "url": "http://tawarereliablefoodhub.com/cdn/shop/files/NewProject-2026-03-17T051842.860.webp?v=1773758457",
+    "page": "https://tawarereliablefoodhub.com/products/amul-velvett-milk-chocolate-35g",
+    "host": "tawarereliablefoodhub.com",
+    "w": 600,
+    "h": 600,
+    "kb": 22.6,
+    "dh": "0004391939054000",
+    "sha": "b827943d",
+    "ts": 1797274832
+   }
+  ],
+  "pages": {
+   "https://www.zepto.com/pn/amul-velvett-milk-chocolate/pvid/3b34ffa9-de16-4d6c-9134-ce948e2e451f": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://tawarereliablefoodhub.com/products/amul-velvett-milk-chocolate-35g": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://tawarereliablefoodhub.com/cdn/shop/files/NewProject-2026-03-17T051842.860.webp?v=1773758457": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0716/2770/2468/files/NewProject-2026-03-17T051842.860.webp?v=1773758457": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8901786090501": {
+  "name": "EVEREST CHHOLE MASALA 50 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/": "HTTP 403",
+   "https://www.bigbasket.com/pd/268071/everest-masala-chhole-50-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-everest-chicken-masala-100g": {
+  "name": "EVEREST CHICKEN MASALA 100G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/268076/everest-chicken-masala-50-g-carton/": "HTTP 403",
+   "https://www.bigbasket.com/pd/267995/everest-chicken-masala-100-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786160129": {
+  "name": "EVEREST CHICKEN MASALA RS 10 PACK",
+  "files": [
+   {
+    "f": "b8901786160129_1.jpg",
+    "url": "https://budgetbazaar.online/wp-content/uploads/2024/07/EVEREST-CHICKEN-MASALA-12G.jpeg",
+    "page": "https://budgetbazaar.online/product/everest-chicken-masala-12gm/",
+    "host": "budgetbazaar.online",
+    "w": 594,
+    "h": 594,
+    "kb": 34.2,
+    "dh": "2f070f33332b2323",
+    "sha": "b51490c4",
+    "ts": 1797275033
+   },
+   {
+    "f": "b8901786160129_2.jpg",
+    "url": "https://budgetbazaar.online/wp-content/uploads/2024/07/10g-everest-shahi-biryani-masala-300x300.png",
+    "page": "https://budgetbazaar.online/product/everest-chicken-masala-12gm/",
+    "host": "budgetbazaar.online",
+    "w": 300,
+    "h": 300,
+    "kb": 20.2,
+    "dh": "3b1b030f0f23131b",
+    "sha": "12c5540d",
+    "ts": 1797275042
+   },
+   {
+    "f": "b8901786160129_3.jpg",
+    "url": "https://budgetbazaar.online/wp-content/uploads/2024/07/EVEREST-CORIANDER-MASALA-200-GM-300x300.jpg",
+    "page": "https://budgetbazaar.online/product/everest-chicken-masala-12gm/",
+    "host": "budgetbazaar.online",
+    "w": 300,
+    "h": 300,
+    "kb": 11.5,
+    "dh": "1f1f1b3317233333",
+    "sha": "a18bcad1",
+    "ts": 1797275045
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40290698/everest-everest-chicken-masala-m-10-gm/": "HTTP 403",
+   "https://budgetbazaar.online/product/everest-chicken-masala-12gm/": "5 फोटो-लिंक"
+  },
+  "rej": {
+   "https://budgetbazaar.online/wp-content/uploads/2024/07/EVEREST-CHICKEN-MASALA-12G-500x500.jpeg": "दोहरी फोटो",
+   "https://budgetbazaar.online/wp-content/uploads/2024/07/EVEREST-CHICKEN-MASALA-12G-150x150.jpeg": "300px से छोटी (150×150)"
+  },
+  "why": ""
+ },
+ "b8906015342338": {
+  "name": "EVEREST DARK SOYA SAUCE 200 G",
+  "files": [],
+  "pages": {
+   "https://speedbazar.co.in/product/200-everest-dark-soya-sauce-200g-1": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-everest-dry-mango-amchur-100g": {
+  "name": "EVEREST DRY MANGO (AMCHUR) 100G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/282210/everest-powder-dry-mango-100-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786490509": {
+  "name": "EVEREST FISH CURRY MASALA 50 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/30002391/everest-fish-curry-masala-50-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-everest-garam-masala-100g": {
+  "name": "EVEREST GARAM MASALA 100G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/268943/everest-garam-masala-100-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786105007": {
+  "name": "EVEREST GARAM MASALA 500 G",
+  "files": [
+   {
+    "f": "b8901786105007_1.jpg",
+    "url": "https://budgetbazaar.online/wp-content/uploads/2024/08/Everest-Garam-Masala-100Gm-300x375.png",
+    "page": "https://budgetbazaar.online/product/everest-garam-masala-500gm/",
+    "host": "budgetbazaar.online",
+    "w": 300,
+    "h": 375,
+    "kb": 10.0,
+    "dh": "0b3b172f2f0f073f",
+    "sha": "904548cb",
+    "ts": 1797275138
+   }
+  ],
+  "pages": {
+   "https://budgetbazaar.online/product/everest-garam-masala-500gm/": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-everest-garam-masala-500g": {
+  "name": "EVEREST GARAM MASALA 500G",
+  "files": [
+   {
+    "f": "g-everest-garam-masala-500g_1.jpg",
+    "url": "https://budgetbazaar.online/wp-content/uploads/2024/08/Everest-Garam-Masala-100Gm-300x375.png",
+    "page": "https://budgetbazaar.online/product/everest-garam-masala-500gm/",
+    "host": "budgetbazaar.online",
+    "w": 300,
+    "h": 375,
+    "kb": 10.0,
+    "dh": "0b3b172f2f0f073f",
+    "sha": "904548cb",
+    "ts": 1797275146
+   }
+  ],
+  "pages": {
+   "https://budgetbazaar.online/product/everest-garam-masala-500gm/": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906015340075": {
+  "name": "EVEREST GREEN CHILLI SAUCE 650 G",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/everest-650g-green-chilli-sauce-2858853609833.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786285006": {
+  "name": "EVEREST KASURI METHI 500 G BOX",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/206780/everest-kasuri-methi-500-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "k-ev-kking": {
+  "name": "EVEREST KITCHEN KING MASALA 50 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/282197/everest-kitchen-king-masala-50-g-carton/": "HTTP 403",
+   "https://www.himanshustore.com/shop/page/15/": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901652141344": {
+  "name": "PRIYAGOLD BUTTER BITE BUTTER COOKIES 130G",
+  "files": [],
+  "pages": {
+   "https://www.neerajonlinestore.com/product/12963870/Priyagold-Butter-Bite-Biscuits-130g": "HTTP 404"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901652140026": {
+  "name": "PRIYAGOLD BUTTER BITE BUTTER COOKIES 65G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40287311/priyagold-butter-bite-cookies-teatime-snack-100-g/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901652142143": {
+  "name": "PRIYAGOLD BUTTER DELITE NAMKEEN BISCUITS 70G",
+  "files": [
+   {
+    "f": "b8901652142143_1.jpg",
+    "url": "http://www.zipgro.in/cdn/shop/files/rn-image_picker_lib_temp_1680a5bc-04bd-429a-9811-56a852ac10ce.jpg?v=1774245729",
+    "page": "https://www.zipgro.in/products/butter-delight-namkeen-butter-biscuit",
+    "host": "www.zipgro.in",
+    "w": 1080,
+    "h": 1080,
+    "kb": 39.1,
+    "dh": "71592b2733337133",
+    "sha": "919bfb2f",
+    "ts": 1797275277
+   }
+  ],
+  "pages": {
+   "https://www.zipgro.in/products/butter-delight-namkeen-butter-biscuit": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.zipgro.in/cdn/shop/files/rn-image_picker_lib_temp_1680a5bc-04bd-429a-9811-56a852ac10ce.jpg?v=1774245729": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0668/9452/8600/files/rn-image_picker_lib_temp_1680a5bc-04bd-429a-9811-56a852ac10ce.jpg?v=1774245729": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8901652142105": {
+  "name": "PRIYAGOLD CHEESE CRACKER 70G",
+  "files": [
+   {
+    "f": "b8901652142105_1.jpg",
+    "url": "https://cdn2.clevup.in/532544/p1796097729968_0-1796097733533.jpg?format=webp",
+    "page": "https://www.kakatraders.in/products/priyagold-cheese-cracker-biscuits-70g",
+    "host": "www.kakatraders.in",
+    "w": 896,
+    "h": 1200,
+    "kb": 39.6,
+    "dh": "331f1f3f2f1f3d1f",
+    "sha": "52fc55bf",
+    "ts": 1797275292
+   }
+  ],
+  "pages": {
+   "https://www.kakatraders.in/products/priyagold-cheese-cracker-biscuits-70g": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906029790262": {
+  "name": "PRIYAGOLD CHOCO GOLD MILK CHOCOLATE 10 G",
+  "files": [],
+  "pages": {
+   "https://nainji.in/product/priyagold-choco-gold-milk-14gm/": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901652140200": {
+  "name": "PRIYAGOLD CLASSIC CREME CHOCO BISCUIT",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/70000422/priyagold-sandwich-creme-biscuits-chocolate-400-g-pouch/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901652141511": {
+  "name": "PRIYAGOLD MAGIC FRUIT CAKE 150 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/70000434/priyagold-magic-fruit-cake-150-g-pouch/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901652140903": {
+  "name": "PRIYAGOLD MARIE LITE BISCUIT",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/70000418/priyagold-biscuits-marie-lite-300-g-pouch/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901652140583": {
+  "name": "PRIYAGOLD PUFF CHOCO VANILLA 80 G",
+  "files": [
+   {
+    "f": "b8901652140583_1.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0523/9934/1736/files/995683ad-b68d-45d2-8f7c-d0e774148f03.webp?v=1745012216",
+    "page": "https://fetchnbuy.in/products/priyagold-puff-choco-vanilla-80g",
+    "host": "fetchnbuy.in",
+    "w": 700,
+    "h": 700,
+    "kb": 34.6,
+    "dh": "00c85d5b5d59f000",
+    "sha": "e38b0a31",
+    "ts": 1797275386
+   }
+  ],
+  "pages": {
+   "https://fetchnbuy.in/products/priyagold-puff-choco-vanilla-80g": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8908004942000": {
+  "name": "TAPARIA CHILLI POWDER 100G",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/100g-taparia-red-chilli-powder-spices-2858948853797.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8908004942031": {
+  "name": "TAPARIA CHILLI POWDER 200G",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/200g-taparia-red-chilli-powder-spices-2858948875830.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8908004942062": {
+  "name": "TAPARIA CHILLI POWDER 500G",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/500g-taparia-red-chilli-powder-spices-2858948909730.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8908004942055": {
+  "name": "TAPARIA DHANIYA POWDER 200G",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/200g-taparia-coriander-powder-spices-2858948699173.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8908004942086": {
+  "name": "TAPARIA DHANIYA POWDER 500G",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/500g-taparia-coriander-powder-spices-2858948700733.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8908004942048": {
+  "name": "TAPARIA HALDI POWDER 200G",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/200g-taparia-turmeric-powder-spices-2858948963312.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
  }
 }
