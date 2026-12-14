@@ -20,7 +20,7 @@ window.SNT=(function(){
     const full=force||SNT.logD!==d||!SNT._ids||Date.now()-(SNT._fullTs||0)>3*36e5;
     try{if(full){const q=await S.db.collection("stockLog").where("date","==",d).get();SNT._ids={};SNT.log=[];
         q.docs.forEach(x=>{SNT._ids[x.id]=1;SNT.log.push(x.data())});SNT._fullTs=Date.now()}
-      else{const mx=SNT.log.reduce((m,r)=>Math.max(m,+r.ts||0),0);const q=await S.db.collection("stockLog").where("ts",">",Math.max(0,mx-30*60e3)).get();
+      else{const mx=SNT.log.reduce((m,r)=>Math.max(m,+r.ts||0),0);const q=await S.db.collection("stockLog").where("ts",">",Math.max(mx,SNT._fullTs||0,new Date(d+"T00:00:00+05:30").getTime())-30*60e3).get();
         q.docs.forEach(x=>{if(SNT._ids[x.id])return;const v=x.data();if(v.date!==d)return;SNT._ids[x.id]=1;SNT.log.push(v)})}
       SNT.logD=d;SNT.logTs=Date.now()}catch(e){SNT._failTs=Date.now()}
     return SNT.log};

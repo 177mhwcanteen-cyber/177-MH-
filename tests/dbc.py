@@ -24,7 +24,8 @@ const fsx={Query,CollectionReference,DocumentReference,WriteBatch,Transaction,Fi
 const db={collection:p=>new CollectionReference(p),doc:p=>new DocumentReference(p)};
 const fb={firestore:Object.assign(()=>db,fsx),auth:()=>({currentUser:{uid:"u1"}})};
 global.window=global;global.firebase=fb;global.SE_CONFIG={org:"mh177"};
-global.setTimeout=(f,t)=>{if(t===1600||t===20000)return 0;return require("timers").setTimeout(f,t===3000?5:0)};
+global.S={isOwner:true,presence:[{name:"साथी",ts:Date.now(),dbc:1},{name:"मालिक",owner:true,ts:Date.now()}]};
+global.setTimeout=(f,t)=>{if(t===1600||t===20000)return 0;return require("timers").setTimeout(f,t===300?5:0)};
 eval(fs.readFileSync(process.argv[2],"utf8"));
 const day=n=>SBD.today(NOW-n*864e5);
 const sleep=ms=>new Promise(r=>require("timers").setTimeout(r,ms));
@@ -36,6 +37,10 @@ const sleep=ms=>new Promise(r=>require("timers").setTimeout(r,ms));
   READS=0;await db.collection("days/"+d1+"/bills").get();await db.collection("days/"+d1+"/bills").get();out.yday=READS;
   READS=0;await db.collection("days/"+d3+"/bills").where("by","==","x").get();out.where=READS;
   READS=0;await db.collection("days/"+d3+"/bills").get({source:"cache"});out.cache=READS;
+  READS=0;await db.collection("days/"+d3+"/bills").get({source:"server"});out.server=READS;
+  /* पुराने ऐप वाला फ़ोन चालू → याद नहीं; साथी के फ़ोन पर याद नहीं */
+  S.presence.push({name:"पुराना",ts:Date.now()});READS=0;await db.collection("days/"+d3+"/bills").get();out.oldApp=READS;S.presence.pop();
+  S.isOwner=false;READS=0;await db.collection("days/"+d3+"/bills").get();out.saathi=READS;S.isOwner=true;
   /* बीते दिन का बिल लिखा (दूसरे फ़ोन की तरह: सिर्फ़ निशान, अपनी याद भी हटे) */
   await new Transaction().set(db.doc("days/"+d3+"/bills/L9-1"),{no:"L9-1"});
   await db.doc("days/"+d0+"/bills/L14-1").set({no:"L14-1"});
@@ -62,6 +67,9 @@ chk(o["today"]==2,"आज के बिल हमेशा Firebase से")
 chk(o["yday"]==2,"कल के बिल (36 घंटे के अंदर) Firebase से")
 chk(o["where"]==1,"where वाली पूछ याद से नहीं")
 chk(o["cache"]==1,"source:cache वैसा ही")
+chk(o["server"]==1,"source:server हमेशा Firebase")
+chk(o["oldApp"]==1,"कोई फ़ोन पुराने ऐप पर → याद नहीं, Firebase से")
+chk(o["saathi"]==1,"साथी के फ़ोन पर याद नहीं")
 chk(len(o["mark"])==1 and len(o["mark"][0])==1,"बीते दिन का बिल लिखा → एक निशान (आज वाले पर नहीं)")
 chk(o["afterMark"]>=1,"निशान के बाद वह दिन फिर एक बार Firebase से")
 chk(o["valid"] and not o["validOld"],"निशान से पुरानी याद अमान्य, बाद की मान्य")

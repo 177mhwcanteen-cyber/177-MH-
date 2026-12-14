@@ -14,14 +14,20 @@ if(window.SBD)return;
 const SBD=window.SBD={HOLD:36*36e5,SLACK:10*60e3,KEEP:120,hit:0,miss:0};
 const RE=/^days\/(\d{4}-\d{2}-\d{2})\/bills$/,RW=/^days\/(\d{4}-\d{2}-\d{2})\/bills\/[^/]+$/;
 /* भारत की तारीख */
-SBD.today=function(now){return new Date((now||Date.now())+5.5*36e5).toISOString().slice(0,10)};
+/* सही घड़ी (फ़ोन की घड़ी आगे-पीछे हो तो भी — SDL.now सर्वर से मिली) */
+const NOW=()=>{try{return window.SDL&&typeof SDL.now==="function"?SDL.now():Date.now()}catch(e){return Date.now()}};SBD.now=NOW;
+SBD.today=function(now){return new Date((now||NOW())+5.5*36e5).toISOString().slice(0,10)};
 SBD.eod=function(d){return new Date(d+"T00:00:00+05:30").getTime()+864e5};
 /* याद की पंक्ति सही है? (शुद्ध — टेस्ट) */
-SBD.valid=function(e,d,mk,now){if(!e||!+e.ts)return false;now=now||Date.now();
+SBD.valid=function(e,d,mk,now){if(!e||!+e.ts)return false;now=now||NOW();
   if(+e.ts<SBD.eod(d)+SBD.HOLD)return false;            /* दिन ख़त्म होने के 36 घंटे बाद ही */
   const m=+(mk&&mk[d])||0;if(m&&+e.ts<m+SBD.SLACK)return false;  /* बाद में कोई बिल बदला */
   return true};
-SBD.cacheable=function(d,now){return !!d&&d<SBD.today(now)&&(now||Date.now())>SBD.eod(d)+SBD.HOLD};
+SBD.cacheable=function(d,now){return !!d&&d<SBD.today(now)&&(now||NOW())>SBD.eod(d)+SBD.HOLD};
+/* याद तभी जब सब बिल बनाने वाले फ़ोन नया ऐप चला रहे (पुराना ऐप बीते दिन का बिल बदले तो निशान नहीं लिखता) —
+   सिर्फ़ मालिक का फ़ोन presence देख पाता है; पिछले 7 दिन में चला कोई फ़ोन dbc:1 के बिना हो तो याद नहीं */
+SBD.ok=function(){try{if(typeof S==="undefined"||!S.isOwner)return false;const ps=S.presence;if(!Array.isArray(ps))return false;const old=NOW()-7*864e5;
+    return !ps.some(p=>p&&!p.owner&&+p.ts>old&&!(+p.dbc>=1))}catch(e){return false}};
 const org=()=>{try{return (window.SE_CONFIG&&SE_CONFIG.org)||""}catch(e){return ""}};
 const uid=()=>{try{return (typeof S!=="undefined"&&S.uid)||(window.firebase&&firebase.auth&&firebase.auth().currentUser||{}).uid||""}catch(e){return ""}};
 const key=d=>org()+"|"+uid()+"|"+d;
@@ -42,9 +48,13 @@ SBD.marks=async function(){if(Date.now()-MK.ts<3*60e3)return MK.v;if(MK.p)return
       for(const k in x){const t=x[k];v[k]=t&&typeof t.toMillis==="function"?t.toMillis():(t&&t.seconds?t.seconds*1e3:+t||0)}MK={v,ts:Date.now(),p:null};return v}
     catch(e){MK.ts=Date.now()-2*60e3;MK.p=null;return MK.v}})();return MK.p};
 const PEND=new Set();let ptm=0;
-SBD.mark=function(d){try{if(!d||d>=SBD.today())return;idel(key(d));MK.v[d]=Date.now();PEND.add(d);
-    if(!ptm)ptm=setTimeout(()=>{ptm=0;const o={};const sv=firebase.firestore.FieldValue.serverTimestamp();PEND.forEach(x=>o[x]=sv);PEND.clear();
-      try{firebase.firestore().doc("days/_bc/meta/m").set(o,{merge:true}).catch(()=>{})}catch(e){}},3000)}catch(e){}};
+function flush(){if(ptm){clearTimeout(ptm);ptm=0}if(!PEND.size)return;try{const o={};const sv=firebase.firestore.FieldValue.serverTimestamp();PEND.forEach(x=>o[x]=sv);PEND.clear();
+    firebase.firestore().doc("days/_bc/meta/m").set(o,{merge:true}).catch(()=>{})}catch(e){}}
+SBD.flush=flush;
+/* 300 ms में (कई बिल एक साथ = एक लिखाई); ऐप पीछे जाए/बंद हो तो तुरंत */
+SBD.mark=function(d){try{if(!d||d>=SBD.today())return;idel(key(d));MK.v[d]=NOW();PEND.add(d);
+    if(!ptm)ptm=setTimeout(flush,300)}catch(e){}};
+try{addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()})}catch(e){}
 /* ---------- याद से नकली snapshot (बिल पढ़ने वाले कोड को फ़र्क नहीं) ---------- */
 const cp=v=>{try{return typeof structuredClone==="function"?structuredClone(v):JSON.parse(JSON.stringify(v))}catch(e){return v}};
 SBD.snap=function(e,ref){const meta={fromCache:true,hasPendingWrites:false,sbd:1};
@@ -52,13 +62,13 @@ SBD.snap=function(e,ref){const meta={fromCache:true,hasPendingWrites:false,sbd:1
     Object.defineProperty(o,"ref",{get(){try{return ref&&ref.doc?ref.doc(id):null}catch(x){return null}}});return o});
   return {docs,size:docs.length,empty:!docs.length,forEach:(f,t)=>docs.forEach(f,t),docChanges:()=>[],metadata:meta,query:ref}};
 /* मुख्य: एक बीते दिन के बिल (fetch = असली Firebase पढ़ाई) */
-SBD.get=async function(d,fetch,ref){const now=Date.now();
-  if(SBD.cacheable(d,now)){try{const e=await iget(key(d));if(e&&SBD.valid(e,d,await SBD.marks(),now)){SBD.hit++;return SBD.snap(e,ref)}}catch(x){}}
+SBD.get=async function(d,fetch,ref){const now=NOW();
+  if(SBD.cacheable(d,now)&&SBD.ok()){try{const e=await iget(key(d));if(e&&SBD.valid(e,d,await SBD.marks(),now)){SBD.hit++;return SBD.snap(e,ref)}}catch(x){}}
   const s=await fetch();SBD.miss++;
-  try{if(SBD.cacheable(d,now)&&s&&!(s.metadata&&s.metadata.fromCache)){const docs=(s.docs||[]).map(x=>[x.id,cp(x.data())]);iput(key(d),{ts:now,docs})}}catch(x){}
+  try{if(SBD.cacheable(d,now)&&SBD.ok()&&s&&!(s.metadata&&s.metadata.fromCache)){const docs=(s.docs||[]).map(x=>[x.id,cp(x.data())]);iput(key(d),{ts:now,docs})}}catch(x){}
   return s};
 /* ---------- परत ---------- */
-function dayOf(q,opt){try{if(opt&&opt.source==="cache")return "";const F=firebase.firestore;if(!F.CollectionReference||!(q instanceof F.CollectionReference))return "";
+function dayOf(q,opt){try{if(opt&&opt.source)return "";  /* cache/server किसी ने खुद माँगा = वैसा ही */const F=firebase.firestore;if(!F.CollectionReference||!(q instanceof F.CollectionReference))return "";
     const m=RE.exec(String(q.path||""));return m&&m[1]<SBD.today()?m[1]:""}catch(e){return ""}}
 function wrapGet(P){if(!P||typeof P.get!=="function"||P.get._sbd)return;const o=P.get;
   const w=function(opt){const d=dayOf(this,opt);if(!d)return o.apply(this,arguments);const self=this,a=arguments;
