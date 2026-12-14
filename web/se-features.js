@@ -1185,8 +1185,8 @@ function weekSVG(rows){
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="7 दिन की बिक्री और खरीद">
   ${ticks.map(t=>`<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="currentColor" opacity=".12"/><text x="${L-4}" y="${y(t)+4}" font-size="10" text-anchor="end" fill="currentColor" opacity=".6">${k(t)}</text>`).join("")}
   ${rows.map((r,i)=>{const x=L+i*bw+bw*.12,w=bw*.36;const [,m,dd]=r.d.split("-");const tod=r.d===today();
-    return `<rect x="${x}" y="${y(r.sale)}" width="${w}" height="${Math.max(0,H-B-y(r.sale))}" rx="3" fill="#1f8a4c"><title>${fdate(r.d)} बिक्री ${rs(r.sale)}</title></rect>
-    <rect x="${x+w+2}" y="${y(r.buy)}" width="${w}" height="${Math.max(0,H-B-y(r.buy))}" rx="3" fill="#f0a500"><title>${fdate(r.d)} खरीद ${rs(r.buy)}</title></rect>
+    return `<rect x="${x}" y="${y(r.sale)}" width="${w}" height="${Math.max(0,H-B-y(r.sale))}" rx="3" fill="var(--ck-2,#1f8a4c)"><title>${fdate(r.d)} बिक्री ${rs(r.sale)}</title></rect>
+    <rect x="${x+w+2}" y="${y(r.buy)}" width="${w}" height="${Math.max(0,H-B-y(r.buy))}" rx="3" fill="var(--ck-1,#f0a500)"><title>${fdate(r.d)} खरीद ${rs(r.buy)}</title></rect>
     ${r.sale?`<text x="${x+w/2}" y="${y(r.sale)-3}" font-size="9" text-anchor="middle" fill="currentColor">${k(r.sale)}</text>`:""}
     <text x="${x+w+1}" y="${H-8}" font-size="10" text-anchor="middle" fill="currentColor" font-weight="${tod?800:400}">${dd}/${m}</text>`}).join("")}
   </svg>`;
@@ -1197,7 +1197,9 @@ SF.chartsHTML=function(){
   if(!CH.data||CH.end!==end||Date.now()-CH.at>120000)setTimeout(loadWeek,0);
   const bills=liveBills(),sale=bills.filter(b=>b.mode!=="inst"),inst=bills.filter(b=>b.mode==="inst");
   const sum=(a,f)=>r2(a.reduce((x,y)=>x+f(y),0));
-  const mix=[["नकद",sum(sale,b=>b.pay.cash||0),"#1f8a4c"],["UPI",sum(sale,b=>b.pay.upi||0),"#2f6fdb"],["उधार",sum(sale,b=>b.pay.udhar||0),"#d64545"],["संस्था",sum(inst,b=>b.total),"#8a63d2"]];
+  /* 🎨 14-12 चार्ट-किट: रंग नाम से पक्के (नकद केसरिया, UPI नील, उधार हरा-नीला, संस्था सुनहरा) — se-charts.js SCK */
+  const mix=[["नकद",sum(sale,b=>b.pay.cash||0),"var(--ck-2,#1f8a4c)"],["UPI",sum(sale,b=>b.pay.upi||0),"var(--ck-1,#2f6fdb)"],["उधार",sum(sale,b=>b.pay.udhar||0),"var(--ck-3,#d64545)"],["संस्था",sum(inst,b=>b.total),"var(--ck-4,#8a63d2)"]];
+  const MN=t=>window.SCK?SCK.mean(t):"";
   const mt=mix.reduce((a,m)=>a+m[1],0);
   const per={};sale.forEach(b=>(b.lines||[]).forEach(l=>{per[l.name]=r2((per[l.name]||0)+(l.amt||0))}));
   const top=Object.entries(per).sort((a,b)=>b[1]-a[1]).slice(0,8),tmax=top.length?top[0][1]:1;
@@ -1207,13 +1209,13 @@ SF.chartsHTML=function(){
   const wkSale=wk?r2(wk.reduce((a,r)=>a+r.sale,0)):0,wkBuy=wk?r2(wk.reduce((a,r)=>a+r.buy,0)):0;
   return `<div class="chart"><h3>📊 पिछले 7 दिन</h3><p class="note">${wk?`कुल बिक्री ${rs(wkSale)} · कुल माल खरीद ${rs(wkBuy)}`:"लोड हो रहा है…"}</p>
     ${wk?weekSVG(wk):'<div style="height:170px"></div>'}
-    <div class="legend"><span><i style="background:#1f8a4c"></i>बिक्री (ग्राहक)</span><span><i style="background:#f0a500"></i>माल खरीद</span></div></div>
-  ${mt>0?`<div class="chart"><h3>💳 आज पैसा कैसे आया</h3>
+    <div class="legend"><span><i style="background:var(--ck-2,#1f8a4c)"></i>बिक्री (ग्राहक)</span><span><i style="background:var(--ck-1,#f0a500)"></i>माल खरीद</span></div></div>
+  ${mt>0?`<div class="chart"><h3>💳 आज पैसा कैसे आया</h3>${(()=>{const m=mix.slice().sort((a,b)=>b[1]-a[1])[0];return MN(`आज सबसे ज़्यादा पैसा <b>${m[0]}</b> में आया (${Math.round(m[1]/mt*100)}%)।`)})()}
     <div class="mixbar">${mix.filter(m=>m[1]>0).map(m=>`<span style="flex:${m[1]};background:${m[2]}">${Math.round(m[1]/mt*100)}%</span>`).join("")}</div>
     <div class="legend">${mix.map(m=>`<span><i style="background:${m[2]}"></i>${m[0]} ${rs(m[1])}</span>`).join("")}</div></div>`:""}
-  ${top.length?`<div class="chart"><h3>🥇 आज सबसे ज़्यादा बिकी</h3>${top.map(([n,v])=>`<div class="hbar"><span>${esc(n)}</span><span class="t"><i style="width:${Math.max(3,v/tmax*100)}%"></i></span><b>${rs(v)}</b></div>`).join("")}</div>`:""}
-  ${sale.length?`<div class="chart"><h3>⏰ किस समय कितनी बिक्री</h3>
-    <svg viewBox="0 0 340 90" role="img" aria-label="घंटे के हिसाब से बिक्री">${hs.map((x,i)=>{const bw=340/hs.length,hh=x.v/hmax*62;return `<rect x="${i*bw+2}" y="${70-hh}" width="${bw-4}" height="${hh}" rx="2" fill="#1f8a4c" opacity="${x.v?1:.15}"><title>${x.h}–${x.h+1} बजे: ${rs(x.v)}</title></rect>${x.h%3===0?`<text x="${i*bw+bw/2}" y="85" font-size="9" text-anchor="middle" fill="currentColor">${x.h>12?x.h-12:x.h}${x.h>=12?"pm":"am"}</text>`:""}`}).join("")}</svg></div>`:""}`;
+  ${top.length?`<div class="chart"><h3>🥇 आज सबसे ज़्यादा बिकी</h3>${MN(`सबसे ऊपर <b>${esc(top[0][0])}</b> (${rs(top[0][1])}) — इनका माल भरा रखें।`)}${top.map(([n,v])=>`<div class="hbar"><span>${esc(n)}</span><span class="t"><i style="width:${Math.max(3,v/tmax*100)}%"></i></span><b>${rs(v)}</b></div>`).join("")}</div>`:""}
+  ${sale.length?`<div class="chart"><h3>⏰ किस समय कितनी बिक्री</h3>${(()=>{const b=hs.slice().sort((a,b)=>b.v-a.v)[0];return b&&b.v>0?MN(`सबसे ज़्यादा बिक्री <b>${b.h>12?b.h-12:b.h}${b.h>=12?"pm":"am"}</b> वाले घंटे में — उस समय काउंटर पर पूरा साथी रखें।`):""})()}
+    <svg viewBox="0 0 340 90" role="img" aria-label="घंटे के हिसाब से बिक्री">${hs.map((x,i)=>{const bw=340/hs.length,hh=x.v/hmax*62;return `<rect x="${i*bw+2}" y="${70-hh}" width="${bw-4}" height="${hh}" rx="2" fill="var(--ck-2,#1f8a4c)" opacity="${x.v?1:.15}"><title>${x.h}–${x.h+1} बजे: ${rs(x.v)}</title></rect>${x.h%3===0?`<text x="${i*bw+bw/2}" y="86" font-size="12" text-anchor="middle" fill="var(--muted,currentColor)">${x.h>12?x.h-12:x.h}${x.h>=12?"pm":"am"}</text>`:""}`}).join("")}</svg></div>`:""}`;
 };
 
 /* =============== बिल नंबर: हर दिन 1 से, पर ग्राहक/बाहर वाले को तारीख या गिनती नहीं दिखती =============== */

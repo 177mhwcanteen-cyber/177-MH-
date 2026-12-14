@@ -91,20 +91,23 @@ SAJ.print=async function(){if(!own())return "";const toastS=m=>{try{toast(m)}cat
 const hourSvg=(t,y)=>{const H=[];for(let h=7;h<=22;h++)H.push(h);let at=0,ay=0;const ct=H.map(h=>at+=n(t.hrs[h])),cy=H.map(h=>ay+=n(y.hrs[h]));
   const mx=Math.max(1,...ct,...cy),Wd=320,Ht=110,x=i=>8+i*(Wd-16)/(H.length-1),yy=v=>Ht-14-v/mx*(Ht-26);
   const nowH=new Date().getHours(),lt=ct.map((v,i)=>H[i]<=nowH?`${x(i).toFixed(1)},${yy(v).toFixed(1)}`:null).filter(Boolean).join(" "),ly=cy.map((v,i)=>`${x(i).toFixed(1)},${yy(v).toFixed(1)}`).join(" ");
-  return `<svg class="saj-svg" viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="घंटे-वार बिक्री: आज बनाम कल"><polyline points="${ly}" fill="none" stroke="var(--muted,#888)" stroke-width="2" stroke-dasharray="4 3"/>
-    <polyline points="${lt}" fill="none" stroke="var(--sky,#3b5bdb)" stroke-width="3" stroke-linejoin="round"/>
-    ${[8,12,16,20].map(h=>`<text x="${x(H.indexOf(h))}" y="${Ht-2}" font-size="10" text-anchor="middle" fill="var(--muted,#888)">${h%12||12}${h<12?"am":"pm"}</text>`).join("")}</svg>
+  return `<svg class="saj-svg" viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="घंटे-वार बिक्री: आज बनाम कल"><polyline points="${ly}" fill="none" stroke="var(--ck-other,var(--muted,#888))" stroke-width="2" stroke-dasharray="4 3"/>
+    <polyline points="${lt}" fill="none" stroke="var(--ck-money,var(--sky,#3b5bdb))" stroke-width="3" stroke-linejoin="round"/>
+    ${[8,12,16,20].map(h=>`<text x="${x(H.indexOf(h))}" y="${Ht-2}" font-size="13" text-anchor="middle" fill="var(--ck-muted,var(--muted,#888))">${h%12||12}${h<12?"am":"pm"}</text>`).join("")}</svg>
     <div class="saj-lg"><span><i class="a"></i>आज</span><span><i class="b"></i>कल (पूरा दिन)</span></div>`};
 SAJ.html=function(R){R=R||SAJ.R;if(!R)return `<p class="note">⏳ आज की रिपोर्ट बन रही है…</p>`;const t=R.t,yc=R.yc,g=R.g;
   const pm=t.tot?Math.round(t.cash/t.tot*100):0,pu=t.tot?Math.round(t.upi/t.tot*100):0,pd=Math.max(0,100-pm-pu);
   const cmax=Math.max(1,...SAJ.CATS.map(([k])=>n(t.cat[k])));
+  /* 💡 14-12 चार्ट-किट: हर ग्राफ़ के ऊपर एक लाइन "इसका मतलब" */
+  const MN=x=>window.SCK?SCK.mean(x):"",ct=SAJ.CATS.map(([k,ic,hi])=>[ic+" "+hi,n(t.cat[k])]).sort((a,b)=>b[1]-a[1])[0];
   return `<div class="saj-k"><div><small>कुल बिक्री</small><b>${rs(t.tot)}</b><em class="${t.tot>=yc.tot?"up":"dn"}">${arr(t.tot,yc.tot)} <span>कल इसी समय ${rs(yc.tot)}</span></em></div>
       <div><small>बिल</small><b>${t.n}</b><em>${yc.n?"कल "+yc.n:""}</em></div></div>
+    ${t.tot?MN(pu>pm?`आज <b>UPI ज़्यादा (${pu}%)</b> — गल्ले में नकद कम आएगा, शाम को UPI ऐप से मिलान करें।`:`आज <b>नकद ज़्यादा (${pm}%)</b> — गल्ले की गिनती समय पर कराएँ।`):""}
     <div class="saj-pay" role="img" aria-label="नकद ${pm}%, UPI ${pu}%, उधार ${pd}%"><i class="c" style="width:${pm}%"></i><i class="u" style="width:${pu}%"></i><i class="d" style="width:${pd}%"></i></div>
     <div class="saj-pl"><span><i class="c"></i>नकद ${rs(t.cash)}</span><span><i class="u"></i>UPI ${rs(t.upi)}</span><span><i class="d"></i>उधार ${rs(t.ud)}</span></div>
-    <h4>📈 घंटे-वार (आज बनाम कल)</h4>${hourSvg(t,R.ya)}
-    <h4>🗂️ श्रेणी-वार</h4><div class="saj-cat">${SAJ.CATS.map(([k,ic,hi])=>{const a=n(t.cat[k]),b=n(yc.cat[k]);if(!a&&!b)return "";return `<div class="r"><span>${ic} ${hi}</span><i style="width:${Math.max(2,Math.round(a/cmax*100))}%"></i><b>${rs(a)}</b><em class="${a>=b?"up":"dn"}">${arr(a,b)}</em></div>`}).join("")||`<p class="note">अभी कोई बिक्री नहीं</p>`}</div>
-    <h4>🔝 सबसे ज़्यादा बिके 10</h4><ol class="saj-top">${t.top.map(x=>`<li><span>${E(x.nm)}</span><em>× ${Math.round(x.q*100)/100}</em><b>${rs(x.a)}</b></li>`).join("")||"<li>—</li>"}</ol>
+    <h4>📈 घंटे-वार (आज बनाम कल)</h4>${MN(t.tot>=yc.tot?`अभी तक कल इसी समय से <b>${rs(t.tot-yc.tot)} ज़्यादा</b> बिका — केसरिया लकीर (आज) धूसर (कल) से ऊपर है।`:`अभी तक कल इसी समय से <b>${rs(yc.tot-t.tot)} कम</b> बिका — केसरिया लकीर (आज) धूसर (कल) से नीचे है।`)}${hourSvg(t,R.ya)}
+    <h4>🗂️ श्रेणी-वार</h4>${ct&&ct[1]>0?MN(`आज सबसे ज़्यादा पैसा <b>${E(ct[0])}</b> से (${t.tot?Math.round(ct[1]/t.tot*100):0}%) — ▲▼ कल इसी समय से तुलना।`):""}<div class="saj-cat">${SAJ.CATS.map(([k,ic,hi])=>{const a=n(t.cat[k]),b=n(yc.cat[k]);if(!a&&!b)return "";return `<div class="r"><span>${ic} ${hi}</span><i style="width:${Math.max(2,Math.round(a/cmax*100))}%"></i><b>${rs(a)}</b><em class="${a>=b?"up":"dn"}">${arr(a,b)}</em></div>`}).join("")||`<p class="note">अभी कोई बिक्री नहीं</p>`}</div>
+    <h4>🔝 सबसे ज़्यादा बिके 10</h4>${t.top.length?MN(`आज सबसे ज़्यादा <b>${E(t.top[0].nm)}</b> बिका (${rs(t.top[0].a)}) — इनका माल भरा रखें।`):""}<ol class="saj-top">${t.top.map(x=>`<li><span>${E(x.nm)}</span><em>× ${Math.round(x.q*100)/100}</em><b>${rs(x.a)}</b></li>`).join("")||"<li>—</li>"}</ol>
     <h4>💵 गल्ला</h4>${g?`<div class="saj-g"><div><small>होना चाहिए</small><b>${g.exp!=null?rs(g.exp):"—"}</b></div><div><small>गिना</small><b>${g.cnt!=null?rs(g.cnt):"अभी नहीं"}</b></div><div class="${g.diff!=null&&Math.abs(g.diff)>50?"bad":""}"><small>फ़र्क</small><b>${g.diff!=null?(g.diff>0?"+":"")+rs(g.diff).replace("₹-","-₹"):"—"}</b></div></div>`:`<p class="note">गल्ले का हिसाब नहीं मिला</p>`}
     <h4>🚨 ध्यान दें</h4>${R.w.length?`<ul class="saj-w">${R.w.map(w=>`<li>${E(w.t)}${(w.x||[]).length?`<small>${w.x.map(p=>E(p[0])+" "+Math.round(p[1])+"→"+Math.round(p[2])+(p[3]?" ("+E(p[3])+")":"")).join(" · ")}</small>`:""}</li>`).join("")}</ul>`:`<p class="saj-ok">✅ आज कोई गड़बड़ नहीं</p>`}`};
 SAJ.open=async function(){if(!own()){try{toast("यह रिपोर्ट सिर्फ़ मालिक के फ़ोन पर है")}catch(e){}return}
@@ -126,11 +129,12 @@ const st=document.createElement("style");st.textContent=`
 .saj-k small{display:block;color:var(--muted);font-size:12px}.saj-k b{display:block;font-size:24px;line-height:1.2}.saj-k em{font-style:normal;font-size:13px}.saj-k em span{color:var(--muted)}
 .saj-sh .up{color:var(--leaf-ink,var(--leaf))}.saj-sh .dn{color:var(--chili)}
 .saj-pay{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 4px;background:var(--line)}.saj-pay i,.saj-pl i{display:inline-block}
-.saj-pay .c,.saj-pl .c{background:var(--leaf)}.saj-pay .u,.saj-pl .u{background:var(--sky)}.saj-pay .d,.saj-pl .d{background:var(--haldi)}
+.saj-pay .c,.saj-pl .c{background:var(--ck-2,var(--leaf))}.saj-pay .u,.saj-pl .u{background:var(--ck-1,var(--sky))}.saj-pay .d,.saj-pl .d{background:var(--ck-3,var(--haldi))}
+.saj-pay i+i{box-shadow:-2px 0 0 var(--surface)}
 .saj-pl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}.saj-pl i,.saj-lg i{width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
-.saj-svg{width:100%;height:auto;max-height:150px;display:block}.saj-lg{display:flex;gap:14px;font-size:12px;color:var(--muted)}.saj-lg .a{background:var(--sky)}.saj-lg .b{background:var(--muted)}
+.saj-svg{width:100%;height:auto;max-height:150px;display:block}.saj-lg{display:flex;gap:14px;font-size:13px;color:var(--muted)}.saj-lg .a{background:var(--ck-money,var(--sky))}.saj-lg .b{background:var(--ck-other,var(--muted))}
 .saj-cat .r{display:grid;grid-template-columns:118px 1fr auto auto;align-items:center;gap:6px;min-height:30px;font-size:14px}
-.saj-cat .r i{height:12px;border-radius:6px;background:var(--sky);display:block}.saj-cat .r em{font-style:normal;font-size:12px;min-width:46px;text-align:right}
+.saj-cat .r i{height:12px;border-radius:0 4px 4px 0;background:var(--ck-money,var(--sky));display:block}.saj-cat .r em{font-style:normal;font-size:12px;min-width:46px;text-align:right}
 .saj-top{margin:0;padding-left:22px}.saj-top li{display:grid;grid-template-columns:1fr auto auto;gap:8px;font-size:14px;padding:3px 0;border-bottom:1px dashed var(--line)}.saj-top em{font-style:normal;color:var(--muted)}
 .saj-top li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .saj-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.saj-g>div{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--surface)}.saj-g small{display:block;color:var(--muted);font-size:12px}.saj-g b{font-size:17px}

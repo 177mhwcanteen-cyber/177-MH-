@@ -62,8 +62,8 @@ SPT.html=function(it,R){const u=E(it.unit||"");
   return `<div class="spt-kp">${kpi("ख़रीद",R.cost>0?RS(R.cost):"—",R.prev&&R.last&&R.last.c>R.prev.c?"r":"")}${kpi("बिक्री",R.sale>0?RS(R.sale):"—")}${kpi("MRP",R.mrp>0?RS(R.mrp):"—")}${kpi("मुनाफ़ा",R.mPct==null?"—":R.mPct+"%",R.mPct==null?"":R.mPct<0?"r":R.mPct<5?"o":"g")}</div>
   <div class="spt-a">${R.A.map(([c,t])=>`<p class="${c}">${t}</p>`).join("")}</div>
   <h4 class="spt-h">📈 भाव का इतिहास <small>${R.H.length} बार${R.old?` · ${R.old} पुराने बिल (खोखले गोले)`:""}</small></h4>
-  ${R.H.length?`<div class="spt-ch" id="sptCh" role="img" aria-label="ख़रीद भाव का ग्राफ़"></div>`:`<p class="note">अभी इतिहास नहीं — पुराने बिल की फोटो दें तो यहाँ ग्राफ़ बनेगा।</p>`}
-  ${R.sup.length?`<h4 class="spt-h">🏪 किस दुकान से कितने में</h4><div class="siv-w"><table class="spt-t"><thead><tr><th>दुकान</th><th>आख़िरी</th><th>सबसे कम</th><th>बार</th><th>कब</th></tr></thead><tbody>${R.sup.map((x,i)=>`<tr${i===0&&R.sup.length>1?' class="g"':""}><th>${i===0&&R.sup.length>1?"🟢 ":""}${E(x.s||"—")}</th><td>${RS(x.c)}</td><td>${RS(x.lo)}</td><td>${x.n}</td><td>${E(DD(x.d))}</td></tr>`).join("")}</tbody></table></div>`:""}
+  ${R.H.length?SPT.meanH(R)+`<div class="spt-ch" id="sptCh" role="img" aria-label="ख़रीद भाव का ग्राफ़"></div>`:`<p class="note">अभी इतिहास नहीं — पुराने बिल की फोटो दें तो यहाँ ग्राफ़ बनेगा।</p>`}
+  ${R.sup.length?`<h4 class="spt-h">🏪 किस दुकान से कितने में</h4>${R.sup.length>1?SPT.meanS(R)+`<div class="spt-ch s" id="sptSup" style="height:${Math.min(240,R.sup.length*34+36)}px" role="img" aria-label="दुकान-वार आख़िरी भाव"></div>`:""}<div class="siv-w"><table class="spt-t"><thead><tr><th>दुकान</th><th>आख़िरी</th><th>सबसे कम</th><th>बार</th><th>कब</th></tr></thead><tbody>${R.sup.map((x,i)=>`<tr${i===0&&R.sup.length>1?' class="g"':""}><th>${i===0&&R.sup.length>1?"🟢 ":""}${E(x.s||"—")}</th><td>${RS(x.c)}</td><td>${RS(x.lo)}</td><td>${x.n}</td><td>${E(DD(x.d))}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${R.sch.length>1?`<h4 class="spt-h">🎁 स्कीम</h4><ul class="spt-l">${R.sch.map(x=>`<li>${E(x.sch)} <small>${E(x.s)} · ${E(DD(x.d))}</small></li>`).join("")}</ul>`:""}
   <h4 class="spt-h">🧾 बिक्री और स्टॉक <small>पिछले ${R.days} दिन</small></h4>
   <div class="spt-kp">${kpi("बिका",`${R2(R.q)} ${u}`)}${kpi("रोज़",R2(R.daily))}${kpi("अभी स्टॉक",R.stock==null?"गिनती नहीं":R2(R.stock))}${kpi("चलेगा",R.cover==null?"—":R.cover>=999?"बहुत":R2(R.cover)+" दिन",R.cover!=null&&R.cover<SPT.COVER?"o":"")}</div>
@@ -80,21 +80,37 @@ SPT.open=async function(it){if(!it||!own())return;const sh=document.getElementBy
   const [kh,bills]=await Promise.all([window.SPC&&SPC.khLoad?SPC.khLoad():Promise.resolve({}),SPT.load()]);
   if(V.it!==it||!SPT.isOpen())return;const R=SPT.calc(it,kh,bills);SPT.last=R;
   const body=document.getElementById("sptBody");if(!body)return;body.innerHTML=SPT.html(it,R);if(R.H.length)SPT.draw(R)};
-/* 📈 ECharts: ख़रीद भाव (केसरिया = पैसा) तारीख़ पर; पुराने बिल खोखले; बिक्री (नील) और MRP (धूसर) सीधी डैश-लकीर */
-SPT.draw=async function(R){const box=document.getElementById("sptCh");if(!box)return;
-  try{await (window.GTK&&GTK.ec?GTK.ec():Promise.reject(0))}catch(e){box.outerHTML='<p class="note">ग्राफ़ लोड नहीं हुआ — ऐप अपडेट करें (ऊपर की बातें सही हैं)</p>';return}
-  if(!document.getElementById("sptCh"))return;const cs=getComputedStyle(document.body),ink=(cs.getPropertyValue("--muted")||"#6b7280").trim()||"#6b7280";
-  const pts=R.H.map(r=>({value:[r.d,r.c],r,symbol:r.old?"emptyCircle":"circle",symbolSize:r.old?9:8}));
-  const ml=[];if(R.sale>0)ml.push({yAxis:R.sale,name:"बिक्री",lineStyle:{color:"#2563eb",type:"dashed",width:1.5},label:{formatter:"बिक्री ₹"+R2(R.sale),color:"#2563eb",fontSize:11,position:"insideEndTop"}});
-  if(R.mrp>0)ml.push({yAxis:R.mrp,name:"MRP",lineStyle:{color:"#6b7280",type:"dotted",width:1.5},label:{formatter:"MRP ₹"+R2(R.mrp),color:ink,fontSize:11,position:"insideEndBottom"}});
+/* 💡 इसका मतलब (14-12 चार्ट-किट) — ग्राफ़ के ऊपर एक लाइन */
+const MN=t=>window.SCK?SCK.mean(t):`<p class="note">💡 ${t}</p>`;
+SPT.meanH=function(R){const L=R.last,P=R.prev;let t="";
+  if(L&&P&&P.c>0){const ch=Math.round((L.c-P.c)/P.c*1000)/10;t=ch>0?`पिछली बार से <b>${ch}% महँगा</b> (${RS(P.c)} → ${RS(L.c)})`:ch<0?`पिछली बार से <b>${-ch}% सस्ता</b> (${RS(P.c)} → ${RS(L.c)})`:`भाव वही ${RS(L.c)}`}
+  else if(L)t=`आख़िरी ख़रीद ${RS(L.c)}`;
+  if(R.mPct!=null)t+=` · बिक्री पर मुनाफ़ा <b>${R.mPct}%</b>`;
+  return MN(t+`। केसरिया = ख़रीद भाव, नील डैश = बिक्री, धूसर = MRP${R.old?"; खोखले गोले = पुराने बिल":""}।`)};
+SPT.meanS=function(R){const a=R.sup[0],z=R.sup[R.sup.length-1];const pc=a&&a.c>0?Math.round((z.c-a.c)/a.c*1000)/10:0;
+  return MN(`अभी सबसे सस्ता <b>${E(a.s||"—")}</b> (${RS(a.c)})${pc>0?` — <b>${E(z.s||"—")}</b> ${pc}% महँगा`:""}। अगली बार पहले सस्ती दुकान से पूछें।`)};
+/* 📈 ECharts: ख़रीद भाव (केसरिया = पैसा) तारीख़ पर; पुराने बिल खोखले; बिक्री (नील) और MRP (धूसर) सीधी डैश-लकीर — रंग/अक्षर किट SCK से */
+SPT.opt=function(R,t){const pts=R.H.map(r=>({value:[r.d,r.c],r,symbol:r.old?"emptyCircle":"circle",symbolSize:r.old?9:8}));
+  const ml=[];if(R.sale>0)ml.push({yAxis:R.sale,name:"बिक्री",lineStyle:{color:t.app,type:"dashed",width:1.5},label:{formatter:"बिक्री ₹"+R2(R.sale),color:t.app,fontSize:12,position:"insideEndTop"}});
+  if(R.mrp>0)ml.push({yAxis:R.mrp,name:"MRP",lineStyle:{color:t.other,type:"dotted",width:1.5},label:{formatter:"MRP ₹"+R2(R.mrp),color:t.muted,fontSize:12,position:"insideEndBottom"}});
   const ys=R.H.map(r=>r.c).concat(R.sale>0?[R.sale]:[],R.mrp>0?[R.mrp]:[]),lo=Math.min(...ys),hi=Math.max(...ys),pad=Math.max(1,(hi-lo)*0.15);
+  return {animationDuration:300,grid:{left:8,right:12,top:14,bottom:8,containLabel:true},
+    tooltip:{trigger:"item",confine:true,formatter:p=>{const r=p.data&&p.data.r;if(!r)return "";return `<b>₹${R2(r.c)}</b> · ${E(DD(r.d))}<br>${E(r.s)}${r.old?"<br>📜 पुराना बिल":""}${r.sch?"<br>🎁 "+E(r.sch):""}`}},
+    xAxis:{type:"time",axisLabel:{fontSize:13,formatter:"{dd}-{MM}"},splitLine:{show:false}},
+    yAxis:{type:"value",min:Math.max(0,Math.floor(lo-pad)),max:Math.ceil(hi+pad),axisLabel:{fontSize:13}},
+    series:[{name:"ख़रीद",type:"line",step:"end",data:pts,keepColor:1,lineStyle:{color:t.money,width:2},itemStyle:{color:t.money,borderColor:t.money,borderWidth:2},
+      markLine:ml.length?{symbol:"none",silent:true,data:ml}:undefined}]}};
+SPT.supOpt=function(R,t){const L=R.sup.slice(0,8);
+  return {grid:{left:8,right:64,top:6,bottom:6,containLabel:true},tooltip:{trigger:"axis",axisPointer:{type:"shadow"},formatter:ps=>{const x=L[ps[0].dataIndex];return `<b>${E(x.s||"—")}</b><br>आख़िरी ${RS(x.c)} · सबसे कम ${RS(x.lo)}<br>${x.n} बार · ${E(DD(x.d))}`}},
+    xAxis:{type:"value",show:false},yAxis:{type:"category",inverse:true,data:L.map(x=>String(x.s||"—").slice(0,14))},
+    series:[{name:"आख़िरी भाव",type:"bar",barMaxWidth:18,keepColor:1,itemStyle:{color:t.money,borderRadius:[0,4,4,0]},data:L.map(x=>x.c),
+      label:{show:true,position:"right",formatter:p=>"₹"+R2(L[p.dataIndex].c)+(p.dataIndex===0?" ✓":"")}}]}};
+SPT.draw=async function(R){const box=document.getElementById("sptCh");if(!box)return;
+  if(window.SCK){SPT._ch=await SCK.draw(box,t=>SPT.opt(R,t));const sb=document.getElementById("sptSup");if(sb&&R.sup.length>1)SPT._sup=await SCK.draw(sb,t=>SPT.supOpt(R,t));return}
+  try{await (window.GTK&&GTK.ec?GTK.ec():Promise.reject(0))}catch(e){box.outerHTML='<p class="note">ग्राफ़ लोड नहीं हुआ — ऐप अपडेट करें (ऊपर की बातें सही हैं)</p>';return}
+  if(!document.getElementById("sptCh"))return;
   try{const ec=window.echarts;let c=ec.getInstanceByDom(box);if(!c){c=ec.init(box,null,{renderer:"canvas"});try{new ResizeObserver(()=>c.resize()).observe(box)}catch(x){}}
-    c.setOption({animationDuration:300,textStyle:{fontFamily:'"Mukta","Baloo 2",sans-serif'},grid:{left:44,right:12,top:14,bottom:28},
-      tooltip:{trigger:"item",confine:true,formatter:p=>{const r=p.data&&p.data.r;if(!r)return "";return `<b>₹${R2(r.c)}</b> · ${E(DD(r.d))}<br>${E(r.s)}${r.old?"<br>📜 पुराना बिल":""}${r.sch?"<br>🎁 "+E(r.sch):""}`}},
-      xAxis:{type:"time",axisLabel:{fontSize:10,color:ink,hideOverlap:true,formatter:"{dd}-{MM}"},splitLine:{show:false}},
-      yAxis:{type:"value",min:Math.max(0,Math.floor(lo-pad)),max:Math.ceil(hi+pad),axisLabel:{fontSize:10,color:ink},splitLine:{lineStyle:{color:"rgba(128,128,128,.18)"}}},
-      series:[{name:"ख़रीद",type:"line",step:"end",data:pts,lineStyle:{color:"#ea580c",width:2},itemStyle:{color:"#ea580c",borderColor:"#ea580c",borderWidth:2},
-        markLine:ml.length?{symbol:"none",silent:true,data:ml}:undefined}]},true);c.resize();SPT._ch=c}catch(e){}};
+    c.setOption(SPT.opt(R,{app:"#4f46e5",money:"#ea580c",other:"#9a9caf",muted:"#5f6379"}),true);c.resize();SPT._ch=c}catch(e){}};
 const css=document.createElement("style");css.textContent=`
 .qpop.spt{overflow-y:auto;overscroll-behavior:contain;gap:8px}
 .spt-kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}

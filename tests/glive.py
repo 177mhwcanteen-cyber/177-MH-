@@ -48,13 +48,13 @@ async def main():
         c=await pg.evaluate("""async()=>{let opt=null,acts=[];window.echarts={getInstanceByDom:()=>null,init:()=>({setOption:o=>{opt=o},resize(){},dispatchAction:a=>acts.push(a.type)})};
           await SG.liveDraw();const skip=opt===null;document.querySelector('.glv-gd').open=true;await SG.liveDraw();const s=opt&&opt.series||[];document.querySelector('[data-glvo]').click();
           const ok=v=>Array.isArray(v)&&v.length===2&&isFinite(v[0])&&isFinite(v[1]);
-          return {skip,n:s.length,names:s.map(x=>x.name),line:s[0].data.length,lineOk:s[0].data.every(ok),cnt:s[1].data.map(d=>d.itemStyle.color),cntOk:s[1].data.every(d=>ok(d.value)),
+          return {skip,n:s.length,names:s.map(x=>x.name),line:s[0].data.length,lineOk:s[0].data.every(ok),cnt:s[1].data.map(d=>d.itemStyle.color),ck:window.SCK?(t=>[t.other,t.bad,t.bad])(SCK.tok()):["#64748b","#dc2626","#dc2626"],cntOk:s[1].data.every(d=>ok(d.value)),
             out:s[2].data.map(d=>d.value),lbl:s[2].label.formatter({data:s[2].data[0]}),tip:opt.tooltip.formatter({seriesName:'📤 पैसा दिया',data:s[2].data[0],value:s[2].data[0].value}),
             tipC:opt.tooltip.formatter({seriesName:'💵 गिनती',data:s[1].data[2],value:s[1].data[2].value}),xmin:opt.xAxis.min,xmax:opt.xAxis.max,acts}}""")
         print({k:v for k,v in c.items() if k not in('tip','tipC')})
         assert c["skip"], "ग्राफ़ बंद होने पर भी बना (सस्ते फोन पर भारी)"
         assert c["n"]==5 and c["lineOk"] and c["cntOk"] and c["line"]>=6, c
-        assert c["cnt"]==["#64748b","#dc2626","#dc2626"] and c["out"][0][1]==2200 and c["lbl"]=="−300", c
+        assert c["cnt"]==c["ck"] and c["out"][0][1]==2200 and c["lbl"]=="−300", c
         assert "विक्रम जी को दिए" in c["tip"] and "300" in c["tip"] and "200" in c["tipC"] and "कम" in c["tipC"], c
         try:await pg.locator('.glv').screenshot(path=SHOTS+'/glv.png',timeout=4000)
         except Exception:await pg.screenshot(path=SHOTS+'/glv.png',full_page=True)

@@ -56,6 +56,9 @@ async def main():
         await pg.click("[data-sptopen]");await pg.wait_for_selector(".spt .spt-kp",timeout=8000);await pg.wait_for_timeout(2500)
         u=await pg.evaluate("({t:document.querySelector('.spt').textContent,cv:!!document.querySelector('#sptCh canvas'),bag:!!document.querySelector('[data-sptbag]'),rows:document.querySelectorAll('.spt-t tbody tr').length})")
         assert u["cv"] and u["rows"]==3 and "भाव का इतिहास" in u["t"] and "पुराने बिल" in u["t"] and "मीनाक्षी" in u["t"], u
+        # 🎨 14-12 चार्ट-किट: दोनों ग्राफ़ पर "इसका मतलब", दुकान-तुलना का चार्ट (3 दुकान), ख़रीद = केसरिया
+        k=await pg.evaluate("({m:document.querySelectorAll('.spt .sck-m').length,sup:!!document.querySelector('#sptSup canvas'),col:SPT.opt(SPT.last,SCK.tok()).series[0].lineStyle.color,money:SCK.tok().money})")
+        assert k["m"]>=2 and k["sup"] and k["col"]==k["money"], k
         await pg.screenshot(path=SHOTS+"/patri-owner.png",full_page=False)
         await pg.evaluate("document.documentElement.dataset.theme='dark';document.body.classList.add('dark')");await pg.screenshot(path=SHOTS+"/patri-dark.png",full_page=False)
         await pg.click("[data-sptedit]");await pg.wait_for_timeout(300)
