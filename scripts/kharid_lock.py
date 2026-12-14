@@ -145,6 +145,14 @@ def main(a):
     lp = json.load(open(lpf, encoding="utf8")) if os.path.exists(lpf) else {}
     if os.path.exists(php):
         ph = json.load(open(php, encoding="utf8")); n0 = len(lp)
+        opf = os.path.join(out, "pehchan-oldpur.json")
+        op = json.load(open(opf, encoding="utf8")) if os.path.exists(opf) else {}
+        for x in ph.get("items", []):   # 14-12: पुरानी पंक्तियों (old[]) का "pur" (ख़रीद भाव) भी खुले में था → निजी app/pehchan-oldpur.json
+            for i, ol in enumerate(x.get("old") or []):
+                if isinstance(ol, dict) and "pur" in ol:
+                    if ol.get("pur") not in (None, "", 0): op.setdefault(str(x.get("id")), {}).setdefault(str(ol.get("row", i)), ol["pur"])
+                    ol.pop("pur", None); n0 = -1
+        json.dump(op, open(opf, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         for x in ph.get("items", []):
             if "lastPur" not in x: continue
             if x.get("lastPur") not in (None, "", 0): lp.setdefault(str(x.get("id")), x["lastPur"])

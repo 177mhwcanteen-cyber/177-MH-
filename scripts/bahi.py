@@ -208,6 +208,14 @@ def build(quiet=False):
         kinds.setdefault(k, []).append(f"- `{b}` — {t}")
     for k, v in kinds.items():
         md += [f"### {k} ({len(v)})", *v, ""]
+    # 🆔 14-12 (पक्की पहचान): हर ख़रीद-लाइन ऐप के सामान से जुड़े (iid/fit) — न जुड़ी लाइनें Claude भरे
+    NO = [x for x in L if not costs(x["l"])]
+    md += ["", f"## 🆔 ऐप के सामान से न जुड़ी लाइनें ({len(NO)} / {len(L)})", "",
+           "> हर लाइन पर `iid` (ऐप का सामान id) या `fit` भरें — तभी भाव ऐप तक और सप्लायर-तुलना सही।", ""]
+    for x in NO[:60]:
+        md.append(f"- {x['d']} · {x['shop']} · `{x['bid']}` · {x['l'].get('nm') or x['l'].get('n', '')}")
+    if len(NO) > 60:
+        md.append(f"- …और {len(NO) - 60}")
     open(os.path.join(OUT, "हालत.md"), "w", encoding="utf8").write("\n".join(md) + "\n")
     if not quiet:
         print(f"✅ रजिस्टर बना: {len(bills)} बिल, {len(L)} लाइनें, ₹{tot:,.2f} · ऐप के {len(A)} सामान · जाँच {len(W)}")

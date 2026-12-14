@@ -29,8 +29,15 @@ SUD.FL=[
  {k:"overmrp",t:"⚠ भाव MRP से ज़्यादा",fx:"num",f:"sale",test:it=>num(it.mrp)>0&&num(it.sale)>num(it.mrp)},
  {k:"loss",t:"📉 बिक्री भाव खरीद से कम",fx:"num",f:"sale",own:1,test:it=>num(it.sale)>0&&cost(it)>0&&num(it.sale)<cost(it)},
  {k:"pend",t:"⏳ मंज़ूरी बाकी (साथी ने जोड़ा)",fx:"ok",own:1,test:it=>!!it.pending},
- {k:"cat",t:"🗂️ श्रेणी / उप-श्रेणी ठीक नहीं",fx:"cat",own:1,test:it=>!!SUD.catProp(it)}
+ {k:"cat",t:"🗂️ श्रेणी / उप-श्रेणी ठीक नहीं",fx:"cat",own:1,test:it=>!!SUD.catProp(it)},
+ /* 🆔 14-12 (विक्रम जी, पक्की पहचान): एक बारकोड दो चालू सामान पर = स्कैन पर गलत सामान — सही बारकोड यहीं लिखें */
+ {k:"dupbc",t:"👯 एक बारकोड दो सामान पर",fx:"text",f:"barcode",test:it=>SUD.dupBc(it).length>0}
 ];
+SUD._bcm=null;SUD._bck="";
+SUD.bcMap=function(){const L=base(),k=L.length+"|"+L.map(i=>i.barcode||"").join(",").length;if(SUD._bcm&&SUD._bck===k)return SUD._bcm;
+  const m={};for(const i of L)for(const c of String(i.barcode||"").split(",").map(x=>x.trim()).filter(x=>x.length>=6))(m[c]=m[c]||[]).push(i.id);
+  SUD._bck=k;return SUD._bcm=m};
+SUD.dupBc=function(it){const m=SUD.bcMap();return String(it.barcode||"").split(",").map(x=>x.trim()).filter(c=>c.length>=6&&(m[c]||[]).some(id=>id!==it.id))};
 /* 🗂️ 12-12 (विक्रम जी: "हर आइटम की कैटेगरी, सब-कैटेगरी बेस्ट कर दीजिए"): नाम से सुझाव — लगता सिर्फ़ मालिक के ✓ / "सारे लगाएँ" दबाने पर;
    हर बदलाव fixlog में (पुराना → नया)। जो उप-श्रेणी पहले से सही है उसे कभी नहीं छूते। फास्ट फूड/मेला/सब्ज़ी/कोड वाले (तम्बाकू) बाहर। */
 const CATKW=[
@@ -140,7 +147,9 @@ SUD.loadLog=async function(d){d=d||S.billsDate||today();if(S.demo||!S.db)return 
 /* ---------- 🛠️ सुधार की स्क्रीन ---------- */
 const fixUI=(F,it)=>{const id=H(it.id);
   if(F.fx==="num")return `<div class="sd-fx"><span>₹</span><input class="inp" data-sdin="${id}" inputmode="decimal" placeholder="${F.k==="mrp"?"MRP":F.k==="cost"?"खरीद":"भाव"}" value="${F.k==="overmrp"||F.k==="loss"?H(it.sale):""}" aria-label="${H(F.t)}"><button type="button" data-sdok="${id}">✓</button></div>`;
-  if(F.fx==="text"||F.fx==="rack")return `<div class="sd-fx"><input class="inp" data-sdin="${id}" placeholder="${F.fx==="rack"?"जैसे 7-4":"हिंदी नाम"}" ${F.fx==="rack"?'autocapitalize="characters"':""} aria-label="${H(F.t)}"><button type="button" data-sdok="${id}">✓</button></div>`;
+  if(F.k==="dupbc"){const m=SUD.bcMap(),o=[...new Set(SUD.dupBc(it).flatMap(c=>m[c]||[]))].filter(x=>x!==it.id).map(x=>item(x)).filter(Boolean);
+    return `<div class="sd-fx"><small>👯 ${H(SUD.dupBc(it).join(", "))} — ${o.map(x=>H(NM(x))).join(", ")} पर भी</small><input class="inp" data-sdin="${id}" inputmode="numeric" placeholder="सही बारकोड" aria-label="${H(F.t)}"><button type="button" data-sdok="${id}">✓</button></div>`}
+  if(F.fx==="text"||F.fx==="rack")return `<div class="sd-fx"><input class="inp" data-sdin="${id}" placeholder="${F.fx==="rack"?"जैसे 7-4":F.f==="barcode"?"सही बारकोड":"हिंदी नाम"}" ${F.fx==="rack"?'autocapitalize="characters"':""} aria-label="${H(F.t)}"><button type="button" data-sdok="${id}">✓</button></div>`;
   if(F.fx==="photo")return `<div class="sd-fx"><button type="button" class="sd-cam" data-sdph="${id}">📷 ${(window.SPH&&SPH.has?SPH.has(it):it.photo)?"नई फोटो":"फोटो लगाएँ"}</button>${F.k==="blur"&&S.isOwner?`<button type="button" class="sd-ok2" data-sdpok="${id}">✓ ठीक है</button>`:""}</div>`;
   if(F.fx==="label"){const inQ=window.SL&&SL.list&&SL.list().some(r=>r.id===it.id);return `<div class="sd-fx"><button type="button" class="sd-cam${inQ?" on":""}" data-sdlbl="${id}">${inQ?"✓ लेबल-सूची में":"🏷️ लेबल में जोड़ें"}</button></div>`}
   if(F.fx==="cat"){const p=SUD.catProp(it)||{},cur=p.cat?p.cat+"|"+(p.sub||""):"";return `<div class="sd-fx sd-cat"><small>${H(SUD.catLbl(mc(it),it.sub))} → <b>${p.sure&&p.sub?H(SUD.catLbl(p.cat,p.sub)):"चुनें"}</b></small><select class="inp" data-sdin="${id}" aria-label="नई श्रेणी">${SUD.catOpts(p.sure?cur:"")}</select><button type="button" data-sdok="${id}">✓</button></div>`}
@@ -172,6 +181,8 @@ async function okRow(id){const it=item(id),F=SUD.FL.find(x=>x.k===SUD.f);if(!it|
   else if(F.fx==="cat"){if(!v){toast("श्रेणी चुनें");return}const [c,sb]=v.split("|");const patch={};if(it.cat!==c)patch.cat=c;if((it.sub||"")!==(sb||""))patch.sub=sb||"";
     if(!Object.keys(patch).length){rowDone(id);return}const r=await SUD.apply(it,patch);if(r){toast("🗂️ "+SUD.catLbl(c,sb));rowDone(id)}return}
   else if(F.fx==="rack"){v=window.SRK&&SRK.canon?SRK.canon(v):v.toUpperCase();if(!v){toast("खाना लिखें, जैसे 7-4");return}}
+  else if(F.f==="barcode"){v=v.replace(/\s+/g,"");if(!/^\d{6,14}$/.test(v)){toast("सही बारकोड लिखें (6 से 14 अंक)");return}
+    if((SUD.bcMap()[v]||[]).some(x=>x!==id)){toast("यह बारकोड भी दूसरे सामान पर है");return}}
   else if(!v){toast("लिखें");return}
   const r=await SUD.apply(it,{[F.f]:v});if(r){toast(r==="q"?"✓ लग गया — विक्रम जी के फोन पर पक्का होगा":"✓ ठीक हुआ — ऐप में लग गया");try{if(navigator.vibrate)navigator.vibrate(25)}catch(e){}rowDone(id)}}
 document.addEventListener("click",async e=>{const t=e.target;if(!t||!t.closest)return;let b;
@@ -214,7 +225,7 @@ const st=document.createElement("style");st.textContent=`
 .sd-list{display:grid;gap:7px}.sd-row{display:grid;grid-template-columns:72px 1fr;gap:9px;align-items:center;background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);border-radius:14px;padding:7px;transition:opacity .35s,transform .35s}
 .sd-row.gone{opacity:0;transform:translateX(40px)}.sd-row .tile{width:72px;border-radius:12px;aspect-ratio:1/1!important}
 .sd-mid{display:grid;gap:3px;min-width:0}.sd-mid b{font-size:14.5px;line-height:1.2}.sd-mid small{font-size:12px;opacity:.75}
-.sd-fx{display:flex;gap:6px;align-items:center}.sd-cat{flex-wrap:wrap}.sd-cat small{flex:1 1 100%;font-size:12px;color:var(--muted,#64748b);line-height:1.3}.sd-cat small b{color:var(--leaf-ink,var(--leaf,#0f766e))}.sd-cat select.inp{font-size:14px}.sd-fx span{font-weight:800}.sd-fx .inp{flex:1;min-height:42px;font-size:16px;padding:6px 10px;min-width:0}
+.sd-fx{display:flex;gap:6px;align-items:center}.sd-cat,.sd-fx:has(>small){flex-wrap:wrap}.sd-cat small,.sd-fx>small{flex:1 1 100%;font-size:12px;color:var(--muted,#64748b);line-height:1.3}.sd-cat small b{color:var(--leaf-ink,var(--leaf,#0f766e))}.sd-cat select.inp{font-size:14px}.sd-fx span{font-weight:800}.sd-fx .inp{flex:1;min-height:42px;font-size:16px;padding:6px 10px;min-width:0}
 .sd-fx button{border:0;border-radius:12px;min-height:42px;min-width:48px;font-weight:800;font-size:15px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;padding:0 12px}
 .sd-fx .sd-cam{flex:1;background:#eef2ff;color:#1e3a8a;border:1.5px solid #c7d2fe}.sd-fx .sd-cam.on{background:#ccfbf1;color:#115e59;border-color:#5eead4}.sd-fx .sd-ok2{background:#0f766e}
 .sd-lead{font-size:14px;opacity:.85;background:var(--surface,#fff);border-radius:12px;padding:10px}.sd-done{text-align:center;padding:24px;font-weight:800;color:#0f766e}

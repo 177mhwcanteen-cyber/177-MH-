@@ -32,7 +32,7 @@ def cli():
     bill = {"sup": "RAMESH SALES", "no": "A1", "date": "2026-12-10", "total": 480, "pay": "नकद",
             "lines": [{"nm": "CADBURY 10", "qty": 2, "u": "box", "rate": 240, "pp": 24, "iid": "g-cad", "bc": "8901233000000"}]}
     json.dump(bill, open(os.path.join(B, "bills", "a1.json"), "w"), ensure_ascii=False)
-    json.dump({"version": 1, "items": [{"id": "p1", "bill": "PARLE G", "lastPur": 8.5, "barcodes": [{"code": "111"}]}, {"id": "p2", "bill": "X", "lastPur": "", "barcodes": []}]},
+    json.dump({"version": 1, "items": [{"id": "p1", "bill": "PARLE G", "lastPur": 8.5, "barcodes": [{"code": "111"}], "old": [{"row": 4, "old": "PARLE", "mrp": 10, "sale": 10, "pur": 8.2}]}, {"id": "p2", "bill": "X", "lastPur": "", "barcodes": []}]},
               open(os.path.join(APP, "web", "pehchan.json"), "w"), ensure_ascii=False)
     # 🔒 14-12: खेप / migrate / भैरव-पहचान के खुले ख़रीद हिस्से
     ID = os.path.join(APP, "web", "data", "items"); os.makedirs(ID)
@@ -54,6 +54,9 @@ def cli():
     assert "RAMESH" not in raw and "240" not in raw.replace(lk["ct"], "") and "g-cad" not in raw, "खुले में भाव/सप्लायर"
     assert "lastPur" not in open(os.path.join(APP, "web", "pehchan.json")).read(), "पहचान-सूची में ख़रीद भाव बचा"
     assert json.load(open(os.path.join(HS, "kharid-bahi", "app", "pehchan-kharid.json"))) == {"p1": 8.5}
+    ph = json.load(open(os.path.join(APP, "web", "pehchan.json")))
+    assert ph["items"][0]["old"] == [{"row": 4, "old": "PARLE", "mrp": 10, "sale": 10}], ph["items"][0]
+    assert json.load(open(os.path.join(HS, "kharid-bahi", "app", "pehchan-oldpur.json"))) == {"p1": {"4": 8.2}}
     pub = open(os.path.join(ID, "S-T1.json")).read() + open(os.path.join(APP, "web", "migrate.json")).read() + open(os.path.join(APP, "web/data/pehchan/index.json")).read()
     assert "cost" not in pub and "RAMESH" not in pub and "KINJAL" not in pub and '"pc"' not in pub, ("खेप/migrate/पहचान में ख़रीद बचा", pub)
     assert json.load(open(os.path.join(APP, "web/migrate.json")))["_upd"]["items"]["m1"] == {"sale": {"from": 8, "to": 9}}, "_upd का बिक्री भाव भी हट गया"

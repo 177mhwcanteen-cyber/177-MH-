@@ -44,6 +44,7 @@ export function orgGuard(R) {
     const PP = path.join(W, "data", "pehchan", "index.json"); if (fs.existsSync(PP)) { const P = JSON.parse(fs.readFileSync(PP, "utf8")); const c = (P.items || []).filter(x => x && "pc" in x).length; if (c) bad.push(`data/pehchan/index.json में ${c} खुले ख़रीद भाव (pc) — scripts/kharid_lock.py चलाओ`); }
   }
   if (fs.existsSync(path.join(W, "data", "kharid", "kh.vbe.json")) && fs.existsSync(path.join(W, "pehchan.json")) && fs.readFileSync(path.join(W, "pehchan.json"), "utf8").includes('"lastPur"')) bad.push("pehchan.json में ख़रीद भाव (lastPur) — scripts/kharid_lock.py चलाओ");
+  if (fs.existsSync(path.join(W, "data", "kharid", "kh.vbe.json")) && fs.existsSync(path.join(W, "pehchan.json")) && /"pur"\s*:/.test(fs.readFileSync(path.join(W, "pehchan.json"), "utf8"))) bad.push("pehchan.json की पुरानी पंक्तियों में ख़रीद भाव (pur) — scripts/kharid_lock.py चलाओ");
   // 🗂️ 07-12-2026 (विक्रम जी की पक्की मंज़ूरी): 177 की "पहचान-सूची" सिर्फ़ भैरव में, सिर्फ़ इन खेतों के साथ —
   // स्टॉक/सप्लायर/रैक/उधार/बिल/तम्बाकू-कोड (secret, rack, qty…) आया तो build रुकेगा · खरीद भाव pc ठीक (09-12-2026, विक्रम जी: एक संस्था, एक भाव)
   const PD = path.join(W, "data", "pehchan");

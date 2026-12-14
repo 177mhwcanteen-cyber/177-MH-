@@ -59,15 +59,26 @@ SRR.agg=function(bills,mine){const M={};let nb=0;
 SRR.calc=async function(){const [f,t]=SRR.range(),key=f+"|"+t+"|"+(own()?"o":"s");if(SRR.res&&SRR.res.key===key&&(t<T()||Date.now()-SRR.res.ts<120000))return SRR.res;
   SRR.busy=key;const B=await SRR.fetch(f,t,(d,a)=>{SRR.prog=d+"/"+a+" दिन";const p=document.getElementById("srrProg");if(p)p.textContent="⏳ बिल पढ़े जा रहे हैं — "+SRR.prog});
   const r=SRR.agg(B,own()?"":(S.uid||"-"));SRR.res={key,ts:Date.now(),from:f,to:t,...r};SRR.busy=false;return SRR.res};
+/* 🧬 14-12 (विक्रम जी, पक्की पहचान): किस्में (items.par = मूल सामान की id) रिपोर्ट में मूल पर जुड़ें — हर किस्म का अपना कोड रहता है।
+   शुद्ध फ़ंक्शन: rows → मूल-वार जोड़ (kids = किस्मों के नाम)। टेस्ट tests/pid.py */
+SRR.roll=function(rows){const G={},out=[];const P=r=>r.it&&r.it.par?String(r.it.par):"";
+  for(const r of rows){const k=P(r)||r.id;const g=G[k];
+    if(!g){const pit=P(r)&&typeof item==="function"?item(P(r)):null;
+      const o=G[k]={...r,id:k,rates:{...r.rates},kids:P(r)?[r.name]:[],...(P(r)?{name:(pit&&(pit.short||pit.name))||r.name,it:pit||r.it}:{})};out.push(o);continue}
+    if(P(r))g.kids.push(r.name);else{g.name=r.name;g.it=r.it}
+    g.qty=R2(g.qty+r.qty);g.amt=R2(g.amt+r.amt);g.cost=R2((g.cost||0)+(r.cost||0));g.miss=R2((g.miss||0)+(r.miss||0));g.est=(g.est||0)+(r.est||0);g.n=(g.n||0)+(r.n||0);
+    g.pf=g.pf==null&&r.pf==null?null:R2((g.pf||0)+(r.pf||0));for(const x in r.rates)g.rates[x]=(g.rates[x]||0)+r.rates[x];if((r.last||"")>(g.last||""))g.last=r.last}
+  out.forEach(o=>{o.avg=o.qty>0?R2(o.amt/o.qty):0});return out};
+SRR.grp=true;SRR.hasPar=()=>!!(SRR.res&&SRR.res.rows.some(r=>r.it&&r.it.par));
 const SORT={amt:["रकम",(a,b)=>b.amt-a.amt],qty:["मात्रा",(a,b)=>b.qty-a.qty],pf:["मुनाफ़ा",(a,b)=>(b.pf??-1e9)-(a.pf??-1e9),1],loss:["घाटा पहले",(a,b)=>(a.pf??0)-(b.pf??0),1],name:["नाम",(a,b)=>String(a.name).localeCompare(String(b.name))]};
 SRR.list=function(){const R=SRR.res;if(!R)return [];const q=SRR.q.trim().toLowerCase();
-  let L=R.rows.filter(r=>!q||[r.name,r.it&&r.it.hi,r.it&&r.it.alias,r.it&&r.it.code,r.it&&r.it.barcode,r.id].join(" ").toLowerCase().includes(q));
+  let L=(SRR.grp&&SRR.hasPar()?SRR.roll(R.rows):R.rows).filter(r=>!q||[r.name,r.it&&r.it.hi,r.it&&r.it.alias,r.it&&r.it.code,r.it&&r.it.barcode,r.id].join(" ").toLowerCase().includes(q));
   if(SRR.loss&&own())L=L.filter(r=>r.pf!=null&&r.pf<0);return L.sort((SORT[SRR.sort]||SORT.amt)[1])};
 const fqq=(q,u)=>typeof fq==="function"?fq(q,u):q+" "+u;
 SRR.listHTML=function(){const L=SRR.list(),o=own();
   return `<div class="tblwrap"><table class="t srr-t"><thead><tr><th>सामान</th><th class="n">कितना बिका</th><th class="n">किस रेट पर</th><th class="n">रकम</th>${o?'<th class="n">मुनाफ़ा</th>':""}</tr></thead><tbody>
   ${L.length?L.slice(0,400).map(r=>{const rt=Object.keys(r.rates).map(Number).sort((a,b)=>a-b);
-    return `<tr class="${r.pf<0?"flag":""}"><td>${E(typeof SE!=="undefined"&&SE.capNm?SE.capNm(r.name):r.name)}${r.it&&r.it.code?` <small>#${E(r.it.code)}</small>`:""}</td><td class="n">${fqq(r.qty,r.unit)}</td>
+    return `<tr class="${r.pf<0?"flag":""}"><td>${E(typeof SE!=="undefined"&&SE.capNm?SE.capNm(r.name):r.name)}${r.it&&r.it.code?` <small>#${E(r.it.code)}</small>`:""}${r.kids&&r.kids.length?`<br><small>🧬 ${r.kids.length} किस्में: ${E(r.kids.slice(0,4).join(", "))}${r.kids.length>4?"…":""}</small>`:""}</td><td class="n">${fqq(r.qty,r.unit)}</td>
     <td class="n">${rt.length<=3?rt.map(x=>RS(x)).join(", "):"औसत "+RS(r.avg)}</td><td class="n">${RS(r.amt)}</td>${o?`<td class="n" style="color:${r.pf<0?"var(--chili,#dc2626)":"inherit"}">${r.pf==null?"—":RS(r.pf)+(r.est?"*":"")}</td>`:""}</tr>`}).join("")
     :`<tr><td colspan="${o?5:4}" class="note">${SRR.q?"“"+E(SRR.q)+"” नहीं मिला":"इन दिनों में कोई बिक्री नहीं"}</td></tr>`}</tbody></table></div>
   ${L.length>400?`<p class="note">और ${L.length-400} सामान — खोज से छाँटें</p>`:""}`};
@@ -78,7 +89,7 @@ SRR.itemsHTML=function(){const [f,t]=SRR.range(),key=f+"|"+t+"|"+(own()?"o":"s")
   <div class="kpis" style="margin:6px 0"><div class="kpi"><span>बिक्री · ${R.tot.nb} बिल · ${SRR.days()} दिन</span><b>${RS(R.tot.amt)}</b></div>
    ${o?`<div class="kpi"><span>मुनाफ़ा</span><b style="color:var(--leaf)">${RS(R.tot.pf)}</b></div><div class="kpi ${R.tot.loss<0?"red":""}"><span>📉 घाटे वाले सामान पर घाटा</span><b>${RS(-R.tot.loss)}</b></div>`:""}</div>
   <input class="inp srr-q" id="srrQ" type="search" placeholder="🔍 सामान खोजें — नाम / कोड / बारकोड" value="${E(SRR.q)}" autocomplete="off" aria-label="सामान खोजें">
-  <div class="srr-s">${Object.entries(SORT).filter(([,v])=>!v[2]||o).map(([k,v])=>`<button type="button" class="chip" data-srrs="${k}" aria-pressed="${SRR.sort===k}">${v[0]}</button>`).join("")}${o?`<button type="button" class="chip" data-srrl aria-pressed="${SRR.loss}">📉 सिर्फ़ घाटे वाले</button>`:""}</div>
+  <div class="srr-s">${Object.entries(SORT).filter(([,v])=>!v[2]||o).map(([k,v])=>`<button type="button" class="chip" data-srrs="${k}" aria-pressed="${SRR.sort===k}">${v[0]}</button>`).join("")}${o?`<button type="button" class="chip" data-srrl aria-pressed="${SRR.loss}">📉 सिर्फ़ घाटे वाले</button>`:""}${SRR.hasPar()?`<button type="button" class="chip" data-srrg aria-pressed="${SRR.grp}">🧬 किस्में मूल पर</button>`:""}</div>
   <div id="srrList">${SRR.listHTML()}</div>
   ${o&&R.tot.miss>0?`<p class="note">${RS(R.tot.miss)} की बिक्री ऐसे सामान की जिसका खरीद भाव नहीं डाला — उसका मुनाफ़ा नहीं जुड़ा।</p>`:""}
   ${o?`<p class="note">* = बिल में खरीद भाव नहीं था, आज का खरीद भाव लगाकर हिसाब।</p>`:""}`}`};
@@ -86,7 +97,8 @@ const rer=()=>{if(typeof renderReport==="function")renderReport()};
 document.addEventListener("click",e=>{let b;
   if((b=e.target.closest("[data-srrp]"))){SRR.set(b.dataset.srrp);if(window.SQ)SQ.res=null;rer();return}
   if((b=e.target.closest("[data-srrs]"))){SRR.sort=b.dataset.srrs;const l=document.getElementById("srrList");if(l)l.innerHTML=SRR.listHTML();document.querySelectorAll("[data-srrs]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.srrs===SRR.sort));return}
-  if(e.target.closest("[data-srrl]")){SRR.loss=!SRR.loss;rer();return}});
+  if(e.target.closest("[data-srrl]")){SRR.loss=!SRR.loss;rer();return}
+  if(e.target.closest("[data-srrg]")){SRR.grp=!SRR.grp;rer();return}});
 document.addEventListener("change",e=>{const f=e.target.closest("[data-srrf],[data-srrt]");if(!f)return;const [a,b]=SRR.range();
   const nf=e.target.matches("[data-srrf]")?e.target.value:a,nt=e.target.matches("[data-srrt]")?e.target.value:b;if(!nf||!nt)return;SRR.set("cus",nf,nt);if(window.SQ)SQ.res=null;rer()});
 document.addEventListener("input",e=>{if(e.target.id!=="srrQ")return;SRR.q=e.target.value;const l=document.getElementById("srrList");if(l)l.innerHTML=SRR.listHTML()});

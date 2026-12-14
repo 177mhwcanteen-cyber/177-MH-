@@ -47,7 +47,7 @@ jobs:
           TESTS: ${{ github.event.inputs.tests }}
         run: |
           mkdir -p out/shots
-          prep(){ rm -rf /tmp/w && cp -r www /tmp/w && mkdir -p /tmp/w/data/items && [ -f /tmp/w/data/items/index.json ] || echo '[]' > /tmp/w/data/items/index.json; }
+          prep(){ rm -rf /tmp/w && cp -r www /tmp/w && mkdir -p /tmp/w/data/items && [ -f /tmp/w/data/items/index.json ] || echo '[]' > /tmp/w/data/items/index.json; if [ -d web/data/kharid ]; then mkdir -p /tmp/w/data/kharid && cp web/data/kharid/*.json /tmp/w/data/kharid/; fi; }  # 14-12: Pages जैसा — मालिक का फ़ोन kh.vbe माँगता है
           want(){ [ -z "$TESTS" ] || [[ " $TESTS " == *" $1 "* ]]; }
           want layout && prep && (python tests/layout.py /tmp/w out/shots --report out/layout.md --strict > out/layout.log 2>&1; echo "layout exit $?" >> out/summary.txt) || true
           want a11y && prep && (ONLY= python tests/a11y.py /tmp/w out/a11y > out/a11y.log 2>&1; echo "a11y exit $?" >> out/summary.txt) || true
