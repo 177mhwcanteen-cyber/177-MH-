@@ -36,7 +36,13 @@ async def main():
 
         # 📊 14-12 (विक्रम जी, भाग 4): मालिक की आज की रिपोर्ट — 🔍 पॉपअप में, साथी को कभी नहीं
         r = await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={},now=Date.now();
-          const f=p=>S.items.find(p);const dry=f(i=>i.sub==='dryfruit'),tob=f(i=>isTob(i)),mi=f(i=>billSeg({id:i.id})==='mithai'),ki=f(i=>billSeg({id:i.id})==='shop'&&!isTob(i)&&i.sub!=='dryfruit');
+          const f=p=>S.items.find(p);const mk=(x)=>{S.items.push({unit:'pc',sale:100,active:true,...x});return x.id};
+          /* सामान-सूची में न मिले तो नकली सामान (CI में सूची छोटी हो सकती है) */
+          if(!f(i=>i.sub==='dryfruit'))mk({id:'t-dry',name:'KAJU W240 250G',cat:'grocery',sub:'dryfruit'});
+          if(!f(i=>isTob(i)))mk({id:'t-tob',name:'GOLD FLAKE KINGS',cat:'grocery',sub:'tob',secret:'101'});
+          if(!f(i=>billSeg({id:i.id})==='mithai'))mk({id:'t-mi',name:'KAJU KATLI',cat:'mithai',unit:'kg'});
+          if(!f(i=>billSeg({id:i.id})==='shop'&&!isTob(i)&&i.sub!=='dryfruit'))mk({id:'t-ki',name:'TATA SALT 1KG',cat:'grocery',sub:'salt'});
+          const dry=f(i=>i.sub==='dryfruit'),tob=f(i=>isTob(i)),mi=f(i=>billSeg({id:i.id})==='mithai'),ki=f(i=>billSeg({id:i.id})==='shop'&&!isTob(i)&&i.sub!=='dryfruit');
           o.have=[!!dry,!!tob,!!mi,!!ki];
           const L=(it,q,a)=>({id:it.id,name:it.name,qty:q,rate:a/q,amt:a,unit:it.unit||'pc'});
           S.dayBills=[{no:'L14-1',ts:now-3600e3,total:500,pay:{cash:500},lines:[L(dry,1,300),L(mi,1,200)]},
