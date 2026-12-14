@@ -169,11 +169,14 @@ body[data-seg=rasoi] .brand h1{color:#ffe9b0}
 #rkn:empty{display:none}
 
 /* 📐 14-12 (विक्रम जी: "पेज फ़ोन से चौड़ा"): पेज कभी आड़ा न खिसके — सिर्फ़ अंदर की पट्टियाँ (.hs, चिप्स) खिसकें */
-.top,.stores,.cats,.vegbar,#m,main,footer{max-width:100%;overflow-x:clip}.brand{min-width:0}.brand h1{min-width:0}
+.top,#m,footer{max-width:100%;overflow-x:clip}.stores,.cats,.vegbar{max-width:100%}/* चिप-पट्टियाँ ख़ुद खिसकती हैं — उन पर clip नहीं */.brand{min-width:0}.brand h1{min-width:0}
 .hs,.cats,.stores,.srt,.bnt{max-width:100%;overscroll-behavior-x:contain}
 body[data-seg=sabji] .eta b,body[data-seg=rasoi] .eta b,body[data-seg=sabji] .eta span,body[data-seg=rasoi] .eta span{color:#fff!important}
 .bnt{width:100%}.bns{min-width:100%;max-width:100%;box-sizing:border-box;scroll-snap-stop:always;overflow:hidden}.bns span:first-child b,.bns span:first-child small{overflow:hidden;text-overflow:ellipsis}
 .hs.mq{scroll-snap-type:none}[hidden]{display:none!important}
+@media(max-width:619px){.tg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 📱 छोटे फोन: दुकान का नाम पूरा दिखे — ⚡ समय छोटा, "Free delivery" नीचे की कार्ट-पट्टी में है ही */
+@media(max-width:400px){.brand h1{font-size:15.5px}.eta span{display:none}.eta b{font-size:13px}.me{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brand{gap:6px}}
 </style></head><body>
 <div class="top"><div class="brand"><img src="../icon.png" alt="" id="logo"><span class="lgo" id="lgo" hidden></span><div><h1 id="ttl">177 Wet Canteen</h1><small id="sub">Barmer</small></div><div class="eta" id="eta"></div><a class="wab" id="waf" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.600-1.700A13 13 0 1 0 16 3z"/><text x="16" y="21.5" text-anchor="middle" font-size="15" fill="#25d366" font-weight="700">✆</text></svg></a><button class="me" id="me" type="button" aria-label="My account">👤</button></div>
 <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search — milk, Parle, samosa…" autocomplete="off" aria-label="Search items"></label></div>
@@ -354,7 +357,8 @@ function card(i){const q=Q[i.id]||0,off=i.m>i.s?Math.round((i.m-i.s)/i.m*100):0,
   <div class="pr"><div class="pp"><b>${rs(i.s)}</b>${off?`<s>${rs(i.m)}</s>`:""}</div>${btn}</div></div></div>`}
 /* 🧩 श्रेणी-टाइलें: हर हिस्से में 2×2 फोटो + "+N more" (Blinkit जैसा) */
 function tiles(F){return secs(SEG).map(S=>{const cs=S.c.map(c=>[c,F.filter(i=>ocat(i)===c[0])]).filter(x=>x[1].length);if(!cs.length)return "";
-  return `<div class="tsh">${esc(S.s)} <small>${esc(S.h)}</small></div><div class="tg">${cs.map(([c,G])=>{const P=[...G].sort((a,b)=>(photo(b)?1:0)-(photo(a)?1:0)||POP(a,b)).slice(0,4);
+  const n=cs.length,c3=n>=3&&(3-n%3)%3<(4-n%4)%4;/* 📐 14-12: 5 कार्ड = 3+2 (4+1 में बीच में ख़ाली जगह दिखती थी) */
+  return `<div class="tsh">${esc(S.s)} <small>${esc(S.h)}</small></div><div class="tg${c3?" c3":""}">${cs.map(([c,G])=>{const P=[...G].sort((a,b)=>(photo(b)?1:0)-(photo(a)?1:0)||POP(a,b)).slice(0,4);
     return `<button type="button" class="ct" data-c="${c[0]}"><span class="cl${P.length<4?" one":""}">${(P.length<4?P.slice(0,1):P).map(i=>`<i style="${bg(i)}"${photo(i)?` data-em="${esc(i.em||c[2])}"`:""}>${photo(i)?"":(i.em||c[2])}</i>`).join("")}${G.length>4?`<em>+${G.length-4} more</em>`:""}</span><b>${esc(c[1])}</b></button>`}).join("")}</div>`}).join("")}
 function chooser(){const A=Object.entries(STS).filter(([k])=>stOn(k));
   return `<div class="ch"><img class="hero" src="hero.jpg" alt="177 Wet Canteen, Sabji Express and Marwar Rasoi — grocery, vegetables and food" width="560" height="315"><h2>What would you like to order?</h2><p class="hint">One order · grocery, vegetables & fast food come together from 177 Canteen · Marwar Rasoi food comes separately</p>${A.map(([k,v])=>{const n=L.filter(i=>stOf(i)===k).length;return `<button type="button" class="chc" data-st="${k}" style="background:${v.bg}"><span class="chi">${v.ic}</span><span class="cht"><b>${v.t}</b><small>${esc(v.n)}</small><em>${esc(v.d)}</em></span><span class="chn">${n?n+" items ›":"›"}</span></button>`}).join("")}</div>`}

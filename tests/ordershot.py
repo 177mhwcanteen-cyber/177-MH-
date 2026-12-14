@@ -19,7 +19,7 @@ JS = r"""()=>{const W=innerWidth,sc=e=>!!e.closest('.hs,.cats,.stores,.srt,.bnt,
  const blank=[...document.querySelectorAll('#m .ct')].filter(c=>c.offsetParent&&![...c.querySelectorAll('.cl i')].some(i=>i.classList.contains('in')&&!i.classList.contains('nb')||i.textContent.trim())).map(c=>c.textContent.trim().slice(0,30));
  const h1=document.querySelector('#ttl').getBoundingClientRect(),eta=document.querySelector('#eta').getBoundingClientRect();
  const bn=document.querySelector('#bnr .bnt'),slides=bn?[...bn.children].map(s=>Math.round(s.getBoundingClientRect().width)):[];
- return {sw:document.documentElement.scrollWidth,W,bad:bad.slice(0,10),empty,blank:blank.slice(0,10),clash:eta.width>0&&h1.right>eta.left+1,bnw:bn?Math.round(bn.clientWidth):0,slides,title:document.querySelector('#ttl').textContent,seg:document.body.dataset.seg,items:document.querySelectorAll('#m .t').length}}"""
+ const t1=document.querySelector('#ttl');return {cut:t1.scrollWidth>t1.clientWidth+1,sw:document.documentElement.scrollWidth,W,bad:bad.slice(0,10),empty,blank:blank.slice(0,10),clash:eta.width>0&&h1.right>eta.left+1,bnw:bn?Math.round(bn.clientWidth):0,slides,title:document.querySelector('#ttl').textContent,seg:document.body.dataset.seg,items:document.querySelectorAll('#m .t').length}}"""
 
 async def main():
     rep, fail = [], []
@@ -43,6 +43,7 @@ async def main():
                 if r["sw"] > W + 1: fail.append(f"{seg}@{W}: पेज चौड़ा {r['sw']} — {r['bad'][:4]}")
                 if r["empty"]: fail.append(f"{seg}@{W}: ख़ाली हिस्से {r['empty']}")
                 if r["clash"]: fail.append(f"{seg}@{W}: नाम और 30 min भिड़े")
+                if r["cut"]: fail.append(f"{seg}@{W}: दुकान का नाम कटा")
                 if r["slides"] and any(abs(s - r["bnw"]) > 1 for s in r["slides"]): fail.append(f"{seg}@{W}: बैनर स्लाइड {r['slides']} ≠ {r['bnw']}")
                 if errs: fail.append(f"{seg}@{W}: JS गलती {errs[:2]}")
                 await ctx.close()
