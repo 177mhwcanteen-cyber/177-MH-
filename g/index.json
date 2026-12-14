@@ -1171,5 +1171,1307 @@
   },
   "rej": {},
   "why": ""
+ },
+ "b8904411803026": {
+  "name": "DOMS ACRYLIC COLOURS 12 SHADES 15ML TIN",
+  "files": [
+   {
+    "f": "b8904411803026_1.jpg",
+    "url": "https://knowhowartcraft.com/cdn/shop/files/ChatGPT_Image_Mar_6_2026_08_58_39_PM_1536x.png?v=1772811895",
+    "page": "https://knowhowartcraft.com/products/doms-acrylic-colours-12-shades-15ml-1-box-3026",
+    "host": "knowhowartcraft.com",
+    "w": 1536,
+    "h": 1024,
+    "kb": 37.3,
+    "dh": "000f1d755b393100",
+    "sha": "a098ee75",
+    "ts": 1797273804
+   },
+   {
+    "f": "b8904411803026_2.jpg",
+    "url": "http://knowhowartcraft.com/cdn/shop/files/4f4c9414-3978-4626-b4a8-2fa9e3e09d0b_1200x1200.jpg?v=1772811895",
+    "page": "https://knowhowartcraft.com/products/doms-acrylic-colours-12-shades-15ml-1-box-3026",
+    "host": "knowhowartcraft.com",
+    "w": 1200,
+    "h": 965,
+    "kb": 36.1,
+    "dh": "010719274b5b5305",
+    "sha": "f660ec8d",
+    "ts": 1797273810
+   },
+   {
+    "f": "b8904411803026_3.jpg",
+    "url": "http://knowhowartcraft.com/cdn/shop/files/Gemini_Generated_Image_ucswdfucswdfucsw_1200x1200.png?v=1773237118",
+    "page": "https://knowhowartcraft.com/products/doms-acrylic-colours-12-shades-15ml-1-box-3026",
+    "host": "knowhowartcraft.com",
+    "w": 1200,
+    "h": 965,
+    "kb": 38.3,
+    "dh": "09436567634f3377",
+    "sha": "b642f4a6",
+    "ts": 1797273813
+   },
+   {
+    "f": "b8904411803026_4.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0626/5749/5259/files/f6cfa82a-bd31-4c9f-927f-7a55fec64f67.jpg?v=1773237118",
+    "page": "https://knowhowartcraft.com/products/doms-acrylic-colours-12-shades-15ml-1-box-3026",
+    "host": "knowhowartcraft.com",
+    "w": 1280,
+    "h": 899,
+    "kb": 35.9,
+    "dh": "00252507c90d0700",
+    "sha": "6727bd6e",
+    "ts": 1797273836
+   },
+   {
+    "f": "b8904411803026_5.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0626/5749/5259/files/f473c0d3-c638-42e9-8a73-5aa5cc0323e4.jpg?v=1773237118",
+    "page": "https://knowhowartcraft.com/products/doms-acrylic-colours-12-shades-15ml-1-box-3026",
+    "host": "knowhowartcraft.com",
+    "w": 1280,
+    "h": 532,
+    "kb": 40.0,
+    "dh": "00000b095b530000",
+    "sha": "07d83ea7",
+    "ts": 1797273838
+   }
+  ],
+  "pages": {
+   "https://domsindia.com/product-category/art/": "1 फोटो-लिंक",
+   "https://knowhowartcraft.com/products/doms-acrylic-colours-12-shades-15ml-1-box-3026": "12 फोटो-लिंक",
+   "https://raajkart.com/doms-acrylic-colours-pack-of-12-shades-15ml-art-no-5012.html": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://domsindia.com/product-category/art/{{data.full_src}}": "HTTP 404",
+   "http://knowhowartcraft.com/cdn/shop/files/ChatGPT_Image_Mar_6_2026_08_58_39_PM_1200x1200.png?v=1772811895": "दोहरी फोटो",
+   "https://knowhowartcraft.com/cdn/shop/files/ChatGPT_Image_Mar_6_2026_08_58_39_PM_1200x1200.png?v=1772811895": "दोहरी फोटो",
+   "https://knowhowartcraft.com/cdn/shop/files/4f4c9414-3978-4626-b4a8-2fa9e3e09d0b_1200x1200.jpg?v=1772811895": "दोहरी फोटो",
+   "https://knowhowartcraft.com/cdn/shop/files/Gemini_Generated_Image_ucswdfucswdfucsw_1200x1200.png?v=1773237118": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0626/5749/5259/files/ChatGPT_Image_Mar_6_2026_08_58_39_PM.png?v=1772811895": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0626/5749/5259/files/4f4c9414-3978-4626-b4a8-2fa9e3e09d0b.jpg?v=1772811895": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0626/5749/5259/files/Gemini_Generated_Image_ucswdfucswdfucsw.png?v=1773237118": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8906073774270": {
+  "name": "DOMS AQUA COLOUR CAKES 12 SHADES",
+  "files": [
+   {
+    "f": "b8906073774270_1.jpg",
+    "url": "http://topperskit.com/cdn/shop/files/Imagesproductmisc.jpg?v=1709287018",
+    "page": "https://topperskit.com/products/doms-water-color-cakes-small-pack-of-12",
+    "host": "topperskit.com",
+    "w": 1080,
+    "h": 1080,
+    "kb": 30.7,
+    "dh": "40081d1b23414101",
+    "sha": "689bff01",
+    "ts": 1797273859
+   },
+   {
+    "f": "b8906073774270_2.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0668/9135/0245/files/77_79e6ea49-1e2c-4f96-baf9-799dc3d24b65.jpg?v=1709287018",
+    "page": "https://topperskit.com/products/doms-water-color-cakes-small-pack-of-12",
+    "host": "topperskit.com",
+    "w": 1080,
+    "h": 1080,
+    "kb": 36.6,
+    "dh": "414163470b2f3c31",
+    "sha": "0dd156d9",
+    "ts": 1797273867
+   },
+   {
+    "f": "b8906073774270_3.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0668/9135/0245/files/80_2ec362a1-67c1-4fb7-9cec-d93f2d59ee2b.jpg?v=1709287018",
+    "page": "https://topperskit.com/products/doms-water-color-cakes-small-pack-of-12",
+    "host": "topperskit.com",
+    "w": 1080,
+    "h": 1080,
+    "kb": 39.7,
+    "dh": "1616161e1616160e",
+    "sha": "063cabe9",
+    "ts": 1797273871
+   },
+   {
+    "f": "b8906073774270_4.jpg",
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/rapiddeliveryservices/aqua_colour_cakes_10038-.webp",
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-574.html",
+    "host": "www.rapiddeliveryservices.in",
+    "w": 700,
+    "h": 400,
+    "kb": 25.2,
+    "dh": "00000b5a1f690000",
+    "sha": "5ff13328",
+    "ts": 1797273874
+   }
+  ],
+  "pages": {
+   "https://domsindia.com/product-category/art/": "1 फोटो-लिंक",
+   "https://topperskit.com/products/doms-water-color-cakes-small-pack-of-12": "5 फोटो-लिंक",
+   "https://www.rapiddeliveryservices.in/buy-rds-products-online-574.html": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://domsindia.com/product-category/art/{{data.full_src}}": "HTTP 404",
+   "https://topperskit.com/cdn/shop/files/Imagesproductmisc.jpg?v=1709287018": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0668/9135/0245/files/Imagesproductmisc.jpg?v=1709287018": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8906073775147": {
+  "name": "DOMS ART STROKES ART KIT",
+  "files": [],
+  "pages": {
+   "https://www.zepto.com/pn/doms-art-strokes-art-kit/pvid/e02e45e9-c47a-49d9-9167-c958102120d6": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://www.flipkart.com/doms-8906073775147/p/itm8981e97518d88": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://rukminim3.flixcart.com/image/300/300/kpinwy80/art-set/j/i/h/8906073775147-doms-original-imag3qgtxatzkdpn.jpeg": "300px से छोटी (300×207)"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8908000034457": {
+  "name": "DOMS COLOUR PENCILS 12 SHADES",
+  "files": [
+   {
+    "f": "b8908000034457_1.jpg",
+    "url": "http://topperskit.com/cdn/shop/files/51_710b3fd4-0a0e-4bdd-aca7-ad2044c9cd90.jpg?v=1706100900",
+    "page": "https://topperskit.com/products/doms-long-colour-pencils-pack-of-12",
+    "host": "topperskit.com",
+    "w": 1080,
+    "h": 1080,
+    "kb": 39.7,
+    "dh": "991e0c8515317159",
+    "sha": "4a24c709",
+    "ts": 1797273909
+   },
+   {
+    "f": "b8908000034457_2.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0668/9135/0245/files/52_4c994698-618b-4157-be89-5322cfff38e4.jpg?v=1706100900",
+    "page": "https://topperskit.com/products/doms-long-colour-pencils-pack-of-12",
+    "host": "topperskit.com",
+    "w": 1080,
+    "h": 1080,
+    "kb": 37.6,
+    "dh": "515171170f633134",
+    "sha": "0d5fd471",
+    "ts": 1797273917
+   },
+   {
+    "f": "b8908000034457_3.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0668/9135/0245/files/53_2fd5c574-c114-4952-b54f-a9489366c43c.jpg?v=1706100900",
+    "page": "https://topperskit.com/products/doms-long-colour-pencils-pack-of-12",
+    "host": "topperskit.com",
+    "w": 1080,
+    "h": 1080,
+    "kb": 37.6,
+    "dh": "0c0e06060e0e0e16",
+    "sha": "dbc895b8",
+    "ts": 1797273920
+   },
+   {
+    "f": "b8908000034457_4.jpg",
+    "url": "http://kundantraders.co.in/cdn/shop/files/DomsColourPencils_12Shades_2_600x.webp?v=1721039847",
+    "page": "https://kundantraders.co.in/products/doms-colour-pencils-12-shades",
+    "host": "kundantraders.co.in",
+    "w": 600,
+    "h": 600,
+    "kb": 39.4,
+    "dh": "271727171703070f",
+    "sha": "c808b120",
+    "ts": 1797273926
+   },
+   {
+    "f": "b8908000034457_5.jpg",
+    "url": "http://kundantraders.co.in/cdn/shop/files/DomsColourPencils_12Shades_1_600x.webp?v=1721039847",
+    "page": "https://kundantraders.co.in/products/doms-colour-pencils-12-shades",
+    "host": "kundantraders.co.in",
+    "w": 600,
+    "h": 600,
+    "kb": 39.5,
+    "dh": "181c0f0303010107",
+    "sha": "d7a7bd56",
+    "ts": 1797273933
+   }
+  ],
+  "pages": {
+   "https://domsindia.com/product/doms-colour-pencils/": "1 फोटो-लिंक",
+   "https://topperskit.com/products/doms-long-colour-pencils-pack-of-12": "6 फोटो-लिंक",
+   "https://kundantraders.co.in/products/doms-colour-pencils-12-shades": "7 फोटो-लिंक"
+  },
+  "rej": {
+   "https://domsindia.com/product/doms-colour-pencils/{{data.full_src}}": "HTTP 404",
+   "https://topperskit.com/cdn/shop/files/51_710b3fd4-0a0e-4bdd-aca7-ad2044c9cd90.jpg?v=1706100900": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0668/9135/0245/files/51_710b3fd4-0a0e-4bdd-aca7-ad2044c9cd90.jpg?v=1706100900": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0668/9135/0245/files/54_f0610943-6bd2-4393-a7e8-fe77a699169d.jpg?v=1706100900": "40 KB में नहीं आई",
+   "https://kundantraders.co.in/cdn/shop/files/DomsColourPencils_12Shades_2_600x.webp?v=1721039847": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8908000034211": {
+  "name": "DOMS DUST FREE ERASER",
+  "files": [
+   {
+    "f": "b8908000034211_1.jpg",
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/dust_free_eraser_2790-.webp",
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9418.html",
+    "host": "www.rapiddeliveryservices.in",
+    "w": 700,
+    "h": 350,
+    "kb": 7.0,
+    "dh": "00015b46163e5f00",
+    "sha": "f1d6892c",
+    "ts": 1797273948
+   }
+  ],
+  "pages": {
+   "https://domsindia.com/product-category/pencils-accessories/": "1 फोटो-लिंक",
+   "https://www.rapiddeliveryservices.in/buy-rds-products-online-9418.html": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://domsindia.com/product-category/pencils-accessories/{{data.full_src}}": "HTTP 404"
+  },
+  "why": ""
+ },
+ "b8904411801831": {
+  "name": "DOMS E-RACER ERASER",
+  "files": [],
+  "pages": {
+   "https://domsindia.com/product/doms-e-racer-eraser/": "1 फोटो-लिंक",
+   "https://raajkart.com/doms-e-racer-eraser-art-no-80183.html": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://domsindia.com/product/doms-e-racer-eraser/{{data.full_src}}": "HTTP 404",
+   "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_e-racer_eraser.jpg": "300px से छोटी (265×265)"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8908000034266": {
+  "name": "DOMS EXTRA LONG PENCIL SHARPENER",
+  "files": [],
+  "pages": {
+   "https://domsindia.com/product/doms-extra-long-pencil-sharpener/": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://domsindia.com/product/doms-extra-long-pencil-sharpener/{{data.full_src}}": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906073771248": {
+  "name": "DOMS EXTRA LONG WAX CRAYONS 12+1",
+  "files": [
+   {
+    "f": "b8906073771248_1.jpg",
+    "url": "http://bbag.in/cdn/shop/collections/Doms_-_Bbag_India_s_Best_Online_Stationery_Store-8205971.jpg?v=1744374533",
+    "page": "https://bbag.in/collections/doms",
+    "host": "bbag.in",
+    "w": 1600,
+    "h": 568,
+    "kb": 30.5,
+    "dh": "0000614d4c600000",
+    "sha": "cab290f1",
+    "ts": 1797273990
+   },
+   {
+    "f": "b8906073771248_2.jpg",
+    "url": "https://image.aapkabazar.co/product/17715/1783331810198.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/17715/pd/doms-extra-long-wax-crayons-13-shades",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 39.6,
+    "dh": "69692d2d2d437111",
+    "sha": "c47cd87b",
+    "ts": 1797273997
+   },
+   {
+    "f": "b8906073771248_3.jpg",
+    "url": "https://image.aapkabazar.co/product/17715/1783330793835.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/17715/pd/doms-extra-long-wax-crayons-13-shades",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 643,
+    "kb": 38.6,
+    "dh": "711319193b93417d",
+    "sha": "7ad99a91",
+    "ts": 1797274000
+   },
+   {
+    "f": "b8906073771248_4.jpg",
+    "url": "https://image.aapkabazar.co/product/17715/1783330833752.jpg?type=webp&width=600",
+    "page": "https://aapkabazar.co/17715/pd/doms-extra-long-wax-crayons-13-shades",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 39.1,
+    "dh": "79217772311d1d19",
+    "sha": "4b321e9a",
+    "ts": 1797274002
+   },
+   {
+    "f": "b8906073771248_5.jpg",
+    "url": "https://image.aapkabazar.co/product/17715/1783330846770.jpg?type=webp&width=600",
+    "page": "https://aapkabazar.co/17715/pd/doms-extra-long-wax-crayons-13-shades",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 643,
+    "kb": 35.4,
+    "dh": "07272707587b1b18",
+    "sha": "36f1ba4f",
+    "ts": 1797274006
+   }
+  ],
+  "pages": {
+   "https://bbag.in/collections/doms": "2 फोटो-लिंक",
+   "https://aapkabazar.co/17715/pd/doms-extra-long-wax-crayons-13-shades": "6 फोटो-लिंक",
+   "https://www.rapiddeliveryservices.in/buy-rds-products-online-10295.html": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://bbag.in/cdn/shop/collections/Doms_-_Bbag_India_s_Best_Online_Stationery_Store-8205971.jpg?v=1744374533": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8904411800636": {
+  "name": "DOMS FUN FIESTA ART KIT",
+  "files": [
+   {
+    "f": "b8904411800636_1.jpg",
+    "url": "https://www.kheliyatoys.com/wp-content/uploads/2025/03/DOMS-Fun-Fiesta-Kit-1.webp",
+    "page": "https://www.kheliyatoys.com/product/doms-fun-fiesta-kit-kit-for-creative-minds-combination-of-7-stationery-items-5year/",
+    "host": "www.kheliyatoys.com",
+    "w": 512,
+    "h": 719,
+    "kb": 39.1,
+    "dh": "37260e0e2e0e0e16",
+    "sha": "839f9751",
+    "ts": 1797274018
+   },
+   {
+    "f": "b8904411800636_2.jpg",
+    "url": "https://www.kheliyatoys.com/wp-content/uploads/2025/03/DOMS-Fun-Fiesta-Kit-3.jpg",
+    "page": "https://www.kheliyatoys.com/product/doms-fun-fiesta-kit-kit-for-creative-minds-combination-of-7-stationery-items-5year/",
+    "host": "www.kheliyatoys.com",
+    "w": 1200,
+    "h": 800,
+    "kb": 39.8,
+    "dh": "00101b3b25270600",
+    "sha": "6e743418",
+    "ts": 1797274022
+   },
+   {
+    "f": "b8904411800636_3.jpg",
+    "url": "https://www.kheliyatoys.com/wp-content/uploads/2025/03/DOMS-Fun-Fiesta-Kit-5.jpg",
+    "page": "https://www.kheliyatoys.com/product/doms-fun-fiesta-kit-kit-for-creative-minds-combination-of-7-stationery-items-5year/",
+    "host": "www.kheliyatoys.com",
+    "w": 1200,
+    "h": 800,
+    "kb": 36.6,
+    "dh": "004d4b4b65617400",
+    "sha": "927a9fb5",
+    "ts": 1797274025
+   },
+   {
+    "f": "b8904411800636_4.jpg",
+    "url": "https://www.kheliyatoys.com/wp-content/uploads/2025/03/DOMS-Fun-Fiesta-Kit-4.jpg",
+    "page": "https://www.kheliyatoys.com/product/doms-fun-fiesta-kit-kit-for-creative-minds-combination-of-7-stationery-items-5year/",
+    "host": "www.kheliyatoys.com",
+    "w": 800,
+    "h": 1200,
+    "kb": 38.3,
+    "dh": "0f0f0e0707262606",
+    "sha": "8f23e8ab",
+    "ts": 1797274028
+   },
+   {
+    "f": "b8904411800636_5.jpg",
+    "url": "https://www.kheliyatoys.com/wp-content/uploads/2025/03/DOMS-Fun-Fiesta-Kit-2.jpg",
+    "page": "https://www.kheliyatoys.com/product/doms-fun-fiesta-kit-kit-for-creative-minds-combination-of-7-stationery-items-5year/",
+    "host": "www.kheliyatoys.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 39.5,
+    "dh": "0007070f65470600",
+    "sha": "0e805149",
+    "ts": 1797274031
+   }
+  ],
+  "pages": {
+   "https://raajkart.com/doms-fun-fiesta-kit-80063.html": "1 फोटो-लिंक",
+   "https://www.kheliyatoys.com/product/doms-fun-fiesta-kit-kit-for-creative-minds-combination-of-7-stationery-items-5year/": "5 फोटो-लिंक"
+  },
+  "rej": {
+   "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_fun_fiesta_kit_80063_.jpg": "300px से छोटी (265×265)"
+  },
+  "why": ""
+ },
+ "b8904411801756": {
+  "name": "DOMS GEO TRON MATHEMATICAL DRAWING INSTRUMENTS",
+  "files": [
+   {
+    "f": "b8904411801756_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/geometry-box/0/z/o/geo-tron-doms-resized-original-imahgs2bgydu5ax4.jpeg?q=70",
+    "page": "https://www.flipkart.com/doms-geo-tron-geometry-box/p/itm1e26f94d1406b",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 38.3,
+    "dh": "0003030d2f5c3820",
+    "sha": "315104ad",
+    "ts": 1797274045
+   },
+   {
+    "f": "b8904411801756_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/geometry-box/w/y/8/geo-tron-doms-original-imahgs2bdwbtyhfr.jpeg?q=70",
+    "page": "https://www.flipkart.com/doms-geo-tron-geometry-box/p/itm1e26f94d1406b",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 979,
+    "kb": 35.7,
+    "dh": "00238315673e3100",
+    "sha": "757f27d9",
+    "ts": 1797274049
+   },
+   {
+    "f": "b8904411801756_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/geometry-box/l/b/b/geo-tron-doms-original-imahgs2bhmnyrszh.jpeg?q=70",
+    "page": "https://www.flipkart.com/doms-geo-tron-geometry-box/p/itm1e26f94d1406b",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1029,
+    "kb": 34.5,
+    "dh": "0043633707430300",
+    "sha": "fc2ef28f",
+    "ts": 1797274053
+   }
+  ],
+  "pages": {
+   "https://raajkart.com/doms-geometry-box-mathematical-drawing-instruments-geo-tron.html": "1 फोटो-लिंक",
+   "https://www.flipkart.com/doms-geo-tron-geometry-box/p/itm1e26f94d1406b": "4 फोटो-लिंक"
+  },
+  "rej": {
+   "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/g/e/geometery2_500x.jpg": "300px से छोटी (265×265)",
+   "https://rukminim3.flixcart.com/image/300/300/xif0q/geometry-box/i/q/g/geotron-mathematical-doms-resized-original-imahjh9jg96mgpae.jpeg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-doms-inxtra-ball-pen-black-pc": {
+  "name": "DOMS INXTRA 0.7 BALL PEN BLACK",
+  "files": [],
+  "pages": {
+   "https://domsindia.com/": "1 फोटो-लिंक",
+   "https://domsindia.com/product/doms-inxtra-ballpoint-pens/": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://domsindia.com/{{data.full_src}}": "HTTP 404",
+   "https://domsindia.com/product/doms-inxtra-ballpoint-pens/{{data.full_src}}": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906073787393": {
+  "name": "DOMS LONG WAX CRAYONS 12 SHADES",
+  "files": [
+   {
+    "f": "b8906073787393_1.jpg",
+    "url": "http://bbag.in/cdn/shop/collections/Doms_-_Bbag_India_s_Best_Online_Stationery_Store-8205971.jpg?v=1744374533",
+    "page": "https://bbag.in/collections/doms",
+    "host": "bbag.in",
+    "w": 1600,
+    "h": 568,
+    "kb": 30.5,
+    "dh": "0000614d4c600000",
+    "sha": "cab290f1",
+    "ts": 1797274082
+   },
+   {
+    "f": "b8906073787393_2.jpg",
+    "url": "https://image.aapkabazar.co/product/16406/1742711913332.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/16406/pd/doms-long-wax-crayons-12-assorted-shades-1-set",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 29.6,
+    "dh": "0c0c0c0c0c0e0e0c",
+    "sha": "591ffdbe",
+    "ts": 1797274087
+   },
+   {
+    "f": "b8906073787393_3.jpg",
+    "url": "https://image.aapkabazar.co/product/16406/1742711918772.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/16406/pd/doms-long-wax-crayons-12-assorted-shades-1-set",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 38.3,
+    "dh": "0061395947450128",
+    "sha": "b4743892",
+    "ts": 1797274091
+   },
+   {
+    "f": "b8906073787393_4.jpg",
+    "url": "https://image.aapkabazar.co/product/16406/1742711923547.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/16406/pd/doms-long-wax-crayons-12-assorted-shades-1-set",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 38.7,
+    "dh": "006121397d7de000",
+    "sha": "70615a0a",
+    "ts": 1797274094
+   }
+  ],
+  "pages": {
+   "https://bbag.in/collections/doms": "2 फोटो-लिंक",
+   "https://aapkabazar.co/16406/pd/doms-long-wax-crayons-12-assorted-shades-1-set": "4 फोटो-लिंक",
+   "https://www.flipkart.com/doms-long-wax-crayons-12-shades/p/itmec17603ae06f1": "छोड़ा — दूसरी जगह से काफ़ी फोटो"
+  },
+  "rej": {
+   "https://bbag.in/cdn/shop/collections/Doms_-_Bbag_India_s_Best_Online_Stationery_Store-8205971.jpg?v=1744374533": "दोहरी फोटो",
+   "https://image.aapkabazar.co/product/16406/1742711913332.png?type=png": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8906073784583": {
+  "name": "DOMS MODELLING CLAY 8 SHADES 100G",
+  "files": [
+   {
+    "f": "b8906073784583_1.jpg",
+    "url": "https://panchanathanstores.com/wp-content/uploads/2025/04/doms-modelling-clay-8-shades-100g-1.jpg",
+    "page": "https://panchanathanstores.com/doms-modelling-clay-8-shades-100g/",
+    "host": "panchanathanstores.com",
+    "w": 800,
+    "h": 800,
+    "kb": 36.4,
+    "dh": "171717170f3b1317",
+    "sha": "bd9fc103",
+    "ts": 1797274109
+   },
+   {
+    "f": "b8906073784583_2.jpg",
+    "url": "https://panchanathanstores.com/wp-content/uploads/2025/04/doms-modelling-clay-8-shades-100g-2.jpg",
+    "page": "https://panchanathanstores.com/doms-modelling-clay-8-shades-100g/",
+    "host": "panchanathanstores.com",
+    "w": 800,
+    "h": 800,
+    "kb": 38.7,
+    "dh": "797c4b4f5d791b1f",
+    "sha": "faeab94e",
+    "ts": 1797274112
+   },
+   {
+    "f": "b8906073784583_3.jpg",
+    "url": "https://panchanathanstores.com/wp-content/uploads/2025/04/doms-modelling-clay-8-shades-100g-3.jpg",
+    "page": "https://panchanathanstores.com/doms-modelling-clay-8-shades-100g/",
+    "host": "panchanathanstores.com",
+    "w": 800,
+    "h": 800,
+    "kb": 39.8,
+    "dh": "991d17138f37078f",
+    "sha": "0fe0b5b1",
+    "ts": 1797274115
+   },
+   {
+    "f": "b8906073784583_4.jpg",
+    "url": "https://panchanathanstores.com/wp-content/uploads/2025/04/doms-modelling-clay-8-shades-100g-4.jpg",
+    "page": "https://panchanathanstores.com/doms-modelling-clay-8-shades-100g/",
+    "host": "panchanathanstores.com",
+    "w": 800,
+    "h": 800,
+    "kb": 38.9,
+    "dh": "bb3f7f576f27271f",
+    "sha": "84573949",
+    "ts": 1797274118
+   }
+  ],
+  "pages": {
+   "https://panchanathanstores.com/doms-modelling-clay-8-shades-100g/": "5 फोटो-लिंक",
+   "https://cityhypermart.in/product/13778": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://panchanathanstores.com/#logo": "फोटो नहीं खुली"
+  },
+  "why": ""
+ },
+ "g-doms-refilo-permanent-marker-pc": {
+  "name": "DOMS REFILO PERMANENT MARKER PEN",
+  "files": [],
+  "pages": {
+   "https://domsindia.com/": "1 फोटो-लिंक",
+   "https://domsindia.com/product/doms-refilo-permanent-marker-pens/": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://domsindia.com/{{data.full_src}}": "HTTP 404",
+   "https://domsindia.com/product/doms-refilo-permanent-marker-pens/{{data.full_src}}": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8904411802265": {
+  "name": "DOMS SKETCH MAX WATER COLOUR PENS 14 SHADES",
+  "files": [
+   {
+    "f": "b8904411802265_1.jpg",
+    "url": "https://image.aapkabazar.co/product/16404/1742707203099.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/16404/pd/doms-sketch-max-water-colour-pens-14-assorted-shades-1-set",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 39.3,
+    "dh": "1f3763170f455135",
+    "sha": "7a81e2d3",
+    "ts": 1797274142
+   },
+   {
+    "f": "b8904411802265_2.jpg",
+    "url": "https://image.aapkabazar.co/product/16404/1742707207176.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/16404/pd/doms-sketch-max-water-colour-pens-14-assorted-shades-1-set",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 36.6,
+    "dh": "60310b9e170e9216",
+    "sha": "aa639fb0",
+    "ts": 1797274144
+   },
+   {
+    "f": "b8904411802265_3.jpg",
+    "url": "https://image.aapkabazar.co/product/16404/1742707211775.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/16404/pd/doms-sketch-max-water-colour-pens-14-assorted-shades-1-set",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 37.8,
+    "dh": "47170f070f5d7137",
+    "sha": "f5ea0d3a",
+    "ts": 1797274147
+   },
+   {
+    "f": "b8904411802265_4.jpg",
+    "url": "https://image.aapkabazar.co/product/16404/1742707216614.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/16404/pd/doms-sketch-max-water-colour-pens-14-assorted-shades-1-set",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 38.9,
+    "dh": "017979757d756921",
+    "sha": "32529f30",
+    "ts": 1797274150
+   },
+   {
+    "f": "b8904411802265_5.jpg",
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/sketch_max_water_colour_pens_54286-.webp",
+    "page": "https://www.rapiddeliveryservices.in/buy-sketch-max-water-colour-pens-14-shades-online-9042.html",
+    "host": "www.rapiddeliveryservices.in",
+    "w": 700,
+    "h": 350,
+    "kb": 38.7,
+    "dh": "000757732d276d00",
+    "sha": "15acd6f2",
+    "ts": 1797274158
+   }
+  ],
+  "pages": {
+   "https://aapkabazar.co/16404/pd/doms-sketch-max-water-colour-pens-14-assorted-shades-1-set": "5 फोटो-लिंक",
+   "https://www.rapiddeliveryservices.in/buy-sketch-max-water-colour-pens-14-shades-online-9042.html": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://image.aapkabazar.co/product/16404/1742707203099.png?type=png": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8904411812677": {
+  "name": "DOMS SUPERMAN STATIONERY KIT",
+  "files": [],
+  "pages": {
+   "https://domsindia.com/product-category/gifting/": "1 फोटो-लिंक",
+   "https://vinodpustakbhandar.com/s/gallery/vinod-pustak-bhandar/coloursbrushes/six/product/-P1KUlXVtWyR6j_A99qg": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://domsindia.com/product-category/gifting/{{data.full_src}}": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8908000034563": {
+  "name": "DOMS TEMPERA COLOURS 12 SHADES",
+  "files": [
+   {
+    "f": "b8908000034563_1.jpg",
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/rapiddeliveryservices/tempera_water_colours_62228-.webp",
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-575.html",
+    "host": "www.rapiddeliveryservices.in",
+    "w": 700,
+    "h": 400,
+    "kb": 33.2,
+    "dh": "0000605a5a400000",
+    "sha": "e9f6162f",
+    "ts": 1797274186
+   }
+  ],
+  "pages": {
+   "https://domsindia.com/product/doms-tempera-colours/": "1 फोटो-लिंक",
+   "https://www.rapiddeliveryservices.in/buy-rds-products-online-575.html": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://domsindia.com/product/doms-tempera-colours/{{data.full_src}}": "HTTP 404"
+  },
+  "why": ""
+ },
+ "b8904411804740": {
+  "name": "DOMS UNICORN STATIONERY KIT",
+  "files": [
+   {
+    "f": "b8904411804740_1.jpg",
+    "url": "http://topperskit.com/cdn/shop/files/BeigeCleanBeautyProductsFeatureInstagramPost_9.jpg?v=1744965419",
+    "page": "https://topperskit.com/products/doms-unicorn-design-stationery-set-pack-of-1",
+    "host": "topperskit.com",
+    "w": 1080,
+    "h": 1080,
+    "kb": 38.1,
+    "dh": "13060e1d1d696913",
+    "sha": "929affad",
+    "ts": 1797274197
+   },
+   {
+    "f": "b8904411804740_2.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0668/9135/0245/files/3_e6630947-e9e5-4fc1-b9e9-2482132741cf.jpg?v=1744965419",
+    "page": "https://topperskit.com/products/doms-unicorn-design-stationery-set-pack-of-1",
+    "host": "topperskit.com",
+    "w": 1080,
+    "h": 1080,
+    "kb": 37.9,
+    "dh": "0ca1510b27070703",
+    "sha": "ade0f904",
+    "ts": 1797274206
+   },
+   {
+    "f": "b8904411804740_3.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0668/9135/0245/files/4_f7ec53df-67bd-4207-8b17-3e6379e28a13.jpg?v=1744965419",
+    "page": "https://topperskit.com/products/doms-unicorn-design-stationery-set-pack-of-1",
+    "host": "topperskit.com",
+    "w": 1080,
+    "h": 1080,
+    "kb": 38.4,
+    "dh": "292d1f3f3b3a6567",
+    "sha": "97a9fc8c",
+    "ts": 1797274209
+   },
+   {
+    "f": "b8904411804740_4.jpg",
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/unicorn_kit_88794-.webp",
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9408.html",
+    "host": "www.rapiddeliveryservices.in",
+    "w": 700,
+    "h": 350,
+    "kb": 23.1,
+    "dh": "13270f0f3f1f2b33",
+    "sha": "b9083b34",
+    "ts": 1797274212
+   }
+  ],
+  "pages": {
+   "https://topperskit.com/products/doms-unicorn-design-stationery-set-pack-of-1": "5 फोटो-लिंक",
+   "https://www.rapiddeliveryservices.in/buy-rds-products-online-9408.html": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://topperskit.com/cdn/shop/files/BeigeCleanBeautyProductsFeatureInstagramPost_9.jpg?v=1744965419": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0668/9135/0245/files/BeigeCleanBeautyProductsFeatureInstagramPost_9.jpg?v=1744965419": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8904411801657": {
+  "name": "DOMS WATER COLOUR WONDER KIT",
+  "files": [
+   {
+    "f": "b8904411801657_1.jpg",
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/wonder-kit_18347-.webp",
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9862.html",
+    "host": "www.rapiddeliveryservices.in",
+    "w": 800,
+    "h": 800,
+    "kb": 39.7,
+    "dh": "16061e0616161313",
+    "sha": "97575d65",
+    "ts": 1797274245
+   }
+  ],
+  "pages": {
+   "https://souqalbuhair.com/product/doms-art-wonder-kit-1n/": "HTTP 403",
+   "https://www.rapiddeliveryservices.in/buy-rds-products-online-9862.html": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906073788000": {
+  "name": "DOMS WAX CRAYONS 10 SHADES",
+  "files": [
+   {
+    "f": "b8906073788000_1.jpg",
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/wax_crayons_10_shades_58499-.webp",
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9180.html",
+    "host": "www.rapiddeliveryservices.in",
+    "w": 700,
+    "h": 350,
+    "kb": 38.9,
+    "dh": "00615d1d63652100",
+    "sha": "b9b95988",
+    "ts": 1797274253
+   }
+  ],
+  "pages": {
+   "https://www.rapiddeliveryservices.in/buy-rds-products-online-9180.html": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906073772733": {
+  "name": "DOMS WHITENER CORRECTION PEN 7ML",
+  "files": [
+   {
+    "f": "b8906073772733_1.jpg",
+    "url": "https://shreemahavir.in/storage/photos/shares/Doms/doms-whitener.jpg",
+    "page": "https://shreemahavir.in/product/doms-whitner-superior-correction-pen-7ml",
+    "host": "shreemahavir.in",
+    "w": 800,
+    "h": 800,
+    "kb": 39.0,
+    "dh": "011b0f4b0b0f4f38",
+    "sha": "ff1a60da",
+    "ts": 1797274261
+   }
+  ],
+  "pages": {
+   "https://shreemahavir.in/product/doms-whitner-superior-correction-pen-7ml": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8904411813216": {
+  "name": "DOMS WONDER WOMAN STATIONERY KIT",
+  "files": [
+   {
+    "f": "b8904411813216_1.jpg",
+    "url": "https://shreemahavir.in/storage/photos/shares/Doms/Kits/doms-wonderwoman-kit-a.jpg",
+    "page": "https://shreemahavir.in/product/doms-stationery-kits-speedz-wonder-woman-batman-superman-unicorn?variant=Q78ny",
+    "host": "shreemahavir.in",
+    "w": 800,
+    "h": 800,
+    "kb": 36.8,
+    "dh": "330f4b1b3d173337",
+    "sha": "74bda599",
+    "ts": 1797274277
+   }
+  ],
+  "pages": {
+   "https://raajkart.com/doms-wonder-women-stationery-kit-art-no-81321.html": "1 फोटो-लिंक",
+   "https://shreemahavir.in/product/doms-stationery-kits-speedz-wonder-woman-batman-superman-unicorn?variant=Q78ny": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_wonder_women_stationery_kit_art_no._81321.jpg": "300px से छोटी (265×265)"
+  },
+  "why": ""
+ },
+ "b8906073779022": {
+  "name": "DOMS WOW KIT",
+  "files": [
+   {
+    "f": "b8906073779022_1.jpg",
+    "url": "http://topperskit.com/cdn/shop/files/DOMSWOWKitWatercolorPens.png?v=1794480732",
+    "page": "https://topperskit.com/products/doms-wow-kit-premium-7-piece-pack-of-1",
+    "host": "topperskit.com",
+    "w": 1254,
+    "h": 1254,
+    "kb": 37.4,
+    "dh": "878f0f061f460684",
+    "sha": "3fa619ee",
+    "ts": 1797274285
+   }
+  ],
+  "pages": {
+   "https://topperskit.com/products/doms-wow-kit-premium-7-piece-pack-of-1": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://topperskit.com/cdn/shop/files/DOMSWOWKitWatercolorPens.png?v=1794480732": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0668/9135/0245/files/DOMSWOWKitWatercolorPens.png?v=1794480732": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8906079510834": {
+  "name": "20-20 CHIA SEED 200 G JAR",
+  "files": [
+   {
+    "f": "b8906079510834_1.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-1.webp",
+    "page": "https://2020dryfruits.com/product/buy-chia-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 36.0,
+    "dh": "060e0e161616160e",
+    "sha": "d2a514dd",
+    "ts": 1797274300
+   },
+   {
+    "f": "b8906079510834_2.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-2.webp",
+    "page": "https://2020dryfruits.com/product/buy-chia-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 39.0,
+    "dh": "514c431335311333",
+    "sha": "70b6d186",
+    "ts": 1797274303
+   },
+   {
+    "f": "b8906079510834_3.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-3.webp",
+    "page": "https://2020dryfruits.com/product/buy-chia-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 38.0,
+    "dh": "69714b0703230b07",
+    "sha": "44b7d242",
+    "ts": 1797274306
+   },
+   {
+    "f": "b8906079510834_4.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-4.webp",
+    "page": "https://2020dryfruits.com/product/buy-chia-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 36.7,
+    "dh": "3232323a094d1913",
+    "sha": "2a2c0cba",
+    "ts": 1797274308
+   },
+   {
+    "f": "b8906079510834_5.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-5.webp",
+    "page": "https://2020dryfruits.com/product/buy-chia-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 39.0,
+    "dh": "337331397979397d",
+    "sha": "f2564828",
+    "ts": 1797274311
+   }
+  ],
+  "pages": {
+   "https://2020dryfruits.com/product/buy-chia-seeds-online-200g/": "7 फोटो-लिंक",
+   "https://www.flipkart.com/20-20-dry-fruits-raw-chia-seeds-eating-superfood-diet-snacks-healthy-200-g/p/itm1511145e8ecc2": "छोड़ा — दूसरी जगह से काफ़ी फोटो"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906079510162": {
+  "name": "20-20 DIVINE ROASTED & SALTED PISTACHIOS",
+  "files": [],
+  "pages": {
+   "https://nainji.in/product/divine-roasted-salted-20-20-pistachios-250gm/": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906079510452": {
+  "name": "20-20 HEALTHY RAISINS ABJOSH CLASSIC 250 G BOX",
+  "files": [
+   {
+    "f": "b8906079510452_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/7/2/g/250-abjosh-munakka-250g-1-box-20-20-dry-fruits-original-imahhn5yrfnft8hg.jpeg?q=70",
+    "page": "https://www.flipkart.com/20-20-dry-fruits-abjosh-munakka-250g-raisins/p/itm9439db251f4ba",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.4,
+    "dh": "0305676561490f07",
+    "sha": "a337d747",
+    "ts": 1797274323
+   },
+   {
+    "f": "b8906079510452_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/h/a/a/250-abjosh-munakka-250g-1-box-20-20-dry-fruits-original-imahhn5ygdkdkcyg.jpeg?q=70",
+    "page": "https://www.flipkart.com/20-20-dry-fruits-abjosh-munakka-250g-raisins/p/itm9439db251f4ba",
+    "host": "www.flipkart.com",
+    "w": 892,
+    "h": 1500,
+    "kb": 37.5,
+    "dh": "063e36060a0a0e06",
+    "sha": "c6109976",
+    "ts": 1797274327
+   },
+   {
+    "f": "b8906079510452_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/u/k/m/250-munakka-abjosh-royal-1-box-20-20-dry-fruits-original-imah8xtrrrccjvph.jpeg?q=70",
+    "page": "https://www.flipkart.com/20-20-dry-fruits-abjosh-munakka-250g-raisins/p/itm9439db251f4ba",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 37.5,
+    "dh": "3133531e6e35232f",
+    "sha": "7b4c3ad9",
+    "ts": 1797274332
+   },
+   {
+    "f": "b8906079510452_4.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/d/a/l/250-munakka-abjosh-royal-1-box-20-20-dry-fruits-original-imah8xtrbdnxcmtu.jpeg?q=70",
+    "page": "https://www.flipkart.com/20-20-dry-fruits-abjosh-munakka-250g-raisins/p/itm9439db251f4ba",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 36.2,
+    "dh": "31212dc78751670b",
+    "sha": "afd6ddf7",
+    "ts": 1797274337
+   },
+   {
+    "f": "b8906079510452_5.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/f/q/9/250-munakka-abjosh-royal-1-box-20-20-dry-fruits-original-imah8xtrabhnk2ma.jpeg?q=70",
+    "page": "https://www.flipkart.com/20-20-dry-fruits-abjosh-munakka-250g-raisins/p/itm9439db251f4ba",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 37.3,
+    "dh": "410f0f170f1f3333",
+    "sha": "6da7fabb",
+    "ts": 1797274341
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/20-20-dry-fruits-abjosh-munakka-250g-raisins/p/itm9439db251f4ba": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906079510247": {
+  "name": "20-20 KISHMISH 250G",
+  "files": [
+   {
+    "f": "b8906079510247_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/q/s/c/250-20-20-healthy-raisins-1-pouch-20-20-dry-fruits-original-imahrwxa6bgsxm89.jpeg?q=70",
+    "page": "https://www.flipkart.com/hi/20-20-dry-fruits-healthy-raisins/p/itmb4f1403f2896b",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1439,
+    "kb": 37.1,
+    "dh": "0f0f262626363606",
+    "sha": "039b27a3",
+    "ts": 1797274349
+   },
+   {
+    "f": "b8906079510247_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/w/m/c/250-20-20-healthy-raisins-1-pouch-20-20-dry-fruits-original-imahrwxa6mztkbr8.jpeg?q=70",
+    "page": "https://www.flipkart.com/hi/20-20-dry-fruits-healthy-raisins/p/itmb4f1403f2896b",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1432,
+    "kb": 36.9,
+    "dh": "072f0e062626370f",
+    "sha": "44575e99",
+    "ts": 1797274353
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/hi/20-20-dry-fruits-healthy-raisins/p/itmb4f1403f2896b": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://rukminim3.flixcart.com/image/300/300/xif0q/nut-dry-fruit/q/s/c/250-20-20-healthy-raisins-1-pouch-20-20-dry-fruits-original-imahrwxa6bgsxm89.jpeg": "300px से छोटी (300×288)"
+  },
+  "why": ""
+ },
+ "b8906079510803": {
+  "name": "20-20 PUMPKIN SEED 200 G JAR",
+  "files": [
+   {
+    "f": "b8906079510803_1.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/S-Jar-Pmpkin-200-New-1.webp",
+    "page": "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 36.4,
+    "dh": "0e0e0c0c0c0c0e06",
+    "sha": "d8744876",
+    "ts": 1797274364
+   },
+   {
+    "f": "b8906079510803_2.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/S-Jar-Pmpkin-200-New-2.webp",
+    "page": "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 36.4,
+    "dh": "0e1e060606060e0e",
+    "sha": "7abdf9ea",
+    "ts": 1797274367
+   },
+   {
+    "f": "b8906079510803_3.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/Pumpkin-seed-2.webp",
+    "page": "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 38.9,
+    "dh": "535b433335333333",
+    "sha": "a43a0af3",
+    "ts": 1797274370
+   },
+   {
+    "f": "b8906079510803_4.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/Pumpkin-seed-5.webp",
+    "page": "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 37.7,
+    "dh": "6971233121230391",
+    "sha": "7eeec9d9",
+    "ts": 1797274373
+   },
+   {
+    "f": "b8906079510803_5.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/Pumpkin-seed-3.webp",
+    "page": "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 37.8,
+    "dh": "357331195959293d",
+    "sha": "37d65a93",
+    "ts": 1797274375
+   }
+  ],
+  "pages": {
+   "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/": "8 फोटो-लिंक",
+   "https://www.flipkart.com/20-20-dry-fruits-snack-size-pumpkin-seeds/p/itm421ecce8c1494": "छोड़ा — दूसरी जगह से काफ़ी फोटो"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906079510841": {
+  "name": "20-20 SUNFLOWER SEED 200 G JAR",
+  "files": [
+   {
+    "f": "b8906079510841_1.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-1.webp",
+    "page": "https://2020dryfruits.com/product/buy-sunflower-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 35.4,
+    "dh": "0e0e1616161e1e0e",
+    "sha": "6f9f1478",
+    "ts": 1797274382
+   },
+   {
+    "f": "b8906079510841_2.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-2.webp",
+    "page": "https://2020dryfruits.com/product/buy-sunflower-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 36.8,
+    "dh": "656c490737733333",
+    "sha": "c2454a26",
+    "ts": 1797274385
+   },
+   {
+    "f": "b8906079510841_3.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-5.webp",
+    "page": "https://2020dryfruits.com/product/buy-sunflower-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 38.2,
+    "dh": "6971710e0f236f4e",
+    "sha": "29c647db",
+    "ts": 1797274388
+   },
+   {
+    "f": "b8906079510841_4.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-3.webp",
+    "page": "https://2020dryfruits.com/product/buy-sunflower-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 39.2,
+    "dh": "333331393979393d",
+    "sha": "2f139786",
+    "ts": 1797274391
+   },
+   {
+    "f": "b8906079510841_5.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-4.webp",
+    "page": "https://2020dryfruits.com/product/buy-sunflower-seeds-online-200g/",
+    "host": "2020dryfruits.com",
+    "w": 1100,
+    "h": 1100,
+    "kb": 37.2,
+    "dh": "3232d21213131333",
+    "sha": "0c5c8e4c",
+    "ts": 1797274394
+   }
+  ],
+  "pages": {
+   "https://2020dryfruits.com/product/buy-sunflower-seeds-online-200g/": "7 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901262151306": {
+  "name": "AMUL KOOL CAFE CLASSIC 200 ML CAN",
+  "files": [],
+  "pages": {
+   "https://pujanenterprise.com/home/product-information.php?search_value=2186": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262200677": {
+  "name": "AMUL MASTI DAHI 1 KG POUCH",
+  "files": [
+   {
+    "f": "b8901262200677_1.jpg",
+    "url": "https://cdn.grofers.com/cdn-cgi/image/f%3Dauto%2Cfit%3Dscale-down%2Cq%3D70%2Cmetadata%3Dnone%2Cw%3D1080/da/cms-assets/cms/product/e7023096-622d-4e2e-9c2c-a7689262c36f.png?bg_token=color.background.quaternary",
+    "page": "",
+    "host": "cdn.grofers.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 37.9,
+    "dh": "331733333f1b3b33",
+    "sha": "0be161a8",
+    "ts": 1797274429
+   }
+  ],
+  "pages": {
+   "https://gcecomart.com/product/amul-masti-dahi-1kg/": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://blinkit.com/jnu/prn/amul-masti-curd/prid/99407": "HTTP 403"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901262200028": {
+  "name": "AMUL MASTI DAHI CUP",
+  "files": [
+   {
+    "f": "b8901262200028_1.jpg",
+    "url": "https://admin.storeinfinity.in/storage/1612/front-en3400.jpg",
+    "page": "https://storeinfinity.in/products/dahi-2/",
+    "host": "storeinfinity.in",
+    "w": 300,
+    "h": 400,
+    "kb": 20.1,
+    "dh": "070b33330713330f",
+    "sha": "45fc203b",
+    "ts": 1797274481
+   }
+  ],
+  "pages": {
+   "https://democompany.linker.store/products/amul-masti-dahi": "HTTP 403",
+   "https://storeinfinity.in/products/dahi-2/": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
  }
 }
