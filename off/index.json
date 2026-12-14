@@ -5664,5 +5664,1305 @@
 "ts": 1796729174,
 "ok": false,
 "why": "OFF में नहीं"
+},
+"g-priyagold-snakker-choco-wafer-20-g-box-3-pc": {
+"bc": "8906029790033",
+"name": "PRIYAGOLD SNAKKER CHOCO WAFER 20 G 1 PC",
+"brand": "PRIYAGOLD",
+"size": "20g",
+"ts": 1797268555,
+"off_name": "Snakker",
+"off_brand": "Priyagold",
+"off_qty": "24 g",
+"url": "https://images.openfoodfacts.org/images/products/890/602/979/0033/front_en.10.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8906029790033",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+4356,
+1138
+],
+"ok": true,
+"kb": 11.3
+},
+"b8906005504319": {
+"bc": "8906005504319",
+"name": "BIKAJI KURRAM KURRAM MASALA BITE",
+"brand": "BIKAJI",
+"size": "",
+"ts": 1797268561,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8905950003465": {
+"bc": "8905950003465",
+"name": "BIKAJI BIKANERI BHUJIA ₹10",
+"brand": "BIKAJI",
+"size": "",
+"ts": 1797268562,
+"off_name": "Bikaneri Bhujia",
+"off_brand": "Bikaji",
+"off_qty": "35g",
+"url": "https://images.openfoodfacts.org/images/products/890/595/000/3465/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8905950003465",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3024,
+4032
+],
+"ok": true,
+"kb": 19.7
+},
+"b8906005502322": {
+"bc": "8906005502322",
+"name": "BIKAJI CLASSIC SALTED CHIPS ₹10",
+"brand": "BIKAJI",
+"size": "",
+"ts": 1797268571,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8905950004011": {
+"bc": "8905950004011",
+"name": "BIKAJI PEANUTS CLASSIC SALTED ₹10",
+"brand": "BIKAJI",
+"size": "",
+"ts": 1797268573,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8905950003793": {
+"bc": "8905950003793",
+"name": "BIKAJI MOONG DAL ₹10",
+"brand": "BIKAJI",
+"size": "",
+"ts": 1797268575,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8908014425593": {
+"bc": "8908014425593",
+"name": "CHOCOTOWN CLASSIC DARK COMPOUND BAR 500G",
+"brand": "CHOCOTOWN",
+"size": "",
+"ts": 1797268578,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8908014425616": {
+"bc": "8908014425616",
+"name": "CHOCOTOWN CLASSIC WHITE COMPOUND BAR 500G",
+"brand": "CHOCOTOWN",
+"size": "",
+"ts": 1797268580,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8905950004127": {
+"bc": "8905950004127",
+"name": "BIKAJI BADAM LACCHA PANCHARATNA",
+"brand": "BIKAJI",
+"size": "",
+"ts": 1797268582,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b709351303876": {
+"bc": "709351303876",
+"name": "SABUT LAL MIRCH PACKET",
+"brand": "",
+"size": "",
+"ts": 1797268584,
+"off_name": "Sweet Kale Chopped Salad Kit Twin Pack",
+"off_brand": "Eat Smart",
+"off_qty": "2x 14oz (397g)",
+"url": "https://images.openfoodfacts.org/images/products/070/935/130/3876/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/709351303876",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+637,
+1200
+],
+"ok": true,
+"kb": 17.9
+},
+"b8901262070843": {
+"bc": "8901262070843",
+"name": "AMUL TROPICAL ORANGE CHOCOLATE 150G",
+"brand": "AMUL",
+"size": "150G",
+"ts": 1797268592,
+"off_name": "Tropical Orange",
+"off_brand": "Amul",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/126/207/0843/front_en.5.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901262070843",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+676,
+1608
+],
+"ok": true,
+"kb": 16.3
+},
+"b8901262070096": {
+"bc": "8901262070096",
+"name": "AMUL ALMOND BAR CHOCOLATE 35G",
+"brand": "AMUL",
+"size": "35G",
+"ts": 1797268595,
+"off_name": "Amul Almond Bar",
+"off_brand": "Amul",
+"off_qty": "35 g",
+"url": "https://images.openfoodfacts.org/images/products/890/126/207/0096/front_en.7.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901262070096",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1558,
+662
+],
+"ok": true,
+"kb": 16.2
+},
+"b8901262120029": {
+"bc": "8901262120029",
+"name": "AMUL MITHAI MATE 400G TIN",
+"brand": "AMUL",
+"size": "400G",
+"ts": 1797268597,
+"off_name": "Mithai Mate",
+"off_brand": "Amul",
+"off_qty": "400 gm",
+"url": "https://images.openfoodfacts.org/images/products/890/126/212/0029/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901262120029",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3456,
+4608
+],
+"ok": true,
+"kb": 16.8
+},
+"b8908002846041": {
+"bc": "8908002846041",
+"name": "GOODRICH PIZZA TOPPING 1KG",
+"brand": "GOODRICH",
+"size": "1KG",
+"ts": 1797268607,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8908009530974": {
+"bc": "8908009530974",
+"name": "AGASTYA NOODLES",
+"brand": "AGASTYA",
+"size": "",
+"ts": 1797268610,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901262150477": {
+"bc": "8901262150477",
+"name": "AMUL KOOL CAFE 200ML BOTTLE",
+"brand": "AMUL",
+"size": "200ML",
+"ts": 1797268619,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901262151658": {
+"bc": "8901262151658",
+"name": "AMUL MANGO LASSI 1 LTR",
+"brand": "AMUL",
+"size": "1L",
+"ts": 1797268620,
+"off_name": "Lassi Mango",
+"off_brand": "Amul",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/126/215/1658/front_fr.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901262151658",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+438,
+1200
+],
+"ok": true,
+"kb": 13.0
+},
+"b8901262151344": {
+"bc": "8901262151344",
+"name": "AMUL BADAM SHAKERS CAN",
+"brand": "AMUL",
+"size": "200ML",
+"ts": 1797268626,
+"off_name": "Badam Shakers",
+"off_brand": "Amul",
+"off_qty": "200 mL",
+"url": "https://images.openfoodfacts.org/images/products/890/126/215/1344/front_en.18.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901262151344",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3072,
+4096
+],
+"ok": true,
+"kb": 16.2
+},
+"b8901262151931": {
+"bc": "8901262151931",
+"name": "AMUL KADAI DOODH BOTTLE",
+"brand": "AMUL",
+"size": "",
+"ts": 1797268633,
+"off_name": "Amul Kadhai Doodh",
+"off_brand": "Amul",
+"off_qty": "200ml",
+"url": "https://images.openfoodfacts.org/images/products/890/126/215/1931/front_en.4.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901262151931",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1440,
+1920
+],
+"ok": true,
+"kb": 19.0
+},
+"b8901262151863": {
+"bc": "8901262151863",
+"name": "AMUL FRESH CREAM 250ML",
+"brand": "AMUL",
+"size": "250ML",
+"ts": 1797268635,
+"off_name": "Amul Fresh Cream",
+"off_brand": "Amul",
+"off_qty": "250 ml",
+"url": "https://images.openfoodfacts.org/images/products/890/126/215/1863/front_en.6.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901262151863",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1383,
+3403
+],
+"ok": true,
+"kb": 13.6
+},
+"b8901262150118": {
+"bc": "8901262150118",
+"name": "AMUL FRESH CREAM 1L",
+"brand": "AMUL",
+"size": "1L",
+"ts": 1797268641,
+"off_name": "Amul Fresh Cream 1ltr",
+"off_brand": "Amul",
+"off_qty": "1L",
+"url": "https://images.openfoodfacts.org/images/products/890/126/215/0118/front_en.19.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901262150118",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1758,
+3264
+],
+"ok": true,
+"kb": 14.0
+},
+"b8906100290780": {
+"bc": "8906100290780",
+"name": "MY GLUE PVC INSULATION TAPE",
+"brand": "MY GLUE",
+"size": "18MM X 6.5M",
+"ts": 1797268647,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901262030465": {
+"bc": "8901262030465",
+"name": "AMUL PURE GHEE 500ML JAR",
+"brand": "AMUL",
+"size": "500ML",
+"ts": 1797268652,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901262178761": {
+"bc": "8901262178761",
+"name": "AMUL CHEESE POPPONS 260G",
+"brand": "AMUL",
+"size": "260G+CHUTNEY",
+"ts": 1797268661,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901262178747": {
+"bc": "8901262178747",
+"name": "AMUL MASALA PANEER NUGGETS 260G",
+"brand": "AMUL",
+"size": "260G+CHUTNEY 40G",
+"ts": 1797268670,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901262178808": {
+"bc": "8901262178808",
+"name": "AMUL FRENCH FRIES 425G",
+"brand": "AMUL",
+"size": "425G",
+"ts": 1797268687,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901262302616": {
+"bc": "8901262302616",
+"name": "AMUL CAKE MAGIC GOLDEN FANTASY ICE CREAM CAKE 500 ML",
+"brand": "AMUL",
+"size": "500ML",
+"ts": 1797268689,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906008811117": {
+"bc": "8906008811117",
+"name": "FORTUNE MAIDA 500G",
+"brand": "FORTUNE",
+"size": "500G",
+"ts": 1797268690,
+"off_name": "maida refined wheat flour",
+"off_brand": "fortune",
+"off_qty": "500g",
+"url": "https://images.openfoodfacts.org/images/products/890/600/881/1117/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8906008811117",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+2596,
+3108
+],
+"ok": true,
+"kb": 19.3
+},
+"b8906007285025": {
+"bc": "8906007285025",
+"name": "FORTUNE BESAN 1KG",
+"brand": "FORTUNE",
+"size": "1KG",
+"ts": 1797268696,
+"off_name": "Besan (Chana)",
+"off_brand": "Fortune",
+"off_qty": "1kg",
+"url": "https://images.openfoodfacts.org/images/products/890/600/728/5025/front_en.7.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8906007285025",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1260,
+1722
+],
+"ok": true,
+"kb": 19.6
+},
+"b8934489454493": {
+"bc": "8934489454493",
+"name": "LUVCUSH DONUT CAKE CHOCO",
+"brand": "LUVCUSH",
+"size": "",
+"ts": 1797268702,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8934489454509": {
+"bc": "8934489454509",
+"name": "LUVCUSH DONUT CAKE STRAWBERRY VANILLA",
+"brand": "LUVCUSH",
+"size": "",
+"ts": 1797268711,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906160932330": {
+"bc": "8906160932330",
+"name": "LOTTE CHOKITO KRUNCHY",
+"brand": "LOTTE",
+"size": "",
+"ts": 1797268716,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901652140200": {
+"bc": "8901652140200",
+"name": "PRIYAGOLD CLASSIC CREME CHOCO BISCUIT",
+"brand": "PRIYAGOLD",
+"size": "",
+"ts": 1797268725,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906005720658": {
+"bc": "8906005720658",
+"name": "SHREE GANESH GULAB JAMUN MIX 400G",
+"brand": "SHREE GANESH",
+"size": "400G",
+"ts": 1797268734,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906067345639": {
+"bc": "8906067345639",
+"name": "ALU-FRESHH ALUMINIUM FOIL 9 M",
+"brand": "ALU-FRESHH",
+"size": "9M",
+"ts": 1797268743,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901786531004": {
+"bc": "8901786531004",
+"name": "EVEREST SHAHI PANEER MASALA BOX",
+"brand": "EVEREST",
+"size": "",
+"ts": 1797268744,
+"off_name": "Everest Shahi Paneer Masala 100GM",
+"off_brand": "Everest",
+"off_qty": "100gm",
+"url": "https://images.openfoodfacts.org/images/products/890/178/653/1004/front_fr.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901786531004",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+278,
+434
+],
+"ok": true,
+"kb": 19.1
+},
+"b8901786530120": {
+"bc": "8901786530120",
+"name": "EVEREST SHAHI PANEER MASALA RS 10 PACK",
+"brand": "EVEREST",
+"size": "",
+"ts": 1797268755,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901786160129": {
+"bc": "8901786160129",
+"name": "EVEREST CHICKEN MASALA RS 10 PACK",
+"brand": "EVEREST",
+"size": "",
+"ts": 1797268760,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906020730106": {
+"bc": "8906020730106",
+"name": "SAVOUR SPICE VALLEY GREEN CARDAMOM RS 10",
+"brand": "SAVOUR",
+"size": "",
+"ts": 1797268765,
+"off_name": "Green Cardamom",
+"off_brand": "Spice Valley",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/602/073/0106/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8906020730106",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3120,
+4160
+],
+"ok": true,
+"kb": 16.5
+},
+"b8903553003936": {
+"bc": "8903553003936",
+"name": "TEMPTIN SCHEZWAN DIP & SPREAD RS 10",
+"brand": "TEMPTIN",
+"size": "",
+"ts": 1797268775,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b0794712251859": {
+"bc": "0794712251859",
+"name": "SHRI MAHALAXMI MURENA GAJAK 450 G",
+"brand": "SHRI MAHALAXMI",
+"size": "",
+"ts": 1797268780,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906003510077": {
+"bc": "8906003510077",
+"name": "JALANI JALJIRA 100 G",
+"brand": "JALANI",
+"size": "",
+"ts": 1797268789,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904411802265": {
+"bc": "8904411802265",
+"name": "DOMS SKETCH MAX WATER COLOUR PENS 14 SHADES",
+"brand": "",
+"size": "",
+"ts": 1797268798,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904411812677": {
+"bc": "8904411812677",
+"name": "DOMS SUPERMAN STATIONERY KIT",
+"brand": "",
+"size": "",
+"ts": 1797268804,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906073775147": {
+"bc": "8906073775147",
+"name": "DOMS ART STROKES ART KIT",
+"brand": "",
+"size": "",
+"ts": 1797268813,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904411813216": {
+"bc": "8904411813216",
+"name": "DOMS WONDER WOMAN STATIONERY KIT",
+"brand": "",
+"size": "",
+"ts": 1797268822,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904389824788": {
+"bc": "8904389824788",
+"name": "SHAPE LITTLE EXPLORER 4 IN 1 PUZZLE SET",
+"brand": "",
+"size": "",
+"ts": 1797268831,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901765098320": {
+"bc": "8901765098320",
+"name": "FLAIR COLOUR COASTER KIT",
+"brand": "",
+"size": "",
+"ts": 1797268836,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906073787393": {
+"bc": "8906073787393",
+"name": "DOMS LONG WAX CRAYONS 12 SHADES",
+"brand": "",
+"size": "",
+"ts": 1797268845,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904411800636": {
+"bc": "8904411800636",
+"name": "DOMS FUN FIESTA ART KIT",
+"brand": "",
+"size": "",
+"ts": 1797268854,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906073774270": {
+"bc": "8906073774270",
+"name": "DOMS AQUA COLOUR CAKES 12 SHADES",
+"brand": "",
+"size": "",
+"ts": 1797268863,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8908000034457": {
+"bc": "8908000034457",
+"name": "DOMS COLOUR PENCILS 12 SHADES",
+"brand": "",
+"size": "",
+"ts": 1797268869,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904389803172": {
+"bc": "8904389803172",
+"name": "SHAPE HIGHLIGHTERS 5 PCS PACK",
+"brand": "",
+"size": "",
+"ts": 1797268878,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906073788000": {
+"bc": "8906073788000",
+"name": "DOMS WAX CRAYONS 10 SHADES",
+"brand": "",
+"size": "",
+"ts": 1797268887,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906073774140": {
+"bc": "8906073774140",
+"name": "DOMS REFILO PERMANENT MARKER BOX (10 PC)",
+"brand": "",
+"size": "",
+"ts": 1797268892,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901425029954": {
+"bc": "8901425029954",
+"name": "CAMLIN FINE TIP PERMANENT MARKER BLACK BOX (10 PC)",
+"brand": "",
+"size": "",
+"ts": 1797268901,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906073771248": {
+"bc": "8906073771248",
+"name": "DOMS EXTRA LONG WAX CRAYONS 12+1",
+"brand": "",
+"size": "",
+"ts": 1797268910,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904411803026": {
+"bc": "8904411803026",
+"name": "DOMS ACRYLIC COLOURS 12 SHADES 15ML TIN",
+"brand": "",
+"size": "",
+"ts": 1797268916,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906136383593": {
+"bc": "8906136383593",
+"name": "FIGO A9 HITECH PEN 0.6MM",
+"brand": "",
+"size": "",
+"ts": 1797268925,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906073772733": {
+"bc": "8906073772733",
+"name": "DOMS WHITENER CORRECTION PEN 7ML",
+"brand": "",
+"size": "",
+"ts": 1797268934,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901238910005": {
+"bc": "8901238910005",
+"name": "KANGARO STAPLES NO.10-1M",
+"brand": "",
+"size": "",
+"ts": 1797268943,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8908000034211": {
+"bc": "8908000034211",
+"name": "DOMS DUST FREE ERASER",
+"brand": "",
+"size": "",
+"ts": 1797268949,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8908000034204": {
+"bc": "8908000034204",
+"name": "DOMS DUST FREE ERASER BOX (20 PC)",
+"brand": "",
+"size": "",
+"ts": 1797268958,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901324062670": {
+"bc": "8901324062670",
+"name": "NATARAJ HIDEY CAMOUFLAGE PENCILS (10 PC)",
+"brand": "",
+"size": "",
+"ts": 1797268967,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906168990035": {
+"bc": "8906168990035",
+"name": "PILOT HI-TECPOINT V7 CARTRIDGE PEN BLUE",
+"brand": "",
+"size": "",
+"ts": 1797268972,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906073784583": {
+"bc": "8906073784583",
+"name": "DOMS MODELLING CLAY 8 SHADES 100G",
+"brand": "",
+"size": "",
+"ts": 1797268982,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901765080493": {
+"bc": "8901765080493",
+"name": "FLAIR GOOD LUCK KIT",
+"brand": "",
+"size": "",
+"ts": 1797268991,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8908000034266": {
+"bc": "8908000034266",
+"name": "DOMS EXTRA LONG PENCIL SHARPENER",
+"brand": "",
+"size": "",
+"ts": 1797268997,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8908000034259": {
+"bc": "8908000034259",
+"name": "DOMS EXTRA LONG SHARPENER BOX (20 PC)",
+"brand": "",
+"size": "",
+"ts": 1797269006,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906073779022": {
+"bc": "8906073779022",
+"name": "DOMS WOW KIT",
+"brand": "",
+"size": "",
+"ts": 1797269012,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906033571802": {
+"bc": "8906033571802",
+"name": "TAPI JELLY BALL MIX FRUIT CANDY JAR (125 PC)",
+"brand": "",
+"size": "",
+"ts": 1797269021,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904411801756": {
+"bc": "8904411801756",
+"name": "DOMS GEO TRON MATHEMATICAL DRAWING INSTRUMENTS",
+"brand": "",
+"size": "",
+"ts": 1797269030,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904389805848": {
+"bc": "8904389805848",
+"name": "SHAPE WHITE GLUE 45G",
+"brand": "",
+"size": "",
+"ts": 1797269036,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904389805855": {
+"bc": "8904389805855",
+"name": "SHAPE WHITE GLUE 100G",
+"brand": "",
+"size": "",
+"ts": 1797269045,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904389815809": {
+"bc": "8904389815809",
+"name": "SHAPE GLUE STICK 8G",
+"brand": "",
+"size": "",
+"ts": 1797269054,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906168999892": {
+"bc": "8906168999892",
+"name": "PILOT HI-TECPOINT V7 CARTRIDGE PEN RED",
+"brand": "",
+"size": "",
+"ts": 1797269063,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906168990059": {
+"bc": "8906168990059",
+"name": "PILOT HI-TECPOINT V5 CARTRIDGE PEN BLACK + FREE REFILL",
+"brand": "",
+"size": "",
+"ts": 1797269069,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8908000034563": {
+"bc": "8908000034563",
+"name": "DOMS TEMPERA COLOURS 12 SHADES",
+"brand": "",
+"size": "",
+"ts": 1797269078,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901765118387": {
+"bc": "8901765118387",
+"name": "FLAIR MR. GRIP BALL PEN BLUE (5 PC)",
+"brand": "",
+"size": "",
+"ts": 1797269087,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904314000508": {
+"bc": "8904314000508",
+"name": "ELKOS BETTER BALL PEN BLUE (5 PC)",
+"brand": "",
+"size": "",
+"ts": 1797269092,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904146800536": {
+"bc": "8904146800536",
+"name": "GOLDEX KLASSY BALL PEN RED (5 PC)",
+"brand": "",
+"size": "",
+"ts": 1797269101,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904411803866": {
+"bc": "8904411803866",
+"name": "DOMS INXTRA 0.7 BALL PEN BLACK (5 PC)",
+"brand": "",
+"size": "",
+"ts": 1797269110,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904314002175": {
+"bc": "8904314002175",
+"name": "ELKOS CLEAR BALL PEN BLACK (5 PC)",
+"brand": "",
+"size": "",
+"ts": 1797269116,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b690225104203": {
+"bc": "690225104203",
+"name": "INDIA GATE MINI MOGRA II BASMATI RICE 10 KG",
+"brand": "",
+"size": "",
+"ts": 1797269125,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8904411801657": {
+"bc": "8904411801657",
+"name": "DOMS WATER COLOUR WONDER KIT",
+"brand": "DOMS",
+"size": "",
+"ts": 1797269134,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901207032103": {
+"bc": "8901207032103",
+"name": "REAL FRUIT POWER GUAVA 180ML",
+"brand": "",
+"size": "",
+"ts": 1797269138,
+"off_name": "Real Guava juice 180ml tpk",
+"off_brand": "",
+"off_qty": "5",
+"url": "https://images.openfoodfacts.org/images/products/890/120/703/2103/front_en.27.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901207032103",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+2088,
+4090
+],
+"ok": true,
+"kb": 18.2
+},
+"b8901888010407": {
+"bc": "8901888010407",
+"name": "REAL FRUIT POWER MIXED FRUIT 1L",
+"brand": "",
+"size": "",
+"ts": 1797269159,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901207056659": {
+"bc": "8901207056659",
+"name": "DABUR RED PASTE 45G",
+"brand": "",
+"size": "",
+"ts": 1797269161,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901207027253": {
+"bc": "8901207027253",
+"name": "DABUR RED PASTE 100G",
+"brand": "",
+"size": "",
+"ts": 1797269163,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8906162710370": {
+"bc": "8906162710370",
+"name": "ROAVEN ROASTED CHANA (ANNAGIRI)",
+"brand": "",
+"size": "",
+"ts": 1797269169,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901023015397": {
+"bc": "8901023015397",
+"name": "GODREJ AER POWER POCKET SUPER SAVER (4 PC)",
+"brand": "",
+"size": "",
+"ts": 1797269177,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b7622202818363": {
+"bc": "7622202818363",
+"name": "CADBURY DAIRY MILK 20",
+"brand": "",
+"size": "",
+"ts": 1797269182,
+"off_name": "",
+"off_brand": "",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/762/220/281/8363/front_en.9.400.jpg",
+"src": "https://world.openfoodfacts.org/product/7622202818363",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1884,
+4080
+],
+"ok": true,
+"kb": 17.5
+},
+"b7622202818400": {
+"bc": "7622202818400",
+"name": "CADBURY 5 STAR 20.2G",
+"brand": "",
+"size": "",
+"ts": 1797269191,
+"off_name": "5 Star",
+"off_brand": "Cadbury",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/762/220/281/8400/front_en.11.400.jpg",
+"src": "https://world.openfoodfacts.org/product/7622202818400",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3024,
+4032
+],
+"ok": true,
+"kb": 19.9
+},
+"b7622202818462": {
+"bc": "7622202818462",
+"name": "CADBURY 5 STAR 20",
+"brand": "",
+"size": "",
+"ts": 1797269209,
+"off_name": "5 Star Softer Bar",
+"off_brand": "Cadbury",
+"off_qty": "35.2 g",
+"url": "https://images.openfoodfacts.org/images/products/762/220/281/8462/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/7622202818462",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+4096,
+1695
+],
+"ok": true,
+"kb": 14.6
+},
+"b7622202330353": {
+"bc": "7622202330353",
+"name": "CADBURY 5 STAR 3D 40G",
+"brand": "",
+"size": "",
+"ts": 1797269214,
+"off_name": "5star3D",
+"off_brand": "Cadbury",
+"off_qty": "40 g",
+"url": "https://images.openfoodfacts.org/images/products/762/220/233/0353/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/7622202330353",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3248,
+1608
+],
+"ok": true,
+"kb": 16.4
+},
+"b7622202846816": {
+"bc": "7622202846816",
+"name": "CADBURY FUSE 43G",
+"brand": "",
+"size": "",
+"ts": 1797269219,
+"off_name": "Cadbury Fuse",
+"off_brand": "Cadbury",
+"off_qty": "43g",
+"url": "https://images.openfoodfacts.org/images/products/762/220/284/6816/front_en.14.400.jpg",
+"src": "https://world.openfoodfacts.org/product/7622202846816",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1490,
+488
+],
+"ok": true,
+"kb": 13.9
+},
+"b7622202343490": {
+"bc": "7622202343490",
+"name": "CADBURY DAIRY MILK SILK OREO 60",
+"brand": "",
+"size": "",
+"ts": 1797269227,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b7622202324758": {
+"bc": "7622202324758",
+"name": "CADBURY DAIRY MILK CRISPELLO 35G",
+"brand": "",
+"size": "",
+"ts": 1797269228,
+"off_name": "Crispello",
+"off_brand": "Cadbury",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/762/220/232/4758/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/7622202324758",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3000,
+4000
+],
+"ok": true,
+"kb": 19.0
+},
+"b8901393018752": {
+"bc": "8901393018752",
+"name": "ALPENLIEBE CARAMEL STICK",
+"brand": "",
+"size": "",
+"ts": 1797269233,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901393024630": {
+"bc": "8901393024630",
+"name": "MENTOS RAINBOW STICK",
+"brand": "",
+"size": "",
+"ts": 1797269234,
+"off_name": "mentos",
+"off_brand": "",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/139/302/4630/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901393024630",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+810,
+1080
+],
+"ok": true,
+"kb": 19.2
+},
+"b8901058022179": {
+"bc": "8901058022179",
+"name": "NESTLE MUNCH KING SIZE",
+"brand": "",
+"size": "",
+"ts": 1797269240,
+"off_name": "Munch",
+"off_brand": "Nestlé",
+"off_qty": "17.4g",
+"url": "https://images.openfoodfacts.org/images/products/890/105/802/2179/front_en.27.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901058022179",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3012,
+457
+],
+"ok": true,
+"kb": 8.3
+},
+"b8901393029130": {
+"bc": "8901393029130",
+"name": "CHUPA CHUPS BUBBLE GUM COLA LEMON",
+"brand": "",
+"size": "",
+"ts": 1797269247,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901393018769": {
+"bc": "8901393018769",
+"name": "ALPENLIEBE CREAM STRAWBERRY STICK",
+"brand": "",
+"size": "",
+"ts": 1797269250,
+"ok": false,
+"why": "OFF में नहीं"
+},
+"b8901058032512": {
+"bc": "8901058032512",
+"name": "NESTLE MUNCH RS 5",
+"brand": "",
+"size": "",
+"ts": 1797269251,
+"off_name": "",
+"off_brand": "",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/105/803/2512/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901058032512",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3000,
+2250
+],
+"ok": true,
+"kb": 19.4
+},
+"b8901393017908": {
+"bc": "8901393017908",
+"name": "MENTOS MINT STICK",
+"brand": "",
+"size": "",
+"ts": 1797269260,
+"off_name": "mentos",
+"off_brand": "fssai",
+"off_qty": "28.6g",
+"url": "https://images.openfoodfacts.org/images/products/890/139/301/7908/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901393017908",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+6000,
+8000
+],
+"ok": true,
+"kb": 17.7
+},
+"b8901058905113": {
+"bc": "8901058905113",
+"name": "NESTLE KITKAT SHARE & SNAP 57G",
+"brand": "",
+"size": "",
+"ts": 1797269266,
+"off_name": "Kit kat",
+"off_brand": "Nestlé",
+"off_qty": "57 g (2 UNITS x 28.5 g)",
+"url": "https://images.openfoodfacts.org/images/products/890/105/890/5113/front_fr.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901058905113",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1080,
+786
+],
+"ok": true,
+"kb": 19.4
+},
+"b8901058033045": {
+"bc": "8901058033045",
+"name": "NESTLE KITKAT 2 FINGER RS 20",
+"brand": "",
+"size": "",
+"ts": 1797269270,
+"off_name": "KitKat",
+"off_brand": "Nestlé",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/890/105/803/3045/front_en.5.400.jpg",
+"src": "https://world.openfoodfacts.org/product/8901058033045",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+850,
+1726
+],
+"ok": true,
+"kb": 18.4
+},
+"b7622202346385": {
+"bc": "7622202346385",
+"name": "CADBURY DAIRY MILK RS 100",
+"brand": "",
+"size": "",
+"ts": 1797269278,
+"off_name": "Cadbury Dairy Milk",
+"off_brand": "Cadbury",
+"off_qty": "100g",
+"url": "https://images.openfoodfacts.org/images/products/762/220/234/6385/front_en.10.400.jpg",
+"src": "https://world.openfoodfacts.org/product/7622202346385",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+6144,
+8160
+],
+"ok": true,
+"kb": 17.8
+},
+"b7622202842269": {
+"bc": "7622202842269",
+"name": "CADBURY DAIRY MILK SILK HAZELNUT",
+"brand": "",
+"size": "",
+"ts": 1797269288,
+"off_name": "Silk Hazelnut",
+"off_brand": "Cadbury, Dairy Milk",
+"off_qty": "54g",
+"url": "https://images.openfoodfacts.org/images/products/762/220/284/2269/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/7622202842269",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+1213,
+2974
+],
+"ok": true,
+"kb": 13.1
+},
+"b7622202326080": {
+"bc": "7622202326080",
+"name": "CADBURY DAIRY MILK SILK OREO RS 215",
+"brand": "",
+"size": "",
+"ts": 1797269295,
+"off_name": "Cadbury D.M silk oreo",
+"off_brand": "",
+"off_qty": "",
+"url": "https://images.openfoodfacts.org/images/products/762/220/232/6080/front_en.3.400.jpg",
+"src": "https://world.openfoodfacts.org/product/7622202326080",
+"license": "CC BY-SA 3.0 — Open Food Facts contributors",
+"dim": [
+3000,
+4000
+],
+"ok": true,
+"kb": 14.7
 }
 }
