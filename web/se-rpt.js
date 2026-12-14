@@ -38,7 +38,7 @@ SRP.mount=async function(){const L=[...document.querySelectorAll("#p-report [dat
   const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches);
   L.forEach(el=>{const c=SRP._ch[el.dataset.srpch];if(!c||!el.isConnected)return;try{const old=echarts.getInstanceByDom(el);if(old)old.dispose();
     const ch=echarts.init(el,null,{renderer:"canvas"});const opt=c.opt(dark);opt.textStyle=Object.assign({fontFamily:"Mukta, sans-serif",color:dark?"#e5e7eb":"#334155"},opt.textStyle||{});
-    opt.animationDuration=opt.animationDuration||400;ch.setOption(opt);if(c.click)ch.on("click",p=>{try{c.click(p)}catch(x){}});el._srp=1}catch(x){el.innerHTML='<p class="note" style="margin:6px">चार्ट नहीं बना</p>'}})};
+    opt.animationDuration=opt.animationDuration||400;ch.setOption(window.SCK&&SCK.base?SCK.base(opt):opt);/* 14-12 चार्ट-किट: एक जैसे रंग/अक्षर */if(c.click)ch.on("click",p=>{try{c.click(p)}catch(x){}});el._srp=1}catch(x){el.innerHTML='<p class="note" style="margin:6px">चार्ट नहीं बना</p>'}})};
 const AX=dark=>({axisLine:{lineStyle:{color:dark?"#475569":"#cbd5e1"}},axisLabel:{color:dark?"#cbd5e1":"#475569",fontSize:11},splitLine:{lineStyle:{color:dark?"#1f2937":"#eef2f7"}}});
 SRP.bars=function(labels,series,o){o=o||{};return {h:o.h||210,click:o.click,opt:dark=>({grid:{left:44,right:10,top:o.legend?28:14,bottom:28},tooltip:{trigger:"axis",valueFormatter:v=>o.fmt==="n"?v:SRP.k(v)},
   ...(o.legend?{legend:{top:0,textStyle:{color:dark?"#e5e7eb":"#334155",fontSize:11}}}:{}),

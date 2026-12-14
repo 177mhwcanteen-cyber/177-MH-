@@ -46,8 +46,11 @@ SA.dashHTML=function(){if(!S.isOwner&&!S.demo)return "";load7();
   const bars=days.map((x,i)=>{const h=x.v==null?0:Math.max(2,Math.round(x.v/vmax*54));const lbl=["र","सो","मं","बु","गु","शु","श"][new Date(x.d+"T12:00:00").getDay()];
     return `<g><rect x="${i*44+8}" y="${68-h}" width="28" height="${h}" rx="5" class="${i===6?"td":""}"></rect><text x="${i*44+22}" y="82">${lbl}</text>${x.v?`<text class="v" x="${i*44+22}" y="${64-h}">${x.v>=1000?(x.v/1000).toFixed(1)+"k":Math.round(x.v)}</text>`:""}</g>`}).join("");
   const seg=(v,c)=>T.tot>0&&v>0?`<i class="${c}" style="flex:${v}"></i>`:"";
+  /* 💡 14-12 चार्ट-किट: एक लाइन "इसका मतलब" (याद वाले 7 दिन से) */
+  const wk=days.filter(x=>x.v>0),wsum=wk.reduce((a,x)=>a+x.v,0),wbest=wk.slice().sort((a,b)=>b.v-a.v)[0];
+  const mean=window.SCK&&wk.length?SCK.mean(`7 दिन में ${rs(r2(wsum))} बिका${wbest?`, सबसे ज़्यादा <b>${fdate(wbest.d)}</b> को (${rs(r2(wbest.v))})`:""}${T.tot>0?` · आज ${T.upi>T.cash?"UPI":"नकद"} ज़्यादा`:""}। केसरिया खंभा = ${isT?"आज":"चुना दिन"}।`):"";
   return `<div class="card2 dash"><div class="dh"><b>📊 ${isT?"आज":fdate(d)} एक नज़र में</b>${ch!=null?`<span class="${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${Math.abs(ch)}% कल से</span>`:""}</div>
-    <div class="dk"><div><span>बिक्री</span><b>${rs(T.tot)}</b></div><div><span>बिल</span><b>${T.n}</b></div><div><span>औसत बिल</span><b>${rs(avg)}</b></div><div><span>मुनाफ़ा${pMiss?" *":""}</span><b class="${profit>=0?"pos":"neg"}">${rs(profit)}</b></div></div>
+    ${mean}<div class="dk"><div><span>बिक्री</span><b>${rs(T.tot)}</b></div><div><span>बिल</span><b>${T.n}</b></div><div><span>औसत बिल</span><b>${rs(avg)}</b></div><div><span>मुनाफ़ा${pMiss?" *":""}</span><b class="${profit>=0?"pos":"neg"}">${rs(profit)}</b></div></div>
     ${T.tot>0?`<div class="dbar">${seg(T.cash,"c")}${seg(T.upi,"u")}${seg(T.ud,"d")}</div><div class="dleg"><span><i class="c"></i>नकद ${rs(T.cash)}</span><span><i class="u"></i>UPI ${rs(T.upi)}</span><span><i class="d"></i>उधार ${rs(T.ud)}</span></div>`:""}
     <svg class="d7" viewBox="0 0 308 86" role="img" aria-label="पिछले 7 दिन की बिक्री">${bars}</svg>
     ${top.length?`<div class="dtop">${top.map(t=>`<div><span>${esc(t.n)}</span><i style="width:${Math.max(6,Math.round(t.amt/mx*100))}%"></i><b>${rs(r2(t.amt))}</b></div>`).join("")}</div>`:""}
@@ -155,11 +158,11 @@ const css=document.createElement("style");css.textContent=`
 .dk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.dk div{background:var(--bg);border-radius:12px;padding:7px 6px;display:grid;gap:1px;min-width:0}
 .dk span{font-size:11px;color:var(--muted)}.dk b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dk .pos{color:var(--leaf)}.dk .neg{color:var(--chili)}
 @media(max-width:360px){.dk{grid-template-columns:repeat(2,1fr)}}
-.dbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line)}.dbar i,.dleg i{display:block}.dbar .c,.dleg .c{background:#22a06b}.dbar .u,.dleg .u{background:#3b82f6}.dbar .d,.dleg .d{background:#ef4444}
-.dleg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dleg span{display:flex;align-items:center;gap:4px}.dleg i{width:9px;height:9px;border-radius:3px}
-.d7{width:100%;height:auto}.d7 rect{fill:var(--line)}.d7 rect.td{fill:var(--haldi)}.d7 text{font-size:10px;fill:var(--muted);text-anchor:middle}.d7 text.v{font-size:9px;font-weight:700;fill:var(--ink)}
+.dbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line)}.dbar i,.dleg i{display:block}.dbar .c,.dleg .c{background:var(--ck-2,#22a06b)}.dbar .u,.dleg .u{background:var(--ck-1,#3b82f6)}.dbar .d,.dleg .d{background:var(--ck-3,#ef4444)}.dbar i+i{box-shadow:-2px 0 0 var(--surface)}
+.dleg{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.dleg span{display:flex;align-items:center;gap:4px}.dleg i{width:9px;height:9px;border-radius:3px}
+.d7{width:100%;height:auto}.d7 rect{fill:var(--ck-other,var(--line))}.d7 rect.td{fill:var(--ck-money,var(--haldi))}.d7 text{font-size:12.5px;fill:var(--muted);text-anchor:middle}.d7 text.v{font-size:11.5px;font-weight:700;fill:var(--ink)}
 .dtop{display:grid;gap:4px}.dtop div{display:grid;grid-template-columns:minmax(0,1fr) 34% auto;gap:6px;align-items:center;font-size:13px}.dtop span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dtop i{height:8px;border-radius:99px;background:var(--haldi);display:block}.dtop b{font-size:12px}
+.dtop i{height:8px;border-radius:0 4px 4px 0;background:var(--ck-money,var(--haldi));display:block}.dtop b{font-size:12px}
 .dchips{display:flex;gap:6px;flex-wrap:wrap}.dchips button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:5px 10px;font-weight:700;font-size:13px}.dchips .warn{border-color:var(--chili)}
 .ptsp{border:0;border-radius:99px;padding:2px 9px;font-weight:900;font-size:12px;background:var(--haldi);color:var(--haldi-ink);margin-left:4px;flex:none}
 .pts-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pts-k div{background:var(--bg);border-radius:10px;padding:6px;display:grid}.pts-k span{font-size:11px;color:var(--muted)}.pts-k b{font-size:17px}
