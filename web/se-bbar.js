@@ -40,10 +40,11 @@ SBB.jpPop=function(){const sh=document.getElementById("sheet");if(!sh)return;con
     <div class="sbb-jh"><b>🔍 क्या जाँचना है?</b><button type="button" class="x" data-close aria-label="बंद करें">✕</button></div>
     <div class="sbb-jg"><button type="button" class="sbb-jo" data-sbbjo="pc"><span aria-hidden="true">💲</span><b>भाव जाँच</b><small>MRP से ऊपर · छूट · MRP नहीं</small>${pc?`<em aria-label="${pc} गड़बड़">${pc>999?"999+":pc}</em>`:""}</button>
       <button type="button" class="sbb-jo rk" data-sbbjo="rk"><span aria-hidden="true">📍</span><b>रैक जाँच</b><small>खाना स्कैन करें · गिनती</small></button>
-      <button type="button" class="sbb-jo dm" data-sbbjo="dm"><span aria-hidden="true">🏭</span><b>कंपनी / माँग</b><small>कंपनी-वार स्टॉक · क्या मँगाना · पर्ची</small></button></div></div>`;
+      <button type="button" class="sbb-jo dm" data-sbbjo="dm"><span aria-hidden="true">🏭</span><b>कंपनी / माँग</b><small>कंपनी-वार स्टॉक · क्या मँगाना · पर्ची</small></button>${typeof S!=="undefined"&&S.isOwner&&window.SAJ?`
+      <button type="button" class="sbb-jo aj" data-sbbjo="aj"><span aria-hidden="true">📊</span><b>आज की रिपोर्ट</b><small>बिक्री · श्रेणी · गल्ला · गड़बड़ · 2 इंच पर्ची</small></button>`:""}</div></div>`;
   sh.oninput=null;sh.onchange=null;sh.onkeydown=null;
   sh.onclick=e=>{const o=e.target.closest("[data-sbbjo]");const cl=()=>{if(typeof closeSheet==="function")closeSheet();else{sh.innerHTML="";sh.onclick=null}};
-    if(o){const k=o.dataset.sbbjo;cl();if(k==="pc"){if(window.SPC&&SPC.open)SPC.open();else toast("ऐप अपडेट करें")}else if(k==="dm"){/* 🏭 14-12: कंपनी-वार माँग (se-dem.js) */try{if(window.SDM&&SDM.open)SDM.open();else toast("ऐप अपडेट करें")}catch(x){}}else{if(window.SRX&&SRX.open)SRX.open(null,{tab:"jch"});else toast("ऐप अपडेट करें")}return}
+    if(o){const k=o.dataset.sbbjo;cl();if(k==="pc"){if(window.SPC&&SPC.open)SPC.open();else toast("ऐप अपडेट करें")}else if(k==="aj"){/* 📊 14-12: मालिक की आज की रिपोर्ट (se-aaj.js) — साथी पर SAJ.open खुद मना करता है */try{if(window.SAJ&&SAJ.open)SAJ.open();else toast("ऐप अपडेट करें")}catch(x){}}else if(k==="dm"){/* 🏭 14-12: कंपनी-वार माँग (se-dem.js) */try{if(window.SDM&&SDM.open)SDM.open();else toast("ऐप अपडेट करें")}catch(x){}}else{if(window.SRX&&SRX.open)SRX.open(null,{tab:"jch"});else toast("ऐप अपडेट करें")}return}
     if(e.target.closest("[data-close]"))cl()};
   setTimeout(()=>{const f=sh.querySelector("[data-sbbjo]");if(f)try{f.focus({preventScroll:true})}catch(x){}},30)};
 SBB.sxGo=function(){if(typeof S==="undefined")return;const hadQ=!!String(S.q||"").trim();
