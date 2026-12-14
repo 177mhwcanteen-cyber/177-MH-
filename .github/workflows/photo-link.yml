@@ -1,6 +1,6 @@
 # 🌐 लिंक से सामान की फोटो (14-12-2026, विक्रम जी) → शाखा foto-web (web/<id>.jpg + web/index.json)
 # web/p को कभी नहीं छूता — जाँच-शीट (scripts/photo_pick.py) पर विक्रम जी की "हाँ" के बाद ही Claude web/p में लगाता है।
-# चलाना: docs/photo-links.csv (number,product_id,url,source,barcode_matched) बदलो/push करो, या Actions → photo-link → Run
+# चलाना: docs/photo-links.csv (number,product_id,url,source,barcode_matched — या image_url/backup_image_url वाली सूची) बदलो/push करो, या Actions → photo-link → Run
 # ⛔ तम्बाकू कभी नहीं · ⛔ Blinkit/Amazon/BigBasket… की फोटो नहीं (scripts/link_photos.py)
 name: photo-link
 on:
@@ -10,6 +10,10 @@ on:
     inputs:
       force:
         description: "हर लिंक दोबारा उतारो (yes)"
+        required: false
+        default: ""
+      shops:
+        description: "दूसरी दुकानों (BigBasket, JioMart…) की फोटो भी (yes) — सिर्फ़ विक्रम जी के कहने पर"
         required: false
         default: ""
 permissions:
@@ -31,7 +35,8 @@ jobs:
         continue-on-error: true
         run: |
           F=$([ "${{ github.event.inputs.force }}" = "yes" ] && echo --force || true)
-          python3 scripts/link_photos.py . /tmp/fw $F
+          SH=$([ "${{ github.event.inputs.shops }}" = "yes" ] && echo --shops || true)
+          python3 scripts/link_photos.py . /tmp/fw $F $SH
       - name: सहेजो
         if: always()
         run: |
