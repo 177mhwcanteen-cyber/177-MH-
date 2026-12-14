@@ -19,7 +19,6 @@
    "unit": "pc",
    "mrp": 35,
    "sale": 35,
-   "cost": 0,
    "perPack": 0,
    "ph": "c508d979",
    "open": {
@@ -34,7 +33,6 @@
    "short": "DISPOSABLE COMPARTMENT P",
    "unit": "pc",
    "inq": 10,
-   "bill": "साथी 27-11 (+10 पैकेट)",
    "upd": {
     "name": {
      "from": "DISPOSABLE COMPARTMENT PLATE PACK",

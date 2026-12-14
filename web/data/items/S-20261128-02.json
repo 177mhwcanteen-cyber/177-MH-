@@ -21,7 +21,6 @@
    "barcode": "8901764012501",
    "mrp": 100,
    "sale": 100,
-   "cost": 0,
    "perPack": 0,
    "ph": "8f52126d",
    "open": {
@@ -44,7 +43,6 @@
    "barcode": "8901764082405",
    "mrp": 20,
    "sale": 20,
-   "cost": 0,
    "perPack": 0,
    "ph": "7b190676",
    "open": {
@@ -67,7 +65,6 @@
    "barcode": "8908017595057",
    "mrp": 56,
    "sale": 56,
-   "cost": 0,
    "perPack": 0,
    "ph": "af46a2d8",
    "open": {

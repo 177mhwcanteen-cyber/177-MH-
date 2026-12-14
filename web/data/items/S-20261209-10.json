@@ -10,26 +10,22 @@
   {
    "id": "b8901262151658",
    "name": "AMUL MANGO LASSI 1 LTR",
-   "short": "AMUL MANGO LASSI 1 LTR",
-   "cost": 100
+   "short": "AMUL MANGO LASSI 1 LTR"
   },
   {
    "id": "b8901262151344",
    "name": "AMUL BADAM SHAKERS CAN",
-   "short": "AMUL BADAM SHAKERS CAN",
-   "cost": 36
+   "short": "AMUL BADAM SHAKERS CAN"
   },
   {
    "id": "b8901262151931",
    "name": "AMUL KADAI DOODH BOTTLE",
-   "short": "AMUL KADAI DOODH BOTTLE",
-   "cost": 22.5
+   "short": "AMUL KADAI DOODH BOTTLE"
   },
   {
    "id": "b8901262150118",
    "name": "AMUL FRESH CREAM 1L",
-   "short": "AMUL FRESH CREAM 1L",
-   "cost": 234
+   "short": "AMUL FRESH CREAM 1L"
   }
  ]
 }

@@ -21,7 +21,6 @@
    "barcode": "8904063253842",
    "mrp": 65,
    "sale": 65,
-   "cost": 0,
    "perPack": 0,
    "ph": "d7687b0f",
    "open": {
@@ -43,7 +42,6 @@
    "barcode": "8901414000896",
    "mrp": 80,
    "sale": 80,
-   "cost": 0,
    "perPack": 0,
    "ph": "56709a32",
    "open": {
@@ -65,7 +63,6 @@
    "barcode": "8901414015517",
    "mrp": 120,
    "sale": 120,
-   "cost": 0,
    "perPack": 0,
    "ph": "7e3b2642",
    "open": {
@@ -87,7 +84,6 @@
    "barcode": "8901242150107",
    "mrp": 50,
    "sale": 50,
-   "cost": 0,
    "perPack": 0,
    "ph": "acc3974e",
    "open": {
@@ -109,7 +105,6 @@
    "barcode": "4987176373267",
    "mrp": 65,
    "sale": 65,
-   "cost": 0,
    "perPack": 0,
    "ph": "94dc20c7",
    "open": {
@@ -131,7 +126,6 @@
    "barcode": "8909081000249",
    "mrp": 30,
    "sale": 30,
-   "cost": 0,
    "perPack": 0,
    "ph": "7449a90b",
    "open": {
@@ -153,7 +147,6 @@
    "barcode": "8901023026706",
    "mrp": 115,
    "sale": 115,
-   "cost": 0,
    "perPack": 0,
    "ph": "dcfb8ec5",
    "open": {
@@ -176,7 +169,6 @@
    "barcode": "8901571011032",
    "mrp": 185,
    "sale": 185,
-   "cost": 0,
    "perPack": 0,
    "ph": "1429c6fd",
    "open": {
@@ -198,7 +190,6 @@
    "barcode": "8906001053323",
    "mrp": 53,
    "sale": 53,
-   "cost": 0,
    "perPack": 0,
    "ph": "ae3c373a",
    "open": {
@@ -220,7 +211,6 @@
    "barcode": "8901207025365",
    "mrp": 150,
    "sale": 150,
-   "cost": 0,
    "perPack": 0,
    "ph": "ba629230",
    "open": {
@@ -242,7 +232,6 @@
    "barcode": "8901571013333",
    "mrp": 60,
    "sale": 60,
-   "cost": 0,
    "perPack": 0,
    "ph": "47137dda",
    "open": {
@@ -265,7 +254,6 @@
    "barcode": "8901396354604",
    "mrp": 290,
    "sale": 290,
-   "cost": 0,
    "perPack": 0,
    "ph": "6cf2474d",
    "open": {
@@ -287,7 +275,6 @@
    "barcode": "8901023021701",
    "mrp": 100,
    "sale": 100,
-   "cost": 0,
    "perPack": 0,
    "ph": "00f4141d",
    "open": {
@@ -310,7 +297,6 @@
    "barcode": "8901396117209",
    "mrp": 249,
    "sale": 249,
-   "cost": 0,
    "perPack": 0,
    "ph": "46f0e05f",
    "open": {
@@ -332,7 +318,6 @@
    "barcode": "8901396476146",
    "mrp": 120,
    "sale": 120,
-   "cost": 0,
    "perPack": 0,
    "ph": "193f40a7",
    "open": {
@@ -355,7 +340,6 @@
    "barcode": "8901396113003",
    "mrp": 129,
    "sale": 129,
-   "cost": 0,
    "perPack": 0,
    "ph": "9657b3e6",
    "open": {
@@ -377,7 +361,6 @@
    "barcode": "8904000925832",
    "mrp": 45,
    "sale": 45,
-   "cost": 0,
    "perPack": 0,
    "ph": "03bf2986",
    "open": {
@@ -400,7 +383,6 @@
    "barcode": "8901396350200",
    "mrp": 91,
    "sale": 90,
-   "cost": 0,
    "perPack": 0,
    "ph": "8bbdce88",
    "open": {
@@ -422,7 +404,6 @@
    "barcode": "8901396381808",
    "mrp": 140,
    "sale": 140,
-   "cost": 0,
    "perPack": 0,
    "ph": "bd0bb07e",
    "open": {
@@ -444,7 +425,6 @@
    "barcode": "89002940",
    "mrp": 60,
    "sale": 60,
-   "cost": 0,
    "perPack": 0,
    "ph": "52389083",
    "open": {
@@ -467,7 +447,6 @@
    "barcode": "8909106057647",
    "mrp": 118,
    "sale": 118,
-   "cost": 0,
    "perPack": 0,
    "ph": "2036b1ce",
    "open": {
@@ -490,7 +469,6 @@
    "barcode": "4987176093714",
    "mrp": 99,
    "sale": 95,
-   "cost": 0,
    "perPack": 0,
    "ph": "5d69a6fa",
    "open": {
@@ -513,7 +491,6 @@
    "barcode": "4987176177490",
    "mrp": 290,
    "sale": 290,
-   "cost": 0,
    "perPack": 0,
    "ph": "0cc8c75e",
    "open": {
@@ -535,7 +512,6 @@
    "barcode": "8902102194934",
    "mrp": 90,
    "sale": 90,
-   "cost": 0,
    "perPack": 0,
    "ph": "d9c999c2",
    "open": {
@@ -558,7 +534,6 @@
    "barcode": "8909106065932",
    "mrp": 49,
    "sale": 49,
-   "cost": 0,
    "perPack": 0,
    "ph": "6e456c34",
    "open": {
@@ -580,7 +555,6 @@
    "barcode": "8909106059993",
    "mrp": 93,
    "sale": 93,
-   "cost": 0,
    "perPack": 0,
    "ph": "8f453e0b",
    "open": {
@@ -602,7 +576,6 @@
    "barcode": "8909106059191",
    "mrp": 67,
    "sale": 67,
-   "cost": 0,
    "perPack": 0,
    "ph": "efcb8e8b",
    "open": {
@@ -624,7 +597,6 @@
    "barcode": "8909106036734",
    "mrp": 40,
    "sale": 40,
-   "cost": 0,
    "perPack": 0,
    "ph": "9f75ecbc",
    "open": {
@@ -647,7 +619,6 @@
    "barcode": "0820294212916",
    "mrp": 40,
    "sale": 40,
-   "cost": 0,
    "perPack": 0,
    "ph": "1f790d21",
    "open": {
@@ -659,8 +630,7 @@
   {
    "id": "g-mishri-dana-sugar-crystal-200-g-loose-pa",
    "name": "MISHRI DANA (SUGAR CRYSTAL) 200 G LOOSE PACK",
-   "inq": 24,
-   "bill": "manjeet-29-11"
+   "inq": 24
   },
   {
    "id": "b8909106095731",

@@ -41,7 +41,6 @@
    "unit": "pc",
    "mrp": 0,
    "sale": 3,
-   "cost": 0,
    "perPack": 25,
    "ph": "65f2a7c1"
   },
@@ -56,7 +55,6 @@
    "unit": "pc",
    "mrp": 0,
    "sale": 70,
-   "cost": 0,
    "perPack": 25,
    "packOf": "g-paper-glass-brown-pc",
    "track": false,

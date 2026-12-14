@@ -19,7 +19,6 @@
    "unit": "pc",
    "mrp": 10,
    "sale": 10,
-   "cost": 0,
    "perPack": 0,
    "rack": "11-35",
    "ph": "ae71c8a1",
@@ -42,7 +41,6 @@
    "barcode": "8939133002648",
    "mrp": 40,
    "sale": 40,
-   "cost": 0,
    "perPack": 0,
    "rack": "11-35",
    "ph": "9fcb6cc5"

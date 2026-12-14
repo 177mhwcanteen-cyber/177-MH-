@@ -18,7 +18,6 @@
    "unit": "pc",
    "mrp": 80,
    "sale": 80,
-   "cost": 0,
    "perPack": 0,
    "ph": "329fb37b",
    "open": {
@@ -38,7 +37,6 @@
    "unit": "pc",
    "mrp": 20,
    "sale": 20,
-   "cost": 0,
    "perPack": 0,
    "ph": "88e72ceb",
    "open": {

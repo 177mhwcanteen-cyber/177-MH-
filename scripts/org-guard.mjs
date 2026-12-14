@@ -33,6 +33,16 @@ export function orgGuard(R) {
   // 🔒 14-12-2026: ताले वाली बही (scripts/kharid_lock.py) — संस्था वही, और खुले bhav/sup.json में भाव/सप्लायर नहीं (ठूँठ या पुराना)
   for (const f of ["kh.vbe.json", "sup.json"]) { const P = path.join(W, "data", "kharid", f); if (fs.existsSync(P)) { const j = JSON.parse(fs.readFileSync(P, "utf8")); const o = f === "kh.vbe.json" ? j.org : j._org; if (o !== org) bad.push(`data/kharid/${f} की संस्था ${o || "(नहीं)"} ≠ ${org}`); } }
   if (fs.existsSync(path.join(W, "data", "kharid", "kh.vbe.json"))) for (const f of ["bhav.json", "sup.json"]) { const P = path.join(W, "data", "kharid", f); if (fs.existsSync(P)) { const j = JSON.parse(fs.readFileSync(P, "utf8")); if (Object.keys(j.items || {}).length || Object.keys(j.bc || {}).length || Object.keys(j.nm || {}).length) bad.push(`ताला लगा है, फिर भी data/kharid/${f} में खुला भाव/सप्लायर`); } }
+  /* 🔒 14-12: ताला लगा हो तो खेप/migrate/भैरव-पहचान में भी खुला ख़रीद भाव/सप्लायर नहीं — नई खेप जोड़ी तो scripts/kharid_lock.py <हिसाब-रिपो> चलाओ */
+  if (fs.existsSync(path.join(W, "data", "kharid", "kh.vbe.json"))) {
+    const ID = path.join(W, "data", "items");
+    if (fs.existsSync(ID)) for (const f of fs.readdirSync(ID)) { if (!f.endsWith(".json") || f === "index.json") continue; let j; try { j = JSON.parse(fs.readFileSync(path.join(ID, f), "utf8")); } catch (e) { continue; }
+      const L = (j.items || []).filter(x => x && ("cost" in x || x.bill || (x.upd && typeof x.upd === "object" && "cost" in x.upd))); if (L.length) bad.push(`खेप ${f}: ${L.length} सामान में खुला ख़रीद भाव/बिल — scripts/kharid_lock.py <हिसाब-रिपो> चलाओ`); }
+    const MP = path.join(W, "migrate.json"); if (fs.existsSync(MP)) { const m = JSON.parse(fs.readFileSync(MP, "utf8"));
+      const c = Object.keys(m.purchases || {}).length + Object.keys(m.suppliers || {}).length + Object.values(m.items || {}).filter(d => d && ("cost" in d || "supplier" in d)).length + Object.values(m._upd || {}).reduce((a, D) => a + Object.values(D || {}).filter(f => f && "cost" in f).length, 0);
+      if (c) bad.push(`migrate.json में ${c} खुली ख़रीद-चीज़ें — scripts/kharid_lock.py चलाओ`); }
+    const PP = path.join(W, "data", "pehchan", "index.json"); if (fs.existsSync(PP)) { const P = JSON.parse(fs.readFileSync(PP, "utf8")); const c = (P.items || []).filter(x => x && "pc" in x).length; if (c) bad.push(`data/pehchan/index.json में ${c} खुले ख़रीद भाव (pc) — scripts/kharid_lock.py चलाओ`); }
+  }
   if (fs.existsSync(path.join(W, "data", "kharid", "kh.vbe.json")) && fs.existsSync(path.join(W, "pehchan.json")) && fs.readFileSync(path.join(W, "pehchan.json"), "utf8").includes('"lastPur"')) bad.push("pehchan.json में ख़रीद भाव (lastPur) — scripts/kharid_lock.py चलाओ");
   // 🗂️ 07-12-2026 (विक्रम जी की पक्की मंज़ूरी): 177 की "पहचान-सूची" सिर्फ़ भैरव में, सिर्फ़ इन खेतों के साथ —
   // स्टॉक/सप्लायर/रैक/उधार/बिल/तम्बाकू-कोड (secret, rack, qty…) आया तो build रुकेगा · खरीद भाव pc ठीक (09-12-2026, विक्रम जी: एक संस्था, एक भाव)

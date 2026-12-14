@@ -34,6 +34,16 @@ def cli():
     json.dump(bill, open(os.path.join(B, "bills", "a1.json"), "w"), ensure_ascii=False)
     json.dump({"version": 1, "items": [{"id": "p1", "bill": "PARLE G", "lastPur": 8.5, "barcodes": [{"code": "111"}]}, {"id": "p2", "bill": "X", "lastPur": "", "barcodes": []}]},
               open(os.path.join(APP, "web", "pehchan.json"), "w"), ensure_ascii=False)
+    # 🔒 14-12: खेप / migrate / भैरव-पहचान के खुले ख़रीद हिस्से
+    ID = os.path.join(APP, "web", "data", "items"); os.makedirs(ID)
+    pk = {"app": "mh177-pack", "org": "mh177", "v": 5, "id": "S-T1", "items": [{"id": "g-cad", "name": "CADBURY", "sale": 30, "cost": 24, "bill": "RAMESH A1", "upd": {"cost": {"from": [0], "to": 25}}}, {"id": "g-x", "name": "X", "sale": 5}]}
+    open(os.path.join(ID, "S-T1.json"), "w").write(json.dumps(pk, ensure_ascii=False, indent=1))
+    json.dump({"app": "mh177-packs", "org": "mh177", "v": 5, "packs": [{"id": "S-T1", "n": 2, "sha": "old", "date": "2026-12-14"}]}, open(os.path.join(ID, "index.json"), "w"), indent=1)
+    mg = {"_org": "mh177", "items": {"m1": {"name": "M1", "sale": 9, "cost": 7.5, "supplier": "KINJAL"}}, "purchases": {"pu1": {"supName": "KINJAL", "total": 100}},
+          "suppliers": {"s-k": {"name": "KINJAL"}}, "_upd": {"items": {"m1": {"cost": {"from": 7, "to": 7.5}, "sale": {"from": 8, "to": 9}}}}}
+    open(os.path.join(APP, "web", "migrate.json"), "w").write(json.dumps(mg, ensure_ascii=False, indent=1))
+    os.makedirs(os.path.join(APP, "web", "data", "pehchan"))
+    json.dump({"_org": "pehchan-mh177", "items": [{"id": "q1", "n": "Q", "pc": 11}]}, open(os.path.join(APP, "web/data/pehchan/index.json"), "w"), separators=(",", ":"))
     env = {**os.environ, "KH_APP": APP, "KH_PUB": KID + ":" + PUB}
     r = subprocess.run(["python3", os.path.join(R, "scripts/kharid_lock.py"), HS], env=env, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
@@ -44,6 +54,17 @@ def cli():
     assert "RAMESH" not in raw and "240" not in raw.replace(lk["ct"], "") and "g-cad" not in raw, "खुले में भाव/सप्लायर"
     assert "lastPur" not in open(os.path.join(APP, "web", "pehchan.json")).read(), "पहचान-सूची में ख़रीद भाव बचा"
     assert json.load(open(os.path.join(HS, "kharid-bahi", "app", "pehchan-kharid.json"))) == {"p1": 8.5}
+    pub = open(os.path.join(ID, "S-T1.json")).read() + open(os.path.join(APP, "web", "migrate.json")).read() + open(os.path.join(APP, "web/data/pehchan/index.json")).read()
+    assert "cost" not in pub and "RAMESH" not in pub and "KINJAL" not in pub and '"pc"' not in pub, ("खेप/migrate/पहचान में ख़रीद बचा", pub)
+    assert json.load(open(os.path.join(APP, "web/migrate.json")))["_upd"]["items"]["m1"] == {"sale": {"from": 8, "to": 9}}, "_upd का बिक्री भाव भी हट गया"
+    assert json.load(open(os.path.join(ID, "index.json")))["packs"][0]["sha"] != "old", "खेप का sha नहीं बदला"
+    AP = os.path.join(HS, "kharid-bahi", "app")
+    assert json.load(open(os.path.join(AP, "pack-kharid.json")))["S-T1"]["0"] == {"id": "g-cad", "cost": 24, "uc": {"from": [0], "to": 25}, "bill": "RAMESH A1"}
+    assert json.load(open(os.path.join(AP, "migrate-kharid.json")))["purchases"]["pu1"]["total"] == 100
+    assert json.load(open(os.path.join(AP, "pehchan-pc.json"))) == {"q1": 11}
+    r9 = subprocess.run(["python3", os.path.join(R, "scripts/kharid_lock.py"), HS], env=env, capture_output=True, text=True)
+    assert r9.returncode == 0 and json.load(open(os.path.join(AP, "pack-kharid.json")))["S-T1"]["0"]["cost"] == 24, "दूसरी बार चलाने पर निजी भाव मिट गया"
+    lk = json.load(open(os.path.join(kd, "kh.vbe.json")))
     st = json.load(open(os.path.join(kd, "bhav.json")))
     assert st.get("locked") == 1 and not st["items"], st
     assert os.path.exists(os.path.join(HS, "kharid-bahi", "रजिस्टर", "खरीद-रजिस्टर.xlsx")), "रजिस्टर निजी रिपो में नहीं बना"
@@ -55,12 +76,16 @@ def cli():
     r3 = subprocess.run(["python3", os.path.join(R, "scripts/bahi.py"), "build"], env={**os.environ, "BAHI_ROOT": APP}, capture_output=True, text=True)
     assert r3.returncode == 2 and "निजी" in r3.stdout, r3.stdout
     # org-guard: ताला हो और ठूँठ में खुला भाव → रुके
-    W = os.path.join(T, "w"); shutil.copytree(os.path.join(APP, "web"), os.path.join(W, "web"))
+    W = os.path.join(T, "w"); shutil.copytree(os.path.join(APP, "web"), os.path.join(W, "web")); shutil.rmtree(os.path.join(W, "web", "data", "pehchan"))  # पहचान-सूची सिर्फ़ भैरव में (यहाँ ऐप 177 की नकल)
     og = ["node", "--input-type=module", "-e", f"import {{orgGuard}} from 'file://{R}/scripts/org-guard.mjs';orgGuard(process.argv[1])", W]
     genv = {**os.environ, "GITHUB_REPOSITORY": ""}
     ok = subprocess.run(og, capture_output=True, text=True, env=genv)
     json.dump({"_org": "mh177", "items": {"x": {"c": 1}}}, open(os.path.join(W, "web/data/kharid/sup.json"), "w"))
     bad = subprocess.run(og, capture_output=True, text=True, env=genv)
+    json.dump({"_org": "mh177", "v": 2, "locked": 1, "items": {}}, open(os.path.join(W, "web/data/kharid/sup.json"), "w"))
+    open(os.path.join(W, "web/data/items/S-T1.json"), "w").write(json.dumps(pk, ensure_ascii=False, indent=1))
+    bad2 = subprocess.run(og, capture_output=True, text=True, env=genv)
+    assert bad2.returncode != 0 and "खेप" in (bad2.stdout + bad2.stderr), ("खेप में खुला भाव org-guard ने नहीं पकड़ा", bad2.stdout + bad2.stderr)
     print("org-guard:", ok.returncode, bad.returncode, (bad.stdout + bad.stderr).strip()[-120:])
     shutil.rmtree(T)
     print("✓ kharid_lock.py: ताला, ठूँठ, निजी रजिस्टर, संस्था-पहरा")
@@ -88,12 +113,18 @@ async def main():
         R1 = """async()=>{SPC.kh=null;SPC._khP=null;SPC._kaP=null;SDM.supReset();SBK._pk=null;const k=await SPC.khLoad();const s=await SDM.supLoad();
           const lp=await SPC.lp({id:'p1'});return {k:(k.items['g-cad']||{}).c||0,s:(s.items['g-cad']||{}).s||'',lp,err:SPC.khErr}}"""
         o = await pg.evaluate(R1)
+        o2 = await pg.evaluate("""async()=>{const J=await SPC.khAll();const m=await khMig({_org:'mh177',items:{m1:{name:'M1'}},_upd:{items:{m1:{sale:{from:8,to:9}}}}});
+          return {pk:J.pk['S-T1']['0'].cost,uc:J.pk['S-T1']['0'].uc.to,bill:J.pk['S-T1']['0'].bill,mc:m.items.m1.cost,mn:m.items.m1.name,pu:Object.keys(m.purchases||{}).length,ux:m._upd.items.m1.cost.to,us:m._upd.items.m1.sale.to,pp:SPC.ppcNow('q1')}}""")
+        print("मालिक (खेप/migrate/पहचान):", o2)
+        assert o2 == {"pk": 24, "uc": 25, "bill": "RAMESH A1", "mc": 7.5, "mn": "M1", "pu": 1, "ux": 7.5, "us": 9, "pp": 11}, ("मालिक को खेप/migrate का ख़रीद भाव वापस नहीं", o2)
         print("मालिक:", o)
         assert o["k"] == 240 and o["s"] == "RAMESH SALES" and o["lp"] == 8.5, ("मालिक को ताले वाली बही नहीं खुली", o)
         await pg.evaluate("S.isOwner=false;S.uid='u2'")
         s = await pg.evaluate(R1)
         print("साथी:", s)
         assert s["k"] == 0 and s["s"] == "" and s["lp"] == 0, ("साथी को भाव/सप्लायर मिला", s)
+        s2 = await pg.evaluate("async()=>{const m=await khMig({_org:'mh177',items:{m1:{name:'M1'}}});return {mc:m.items.m1.cost||0,pu:Object.keys(m.purchases||{}).length,pp:SPC.ppcNow('q1')}}")
+        assert s2 == {"mc": 0, "pu": 0, "pp": 0}, ("साथी को migrate/पहचान का ख़रीद भाव मिला", s2)
         # दूसरी संस्था का ताला / पुरानी चाबी: कुछ नहीं, बिना गलती
         await pg.evaluate("S.isOwner=true;S.uid='own'")
         LK["v"] = json.dumps({**lk, "org": "bhairav"})

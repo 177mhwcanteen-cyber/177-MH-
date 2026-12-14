@@ -15,8 +15,7 @@
    "size": "250g",
    "cat": "kirana",
    "sub": "dryfruit",
-   "unit": "pc",
-   "cost": 422.48
+   "unit": "pc"
   },
   {
    "id": "g-2020-raisins-regular-250-g",
@@ -25,7 +24,6 @@
    "cat": "kirana",
    "sub": "dryfruit",
    "unit": "pc",
-   "cost": 126.62,
    "open": {
     "qty": 40,
     "exp": "",
@@ -39,8 +37,7 @@
    "cat": "kirana",
    "sub": "dryfruit",
    "unit": "pc",
-   "inq": 48,
-   "bill": "lakecity-2813"
+   "inq": 48
   },
   {
    "id": "b8906079510872",
@@ -49,8 +46,7 @@
    "cat": "kirana",
    "sub": "dryfruit",
    "unit": "pc",
-   "inq": 24,
-   "bill": "lakecity-2813"
+   "inq": 24
   },
   {
    "id": "b8906079510834",
@@ -59,9 +55,7 @@
    "cat": "kirana",
    "sub": "dryfruit",
    "unit": "pc",
-   "cost": 66.19,
-   "inq": 30,
-   "bill": "lakecity-2813"
+   "inq": 30
   },
   {
    "id": "b8906079510520",
@@ -70,8 +64,7 @@
    "cat": "kirana",
    "sub": "dryfruit",
    "unit": "pc",
-   "inq": 24,
-   "bill": "lakecity-2813"
+   "inq": 24
   },
   {
    "id": "g-2020-anjeer-silver-250-g",
@@ -86,7 +79,6 @@
    "unit": "pc",
    "mrp": 0,
    "sale": 290,
-   "cost": 205.6,
    "rack": "",
    "open": {
     "qty": 24,
@@ -101,8 +93,7 @@
    "cat": "kirana",
    "sub": "dryfruit",
    "unit": "pc",
-   "inq": 12,
-   "bill": "lakecity-2813"
+   "inq": 12
   },
   {
    "id": "g-2020-golden-dates-500-g",
@@ -111,8 +102,7 @@
    "alias": "khajoor khajur dates golden zahidi zahindi 20-20 खजूर",
    "cat": "kirana",
    "sub": "dryfruit",
-   "unit": "pc",
-   "cost": 92.77
+   "unit": "pc"
   }
  ]
 }

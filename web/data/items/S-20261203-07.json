@@ -20,7 +20,6 @@
    "barcode": "8906020730779",
    "mrp": 10,
    "sale": 10,
-   "cost": 0,
    "perPack": 0,
    "ph": "f7447f3b",
    "open": {
@@ -42,7 +41,6 @@
    "barcode": "8906003511470",
    "mrp": 10,
    "sale": 10,
-   "cost": 0,
    "perPack": 0,
    "ph": "d33e1172",
    "open": {
@@ -65,7 +63,6 @@
    "barcode": "8906003511869",
    "mrp": 18,
    "sale": 15,
-   "cost": 0,
    "perPack": 0,
    "ph": "5c9a7f54",
    "open": {
@@ -87,7 +84,6 @@
    "barcode": "8906060951004",
    "mrp": 120,
    "sale": 120,
-   "cost": 0,
    "perPack": 0,
    "rack": "10-3",
    "ph": "d7766db7",
@@ -111,7 +107,6 @@
    "barcode": "8907885002131",
    "mrp": 97,
    "sale": 95,
-   "cost": 0,
    "perPack": 0,
    "rack": "11-38",
    "ph": "99bb9be6",
@@ -135,7 +130,6 @@
    "barcode": "8907885001332",
    "mrp": 120,
    "sale": 120,
-   "cost": 0,
    "perPack": 0,
    "rack": "11-37",
    "ph": "d069e0f5",
@@ -159,7 +153,6 @@
    "barcode": "8907885001912",
    "mrp": 90,
    "sale": 82,
-   "cost": 0,
    "perPack": 0,
    "rack": "11-37",
    "ph": "928d1444",
@@ -183,7 +176,6 @@
    "barcode": "8907885002025",
    "mrp": 125,
    "sale": 120,
-   "cost": 0,
    "perPack": 0,
    "rack": "11-37",
    "ph": "bdc7d511",
@@ -207,7 +199,6 @@
    "barcode": "8906135520012",
    "mrp": 200,
    "sale": 160,
-   "cost": 0,
    "perPack": 0,
    "rack": "15-4",
    "ph": "b55a1ad9",
@@ -228,7 +219,6 @@
    "unit": "pc",
    "mrp": 40,
    "sale": 40,
-   "cost": 0,
    "perPack": 0,
    "ph": "39cf8aeb",
    "open": {
@@ -249,7 +239,6 @@
    "unit": "pc",
    "mrp": 140,
    "sale": 140,
-   "cost": 0,
    "perPack": 0,
    "ph": "467c6bda",
    "open": {
@@ -271,7 +260,6 @@
    "unit": "pc",
    "mrp": 170,
    "sale": 140,
-   "cost": 0,
    "perPack": 0,
    "ph": "0467c9d1",
    "open": {
@@ -292,7 +280,6 @@
    "unit": "pc",
    "mrp": 160,
    "sale": 160,
-   "cost": 0,
    "perPack": 0,
    "ph": "3f4df5bd",
    "open": {

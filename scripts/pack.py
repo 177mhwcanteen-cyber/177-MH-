@@ -129,6 +129,8 @@ def add(path):
     idx["packs"] = [p for p in idx["packs"] if p["id"] != pid] + [{"id": pid, "n": len(out), "sha": sha, "date": doc["date"]}]
     json.dump(idx, open(IDX, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print(f"✅ खेप {pid}: {len(out)} सामान, फोटो {kb // 1024} KB")
+    if os.path.exists(os.path.join(os.path.dirname(D), "kharid", "kh.vbe.json")) and any("cost" in x or x.get("bill") or "cost" in (x.get("upd") or {}) for x in out):
+        print("🔒 इस खेप में ख़रीद भाव/बिल है — push से पहले: python3 scripts/kharid_lock.py <हिसाब-रिपो> (खुले से हटाकर ताले में; वरना org-guard build रोकेगा)")
     check()
 
 

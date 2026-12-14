@@ -9,7 +9,6 @@
    "sub": "tob",
    "chk": false,
    "code": "6001",
-   "cost": 7.67,
    "emoji": "📦",
    "exp": "",
    "hi": "गोल्ड फ्लेक सुपर स्टार मिंट — खुली 1",
@@ -23,7 +22,6 @@
    "sale": 0,
    "oldSale": 8.3,
    "size": "",
-   "supplier": "Kinjal Trading Co",
    "track": true,
    "unit": "pc",
    "secret": "S-01",
@@ -38,7 +36,6 @@
    "sub": "tob",
    "chk": false,
    "code": "6002",
-   "cost": 76.66,
    "emoji": "📦",
    "exp": "",
    "hi": "गोल्ड फ्लेक सुपर स्टार मिंट — पूरा पैकेट (10)",
@@ -52,7 +49,6 @@
    "sale": 0,
    "oldSale": 83,
    "size": "10 pcs",
-   "supplier": "Kinjal Trading Co",
    "track": false,
    "unit": "pc",
    "secret": "S-02",
@@ -68,7 +64,6 @@
    "sub": "tob",
    "chk": false,
    "code": "6003",
-   "cost": 10.74,
    "emoji": "📦",
    "exp": "",
    "hi": "गोल्ड फ्लेक प्रीमियम मिंट — खुली 1",
@@ -82,7 +77,6 @@
    "sale": 0,
    "oldSale": 11.8,
    "size": "",
-   "supplier": "Kinjal Trading Co",
    "track": true,
    "unit": "pc",
    "secret": "S-03",
@@ -97,7 +91,6 @@
    "sub": "tob",
    "chk": false,
    "code": "6004",
-   "cost": 107.44,
    "emoji": "📦",
    "exp": "",
    "hi": "गोल्ड फ्लेक प्रीमियम मिंट — पूरा पैकेट (10)",
@@ -111,7 +104,6 @@
    "sale": 0,
    "oldSale": 118,
    "size": "10 pcs",
-   "supplier": "Kinjal Trading Co",
    "track": false,
    "unit": "pc",
    "secret": "S-04",
@@ -127,7 +119,6 @@
    "sub": "tob",
    "chk": false,
    "code": "6005",
-   "cost": 20.74,
    "emoji": "📦",
    "exp": "",
    "hi": "क्लासिक डबल बर्स्ट — खुली 1",
@@ -141,7 +132,6 @@
    "sale": 0,
    "oldSale": 21.9,
    "size": "",
-   "supplier": "Kinjal Trading Co",
    "track": true,
    "unit": "pc",
    "secret": "S-05",
@@ -156,7 +146,6 @@
    "sub": "tob",
    "chk": false,
    "code": "6006",
-   "cost": 414.82,
    "emoji": "📦",
    "exp": "",
    "hi": "क्लासिक डबल बर्स्ट — पूरा पैकेट (20)",
@@ -170,7 +159,6 @@
    "sale": 0,
    "oldSale": 438,
    "size": "20 pcs",
-   "supplier": "Kinjal Trading Co",
    "track": false,
    "unit": "pc",
    "secret": "S-06",
@@ -186,7 +174,6 @@
    "sub": "tob",
    "chk": false,
    "code": "6007",
-   "cost": 18.55,
    "emoji": "📦",
    "exp": "",
    "hi": "क्लासिक कनेक्ट — खुली 1",
@@ -200,7 +187,6 @@
    "sale": 0,
    "oldSale": 19.8,
    "size": "",
-   "supplier": "Kinjal Trading Co",
    "track": true,
    "unit": "pc",
    "secret": "S-07",
@@ -215,7 +201,6 @@
    "sub": "tob",
    "chk": false,
    "code": "6008",
-   "cost": 370.94,
    "emoji": "📦",
    "exp": "",
    "hi": "क्लासिक कनेक्ट — पूरा पैकेट (20)",
@@ -229,7 +214,6 @@
    "sale": 0,
    "oldSale": 395,
    "size": "20 pcs",
-   "supplier": "Kinjal Trading Co",
    "track": false,
    "unit": "pc",
    "secret": "S-08",
@@ -245,7 +229,6 @@
    "sub": "tob",
    "chk": false,
    "code": "6009",
-   "cost": 20.74,
    "emoji": "📦",
    "exp": "",
    "hi": "क्लासिक रिफाइंड टेस्ट — खुली 1",
@@ -259,7 +242,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "",
-   "supplier": "Kinjal Trading Co",
    "track": true,
    "unit": "pc",
    "secret": "S-09",
@@ -274,7 +256,6 @@
    "sub": "tob",
    "chk": false,
    "code": "6010",
-   "cost": 414.82,
    "emoji": "📦",
    "exp": "",
    "hi": "क्लासिक रिफाइंड टेस्ट — पूरा पैकेट (20)",
@@ -288,7 +269,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "20 pcs",
-   "supplier": "Kinjal Trading Co",
    "track": false,
    "unit": "pc",
    "secret": "S-10",
@@ -304,7 +284,6 @@
    "sub": "tob",
    "chk": false,
    "code": "6011",
-   "cost": 5371.8,
    "emoji": "📦",
    "exp": "",
    "hi": "गोल्ड फ्लेक प्रीमियम — बड़ा पैकेट (50)",
@@ -318,7 +297,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "50×10",
-   "supplier": "Kinjal Trading Co",
    "track": false,
    "unit": "pc",
    "secret": "S-11",
@@ -334,7 +312,6 @@
    "sub": "tob",
    "chk": false,
    "code": "6012",
-   "cost": 3709.44,
    "emoji": "📦",
    "exp": "",
    "hi": "क्लासिक कनेक्ट — बड़ा पैकेट (10 डिब्बी)",
@@ -348,7 +325,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "10×20",
-   "supplier": "Kinjal Trading Co",
    "track": false,
    "unit": "pc",
    "secret": "S-12",
@@ -367,7 +343,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "20g",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -382,7 +357,6 @@
    "emoji": "🍂",
    "hue": 285,
    "order": 520,
-   "cost": 0,
    "perPack": 8
   },
   "t-nevla-pk": {
@@ -396,7 +370,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "8×20g",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -411,7 +384,6 @@
    "emoji": "🍂",
    "hue": 285,
    "order": 521,
-   "cost": 0,
    "perPack": 8,
    "packOf": "t-nevla"
   },
@@ -426,7 +398,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "144×20g",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -441,7 +412,6 @@
    "emoji": "🍂",
    "hue": 285,
    "order": 522,
-   "cost": 0,
    "perPack": 144,
    "packOf": "t-nevla"
   },
@@ -456,7 +426,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "4g",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -471,7 +440,6 @@
    "emoji": "🌿",
    "hue": 205,
    "order": 523,
-   "cost": 0,
    "perPack": 35
   },
   "t-sigg-pk": {
@@ -485,7 +453,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "35×4g",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -500,7 +467,6 @@
    "emoji": "🌿",
    "hue": 205,
    "order": 524,
-   "cost": 0,
    "perPack": 35,
    "packOf": "t-sigg"
   },
@@ -515,7 +481,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "9g",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -530,7 +495,6 @@
    "emoji": "🎵",
    "hue": 225,
    "order": 525,
-   "cost": 0,
    "perPack": 12
   },
   "t-tansen-pk": {
@@ -544,7 +508,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "12×9g",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -559,7 +522,6 @@
    "emoji": "🎵",
    "hue": 225,
    "order": 526,
-   "cost": 0,
    "perPack": 12,
    "packOf": "t-tansen"
   },
@@ -574,7 +536,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "4g",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -589,7 +550,6 @@
    "emoji": "🌿",
    "hue": 8,
    "order": 527,
-   "cost": 0,
    "perPack": 22
   },
   "t-vimal-pk": {
@@ -603,7 +563,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "22×4g",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -618,7 +577,6 @@
    "emoji": "🌿",
    "hue": 8,
    "order": 528,
-   "cost": 0,
    "perPack": 22,
    "packOf": "t-vimal"
   },
@@ -633,7 +591,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "12g",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -647,8 +604,7 @@
    "min": 20,
    "emoji": "🍂",
    "hue": 40,
-   "order": 529,
-   "cost": 0
+   "order": 529
   },
   "t-502": {
    "active": true,
@@ -661,7 +617,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "1 बंडल",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -676,7 +631,6 @@
    "emoji": "🚬",
    "hue": 265,
    "order": 530,
-   "cost": 0,
    "perPack": 25
   },
   "t-502-pk": {
@@ -690,7 +644,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "25×20",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -705,7 +658,6 @@
    "emoji": "🚬",
    "hue": 265,
    "order": 531,
-   "cost": 0,
    "perPack": 25,
    "packOf": "t-502"
   },
@@ -720,7 +672,6 @@
    "sale": 0,
    "oldSale": 0,
    "size": "",
-   "supplier": "",
    "unit": "pc",
    "barcode": "",
    "src": "फोटो से (31-10-2026)",
@@ -734,8 +685,7 @@
    "min": 20,
    "emoji": "🌸",
    "hue": 200,
-   "order": 532,
-   "cost": 0
+   "order": 532
   },
   "m-chk-kadhai": {
    "active": true,
@@ -747,7 +697,6 @@
    "sub": "",
    "unit": "pc",
    "sale": 220,
-   "cost": 0,
    "mrp": 0,
    "hue": 8,
    "code": "7001",
@@ -772,7 +721,6 @@
    "sub": "",
    "unit": "pc",
    "sale": 190,
-   "cost": 0,
    "mrp": 0,
    "hue": 28,
    "code": "7002",
@@ -797,7 +745,6 @@
    "sub": "",
    "unit": "pc",
    "sale": 140,
-   "cost": 0,
    "mrp": 0,
    "hue": 40,
    "code": "7003",
@@ -822,7 +769,6 @@
    "sub": "",
    "unit": "pc",
    "sale": 100,
-   "cost": 0,
    "mrp": 0,
    "hue": 45,
    "code": "7004",
@@ -847,7 +793,6 @@
    "sub": "",
    "unit": "pc",
    "sale": 90,
-   "cost": 0,
    "mrp": 0,
    "hue": 120,
    "code": "7005",
@@ -872,7 +817,6 @@
    "sub": "",
    "unit": "pc",
    "sale": 90,
-   "cost": 0,
    "mrp": 0,
    "hue": 15,
    "code": "7006",
@@ -897,7 +841,6 @@
    "sub": "",
    "unit": "pc",
    "sale": 70,
-   "cost": 0,
    "mrp": 0,
    "hue": 0,
    "code": "7007",
@@ -922,7 +865,6 @@
    "sub": "",
    "unit": "pc",
    "sale": 60,
-   "cost": 0,
    "mrp": 0,
    "hue": 32,
    "code": "7008",
@@ -947,7 +889,6 @@
    "sub": "",
    "unit": "pc",
    "sale": 15,
-   "cost": 0,
    "mrp": 0,
    "hue": 30,
    "code": "7009",
@@ -975,7 +916,6 @@
    "size": "50g",
    "mrp": 90,
    "sale": 90,
-   "cost": 0,
    "hue": 8,
    "code": "8001",
    "barcode": "8901786140503",
@@ -1004,7 +944,6 @@
    "size": "50g",
    "mrp": 53,
    "sale": 53,
-   "cost": 0,
    "hue": 8,
    "code": "8002",
    "barcode": "8901786120505",
@@ -1031,7 +970,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 840,
-   "cost": 0,
    "mrp": 0,
    "hue": 20,
    "code": "5101",
@@ -1058,7 +996,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 1000,
-   "cost": 0,
    "mrp": 0,
    "hue": 29,
    "code": "5102",
@@ -1084,7 +1021,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 940,
-   "cost": 0,
    "mrp": 0,
    "hue": 38,
    "code": "5103",
@@ -1110,7 +1046,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 940,
-   "cost": 0,
    "mrp": 0,
    "hue": 47,
    "code": "5104",
@@ -1136,7 +1071,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 540,
-   "cost": 0,
    "mrp": 0,
    "hue": 56,
    "code": "5105",
@@ -1162,7 +1096,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 540,
-   "cost": 0,
    "mrp": 0,
    "hue": 65,
    "code": "5106",
@@ -1188,7 +1121,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 540,
-   "cost": 0,
    "mrp": 0,
    "hue": 74,
    "code": "5107",
@@ -1214,7 +1146,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 440,
-   "cost": 0,
    "mrp": 0,
    "hue": 83,
    "code": "5108",
@@ -1240,7 +1171,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 380,
-   "cost": 0,
    "mrp": 0,
    "hue": 92,
    "code": "5109",
@@ -1266,7 +1196,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 480,
-   "cost": 0,
    "mrp": 0,
    "hue": 101,
    "code": "5110",
@@ -1292,7 +1221,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 340,
-   "cost": 0,
    "mrp": 0,
    "hue": 110,
    "code": "5111",
@@ -1319,7 +1247,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 480,
-   "cost": 0,
    "mrp": 0,
    "hue": 119,
    "code": "5112",
@@ -1345,7 +1272,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 440,
-   "cost": 0,
    "mrp": 0,
    "hue": 128,
    "code": "5113",
@@ -1372,7 +1298,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 480,
-   "cost": 0,
    "mrp": 0,
    "hue": 137,
    "code": "5114",
@@ -1398,7 +1323,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 480,
-   "cost": 0,
    "mrp": 0,
    "hue": 146,
    "code": "5115",
@@ -1425,7 +1349,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 480,
-   "cost": 0,
    "mrp": 0,
    "hue": 155,
    "code": "5116",
@@ -1451,7 +1374,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 450,
-   "cost": 0,
    "mrp": 0,
    "hue": 164,
    "code": "5117",
@@ -1477,7 +1399,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 450,
-   "cost": 0,
    "mrp": 0,
    "hue": 173,
    "code": "5118",
@@ -1503,7 +1424,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 440,
-   "cost": 0,
    "mrp": 0,
    "hue": 182,
    "code": "5119",
@@ -1530,7 +1450,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 460,
-   "cost": 0,
    "mrp": 0,
    "hue": 191,
    "code": "5120",
@@ -1557,7 +1476,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 360,
-   "cost": 0,
    "mrp": 0,
    "hue": 200,
    "code": "5121",
@@ -1583,7 +1501,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 340,
-   "cost": 0,
    "mrp": 0,
    "hue": 209,
    "code": "5122",
@@ -1609,7 +1526,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 580,
-   "cost": 0,
    "mrp": 0,
    "hue": 218,
    "code": "5123",
@@ -1635,7 +1551,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 440,
-   "cost": 0,
    "mrp": 0,
    "hue": 227,
    "code": "5124",
@@ -1662,7 +1577,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 520,
-   "cost": 0,
    "mrp": 0,
    "hue": 236,
    "code": "5125",
@@ -1689,7 +1603,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 200,
-   "cost": 0,
    "mrp": 0,
    "hue": 245,
    "code": "5126",
@@ -1716,7 +1629,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 440,
-   "cost": 0,
    "mrp": 0,
    "hue": 254,
    "code": "5127",
@@ -1742,7 +1654,6 @@
    "sub": "bakery",
    "unit": "pc",
    "sale": 40,
-   "cost": 0,
    "mrp": 0,
    "hue": 263,
    "code": "5128",
@@ -1769,7 +1680,6 @@
    "sub": "bakery",
    "unit": "pc",
    "sale": 300,
-   "cost": 0,
    "mrp": 0,
    "hue": 272,
    "code": "5129",
@@ -1795,7 +1705,6 @@
    "sub": "bakery",
    "unit": "pc",
    "sale": 600,
-   "cost": 0,
    "mrp": 0,
    "hue": 281,
    "code": "5130",
@@ -1821,7 +1730,6 @@
    "sub": "mithai",
    "unit": "kg",
    "sale": 350,
-   "cost": 0,
    "mrp": 0,
    "hue": 290,
    "code": "5131",
@@ -1848,7 +1756,6 @@
    "sub": "nashta",
    "unit": "pc",
    "sale": 25,
-   "cost": 0,
    "mrp": 0,
    "hue": 20,
    "code": "2101",
@@ -1874,7 +1781,6 @@
    "sub": "nashta",
    "unit": "pc",
    "sale": 15,
-   "cost": 0,
    "mrp": 0,
    "hue": 29,
    "code": "2102",
@@ -1900,7 +1806,6 @@
    "sub": "nashta",
    "unit": "pc",
    "sale": 20,
-   "cost": 0,
    "mrp": 0,
    "hue": 38,
    "code": "2103",
@@ -1927,7 +1832,6 @@
    "sub": "nashta",
    "unit": "pc",
    "sale": 25,
-   "cost": 0,
    "mrp": 0,
    "hue": 47,
    "code": "2104",
@@ -1954,7 +1858,6 @@
    "sub": "nashta",
    "unit": "pl",
    "sale": 30,
-   "cost": 0,
    "mrp": 0,
    "hue": 56,
    "code": "2105",
@@ -1980,7 +1883,6 @@
    "sub": "dosa",
    "unit": "pc",
    "sale": 80,
-   "cost": 0,
    "mrp": 0,
    "hue": 65,
    "code": "2106",
@@ -2006,7 +1908,6 @@
    "sub": "dosa",
    "unit": "pc",
    "sale": 100,
-   "cost": 0,
    "mrp": 0,
    "hue": 74,
    "code": "2107",
@@ -2032,7 +1933,6 @@
    "sub": "dosa",
    "unit": "pc",
    "sale": 120,
-   "cost": 0,
    "mrp": 0,
    "hue": 83,
    "code": "2108",
@@ -2058,7 +1958,6 @@
    "sub": "dosa",
    "unit": "pc",
    "sale": 140,
-   "cost": 0,
    "mrp": 0,
    "hue": 92,
    "code": "2109",
@@ -2084,7 +1983,6 @@
    "sub": "pizza",
    "unit": "pc",
    "sale": 140,
-   "cost": 0,
    "mrp": 0,
    "hue": 101,
    "code": "2110",
@@ -2110,7 +2008,6 @@
    "sub": "pizza",
    "unit": "pc",
    "sale": 150,
-   "cost": 0,
    "mrp": 0,
    "hue": 110,
    "code": "2111",
@@ -2136,7 +2033,6 @@
    "sub": "pizza",
    "unit": "pc",
    "sale": 180,
-   "cost": 0,
    "mrp": 0,
    "hue": 119,
    "code": "2112",
@@ -2162,7 +2058,6 @@
    "sub": "chinese",
    "unit": "pl",
    "sale": 50,
-   "cost": 0,
    "mrp": 0,
    "hue": 128,
    "code": "2113",
@@ -2188,7 +2083,6 @@
    "sub": "chinese",
    "unit": "pl",
    "sale": 70,
-   "cost": 0,
    "mrp": 0,
    "hue": 137,
    "code": "2114",
@@ -2214,7 +2108,6 @@
    "sub": "chinese",
    "unit": "pl",
    "sale": 70,
-   "cost": 0,
    "mrp": 0,
    "hue": 146,
    "code": "2115",
@@ -2240,7 +2133,6 @@
    "sub": "nashta",
    "unit": "pl",
    "sale": 80,
-   "cost": 0,
    "mrp": 0,
    "hue": 155,
    "code": "2116",
@@ -2266,7 +2158,6 @@
    "sub": "nashta",
    "unit": "pc",
    "sale": 20,
-   "cost": 0,
    "mrp": 0,
    "hue": 164,
    "code": "2117",
@@ -2292,7 +2183,6 @@
    "sub": "nashta",
    "unit": "pc",
    "sale": 50,
-   "cost": 0,
    "mrp": 0,
    "hue": 173,
    "code": "2118",
@@ -2318,7 +2208,6 @@
    "sub": "nashta",
    "unit": "pc",
    "sale": 70,
-   "cost": 0,
    "mrp": 0,
    "hue": 182,
    "code": "2119",
@@ -2393,698 +2282,8 @@
    "ownerPh": "9509553600"
   }
  },
- "suppliers": {
-  "s-kinjal": {
-   "name": "Kinjal Trading Company",
-   "phone": "9462303939",
-   "ts": 1793390400000,
-   "lastTs": 1793390400000,
-   "by": "",
-   "byName": "Claude (बिल से)",
-   "gst": "08APZPM4522P1ZX"
-  },
-  "s-majisha": {
-   "name": "Majisha Disposal & Trading",
-   "phone": "7427821237",
-   "phone2": "9116471724",
-   "addr": "लक्ष्मी सिनेमा के पास, स्टेशन रोड, बाड़मेर",
-   "ts": 1794053000000,
-   "lastTs": 1794053000000,
-   "by": "",
-   "byName": "Claude (खरीद-बही)"
-  },
-  "s-pankaj": {
-   "name": "Pankaj Agency",
-   "phone": "",
-   "upi": "Q56991793@ybl",
-   "addr": "बाड़मेर",
-   "ts": 1794059000000,
-   "lastTs": 1794059000000,
-   "by": "",
-   "byName": "Claude (खरीद-बही)"
-  },
-  "s-mahesh": {
-   "name": "Mahesh Enterprises (Everest मसाले)",
-   "phone": "9001414161",
-   "ts": 1794646800000,
-   "lastTs": 1794646800000,
-   "by": "",
-   "byName": "Claude (बिल से)",
-   "gst": "08ANZPS8059H3ZU"
-  }
- },
- "purchases": {
-  "p-kinjal-SH09508": {
-   "date": "2026-10-30",
-   "ts": 1793390400000,
-   "by": "",
-   "byName": "Claude (बिल से)",
-   "supId": "s-kinjal",
-   "supName": "Kinjal Trading Company",
-   "supPhone": "9462303939",
-   "lines": [
-    {
-     "id": "t-gfss-pk",
-     "name": "Gold Flake Super Star Mint 10 पैक",
-     "unit": "pc",
-     "qty": 150,
-     "rate": 76.66,
-     "amt": 11499.6,
-     "billAmt": 11499.6,
-     "prev": 0
-    },
-    {
-     "id": "t-gfpm-pk",
-     "name": "Gold Flake Premium Mint 10 पैक",
-     "unit": "pc",
-     "qty": 50,
-     "rate": 107.44,
-     "amt": 5371.8,
-     "billAmt": 5371.8,
-     "prev": 0
-    },
-    {
-     "id": "t-cldb-pk",
-     "name": "Classic Double Burst 20 पैक",
-     "unit": "pc",
-     "qty": 10,
-     "rate": 414.82,
-     "amt": 4148.2,
-     "billAmt": 4148.2,
-     "prev": 0
-    },
-    {
-     "id": "t-clcn-pk",
-     "name": "Classic Connect 20 पैक",
-     "unit": "pc",
-     "qty": 10,
-     "rate": 370.94,
-     "amt": 3709.44,
-     "billAmt": 3709.44,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "ITC Claim + राउंड ऑफ़ (बिल के हिसाब से)",
-     "unit": "pc",
-     "qty": 1,
-     "rate": 1950.96,
-     "amt": 1950.96,
-     "billAmt": 1950.96,
-     "prev": 0
-    }
-   ],
-   "gross": 26680,
-   "disc": 0,
-   "total": 26680,
-   "pay": "udhar",
-   "paid": 0,
-   "due": 26680,
-   "src": "shop",
-   "note": "बिल नं SH-09508/26-27 · भुगतान हुआ हो तो 'देना है' में चुकता करें",
-   "photos": [],
-   "photoPending": 0,
-   "cancelled": false
-  },
-  "p-kinjal-4812": {
-   "date": "2026-11-07",
-   "ts": 1794053000000,
-   "by": "",
-   "byName": "Claude (खरीद-बही)",
-   "buyer": "रविंद्र जी",
-   "supId": "s-kinjal",
-   "supName": "Kinjal Trading Company",
-   "supPhone": "9462303939",
-   "lines": [
-    {
-     "id": "t-gfpm-pk",
-     "name": "Gold Flake Premium Mint 10 पैक",
-     "unit": "pc",
-     "qty": 50,
-     "rate": 121,
-     "amt": 6050,
-     "billAmt": 6050,
-     "prev": 0
-    },
-    {
-     "id": "t-gfss-pk",
-     "name": "Gold Flake Super Star Mint 10 पैक",
-     "unit": "pc",
-     "qty": 50,
-     "rate": 83,
-     "amt": 4150,
-     "billAmt": 4150,
-     "prev": 0
-    },
-    {
-     "id": "t-clcn-pk",
-     "name": "Classic Connect 20 पैक",
-     "unit": "pc",
-     "qty": 10,
-     "rate": 395,
-     "amt": 3950,
-     "billAmt": 3950,
-     "prev": 0
-    },
-    {
-     "id": "t-cldb-pk",
-     "name": "Classic Double Burst 20 पैक",
-     "unit": "pc",
-     "qty": 10,
-     "rate": 436,
-     "amt": 4360,
-     "billAmt": 4360,
-     "prev": 0
-    }
-   ],
-   "gross": 18510,
-   "disc": 0,
-   "total": 18510,
-   "pay": "vikram",
-   "paid": 18510,
-   "due": 0,
-   "src": "shop",
-   "noStock": true,
-   "note": "बिल 4812 (Cash) · खरीदा: रविंद्र जी · UPI ₹18,510 कमला कंवर के खाते से (07-11 4:18 PM) · 📒 Claude खरीद-बही · स्टॉक नहीं जोड़ा (बिलिंग शुरू होने पर गिनती से)",
-   "photos": [],
-   "photoPending": 0,
-   "cancelled": false
-  },
-  "p-majisha-5639": {
-   "date": "2026-11-04",
-   "ts": 1793800000000,
-   "by": "",
-   "byName": "Claude (खरीद-बही)",
-   "buyer": "मनोज",
-   "supId": "s-majisha",
-   "supName": "Majisha Disposal & Trading",
-   "supPhone": "7427821237",
-   "lines": [
-    {
-     "id": "",
-     "name": "PAPER PLATE 8 INCH",
-     "unit": "pc",
-     "qty": 100,
-     "rate": 9,
-     "amt": 900,
-     "billAmt": 900,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "CMC PLATE",
-     "unit": "pc",
-     "qty": 100,
-     "rate": 12,
-     "amt": 1200,
-     "billAmt": 1200,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "RUBBER BAND (RING)",
-     "unit": "pc",
-     "qty": 3,
-     "rate": 210,
-     "amt": 630,
-     "billAmt": 630,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "FRENCH FRIES 2.5KG",
-     "unit": "pc",
-     "qty": 5,
-     "rate": 230,
-     "amt": 1150,
-     "billAmt": 1150,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "PLASTIC CARRY BAG 13X16",
-     "unit": "kg",
-     "qty": 20,
-     "rate": 140,
-     "amt": 2800,
-     "billAmt": 2800,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "PLASTIC CARRY BAG 20X26",
-     "unit": "kg",
-     "qty": 3,
-     "rate": 195,
-     "amt": 585,
-     "billAmt": 585,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "SILVER POUCH 8X10",
-     "unit": "pc",
-     "qty": 10,
-     "rate": 100,
-     "amt": 1000,
-     "billAmt": 1000,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "MUSHROOM BUTTON 800G",
-     "unit": "pc",
-     "qty": 48,
-     "rate": 115,
-     "amt": 5520,
-     "billAmt": 5520,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "BREAD CRUMBS (CHURA)",
-     "unit": "pc",
-     "qty": 12,
-     "rate": 110,
-     "amt": 1320,
-     "billAmt": 1320,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "PANEER",
-     "unit": "kg",
-     "qty": 10.4,
-     "rate": 240,
-     "amt": 2496.0,
-     "billAmt": 2496.0,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "GARLIC (LEHSUN)",
-     "unit": "kg",
-     "qty": 5,
-     "rate": 160,
-     "amt": 800,
-     "billAmt": 800,
-     "prev": 0
-    }
-   ],
-   "gross": 18401,
-   "disc": 0,
-   "total": 18401,
-   "pay": "vikram",
-   "paid": 18401,
-   "due": 0,
-   "src": "shop",
-   "noStock": true,
-   "note": "बिल 5639 (Cash Manoj) · रसोई/डिस्पोज़ल का कच्चा माल · 📒 Claude खरीद-बही · भुगतान कैसे हुआ — पक्का करें",
-   "photos": [],
-   "photoPending": 0,
-   "cancelled": false
-  },
-  "p-majisha-5703": {
-   "date": "2026-11-07",
-   "ts": 1794052999000,
-   "by": "",
-   "byName": "Claude (खरीद-बही)",
-   "buyer": "मनोज",
-   "supId": "s-majisha",
-   "supName": "Majisha Disposal & Trading",
-   "supPhone": "7427821237",
-   "lines": [
-    {
-     "id": "",
-     "name": "CHERRY TUTTI FRUTTI 400G",
-     "unit": "pc",
-     "qty": 10,
-     "rate": 40,
-     "amt": 400,
-     "billAmt": 400,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "PADA CHATODI",
-     "unit": "pc",
-     "qty": 20,
-     "rate": 20,
-     "amt": 400,
-     "billAmt": 400,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "PLASTIC CONTAINER 500ML",
-     "unit": "pc",
-     "qty": 4,
-     "rate": 260,
-     "amt": 1040,
-     "billAmt": 1040,
-     "prev": 0
-    }
-   ],
-   "gross": 1840,
-   "disc": 0,
-   "total": 1840,
-   "pay": "vikram",
-   "paid": 1840,
-   "due": 0,
-   "src": "shop",
-   "noStock": true,
-   "note": "बिल 5703 (Cash Manoj) · रसोई/डिस्पोज़ल का कच्चा माल · 📒 Claude खरीद-बही · भुगतान कैसे हुआ — पक्का करें",
-   "photos": [],
-   "photoPending": 0,
-   "cancelled": false
-  },
-  "p-pankaj-20261105": {
-   "date": "2026-11-05",
-   "ts": 1794059000000,
-   "by": "",
-   "byName": "Claude (खरीद-बही)",
-   "buyer": "स्वरूप जी",
-   "supId": "s-pankaj",
-   "supName": "Pankaj Agency",
-   "supPhone": "",
-   "lines": [
-    {
-     "id": "t-nevla-pk",
-     "name": "Nevla Tambaku पैकेट (8 पाउच)",
-     "unit": "pc",
-     "qty": 45,
-     "rate": 126.67,
-     "amt": 5700,
-     "billAmt": 5700,
-     "prev": 0
-    },
-    {
-     "id": "t-vimal-pk",
-     "name": "Vimal Pan Masala पैकेट (22 पाउच)",
-     "unit": "pc",
-     "qty": 55,
-     "rate": 176.36,
-     "amt": 9700,
-     "billAmt": 9700,
-     "prev": 0
-    }
-   ],
-   "gross": 15400,
-   "disc": 0,
-   "total": 15400,
-   "pay": "vikram",
-   "paid": 15400,
-   "due": 0,
-   "src": "shop",
-   "noStock": true,
-   "note": "हाथ की पर्ची: नेवला 1 कट्टा ₹5,700 (45 पैकेट × 8 पाउच) + विमल 1 कट्टा ₹9,700 (55 पैकेट × 22 पाउच) · खरीदा: स्वरूप जी · UPI ₹15,400 → Pankaj agency (05-11 3:14 PM) · 📒 Claude खरीद-बही · स्टॉक नहीं जोड़ा",
-   "photos": [],
-   "photoPending": 0,
-   "cancelled": false
-  },
-  "p-kalyan-amul-20261110": {
-   "date": "2026-11-10",
-   "ts": 1794385000000,
-   "by": "",
-   "byName": "Claude (स्टॉक ZIP)",
-   "buyer": "",
-   "supId": "",
-   "supName": "कल्याण सिंह (अमूल)",
-   "supPhone": "",
-   "lines": [
-    {
-     "id": "b8901262200677",
-     "name": "AMUL MASTI DAHI 1 KG POUCH",
-     "unit": "pc",
-     "qty": 12,
-     "rate": 78,
-     "amt": 936,
-     "billAmt": 936,
-     "prev": 0
-    },
-    {
-     "id": "b8901262200622",
-     "name": "AMUL MASTI DAHI POUCH 390 G",
-     "unit": "pc",
-     "qty": 25,
-     "rate": 33,
-     "amt": 825,
-     "billAmt": 825,
-     "prev": 0
-    },
-    {
-     "id": "b8901262260107",
-     "name": "AMUL GOLD FULL CREAM MILK 500 ML",
-     "unit": "pc",
-     "qty": 60,
-     "rate": 35.5,
-     "amt": 2130,
-     "billAmt": 2130,
-     "prev": 0
-    },
-    {
-     "id": "b8901262200028",
-     "name": "AMUL MASTI DAHI CUP",
-     "unit": "pc",
-     "qty": 24,
-     "rate": 22,
-     "amt": 528,
-     "billAmt": 528,
-     "prev": 0
-    },
-    {
-     "id": "b8901262180115",
-     "name": "AMUL MALAI PANEER FRESH 200 G",
-     "unit": "pc",
-     "qty": 10,
-     "rate": 82,
-     "amt": 820,
-     "billAmt": 820,
-     "prev": 0
-    },
-    {
-     "id": "b8901262200004",
-     "name": "AMUL PROBIOTIC BUTTERMILK (CHHACH) POUCH",
-     "unit": "pc",
-     "qty": 12,
-     "rate": 14.5,
-     "amt": 174,
-     "billAmt": 174,
-     "prev": 0
-    }
-   ],
-   "gross": 5413,
-   "disc": 0,
-   "total": 5413,
-   "pay": "",
-   "paid": 0,
-   "due": 5413,
-   "src": "shop",
-   "noStock": true,
-   "note": "10-11-2026 रजिस्टर की फोटो (दूसरे Claude की ZIP S-20261110-02) · गोल्ड 2½ = 60 थैली · छाछ 24 आई, 12 वापस · स्टॉक खेप की गिनती से (यहाँ नहीं जोड़ा) · भुगतान का तरीका नहीं लिखा",
-   "photos": [],
-   "photoPending": 0,
-   "cancelled": false
-  },
-  "p-sabji-kiwi-20261110": {
-   "date": "2026-11-10",
-   "ts": 1794385000001,
-   "by": "",
-   "byName": "Claude (स्टॉक ZIP)",
-   "buyer": "कमल भाई",
-   "supId": "",
-   "supName": "सब्ज़ी एक्सप्रेस (कमल भाई)",
-   "supPhone": "",
-   "lines": [
-    {
-     "id": "g-star-kiwi-premium-fresh-kiwi-box-of-3",
-     "name": "STAR KIWI PREMIUM FRESH KIWI (BOX OF 3)",
-     "unit": "pc",
-     "qty": 4,
-     "rate": 80,
-     "amt": 320,
-     "billAmt": 320,
-     "prev": 0
-    }
-   ],
-   "gross": 320,
-   "disc": 0,
-   "total": 320,
-   "pay": "",
-   "paid": 0,
-   "due": 320,
-   "src": "shop",
-   "noStock": true,
-   "note": "10-11-2026 · स्टॉक खेप की गिनती से",
-   "photos": [],
-   "photoPending": 0,
-   "cancelled": false
-  },
-  "p-mahesh-2089": {
-   "date": "2026-11-10",
-   "ts": 1794646800000,
-   "by": "",
-   "byName": "Claude (खरीद-बही)",
-   "buyer": "",
-   "supId": "s-mahesh",
-   "supName": "Mahesh Enterprises",
-   "supPhone": "9001414161",
-   "lines": [
-    {
-     "id": "g-everest-garam-masala-100g",
-     "name": "EVEREST GARAM MASALA 100G",
-     "unit": "pc",
-     "qty": 20,
-     "rate": 91.82,
-     "amt": 1836.32,
-     "billAmt": 1836.32,
-     "prev": 0
-    },
-    {
-     "id": "g-everest-chicken-masala-100g",
-     "name": "EVEREST CHICKEN MASALA 100G",
-     "unit": "pc",
-     "qty": 20,
-     "rate": 85.43,
-     "amt": 1708.63,
-     "billAmt": 1708.63,
-     "prev": 0
-    },
-    {
-     "id": "b8901786151004",
-     "name": "EVEREST MEAT MASALA 100G",
-     "unit": "pc",
-     "qty": 10,
-     "rate": 85.43,
-     "amt": 854.31,
-     "billAmt": 854.31,
-     "prev": 0
-    },
-    {
-     "id": "g-everest-shahi-paneer-masala-100g",
-     "name": "EVEREST SHAHI PANEER MASALA 100G",
-     "unit": "pc",
-     "qty": 10,
-     "rate": 87.83,
-     "amt": 878.26,
-     "billAmt": 878.26,
-     "prev": 0
-    },
-    {
-     "id": "g-everest-dry-mango-amchur-100g",
-     "name": "EVEREST DRY MANGO (AMCHUR) 100G",
-     "unit": "pc",
-     "qty": 10,
-     "rate": 76.64,
-     "amt": 766.43,
-     "billAmt": 766.43,
-     "prev": 0
-    },
-    {
-     "id": "g-everest-chaat-masala-100g",
-     "name": "EVEREST CHAAT MASALA 100G",
-     "unit": "pc",
-     "qty": 10,
-     "rate": 74.25,
-     "amt": 742.49,
-     "billAmt": 742.49,
-     "prev": 0
-    },
-    {
-     "id": "g-everest-chaat-masala-500g",
-     "name": "EVEREST CHAAT MASALA 500G",
-     "unit": "pc",
-     "qty": 1,
-     "rate": 355.28,
-     "amt": 355.28,
-     "billAmt": 355.28,
-     "prev": 0
-    },
-    {
-     "id": "g-everest-garam-masala-500g",
-     "name": "EVEREST GARAM MASALA 500G",
-     "unit": "pc",
-     "qty": 2,
-     "rate": 419.15,
-     "amt": 838.29,
-     "billAmt": 838.29,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "गोलाई (बिल के हिसाब से)",
-     "unit": "pc",
-     "qty": 1,
-     "rate": -0.01,
-     "amt": -0.01,
-     "billAmt": -0.01,
-     "prev": 0
-    }
-   ],
-   "total": 7980,
-   "pay": "udhar",
-   "paid": 0,
-   "due": 7980,
-   "src": "shop",
-   "noStock": true,
-   "note": "GST बिल 2089/26-27 · Everest 100g/500g, 83 पीस · उधार (बाकी ₹7,980) · स्टॉक खेप S-20261110-15 से जुड़ा (दोबारा नहीं) · 📒 Claude खरीद-बही",
-   "photos": [],
-   "photoPending": 0,
-   "cancelled": false
-  },
-  "p-ntc-3237": {
-   "date": "2026-11-10",
-   "ts": 1794649000000,
-   "by": "",
-   "byName": "Claude (खरीद-बही)",
-   "buyer": "",
-   "supId": "c-taparia-masala",
-   "supName": "TAPARIA (N.T.C., कृषि मंडी)",
-   "supPhone": "",
-   "lines": [
-    {
-     "id": "",
-     "name": "TAPARIA HALDI (1 KG भाव)",
-     "unit": "kg",
-     "qty": 40,
-     "rate": 298,
-     "amt": 11920,
-     "billAmt": 11920,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "TAPARIA MIRCHI (1 KG भाव)",
-     "unit": "kg",
-     "qty": 40,
-     "rate": 280,
-     "amt": 11200,
-     "billAmt": 11200,
-     "prev": 0
-    },
-    {
-     "id": "",
-     "name": "TAPARIA DHANIYA (1 KG भाव)",
-     "unit": "kg",
-     "qty": 40,
-     "rate": 222,
-     "amt": 8880,
-     "billAmt": 8880,
-     "prev": 0
-    }
-   ],
-   "total": 32000,
-   "pay": "udhar",
-   "paid": 0,
-   "due": 32000,
-   "src": "shop",
-   "noStock": true,
-   "note": "कच्चा बिल 3237 (Estimate) · हल्दी/मिर्च/धनिया 40-40 kg, रेट 1 kg का · आज का बाकी (उधार) · स्टॉक नहीं जोड़ा · 📒 Claude खरीद-बही",
-   "photos": [],
-   "photoPending": 0,
-   "cancelled": false
-  }
- },
+ "suppliers": {},
+ "purchases": {},
  "batches": {
   "b-k-ev-biryani": {
    "itemId": "k-ev-biryani",
@@ -3168,10 +2367,6 @@
      "from": 0,
      "to": 15
     },
-    "cost": {
-     "from": 10.74,
-     "to": 12.1
-    },
     "rack": {
      "from": null,
      "to": "5-1"
@@ -3181,20 +2376,12 @@
     "sale": {
      "from": 0,
      "to": 130
-    },
-    "cost": {
-     "from": 107.44,
-     "to": 121
     }
    },
    "t-gfss": {
     "sale": {
      "from": 0,
      "to": 12
-    },
-    "cost": {
-     "from": 7.67,
-     "to": 8.3
     },
     "rack": {
      "from": null,
@@ -3205,20 +2392,12 @@
     "sale": {
      "from": 0,
      "to": 100
-    },
-    "cost": {
-     "from": 76.66,
-     "to": 83
     }
    },
    "t-clcn": {
     "sale": {
      "from": 0,
      "to": 25
-    },
-    "cost": {
-     "from": 18.55,
-     "to": 19.75
     },
     "rack": {
      "from": null,
@@ -3229,20 +2408,12 @@
     "sale": {
      "from": 0,
      "to": 428
-    },
-    "cost": {
-     "from": 370.94,
-     "to": 395
     }
    },
    "t-cldb": {
     "sale": {
      "from": 0,
      "to": 25
-    },
-    "cost": {
-     "from": 20.74,
-     "to": 21.8
     },
     "rack": {
      "from": null,
@@ -3253,17 +2424,9 @@
     "sale": {
      "from": 0,
      "to": 480
-    },
-    "cost": {
-     "from": 414.82,
-     "to": 436
     }
    },
    "t-nevla-pk": {
-    "cost": {
-     "from": 0,
-     "to": 126.67
-    },
     "sale": {
      "from": 0,
      "to": 160
@@ -3274,10 +2437,6 @@
     }
    },
    "t-nevla": {
-    "cost": {
-     "from": 0,
-     "to": 15.83
-    },
     "sale": {
      "from": 0,
      "to": 20
@@ -3288,10 +2447,6 @@
     }
    },
    "t-vimal-pk": {
-    "cost": {
-     "from": 0,
-     "to": 176.36
-    },
     "sale": {
      "from": 0,
      "to": 286
@@ -3302,10 +2457,6 @@
     }
    },
    "t-vimal": {
-    "cost": {
-     "from": 0,
-     "to": 8.02
-    },
     "sale": {
      "from": 0,
      "to": 13
@@ -3341,264 +2492,16 @@
      "to": "कैमलिन फाइन टिप मार्कर (हरा)"
     }
    },
-   "b8901786530502": {
-    "cost": {
-     "from": 0,
-     "to": 45.51
-    }
-   },
-   "b8901786160501": {
-    "cost": {
-     "from": 0,
-     "to": 43.11
-    }
-   },
-   "b8901786100507": {
-    "cost": {
-     "from": 0,
-     "to": 46.3
-    }
-   },
-   "b8901786060504": {
-    "cost": {
-     "from": 0,
-     "to": 39.92
-    }
-   },
-   "b8901786090501": {
-    "cost": {
-     "from": 0,
-     "to": 40.72
-    }
-   },
-   "b8901786260508": {
-    "cost": {
-     "from": 0,
-     "to": 75.85
-    }
-   },
-   "b8901786410507": {
-    "cost": {
-     "from": 0,
-     "to": 54.29
-    }
-   },
-   "k-ev-kking": {
-    "cost": {
-     "from": 0,
-     "to": 42.31
-    }
-   },
-   "b8901786080502": {
-    "cost": {
-     "from": 0,
-     "to": 38.32
-    }
-   },
-   "b8901786070503": {
-    "cost": {
-     "from": 0,
-     "to": 42.31
-    }
-   },
-   "k-ev-biryani": {
-    "cost": {
-     "from": 0,
-     "to": 71.85
-    }
-   },
-   "b8901786151004": {
-    "cost": {
-     "from": 83.03,
-     "to": 85.43
-    }
-   },
    "b8908004942048": {
-    "cost": {
-     "from": 50,
-     "to": 59.6
-    },
     "sale": {
      "from": 52,
      "to": 66
     }
    },
    "b8908004942079": {
-    "cost": {
-     "from": 125,
-     "to": 149.0
-    },
     "sale": {
      "from": 130,
      "to": 170
-    }
-   },
-   "b8908004942000": {
-    "cost": {
-     "from": 0,
-     "to": 28.0
-    }
-   },
-   "b8908004942031": {
-    "cost": {
-     "from": 65,
-     "to": 56.0
-    }
-   },
-   "b8908004942062": {
-    "cost": {
-     "from": 150,
-     "to": 140.0
-    }
-   },
-   "b8908004942055": {
-    "cost": {
-     "from": 55,
-     "to": 44.4
-    }
-   },
-   "b8908004942086": {
-    "cost": {
-     "from": 115,
-     "to": 111.0
-    }
-   },
-   "b8906079510247": {
-    "cost": {
-     "from": 0,
-     "to": 136.25
-    }
-   },
-   "b8901262300506": {
-    "cost": {
-     "from": 0,
-     "to": 41.25
-    }
-   },
-   "b8901262177436": {
-    "cost": {
-     "from": 0,
-     "to": 28.88
-    }
-   },
-   "b8901262173964": {
-    "cost": {
-     "from": 0,
-     "to": 41.25
-    }
-   },
-   "b8901262175845": {
-    "cost": {
-     "from": 0,
-     "to": 33.0
-    }
-   },
-   "b8901262300612": {
-    "cost": {
-     "from": 0,
-     "to": 41.25
-    }
-   },
-   "b8901262175838": {
-    "cost": {
-     "from": 0,
-     "to": 28.88
-    }
-   },
-   "b8901262175821": {
-    "cost": {
-     "from": 0,
-     "to": 28.88
-    }
-   },
-   "b8901262301459": {
-    "cost": {
-     "from": 0,
-     "to": 53.62
-    }
-   },
-   "b8901262174619": {
-    "cost": {
-     "from": 0,
-     "to": 28.88
-    }
-   },
-   "b8901262173216": {
-    "cost": {
-     "from": 0,
-     "to": 94.88
-    }
-   },
-   "b8901262171090": {
-    "cost": {
-     "from": 0,
-     "to": 156.75
-    }
-   },
-   "b8901262170956": {
-    "cost": {
-     "from": 0,
-     "to": 111.38
-    }
-   },
-   "b8901262302609": {
-    "cost": {
-     "from": 0,
-     "to": 288.75
-    }
-   },
-   "b8901262302630": {
-    "cost": {
-     "from": 0,
-     "to": 268.12
-    }
-   },
-   "b8901262173605": {
-    "cost": {
-     "from": 0,
-     "to": 132.0
-    }
-   },
-   "b8901262178648": {
-    "cost": {
-     "from": 0,
-     "to": 33.0
-    }
-   },
-   "b8901262300353": {
-    "cost": {
-     "from": 0,
-     "to": 49.5
-    }
-   },
-   "b8901262176767": {
-    "cost": {
-     "from": 0,
-     "to": 20.62
-    }
-   },
-   "b8901262300155": {
-    "cost": {
-     "from": 0,
-     "to": 8.25
-    }
-   },
-   "b8901262176545": {
-    "cost": {
-     "from": 0,
-     "to": 20.62
-    }
-   },
-   "b8901262300568": {
-    "cost": {
-     "from": 0,
-     "to": 41.25
-    }
-   },
-   "b8901262176521": {
-    "cost": {
-     "from": 0,
-     "to": 24.75
     }
    },
    "g-krusherz-dodo-surprise-egg-choco-toy-jar-pc": {

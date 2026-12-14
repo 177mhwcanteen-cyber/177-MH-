@@ -20,7 +20,6 @@
    "barcode": "8906029791177",
    "mrp": 25,
    "sale": 25,
-   "cost": 0,
    "perPack": 0,
    "rack": "22-1",
    "ph": "609d9bba"
@@ -37,7 +36,6 @@
    "unit": "pc",
    "mrp": 5,
    "sale": 5,
-   "cost": 0,
    "perPack": 0,
    "ph": "f036f6d2"
   },
@@ -55,7 +53,6 @@
    "barcode": "8906026344291",
    "mrp": 10,
    "sale": 10,
-   "cost": 0,
    "perPack": 0,
    "ph": "e50af4bf"
   },
@@ -73,7 +70,6 @@
    "barcode": "8906026344284",
    "mrp": 10,
    "sale": 10,
-   "cost": 0,
    "perPack": 0,
    "ph": "2326d031"
   },
@@ -90,7 +86,6 @@
    "barcode": "8901786150120",
    "mrp": 10,
    "sale": 10,
-   "cost": 0,
    "perPack": 0,
    "ph": "f938c70f"
   },
@@ -108,7 +103,6 @@
    "barcode": "8909081010644",
    "mrp": 250,
    "sale": 250,
-   "cost": 0,
    "perPack": 0,
    "ph": "d4cd1455"
   }

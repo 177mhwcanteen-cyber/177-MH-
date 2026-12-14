@@ -17,7 +17,7 @@ SRC = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else ""
 NONET = "--no-net" in sys.argv
 PROJECT = "mh177" + "-canteen"   # (org-guard: दूसरी संस्था का Firebase नाम web/ में नहीं — यह सिर्फ़ स्क्रिप्ट में)
 API = "AIzaSyBhvxZD72IquK2VFda9IbtWuDd5kh4EpPY"  # 177 का सार्वजनिक web-key (config.js में भी)
-KEEP = ["id", "b", "n", "sh", "hi", "br", "sz", "c", "sb", "u", "em", "m", "s", "pc", "pp", "pk", "pm", "ct", "p", "pv", "t"]  # pc = 177 का खरीद भाव (09-12: एक संस्था, एक भाव)
+KEEP = ["id", "b", "n", "sh", "hi", "br", "sz", "c", "sb", "u", "em", "m", "s", "pp", "pk", "pm", "ct", "p", "pv", "t"]  # pc = 177 का खरीद भाव (09-12: एक संस्था, एक भाव)
 
 def cfg_org():
     try:
@@ -73,7 +73,7 @@ def from_repo():
         o["id"] = i["id"]
         for k, j in [("name", "n"), ("short", "sh"), ("hi", "hi"), ("brand", "br"), ("size", "sz"), ("cat", "c"), ("sub", "sb"), ("unit", "u"), ("emoji", "em"), ("packOf", "pk")]:
             if i.get(k): o[j] = str(i[k])[:80]
-        for k, j in [("mrp", "m"), ("sale", "s"), ("cost", "pc"), ("perPack", "pp"), ("packMrp", "pm"), ("ctn", "ct")]:
+        for k, j in [("mrp", "m"), ("sale", "s"), ("perPack", "pp"), ("packMrp", "pm"), ("ctn", "ct")]:
             if isnum(i.get(k)): o[j] = float(i[k]) if float(i[k]) % 1 else int(float(i[k]))
         if i.get("active") is False: o["off"] = 1
         out[i["id"]] = o

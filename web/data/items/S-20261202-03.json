@@ -29,7 +29,6 @@
    "unit": "pc",
    "mrp": 20,
    "sale": 20,
-   "cost": 0,
    "perPack": 0,
    "ph": "80070752",
    "open": {
@@ -50,7 +49,6 @@
    "unit": "kg",
    "mrp": 0,
    "sale": 250,
-   "cost": 0,
    "perPack": 0,
    "ph": "c0ec0912"
   },
@@ -66,7 +64,6 @@
    "unit": "pc",
    "mrp": 0,
    "sale": 25,
-   "cost": 0,
    "perPack": 0.1,
    "packOf": "g-imli-tamarind-loose-kg",
    "track": false,

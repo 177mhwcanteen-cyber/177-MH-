@@ -21,7 +21,6 @@
    "barcode": "8901262150477",
    "mrp": 25,
    "sale": 25,
-   "cost": 23.8,
    "ph": "11bd75db",
    "open": {
     "qty": 20
@@ -31,7 +30,6 @@
    "id": "b8901262151306",
    "name": "AMUL KOOL CAFE CLASSIC 200 ML CAN",
    "short": "AMUL KOOL CAFE CLASSIC 2",
-   "cost": 31.5,
    "open": {
     "qty": 30
    }
@@ -40,7 +38,6 @@
    "id": "b8901262152341",
    "name": "AMUL KOOL GOLD PREMIUM KESAR FLAVOURED MILK",
    "short": "AMUL KOOL GOLD PREMIUM K",
-   "cost": 25,
    "open": {
     "qty": 50
    }
@@ -49,7 +46,6 @@
    "id": "b8901262152228",
    "name": "AMUL KOOL ELAICHI FLAVOURED MILK 180ML",
    "short": "AMUL KOOL ELAICHI FLAVOU",
-   "cost": 22.5,
    "open": {
     "qty": 20
    }

@@ -11,7 +11,6 @@
    "id": "b690225106467",
    "name": "INDIA GATE SONA MASOORI RICE 5 KG",
    "short": "INDIA GATE SONA MASOORI ",
-   "cost": 425,
    "upd": {
     "sale": {
      "from": [
@@ -25,7 +24,6 @@
    "id": "b690225106092",
    "name": "INDIA GATE MOGRA BASMATI RICE 5 KG",
    "short": "INDIA GATE MOGRA BASMATI",
-   "cost": 375,
    "upd": {
     "sale": {
      "from": [
@@ -39,7 +37,6 @@
    "id": "b690225106771",
    "name": "INDIA GATE MINI MOGRA BASMATI RICE 5 KG",
    "short": "INDIA GATE MINI MOGRA BA",
-   "cost": 300,
    "upd": {
     "sale": {
      "from": [
@@ -53,7 +50,6 @@
    "id": "b690225104197",
    "name": "INDIA GATE MINI MOGRA BASMATI RICE 10 KG",
    "short": "INDIA GATE MINI MOGRA BA",
-   "cost": 590,
    "upd": {
     "sale": {
      "from": [
@@ -67,7 +63,6 @@
    "id": "b690225106788",
    "name": "INDIA GATE MINI MOGRA II BASMATI RICE 5 KG",
    "short": "INDIA GATE MINI MOGRA II",
-   "cost": 235,
    "upd": {
     "sale": {
      "from": [
@@ -81,7 +76,6 @@
    "id": "b690225103138",
    "name": "INDIA GATE DUBAR BASMATI RICE 5 KG",
    "short": "INDIA GATE DUBAR BASMATI",
-   "cost": 610,
    "upd": {
     "sale": {
      "from": [
@@ -95,7 +89,6 @@
    "id": "b690225101134",
    "name": "INDIA GATE DUBAR BASMATI RICE 1 KG",
    "short": "INDIA GATE DUBAR BASMATI",
-   "cost": 123,
    "upd": {
     "sale": {
      "from": [
@@ -108,26 +101,22 @@
   {
    "id": "b690225101127",
    "name": "INDIA GATE TIBAR BASMATI RICE 1 KG",
-   "short": "INDIA GATE TIBAR BASMATI",
-   "cost": 128
+   "short": "INDIA GATE TIBAR BASMATI"
   },
   {
    "id": "b690225103121",
    "name": "INDIA GATE TIBAR BASMATI RICE 5 KG",
-   "short": "INDIA GATE TIBAR BASMATI",
-   "cost": 635
+   "short": "INDIA GATE TIBAR BASMATI"
   },
   {
    "id": "b690225103626",
    "name": "INDIA GATE FEAST ROZZANA BASMATI RICE 1 KG",
-   "short": "INDIA GATE FEAST ROZZANA",
-   "cost": 95
+   "short": "INDIA GATE FEAST ROZZANA"
   },
   {
    "id": "b690225103633",
    "name": "INDIA GATE FEAST ROZZANA BASMATI RICE 5 KG",
    "short": "INDIA GATE FEAST ROZZANA",
-   "cost": 479.5,
    "upd": {
     "sale": {
      "from": [

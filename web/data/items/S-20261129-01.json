@@ -21,7 +21,6 @@
    "barcode": "8901414000285",
    "mrp": 110,
    "sale": 110,
-   "cost": 0,
    "perPack": 0,
    "rack": "11-28",
    "ph": "ea4bb7dc",
@@ -45,7 +44,6 @@
    "barcode": "0820294212572",
    "mrp": 145,
    "sale": 145,
-   "cost": 0,
    "perPack": 0,
    "rack": "11-37",
    "ph": "f3e30e85",
@@ -69,7 +67,6 @@
    "barcode": "8909106095731",
    "mrp": 80,
    "sale": 80,
-   "cost": 0,
    "perPack": 0,
    "ph": "081e3520"
   },
@@ -86,7 +83,6 @@
    "unit": "pc",
    "mrp": 60,
    "sale": 60,
-   "cost": 0,
    "perPack": 0,
    "ph": "192c60b0"
   },
@@ -104,7 +100,6 @@
    "barcode": "8906073146329",
    "mrp": 60,
    "sale": 60,
-   "cost": 0,
    "perPack": 0,
    "ph": "a2d7f5c4"
   },
@@ -120,7 +115,6 @@
    "unit": "pc",
    "mrp": 10,
    "sale": 10,
-   "cost": 0,
    "perPack": 0,
    "ph": "4db8718d"
   },
@@ -136,7 +130,6 @@
    "unit": "pk",
    "mrp": 100,
    "sale": 100,
-   "cost": 0,
    "perPack": 10,
    "packOf": "g-amar-suhag-bridal-mehandi-cone-1-pc",
    "track": false,

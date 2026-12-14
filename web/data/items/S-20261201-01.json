@@ -20,7 +20,6 @@
    "code": "2161",
    "mrp": 0,
    "sale": 40,
-   "cost": 0,
    "track": false,
    "ph": "80d92e10"
   },
@@ -37,7 +36,6 @@
    "code": "2162",
    "mrp": 0,
    "sale": 30,
-   "cost": 0,
    "track": false,
    "ph": "69ea9b5d"
   },

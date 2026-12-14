@@ -20,7 +20,6 @@
    "unit": "kg",
    "mrp": 140,
    "sale": 140,
-   "cost": 0,
    "perPack": 1,
    "rack": "18-1",
    "ph": "363ac66c",
@@ -40,7 +39,6 @@
    "barcode": "8908014289041",
    "mrp": 140,
    "sale": 140,
-   "cost": 0,
    "perPack": 1,
    "packOf": "g-atulya-frozen-sweet-corn-loose-kg",
    "track": false,
@@ -60,7 +58,6 @@
    "unit": "pc",
    "mrp": 30,
    "sale": 30,
-   "cost": 0,
    "perPack": 0,
    "rack": "21-1",
    "ph": "01d9dcce"

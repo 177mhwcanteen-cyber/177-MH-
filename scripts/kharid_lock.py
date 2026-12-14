@@ -11,7 +11,7 @@
      bhav.json / sup.json = खाली ठूँठ {"_org","v":2,"locked":1} (पुराने फ़ोन को कुछ नहीं मिलता, org-guard ठीक)।
   ⛔ कभी नहीं: खुला भाव/सप्लायर ऐप-रिपो में, दूसरी संस्था की चाबी, पुराना बिल मिटाना।
 """
-import base64, json, os, re, subprocess, sys, time, urllib.request
+import base64, glob, hashlib, json, os, re, subprocess, sys, time, urllib.request
 
 H = os.path.dirname(os.path.abspath(__file__))
 APP = os.environ.get("KH_APP") or os.path.abspath(os.path.join(H, ".."))  # जाँच के लिए अलग फ़ोल्डर
@@ -47,6 +47,78 @@ def lock(J, kid, pk, o):
     return {"t": "vbe-kh", "v": 1, "org": o, "ts": int(time.time() * 1000), "k": [{"to": "owner", "kid": kid, "wk": b(wk)}], "iv": b(iv), "ct": b(ct)}
 
 
+def jload(f):
+    return json.load(open(f, encoding="utf8"))
+
+
+def jsave_like(f, j, raw):
+    """उसी ढाँचे में वापस लिखो जैसा था (indent=1/बिना indent, आख़िरी नई लाइन) — ताकि git में बस हटी चीज़ें दिखें"""
+    ind = 1 if raw.lstrip().startswith("{\n") else None
+    t = json.dumps(j, ensure_ascii=False, indent=ind) if ind else json.dumps(j, ensure_ascii=False, separators=(",", ":")) if '":' in raw[:200] and '": ' not in raw[:200] else json.dumps(j, ensure_ascii=False)
+    open(f, "w", encoding="utf8").write(t + ("\n" if raw.endswith("\n") else ""))
+    return t
+
+
+def strip_public(out):
+    """🔒 14-12-2026: सार्वजनिक ऐप-रिपो के बाकी ख़रीद-हिस्से निजी फ़ाइलों में (पुराने के साथ जोड़कर, कभी कम नहीं) और खुले से हटाओ:
+       • खेपें web/data/items/*.json: cost, upd.cost, bill (माल किस सप्लायर-बिल से) → app/pack-kharid.json {खेप: {क्रम: {id,cost,uc,bill}}}
+       • web/migrate.json: purchases, suppliers, items.cost/supplier, _upd का cost → app/migrate-kharid.json
+       • भैरव web/data/pehchan/index.json का pc (177 का ख़रीद भाव) → app/pehchan-pc.json
+       फ़ोन पर मालिक ही वापस जोड़ता है (se-packs/index.html khMig/se-pehchan SPC.ppcNow)।"""
+    pf, mf, cf = (os.path.join(out, x) for x in ("pack-kharid.json", "migrate-kharid.json", "pehchan-pc.json"))
+    pkp = jload(pf) if os.path.exists(pf) else {}
+    mig = jload(mf) if os.path.exists(mf) else {}
+    ppc = jload(cf) if os.path.exists(cf) else {}
+    D = os.path.join(APP, "web", "data", "items"); IDX = os.path.join(D, "index.json"); idx = jload(IDX) if os.path.exists(IDX) else None; ch = 0
+    for f in sorted(glob.glob(os.path.join(D, "*.json"))):
+        if os.path.basename(f) == "index.json": continue
+        raw = open(f, encoding="utf8").read(); j = json.loads(raw); pid = j.get("id") or os.path.basename(f)[:-5]; hit = 0
+        for i, x in enumerate(j.get("items") or []):
+            if not isinstance(x, dict): continue
+            q = {}
+            if "cost" in x: q["cost"] = x.pop("cost")
+            u = x.get("upd")
+            if isinstance(u, dict) and "cost" in u:
+                q["uc"] = u.pop("cost")
+                if not u: x.pop("upd")
+            if x.get("bill"): q["bill"] = x.pop("bill")
+            if q:
+                pkp.setdefault(pid, {}).setdefault(str(i), {"id": x.get("id")}).update(q); hit = 1
+        if hit:
+            t = jsave_like(f, j, raw); ch += 1
+            if idx:
+                for P in idx.get("packs", []):
+                    if P.get("id") == pid: P["sha"] = hashlib.sha1(t.encode()).hexdigest()[:10]
+    if ch and idx:
+        raw = open(IDX, encoding="utf8").read(); jsave_like(IDX, idx, raw)
+    mp = os.path.join(APP, "web", "migrate.json")
+    if os.path.exists(mp):
+        raw = open(mp, encoding="utf8").read(); m = json.loads(raw); hit = 0
+        for col in ("purchases", "suppliers"):
+            if m.get(col):
+                mig.setdefault(col, {}).update(m[col]); m[col] = {}; hit = 1
+        for iid, d in (m.get("items") or {}).items():
+            q = {k: d.pop(k) for k in ("cost", "supplier") if k in d}
+            if q: mig.setdefault("items", {}).setdefault(iid, {}).update(q); hit = 1
+        for col, docs in (m.get("_upd") or {}).items():
+            for iid, f in list(docs.items()):
+                if isinstance(f, dict) and "cost" in f:
+                    mig.setdefault("_upd", {}).setdefault(col, {}).setdefault(iid, {})["cost"] = f.pop("cost"); hit = 1
+                    if not f: docs.pop(iid)
+        if hit: jsave_like(mp, m, raw)
+    pp = os.path.join(APP, "web", "data", "pehchan", "index.json")
+    if os.path.exists(pp):
+        raw = open(pp, encoding="utf8").read(); P = json.loads(raw); hit = 0
+        for x in P.get("items") or []:
+            if isinstance(x, dict) and "pc" in x:
+                v = x.pop("pc"); hit = 1
+                if v not in (None, "", 0): ppc[str(x.get("id"))] = v
+        if hit: jsave_like(pp, P, raw)
+    for f, v in ((pf, pkp), (mf, mig), (cf, ppc)):
+        if v or os.path.exists(f): json.dump(v, open(f, "w", encoding="utf8"), ensure_ascii=False, indent=1, sort_keys=True)
+    return pkp, mig, ppc
+
+
 def main(a):
     if not a:
         print(__doc__); sys.exit(1)
@@ -80,12 +152,15 @@ def main(a):
         json.dump(lp, open(lpf, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         if n0 < 0:
             json.dump(ph, open(php, "w", encoding="utf8"), ensure_ascii=False)
+    pkp, mig, ppc = strip_public(out)
     kid, pk = owner_pub()
     os.makedirs(KD, exist_ok=True)
-    json.dump(lock({"bhav": bh, "sup": sp, "lp": lp}, kid, pk, o), open(os.path.join(KD, "kh.vbe.json"), "w", encoding="utf8"), separators=(",", ":"))
+    json.dump(lock({"bhav": bh, "sup": sp, "lp": lp, "pk": pkp, "mig": mig, "ppc": ppc}, kid, pk, o), open(os.path.join(KD, "kh.vbe.json"), "w", encoding="utf8"), separators=(",", ":"))
     for f in ("bhav.json", "sup.json"):
         json.dump({"_org": o, "v": 2, "locked": 1, "items": {}}, open(os.path.join(KD, f), "w", encoding="utf8"), separators=(",", ":"))
-    print(f"🔒 kh.vbe.json बना (मालिक-चाबी {kid}) · {bh.get('bills', 0)} बिल · ऐप के {len(bh.get('items', {}))} भाव + {len(sp.get('items', {}))} सप्लायर + पहचान-सूची के {len(lp)} पुराने भाव — खुले में कुछ नहीं")
+    npk = sum(len(v) for v in pkp.values())
+    print(f"🔒 kh.vbe.json बना (मालिक-चाबी {kid}) · {bh.get('bills', 0)} बिल · ऐप के {len(bh.get('items', {}))} भाव + {len(sp.get('items', {}))} सप्लायर + पहचान-सूची के {len(lp)} पुराने भाव"
+          f" + खेपों की {npk} पंक्ति + migrate के {sum(len(v) for v in mig.values())} + 177-भाव {len(ppc)} — खुले में कुछ नहीं")
 
 
 if __name__ == "__main__":

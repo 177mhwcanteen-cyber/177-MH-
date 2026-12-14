@@ -143,6 +143,9 @@ SPK.apply=async function(force){
       if(!SE.orgOk(pk.org)){say(SE.orgErr(pk.org)+" (खेप "+P.id+")");continue}
       /* 22-11: नई तरह की खेप (inq/upd/बारकोड जोड़ना) पुराने ऐप-कोड से चढ़ी तो अधूरी रह गई → "min" से नया ऐप होने तक रुको (done नहीं) */
       if(pk.min&&/^1\.\d+/.test(SE.version||"")&&+String(SE.version).split(".")[1]<+String(pk.min).split(".")[1]){say("📦 खेप "+P.id+" के लिए पहले 🔄 ऐप अपडेट करें");continue}
+      /* 🔒 14-12-2026: खेप में ख़रीद भाव (cost, upd.cost) और बिल का नाम अब खुले नहीं — मालिक की ताले वाली फ़ाइल kh.vbe.json "pk"[खेप][क्रम] से वापस (scripts/kharid_lock.py) */
+      try{const K=window.SPC&&SPC.khAll?await SPC.khAll():null,Q=K&&K.pk&&K.pk[P.id];if(Q)pk.items.forEach((x,i)=>{const q=Q[i];if(!x||!q||q.id!==x.id)return;
+        if(q.cost!=null&&x.cost==null)x.cost=q.cost;if(q.uc)x.upd={...(x.upd||{}),cost:q.uc};if(q.bill&&!x.bill)x.bill=q.bill})}catch(e){}
       const R={add:0,fill:0,same:0,cnt:0,co:0,lbl:0,bad:0,inq:0,upd:0};
       for(const c of (Array.isArray(pk.companies)?pk.companies:[]))try{await company(c,P.id,R)}catch(e){R.bad++}
       /* पहले पीस वाले, फिर पैकेट (packOf को पीस मिल जाए) */

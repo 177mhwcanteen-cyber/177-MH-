@@ -12,40 +12,35 @@
    "name": "20-20 CASHEW CHOICE PREMIUM QUALITY 250 G",
    "short": "20-20 CASHEW CHOICE PREM",
    "unit": "pc",
-   "inq": 48,
-   "bill": "lakecity-2813"
+   "inq": 48
   },
   {
    "id": "b8906079510872",
    "name": "20-20 BRAIN NUT WALNUT KERNELS 250 G BOX",
    "short": "20-20 BRAIN NUT WALNUT K",
    "unit": "pc",
-   "inq": 24,
-   "bill": "lakecity-2813"
+   "inq": 24
   },
   {
    "id": "b8906079510834",
    "name": "20-20 CHIA SEED 200 G JAR",
    "short": "20-20 CHIA SEED 200 G JA",
    "unit": "pc",
-   "inq": 30,
-   "bill": "lakecity-2813"
+   "inq": 30
   },
   {
    "id": "b8906079510520",
    "name": "20-20 ANJEER DAILY NEEDS DRY FIG 250 G BOX",
    "short": "20-20 ANJEER DAILY NEEDS",
    "unit": "pc",
-   "inq": 24,
-   "bill": "lakecity-2813"
+   "inq": 24
   },
   {
    "id": "b8906079510063",
    "name": "20-20 ANJEER SILVER PREMIUM DRY FIG 500 G BOX",
    "short": "20-20 ANJEER SILVER PREM",
    "unit": "pc",
-   "inq": 12,
-   "bill": "lakecity-2813"
+   "inq": 12
   }
  ],
  "min": "1.221"

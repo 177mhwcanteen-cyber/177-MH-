@@ -55,6 +55,7 @@
      (openings/cnt_<id>, kind:"count"), सेटिंग में "📦 GitHub से सामान" कार्ड, "चालू" लिखकर ▶ = pstock + stockLog
      + settings/main.live।
    • scripts/pack.py add|check: mh177-pack (v5) या mh177-stock (ZIP v4.8) → खेप + फोटो ≤20 KB + index.json + जाँच।
+   • 🔒 14-12-2026: pack.py add के बाद हमेशा `python3 scripts/kharid_lock.py /home/claude/mh177-hisab` (खेप का cost/upd.cost/bill निजी हिसाब-रिपो + kh.vbe.json ताले में; खुले में रहा तो org-guard build रोकेगा)। फिर दोनों रिपो push।
    • scripts/build.mjs: web/data और web/p सिर्फ़ dist (Pages) में, OTA ज़िप में नहीं।
    • टेस्ट: tests/packs.py। ZIP: docs/सामान-AI-ZIP-v4.8/00a-v5-नया-तरीका-पहले-पढ़ें.txt।
    • बिलिंग: विक्रम जी खुद बताएँगे। तब तक कोई "चालू" नहीं दबाएगा।

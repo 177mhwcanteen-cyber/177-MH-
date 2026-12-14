@@ -21,7 +21,6 @@
    "barcode": "8902433030598",
    "mrp": 10,
    "sale": 10,
-   "cost": 0,
    "perPack": 0,
    "rack": "22-1",
    "ph": "729eb13c",
@@ -44,7 +43,6 @@
    "barcode": "8904380700012",
    "mrp": 60,
    "sale": 60,
-   "cost": 0,
    "perPack": 0,
    "ph": "1c7beb2c",
    "open": {
@@ -65,7 +63,6 @@
    "unit": "pc",
    "mrp": 60,
    "sale": 60,
-   "cost": 0,
    "perPack": 0,
    "ph": "375fdca6",
    "open": {
@@ -87,7 +84,6 @@
    "barcode": "8906020732698",
    "mrp": 10,
    "sale": 10,
-   "cost": 0,
    "perPack": 0,
    "ph": "cdd368fb",
    "open": {

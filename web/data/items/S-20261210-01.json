@@ -21,7 +21,6 @@
    "barcode": "8901262030465",
    "mrp": 350,
    "sale": 350,
-   "cost": 340,
    "ph": "ce8ee1a2",
    "open": {
     "qty": 10
@@ -41,7 +40,6 @@
    "barcode": "8901262178761",
    "mrp": 170,
    "sale": 170,
-   "cost": 140,
    "ph": "cdf356bf",
    "open": {
     "qty": 10
@@ -61,7 +59,6 @@
    "barcode": "8901262178747",
    "mrp": 160,
    "sale": 160,
-   "cost": 135,
    "ph": "e275fc59",
    "open": {
     "qty": 10
@@ -81,7 +78,6 @@
    "barcode": "8901262178808",
    "mrp": 90,
    "sale": 90,
-   "cost": 75,
    "ph": "04c60ed8",
    "open": {
     "qty": 10
@@ -90,8 +86,7 @@
   {
    "id": "b8901262302609",
    "name": "AMUL CAKE MAGIC BLACK FOREST ICE CREAM CAKE 500 ML",
-   "short": "AMUL CAKE MAGIC BLACK FO",
-   "cost": 260
+   "short": "AMUL CAKE MAGIC BLACK FO"
   }
  ]
 }

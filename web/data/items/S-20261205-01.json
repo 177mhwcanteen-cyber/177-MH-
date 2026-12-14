@@ -20,7 +20,6 @@
    "barcode": "8901571013340",
    "mrp": 10,
    "sale": 10,
-   "cost": 0,
    "perPack": 0,
    "ph": "886c5e99"
   },
@@ -38,7 +37,6 @@
    "barcode": "8901262260114",
    "mrp": 76,
    "sale": 76,
-   "cost": 0,
    "perPack": 0,
    "rack": "18-1",
    "ph": "e49ddd20"
@@ -57,7 +55,6 @@
    "barcode": "8901262202381",
    "mrp": 50,
    "sale": 50,
-   "cost": 0,
    "perPack": 0,
    "rack": "18-1",
    "ph": "0ff168a0"

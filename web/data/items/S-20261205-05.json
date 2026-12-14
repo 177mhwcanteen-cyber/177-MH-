@@ -18,7 +18,6 @@
    "unit": "pc",
    "mrp": 50,
    "sale": 50,
-   "cost": 0,
    "perPack": 0,
    "rack": "11-35",
    "ph": "75f0ad02"
@@ -34,7 +33,6 @@
    "unit": "pc",
    "mrp": 50,
    "sale": 50,
-   "cost": 0,
    "perPack": 0,
    "rack": "11-35",
    "ph": "55e5b1e8"
