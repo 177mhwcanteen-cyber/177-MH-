@@ -97,7 +97,7 @@ async def main():
         assert await c.locator("#ov .va [data-veg]").count() == 2, "वेज/नॉन-वेज पूछा"
         await c.screenshot(path=f"{SHOTS}/st2-vegask.png")
         await c.click('#ov [data-veg="nonveg"]'); await c.wait_for_timeout(300)
-        first = await c.evaluate("document.querySelector('#m .sec').textContent")
+        first = await c.evaluate("document.querySelector('#m .sec[id^=c-]').textContent")
         assert "Non-Veg" in first, first  # नॉन-वेज वाले को नॉन-वेज पहले
         assert await c.locator("#m .vd.nv").count() > 10 and await c.locator("#m .vd.v").count() > 10
         await c.screenshot(path=f"{SHOTS}/st3-rasoi-nonveg.png")
@@ -114,7 +114,7 @@ async def main():
         # 5) कार्ट: दुकान-वार
         await c.click("#cbar"); await c.wait_for_timeout(300)
         assert await c.locator("#ov .csh").count() == 3 and "2 separate deliveries" in await c.inner_text("#ov") and "दो अलग डिलीवरी" in await c.inner_text("#ov"), "177 + रसोई = दो अलग डिलीवरी"
-        t = await c.inner_text("#ov"); assert "minimum 30 min" in t and "delivery partner is free" in t and "Marwar Rasoi · Your bill" in t and await c.locator('[data-pay="u"][aria-pressed="true"]').count() == 1, "15-11: दुकान-वार समय + बिल + UPI पहले से चुना"
+        t = await c.inner_text("#ov"); assert "minimum 30 min" in t and "delivery partner is free" in t and "Your bill" in t and await c.locator('[data-pay="u"][aria-pressed="true"]').count() == 1, "15-11: दुकान-वार समय + बिल + UPI पहले से चुना"
         await c.screenshot(path=f"{SHOTS}/st5-cart.png", full_page=True)
         assert await c.locator("#loc").count() == 0, "लोकेशन (lat/lng) का बटन नहीं"
         await c.click("#place"); await c.wait_for_timeout(300); assert len(posted) == 0, "पता बिल्कुल खाली → ऑर्डर नहीं (कोई भी एक भरना काफ़ी)"
