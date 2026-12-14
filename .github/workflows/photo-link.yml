@@ -2,6 +2,7 @@
 # web/p को कभी नहीं छूता — जाँच-शीट (scripts/photo_pick.py) पर विक्रम जी की "हाँ" के बाद ही Claude web/p में लगाता है।
 # चलाना: docs/photo-links*.csv (number,product_id,…,image_url,backup_image_url,…) बदलो/push करो, या Actions → photo-link → Run
 # दोनों सूचियाँ: docs/photo-links.csv (researched) + docs/photo-links-pehli.csv — हर अलग लिंक एक उम्मीदवार · ⛔ तम्बाकू कभी नहीं
+# 14-12: page_url (दुकान-पेज) से भी फोटो निकलती है — scripts/link_photos.py page_imgs
 name: photo-link
 on:
   push:
