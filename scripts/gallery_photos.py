@@ -16,7 +16,9 @@
 import hashlib, io, json, os, re, sys, time, random, urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import link_photos  # noqa: E402
 from link_photos import get, read_rows, load_items, is_tob, jl, IMG_META  # noqa: E402
+link_photos.GET_TIMEOUT = 20  # 3 कोशिशें वही, बस अटकी साइट पर कम इंतज़ार
 
 PER = 3  # 📜 15-12 पक्का नियम (विक्रम जी): ऑनलाइन सिर्फ़ 1-2 फोटो (आगे + पीछे) — यहाँ चुनने लायक 3 उम्मीदवार ही रखते हैं, ताकि शाखा भी हल्की रहे
 MIN_SIDE = 300

@@ -78,7 +78,10 @@ def is_off(url, source):
     return "openfoodfacts" in (url or "").lower() or "open food facts" in (source or "").lower() or "openfoodfacts" in (source or "").lower()
 
 
-def get(url, tries=3, accept="image/avif,image/webp,image/apng,image/*,*/*;q=0.8"):
+GET_TIMEOUT = 40  # गैलरी 20 करती है (धीमी साइटें पूरा दौर न खा जाएँ)
+
+
+def get(url, tries=3, accept="image/avif,image/webp,image/apng,image/*,*/*;q=0.8", timeout=None):
     """(bytes, कारण) — ब्राउज़र जैसा, 3 बार"""
     host = urllib.parse.urlsplit(url)
     hdr = {"User-Agent": UA, "Accept": accept, "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
@@ -86,7 +89,7 @@ def get(url, tries=3, accept="image/avif,image/webp,image/apng,image/*,*/*;q=0.8
     why = "डाउनलोड नहीं हुई"
     for k in range(tries):
         try:
-            r = urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=40)
+            r = urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=timeout or GET_TIMEOUT)
             data = r.read(MAX_BYTES + 1)
             if len(data) > MAX_BYTES:
                 return None, "15 MB से बड़ी"
