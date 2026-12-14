@@ -169,7 +169,7 @@ def to_jpg(data):
 def read_rows(repo):
     """docs/photo-links*.csv — सारी फ़ाइलें (विक्रम जी 14-12: "दोनों पर काम करना है")"""
     rows = []
-    for f in sorted(glob.glob(os.path.join(repo, "docs/photo-links*.csv"))):
+    for f in sorted(glob.glob(os.path.join(repo, "docs/photo-links*.csv")) + glob.glob(os.path.join(repo, "docs/photo-links/*.csv"))):
         for r in csv.DictReader(open(f, encoding="utf-8-sig", newline="")):
             r = {(k or "").strip().lower(): (v or "").strip() for k, v in r.items()}
             r["_csv"] = os.path.basename(f); rows.append(r)
@@ -200,9 +200,9 @@ def main():
             continue
         g = groups.setdefault(pid, {"rows": [], "urls": [], "pages": []})
         g["rows"].append(r)
-        pu = r.get("page_url", "")
-        if re.match(r"https?://", pu, re.I) and pu not in [x[0] for x in g["pages"]]:
-            g["pages"].append((pu, r))
+        for pu in (r.get("page_url", ""), r.get("backup_page_url", "")):
+            if re.match(r"https?://", pu, re.I) and pu not in [x[0] for x in g["pages"]]:
+                g["pages"].append((pu, r))
         for u in (r.get("image_url", ""), r.get("backup_image_url", ""), r.get("url", "")):
             if re.match(r"https?://", u, re.I) and u not in [x[0] for x in g["urls"]]:
                 g["urls"].append((u, r))

@@ -6,7 +6,7 @@
 name: photo-link
 on:
   push:
-    paths: ["docs/photo-links*.csv", "docs/photo-jaanch.json"]
+    paths: ["docs/photo-links*.csv", "docs/photo-links/**", "docs/photo-jaanch.json"]
   workflow_dispatch:
     inputs:
       force:

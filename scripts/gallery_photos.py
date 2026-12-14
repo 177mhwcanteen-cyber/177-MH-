@@ -2,7 +2,7 @@
 """🖼️ ऑनलाइन ऑर्डर पेज की फोटो-गैलरी (14-12-2026 रात, विक्रम जी का पक्का फ़ैसला)
 
 1. ऐप में सिर्फ़ 1 मुख्य फोटो (web/p, ≤20 KB) — यह स्क्रिप्ट उसे कभी नहीं छूती।
-2. ऑर्डर पेज पर हर सामान की 4-5 फोटो: docs/photo-links*.csv के हर page_url (और image_url/backup_image_url) से
+2. ऑर्डर पेज पर हर सामान की 4-5 फोटो: docs/photo-links*.csv + docs/photo-links/*.csv के हर page_url/backup_page_url (और image_url/backup_image_url) से
    gallery / JSON-LD / og:image की सारी फोटो → <out>/g/<product_id>_1.jpg … _5.jpg (हर एक ≤40 KB, सफ़ेद पृष्ठभूमि)।
 3. पहले BigBasket, JioMart, StarQuik, कंपनी की साइट; Amazon/Flipkart/Blinkit सिर्फ़ जब और न मिले (5 से कम)।
    हर पेज के बीच 2-3 सेकंड रुको, 3 बार कोशिश, रुकावट हो तो छोड़कर index में लिखो (blocked)।
@@ -160,9 +160,9 @@ def main():
         for u in (r.get("image_url", ""), r.get("backup_image_url", ""), r.get("url", "")):
             if re.match(r"https?://", u) and u not in L["img"]:
                 L["img"].append(u)
-        pu = r.get("page_url", "")
-        if re.match(r"https?://", pu) and pu not in L["page"]:
-            L["page"].append(pu)
+        for pu in (r.get("page_url", ""), r.get("backup_page_url", "")):
+            if re.match(r"https?://", pu) and pu not in L["page"]:
+                L["page"].append(pu)
     pids = [p for p in order if links[p]["img"] or links[p]["page"]]
     pids = only or pids[offset:offset + limit]
     print(f"🖼️ {len(pids)} सामान (कुल लिंक वाले {len([p for p in order if links[p]['img'] or links[p]['page']])})")
