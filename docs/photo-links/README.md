@@ -17,6 +17,10 @@ Per product only 1-2 photos: the **front** (app + online) and the **back** (onli
 - `photo-links-BATCH-04-GEMINI.csv`: Gemini BATCH-04 (G0151-G0200). G0170, G0171, G0182, G0190, G0191, G0192, G0200: page size may differ from our pack, change the app main photo only after checking by eye.
 - `photo-links-B01-GEMINI.csv`: Gemini B01 (40 big-brand products, 40 pages). G0046, G0048, G0146, G0212, G0213, G0354, G0186: size differs, check by eye.
 - `photo-links-SET02-GEMINI.csv`: Gemini SET-02 (50 pages). Size differs: G0014, G0026, G0278, G0245, G0417, G0285, G0286. G0075 link is the 950 g pack (ours 400 g); G0287 page is a 5-soap set: app main photo only after checking by eye. Unbranded G0242, G0378, G0394, G0409: online gallery only.
+- `photo-links-SET03-GEMINI.csv`: Gemini SET-03 (39 pages). Size differs: G0470 (70 ml page), G0535 (26.4 g page), G0494 (50 g page): app main photo only after checking by eye. G0507: foreign shop.
+- `photo-links-SET04-GEMINI.csv`: Gemini SET-04 (39 pages). ⛔ G0034: page is black-pepper cashew, ours is salted — never use its photos. Check by eye: G0028 (2×250 g pack), G0577 (different barcode on page), G0330 (shop in Bhutan).
+- `photo-links-SET05-GEMINI.csv`: Gemini SET-05 (43 of 50 pages). Size differs, app main photo only after checking by eye: G0222 (1 kg page, ours 500 g), G0406 (2×500 g pack), G0426 (no weight shown), G0464 (40 g page, ours 10 g).
+- `photo-links-SET06-GEMINI.csv`: Gemini SET-06 (42 of 50 pages). Size differs, app main photo only after checking by eye: G0199 (350 g page, ours 300 g), G0298 (6-pen pack), G0514 (different pack on page). G0485 Patel mamra, G0511/G0512 Roaven: company page, check size.
 - `177_MH_FIRST_100_PHOTO_LINKS.csv`: ChatGPT की 626-सूची के पहले 100; पंक्तियाँ `docs/photo-links.csv` में भी।
 
 Scripts `scripts/link_photos.py` (main photo candidates → branch foto-web) and `scripts/gallery_photos.py`
