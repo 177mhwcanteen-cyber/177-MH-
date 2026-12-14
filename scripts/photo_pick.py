@@ -222,7 +222,7 @@ def apply(ch_p, off_dir, web_dir, pid, only=None):
         print("कुछ नहीं बदला"); return
     tmp = os.path.join("/tmp", pid + ".json")
     json.dump({"app": "mh177-pack", "id": pid, "date": today, "by": "विक्रम जी",
-               "note": f"फोटो बदली {today}: OFF/कंपनी की साफ़ सामने वाली फोटो (विक्रम जी की हाँ के बाद) — upd ph; पुरानी foto-web/old में", "items": out},
+               "note": f"फोटो बदली {today}: OFF/कंपनी/दुकान की साफ़ सामने वाली पैकेट-फोटो (विक्रम जी की हाँ के बाद) — upd ph; पुरानी foto-web/old में", "items": out},
               open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     pack.add(tmp)
     json.dump(cr_off, open(cr_off_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -327,5 +327,26 @@
   "src": "https://world.openfoodfacts.org/product/8901262260114",
   "license": "CC BY-SA 3.0 — Open Food Facts contributors",
   "date": "2026-12-08"
+ },
+ "b8901262151863": {
+  "name": "AMUL FRESH CREAM 250ML",
+  "bc": "8901262151863",
+  "src": "https://world.openfoodfacts.org/product/8901262151863",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-14"
+ },
+ "b8901786531004": {
+  "name": "EVEREST SHAHI PANEER MASALA BOX",
+  "bc": "8901786531004",
+  "src": "https://world.openfoodfacts.org/product/8901786531004",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-14"
+ },
+ "b7622202846816": {
+  "name": "CADBURY FUSE 43G",
+  "bc": "7622202846816",
+  "src": "https://world.openfoodfacts.org/product/7622202846816",
+  "license": "CC BY-SA 3.0 — Open Food Facts contributors",
+  "date": "2026-12-14"
  }
 }

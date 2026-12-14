@@ -1,0 +1,484 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261214-21",
+ "date": "2026-12-14",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 2026-12-14: OFF/कंपनी/दुकान की साफ़ सामने वाली पैकेट-फोटो (विक्रम जी की हाँ के बाद) — upd ph; पुरानी foto-web/old में",
+ "items": [
+  {
+   "id": "b8901262070096",
+   "name": "AMUL ALMOND BAR CHOCOLATE 35G",
+   "short": "AMUL ALMOND BAR CHOCOLAT",
+   "upd": {
+    "ph": {
+     "from": "510a5148",
+     "to": "3aeac4df"
+    }
+   }
+  },
+  {
+   "id": "b8901786260508",
+   "name": "EVEREST BLACK PEPPER POWDER 50 G",
+   "short": "EVEREST BLACK PEPPER POW",
+   "upd": {
+    "ph": {
+     "from": [
+      "e9138880",
+      "d5262de5"
+     ],
+     "to": "7271dbb3"
+    }
+   }
+  },
+  {
+   "id": "b8901262174619",
+   "name": "AMUL AMERICAN NUTS ICE CREAM CUP 125 ML",
+   "short": "AMUL AMERICAN NUTS ICE C",
+   "upd": {
+    "ph": {
+     "from": [
+      "fa583601",
+      "04189bee"
+     ],
+     "to": "bc9c99c8"
+    }
+   }
+  },
+  {
+   "id": "b8901786060504",
+   "name": "EVEREST CHAAT MASALA 50 G",
+   "short": "EVEREST CHAAT MASALA 50 ",
+   "upd": {
+    "ph": {
+     "from": [
+      "1cde874a",
+      "af624127"
+     ],
+     "to": "f0263664"
+    }
+   }
+  },
+  {
+   "id": "b8901262151344",
+   "name": "AMUL BADAM SHAKERS CAN",
+   "short": "AMUL BADAM SHAKERS CAN",
+   "upd": {
+    "ph": {
+     "from": "f1a0bde5",
+     "to": "7ccead5b"
+    }
+   }
+  },
+  {
+   "id": "b8901786065004",
+   "name": "EVEREST CHAAT MASALA 500 G",
+   "short": "EVEREST CHAAT MASALA 500",
+   "upd": {
+    "ph": {
+     "from": [
+      "5dc750aa",
+      "471fb945"
+     ],
+     "to": "c2f57e06"
+    }
+   }
+  },
+  {
+   "id": "g-everest-chaat-masala-500g",
+   "name": "EVEREST CHAAT MASALA 500G",
+   "short": "EVEREST CHAAT MASALA 500",
+   "upd": {
+    "ph": {
+     "from": "6ed920f2",
+     "to": "c2f57e06"
+    }
+   }
+  },
+  {
+   "id": "b8901786091003",
+   "name": "EVEREST CHHOLE MASALA 100 G",
+   "short": "EVEREST CHHOLE MASALA 10",
+   "upd": {
+    "ph": {
+     "from": [
+      "ea0eaec9",
+      "3ad3a220"
+     ],
+     "to": "ffac0b23"
+    }
+   }
+  },
+  {
+   "id": "b8901262176767",
+   "name": "AMUL BOMBAY KULFI DRY FRUITS 60 ML",
+   "short": "AMUL BOMBAY KULFI DRY FR",
+   "upd": {
+    "ph": {
+     "from": [
+      "dbade410",
+      "387d4cc1"
+     ],
+     "to": "d46f0453"
+    }
+   }
+  },
+  {
+   "id": "b8901262175821",
+   "name": "AMUL BUTTERSCOTCH BLISS ICE CREAM CUP 125 ML",
+   "short": "AMUL BUTTERSCOTCH BLISS ",
+   "upd": {
+    "ph": {
+     "from": [
+      "ee46f85c",
+      "41000d01"
+     ],
+     "to": "2c6c2537"
+    }
+   }
+  },
+  {
+   "id": "b8901786160501",
+   "name": "EVEREST CHICKEN MASALA 50 G",
+   "short": "EVEREST CHICKEN MASALA 5",
+   "upd": {
+    "ph": {
+     "from": [
+      "e40366a0",
+      "6a5a24f1"
+     ],
+     "to": "4b7ce4eb"
+    }
+   }
+  },
+  {
+   "id": "b8901786240500",
+   "name": "EVEREST CUMIN (JEERA) POWDER 50 G",
+   "short": "EVEREST CUMIN (JEERA) PO",
+   "upd": {
+    "ph": {
+     "from": [
+      "67856244",
+      "93546ed3"
+     ],
+     "to": "4864b38b"
+    }
+   }
+  },
+  {
+   "id": "b8901262020015",
+   "name": "AMUL CHEESE SLICES 200 G (10 SLICES)",
+   "short": "AMUL CHEESE SLICES 200 G",
+   "upd": {
+    "ph": {
+     "from": [
+      "4cd77063",
+      "ba9b2c52"
+     ],
+     "to": "bf76b897"
+    }
+   }
+  },
+  {
+   "id": "b8901262071246",
+   "name": "AMUL CHOCOLATE SYRUP 250 G",
+   "short": "AMUL CHOCOLATE SYRUP 250",
+   "upd": {
+    "ph": {
+     "from": [
+      "4f07f132",
+      "d900ce50"
+     ],
+     "to": "e840bc67"
+    }
+   }
+  },
+  {
+   "id": "b8901262030564",
+   "name": "AMUL COW GHEE 200 ML JAR",
+   "short": "AMUL COW GHEE 200 ML JAR",
+   "upd": {
+    "ph": {
+     "from": "2887f021",
+     "to": "1568136b"
+    }
+   }
+  },
+  {
+   "id": "b8901262151863",
+   "name": "AMUL FRESH CREAM 250ML",
+   "short": "AMUL FRESH CREAM 250ML",
+   "upd": {
+    "ph": {
+     "from": "9a751bd1",
+     "to": "038a7ff4"
+    }
+   }
+  },
+  {
+   "id": "b8901262300681",
+   "name": "AMUL KAJU MALAI KULFI 60 ML",
+   "short": "AMUL KAJU MALAI KULFI 60",
+   "upd": {
+    "ph": {
+     "from": [
+      "d7770ffb",
+      "00d6a163"
+     ],
+     "to": "088530b5"
+    }
+   }
+  },
+  {
+   "id": "b8901786531004",
+   "name": "EVEREST SHAHI PANEER MASALA BOX",
+   "short": "EVEREST SHAHI PANEER MAS",
+   "upd": {
+    "ph": {
+     "from": "486c17ad",
+     "to": "705cedf0"
+    }
+   }
+  },
+  {
+   "id": "b8901262176637",
+   "name": "AMUL KASHMIRI KULFI KESAR 60 ML",
+   "short": "AMUL KASHMIRI KULFI KESA",
+   "upd": {
+    "ph": {
+     "from": [
+      "ea896a19",
+      "5bd80f4b"
+     ],
+     "to": "ae25107e"
+    }
+   }
+  },
+  {
+   "id": "b8901262150477",
+   "name": "AMUL KOOL CAFE 200ML BOTTLE",
+   "short": "AMUL KOOL CAFE 200ML BOT",
+   "upd": {
+    "ph": {
+     "from": "11bd75db",
+     "to": "b16181e5"
+    }
+   }
+  },
+  {
+   "id": "b8901262152228",
+   "name": "AMUL KOOL ELAICHI FLAVOURED MILK 180ML",
+   "short": "AMUL KOOL ELAICHI FLAVOU",
+   "upd": {
+    "ph": {
+     "from": [
+      "7b38de35",
+      "6543e9f8"
+     ],
+     "to": "9165f6e5"
+    }
+   }
+  },
+  {
+   "id": "b8901262152341",
+   "name": "AMUL KOOL GOLD PREMIUM KESAR FLAVOURED MILK",
+   "short": "AMUL KOOL GOLD PREMIUM K",
+   "upd": {
+    "ph": {
+     "from": [
+      "639d4ade",
+      "6ace3e9e"
+     ],
+     "to": "8be94726"
+    }
+   }
+  },
+  {
+   "id": "b8901262151658",
+   "name": "AMUL MANGO LASSI 1 LTR",
+   "short": "AMUL MANGO LASSI 1 LTR",
+   "upd": {
+    "ph": {
+     "from": "cd6854fe",
+     "to": "4c5bd834"
+    }
+   }
+  },
+  {
+   "id": "b8901262030465",
+   "name": "AMUL PURE GHEE 500ML JAR",
+   "short": "AMUL PURE GHEE 500ML JAR",
+   "upd": {
+    "ph": {
+     "from": "ce8ee1a2",
+     "to": "ab032abb"
+    }
+   }
+  },
+  {
+   "id": "b8901262176606",
+   "name": "AMUL RAJASTHANI KULFI KEWDA 60 ML",
+   "short": "AMUL RAJASTHANI KULFI KE",
+   "upd": {
+    "ph": {
+     "from": [
+      "4dd14f5d",
+      "e8699942"
+     ],
+     "to": "b22356f5"
+    }
+   }
+  },
+  {
+   "id": "b8901262176521",
+   "name": "AMUL RAJBHOG KULFI 60 ML",
+   "short": "AMUL RAJBHOG KULFI 60 ML",
+   "upd": {
+    "ph": {
+     "from": [
+      "67c4b0f1",
+      "4d0ced45"
+     ],
+     "to": "6f205ca0"
+    }
+   }
+  },
+  {
+   "id": "b8901262177122",
+   "name": "AMUL TRICONE BUTTERSCOTCH 120 ML",
+   "short": "AMUL TRICONE BUTTERSCOTC",
+   "upd": {
+    "ph": {
+     "from": [
+      "c1304219",
+      "4a20ab33"
+     ],
+     "to": "a4b62e3f"
+    }
+   }
+  },
+  {
+   "id": "b8901262120029",
+   "name": "AMUL MITHAI MATE 400G TIN",
+   "short": "AMUL MITHAI MATE 400G TI",
+   "upd": {
+    "ph": {
+     "from": "b79bfca6",
+     "to": "66c7012a"
+    }
+   }
+  },
+  {
+   "id": "b8906005502575",
+   "name": "BIKAJI BAAT CHEET PAPAD MOONG URAD 400 G",
+   "short": "BIKAJI BAAT CHEET PAPAD ",
+   "upd": {
+    "ph": {
+     "from": "8be55bfc",
+     "to": "5d940907"
+    }
+   }
+  },
+  {
+   "id": "b8905950004127",
+   "name": "BIKAJI BADAM LACCHA PANCHARATNA",
+   "short": "BIKAJI BADAM LACCHA PANC",
+   "upd": {
+    "ph": {
+     "from": [
+      "cc613c3c",
+      "69c7808e"
+     ],
+     "to": "c552f823"
+    }
+   }
+  },
+  {
+   "id": "b8905950003434",
+   "name": "BIKAJI BIKANERI BHUJIA 400 G",
+   "short": "BIKAJI BIKANERI BHUJIA 4",
+   "upd": {
+    "ph": {
+     "from": [
+      "ab7c84ee",
+      "0567e858"
+     ],
+     "to": "64e27ba6"
+    }
+   }
+  },
+  {
+   "id": "b7622202330353",
+   "name": "CADBURY 5 STAR 3D 40G",
+   "short": "CADBURY 5 STAR 3D 40G",
+   "upd": {
+    "ph": {
+     "from": "af010d47",
+     "to": "99d61461"
+    }
+   }
+  },
+  {
+   "id": "b7622202324758",
+   "name": "CADBURY DAIRY MILK CRISPELLO 35G",
+   "short": "CADBURY DAIRY MILK CRISP",
+   "upd": {
+    "ph": {
+     "from": "57bc2fdd",
+     "to": "4a260cbe"
+    }
+   }
+  },
+  {
+   "id": "b7622202842269",
+   "name": "CADBURY DAIRY MILK SILK HAZELNUT",
+   "short": "CADBURY DAIRY MILK SILK ",
+   "upd": {
+    "ph": {
+     "from": "edd054ac",
+     "to": "19f97720"
+    }
+   }
+  },
+  {
+   "id": "b7622202846816",
+   "name": "CADBURY FUSE 43G",
+   "short": "CADBURY FUSE 43G",
+   "upd": {
+    "ph": {
+     "from": "b099254d",
+     "to": "9f3a15f9"
+    }
+   }
+  },
+  {
+   "id": "b8901764012501",
+   "name": "COCA-COLA ORIGINAL TASTE 2.5L",
+   "short": "COCA-COLA ORIGINAL TASTE",
+   "upd": {
+    "ph": {
+     "from": [
+      "689923aa",
+      "8f52126d"
+     ],
+     "to": "e53dab40"
+    }
+   }
+  },
+  {
+   "id": "b8901764012914",
+   "name": "COCA-COLA ORIGINAL TASTE 250 ML",
+   "short": "COCA-COLA ORIGINAL TASTE",
+   "upd": {
+    "ph": {
+     "from": [
+      "0fe3b967",
+      "2921e18f"
+     ],
+     "to": "df646e0e"
+    }
+   }
+  }
+ ]
+}
