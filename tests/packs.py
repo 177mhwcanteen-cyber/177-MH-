@@ -98,7 +98,7 @@ async def main():
         b = await pg.evaluate("(()=>{const i=item('x7008');return [i.ph,i.phid,SE.photoSrc(i),!!item('ff-burger'),!!item('ff-ghost')]})()")
         assert b[0] == "bb12" and b[1] == "ff-burger" and "p/ff-burger.jpg" in b[2] and not b[3] and not b[4], (r3, b)
         # जिसका स्टॉक पहले से है: गिनती रुकी रहे, ▶ "चालू" से ही बदले
-        await pg.evaluate("window.__MOCK__['openings']=window.__MOCK__['openings']||{};window.__MOCK__['openings']['cnt_b8901786140503']={kind:'count',itemId:'b8901786140503',qty:7,done:false,pack:'X',ts:Date.now()+1000}")
+        await pg.evaluate("window.__MOCK__['openings']=window.__MOCK__['openings']||{};window.__MOCK__['openings']['cnt_b8901786140503']={kind:'count',itemId:'b8901786140503',qty:7,done:false,pack:'X',ts:Date.now()+1000};SPK._cnt=null")  # 14-12: गिनती की 5 मिनट याद — नई गिनती दूसरे फ़ोन से आई मानो
         assert await pg.evaluate("SPK.autoStock()") == 0
         assert await pg.evaluate("S.pstock['b8901786140503'].qty") == 10
         await pg.evaluate("S.tab='set';showTab()"); await pg.wait_for_selector("#spkCard"); await pg.wait_for_timeout(300)

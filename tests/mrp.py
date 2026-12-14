@@ -34,12 +34,12 @@ async def main():
         b=await p.chromium.launch()
         pg=await page(b,{},users);await owner(pg)
         await pg.evaluate("S.tab='set';showTab()");await pg.wait_for_timeout(300);await pg.click("[data-migrate]");await pg.wait_for_timeout(2500)
+        await pg.evaluate("""async()=>{const u=(id,o)=>S.db.collection('items').doc(id).update(o);const S0=SMR.START+3600e3;
+          await u('k1001',{sale:140,mrp:120});await u('k1002',{sale:140,mrp:120,sub:'tob',name:'GOLD FLAKE MINT'});
+          await u('k1003',{addedTs:S0});await u('k1004',{addedTs:S0,mrpOk:S0+3600e3});await u('k1005',{unit:'kg',sale:200,mrp:100});
+          await u('k1010',{addedTs:1})}""");await pg.wait_for_timeout(800)
         r=await pg.evaluate("""async()=>{await SMR.load(true);const A=item('k1001'),B=item('k1002'),C=item('k1003'),D=item('k1004'),K=item('k1005');
-          A.sale=140;A.mrp=120;            // बिक्री MRP से ऊपर → सूची
-          B.sale=140;B.mrp=120;B.sub='tob';B.name='GOLD FLAKE MINT'; // तम्बाकू → कभी नहीं (भाव विक्रम जी का फ़ैसला)
-          C.addedTs=SMR.START+3600e3;      // 15-12 के बाद नया, mrpOk नहीं → सूची
-          D.addedTs=SMR.START+3600e3;D.mrpOk=SMR.START+7200e3; // खेप में पैकेट से पक्का → नहीं
-          K.unit='kg';K.sale=200;K.mrp=100; // खुला/किलो → नहीं
+          // A: बिक्री MRP से ऊपर → सूची · B: तम्बाकू → कभी नहीं · C: 15-12 के बाद नया, mrpOk नहीं → सूची · D: खेप में पैकेट से पक्का → नहीं · K: किलो → नहीं
           const kd=SMR.khDiff(S.items,{items:{k1009:{m:30,d:'2026-12-10'},k1006:{m:150,d:'2026-12-10'}}},SMR.Q);
           return {a:SMR.why(A),b:SMR.why(B),c:SMR.why(C),d:SMR.why(D),k:SMR.why(K),kd:Object.keys(kd),kw:(kd.k1009||{}).why,sale:[A.sale,B.sale]}}""")
         print(r)
