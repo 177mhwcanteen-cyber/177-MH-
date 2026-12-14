@@ -177,6 +177,7 @@ body[data-seg=sabji] .eta b,body[data-seg=rasoi] .eta b,body[data-seg=sabji] .et
 @media(max-width:619px){.tg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* 📱 छोटे फोन: दुकान का नाम पूरा दिखे — ⚡ समय छोटा, "Free delivery" नीचे की कार्ट-पट्टी में है ही */
 @media(max-width:400px){.brand h1{font-size:15.5px}.eta span{display:none}.eta b{font-size:13px}.me{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brand{gap:6px}}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;-webkit-overflow-scrolling:touch}.gal img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;scroll-snap-align:center}.gdot{text-align:center;margin:6px 0 0}.t .ph[style*="--b:"]{cursor:zoom-in}
 </style></head><body>
 <div class="top"><div class="brand"><img src="../icon.png" alt="" id="logo"><span class="lgo" id="lgo" hidden></span><div><h1 id="ttl">177 Wet Canteen</h1><small id="sub">Barmer</small></div><div class="eta" id="eta"></div><a class="wab" id="waf" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.600-1.700A13 13 0 1 0 16 3z"/><text x="16" y="21.5" text-anchor="middle" font-size="15" fill="#25d366" font-weight="700">✆</text></svg></a><button class="me" id="me" type="button" aria-label="My account">👤</button></div>
 <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search — milk, Parle, samosa…" autocomplete="off" aria-label="Search items"></label></div>
@@ -304,6 +305,13 @@ async function loadRasoi(){try{const r=await fetch("rasoi.json",{cache:"no-store
 function mkLR(){if(!RJ)return;const rp=CF.rp||{};LR=[...(RJ.items||[]),...((CF.rx||[]).filter(x=>x&&x.id&&x.n&&+x.s>0).map(x=>({id:x.id,n:String(x.n).toUpperCase().slice(0,40),s:+x.s,u:"pc",veg:!!x.veg,c:x.c||(x.veg?"veg":"nonveg")})))].map(i=>({...i,s:+rp[i.id]>0?+rp[i.id]:i.s,st:"rasoi",p:i.p||""}))}
 const vis=i=>{const H=CF.hide||{};return !((H.i||[]).includes(i.id)||(H.c||[]).includes(ocat(i)))};
 function build(){mkLR();L=[...LM,...LX,...LR].filter(vis);BST=null;Object.keys(Q).forEach(id=>{const i=L.find(x=>x.id===id);if(!i&&(LM.length&&LX.length&&LR.length))delete Q[id]});heads();draw()}
+/* 🖼️ 14-12 रात (विक्रम जी): सामान की फोटो पर टैप → उसकी आगे + पीछे की फोटो (order/g/<id>_1.jpg आगे, _2.jpg पीछे, हर एक ≤40 KB), खिसकाकर देखें। 📜 पक्का नियम (विक्रम जी 15-12): हर सामान की ज़्यादा से ज़्यादा 2 फोटो — GitHub की सीमा न टूटे।
+   सूची g/index.json ({id: फोटो-गिनती}) पहले टैप पर ही आती है और फोटो loading=lazy — पेज हल्का रहे; ऐप की बिलिंग इन्हें कभी नहीं खोलती */
+let GI=null;const gIdx=async()=>{if(GI)return GI;try{const r=await fetch("g/index.json",{cache:"no-cache"});GI=r.ok?await r.json():{}}catch(e){GI={}}return GI};
+async function gal(id){const i=L.find(x=>x.id===id);if(!i)return;const G=await gIdx(),n=Math.min(+G[id]||0,2);
+  const S=n?Array.from({length:n},(_,k)=>"g/"+encodeURIComponent(id)+"_"+(k+1)+".jpg"):photo(i)?[photo(i)]:[];if(!S.length)return;
+  sheet(esc(i.n),`<div class="gal">${S.map((s,k)=>`<img src="${esc(s)}" alt="${esc(i.n)} — ${k?"back":"front"}" loading="lazy" decoding="async">`).join("")}</div>${S.length>1?`<p class="hint gdot">⇆ Swipe · Front / Back</p>`:""}<p class="hint gdot">${esc(i.sz||SZ(i)||"")} · <b>${rs(i.s)}</b></p>`)}
+document.addEventListener("click",e=>{const ph=e.target.closest(".t .ph");if(!ph||e.target.closest("#ov"))return;const f=ph.closest(".t")&&ph.closest(".t").querySelector("[data-fav]");if(f)gal(f.dataset.fav)});
 const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
 /* रसोई की फोटो: टाइल छोटी है → 200px वाली हल्की नकल (order/rasoi/s/, scripts/rasoi_thumbs.py) — पेज जल्दी खुले */
 /* 📸 14-12: पहले GitHub Pages की असली फोटो (≤20 KB, साफ़, बड़ी टाइल पर अच्छी) — 112px वाली Firebase नकल (PH) सिर्फ़ उन सामान पर जिनकी Pages फोटो नहीं */

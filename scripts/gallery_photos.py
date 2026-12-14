@@ -18,7 +18,7 @@ import hashlib, io, json, os, re, sys, time, random, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from link_photos import get, read_rows, load_items, is_tob, jl, IMG_META  # noqa: E402
 
-PER = 5
+PER = 3  # 📜 15-12 पक्का नियम (विक्रम जी): ऑनलाइन सिर्फ़ 1-2 फोटो (आगे + पीछे) — यहाँ चुनने लायक 3 उम्मीदवार ही रखते हैं, ताकि शाखा भी हल्की रहे
 MIN_SIDE = 300
 MAX_KB = 40
 BIG = 800
@@ -50,6 +50,36 @@ def rank(u):
 
 def pause():
     time.sleep(2 + random.random())
+
+
+def bb_cdn(page):
+    """BigBasket पेज 403 देता है (14-12): पेज की जगह उसकी फोटो सीधे bbassets CDN से (विक्रम जी 15-12) — pd नंबर लिंक में है।"""
+    m = re.search(r"bigbasket\.com/pd/(\d+)/([^/?#]+)", page)
+    if not m:
+        return []
+    pd, slug = m.groups()
+    return [f"https://www.bbassets.com/media/uploads/p/l/{pd}_{k}-{slug}.jpg" for k in (1, 2, 3)] + \
+           [f"https://www.bbassets.com/media/uploads/p/l/{pd}_{k}.jpg" for k in (1, 2)]
+
+
+def off_imgs(bc):
+    """Open Food Facts (बारकोड से): सामने की फोटो + बाकी असली फोटो (पीछे/सामग्री वाली भी) — जब दुकानों से कम मिलें।"""
+    if not re.fullmatch(r"\d{8,14}", bc or ""):
+        return []
+    data, _ = get(f"https://world.openfoodfacts.org/api/v2/product/{bc}.json?fields=selected_images,images", accept="application/json")
+    if not data:
+        return []
+    try:
+        p = json.loads(data).get("product") or {}
+    except Exception:
+        return []
+    out = []
+    fr = ((p.get("selected_images") or {}).get("front") or {}).get("display") or {}
+    out += [u for u in fr.values()][:1]
+    path = "/".join([bc[0:3], bc[3:6], bc[6:9], bc[9:]]) if len(bc) > 8 else bc
+    for k in sorted((k for k in (p.get("images") or {}) if k.isdigit()), key=int)[:4]:
+        out.append(f"https://images.openfoodfacts.org/images/products/{path}/{k}.jpg")
+    return out
 
 
 def gallery_links(page, name=""):
@@ -204,6 +234,14 @@ def main():
             gl, why = gallery_links(pg, it.get("name", ""))
             rec["pages"][pg] = why or f"{len(gl)} फोटो-लिंक"
             cands += [(rank(pg), u, pg) for u in gl]
+        # BigBasket: पेज रुके तो उसकी फोटो सीधे CDN से; फिर भी कम हों तो Open Food Facts
+        for pg in pages:
+            if "bigbasket" in pg and not re.search(r"\d+ फोटो-लिंक", rec["pages"].get(pg, "")):
+                cands += [(0, u, pg) for u in bb_cdn(pg)]
+        if len(have) + len(cands) < 2:
+            bc = str(it.get("bc") or it.get("barcode") or (pid[1:] if re.fullmatch(r"b\d{8,14}", pid) else ""))
+            pause()
+            cands += [(8, u, f"https://world.openfoodfacts.org/product/{bc}") for u in off_imgs(bc)]
         cands.sort(key=lambda c: c[0])
         for _, u, pg in cands:
             if len(have) >= PER:

@@ -1,0 +1,16 @@
+"""177 MH — 🖼️ ऑनलाइन गैलरी का पक्का नियम (विक्रम जी, 15-12-2026):
+हर सामान की सिर्फ़ 1-2 फोटो — आगे की (ऐप + ऑनलाइन) और पीछे की (सिर्फ़ ऑनलाइन), हर एक ≤40 KB, तम्बाकू नहीं;
+ऑर्डर पेज 2 से ज़्यादा कभी न दिखाए; ऐप (बिलिंग) web/order/g कभी न खोले।
+उपयोग: python3 tests/gallery.py [www] [shots]"""
+import os, re, subprocess, sys
+
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+r = subprocess.run([sys.executable, os.path.join(R, "scripts/gallery_apply.py"), R, "--check"], capture_output=True, text=True)
+print(r.stdout.strip(), r.stderr.strip())
+assert r.returncode == 0, "गैलरी नियम टूटा"
+html = open(os.path.join(R, "web/order/index.html"), encoding="utf-8").read()
+assert "Math.min(+G[id]||0,2)" in html, "ऑर्डर पेज 2 से ज़्यादा फोटो दिखा सकता है"
+for f in os.listdir(os.path.join(R, "web")):
+    if f.endswith((".js", ".html")) and os.path.isfile(os.path.join(R, "web", f)):
+        assert not re.search(r"order/g/", open(os.path.join(R, "web", f), encoding="utf-8", errors="ignore").read()), f"ऐप की फ़ाइल {f} गैलरी फोटो खोलती है"
+print("✅ गैलरी टेस्ट पास")
