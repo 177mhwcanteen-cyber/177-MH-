@@ -21,6 +21,10 @@ Per product only 1-2 photos: the **front** (app + online) and the **back** (onli
 - `photo-links-SET04-GEMINI.csv`: Gemini SET-04 (39 pages). ⛔ G0034: page is black-pepper cashew, ours is salted — never use its photos. Check by eye: G0028 (2×250 g pack), G0577 (different barcode on page), G0330 (shop in Bhutan).
 - `photo-links-SET05-GEMINI.csv`: Gemini SET-05 (43 of 50 pages). Size differs, app main photo only after checking by eye: G0222 (1 kg page, ours 500 g), G0406 (2×500 g pack), G0426 (no weight shown), G0464 (40 g page, ours 10 g).
 - `photo-links-SET06-GEMINI.csv`: Gemini SET-06 (42 of 50 pages). Size differs, app main photo only after checking by eye: G0199 (350 g page, ours 300 g), G0298 (6-pen pack), G0514 (different pack on page). G0485 Patel mamra, G0511/G0512 Roaven: company page, check size.
+- `photo-links-SET07-GEMINI.csv`: Gemini SET-07 (37 pages). ⛔ G0340/G0341/G0345/G0349 are shop-made food: never a packet photo. Size differs: G0104, G0551, G0306, G0307, G0041, G0311, G0322, G0343, G0357. Generic: online gallery only.
+- `photo-links-SET08-GEMINI.csv`: Gemini SET-08 (35/44 pages). ⛔ G0359 Crown oil page is a different variant: never use. Check by eye: G0401, G0369, G0370, G0399, G0439. Generic: online gallery only.
+- `photo-links-SET09-GEMINI.csv`: Gemini SET-09 (31/45 pages). Check by eye: G0545, G0546, G0547, G0522, G0463, G0476, G0484, G0539, G0550. G0500 matka kulfi: no photo. Generic: online gallery only.
+- `photo-links-SET10-GEMINI.csv`: Gemini SET-10, last (24/30 pages). ⛔ Tobacco (G0598-G0610, t-...): never in web/order/g, customer page or pub. Wikipedia pages are brand pages: use only if the pack is clearly visible. Size differs: G0563, G0572. Generic: online gallery only.
 - `177_MH_FIRST_100_PHOTO_LINKS.csv`: ChatGPT की 626-सूची के पहले 100; पंक्तियाँ `docs/photo-links.csv` में भी।
 
 Scripts `scripts/link_photos.py` (main photo candidates → branch foto-web) and `scripts/gallery_photos.py`
