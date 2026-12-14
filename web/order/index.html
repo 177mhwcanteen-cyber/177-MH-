@@ -297,7 +297,8 @@ function build(){mkLR();L=[...LM,...LX,...LR].filter(vis);BST=null;Object.keys(Q
 const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
 /* रसोई की फोटो: टाइल छोटी है → 200px वाली हल्की नकल (order/rasoi/s/, scripts/rasoi_thumbs.py) — पेज जल्दी खुले */
 /* 📸 14-12: पहले GitHub Pages की असली फोटो (≤20 KB, साफ़, बड़ी टाइल पर अच्छी) — 112px वाली Firebase नकल (PH) सिर्फ़ उन सामान पर जिनकी Pages फोटो नहीं */
-const photo=i=>i.p?(/^(https?:|data:)/.test(i.p)?i.p:"../"+i.p.replace(/^order\/rasoi\/(?!s\/)/,"order/rasoi/s/")):PH&&PH[i.id]?PH[i.id]:"";
+const pOf=i=>/^(https?:|data:)/.test(i.p)?i.p:"../"+i.p.replace(/^order\/rasoi\/(?!s\/)/,"order/rasoi/s/");
+const photo=i=>i.p&&/\/p\/[^/]+$|\/p\/[^/?]+\?/.test(i.p)?pOf(i):PH&&PH[i.id]?PH[i.id]:i.p?pOf(i):"";
 const bg=i=>photo(i)?`--b:url('${esc(photo(i))}')`:`background:linear-gradient(135deg,hsl(${(+i.h||((i.id||"").length*47))%360} 70% 92%),hsl(${(+i.h||((i.id||"").length*47))%360} 60% 80%))`;
 const openNow=()=>{if(!CF.open||!CF.close)return true;const n=new Date(),m=n.getHours()*60+n.getMinutes(),p=s=>{const[a,b]=String(s).split(":");return(+a)*60+(+b||0)};return m>=p(CF.open)&&m<p(CF.close)};
 const tot=()=>L.reduce((a,i)=>a+(Q[i.id]||0)*i.s,0),cnt=()=>L.filter(i=>Q[i.id]>0).length;
@@ -374,7 +375,7 @@ const NWP=12.5,popK=i=>i.pn===1?-1e6+(rkOf(i)||0):i.pn===-1?1e8:(rkOf(i)||(i.nw?
 const POP=(a,b)=>(a.k===0)-(b.k===0)||popK(a)-popK(b);
 /* 🔥 बेस्टसेलर बिल्ला: हर श्रेणी के टॉप 3 (स्टॉक वाले, क्रम वाले) + पूरी दुकान के टॉप 12 + रसोई/सब्ज़ी में सबसे ज़्यादा मँगाए (cfg.top) */
 function bests(){if(BST)return BST;BST=new Set(CF.top||[]);const G={},A=L.filter(i=>i.k!==0&&rkOf(i)>0&&i.pn!==-1).sort(POP);
-  A.forEach(i=>{const k=stOf(i)+"|"+ocat(i);G[k]=(G[k]||0)+1;if(G[k]<=3)BST.add(i.id)});["mh","fast"].forEach(st=>A.filter(i=>stOf(i)===st).slice(0,12).forEach(i=>BST.add(i.id)));return BST}
+  A.forEach(i=>{const k=stOf(i)+"|"+ocat(i);G[k]=(G[k]||0)+1;if(G[k]<=3&&rkOf(i)<=80)BST.add(i.id)});/* बहुत नीचे वाले क्रम पर "Bestseller" नहीं */["mh","fast"].forEach(st=>A.filter(i=>stOf(i)===st).slice(0,12).forEach(i=>BST.add(i.id)));return BST}
 const isTop=i=>bests().has(i.id);
 /* 🔎 खोज: हिंदी + अंग्रेज़ी + ग़लत वर्तनी (atta / aata / आटा, tel / तेल / oil) — पहले नाम का मेल, फिर उन्हीं में बिक्री-क्रम */
 const SYN=[["oil","tel","तेल"],["atta","flour","आटा"],["rice","chawal","chaval","चावल"],["sugar","cheeni","chini","चीनी","शक्कर"],["salt","namak","नमक"],["milk","doodh","dudh","दूध"],["ghee","घी"],["dal","दाल"],["curd","dahi","दही"],["soap","sabun","साबुन"],["turmeric","haldi","हल्दी"],["chilli","chili","mirch","mirchi","मिर्च","मिर्ची"],["tea","chai","चाय"],["biscuit","biskut","बिस्कुट"],["paneer","पनीर"],["sweets","mithai","मिठाई"],["water","pani","पानी"],["butter","makhan","मक्खन"],["bread","ब्रेड"],["onion","pyaj","pyaz","प्याज"],["potato","aloo","alu","आलू"],["tomato","tamatar","टमाटर"],["masala","spices","मसाला"],["namkeen","नमकीन"],["chocolate","choco","चॉकलेट"],["noodles","maggi","मैगी"],["besan","बेसन"],["maida","मैदा"],["suji","rava","rawa","सूजी"],["jaggery","gud","गुड़","गुड"],["icecream","आइसक्रीम"],["detergent","surf","सर्फ"],["toothpaste","manjan","मंजन"],["shampoo","शैम्पू"],["coffee","कॉफी"],["juice","जूस"],["egg","anda","अंडा"]];
@@ -411,13 +412,13 @@ let bnT=0,bnTouch=0;function bnRun(){clearInterval(bnT);const b=$("#bnr .bnt");i
   const at=()=>Math.round(b.scrollLeft/Math.max(1,b.clientWidth));b.onscroll=()=>{const k=at();dots.forEach((d,j)=>d.classList.toggle("on",j===k))};b.ontouchstart=()=>bnTouch=Date.now();
   if(n<2||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;bnT=setInterval(()=>{if(!document.body.contains(b)){clearInterval(bnT);return}if(Date.now()-bnTouch<6000||document.hidden)return;b.scrollTo({left:((at()+1)%n)*b.clientWidth,behavior:"smooth"})},4500)}
 function draw(){if(!R&&!LX.length&&!LR.length)return;if(!SEG){$("#m").innerHTML=chooser();bar();return}const s=qs.toLowerCase();
-  const TK=s?qToks(qs):null,MS={},srt=s||cat!=="all"?SORT:"pop";
-  let F=L.filter(i=>stOf(i)===SEG&&(cat==="all"||ocat(i)===cat)&&(SEG!=="rasoi"||VEG!=="veg"||i.veg)&&(!s||(MS[i.id]=mScore(i,TK))>0));
+  const TK0=s?qToks(qs):null,TK=TK0&&TK0.length?TK0:null,MS={},srt=s||cat!=="all"?SORT:"pop";
+  let F=L.filter(i=>stOf(i)===SEG&&(cat==="all"||ocat(i)===cat)&&(SEG!=="rasoi"||VEG!=="veg"||i.veg)&&(!TK||(MS[i.id]=mScore(i,TK))>0));
   sortBy(F,srt);if(SEG==="rasoi"&&VEG!=="veg"&&srt==="pop")F.sort((a,b)=>(a.k===0)-(b.k===0)||(a.veg?1:0)-(b.veg?1:0));
-  if(s&&(srt==="pop"||srt==="new"))F.sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]);/* खोज: पहले नाम का पक्का मेल, उन्हीं में बिक्री-क्रम (sort स्थिर है) */
+  if(TK&&(srt==="pop"||srt==="new"))F.sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]);/* खोज: पहले नाम का पक्का मेल, उन्हीं में बिक्री-क्रम (sort स्थिर है) */
   if(!F.length&&!s&&!L.some(i=>stOf(i)===SEG)){$("#m").innerHTML=`<div class="empty">⏳ Loading ${esc(STS[SEG].n)} menu…</div>`;bar();return}
   let html="";if(!F.length){/* 🔎 12-12: इस दुकान में न मिले तो बाकी दुकानों में भी ढूँढो (Blinkit जैसा) */
-    const O=s?L.filter(i=>stOf(i)!==SEG&&stOn(stOf(i))&&(MS[i.id]=mScore(i,TK))>0).sort(POP).sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]).slice(0,24):[];
+    const O=TK?L.filter(i=>stOf(i)!==SEG&&stOn(stOf(i))&&(MS[i.id]=mScore(i,TK))>0).sort(POP).sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]).slice(0,24):[];
     html=`<div class="empty">😕 No match for "${esc(qs)}" in ${esc(STS[SEG].t)}${O.length?"":" — try another name or call the shop."}</div>`+(O.length?`<div class="sec">🔎 Found in other shops <small>${O.length} items</small></div><div class="g">${O.map(card).join("")}</div>`:"")}
   else if(cat==="all"&&!s){
     /* 12-12 शाम: कूपन/ऑफ़र की प्रचार-पट्टियाँ पेज पर नहीं (विक्रम जी) — कूपन अब भी कार्ट में लगता है */

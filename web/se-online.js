@@ -32,7 +32,7 @@ SON.list=function(){const top=S.top7||{},oc=SON.cfg(),RK=(oc.rk&&oc.rk.r&&Object
       if(num(i.mrp)>num(i.sale))o.m=num(i.mrp);if(i.hi)o.hi=String(i.hi).slice(0,40);const en=window.SN&&SN.en?SN.en(i):"";if(en)o.e=en;if(i.sub)o.sb=i.sub;
       if(ps&&!/^data:/.test(ps))o.p=ps;if(i.emoji)o.em=i.emoji;if(num(i.hue))o.h=num(i.hue);if(i.size)o.sz=String(i.size).slice(0,16);const rk=+RK[i.id]||0;if(rk>0){o.r=rk;o.t=Math.max(1,3000-rk)/* पुराने खुले पेज के लिए — सिर्फ़ क्रम, गिनती नहीं */}if(+PIN[i.id])o.pn=+PIN[i.id]>0?1:-1;if(!rk&&NW.has(i.id))o.nw=1;return o})};
 SON.rankCalc=async function(){const T0=typeof today==="function"?today():new Date().toISOString().slice(0,10),U={},sc={};(S.items||[]).forEach(i=>U[i.id]=String(i.unit||"pc"));
-  let DS={};try{if(window.SDM&&SDM.loadSales)DS=(await SDM.loadSales())||{}}catch(e){}
+  let DS={};try{DS=JSON.parse(localStorage.getItem("sdm_ds")||"{}")||{}}catch(e){}/* 🔥 सिर्फ़ फोन की याद (SDM "🏭 माँग" ने जो दिन पढ़े) — यहाँ Firebase की कोई नई पढ़ाई नहीं; न हो तो S.top7 ही */
   const day=d=>Date.parse(d+"T12:00:00Z"),now=day(T0);
   Object.entries(DS).forEach(([d,x])=>{if(!x||!x.q)return;const age=Math.round((now-day(d))/864e5);if(!(age>=1&&age<=30))return;const w=age<=7?2:1;
     Object.entries(x.q).forEach(([id,q])=>{q=num(q);if(q<=0)return;const qn=Math.min(20,/^(kg|l|ltr|litre)$/i.test(U[id]||"")?q*4:q);sc[id]=(sc[id]||0)+w*qn})});
