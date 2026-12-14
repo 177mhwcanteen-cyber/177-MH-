@@ -7,6 +7,8 @@
 
 बिल.json (data/bills का ही ढाँचा): {"sup":"दुकान (पता, फोन)","no":"बिल नंबर","date":"YYYY-MM-DD","total":कुल,
   "buyer":"खरीदार","pay":"नकद/UPI/उधार…","gst":0,"freight":0,"note":"",
+  "purana":true (📜 पुराना बिल: असली तारीख़ से, सिर्फ़ भाव-इतिहास के लिए),
+  "baki":रकम  ← सिर्फ़ तब जब विक्रम जी ख़ुद कहें "यह पैसा बाकी है" (14-12-2026 का नियम; नहीं तो हर बिल चुकता),
   "lines":[{"nm":"सामान CAPITAL","qty":2,"u":"kg|pcs|pkt|box…","rate":भाव GST सहित 1 इकाई,"amt":रकम,
             "pp":1 पैकेट में पीस,"mrp":MRP,"bc":"बारकोड","iid":"ऐप का सामान id","fit":{"id":गुणा}}]}
 """
@@ -117,6 +119,22 @@ def rows(bills):
     return L
 
 
+PST_NOTE = "चुकता — विक्रम जी के अनुसार (14-12-2026)"
+
+
+def pst(b):
+    """💳 14-12-2026 (विक्रम जी): हर बिल चुकता। "बाकी" सिर्फ़ तब जब वे ख़ुद कहें (b.baki)। देनदारी की जाँच/याद कभी नहीं।"""
+    bk = b.get("baki")
+    if bk not in (None, "", 0, False):
+        a = N(bk.get("amt") if isinstance(bk, dict) else bk)
+        return f"बाकी ₹{a:,.0f} (विक्रम जी ने कहा)" if a > 0 else "बाकी (विक्रम जी ने कहा)"
+    return b.get("pstNote") or PST_NOTE
+
+
+def note_of(b):
+    return ("📜 पुराना बिल · " if b.get("purana") else "") + str(b.get("note") or "")
+
+
 def checks(bills, L):
     W = []
     seen = {}
@@ -126,8 +144,7 @@ def checks(bills, L):
             W.append(("जोड़ नहीं मिलता", bid, f"लाइनों का जोड़ ₹{s:,.2f}, बिल का कुल ₹{N(b.get('total')):,.2f}, फ़र्क ₹{df:,.2f}"))
         if not b.get("date"):
             W.append(("तारीख़ नहीं", bid, "बिल पर तारीख़ लिखनी है"))
-        if not b.get("pay") or str(b.get("pay")).strip() in ("?", ""):
-            W.append(("भुगतान पता नहीं", bid, "नकद/UPI/उधार — विक्रम जी से पूछना"))
+        # 💳 14-12: भुगतान की जाँच नहीं — हर बिल चुकता, बाकी सिर्फ़ विक्रम जी के कहने पर (pst)
         k = fpkey(b, bid)
         if k in seen:
             W.append(("दोहरा बिल?", bid, f"{seen[k]} जैसा ही (नंबर+कुल)"))
@@ -154,7 +171,7 @@ def build(quiet=False):
         w.writerow(["बिल id", "तारीख़", "दुकान", "बिल नंबर", "खरीदार", "भुगतान", "बिल का कुल ₹", "लाइनों का जोड़ ₹", "फ़र्क ₹", "लाइनें", "नोट"])
         for bid, b in B:
             s, df = sumcheck(b)
-            w.writerow([bid, b.get("date", ""), shop(b), b.get("no", ""), b.get("buyer", ""), b.get("pay", ""), N(b.get("total")), s, df, len(b.get("lines", [])), b.get("note", "")])
+            w.writerow([bid, b.get("date", ""), shop(b), b.get("no", ""), b.get("buyer", ""), pst(b), N(b.get("total")), s, df, len(b.get("lines", [])), note_of(b)])
     with open(os.path.join(OUT, "लाइनें.csv"), "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh)
         w.writerow(["तारीख़", "दुकान", "बिल id", "सामान", "मात्रा", "इकाई", "रेट ₹ (1 इकाई)", "रकम ₹", "1 पैकेट में पीस", "1 पीस ₹", "MRP", "बारकोड", "ऐप सामान", "पिछला रेट", "बदलाव %"])
@@ -179,15 +196,25 @@ def build(quiet=False):
             pv = h["prev"][0] if h["prev"] else ""
             w.writerow([h["nm"], h["u"], h["n"], h["lo"], h["hi"], h["last"][0], h["last"][1], h["last"][2], pv, round((h["last"][0] / pv - 1) * 100, 1) if pv else "", h["app"]])
     xlsx(B, L, H, W)
-    # ── ऐप के लिए: हर जुड़े सामान का आख़िरी खरीद भाव ──
+    # ── ऐप के लिए: हर जुड़े सामान का आख़िरी खरीद भाव + पूरा इतिहास (h) ──
+    HI = {}
     A = {}
+    BP = {bid: b for bid, b in bills}
     for x in L:
-        for iid, c in costs(x["l"]).items():
+        b, l = BP.get(x["bid"]) or {}, x["l"]
+        for iid, c in costs(l).items():
+            # 📈 14-12 (विक्रम जी): हर सामान का पूरा ख़रीद-इतिहास — [तारीख़, 1 पीस ₹, दुकान, पुराना बिल?, स्कीम] (सिर्फ़ मालिक, ताले में)
+            sc = ""
+            if N(l.get("free")) > 0:
+                sc = f"{N(l.get('free')):g} मुफ़्त ({N(l.get('qty')):g} पर)"
+            elif l.get("sch") or b.get("sch"):
+                sc = str(l.get("sch") or b.get("sch"))[:40]
+            HI.setdefault(iid, []).append([x["d"], c, x["shop"], 1 if b.get("purana") else 0] + ([sc] if sc else []))
             o = A.get(iid)
             A[iid] = {"c": c, "d": x["d"], "s": x["shop"], "b": x["bid"], "n": (o["n"] + 1) if o else 1, **({"p": o["c"]} if o and o["c"] != c else ({"p": o["p"]} if o and "p" in o else {}))}
     os.makedirs(os.path.dirname(APPJ), exist_ok=True)
     tot = r2(sum(N(b.get("total")) for _, b in bills))
-    json.dump({"_org": org(), "v": 1, "bills": len(bills), "lines": len(L), "items": A}, open(APPJ, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    json.dump({"_org": org(), "v": 1, "bills": len(bills), "lines": len(L), "items": A, "h": {k: v[-60:] for k, v in HI.items()}}, open(APPJ, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     sup_json(L)
     # ── हालत.md ──
     S = {}
@@ -198,6 +225,7 @@ def build(quiet=False):
         if d and d > s[3]: s[3] = d
     md = ["# 📒 खरीद-रजिस्टर — अभी की हालत", "", "> ⚙️ यह फ़ाइल `scripts/bahi.py build` अपने-आप बनाता है — हाथ से न बदलें। असली बिल: `docs/खरीद-बही/data/bills/`。".replace("。", "."), "",
           f"- **{len(bills)} बिल · {len(L)} लाइनें · कुल खरीद ₹{tot:,.2f}** · ऐप से जुड़े सामान (भाव ऐप तक): **{len(A)}**",
+          f"- 📜 पुराने बिल (असली तारीख़ से): **{sum(1 for _, b in bills if b.get('purana'))}** · 💳 भुगतान: सब चुकता (विक्रम जी के अनुसार, 14-12-2026); बाकी सिर्फ़ उनके कहने पर — अभी **{sum(1 for _, b in bills if b.get('baki'))}**",
           f"- 📊 पूरी एक्सेल: [`खरीद-रजिस्टर.xlsx`](खरीद-रजिस्टर.xlsx) · तालिकाएँ: [बिल](बिल.csv) · [लाइनें](लाइनें.csv) · [भाव](भाव.csv)", "",
           "## 🏪 दुकान-वार", "", "| दुकान | बिल | कुल ₹ | पहला | आख़िरी |", "|---|---:|---:|---|---|"]
     for k, s in sorted(S.items(), key=lambda t: -t[1][1]):
@@ -296,8 +324,8 @@ def xlsx(B, L, H, W):
     ws = wb.active; ws.title = "📋 बिल"
     sheet(ws, ["बिल id", "तारीख़", "दुकान", "बिल नंबर", "खरीदार", "भुगतान", "बिल का कुल", "लाइनों का जोड़", "फ़र्क (मज़दूरी के बाद)", "लाइनें", "मज़दूरी/भाड़ा", "GST", "नोट"], [24, 11, 26, 18, 16, 24, 13, 14, 10, 7, 9, 10, 50])
     for i, (bid, b) in enumerate(B, 2):
-        ws.append([bid, b.get("date", ""), shop(b), b.get("no", ""), b.get("buyer", ""), b.get("pay", ""), N(b.get("total")),
-                   f"=SUMIFS('📦 लाइनें'!H:H,'📦 लाइनें'!C:C,A{i})", f"=G{i}-H{i}-K{i}", f"=COUNTIFS('📦 लाइनें'!C:C,A{i})", N(b.get("freight")), N(b.get("gst")), b.get("note", "")])
+        ws.append([bid, b.get("date", ""), shop(b), b.get("no", ""), b.get("buyer", ""), pst(b), N(b.get("total")),
+                   f"=SUMIFS('📦 लाइनें'!H:H,'📦 लाइनें'!C:C,A{i})", f"=G{i}-H{i}-K{i}", f"=COUNTIFS('📦 लाइनें'!C:C,A{i})", N(b.get("freight")), N(b.get("gst")), note_of(b)])
         for c in ("G", "H", "I", "K", "L"):
             ws[f"{c}{i}"].number_format = RS
     ws.auto_filter.ref = ws.dimensions
@@ -387,6 +415,8 @@ def add(paths):
             while os.path.exists(os.path.join(BILLS, bid + ".json")):
                 bid += "x"
             b.setdefault("org", org()); b.setdefault("src", "chat"); b.setdefault("added", int(datetime.datetime.now().timestamp() * 1000))
+            if not b.get("baki"):   # 💳 14-12: नया/पुराना बिल = चुकता, जब तक विक्रम जी ख़ुद "बाकी" न कहें
+                b.setdefault("pst", "chukta"); b.setdefault("pstNote", ("📜 पुराना बिल — " if b.get("purana") else "") + PST_NOTE)
             b.setdefault("ask", []); b.setdefault("app", "new"); b.setdefault("buyer", ""); b.setdefault("gst", 0); b.setdefault("freight", 0)
             json.dump(b, open(os.path.join(BILLS, bid + ".json"), "w", encoding="utf8"), ensure_ascii=False, indent=1, sort_keys=True)
             json.dump({"bill": bid, "ts": b["added"]}, open(os.path.join(FP, k + ".json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)

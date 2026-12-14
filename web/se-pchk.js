@@ -228,9 +228,11 @@ SPC.khLoad=function(){if(SPC.kh)return Promise.resolve(SPC.kh);if(SPC._khP)retur
   SPC._khP=SPC.khAll().then(J=>J&&J.bhav&&J.bhav._org===kOrg()&&J.bhav.items?J.bhav:SPC.khPlain("bhav.json"))
     .then(j=>{SPC.kh=j&&j._org===kOrg()&&j.items?j:{items:{}};return SPC.kh}).catch(()=>{SPC._khP=null;return {items:{}}});return SPC._khP};
 SPC.khOf=it=>it&&SPC.kh&&SPC.kh.items?SPC.kh.items[it.id]||null:null;
-SPC.khHTML=function(it){const k=SPC.khOf(it);if(!k)return `<span class="spc-khn">📒 खरीद-रजिस्टर में इसका बिल नहीं जुड़ा</span>`;
+/* 📋 14-12: सामान-पत्री (se-patri.js = SPT) — भाव का इतिहास, सस्ता सप्लायर, बिक्री, कब मँगाना; सिर्फ़ मालिक */
+const ptB=()=>window.SPT&&own()?` <button type="button" class="spc-khb" data-sptopen>📋 सामान-पत्री</button>`:"";
+SPC.khHTML=function(it){const k=SPC.khOf(it);if(!k)return `<span class="spc-khn">📒 खरीद-रजिस्टर में इसका बिल नहीं जुड़ा</span>${ptB()}`;
   const dd=String(k.d||"").split("-").reverse().join("-");
-  return `📒 आख़िरी खरीद <b>${RS(k.c)}</b> · ${E(k.s||"")} · ${E(dd)}${k.p?` <small>(पहले ${RS(k.p)} ${k.c>k.p?"▲":"▼"})</small>`:""} <button type="button" class="spc-khb" data-khfill="${k.c}">खरीद में भरें</button>`};
+  return `📒 आख़िरी खरीद <b>${RS(k.c)}</b> · ${E(k.s||"")} · ${E(dd)}${k.p?` <small>(पहले ${RS(k.p)} ${k.c>k.p?"▲":"▼"})</small>`:""} <button type="button" class="spc-khb" data-khfill="${k.c}">खरीद में भरें</button>${ptB()}`};
 SPC.editPop=function(it){if(!it)return;if(it.sx){if(window.SSX&&SSX.ratePop)SSX.ratePop(it);return}if(it.virtual)return;
   const sh=document.getElementById("sheet");if(!sh)return;const u=(typeof UNITS!=="undefined"&&UNITS[it.unit])||it.unit||"";const rk=rkCode(it),cost=costOf(it);
   const hd=document.querySelector("header"),top=hd?Math.max(8,Math.round(hd.getBoundingClientRect().bottom)+6):60;const mine=own()?[]:myChg();
@@ -251,6 +253,7 @@ SPC.editPop=function(it){if(!it)return;if(it.sx){if(window.SSX&&SSX.ratePop)SSX.
   sh.oninput=()=>{const pv=$i("rnPv");if(pv)pv.innerHTML=SPC.preview(it,$i("rnMrp").value||it.mrp,$i("rnIn").value||it.sale,$i("rnCost")?$i("rnCost").value:cost)};
   sh.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();SPC.saveEdit(it)}};
   sh.onclick=e=>{if(e.target.matches("[data-close]")){if(typeof closeSheet==="function")closeSheet();return}if(e.target.closest("[data-rnsave]"))SPC.saveEdit(it);
+    if(e.target.closest("[data-sptopen]")&&window.SPT){SPT.open(it);return}
     const kf=e.target.closest("[data-khfill]");if(kf&&$i("rnCost")){$i("rnCost").value=kf.dataset.khfill;sh.oninput()}};
   if(own()&&!SPC.kh)SPC.khLoad().then(()=>{const k=$i("rnKh");if(k)k.innerHTML=SPC.khHTML(it)});
   setTimeout(()=>{const f=$i("rnIn");if(f)f.focus()},50)};
