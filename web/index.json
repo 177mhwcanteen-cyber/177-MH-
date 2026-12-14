@@ -4,7 +4,7 @@
   "name": "EVEREST BLACK PEPPER POWDER 50 G",
   "size": "50g",
   "bc": "8901786260508",
-  "ts": 1797272940,
+  "ts": 1797273883,
   "ok": true,
   "why": "",
   "cands": [
@@ -37,17 +37,22 @@
   "credit": null
  },
  "g-everest-chaat-masala-100g": {
-  "n": "0002,2",
+  "n": "0002,2,G0063",
   "name": "EVEREST CHAAT MASALA 100G",
   "size": "100g",
   "bc": "",
-  "ts": 1797272940,
+  "ts": 1797273883,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
   "pages": [
    {
     "page": "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/",
+    "imgs": [],
+    "why": "HTTP 403"
+   },
+   {
+    "page": "https://www.bigbasket.com/pd/268937/everest-chaat-masala-100-g-carton/",
     "imgs": [],
     "why": "HTTP 403"
    }
@@ -59,7 +64,7 @@
   "name": "EVEREST CHAAT MASALA 50 G",
   "size": "50g",
   "bc": "8901786060504",
-  "ts": 1797272965,
+  "ts": 1797273933,
   "ok": true,
   "why": "",
   "cands": [
@@ -96,7 +101,7 @@
   "name": "EVEREST CHAAT MASALA 500 G",
   "size": "500g",
   "bc": "8901786065004",
-  "ts": 1797272965,
+  "ts": 1797273933,
   "ok": true,
   "why": "",
   "cands": [
@@ -133,7 +138,7 @@
   "name": "EVEREST CHAAT MASALA 500G",
   "size": "500g",
   "bc": "",
-  "ts": 1797272965,
+  "ts": 1797273933,
   "ok": true,
   "why": "",
   "cands": [
@@ -170,7 +175,7 @@
   "name": "EVEREST CHHOLE MASALA 100 G",
   "size": "100g",
   "bc": "8901786091003",
-  "ts": 1797272965,
+  "ts": 1797273933,
   "ok": true,
   "why": "",
   "cands": [
@@ -203,11 +208,11 @@
   "credit": null
  },
  "b8901786090501": {
-  "n": "0007,7",
+  "n": "0007,7,G0064",
   "name": "EVEREST CHHOLE MASALA 50 G",
   "size": "50g",
   "bc": "8901786090501",
-  "ts": 1797272965,
+  "ts": 1797273933,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -216,22 +221,32 @@
     "page": "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/",
     "imgs": [],
     "why": "HTTP 403"
+   },
+   {
+    "page": "https://www.bigbasket.com/pd/268071/everest-masala-chhole-50-g-carton/",
+    "imgs": [],
+    "why": "HTTP 403"
    }
   ],
   "url": "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/"
  },
  "g-everest-chicken-masala-100g": {
-  "n": "0008,8",
+  "n": "0008,8,G0065",
   "name": "EVEREST CHICKEN MASALA 100G",
   "size": "100g",
   "bc": "",
-  "ts": 1797272990,
+  "ts": 1797273983,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
   "pages": [
    {
     "page": "https://www.bigbasket.com/pd/268076/everest-chicken-masala-50-g-carton/",
+    "imgs": [],
+    "why": "HTTP 403"
+   },
+   {
+    "page": "https://www.bigbasket.com/pd/267995/everest-chicken-masala-100-g-carton/",
     "imgs": [],
     "why": "HTTP 403"
    }
@@ -243,7 +258,7 @@
   "name": "EVEREST CHICKEN MASALA 50 G",
   "size": "50g",
   "bc": "8901786160501",
-  "ts": 1797273016,
+  "ts": 1797274033,
   "ok": true,
   "why": "",
   "cands": [
@@ -276,21 +291,63 @@
   "credit": null
  },
  "b8901786160129": {
-  "n": "0010,10",
+  "n": "0010,10,G0066",
   "name": "EVEREST CHICKEN MASALA RS 10 PACK",
   "size": "",
   "bc": "8901786160129",
-  "ts": 1797273016,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797274033,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://budgetbazaar.online/wp-content/uploads/2024/07/EVEREST-CHICKEN-MASALA-12G.jpeg",
+    "source": "BigBasket (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0066",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://www.bigbasket.com/pd/40290698/everest-everest-chicken-masala-m-10-gm/",
+    "notes": "BigBasket has 10g Rs 10 pack; Budget Bazaar backup explicitly matches SKU/barcode 8901786160129 (12g Rs 10 pack)",
+    "from_page": "https://budgetbazaar.online/product/everest-chicken-masala-12gm/",
+    "ok": true,
+    "why": "",
+    "file": "b8901786160129-pd175ff.jpg",
+    "w": 594,
+    "h": 594,
+    "kb": 90.5,
+    "ts": 1797274062
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/40290698/everest-everest-chicken-masala-m-10-gm/",
+    "imgs": [],
+    "why": "HTTP 403"
+   },
+   {
+    "page": "https://budgetbazaar.online/product/everest-chicken-masala-12gm/",
+    "imgs": [
+     "https://budgetbazaar.online/wp-content/uploads/2024/07/EVEREST-CHICKEN-MASALA-12G.jpeg"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://budgetbazaar.online/wp-content/uploads/2024/07/EVEREST-CHICKEN-MASALA-12G.jpeg",
+  "source": "BigBasket (पेज से)",
+  "file": "b8901786160129-pd175ff.jpg",
+  "w": 594,
+  "h": 594,
+  "kb": 90.5,
+  "kind": "shop",
+  "credit": null
  },
  "b8906015340013": {
-  "n": "0011,11",
+  "n": "0011,11,G0067",
   "name": "EVEREST CONTINENTAL SAUCE 950 G",
   "size": "950g",
   "bc": "8906015340013",
-  "ts": 1797273016,
+  "ts": 1797274063,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -300,7 +357,7 @@
   "name": "EVEREST CUMIN (JEERA) POWDER 50 G",
   "size": "50g",
   "bc": "8901786240500",
-  "ts": 1797273016,
+  "ts": 1797274063,
   "ok": true,
   "why": "",
   "cands": [
@@ -333,31 +390,47 @@
   "credit": null
  },
  "b8906015342338": {
-  "n": "0013,13",
+  "n": "0013,13,G0068",
   "name": "EVEREST DARK SOYA SAUCE 200 G",
   "size": "200g",
   "bc": "8906015342338",
-  "ts": 1797273016,
+  "ts": 1797274063,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://speedbazar.co.in/product/200-everest-dark-soya-sauce-200g-1",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   }
+  ],
+  "url": "https://speedbazar.co.in/product/200-everest-dark-soya-sauce-200g-1"
  },
  "g-everest-dry-mango-amchur-100g": {
-  "n": "0014,14",
+  "n": "0014,14,G0069",
   "name": "EVEREST DRY MANGO (AMCHUR) 100G",
   "size": "100g",
   "bc": "",
-  "ts": 1797273016,
+  "ts": 1797274064,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: HTTP 403",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/282210/everest-powder-dry-mango-100-g-carton/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://www.bigbasket.com/pd/282210/everest-powder-dry-mango-100-g-carton/"
  },
  "b8901786270507": {
   "n": "0015,15",
   "name": "EVEREST DRY MANGO (AMCHUR) POWDER 50 G",
   "size": "50g",
   "bc": "8901786270507",
-  "ts": 1797273016,
+  "ts": 1797274089,
   "ok": true,
   "why": "",
   "cands": [
@@ -390,31 +463,47 @@
   "credit": null
  },
  "b8901786490509": {
-  "n": "0016,16",
+  "n": "0016,16,G0070",
   "name": "EVEREST FISH CURRY MASALA 50 G",
   "size": "50g",
   "bc": "8901786490509",
-  "ts": 1797273016,
+  "ts": 1797274089,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: HTTP 403",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/30002391/everest-fish-curry-masala-50-g-carton/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://www.bigbasket.com/pd/30002391/everest-fish-curry-masala-50-g-carton/"
  },
  "g-everest-garam-masala-100g": {
-  "n": "0017,17",
+  "n": "0017,17,G0071",
   "name": "EVEREST GARAM MASALA 100G",
   "size": "100g",
   "bc": "",
-  "ts": 1797273016,
+  "ts": 1797274115,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: HTTP 403",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/268943/everest-garam-masala-100-g-carton/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://www.bigbasket.com/pd/268943/everest-garam-masala-100-g-carton/"
  },
  "b8901786100507": {
   "n": "0018,18",
   "name": "EVEREST GARAM MASALA 50 G",
   "size": "50g",
   "bc": "8901786100507",
-  "ts": 1797273016,
+  "ts": 1797274140,
   "ok": true,
   "why": "",
   "cands": [
@@ -494,41 +583,123 @@
   "credit": null
  },
  "b8901786105007": {
-  "n": "0019,19",
+  "n": "0019,19,G0072",
   "name": "EVEREST GARAM MASALA 500 G",
   "size": "500g",
   "bc": "8901786105007",
-  "ts": 1797273017,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797274141,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://budgetbazaar.online/wp-content/uploads/2023/01/BBP0641.jpg",
+    "source": "Budget Bazaar (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0072",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://budgetbazaar.online/product/everest-garam-masala-500gm/",
+    "notes": "Exact 500g pack on Budget Bazaar with matching SKU/barcode 8901786105007",
+    "from_page": "https://budgetbazaar.online/product/everest-garam-masala-500gm/",
+    "ok": true,
+    "why": "",
+    "file": "b8901786105007-p06fea9.jpg",
+    "w": 901,
+    "h": 900,
+    "kb": 41.4,
+    "ts": 1797274144
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://budgetbazaar.online/product/everest-garam-masala-500gm/",
+    "imgs": [
+     "https://budgetbazaar.online/wp-content/uploads/2023/01/BBP0641.jpg"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://budgetbazaar.online/wp-content/uploads/2023/01/BBP0641.jpg",
+  "source": "Budget Bazaar (पेज से)",
+  "file": "b8901786105007-p06fea9.jpg",
+  "w": 901,
+  "h": 900,
+  "kb": 41.4,
+  "kind": "shop",
+  "credit": null
  },
  "g-everest-garam-masala-500g": {
-  "n": "0020,20",
+  "n": "0020,20,G0073",
   "name": "EVEREST GARAM MASALA 500G",
   "size": "500g",
   "bc": "",
-  "ts": 1797273017,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797274144,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://budgetbazaar.online/wp-content/uploads/2023/01/BBP0641.jpg",
+    "source": "Budget Bazaar (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0073",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://budgetbazaar.online/product/everest-garam-masala-500gm/",
+    "notes": "Exact 500g pack on Budget Bazaar (duplicate SKU without barcode in batch)",
+    "from_page": "https://budgetbazaar.online/product/everest-garam-masala-500gm/",
+    "ok": true,
+    "why": "",
+    "file": "g-everest-garam-masala-500g-p06fea9.jpg",
+    "w": 901,
+    "h": 900,
+    "kb": 41.4,
+    "ts": 1797274147
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://budgetbazaar.online/product/everest-garam-masala-500gm/",
+    "imgs": [
+     "https://budgetbazaar.online/wp-content/uploads/2023/01/BBP0641.jpg"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://budgetbazaar.online/wp-content/uploads/2023/01/BBP0641.jpg",
+  "source": "Budget Bazaar (पेज से)",
+  "file": "g-everest-garam-masala-500g-p06fea9.jpg",
+  "w": 901,
+  "h": 900,
+  "kb": 41.4,
+  "kind": "shop",
+  "credit": null
  },
  "b8906015340075": {
-  "n": "0021,21",
+  "n": "0021,21,G0074",
   "name": "EVEREST GREEN CHILLI SAUCE 650 G",
   "size": "650g",
   "bc": "8906015340075",
-  "ts": 1797273017,
+  "ts": 1797274147,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: HTTP 429",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.indiamart.com/proddetail/everest-650g-green-chilli-sauce-2858853609833.html",
+    "imgs": [],
+    "why": "HTTP 429"
+   }
+  ],
+  "url": "https://www.indiamart.com/proddetail/everest-650g-green-chilli-sauce-2858853609833.html"
  },
  "b8906015341522": {
-  "n": "0022,22",
+  "n": "0022,22,G0075",
   "name": "EVEREST HOME STYLE MANGO PICKLE 400G",
   "size": "400g",
   "bc": "8906015341522",
-  "ts": 1797273017,
+  "ts": 1797274173,
   "ok": true,
   "why": "",
   "cands": [
@@ -575,7 +746,7 @@
   "name": "EVEREST KASHMIRILAL CHILLI POWDER 50 G",
   "size": "50g",
   "bc": "8901786410507",
-  "ts": 1797273018,
+  "ts": 1797274174,
   "ok": true,
   "why": "",
   "cands": [
@@ -608,21 +779,29 @@
   "credit": null
  },
  "b8901786285006": {
-  "n": "0024,24",
+  "n": "0024,24,G0076",
   "name": "EVEREST KASURI METHI 500 G BOX",
   "size": "500g",
   "bc": "8901786285006",
-  "ts": 1797273018,
+  "ts": 1797274174,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: HTTP 403",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/206780/everest-kasuri-methi-500-g-carton/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://www.bigbasket.com/pd/206780/everest-kasuri-methi-500-g-carton/"
  },
  "k-ev-kking": {
-  "n": "0025,25",
+  "n": "0025,25,G0077",
   "name": "EVEREST KITCHEN KING MASALA 50 G",
   "size": "50g",
   "bc": "8901786120505",
-  "ts": 1797273018,
+  "ts": 1797274199,
   "ok": false,
   "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
   "cands": [],
@@ -631,6 +810,11 @@
     "page": "https://www.himanshustore.com/shop/page/15/",
     "imgs": [],
     "why": "पेज पर फोटो का लिंक नहीं मिला"
+   },
+   {
+    "page": "https://www.bigbasket.com/pd/282197/everest-kitchen-king-masala-50-g-carton/",
+    "imgs": [],
+    "why": "HTTP 403"
    }
   ],
   "url": "https://www.himanshustore.com/shop/page/15/"
@@ -640,7 +824,7 @@
   "name": "EVEREST KITCHEN KING MASALA 50 G (OLD MRP 48)",
   "size": "50g",
   "bc": "",
-  "ts": 1797273023,
+  "ts": 1797274228,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -658,7 +842,7 @@
   "name": "EVEREST MEAT MASALA 100 G",
   "size": "100g",
   "bc": "8901786151004",
-  "ts": 1797273048,
+  "ts": 1797274254,
   "ok": false,
   "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
   "cands": [],
@@ -681,7 +865,7 @@
   "name": "EVEREST MEAT MASALA RS 10 PACK",
   "size": "",
   "bc": "8901786150120",
-  "ts": 1797273077,
+  "ts": 1797274282,
   "ok": true,
   "why": "",
   "cands": [
@@ -728,7 +912,7 @@
   "name": "EVEREST PAV BHAJI MASALA 50 G",
   "size": "50g",
   "bc": "8901786070503",
-  "ts": 1797273081,
+  "ts": 1797274284,
   "ok": false,
   "why": "HTTP 404",
   "cands": [
@@ -769,7 +953,7 @@
   "name": "EVEREST RED CHILLI 650G",
   "size": "650g",
   "bc": "8906015340082",
-  "ts": 1797273108,
+  "ts": 1797274312,
   "ok": true,
   "why": "",
   "cands": [
@@ -833,11 +1017,11 @@
   "credit": null
  },
  "b8906015342468": {
-  "n": "0031,31",
+  "n": "0031,31,G0078",
   "name": "EVEREST ROOH-E-TASQEEN SYRUP 750 ML",
   "size": "750ml",
   "bc": "8906015342468",
-  "ts": 1797273111,
+  "ts": 1797274312,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -847,7 +1031,7 @@
   "name": "EVEREST SABJI MASALA 50 G",
   "size": "50g",
   "bc": "8901786130504",
-  "ts": 1797273111,
+  "ts": 1797274312,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -865,7 +1049,7 @@
   "name": "EVEREST SAMBHAR MASALA 50 G",
   "size": "50g",
   "bc": "8901786080502",
-  "ts": 1797273136,
+  "ts": 1797274337,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -883,12 +1067,12 @@
   "name": "EVEREST SHAHI BIRYANI MASALA 100 G",
   "size": "100g",
   "bc": "8901786141012",
-  "ts": 1797273160,
+  "ts": 1797274362,
   "ok": true,
   "why": "",
   "cands": [
    {
-    "url": "https://rukminim3.flixcart.com/image/300/300/kpbipow0/spice-masala/z/r/3/0-1-shahi-biryani-masala-100-gram-box-everest-powder-original-imag3ktrdggd5zrg.jpeg",
+    "url": "https://rukminim2.flixcart.com/image/300/300/kpbipow0/spice-masala/z/r/3/0-1-shahi-biryani-masala-100-gram-box-everest-powder-original-imag3ktrdggd5zrg.jpeg",
     "source": "Flipkart (पेज से)",
     "csv": "photo-links.csv",
     "n": "0034",
@@ -902,7 +1086,7 @@
     "why": "200px से छोटी (194×300)",
     "w": 194,
     "h": 300,
-    "ts": 1797273162
+    "ts": 1797274363
    },
    {
     "url": "https://rukmini1.flixcart.com/image/1500/1500/kpbipow0/spice-masala/z/r/3/0-1-shahi-biryani-masala-100-gram-box-everest-powder-original-imag3ktrdggd5zrg.jpeg?q=70",
@@ -928,7 +1112,7 @@
    {
     "page": "https://www.flipkart.com/everest-shahi-biryani-masala-100-gram/p/itm765520bc95748",
     "imgs": [
-     "https://rukminim3.flixcart.com/image/300/300/kpbipow0/spice-masala/z/r/3/0-1-shahi-biryani-masala-100-gram-box-everest-powder-original-imag3ktrdggd5zrg.jpeg",
+     "https://rukminim2.flixcart.com/image/300/300/kpbipow0/spice-masala/z/r/3/0-1-shahi-biryani-masala-100-gram-box-everest-powder-original-imag3ktrdggd5zrg.jpeg",
      "https://rukmini1.flixcart.com/image/1500/1500/kpbipow0/spice-masala/z/r/3/0-1-shahi-biryani-masala-100-gram-box-everest-powder-original-imag3ktrdggd5zrg.jpeg?q=70",
      "https://rukmini1.flixcart.com/image/1500/1500/jvtujrk0/spice-masala/r/v/u/150-biryani-masala-50-gm-pack-of-3-box-everest-powder-original-imafgk3t6tc9ctee.jpeg?q=70",
      "https://rukmini1.flixcart.com/image/1500/1500/kpbipow0/spice-masala/l/y/3/0-1-shahi-biryani-masala-100-gram-box-everest-powder-original-imag3ktrkwz3xhjh.jpeg?q=70",
@@ -952,7 +1136,7 @@
   "name": "EVEREST SHAHI BIRYANI MASALA 50 G",
   "size": "50g",
   "bc": "8901786140503",
-  "ts": 1797273165,
+  "ts": 1797274364,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -970,7 +1154,7 @@
   "name": "EVEREST SHAHI PANEER MASALA 100G",
   "size": "100g",
   "bc": "",
-  "ts": 1797273190,
+  "ts": 1797274389,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -988,25 +1172,54 @@
   "name": "EVEREST SHAHI PANEER MASALA 50 G",
   "size": "50g",
   "bc": "8901786530502",
-  "ts": 1797273215,
-  "ok": false,
-  "why": "पेज से: HTTP 403",
-  "cands": [],
+  "ts": 1797274414,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://www.bbassets.com/media/uploads/p/xl/30002498_6-everest-masala-shahi-paneer.jpg",
+    "source": "BigBasket (पेज से)",
+    "csv": "photo-links.csv",
+    "n": "0037",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://www.bigbasket.com/pd/30002498/everest-masala-shahi-paneer-50-g-carton/",
+    "notes": "Matched 50g carton and barcode 8901786530502 (verified on Snapto)",
+    "from_page": "https://www.bigbasket.com/pd/30002498/everest-masala-shahi-paneer-50-g-carton/",
+    "ok": true,
+    "why": "",
+    "file": "b8901786530502-pae1fe3.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 48.9,
+    "ts": 1797274429
+   }
+  ],
   "pages": [
    {
     "page": "https://www.bigbasket.com/pd/30002498/everest-masala-shahi-paneer-50-g-carton/",
-    "imgs": [],
-    "why": "HTTP 403"
+    "imgs": [
+     "https://www.bbassets.com/media/uploads/p/xl/30002498_6-everest-masala-shahi-paneer.jpg"
+    ],
+    "why": ""
    }
   ],
-  "url": "https://www.bigbasket.com/pd/30002498/everest-masala-shahi-paneer-50-g-carton/"
+  "url": "https://www.bbassets.com/media/uploads/p/xl/30002498_6-everest-masala-shahi-paneer.jpg",
+  "source": "BigBasket (पेज से)",
+  "file": "b8901786530502-pae1fe3.webp",
+  "w": 600,
+  "h": 600,
+  "kb": 48.9,
+  "kind": "shop",
+  "credit": null
  },
  "b8901786531004": {
   "n": "0038,38",
   "name": "EVEREST SHAHI PANEER MASALA BOX",
   "size": "",
   "bc": "8901786531004",
-  "ts": 1797273240,
+  "ts": 1797274430,
   "ok": true,
   "why": "",
   "cands": [
@@ -1077,7 +1290,7 @@
   "name": "EVEREST SHAHI PANEER MASALA RS 10 PACK",
   "size": "",
   "bc": "8901786530120",
-  "ts": 1797273243,
+  "ts": 1797274431,
   "ok": true,
   "why": "",
   "cands": [
@@ -1120,21 +1333,29 @@
   "credit": null
  },
  "b8906015342345": {
-  "n": "0040,40",
+  "n": "0040,40,G0079",
   "name": "EVEREST SOYA DRESSING CULINARY SAUCE 750 G",
   "size": "750g",
   "bc": "8906015342345",
-  "ts": 1797273246,
+  "ts": 1797274432,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.fast24delivery.com/product/1465",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   }
+  ],
+  "url": "https://www.fast24delivery.com/product/1465"
  },
  "b8901786171002": {
   "n": "0041,41",
   "name": "EVEREST TANDOORI CHICKEN MASALA 100 G",
   "size": "100g",
   "bc": "8901786171002",
-  "ts": 1797273246,
+  "ts": 1797274434,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -1152,7 +1373,7 @@
   "name": "EVEREST TASTEETO PASTA MASALA 7 G",
   "size": "7g",
   "bc": "8901786650071",
-  "ts": 1797273271,
+  "ts": 1797274459,
   "ok": true,
   "why": "",
   "cands": [
@@ -1199,7 +1420,7 @@
   "name": "EVEREST TEA MASALA 50 G",
   "size": "50g",
   "bc": "8901786020508",
-  "ts": 1797273273,
+  "ts": 1797274461,
   "ok": true,
   "why": "",
   "cands": [
@@ -1270,7 +1491,7 @@
   "name": "EVEREST VINEGAR PLAIN (NON-FRUIT) 700 ML",
   "size": "700ml",
   "bc": "8906015345070",
-  "ts": 1797273275,
+  "ts": 1797274462,
   "ok": true,
   "why": "",
   "cands": [
@@ -1317,7 +1538,7 @@
   "name": "EVEREST WHITE PEPPER POWDER 50 G",
   "size": "50g",
   "bc": "8901786330508",
-  "ts": 1797273279,
+  "ts": 1797274464,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -1335,7 +1556,7 @@
   "name": "AMUL BINDAAZ COATED WAFER 12 G 1 PC",
   "size": "12g",
   "bc": "8901262070379",
-  "ts": 1797273304,
+  "ts": 1797274489,
   "ok": true,
   "why": "",
   "cands": [
@@ -1387,7 +1608,7 @@
   "name": "AMUL CAKE MAGIC AMERICAN NUTS ICE CREAM CAKE 500 ML",
   "size": "500ml",
   "bc": "8901262302630",
-  "ts": 1797273330,
+  "ts": 1797274515,
   "ok": true,
   "why": "",
   "cands": [
@@ -1439,30 +1660,10 @@
   "name": "AMUL CAKE MAGIC BLACK FOREST ICE CREAM CAKE 500 ML",
   "size": "500ml",
   "bc": "8901262302609",
-  "ts": 1797273333,
-  "ok": true,
-  "why": "",
-  "cands": [
-   {
-    "url": "https://www.bbassets.com/media/uploads/p/xl/40371598_1-amul-cake-magic-black-forest-eggless-ice-cream.jpg",
-    "source": "BigBasket (पेज से)",
-    "csv": "photo-links.csv",
-    "n": "0048",
-    "kind": "shop",
-    "bc_match": "not_shown",
-    "size_matched": "yes",
-    "page_url": "https://www.bigbasket.com/pd/40371598/amul-cake-magic-black-forest-eggless-ice-cream-500-ml/",
-    "notes": "Matched Amul Cake Magic Black Forest 500ml",
-    "from_page": "https://www.bigbasket.com/pd/40371598/amul-cake-magic-black-forest-eggless-ice-cream-500-ml/",
-    "ok": true,
-    "why": "",
-    "file": "b8901262302609-p3612a4.webp",
-    "w": 600,
-    "h": 600,
-    "kb": 79.9,
-    "ts": 1797273341
-   }
-  ],
+  "ts": 1797274518,
+  "ok": false,
+  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
+  "cands": [],
   "pages": [
    {
     "page": "https://www.swiggy.com/instamart/item/NNXOW10I4O",
@@ -1471,27 +1672,18 @@
    },
    {
     "page": "https://www.bigbasket.com/pd/40371598/amul-cake-magic-black-forest-eggless-ice-cream-500-ml/",
-    "imgs": [
-     "https://www.bbassets.com/media/uploads/p/xl/40371598_1-amul-cake-magic-black-forest-eggless-ice-cream.jpg"
-    ],
-    "why": ""
+    "imgs": [],
+    "why": "HTTP 403"
    }
   ],
-  "url": "https://www.bbassets.com/media/uploads/p/xl/40371598_1-amul-cake-magic-black-forest-eggless-ice-cream.jpg",
-  "source": "BigBasket (पेज से)",
-  "file": "b8901262302609-p3612a4.webp",
-  "w": 600,
-  "h": 600,
-  "kb": 79.9,
-  "kind": "shop",
-  "credit": null
+  "url": "https://www.swiggy.com/instamart/item/NNXOW10I4O"
  },
  "b8901262302616": {
   "n": "0049,12,49",
   "name": "AMUL CAKE MAGIC GOLDEN FANTASY ICE CREAM CAKE 500 ML",
   "size": "500ML",
   "bc": "8901262302616",
-  "ts": 1797273341,
+  "ts": 1797274543,
   "ok": false,
   "why": "पेज से: 14-12 सुधरी सूची: आम पार्लर-पेज, Golden Fantasy की अपनी फोटो नहीं — मत लो",
   "cands": [],
@@ -1514,7 +1706,7 @@
   "name": "AMUL CASSATTA GOLD ICE CREAM",
   "size": "150ml",
   "bc": "8901262301459",
-  "ts": 1797273366,
+  "ts": 1797274568,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -1528,21 +1720,21 @@
   "url": "https://www.bigbasket.com/pd/40344357/amul-cassatta-gold-ice-cream-150-ml/"
  },
  "g-amul-cheese-cubes-40-retail-pack-1-pc-pc": {
-  "n": "0051,14,51",
+  "n": "0051,14,51,G0045",
   "name": "AMUL CHEESE CUBES 40 (RETAIL PACK) 1 PC",
   "size": "1 cube",
   "bc": "2000000404004",
-  "ts": 1797273391,
+  "ts": 1797274593,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262178761": {
-  "n": "0052,15,52",
+  "n": "0052,15,52,G0046",
   "name": "AMUL CHEESE POPPONS 260G",
   "size": "260G+CHUTNEY",
   "bc": "8901262178761",
-  "ts": 1797273391,
+  "ts": 1797274593,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -1552,7 +1744,7 @@
   "name": "AMUL CHOCOBAR PROBIOTIC 60 ML",
   "size": "60ml",
   "bc": "8901262176224",
-  "ts": 1797273391,
+  "ts": 1797274593,
   "ok": true,
   "why": "",
   "cands": [
@@ -1604,7 +1796,7 @@
   "name": "AMUL CHOCOLATE SUNDAE ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262177436",
-  "ts": 1797273418,
+  "ts": 1797274620,
   "ok": true,
   "why": "",
   "cands": [
@@ -1680,7 +1872,7 @@
   "name": "AMUL CHOCOZOO CHOCOLATE 250G",
   "size": "250g",
   "bc": "8901262071581",
-  "ts": 1797273448,
+  "ts": 1797274646,
   "ok": true,
   "why": "",
   "cands": [
@@ -1777,7 +1969,7 @@
   "name": "AMUL DAHI POUCH 700 G",
   "size": "700G",
   "bc": "8901262202381",
-  "ts": 1797273452,
+  "ts": 1797274648,
   "ok": true,
   "why": "",
   "cands": [
@@ -1896,7 +2088,7 @@
   "name": "AMUL DICED CHEESE MOZZARELLA & CHEDDAR 200G",
   "size": "200g",
   "bc": "8901262020558",
-  "ts": 1797273459,
+  "ts": 1797274652,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -1914,7 +2106,7 @@
   "name": "AMUL DUETZ MANGO GOLD 60 ML",
   "size": "60ml",
   "bc": "8901262300537",
-  "ts": 1797273484,
+  "ts": 1797274677,
   "ok": false,
   "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
   "cands": [],
@@ -1932,7 +2124,7 @@
   "name": "AMUL FRENCH FRIES 425G",
   "size": "425G",
   "bc": "8901262178808",
-  "ts": 1797273484,
+  "ts": 1797274677,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -1950,7 +2142,7 @@
   "name": "AMUL FUNDOO MANGO DOLLY 45 ML",
   "size": "45ml",
   "bc": "8901262300155",
-  "ts": 1797273509,
+  "ts": 1797274702,
   "ok": false,
   "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
   "cands": [],
@@ -1968,7 +2160,7 @@
   "name": "AMUL GOLD FULL CREAM MILK 1 LTR",
   "size": "1L",
   "bc": "8901262260114",
-  "ts": 1797273511,
+  "ts": 1797274704,
   "ok": true,
   "why": "",
   "cands": [
@@ -2060,7 +2252,7 @@
   "name": "AMUL JUMBO TRICONE CHOCO BROWNIE 100 G",
   "size": "100g",
   "bc": "8901262300353",
-  "ts": 1797273537,
+  "ts": 1797274730,
   "ok": false,
   "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
   "cands": [],
@@ -2078,7 +2270,7 @@
   "name": "AMUL KADAI DOODH BOTTLE",
   "size": "",
   "bc": "8901262151931",
-  "ts": 1797273539,
+  "ts": 1797274732,
   "ok": false,
   "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
   "cands": [],
@@ -2096,7 +2288,7 @@
   "name": "AMUL KADHAI DOODH 200 ML CAN",
   "size": "200ml",
   "bc": "8901262151917",
-  "ts": 1797273539,
+  "ts": 1797274733,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -2110,21 +2302,21 @@
   "url": "https://www.bigbasket.com/pd/40128000/amul-kadhai-doodh-200-ml-can/"
  },
  "b8901262178747": {
-  "n": "0065,46,65",
+  "n": "0065,46,65,G0048",
   "name": "AMUL MASALA PANEER NUGGETS 260G",
   "size": "260G+CHUTNEY 40G",
   "bc": "8901262178747",
-  "ts": 1797273565,
+  "ts": 1797274758,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262200677": {
-  "n": "0066,47,66",
+  "n": "0066,47,66,G0049",
   "name": "AMUL MASTI DAHI 1 KG POUCH",
   "size": "1kg",
   "bc": "8901262200677",
-  "ts": 1797273565,
+  "ts": 1797274758,
   "ok": false,
   "why": "14-12 पहले-100 सूची: फोटो 390 g पैक की, हमारा 1 kg — नहीं चलेगी",
   "cands": [
@@ -2152,47 +2344,217 @@
     "page": "https://blinkit.com/jnu/prn/amul-masti-curd/prid/99407",
     "imgs": [],
     "why": "HTTP 403"
+   },
+   {
+    "page": "https://gcecomart.com/product/amul-masti-dahi-1kg/",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
    }
   ],
   "url": "https://cdn.grofers.com/cdn-cgi/image/f%3Dauto%2Cfit%3Dscale-down%2Cq%3D70%2Cmetadata%3Dnone%2Cw%3D1080/da/cms-assets/cms/product/e7023096-622d-4e2e-9c2c-a7689262c36f.png?bg_token=color.background.quaternary",
   "source": "Blinkit"
  },
  "b8901262200028": {
-  "n": "0067,48,67",
+  "n": "0067,48,67,G0050",
   "name": "AMUL MASTI DAHI CUP",
   "size": "1 cup",
   "bc": "8901262200028",
-  "ts": 1797273589,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797274783,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://admin.storeinfinity.in/storage/1612/front-en3400.jpg",
+    "source": "Linker Store (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0050",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://democompany.linker.store/products/amul-masti-dahi",
+    "notes": "Matched Amul Masti Dahi 200g Cup and EAN 8901262200028",
+    "from_page": "https://storeinfinity.in/products/dahi-2/",
+    "ok": true,
+    "why": "",
+    "file": "b8901262200028-p798d33.jpg",
+    "w": 300,
+    "h": 400,
+    "kb": 16.9,
+    "ts": 1797274815
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://democompany.linker.store/products/amul-masti-dahi",
+    "imgs": [],
+    "why": "HTTP 403"
+   },
+   {
+    "page": "https://storeinfinity.in/products/dahi-2/",
+    "imgs": [
+     "https://admin.storeinfinity.in/storage/1612/front-en3400.jpg"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://admin.storeinfinity.in/storage/1612/front-en3400.jpg",
+  "source": "Linker Store (पेज से)",
+  "file": "b8901262200028-p798d33.jpg",
+  "w": 300,
+  "h": 400,
+  "kb": 16.9,
+  "kind": "shop",
+  "credit": null
  },
  "b8901262200622": {
-  "n": "0068,49,68",
+  "n": "0068,49,68,G0051",
   "name": "AMUL MASTI DAHI POUCH 390 G",
   "size": "390g",
   "bc": "8901262200622",
-  "ts": 1797273589,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797274815,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/01heroimageamulmastidahi380g.jpg.8f130ec823.jpg",
+    "source": "JioMart (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0051",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://www.jiomart.com/product/amul-masti-dahi-390-g-mfphw1-7566383",
+    "notes": "JioMart URL slug carries 390g (updated to 380g on page); BigBasket backup shows 380g/400g",
+    "from_page": "https://www.jiomart.com/product/amul-masti-dahi-390-g-mfphw1-7566383",
+    "ok": true,
+    "why": "",
+    "file": "b8901262200622-peb81e5.jpg",
+    "w": 3000,
+    "h": 3000,
+    "kb": 429.9,
+    "ts": 1797274845
+   },
+   {
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/03bopamulmastidahi380g.jpg.ce555daf15.jpg",
+    "source": "JioMart (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0051",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://www.jiomart.com/product/amul-masti-dahi-390-g-mfphw1-7566383",
+    "notes": "JioMart URL slug carries 390g (updated to 380g on page); BigBasket backup shows 380g/400g",
+    "from_page": "https://www.jiomart.com/product/amul-masti-dahi-390-g-mfphw1-7566383",
+    "ok": true,
+    "why": "",
+    "file": "b8901262200622-pedbf1a.jpg",
+    "w": 3000,
+    "h": 3000,
+    "kb": 651.4,
+    "ts": 1797274847
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://www.jiomart.com/product/amul-masti-dahi-390-g-mfphw1-7566383",
+    "imgs": [
+     "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/01heroimageamulmastidahi380g.jpg.8f130ec823.jpg",
+     "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/03bopamulmastidahi380g.jpg.ce555daf15.jpg",
+     "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/06ingredientsamulmastidahi380g.jpg.d0fdf42df4.jpg",
+     "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/07nitableamulmastidahi380g.jpg.4cefcf38da.jpg",
+     "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/08storagenormsamulmastidahi380g.jpg.c4eb5e85b3.jpg",
+     "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/09manufacturer4.jpg.d1737c14a9.jpg"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://www.bigbasket.com/pd/40179763/amul-masti-dahi-400-g-pouch/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/01heroimageamulmastidahi380g.jpg.8f130ec823.jpg",
+  "source": "JioMart (पेज से)",
+  "file": "b8901262200622-peb81e5.jpg",
+  "w": 3000,
+  "h": 3000,
+  "kb": 429.9,
+  "kind": "shop",
+  "credit": null
  },
  "b8901262070331": {
-  "n": "0069,50,69",
+  "n": "0069,50,69,G0052",
   "name": "AMUL MILK CHOCOLATE 20 G",
   "size": "20g",
   "bc": "8901262070331",
-  "ts": 1797273589,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797274847,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://menucards.s3.amazonaws.com/product_images/product_t86o2q4v.webp",
+    "source": "Big Hyper Mart (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0052",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://bighypermart.in/product/341a3be0-390c-11ef-86ed-e5106fdaa48e",
+    "notes": "Searched shop.amul.com / BigBasket / JioMart / Zepto (Zepto only had category page for 20g/22g); exact 20g single page found on Big Hyper Mart",
+    "from_page": "https://bighypermart.in/product/341a3be0-390c-11ef-86ed-e5106fdaa48e",
+    "ok": true,
+    "why": "",
+    "file": "b8901262070331-p637c1d.webp",
+    "w": 770,
+    "h": 627,
+    "kb": 10.2,
+    "ts": 1797274850
+   },
+   {
+    "url": "https://menucards.s3.ap-south-1.amazonaws.com/user_delivery_confirmation/android-ChattyBao-img-M77K7Y37HAPls2bDni8F_h-1782889276.jpg",
+    "source": "Big Hyper Mart (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0052",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://bighypermart.in/product/341a3be0-390c-11ef-86ed-e5106fdaa48e",
+    "notes": "Searched shop.amul.com / BigBasket / JioMart / Zepto (Zepto only had category page for 20g/22g); exact 20g single page found on Big Hyper Mart",
+    "from_page": "https://bighypermart.in/product/341a3be0-390c-11ef-86ed-e5106fdaa48e",
+    "ok": true,
+    "why": "",
+    "file": "b8901262070331-p0210fa.jpg",
+    "w": 3000,
+    "h": 3000,
+    "kb": 3790.5,
+    "ts": 1797274853
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://bighypermart.in/product/341a3be0-390c-11ef-86ed-e5106fdaa48e",
+    "imgs": [
+     "https://menucards.s3.amazonaws.com/product_images/product_t86o2q4v.webp",
+     "https://menucards.s3.ap-south-1.amazonaws.com/user_delivery_confirmation/android-ChattyBao-img-M77K7Y37HAPls2bDni8F_h-1782889276.jpg"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://menucards.s3.amazonaws.com/product_images/product_t86o2q4v.webp",
+  "source": "Big Hyper Mart (पेज से)",
+  "file": "b8901262070331-p637c1d.webp",
+  "w": 770,
+  "h": 627,
+  "kb": 10.2,
+  "kind": "shop",
+  "credit": null
  },
  "b8901262070010": {
   "n": "0070,51,70",
   "name": "AMUL MILK CHOCOLATE 35 G",
   "size": "35g",
   "bc": "8901262070010",
-  "ts": 1797273589,
+  "ts": 1797274853,
   "ok": true,
   "why": "",
   "cands": [
@@ -2229,7 +2591,7 @@
   "name": "AMUL MITHAI MATE 400G TIN",
   "size": "400G",
   "bc": "8901262120029",
-  "ts": 1797273589,
+  "ts": 1797274853,
   "ok": true,
   "why": "",
   "cands": [
@@ -2262,111 +2624,409 @@
   "credit": null
  },
  "b8901262176446": {
-  "n": "0072,54,72",
+  "n": "0072,54,72,G0053",
   "name": "AMUL PISTA MALAI KULFI 60 ML",
   "size": "60ml",
   "bc": "8901262176446",
-  "ts": 1797273589,
+  "ts": 1797274853,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: HTTP 403",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/40344370/amul-pista-malai-kulfi-ice-cream-stick-60-ml/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://www.bigbasket.com/pd/40344370/amul-pista-malai-kulfi-ice-cream-stick-60-ml/"
  },
  "b8901262200004": {
-  "n": "0073,55,73",
+  "n": "0073,55,73,G0054",
   "name": "AMUL PROBIOTIC BUTTERMILK (CHHACH) POUCH",
   "size": "1 pouch",
   "bc": "8901262200004",
-  "ts": 1797273589,
+  "ts": 1797274878,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.zepto.com/pn/amul-probiotic-buttermilk-pouch/pvid/25cd4cf4-8e4b-4a1c-905c-aa9bcde93423",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   },
+   {
+    "page": "https://www.bigbasket.com/pd/40371151/amul-probiotic-buttermilk-500-ml-pouch/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://www.zepto.com/pn/amul-probiotic-buttermilk-pouch/pvid/25cd4cf4-8e4b-4a1c-905c-aa9bcde93423"
  },
  "b8901262030571": {
-  "n": "0074,57,74",
+  "n": "0074,57,74,G0055",
   "name": "AMUL PURE GHEE 1 L JAR",
   "size": "1L",
   "bc": "8901262030571",
-  "ts": 1797273589,
+  "ts": 1797274904,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "200px से छोटी (480×164)",
+  "cands": [
+   {
+    "url": "https://shop.amul.com/s/62fa94df8c13af2e242eba16/632c0a030a4b84e22b4994cc/webp/asset-1-480x480.png",
+    "source": "Amul Shop",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0055",
+    "kind": "company",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://shop.amul.com/en/product/amul-pure-ghee-1-l",
+    "notes": "Official Amul Store 1L product page; searched BigBasket / JioMart / Zepto / Flipkart (mostly 1L pouch/tin/tetrapack or 500ml jar)",
+    "ok": false,
+    "why": "200px से छोटी (480×164)",
+    "w": 480,
+    "h": 164,
+    "ts": 1797274904
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://shop.amul.com/en/product/amul-pure-ghee-1-l",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   }
+  ],
+  "url": "https://shop.amul.com/s/62fa94df8c13af2e242eba16/632c0a030a4b84e22b4994cc/webp/asset-1-480x480.png",
+  "source": "Amul Shop"
  },
  "b8901262171090": {
-  "n": "0075,61,75",
+  "n": "0075,61,75,G0056",
   "name": "AMUL RAJBHOG 750 ML (BUY 1 GET 1 — SINGLE PC)",
   "size": "750ml",
   "bc": "8901262171090",
-  "ts": 1797273589,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797274906,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://www.spsfrozenmart.com/uploaded_files/521/thumb_cache/thumb_1024_1024_amul-rajbhog-750-ml.jpeg",
+    "source": "SPS Frozen Mart (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0056",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://www.spsfrozenmart.com/amul-dairy-and-frozen/amul-rajbhog-750-ml",
+    "notes": "Searched shop.amul.com / BigBasket / JioMart / StarQuik / Swiggy Instamart / Flipkart (major stores list 1L tub); exact 750ml page found on SPS Frozen Mart",
+    "from_page": "https://www.spsfrozenmart.com/amul-dairy-and-frozen/amul-rajbhog-750-ml",
+    "ok": true,
+    "why": "",
+    "file": "b8901262171090-p8da9a7.jpg",
+    "w": 720,
+    "h": 337,
+    "kb": 34.4,
+    "ts": 1797274909
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://www.spsfrozenmart.com/amul-dairy-and-frozen/amul-rajbhog-750-ml",
+    "imgs": [
+     "https://www.spsfrozenmart.com/uploaded_files/521/thumb_cache/thumb_1024_1024_amul-rajbhog-750-ml.jpeg"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://www.spsfrozenmart.com/uploaded_files/521/thumb_cache/thumb_1024_1024_amul-rajbhog-750-ml.jpeg",
+  "source": "SPS Frozen Mart (पेज से)",
+  "file": "b8901262171090-p8da9a7.jpg",
+  "w": 720,
+  "h": 337,
+  "kb": 34.4,
+  "kind": "shop",
+  "credit": null
  },
  "b8901262177139": {
-  "n": "0076,67,76",
+  "n": "0076,67,76,G0057",
   "name": "AMUL TRICONE CHOCO CRUNCH 120 ML",
   "size": "120ml",
   "bc": "8901262177139",
-  "ts": 1797273589,
+  "ts": 1797274909,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: HTTP 403",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/40196308/amul-tricone-choco-crunch-ice-cream-120-ml/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://www.bigbasket.com/pd/40196308/amul-tricone-choco-crunch-ice-cream-120-ml/"
  },
  "b8901262300568": {
-  "n": "0077,68,77",
+  "n": "0077,68,77,G0058",
   "name": "AMUL TRICONE CHOCOLATE GOLD 120 ML",
   "size": "120ml",
   "bc": "8901262300568",
-  "ts": 1797273589,
+  "ts": 1797274934,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://qkart.in/product/6a50c2f184f0d/",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   }
+  ],
+  "url": "https://qkart.in/product/6a50c2f184f0d/"
  },
  "b8901262070843": {
-  "n": "0078,69,78",
+  "n": "0078,69,78,G0059",
   "name": "AMUL TROPICAL ORANGE CHOCOLATE 150G",
   "size": "150G",
   "bc": "8901262070843",
-  "ts": 1797273589,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797274936,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35487386654357_s.jpg?v=759",
+    "source": "BigBasket (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0059",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://www.bigbasket.com/pd/40059136/amul-tropical-orange-dark-chocolate-infused-with-orange-extracts-from-netherlands-150-g/",
+    "notes": "Exact 150g single bar page on BigBasket (shop.amul.com only sells Pack of 2); Suvidha Supermart backup",
+    "from_page": "https://www.suvidhasupermart.com/products/amul-tropical-orange-150g",
+    "ok": true,
+    "why": "",
+    "file": "b8901262070843-p140fde.jpg",
+    "w": 600,
+    "h": 600,
+    "kb": 60.7,
+    "ts": 1797274963
+   },
+   {
+    "url": "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35487386654357_l.jpg?v=759",
+    "source": "BigBasket (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0059",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://www.bigbasket.com/pd/40059136/amul-tropical-orange-dark-chocolate-infused-with-orange-extracts-from-netherlands-150-g/",
+    "notes": "Exact 150g single bar page on BigBasket (shop.amul.com only sells Pack of 2); Suvidha Supermart backup",
+    "from_page": "https://www.suvidhasupermart.com/products/amul-tropical-orange-150g",
+    "ok": true,
+    "why": "",
+    "file": "b8901262070843-pd34234.jpg",
+    "w": 600,
+    "h": 600,
+    "kb": 60.7,
+    "ts": 1797274964
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/40059136/amul-tropical-orange-dark-chocolate-infused-with-orange-extracts-from-netherlands-150-g/",
+    "imgs": [],
+    "why": "HTTP 403"
+   },
+   {
+    "page": "https://www.suvidhasupermart.com/products/amul-tropical-orange-150g",
+    "imgs": [
+     "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35487386654357_s.jpg?v=759",
+     "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35487386654357_l.jpg?v=759",
+     "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35488609546224_l.jpg?v=759",
+     "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35489752246460_l.jpg?v=759"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://cdn.shopaccino.com/suvidha-supermart/products/amul-tropical-orange-150g-35487386654357_s.jpg?v=759",
+  "source": "BigBasket (पेज से)",
+  "file": "b8901262070843-p140fde.jpg",
+  "w": 600,
+  "h": 600,
+  "kb": 60.7,
+  "kind": "shop",
+  "credit": null
  },
  "b8901262300612": {
-  "n": "0079,70,79",
+  "n": "0079,70,79,G0060",
   "name": "AMUL TRU TENDER COCONUT ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262300612",
-  "ts": 1797273589,
+  "ts": 1797274964,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: HTTP 403",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/40344388/amul-tender-coconut-ice-cream-125-ml/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://www.bigbasket.com/pd/40344388/amul-tender-coconut-ice-cream-125-ml/"
  },
  "b8901262173216": {
-  "n": "0080,71,80",
+  "n": "0080,71,80,G0061",
   "name": "AMUL VANILLA ROYALE 750 ML (BUY 1 GET 1 — SINGLE PC)",
   "size": "750ml",
   "bc": "8901262173216",
-  "ts": 1797273589,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797274989,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "http://www.starquik.com/cdn/shop/files/SQ113550_9af8b1e4-fa43-46c4-94a8-aaa6698d53ab.jpg?v=1794917503",
+    "source": "StarQuik (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0061",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://www.starquik.com/products/amul-vanilla-royale-ice-cream-750-750ml-sc-m107",
+    "notes": "StarQuik lists exact 750+750ml BOGO pack; Blinkit lists 750ml brick",
+    "from_page": "https://www.starquik.com/products/amul-vanilla-royale-ice-cream-750-750ml-sc-m107",
+    "ok": true,
+    "why": "",
+    "file": "b8901262173216-p094c7e.jpg",
+    "w": 500,
+    "h": 500,
+    "kb": 33.8,
+    "ts": 1797275015
+   },
+   {
+    "url": "https://www.starquik.com/cdn/shop/files/SQ113550_9af8b1e4-fa43-46c4-94a8-aaa6698d53ab.jpg?v=1794917503",
+    "source": "StarQuik (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0061",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://www.starquik.com/products/amul-vanilla-royale-ice-cream-750-750ml-sc-m107",
+    "notes": "StarQuik lists exact 750+750ml BOGO pack; Blinkit lists 750ml brick",
+    "from_page": "https://www.starquik.com/products/amul-vanilla-royale-ice-cream-750-750ml-sc-m107",
+    "ok": true,
+    "why": "",
+    "file": "b8901262173216-peddd5f.jpg",
+    "w": 500,
+    "h": 500,
+    "kb": 33.8,
+    "ts": 1797275015
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://www.starquik.com/products/amul-vanilla-royale-ice-cream-750-750ml-sc-m107",
+    "imgs": [
+     "http://www.starquik.com/cdn/shop/files/SQ113550_9af8b1e4-fa43-46c4-94a8-aaa6698d53ab.jpg?v=1794917503",
+     "https://www.starquik.com/cdn/shop/files/SQ113550_9af8b1e4-fa43-46c4-94a8-aaa6698d53ab.jpg?v=1794917503",
+     "https://www.starquik.com/cdn/shop/files/SQ113550_9af8b1e4-fa43-46c4-94a8-aaa6698d53ab.jpg?v=1794917503\\u0026width=1920"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://blinkit.com/prn/amul-vanilla-royale-ice-cream-brick/prid/772380",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "http://www.starquik.com/cdn/shop/files/SQ113550_9af8b1e4-fa43-46c4-94a8-aaa6698d53ab.jpg?v=1794917503",
+  "source": "StarQuik (पेज से)",
+  "file": "b8901262173216-p094c7e.jpg",
+  "w": 500,
+  "h": 500,
+  "kb": 33.8,
+  "kind": "shop",
+  "credit": null
  },
  "b8901262072625": {
-  "n": "0081,72,81",
+  "n": "0081,72,81,G0062",
   "name": "AMUL VELVETT MILK CHOCOLATE 35 G",
   "size": "35g",
   "bc": "8901262072625",
-  "ts": 1797273589,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797275016,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "http://tawarereliablefoodhub.com/cdn/shop/files/NewProject-2026-03-17T051842.860.webp?v=1773758457",
+    "source": "Zepto (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0062",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://www.zepto.com/pn/amul-velvett-milk-chocolate/pvid/3b34ffa9-de16-4d6c-9134-ce948e2e451f",
+    "notes": "Exact 35g bar on Zepto; Taware Reliable Food Hub backup (shop.amul.com only lists 150g)",
+    "from_page": "https://tawarereliablefoodhub.com/products/amul-velvett-milk-chocolate-35g",
+    "ok": true,
+    "why": "",
+    "file": "b8901262072625-pfaf43e.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 9.7,
+    "ts": 1797275017
+   },
+   {
+    "url": "https://tawarereliablefoodhub.com/cdn/shop/files/NewProject-2026-03-17T051842.860.webp?v=1773758457",
+    "source": "Zepto (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0062",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://www.zepto.com/pn/amul-velvett-milk-chocolate/pvid/3b34ffa9-de16-4d6c-9134-ce948e2e451f",
+    "notes": "Exact 35g bar on Zepto; Taware Reliable Food Hub backup (shop.amul.com only lists 150g)",
+    "from_page": "https://tawarereliablefoodhub.com/products/amul-velvett-milk-chocolate-35g",
+    "ok": true,
+    "why": "",
+    "file": "b8901262072625-pac9bfd.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 9.7,
+    "ts": 1797275018
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://www.zepto.com/pn/amul-velvett-milk-chocolate/pvid/3b34ffa9-de16-4d6c-9134-ce948e2e451f",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   },
+   {
+    "page": "https://tawarereliablefoodhub.com/products/amul-velvett-milk-chocolate-35g",
+    "imgs": [
+     "http://tawarereliablefoodhub.com/cdn/shop/files/NewProject-2026-03-17T051842.860.webp?v=1773758457",
+     "https://tawarereliablefoodhub.com/cdn/shop/files/NewProject-2026-03-17T051842.860.webp?v=1773758457",
+     "https://tawarereliablefoodhub.com/cdn/shop/files/NewProject-2026-03-17T051842.860.webp?v=1773758457\\u0026width=1920"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "http://tawarereliablefoodhub.com/cdn/shop/files/NewProject-2026-03-17T051842.860.webp?v=1773758457",
+  "source": "Zepto (पेज से)",
+  "file": "b8901262072625-pfaf43e.webp",
+  "w": 600,
+  "h": 600,
+  "kb": 9.7,
+  "kind": "shop",
+  "credit": null
  },
  "b8901262070096": {
   "n": "01",
   "name": "AMUL ALMOND BAR CHOCOLATE 35G",
   "size": "35G",
   "bc": "8901262070096",
-  "ts": 1797273589,
+  "ts": 1797275018,
   "ok": true,
   "why": "",
   "cands": [
@@ -2403,7 +3063,7 @@
   "name": "AMUL AMERICAN NUTS ICE CREAM 500 ML + 250 ML FREE",
   "size": "750ml",
   "bc": "8901262173605",
-  "ts": 1797273589,
+  "ts": 1797275018,
   "ok": true,
   "why": "",
   "cands": [
@@ -2440,7 +3100,7 @@
   "name": "AMUL AMERICAN NUTS ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262174619",
-  "ts": 1797273589,
+  "ts": 1797275018,
   "ok": true,
   "why": "",
   "cands": [
@@ -2477,7 +3137,7 @@
   "name": "AMUL BADAM SHAKERS CAN",
   "size": "200ML",
   "bc": "8901262151344",
-  "ts": 1797273589,
+  "ts": 1797275018,
   "ok": true,
   "why": "",
   "cands": [
@@ -2514,7 +3174,7 @@
   "name": "AMUL BADSHAHI KULFI 60 ML",
   "size": "60ml",
   "bc": "8901262176545",
-  "ts": 1797273589,
+  "ts": 1797275018,
   "ok": true,
   "why": "",
   "cands": [
@@ -2551,7 +3211,7 @@
   "name": "AMUL BOMBAY KULFI DRY FRUITS 60 ML",
   "size": "60ml",
   "bc": "8901262176767",
-  "ts": 1797273589,
+  "ts": 1797275018,
   "ok": true,
   "why": "",
   "cands": [
@@ -2588,7 +3248,7 @@
   "name": "AMUL BUTTERSCOTCH 750 ML (BUY 1 GET 1 — SINGLE PC)",
   "size": "750ml",
   "bc": "8901262170956",
-  "ts": 1797273589,
+  "ts": 1797275018,
   "ok": true,
   "why": "",
   "cands": [
@@ -2606,7 +3266,7 @@
     "why": "URLError",
     "w": 0,
     "h": 0,
-    "ts": 1797273613,
+    "ts": 1797275043,
     "retry": 1
    },
    {
@@ -2652,7 +3312,7 @@
   "name": "AMUL BUTTERSCOTCH BLISS ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262175821",
-  "ts": 1797273618,
+  "ts": 1797275047,
   "ok": true,
   "why": "",
   "cands": [
@@ -2689,7 +3349,7 @@
   "name": "AMUL CHEESE SLICES 200 G (10 SLICES)",
   "size": "200g",
   "bc": "8901262020015",
-  "ts": 1797273618,
+  "ts": 1797275047,
   "ok": true,
   "why": "",
   "cands": [
@@ -2726,7 +3386,7 @@
   "name": "AMUL CHOCOCHIPS GOLD ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262300506",
-  "ts": 1797273618,
+  "ts": 1797275047,
   "ok": false,
   "why": "HTTP 404",
   "cands": [
@@ -2762,7 +3422,7 @@
   "name": "AMUL CHOCOLATE SYRUP 250 G",
   "size": "250g",
   "bc": "8901262071246",
-  "ts": 1797273620,
+  "ts": 1797275049,
   "ok": true,
   "why": "",
   "cands": [
@@ -2799,7 +3459,7 @@
   "name": "AMUL COW GHEE 200 ML JAR",
   "size": "200ml",
   "bc": "8901262030564",
-  "ts": 1797273620,
+  "ts": 1797275049,
   "ok": true,
   "why": "",
   "cands": [
@@ -2836,7 +3496,7 @@
   "name": "AMUL CREME RICH CARAMEL ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262173964",
-  "ts": 1797273620,
+  "ts": 1797275049,
   "ok": false,
   "why": "HTTP 404",
   "cands": [
@@ -2872,7 +3532,7 @@
   "name": "AMUL DARK CHOCOLATE 55% 35 G",
   "size": "35g",
   "bc": "8901262070454",
-  "ts": 1797273622,
+  "ts": 1797275054,
   "ok": false,
   "why": "HTTP 403",
   "cands": [
@@ -2908,7 +3568,7 @@
   "name": "AMUL FRESH CREAM 1L",
   "size": "1L",
   "bc": "8901262150118",
-  "ts": 1797273647,
+  "ts": 1797275079,
   "ok": false,
   "why": "200px से छोटी (150×150)",
   "cands": [
@@ -2944,7 +3604,7 @@
   "name": "AMUL FRESH CREAM 250ML",
   "size": "250ML",
   "bc": "8901262151863",
-  "ts": 1797273672,
+  "ts": 1797275105,
   "ok": true,
   "why": "",
   "cands": [
@@ -2981,7 +3641,7 @@
   "name": "AMUL FRUIT N NUT FANTASY ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262175838",
-  "ts": 1797273672,
+  "ts": 1797275105,
   "ok": false,
   "why": "HTTP 404",
   "cands": [
@@ -3017,7 +3677,7 @@
   "name": "AMUL GOLD FULL CREAM MILK 500 ML",
   "size": "500ml",
   "bc": "8901262260107",
-  "ts": 1797273674,
+  "ts": 1797275107,
   "ok": false,
   "why": "फोटो नहीं खुली (HTML/टूटी फ़ाइल?)",
   "cands": [
@@ -3074,7 +3734,7 @@
   "name": "AMUL KAJU MALAI KULFI 60 ML",
   "size": "60ml",
   "bc": "8901262300681",
-  "ts": 1797273702,
+  "ts": 1797275134,
   "ok": true,
   "why": "",
   "cands": [
@@ -3111,7 +3771,7 @@
   "name": "AMUL KASHMIRI KULFI KESAR 60 ML",
   "size": "60ml",
   "bc": "8901262176637",
-  "ts": 1797273702,
+  "ts": 1797275134,
   "ok": true,
   "why": "",
   "cands": [
@@ -3148,7 +3808,7 @@
   "name": "AMUL KOOL CAFE 200ML BOTTLE",
   "size": "200ML",
   "bc": "8901262150477",
-  "ts": 1797273702,
+  "ts": 1797275134,
   "ok": true,
   "why": "",
   "cands": [
@@ -3185,7 +3845,7 @@
   "name": "AMUL KOOL ELAICHI FLAVOURED MILK 180ML",
   "size": "180ml",
   "bc": "8901262152228",
-  "ts": 1797273702,
+  "ts": 1797275134,
   "ok": true,
   "why": "",
   "cands": [
@@ -3222,7 +3882,7 @@
   "name": "AMUL KOOL GOLD PREMIUM KESAR FLAVOURED MILK",
   "size": "",
   "bc": "8901262152341",
-  "ts": 1797273702,
+  "ts": 1797275134,
   "ok": true,
   "why": "",
   "cands": [
@@ -3259,7 +3919,7 @@
   "name": "AMUL MALAI PANEER FROZEN 200G",
   "size": "200g",
   "bc": "8901262180115",
-  "ts": 1797273702,
+  "ts": 1797275134,
   "ok": false,
   "why": "URLError",
   "cands": [
@@ -3277,7 +3937,7 @@
     "why": "URLError",
     "w": 0,
     "h": 0,
-    "ts": 1797273727,
+    "ts": 1797275160,
     "retry": 1
    }
   ],
@@ -3296,7 +3956,7 @@
   "name": "AMUL MALAI PANEER FRESH 200 G",
   "size": "200g",
   "bc": "8901262180016",
-  "ts": 1797273754,
+  "ts": 1797275186,
   "ok": true,
   "why": "",
   "cands": [
@@ -3349,7 +4009,7 @@
   "name": "AMUL MANGO LASSI 1 LTR",
   "size": "1L",
   "bc": "8901262151658",
-  "ts": 1797273754,
+  "ts": 1797275186,
   "ok": true,
   "why": "",
   "cands": [
@@ -3386,7 +4046,7 @@
   "name": "AMUL PASTEURISED BUTTER 100 G",
   "size": "100g",
   "bc": "8901262010016",
-  "ts": 1797273754,
+  "ts": 1797275186,
   "ok": true,
   "why": "",
   "cands": [
@@ -3423,7 +4083,7 @@
   "name": "AMUL PROCESSED CHEESE BLOCK 200 G",
   "size": "200g",
   "bc": "8901262020244",
-  "ts": 1797273754,
+  "ts": 1797275186,
   "ok": false,
   "why": "HTTP 404",
   "cands": [
@@ -3459,7 +4119,7 @@
   "name": "AMUL PURE GHEE 500 ML CARTON",
   "size": "500ml",
   "bc": "8901262031059",
-  "ts": 1797273756,
+  "ts": 1797275188,
   "ok": true,
   "why": "",
   "cands": [
@@ -3496,7 +4156,7 @@
   "name": "AMUL PURE GHEE 500ML JAR",
   "size": "500ML",
   "bc": "8901262030465",
-  "ts": 1797273756,
+  "ts": 1797275188,
   "ok": true,
   "why": "",
   "cands": [
@@ -3533,7 +4193,7 @@
   "name": "AMUL RAJASTHANI KULFI KEWDA 60 ML",
   "size": "60ml",
   "bc": "8901262176606",
-  "ts": 1797273756,
+  "ts": 1797275188,
   "ok": true,
   "why": "",
   "cands": [
@@ -3570,7 +4230,7 @@
   "name": "AMUL RAJBHOG ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262175845",
-  "ts": 1797273756,
+  "ts": 1797275188,
   "ok": true,
   "why": "",
   "cands": [
@@ -3633,7 +4293,7 @@
   "name": "AMUL RAJBHOG KULFI 60 ML",
   "size": "60ml",
   "bc": "8901262176521",
-  "ts": 1797273758,
+  "ts": 1797275190,
   "ok": true,
   "why": "",
   "cands": [
@@ -3670,7 +4330,7 @@
   "name": "AMUL STRAWBERRY SHAKERS 200 ML CAN",
   "size": "200ml",
   "bc": "8901262151337",
-  "ts": 1797273758,
+  "ts": 1797275190,
   "ok": false,
   "why": "200px से छोटी (185×400)",
   "cands": [
@@ -3708,7 +4368,7 @@
   "name": "AMUL TRICONE BUTTERSCOTCH 120 ML",
   "size": "120ml",
   "bc": "8901262177122",
-  "ts": 1797273783,
+  "ts": 1797275215,
   "ok": true,
   "why": "",
   "cands": [
@@ -3745,7 +4405,7 @@
   "name": "AMUL TRICONE BUTTERSCOTCH GOLD 120 ML",
   "size": "120ml",
   "bc": "8901262178648",
-  "ts": 1797273783,
+  "ts": 1797275215,
   "ok": true,
   "why": "",
   "cands": [
@@ -3808,7 +4468,7 @@
   "name": "BIKAJI KUCH KUCH 400G",
   "size": "400g",
   "bc": "8905950003519",
-  "ts": 1797273785,
+  "ts": 1797275217,
   "ok": false,
   "why": "200px से छोटी (150×150)",
   "cands": [
@@ -3849,7 +4509,7 @@
   "name": "BIKAJI ALL-IN-ONE KUCH-KUCH ₹10",
   "size": "",
   "bc": "8905950003540",
-  "ts": 1797273812,
+  "ts": 1797275245,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3859,7 +4519,7 @@
   "name": "BIKAJI BAAT CHEET PAPAD MOONG URAD 400 G",
   "size": "400g",
   "bc": "8906005502575",
-  "ts": 1797273812,
+  "ts": 1797275245,
   "ok": true,
   "why": "",
   "cands": [
@@ -3896,7 +4556,7 @@
   "name": "BIKAJI BADAM LACCHA PANCHARATNA",
   "size": "",
   "bc": "8905950004127",
-  "ts": 1797273812,
+  "ts": 1797275245,
   "ok": true,
   "why": "",
   "cands": [
@@ -3933,7 +4593,7 @@
   "name": "BIKAJI BIKANERI BHUJIA 400 G",
   "size": "400g",
   "bc": "8905950003434",
-  "ts": 1797273812,
+  "ts": 1797275245,
   "ok": true,
   "why": "",
   "cands": [
@@ -3970,7 +4630,7 @@
   "name": "BIKAJI BIKANERI BHUJIA ₹10",
   "size": "",
   "bc": "8905950003465",
-  "ts": 1797273812,
+  "ts": 1797275245,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3980,7 +4640,7 @@
   "name": "BIKAJI BOONDI BHJ 400G",
   "size": "400g",
   "bc": "8906005509215",
-  "ts": 1797273812,
+  "ts": 1797275245,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3990,7 +4650,7 @@
   "name": "BIKAJI KURRAM KURRAM MASALA BITE",
   "size": "",
   "bc": "8906005504319",
-  "ts": 1797273812,
+  "ts": 1797275245,
   "ok": true,
   "why": "",
   "cands": [
@@ -4027,7 +4687,7 @@
   "name": "BIKAJI MOONG DAL ₹10",
   "size": "",
   "bc": "8905950003793",
-  "ts": 1797273812,
+  "ts": 1797275245,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -4037,7 +4697,7 @@
   "name": "BIKAJI PANEER BHJ 350G",
   "size": "350g",
   "bc": "8905950004271",
-  "ts": 1797273812,
+  "ts": 1797275245,
   "ok": true,
   "why": "",
   "cands": [
@@ -4074,7 +4734,7 @@
   "name": "BIKAJI SADABAHAR SOANPAPDI 450 G",
   "size": "450g",
   "bc": "8906005503084",
-  "ts": 1797273812,
+  "ts": 1797275245,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -4084,7 +4744,7 @@
   "name": "BIKAJI SOYA STICKS MASALA MUNCH 200G",
   "size": "200g",
   "bc": "8905950003892",
-  "ts": 1797273812,
+  "ts": 1797275245,
   "ok": false,
   "why": "HTTP 404",
   "cands": [
@@ -4120,7 +4780,7 @@
   "name": "BIKAJI SOYA STICKS MASALA MUNCH ₹10",
   "size": "",
   "bc": "8905950003908",
-  "ts": 1797273814,
+  "ts": 1797275248,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -4130,7 +4790,7 @@
   "name": "BIKAJI NAVRATAN MIX 400G",
   "size": "400g",
   "bc": "8905950003632",
-  "ts": 1797273814,
+  "ts": 1797275248,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -4140,7 +4800,7 @@
   "name": "BIKAJI TANA-TAN ALOO BHUJIA 400G",
   "size": "400g",
   "bc": "8905950003571",
-  "ts": 1797273814,
+  "ts": 1797275248,
   "ok": false,
   "why": "200px से छोटी (150×150)",
   "cands": [
@@ -4176,7 +4836,7 @@
   "name": "CADBURY 5 STAR 20",
   "size": "",
   "bc": "7622202818462",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -4186,7 +4846,7 @@
   "name": "CADBURY 5 STAR 20.2G",
   "size": "",
   "bc": "7622202818400",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -4196,7 +4856,7 @@
   "name": "CADBURY 5 STAR 3D 40G",
   "size": "",
   "bc": "7622202330353",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": true,
   "why": "",
   "cands": [
@@ -4233,7 +4893,7 @@
   "name": "CADBURY DAIRY MILK 20",
   "size": "",
   "bc": "7622202818363",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -4243,7 +4903,7 @@
   "name": "CADBURY DAIRY MILK CRISPELLO 35G",
   "size": "",
   "bc": "7622202324758",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": true,
   "why": "",
   "cands": [
@@ -4280,7 +4940,7 @@
   "name": "CADBURY DAIRY MILK RS 100",
   "size": "",
   "bc": "7622202346385",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -4290,7 +4950,7 @@
   "name": "CADBURY DAIRY MILK SILK HAZELNUT",
   "size": "",
   "bc": "7622202842269",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": true,
   "why": "",
   "cands": [
@@ -4327,7 +4987,7 @@
   "name": "CADBURY DAIRY MILK SILK OREO 60",
   "size": "",
   "bc": "7622202343490",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": false,
   "why": "बारकोड नहीं मिलता (सूची में 95, Silk Oreo) — विक्रम जी 14-12: छोड़ो",
   "cands": []
@@ -4337,7 +4997,7 @@
   "name": "CADBURY DAIRY MILK SILK OREO RS 215",
   "size": "",
   "bc": "7622202326080",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -4347,7 +5007,7 @@
   "name": "CADBURY FUSE 43G",
   "size": "",
   "bc": "7622202846816",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -4357,7 +5017,7 @@
   "name": "COCA-COLA MEDIUM BOTTLE",
   "size": "",
   "bc": "8901764012273",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": [],
@@ -4370,7 +5030,7 @@
   "name": "COCA-COLA ORIGINAL TASTE 2.5L",
   "size": "2.5L",
   "bc": "8901764012501",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": true,
   "why": "",
   "cands": [
@@ -4407,7 +5067,7 @@
   "name": "COCA-COLA ORIGINAL TASTE 250 ML",
   "size": "250ml",
   "bc": "8901764012914",
-  "ts": 1797273839,
+  "ts": 1797275273,
   "ok": true,
   "why": "",
   "cands": [
@@ -4440,151 +5100,801 @@
   "credit": null
  },
  "b8904411803026": {
-  "n": "82",
+  "n": "82,G0001",
   "name": "DOMS ACRYLIC COLOURS 12 SHADES 15ML TIN",
   "size": "",
   "bc": "8904411803026",
-  "ts": 1797273839,
-  "ok": false,
-  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
-  "cands": [],
+  "ts": 1797275273,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "http://knowhowartcraft.com/cdn/shop/files/ChatGPT_Image_Mar_6_2026_08_58_39_PM_1200x1200.png?v=1772811895",
+    "source": "KnowHowArtCraft (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0001",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://knowhowartcraft.com/products/doms-acrylic-colours-12-shades-15ml-1-box-3026",
+    "notes": "Matched Doms Acrylic Colours 12 Shades 15ml and barcode 8904411803026",
+    "from_page": "https://knowhowartcraft.com/products/doms-acrylic-colours-12-shades-15ml-1-box-3026",
+    "ok": true,
+    "why": "",
+    "file": "b8904411803026-pe338d3.jpg",
+    "w": 1200,
+    "h": 800,
+    "kb": 210.3,
+    "ts": 1797275276
+   },
+   {
+    "url": "http://knowhowartcraft.com/cdn/shop/files/4f4c9414-3978-4626-b4a8-2fa9e3e09d0b_1200x1200.jpg?v=1772811895",
+    "source": "KnowHowArtCraft (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0001",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://knowhowartcraft.com/products/doms-acrylic-colours-12-shades-15ml-1-box-3026",
+    "notes": "Matched Doms Acrylic Colours 12 Shades 15ml and barcode 8904411803026",
+    "from_page": "https://knowhowartcraft.com/products/doms-acrylic-colours-12-shades-15ml-1-box-3026",
+    "ok": true,
+    "why": "",
+    "file": "b8904411803026-p36a005.jpg",
+    "w": 1200,
+    "h": 965,
+    "kb": 315.0,
+    "ts": 1797275277
+   },
+   {
+    "url": "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_acrylic_colours_pack_of_12_shades_15ml_art_no._5012.jpeg",
+    "source": "KnowHowArtCraft (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0001",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://knowhowartcraft.com/products/doms-acrylic-colours-12-shades-15ml-1-box-3026",
+    "notes": "Matched Doms Acrylic Colours 12 Shades 15ml and barcode 8904411803026",
+    "from_page": "https://raajkart.com/doms-acrylic-colours-pack-of-12-shades-15ml-art-no-5012.html",
+    "ok": true,
+    "why": "",
+    "file": "b8904411803026-p022eb0.jpg",
+    "w": 265,
+    "h": 265,
+    "kb": 8.2,
+    "ts": 1797275278
+   }
+  ],
   "pages": [
    {
     "page": "https://domsindia.com/product-category/art/",
     "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
     "manual": 1
+   },
+   {
+    "page": "https://knowhowartcraft.com/products/doms-acrylic-colours-12-shades-15ml-1-box-3026",
+    "imgs": [
+     "http://knowhowartcraft.com/cdn/shop/files/ChatGPT_Image_Mar_6_2026_08_58_39_PM_1200x1200.png?v=1772811895",
+     "http://knowhowartcraft.com/cdn/shop/files/4f4c9414-3978-4626-b4a8-2fa9e3e09d0b_1200x1200.jpg?v=1772811895",
+     "http://knowhowartcraft.com/cdn/shop/files/Gemini_Generated_Image_ucswdfucswdfucsw_1200x1200.png?v=1773237118",
+     "https://knowhowartcraft.com/cdn/shop/files/ChatGPT_Image_Mar_6_2026_08_58_39_PM_1200x1200.png?v=1772811895",
+     "https://knowhowartcraft.com/cdn/shop/files/4f4c9414-3978-4626-b4a8-2fa9e3e09d0b_1200x1200.jpg?v=1772811895",
+     "https://knowhowartcraft.com/cdn/shop/files/Gemini_Generated_Image_ucswdfucswdfucsw_1200x1200.png?v=1773237118"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://raajkart.com/doms-acrylic-colours-pack-of-12-shades-15ml-art-no-5012.html",
+    "imgs": [
+     "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_acrylic_colours_pack_of_12_shades_15ml_art_no._5012.jpeg"
+    ],
+    "why": ""
    }
   ],
-  "url": "https://domsindia.com/product-category/art/"
+  "url": "http://knowhowartcraft.com/cdn/shop/files/ChatGPT_Image_Mar_6_2026_08_58_39_PM_1200x1200.png?v=1772811895",
+  "source": "KnowHowArtCraft (पेज से)",
+  "file": "b8904411803026-pe338d3.jpg",
+  "w": 1200,
+  "h": 800,
+  "kb": 210.3,
+  "kind": "shop",
+  "credit": null
  },
  "b8906073774270": {
-  "n": "83",
+  "n": "83,G0002",
   "name": "DOMS AQUA COLOUR CAKES 12 SHADES",
   "size": "",
   "bc": "8906073774270",
-  "ts": 1797273839,
-  "ok": false,
-  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
-  "cands": [],
+  "ts": 1797275278,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "http://topperskit.com/cdn/shop/files/Imagesproductmisc.jpg?v=1709287018",
+    "source": "Topperskit (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0002",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://topperskit.com/products/doms-water-color-cakes-small-pack-of-12",
+    "notes": "Matched Doms Aqua Colour Cakes 12 Shades and barcode 8906073774270",
+    "from_page": "https://topperskit.com/products/doms-water-color-cakes-small-pack-of-12",
+    "ok": true,
+    "why": "",
+    "file": "b8906073774270-p8e0036.jpg",
+    "w": 1080,
+    "h": 1080,
+    "kb": 58.0,
+    "ts": 1797275281
+   },
+   {
+    "url": "https://topperskit.com/cdn/shop/files/Imagesproductmisc.jpg?v=1709287018",
+    "source": "Topperskit (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0002",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://topperskit.com/products/doms-water-color-cakes-small-pack-of-12",
+    "notes": "Matched Doms Aqua Colour Cakes 12 Shades and barcode 8906073774270",
+    "from_page": "https://topperskit.com/products/doms-water-color-cakes-small-pack-of-12",
+    "ok": true,
+    "why": "",
+    "file": "b8906073774270-pebcef2.jpg",
+    "w": 1080,
+    "h": 1080,
+    "kb": 58.0,
+    "ts": 1797275281
+   },
+   {
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/rapiddeliveryservices/aqua_colour_cakes_10038-.webp",
+    "source": "Topperskit (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0002",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://topperskit.com/products/doms-water-color-cakes-small-pack-of-12",
+    "notes": "Matched Doms Aqua Colour Cakes 12 Shades and barcode 8906073774270",
+    "from_page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-574.html",
+    "ok": true,
+    "why": "",
+    "file": "b8906073774270-p8c0f31.webp",
+    "w": 700,
+    "h": 400,
+    "kb": 15.2,
+    "ts": 1797275283
+   }
+  ],
   "pages": [
    {
     "page": "https://domsindia.com/product-category/art/",
     "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
     "manual": 1
+   },
+   {
+    "page": "https://topperskit.com/products/doms-water-color-cakes-small-pack-of-12",
+    "imgs": [
+     "http://topperskit.com/cdn/shop/files/Imagesproductmisc.jpg?v=1709287018",
+     "https://topperskit.com/cdn/shop/files/Imagesproductmisc.jpg?v=1709287018",
+     "https://topperskit.com/cdn/shop/files/Imagesproductmisc.jpg?v=1709287018\\u0026width=1920"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-574.html",
+    "imgs": [
+     "https://www.rapiddeliveryservices.in/uploads/webp/rapiddeliveryservices/aqua_colour_cakes_10038-.webp"
+    ],
+    "why": ""
    }
   ],
-  "url": "https://domsindia.com/product-category/art/"
+  "url": "http://topperskit.com/cdn/shop/files/Imagesproductmisc.jpg?v=1709287018",
+  "source": "Topperskit (पेज से)",
+  "file": "b8906073774270-p8e0036.jpg",
+  "w": 1080,
+  "h": 1080,
+  "kb": 58.0,
+  "kind": "shop",
+  "credit": null
  },
  "b8906073775147": {
-  "n": "84",
+  "n": "84,G0003",
   "name": "DOMS ART STROKES ART KIT",
   "size": "",
   "bc": "8906073775147",
-  "ts": 1797273839,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797275283,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://rukminim3.flixcart.com/image/300/300/kpinwy80/art-set/j/i/h/8906073775147-doms-original-imag3qgtxatzkdpn.jpeg",
+    "source": "Zepto (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0003",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://www.zepto.com/pn/doms-art-strokes-art-kit/pvid/e02e45e9-c47a-49d9-9167-c958102120d6",
+    "notes": "Matched Doms Art Strokes Art Kit and barcode 8906073775147",
+    "from_page": "https://www.flipkart.com/doms-8906073775147/p/itm8981e97518d88",
+    "ok": true,
+    "why": "",
+    "file": "b8906073775147-pee4f26.webp",
+    "w": 300,
+    "h": 207,
+    "kb": 24.0,
+    "ts": 1797275285
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://www.zepto.com/pn/doms-art-strokes-art-kit/pvid/e02e45e9-c47a-49d9-9167-c958102120d6",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   },
+   {
+    "page": "https://www.flipkart.com/doms-8906073775147/p/itm8981e97518d88",
+    "imgs": [
+     "https://rukminim3.flixcart.com/image/300/300/kpinwy80/art-set/j/i/h/8906073775147-doms-original-imag3qgtxatzkdpn.jpeg"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://rukminim3.flixcart.com/image/300/300/kpinwy80/art-set/j/i/h/8906073775147-doms-original-imag3qgtxatzkdpn.jpeg",
+  "source": "Zepto (पेज से)",
+  "file": "b8906073775147-pee4f26.webp",
+  "w": 300,
+  "h": 207,
+  "kb": 24.0,
+  "kind": "shop",
+  "credit": null
  },
  "b8908000034457": {
-  "n": "85",
+  "n": "85,G0004",
   "name": "DOMS COLOUR PENCILS 12 SHADES",
   "size": "",
   "bc": "8908000034457",
-  "ts": 1797273839,
-  "ok": false,
-  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
-  "cands": [],
+  "ts": 1797275286,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "http://topperskit.com/cdn/shop/files/51_710b3fd4-0a0e-4bdd-aca7-ad2044c9cd90.jpg?v=1706100900",
+    "source": "Topperskit (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0004",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://topperskit.com/products/doms-long-colour-pencils-pack-of-12",
+    "notes": "Matched Doms Colour Pencils 12 Shades and barcode 8908000034457",
+    "from_page": "https://topperskit.com/products/doms-long-colour-pencils-pack-of-12",
+    "ok": true,
+    "why": "",
+    "file": "b8908000034457-p8c3ba2.jpg",
+    "w": 1080,
+    "h": 1080,
+    "kb": 139.1,
+    "ts": 1797275288
+   },
+   {
+    "url": "https://topperskit.com/cdn/shop/files/51_710b3fd4-0a0e-4bdd-aca7-ad2044c9cd90.jpg?v=1706100900",
+    "source": "Topperskit (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0004",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://topperskit.com/products/doms-long-colour-pencils-pack-of-12",
+    "notes": "Matched Doms Colour Pencils 12 Shades and barcode 8908000034457",
+    "from_page": "https://topperskit.com/products/doms-long-colour-pencils-pack-of-12",
+    "ok": true,
+    "why": "",
+    "file": "b8908000034457-p2e91fd.jpg",
+    "w": 1080,
+    "h": 1080,
+    "kb": 139.1,
+    "ts": 1797275289
+   },
+   {
+    "url": "http://kundantraders.co.in/cdn/shop/files/DomsColourPencils_12Shades_2_600x.webp?v=1721039847",
+    "source": "Topperskit (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0004",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://topperskit.com/products/doms-long-colour-pencils-pack-of-12",
+    "notes": "Matched Doms Colour Pencils 12 Shades and barcode 8908000034457",
+    "from_page": "https://kundantraders.co.in/products/doms-colour-pencils-12-shades",
+    "ok": true,
+    "why": "",
+    "file": "b8908000034457-pe299bd.jpg",
+    "w": 600,
+    "h": 600,
+    "kb": 94.7,
+    "ts": 1797275289
+   },
+   {
+    "url": "https://kundantraders.co.in/cdn/shop/files/DomsColourPencils_12Shades_2_600x.webp?v=1721039847",
+    "source": "Topperskit (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0004",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://topperskit.com/products/doms-long-colour-pencils-pack-of-12",
+    "notes": "Matched Doms Colour Pencils 12 Shades and barcode 8908000034457",
+    "from_page": "https://kundantraders.co.in/products/doms-colour-pencils-12-shades",
+    "ok": true,
+    "why": "",
+    "file": "b8908000034457-p55b9bf.jpg",
+    "w": 600,
+    "h": 600,
+    "kb": 94.7,
+    "ts": 1797275290
+   }
+  ],
   "pages": [
    {
     "page": "https://domsindia.com/product/doms-colour-pencils/",
     "imgs": [],
     "why": "पेज पर फोटो का लिंक नहीं मिला"
+   },
+   {
+    "page": "https://topperskit.com/products/doms-long-colour-pencils-pack-of-12",
+    "imgs": [
+     "http://topperskit.com/cdn/shop/files/51_710b3fd4-0a0e-4bdd-aca7-ad2044c9cd90.jpg?v=1706100900",
+     "https://topperskit.com/cdn/shop/files/51_710b3fd4-0a0e-4bdd-aca7-ad2044c9cd90.jpg?v=1706100900",
+     "https://topperskit.com/cdn/shop/files/51_710b3fd4-0a0e-4bdd-aca7-ad2044c9cd90.jpg?v=1706100900\\u0026width=1920"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://kundantraders.co.in/products/doms-colour-pencils-12-shades",
+    "imgs": [
+     "http://kundantraders.co.in/cdn/shop/files/DomsColourPencils_12Shades_2_600x.webp?v=1721039847",
+     "https://kundantraders.co.in/cdn/shop/files/DomsColourPencils_12Shades_2_600x.webp?v=1721039847",
+     "http://kundantraders.co.in/cdn/shop/files/DomsColourPencils_12Shades_1_600x.webp?v=1721039847",
+     "https://kundantraders.co.in/cdn/shop/files/DomsColourPencils_12Shades_1_600x.webp?v=1721039847",
+     "https://kundantraders.co.in/cdn/shop/files/DomsColourPencils_12Shades_2_240x.webp?v=1721039847"
+    ],
+    "why": ""
    }
   ],
-  "url": "https://domsindia.com/product/doms-colour-pencils/"
+  "url": "http://topperskit.com/cdn/shop/files/51_710b3fd4-0a0e-4bdd-aca7-ad2044c9cd90.jpg?v=1706100900",
+  "source": "Topperskit (पेज से)",
+  "file": "b8908000034457-p8c3ba2.jpg",
+  "w": 1080,
+  "h": 1080,
+  "kb": 139.1,
+  "kind": "shop",
+  "credit": null
  },
  "b8908000034211": {
-  "n": "86",
+  "n": "86,G0005",
   "name": "DOMS DUST FREE ERASER",
   "size": "",
   "bc": "8908000034211",
-  "ts": 1797273840,
-  "ok": false,
-  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
-  "cands": [],
+  "ts": 1797275290,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/dust_free_eraser_2790-.webp",
+    "source": "Rapid Delivery Services (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0005",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9418.html",
+    "notes": "Matched Doms Dust Free Eraser single piece and barcode 8908000034211",
+    "from_page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9418.html",
+    "ok": true,
+    "why": "",
+    "file": "b8908000034211-pa31fc3.webp",
+    "w": 700,
+    "h": 350,
+    "kb": 9.2,
+    "ts": 1797275292
+   }
+  ],
   "pages": [
    {
     "page": "https://domsindia.com/product-category/pencils-accessories/",
     "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
     "manual": 1
+   },
+   {
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9418.html",
+    "imgs": [
+     "https://www.rapiddeliveryservices.in/uploads/webp/dust_free_eraser_2790-.webp"
+    ],
+    "why": ""
    }
   ],
-  "url": "https://domsindia.com/product-category/pencils-accessories/"
+  "url": "https://www.rapiddeliveryservices.in/uploads/webp/dust_free_eraser_2790-.webp",
+  "source": "Rapid Delivery Services (पेज से)",
+  "file": "b8908000034211-pa31fc3.webp",
+  "w": 700,
+  "h": 350,
+  "kb": 9.2,
+  "kind": "shop",
+  "credit": null
  },
  "b8904411801831": {
-  "n": "87",
+  "n": "87,G0006",
   "name": "DOMS E-RACER ERASER",
   "size": "1 pc",
   "bc": "8904411801831",
-  "ts": 1797273840,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797275292,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_e-racer_eraser.jpg",
+    "source": "DOMS India (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0006",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://domsindia.com/product/doms-e-racer-eraser/",
+    "notes": "Official brand page for Doms E-Racer Eraser (barcode 8904411801831 verified on Raajkart)",
+    "from_page": "https://raajkart.com/doms-e-racer-eraser-art-no-80183.html",
+    "ok": true,
+    "why": "",
+    "file": "b8904411801831-pcbd6a2.jpg",
+    "w": 265,
+    "h": 265,
+    "kb": 6.1,
+    "ts": 1797275294
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://domsindia.com/product/doms-e-racer-eraser/",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   },
+   {
+    "page": "https://raajkart.com/doms-e-racer-eraser-art-no-80183.html",
+    "imgs": [
+     "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_e-racer_eraser.jpg"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_e-racer_eraser.jpg",
+  "source": "DOMS India (पेज से)",
+  "file": "b8904411801831-pcbd6a2.jpg",
+  "w": 265,
+  "h": 265,
+  "kb": 6.1,
+  "kind": "shop",
+  "credit": null
  },
  "b8908000034266": {
-  "n": "88",
+  "n": "88,G0007",
   "name": "DOMS EXTRA LONG PENCIL SHARPENER",
   "size": "",
   "bc": "8908000034266",
-  "ts": 1797273840,
+  "ts": 1797275295,
   "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://domsindia.com/product/doms-extra-long-pencil-sharpener/",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   }
+  ],
+  "url": "https://domsindia.com/product/doms-extra-long-pencil-sharpener/"
  },
  "b8906073771248": {
-  "n": "89",
+  "n": "89,G0008",
   "name": "DOMS EXTRA LONG WAX CRAYONS 12+1",
   "size": "",
   "bc": "8906073771248",
-  "ts": 1797273840,
-  "ok": false,
-  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
-  "cands": [],
+  "ts": 1797275311,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://image.aapkabazar.co/product/17715/1783331810198.png?type=png",
+    "source": "Aap Ka Bazar (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0008",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://aapkabazar.co/17715/pd/doms-extra-long-wax-crayons-13-shades",
+    "notes": "Matched Doms Extra Long Wax Crayons 13 Shades (12+1) and barcode 8906073771248",
+    "from_page": "https://aapkabazar.co/17715/pd/doms-extra-long-wax-crayons-13-shades",
+    "ok": true,
+    "why": "",
+    "file": "b8906073771248-pac200f.png",
+    "w": 1100,
+    "h": 1100,
+    "kb": 485.1,
+    "ts": 1797275314
+   },
+   {
+    "url": "https://image.aapkabazar.co/product/17715/1783331810198.png?type=webp&width=600",
+    "source": "Aap Ka Bazar (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0008",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://aapkabazar.co/17715/pd/doms-extra-long-wax-crayons-13-shades",
+    "notes": "Matched Doms Extra Long Wax Crayons 13 Shades (12+1) and barcode 8906073771248",
+    "from_page": "https://aapkabazar.co/17715/pd/doms-extra-long-wax-crayons-13-shades",
+    "ok": true,
+    "why": "",
+    "file": "b8906073771248-p07c8ca.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 32.0,
+    "ts": 1797275314
+   },
+   {
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/extra_long_wax_crayonsj_59593-.webp",
+    "source": "Aap Ka Bazar (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0008",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://aapkabazar.co/17715/pd/doms-extra-long-wax-crayons-13-shades",
+    "notes": "Matched Doms Extra Long Wax Crayons 13 Shades (12+1) and barcode 8906073771248",
+    "from_page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-10295.html",
+    "ok": true,
+    "why": "",
+    "file": "b8906073771248-p4659eb.webp",
+    "w": 700,
+    "h": 609,
+    "kb": 62.7,
+    "ts": 1797275317
+   }
+  ],
   "pages": [
    {
     "page": "https://bbag.in/collections/doms",
     "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
     "manual": 1
+   },
+   {
+    "page": "https://aapkabazar.co/17715/pd/doms-extra-long-wax-crayons-13-shades",
+    "imgs": [
+     "https://image.aapkabazar.co/product/17715/1783331810198.png?type=png",
+     "https://image.aapkabazar.co/product/17715/1783331810198.png?type=webp&width=600",
+     "https://image.aapkabazar.co/product/17715/1783330793835.png?type=webp&width=600",
+     "https://image.aapkabazar.co/product/17715/1783330833752.jpg?type=webp&width=600",
+     "https://image.aapkabazar.co/product/17715/1783330846770.jpg?type=webp&width=600",
+     "https://image.aapkabazar.co/product/17715/1783330992225.png?type=webp&width=600"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-10295.html",
+    "imgs": [
+     "https://www.rapiddeliveryservices.in/uploads/webp/extra_long_wax_crayonsj_59593-.webp"
+    ],
+    "why": ""
    }
   ],
-  "url": "https://bbag.in/collections/doms"
+  "url": "https://image.aapkabazar.co/product/17715/1783331810198.png?type=png",
+  "source": "Aap Ka Bazar (पेज से)",
+  "file": "b8906073771248-pac200f.png",
+  "w": 1100,
+  "h": 1100,
+  "kb": 485.1,
+  "kind": "shop",
+  "credit": null
  },
  "b8904411800636": {
-  "n": "90",
+  "n": "90,G0009",
   "name": "DOMS FUN FIESTA ART KIT",
   "size": "",
   "bc": "8904411800636",
-  "ts": 1797273840,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797275317,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_fun_fiesta_kit_80063_.jpg",
+    "source": "Raajkart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0009",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://raajkart.com/doms-fun-fiesta-kit-80063.html",
+    "notes": "Matched Doms Fun Fiesta Kit and barcode 8904411800636",
+    "from_page": "https://raajkart.com/doms-fun-fiesta-kit-80063.html",
+    "ok": true,
+    "why": "",
+    "file": "b8904411800636-p3b9dc0.jpg",
+    "w": 265,
+    "h": 265,
+    "kb": 15.3,
+    "ts": 1797275320
+   },
+   {
+    "url": "https://www.kheliyatoys.com/wp-content/uploads/2025/03/DOMS-Fun-Fiesta-Kit-1.webp",
+    "source": "Raajkart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0009",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://raajkart.com/doms-fun-fiesta-kit-80063.html",
+    "notes": "Matched Doms Fun Fiesta Kit and barcode 8904411800636",
+    "from_page": "https://www.kheliyatoys.com/product/doms-fun-fiesta-kit-kit-for-creative-minds-combination-of-7-stationery-items-5year/",
+    "ok": true,
+    "why": "",
+    "file": "b8904411800636-p7a6d92.webp",
+    "w": 512,
+    "h": 719,
+    "kb": 44.6,
+    "ts": 1797275320
+   },
+   {
+    "url": "https://www.kheliyatoys.com/wp-content/uploads/2025/03/DOMS-Fun-Fiesta-Kit-3.jpg",
+    "source": "Raajkart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0009",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://raajkart.com/doms-fun-fiesta-kit-80063.html",
+    "notes": "Matched Doms Fun Fiesta Kit and barcode 8904411800636",
+    "from_page": "https://www.kheliyatoys.com/product/doms-fun-fiesta-kit-kit-for-creative-minds-combination-of-7-stationery-items-5year/",
+    "ok": true,
+    "why": "",
+    "file": "b8904411800636-p2f4c19.webp",
+    "w": 1200,
+    "h": 800,
+    "kb": 55.5,
+    "ts": 1797275323
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://raajkart.com/doms-fun-fiesta-kit-80063.html",
+    "imgs": [
+     "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_fun_fiesta_kit_80063_.jpg"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://www.kheliyatoys.com/product/doms-fun-fiesta-kit-kit-for-creative-minds-combination-of-7-stationery-items-5year/",
+    "imgs": [
+     "https://www.kheliyatoys.com/wp-content/uploads/2025/03/DOMS-Fun-Fiesta-Kit-1.webp",
+     "https://www.kheliyatoys.com/wp-content/uploads/2025/03/DOMS-Fun-Fiesta-Kit-3.jpg",
+     "https://www.kheliyatoys.com/wp-content/uploads/2025/03/DOMS-Fun-Fiesta-Kit-5.jpg",
+     "https://www.kheliyatoys.com/wp-content/uploads/2025/03/DOMS-Fun-Fiesta-Kit-4.jpg",
+     "https://www.kheliyatoys.com/wp-content/uploads/2025/03/DOMS-Fun-Fiesta-Kit-2.jpg"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_fun_fiesta_kit_80063_.jpg",
+  "source": "Raajkart (पेज से)",
+  "file": "b8904411800636-p3b9dc0.jpg",
+  "w": 265,
+  "h": 265,
+  "kb": 15.3,
+  "kind": "shop",
+  "credit": null
  },
  "b8904411801756": {
-  "n": "91",
+  "n": "91,G0010",
   "name": "DOMS GEO TRON MATHEMATICAL DRAWING INSTRUMENTS",
   "size": "",
   "bc": "8904411801756",
-  "ts": 1797273840,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797275323,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/g/e/geometery2_500x.jpg",
+    "source": "Raajkart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0010",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://raajkart.com/doms-geometry-box-mathematical-drawing-instruments-geo-tron.html",
+    "notes": "Matched Doms Geo Tron Geometry Box and barcode 8904411801756",
+    "from_page": "https://raajkart.com/doms-geometry-box-mathematical-drawing-instruments-geo-tron.html",
+    "ok": true,
+    "why": "",
+    "file": "b8904411801756-p93e450.jpg",
+    "w": 265,
+    "h": 265,
+    "kb": 8.1,
+    "ts": 1797275327
+   },
+   {
+    "url": "https://rukminim3.flixcart.com/image/300/300/xif0q/geometry-box/i/q/g/geotron-mathematical-doms-resized-original-imahjh9jg96mgpae.jpeg",
+    "source": "Raajkart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0010",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://raajkart.com/doms-geometry-box-mathematical-drawing-instruments-geo-tron.html",
+    "notes": "Matched Doms Geo Tron Geometry Box and barcode 8904411801756",
+    "from_page": "https://www.flipkart.com/doms-geo-tron-geometry-box/p/itm1e26f94d1406b",
+    "ok": true,
+    "why": "",
+    "file": "b8904411801756-p11560c.webp",
+    "w": 300,
+    "h": 300,
+    "kb": 9.5,
+    "ts": 1797275327
+   },
+   {
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/geometry-box/0/z/o/geo-tron-doms-resized-original-imahgs2bgydu5ax4.jpeg?q=70",
+    "source": "Raajkart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0010",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://raajkart.com/doms-geometry-box-mathematical-drawing-instruments-geo-tron.html",
+    "notes": "Matched Doms Geo Tron Geometry Box and barcode 8904411801756",
+    "from_page": "https://www.flipkart.com/doms-geo-tron-geometry-box/p/itm1e26f94d1406b",
+    "ok": true,
+    "why": "",
+    "file": "b8904411801756-p787432.webp",
+    "w": 1500,
+    "h": 1500,
+    "kb": 36.6,
+    "ts": 1797275329
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://raajkart.com/doms-geometry-box-mathematical-drawing-instruments-geo-tron.html",
+    "imgs": [
+     "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/g/e/geometery2_500x.jpg"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://www.flipkart.com/doms-geo-tron-geometry-box/p/itm1e26f94d1406b",
+    "imgs": [
+     "https://rukminim3.flixcart.com/image/300/300/xif0q/geometry-box/i/q/g/geotron-mathematical-doms-resized-original-imahjh9jg96mgpae.jpeg",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/geometry-box/0/z/o/geo-tron-doms-resized-original-imahgs2bgydu5ax4.jpeg?q=70",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/geometry-box/w/y/8/geo-tron-doms-original-imahgs2bdwbtyhfr.jpeg?q=70",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/geometry-box/l/b/b/geo-tron-doms-original-imahgs2bhmnyrszh.jpeg?q=70"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/g/e/geometery2_500x.jpg",
+  "source": "Raajkart (पेज से)",
+  "file": "b8904411801756-p93e450.jpg",
+  "w": 265,
+  "h": 265,
+  "kb": 8.1,
+  "kind": "shop",
+  "credit": null
  },
  "g-doms-inxtra-ball-pen-black-pc": {
-  "n": "92",
+  "n": "92,G0011",
   "name": "DOMS INXTRA 0.7 BALL PEN BLACK",
   "size": "",
   "bc": "",
-  "ts": 1797273840,
+  "ts": 1797275330,
   "ok": false,
   "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
   "cands": [],
@@ -4593,44 +5903,217 @@
     "page": "https://domsindia.com/",
     "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
     "manual": 1
+   },
+   {
+    "page": "https://domsindia.com/product/doms-inxtra-ballpoint-pens/",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
    }
   ],
   "url": "https://domsindia.com/"
  },
  "b8906073787393": {
-  "n": "93",
+  "n": "93,G0012",
   "name": "DOMS LONG WAX CRAYONS 12 SHADES",
   "size": "",
   "bc": "8906073787393",
-  "ts": 1797273840,
-  "ok": false,
-  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
-  "cands": [],
+  "ts": 1797275330,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://image.aapkabazar.co/product/16406/1742711913332.png?type=png",
+    "source": "Aap Ka Bazar (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0012",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://aapkabazar.co/16406/pd/doms-long-wax-crayons-12-assorted-shades-1-set",
+    "notes": "Matched Doms Long Wax Crayons 12 Shades and barcode 8906073787393",
+    "from_page": "https://aapkabazar.co/16406/pd/doms-long-wax-crayons-12-assorted-shades-1-set",
+    "ok": true,
+    "why": "",
+    "file": "b8906073787393-p2ec604.png",
+    "w": 600,
+    "h": 600,
+    "kb": 46.9,
+    "ts": 1797275333
+   },
+   {
+    "url": "https://image.aapkabazar.co/product/16406/1742711913332.png?type=webp&width=600",
+    "source": "Aap Ka Bazar (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0012",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://aapkabazar.co/16406/pd/doms-long-wax-crayons-12-assorted-shades-1-set",
+    "notes": "Matched Doms Long Wax Crayons 12 Shades and barcode 8906073787393",
+    "from_page": "https://aapkabazar.co/16406/pd/doms-long-wax-crayons-12-assorted-shades-1-set",
+    "ok": true,
+    "why": "",
+    "file": "b8906073787393-p5f5b97.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 9.3,
+    "ts": 1797275334
+   },
+   {
+    "url": "https://rukminim3.flixcart.com/image/300/300/xif0q/crayon/b/a/c/long-wax-crayons-12-shades-12-doms-original-imahpevumhhgbgsw.jpeg",
+    "source": "Aap Ka Bazar (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0012",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://aapkabazar.co/16406/pd/doms-long-wax-crayons-12-assorted-shades-1-set",
+    "notes": "Matched Doms Long Wax Crayons 12 Shades and barcode 8906073787393",
+    "from_page": "https://www.flipkart.com/doms-long-wax-crayons-12-shades/p/itmec17603ae06f1",
+    "ok": false,
+    "why": "200px से छोटी (108×300)",
+    "w": 108,
+    "h": 300,
+    "ts": 1797275334
+   },
+   {
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/crayon/b/a/c/long-wax-crayons-12-shades-12-doms-original-imahpevumhhgbgsw.jpeg?q=70",
+    "source": "Aap Ka Bazar (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0012",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://aapkabazar.co/16406/pd/doms-long-wax-crayons-12-assorted-shades-1-set",
+    "notes": "Matched Doms Long Wax Crayons 12 Shades and barcode 8906073787393",
+    "from_page": "https://www.flipkart.com/doms-long-wax-crayons-12-shades/p/itmec17603ae06f1",
+    "ok": true,
+    "why": "",
+    "file": "b8906073787393-pf7903d.webp",
+    "w": 539,
+    "h": 1500,
+    "kb": 31.5,
+    "ts": 1797275336
+   }
+  ],
   "pages": [
    {
     "page": "https://bbag.in/collections/doms",
     "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
     "manual": 1
+   },
+   {
+    "page": "https://aapkabazar.co/16406/pd/doms-long-wax-crayons-12-assorted-shades-1-set",
+    "imgs": [
+     "https://image.aapkabazar.co/product/16406/1742711913332.png?type=png",
+     "https://image.aapkabazar.co/product/16406/1742711913332.png?type=webp&width=600",
+     "https://image.aapkabazar.co/product/16406/1742711918772.png?type=webp&width=600",
+     "https://image.aapkabazar.co/product/16406/1742711923547.png?type=webp&width=600"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://www.flipkart.com/doms-long-wax-crayons-12-shades/p/itmec17603ae06f1",
+    "imgs": [
+     "https://rukminim3.flixcart.com/image/300/300/xif0q/crayon/b/a/c/long-wax-crayons-12-shades-12-doms-original-imahpevumhhgbgsw.jpeg",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/crayon/b/a/c/long-wax-crayons-12-shades-12-doms-original-imahpevumhhgbgsw.jpeg?q=70",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/crayon/a/n/x/long-wax-crayons-12-shades-12-doms-original-imahpewyjfg5ehb6.jpeg?q=70",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/crayon/g/u/s/long-wax-crayons-12-shades-12-doms-original-imahpevvpgfdgsrh.jpeg?q=70",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/crayon/x/a/r/long-wax-crayons-12-shades-12-doms-original-imahpew4epg3yjvf.jpeg?q=70",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/crayon/h/s/f/long-wax-crayons-12-shades-12-doms-original-imahpevuqymhcnku.jpeg?q=70"
+    ],
+    "why": ""
    }
   ],
-  "url": "https://bbag.in/collections/doms"
+  "url": "https://image.aapkabazar.co/product/16406/1742711913332.png?type=png",
+  "source": "Aap Ka Bazar (पेज से)",
+  "file": "b8906073787393-p2ec604.png",
+  "w": 600,
+  "h": 600,
+  "kb": 46.9,
+  "kind": "shop",
+  "credit": null
  },
  "b8906073784583": {
-  "n": "94",
+  "n": "94,G0013",
   "name": "DOMS MODELLING CLAY 8 SHADES 100G",
   "size": "",
   "bc": "8906073784583",
-  "ts": 1797273840,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797275337,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://panchanathanstores.com/wp-content/uploads/2025/04/doms-modelling-clay-8-shades-100g-1.jpg",
+    "source": "Panchanathan Stores (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0013",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://panchanathanstores.com/doms-modelling-clay-8-shades-100g/",
+    "notes": "Matched Doms Modelling Clay 8 Shades 100g (barcode 8906073784583 verified on City Hyper Mart)",
+    "from_page": "https://panchanathanstores.com/doms-modelling-clay-8-shades-100g/",
+    "ok": true,
+    "why": "",
+    "file": "b8906073784583-pdc2184.webp",
+    "w": 800,
+    "h": 800,
+    "kb": 20.3,
+    "ts": 1797275342
+   },
+   {
+    "url": "https://panchanathanstores.com/wp-content/uploads/2025/04/doms-modelling-clay-8-shades-100g-2.jpg",
+    "source": "Panchanathan Stores (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0013",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://panchanathanstores.com/doms-modelling-clay-8-shades-100g/",
+    "notes": "Matched Doms Modelling Clay 8 Shades 100g (barcode 8906073784583 verified on City Hyper Mart)",
+    "from_page": "https://panchanathanstores.com/doms-modelling-clay-8-shades-100g/",
+    "ok": true,
+    "why": "",
+    "file": "b8906073784583-p61c977.webp",
+    "w": 800,
+    "h": 800,
+    "kb": 43.8,
+    "ts": 1797275344
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://panchanathanstores.com/doms-modelling-clay-8-shades-100g/",
+    "imgs": [
+     "https://panchanathanstores.com/wp-content/uploads/2025/04/doms-modelling-clay-8-shades-100g-1.jpg",
+     "https://panchanathanstores.com/wp-content/uploads/2025/04/doms-modelling-clay-8-shades-100g-2.jpg",
+     "https://panchanathanstores.com/wp-content/uploads/2025/04/doms-modelling-clay-8-shades-100g-3.jpg",
+     "https://panchanathanstores.com/wp-content/uploads/2025/04/doms-modelling-clay-8-shades-100g-4.jpg"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://cityhypermart.in/product/13778",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   }
+  ],
+  "url": "https://panchanathanstores.com/wp-content/uploads/2025/04/doms-modelling-clay-8-shades-100g-1.jpg",
+  "source": "Panchanathan Stores (पेज से)",
+  "file": "b8906073784583-pdc2184.webp",
+  "w": 800,
+  "h": 800,
+  "kb": 20.3,
+  "kind": "shop",
+  "credit": null
  },
  "g-doms-pencil-sharpener-1-pc-pc": {
-  "n": "95",
+  "n": "95,G0014",
   "name": "DOMS PENCIL SHARPENER 1 PC",
   "size": "1 PC",
   "bc": "",
-  "ts": 1797273840,
+  "ts": 1797275344,
   "ok": false,
   "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
   "cands": [],
@@ -4644,11 +6127,11 @@
   "url": "https://domsindia.com/product-category/pencils-accessories/"
  },
  "g-doms-refilo-permanent-marker-pc": {
-  "n": "96",
+  "n": "96,G0015",
   "name": "DOMS REFILO PERMANENT MARKER PEN",
   "size": "",
   "bc": "",
-  "ts": 1797273840,
+  "ts": 1797275344,
   "ok": false,
   "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
   "cands": [],
@@ -4657,16 +6140,21 @@
     "page": "https://domsindia.com/",
     "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
     "manual": 1
+   },
+   {
+    "page": "https://domsindia.com/product/doms-refilo-permanent-marker-pens/",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
    }
   ],
   "url": "https://domsindia.com/"
  },
  "g-doms-refilo-white-board-marker-box-10-pc-pc": {
-  "n": "97",
+  "n": "97,G0016",
   "name": "DOMS REFILO WHITE BOARD MARKER PEN",
   "size": "1 pc",
   "bc": "",
-  "ts": 1797273840,
+  "ts": 1797275359,
   "ok": false,
   "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
   "cands": [],
@@ -4680,21 +6168,107 @@
   "url": "https://domsindia.com/product-category/marker-pens/"
  },
  "b8904411802265": {
-  "n": "98",
+  "n": "98,G0017",
   "name": "DOMS SKETCH MAX WATER COLOUR PENS 14 SHADES",
   "size": "",
   "bc": "8904411802265",
-  "ts": 1797273840,
-  "ok": false,
-  "why": "फोटो का लिंक नहीं",
-  "cands": []
+  "ts": 1797275359,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://image.aapkabazar.co/product/16404/1742707203099.png?type=png",
+    "source": "Aap Ka Bazar (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0017",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://aapkabazar.co/16404/pd/doms-sketch-max-water-colour-pens-14-assorted-shades-1-set",
+    "notes": "Matched Doms Sketch Max Water Colour Pens 14 Shades and barcode 8904411802265",
+    "from_page": "https://aapkabazar.co/16404/pd/doms-sketch-max-water-colour-pens-14-assorted-shades-1-set",
+    "ok": true,
+    "why": "",
+    "file": "b8904411802265-p102515.png",
+    "w": 600,
+    "h": 600,
+    "kb": 111.0,
+    "ts": 1797275361
+   },
+   {
+    "url": "https://image.aapkabazar.co/product/16404/1742707203099.png?type=webp&width=600",
+    "source": "Aap Ka Bazar (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0017",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://aapkabazar.co/16404/pd/doms-sketch-max-water-colour-pens-14-assorted-shades-1-set",
+    "notes": "Matched Doms Sketch Max Water Colour Pens 14 Shades and barcode 8904411802265",
+    "from_page": "https://aapkabazar.co/16404/pd/doms-sketch-max-water-colour-pens-14-assorted-shades-1-set",
+    "ok": true,
+    "why": "",
+    "file": "b8904411802265-p560da6.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 28.2,
+    "ts": 1797275361
+   },
+   {
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/sketch_max_water_colour_pens_54286-.webp",
+    "source": "Aap Ka Bazar (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0017",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://aapkabazar.co/16404/pd/doms-sketch-max-water-colour-pens-14-assorted-shades-1-set",
+    "notes": "Matched Doms Sketch Max Water Colour Pens 14 Shades and barcode 8904411802265",
+    "from_page": "https://www.rapiddeliveryservices.in/buy-sketch-max-water-colour-pens-14-shades-online-9042.html",
+    "ok": true,
+    "why": "",
+    "file": "b8904411802265-pdec56b.webp",
+    "w": 700,
+    "h": 350,
+    "kb": 50.8,
+    "ts": 1797275362
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://aapkabazar.co/16404/pd/doms-sketch-max-water-colour-pens-14-assorted-shades-1-set",
+    "imgs": [
+     "https://image.aapkabazar.co/product/16404/1742707203099.png?type=png",
+     "https://image.aapkabazar.co/product/16404/1742707203099.png?type=webp&width=600",
+     "https://image.aapkabazar.co/product/16404/1742707207176.png?type=webp&width=600",
+     "https://image.aapkabazar.co/product/16404/1742707211775.png?type=webp&width=600",
+     "https://image.aapkabazar.co/product/16404/1742707216614.png?type=webp&width=600"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://www.rapiddeliveryservices.in/buy-sketch-max-water-colour-pens-14-shades-online-9042.html",
+    "imgs": [
+     "https://www.rapiddeliveryservices.in/uploads/webp/sketch_max_water_colour_pens_54286-.webp"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://image.aapkabazar.co/product/16404/1742707203099.png?type=png",
+  "source": "Aap Ka Bazar (पेज से)",
+  "file": "b8904411802265-p102515.png",
+  "w": 600,
+  "h": 600,
+  "kb": 111.0,
+  "kind": "shop",
+  "credit": null
  },
  "b8904411812677": {
-  "n": "99",
+  "n": "99,G0018",
   "name": "DOMS SUPERMAN STATIONERY KIT",
   "size": "",
   "bc": "8904411812677",
-  "ts": 1797273840,
+  "ts": 1797275362,
   "ok": false,
   "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
   "cands": [],
@@ -4703,105 +6277,91 @@
     "page": "https://domsindia.com/product-category/gifting/",
     "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
     "manual": 1
+   },
+   {
+    "page": "https://vinodpustakbhandar.com/s/gallery/vinod-pustak-bhandar/coloursbrushes/six/product/-P1KUlXVtWyR6j_A99qg",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
    }
   ],
   "url": "https://domsindia.com/product-category/gifting/"
  },
  "b8908000034563": {
-  "n": "100",
+  "n": "100,G0019",
   "name": "DOMS TEMPERA COLOURS 12 SHADES",
   "size": "",
   "bc": "8908000034563",
-  "ts": 1797273840,
-  "ok": false,
-  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
-  "cands": [],
+  "ts": 1797275366,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/rapiddeliveryservices/tempera_water_colours_62228-.webp",
+    "source": "Rapid Delivery Services (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0019",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://www.rapiddeliveryservices.in/buy-rds-products-online-575.html",
+    "notes": "Matched Doms Tempera Water Colours 12 Shades and barcode 8908000034563",
+    "from_page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-575.html",
+    "ok": true,
+    "why": "",
+    "file": "b8908000034563-p6fe689.webp",
+    "w": 700,
+    "h": 400,
+    "kb": 23.7,
+    "ts": 1797275379
+   }
+  ],
   "pages": [
    {
     "page": "https://domsindia.com/product/doms-tempera-colours/",
     "imgs": [],
     "why": "पेज पर फोटो का लिंक नहीं मिला"
+   },
+   {
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-575.html",
+    "imgs": [
+     "https://www.rapiddeliveryservices.in/uploads/webp/rapiddeliveryservices/tempera_water_colours_62228-.webp"
+    ],
+    "why": ""
    }
   ],
-  "url": "https://domsindia.com/product/doms-tempera-colours/"
+  "url": "https://www.rapiddeliveryservices.in/uploads/webp/rapiddeliveryservices/tempera_water_colours_62228-.webp",
+  "source": "Rapid Delivery Services (पेज से)",
+  "file": "b8908000034563-p6fe689.webp",
+  "w": 700,
+  "h": 400,
+  "kb": 23.7,
+  "kind": "shop",
+  "credit": null
  },
  "b8906079510520": {
   "n": "0108",
   "name": "20-20 ANJEER DAILY NEEDS DRY FIG 250 G BOX",
   "size": "250g",
   "bc": "8906079510520",
-  "ts": 1797273841,
-  "ok": true,
-  "why": "",
-  "cands": [
-   {
-    "url": "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-1.webp",
-    "source": "2020 Dry Fruits (पेज से)",
-    "csv": "photo-links.csv",
-    "n": "0108",
-    "kind": "shop",
-    "bc_match": "not_shown",
-    "size_matched": "yes",
-    "page_url": "https://2020dryfruits.com/product/premium-anjeer-online-250g/",
-    "notes": "Official brand page for 20-20 Anjeer Daily Needs 250g",
-    "from_page": "https://2020dryfruits.com/product/premium-anjeer-online-250g/",
-    "ok": true,
-    "why": "",
-    "file": "b8906079510520-pd04fce.webp",
-    "w": 1000,
-    "h": 1000,
-    "kb": 53.3,
-    "ts": 1797273843
-   },
-   {
-    "url": "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-2.webp",
-    "source": "2020 Dry Fruits (पेज से)",
-    "csv": "photo-links.csv",
-    "n": "0108",
-    "kind": "shop",
-    "bc_match": "not_shown",
-    "size_matched": "yes",
-    "page_url": "https://2020dryfruits.com/product/premium-anjeer-online-250g/",
-    "notes": "Official brand page for 20-20 Anjeer Daily Needs 250g",
-    "from_page": "https://2020dryfruits.com/product/premium-anjeer-online-250g/",
-    "ok": true,
-    "why": "",
-    "file": "b8906079510520-pd2f83d.webp",
-    "w": 1000,
-    "h": 1000,
-    "kb": 55.5,
-    "ts": 1797273844
-   }
-  ],
+  "ts": 1797275379,
+  "ok": false,
+  "why": "पेज से: HTTP 521",
+  "cands": [],
   "pages": [
    {
     "page": "https://2020dryfruits.com/product/premium-anjeer-online-250g/",
-    "imgs": [
-     "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-1.webp",
-     "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-2.webp",
-     "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-3.webp",
-     "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-4.webp",
-     "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-5.webp",
-     "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-6.webp"
-    ],
-    "why": ""
+    "imgs": [],
+    "why": "HTTP 521"
    }
   ],
-  "url": "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-1.webp",
-  "source": "2020 Dry Fruits (पेज से)",
-  "file": "b8906079510520-pd04fce.webp",
-  "w": 1000,
-  "h": 1000,
-  "kb": 53.3,
-  "kind": "shop",
-  "credit": null
+  "url": "https://2020dryfruits.com/product/premium-anjeer-online-250g/"
  },
  "g-2020-anjeer-silver-250-g": {
   "n": "0109",
   "name": "20-20 ANJEER SILVER PREMIUM DRY FIG 250 G",
   "size": "250g",
   "bc": "8906079510438",
-  "ts": 1797273844,
+  "ts": 1797275406,
   "ok": true,
   "why": "",
   "cands": [
@@ -4872,7 +6432,7 @@
   "name": "20-20 ANJEER SILVER PREMIUM DRY FIG 500 G BOX",
   "size": "500g",
   "bc": "8906079510063",
-  "ts": 1797273847,
+  "ts": 1797275408,
   "ok": true,
   "why": "",
   "cands": [
@@ -4943,7 +6503,7 @@
   "name": "20-20 BLACK RAISINS SEED 250 G POUCH",
   "size": "250g",
   "bc": "8906079510698",
-  "ts": 1797273850,
+  "ts": 1797275410,
   "ok": true,
   "why": "",
   "cands": [
@@ -5013,7 +6573,7 @@
   "name": "20-20 BRAIN NUT WALNUT KERNELS 250 G BOX",
   "size": "250g",
   "bc": "8906079510872",
-  "ts": 1797273855,
+  "ts": 1797275412,
   "ok": true,
   "why": "",
   "cands": [
@@ -5080,31 +6640,31 @@
   "credit": null
  },
  "b8906079511121": {
-  "n": "0113",
+  "n": "0113,G0027",
   "name": "20-20 CALIFORNIA ALMONDS 250 G (YELLOW POUCH)",
   "size": "250g",
   "bc": "8906079511121",
-  "ts": 1797273859,
+  "ts": 1797275415,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8906079511138": {
-  "n": "0114",
+  "n": "0114,G0028",
   "name": "20-20 CALIFORNIA ALMONDS 500 G",
   "size": "500g",
   "bc": "8906079511138",
-  "ts": 1797273859,
+  "ts": 1797275415,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8906079510001": {
-  "n": "0115",
+  "n": "0115,G0029",
   "name": "20-20 CALIFORNIA ALMONDS GLUTEN FREE SNACK 250 G (BLUE POUCH)",
   "size": "250g",
   "bc": "8906079510001",
-  "ts": 1797273859,
+  "ts": 1797275415,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -5114,12 +6674,12 @@
   "name": "20-20 CARDAMOM KITCHEN (ELAICHI) 50 G",
   "size": "50g",
   "bc": "",
-  "ts": 1797273859,
+  "ts": 1797275415,
   "ok": true,
   "why": "",
   "cands": [
    {
-    "url": "https://rukminim2.flixcart.com/image/300/300/kzsqykw0/spice-masala/d/g/f/50-cardamom-kitchen-mini-pack-whole-green-cardamom-sabut-hari-original-imagbq93mgkf2bvg.jpeg",
+    "url": "https://rukminim3.flixcart.com/image/300/300/kzsqykw0/spice-masala/d/g/f/50-cardamom-kitchen-mini-pack-whole-green-cardamom-sabut-hari-original-imagbq93mgkf2bvg.jpeg",
     "source": "Flipkart (पेज से)",
     "csv": "photo-links.csv",
     "n": "0116",
@@ -5131,25 +6691,25 @@
     "from_page": "https://www.flipkart.com/20-20-dry-fruits-cardamom-kitchen-mini-pack-whole-green-sabut-hari-elaichi-50-g/p/itm0e52f30c662ba",
     "ok": true,
     "why": "",
-    "file": "g-20-20-cardamom-kitchen-elaichi-50-g-pfac7d0.webp",
+    "file": "g-20-20-cardamom-kitchen-elaichi-50-g-p3e5b1c.webp",
     "w": 255,
     "h": 300,
     "kb": 13.8,
-    "ts": 1797273861
+    "ts": 1797275417
    }
   ],
   "pages": [
    {
     "page": "https://www.flipkart.com/20-20-dry-fruits-cardamom-kitchen-mini-pack-whole-green-sabut-hari-elaichi-50-g/p/itm0e52f30c662ba",
     "imgs": [
-     "https://rukminim2.flixcart.com/image/300/300/kzsqykw0/spice-masala/d/g/f/50-cardamom-kitchen-mini-pack-whole-green-cardamom-sabut-hari-original-imagbq93mgkf2bvg.jpeg"
+     "https://rukminim3.flixcart.com/image/300/300/kzsqykw0/spice-masala/d/g/f/50-cardamom-kitchen-mini-pack-whole-green-cardamom-sabut-hari-original-imagbq93mgkf2bvg.jpeg"
     ],
     "why": ""
    }
   ],
-  "url": "https://rukminim2.flixcart.com/image/300/300/kzsqykw0/spice-masala/d/g/f/50-cardamom-kitchen-mini-pack-whole-green-cardamom-sabut-hari-original-imagbq93mgkf2bvg.jpeg",
+  "url": "https://rukminim3.flixcart.com/image/300/300/kzsqykw0/spice-masala/d/g/f/50-cardamom-kitchen-mini-pack-whole-green-cardamom-sabut-hari-original-imagbq93mgkf2bvg.jpeg",
   "source": "Flipkart (पेज से)",
-  "file": "g-20-20-cardamom-kitchen-elaichi-50-g-pfac7d0.webp",
+  "file": "g-20-20-cardamom-kitchen-elaichi-50-g-p3e5b1c.webp",
   "w": 255,
   "h": 300,
   "kb": 13.8,
@@ -5161,7 +6721,7 @@
   "name": "20-20 CASHEW CHOICE PREMIUM QUALITY 250 G",
   "size": "250g",
   "bc": "8906079510261",
-  "ts": 1797273861,
+  "ts": 1797275417,
   "ok": true,
   "why": "",
   "cands": [
@@ -5226,5 +6786,1383 @@
   "kb": 51.2,
   "kind": "shop",
   "credit": null
+ },
+ "b8904411804740": {
+  "n": "G0020",
+  "name": "DOMS UNICORN STATIONERY KIT",
+  "size": "1 kit",
+  "bc": "8904411804740",
+  "ts": 1797275418,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "http://topperskit.com/cdn/shop/files/BeigeCleanBeautyProductsFeatureInstagramPost_9.jpg?v=1744965419",
+    "source": "Topperskit (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0020",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://topperskit.com/products/doms-unicorn-design-stationery-set-pack-of-1",
+    "notes": "Matched Doms Unicorn Stationery Kit 1 pack and barcode 8904411804740",
+    "from_page": "https://topperskit.com/products/doms-unicorn-design-stationery-set-pack-of-1",
+    "ok": true,
+    "why": "",
+    "file": "b8904411804740-p0e4f7a.jpg",
+    "w": 1080,
+    "h": 1080,
+    "kb": 141.3,
+    "ts": 1797275420
+   },
+   {
+    "url": "https://topperskit.com/cdn/shop/files/BeigeCleanBeautyProductsFeatureInstagramPost_9.jpg?v=1744965419",
+    "source": "Topperskit (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0020",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://topperskit.com/products/doms-unicorn-design-stationery-set-pack-of-1",
+    "notes": "Matched Doms Unicorn Stationery Kit 1 pack and barcode 8904411804740",
+    "from_page": "https://topperskit.com/products/doms-unicorn-design-stationery-set-pack-of-1",
+    "ok": true,
+    "why": "",
+    "file": "b8904411804740-pd4ad41.jpg",
+    "w": 1080,
+    "h": 1080,
+    "kb": 141.3,
+    "ts": 1797275421
+   },
+   {
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/unicorn_kit_88794-.webp",
+    "source": "Topperskit (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0020",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://topperskit.com/products/doms-unicorn-design-stationery-set-pack-of-1",
+    "notes": "Matched Doms Unicorn Stationery Kit 1 pack and barcode 8904411804740",
+    "from_page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9408.html",
+    "ok": true,
+    "why": "",
+    "file": "b8904411804740-p2fd8eb.webp",
+    "w": 700,
+    "h": 350,
+    "kb": 32.9,
+    "ts": 1797275422
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://topperskit.com/products/doms-unicorn-design-stationery-set-pack-of-1",
+    "imgs": [
+     "http://topperskit.com/cdn/shop/files/BeigeCleanBeautyProductsFeatureInstagramPost_9.jpg?v=1744965419",
+     "https://topperskit.com/cdn/shop/files/BeigeCleanBeautyProductsFeatureInstagramPost_9.jpg?v=1744965419",
+     "https://topperskit.com/cdn/shop/files/BeigeCleanBeautyProductsFeatureInstagramPost_9.jpg?v=1744965419\\u0026width=1920"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9408.html",
+    "imgs": [
+     "https://www.rapiddeliveryservices.in/uploads/webp/unicorn_kit_88794-.webp"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "http://topperskit.com/cdn/shop/files/BeigeCleanBeautyProductsFeatureInstagramPost_9.jpg?v=1744965419",
+  "source": "Topperskit (पेज से)",
+  "file": "b8904411804740-p0e4f7a.jpg",
+  "w": 1080,
+  "h": 1080,
+  "kb": 141.3,
+  "kind": "shop",
+  "credit": null
+ },
+ "b8904411801657": {
+  "n": "G0021",
+  "name": "DOMS WATER COLOUR WONDER KIT",
+  "size": "",
+  "bc": "8904411801657",
+  "ts": 1797275423,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/wonder-kit_18347-.webp",
+    "source": "Souq Al Buhair (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0021",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://souqalbuhair.com/product/doms-art-wonder-kit-1n/",
+    "notes": "Matched Doms Wonder Kit and barcode 8904411801657",
+    "from_page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9862.html",
+    "ok": true,
+    "why": "",
+    "file": "b8904411801657-pbe2a16.webp",
+    "w": 800,
+    "h": 800,
+    "kb": 91.5,
+    "ts": 1797275452
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://souqalbuhair.com/product/doms-art-wonder-kit-1n/",
+    "imgs": [],
+    "why": "HTTP 403"
+   },
+   {
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9862.html",
+    "imgs": [
+     "https://www.rapiddeliveryservices.in/uploads/webp/wonder-kit_18347-.webp"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://www.rapiddeliveryservices.in/uploads/webp/wonder-kit_18347-.webp",
+  "source": "Souq Al Buhair (पेज से)",
+  "file": "b8904411801657-pbe2a16.webp",
+  "w": 800,
+  "h": 800,
+  "kb": 91.5,
+  "kind": "shop",
+  "credit": null
+ },
+ "b8906073788000": {
+  "n": "G0022",
+  "name": "DOMS WAX CRAYONS 10 SHADES",
+  "size": "",
+  "bc": "8906073788000",
+  "ts": 1797275452,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/wax_crayons_10_shades_58499-.webp",
+    "source": "Rapid Delivery Services (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0022",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9180.html",
+    "notes": "Matched Doms Wax Crayons 10 Shades and barcode 8906073788000",
+    "from_page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9180.html",
+    "ok": true,
+    "why": "",
+    "file": "b8906073788000-p47d6d5.webp",
+    "w": 700,
+    "h": 350,
+    "kb": 53.1,
+    "ts": 1797275455
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9180.html",
+    "imgs": [
+     "https://www.rapiddeliveryservices.in/uploads/webp/wax_crayons_10_shades_58499-.webp"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://www.rapiddeliveryservices.in/uploads/webp/wax_crayons_10_shades_58499-.webp",
+  "source": "Rapid Delivery Services (पेज से)",
+  "file": "b8906073788000-p47d6d5.webp",
+  "w": 700,
+  "h": 350,
+  "kb": 53.1,
+  "kind": "shop",
+  "credit": null
+ },
+ "b8906073772733": {
+  "n": "G0023",
+  "name": "DOMS WHITENER CORRECTION PEN 7ML",
+  "size": "",
+  "bc": "8906073772733",
+  "ts": 1797275456,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://shreemahavir.in/storage/photos/shares/Doms/doms-whitener.jpg",
+    "source": "Shree Mahavir Mart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0023",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://shreemahavir.in/product/doms-whitner-superior-correction-pen-7ml",
+    "notes": "Matched Doms Whitner Correction Pen 7ml and barcode 8906073772733",
+    "from_page": "https://shreemahavir.in/product/doms-whitner-superior-correction-pen-7ml",
+    "ok": true,
+    "why": "",
+    "file": "b8906073772733-p0e3313.jpg",
+    "w": 800,
+    "h": 800,
+    "kb": 59.6,
+    "ts": 1797275459
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://shreemahavir.in/product/doms-whitner-superior-correction-pen-7ml",
+    "imgs": [
+     "https://shreemahavir.in/storage/photos/shares/Doms/doms-whitener.jpg"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://shreemahavir.in/storage/photos/shares/Doms/doms-whitener.jpg",
+  "source": "Shree Mahavir Mart (पेज से)",
+  "file": "b8906073772733-p0e3313.jpg",
+  "w": 800,
+  "h": 800,
+  "kb": 59.6,
+  "kind": "shop",
+  "credit": null
+ },
+ "b8904411813216": {
+  "n": "G0024",
+  "name": "DOMS WONDER WOMAN STATIONERY KIT",
+  "size": "",
+  "bc": "8904411813216",
+  "ts": 1797275459,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_wonder_women_stationery_kit_art_no._81321.jpg",
+    "source": "Raajkart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0024",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://raajkart.com/doms-wonder-women-stationery-kit-art-no-81321.html",
+    "notes": "Matched Doms Wonder Women Stationery Kit and barcode 8904411813216",
+    "from_page": "https://raajkart.com/doms-wonder-women-stationery-kit-art-no-81321.html",
+    "ok": true,
+    "why": "",
+    "file": "b8904411813216-p7ecc64.jpg",
+    "w": 265,
+    "h": 265,
+    "kb": 14.7,
+    "ts": 1797275464
+   },
+   {
+    "url": "https://shreemahavir.in/storage/photos/shares/Doms/Kits/doms-wonderwoman-kit-a.jpg",
+    "source": "Raajkart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0024",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://raajkart.com/doms-wonder-women-stationery-kit-art-no-81321.html",
+    "notes": "Matched Doms Wonder Women Stationery Kit and barcode 8904411813216",
+    "from_page": "https://shreemahavir.in/product/doms-stationery-kits-speedz-wonder-woman-batman-superman-unicorn?variant=Q78ny",
+    "ok": true,
+    "why": "",
+    "file": "b8904411813216-p1a4c10.jpg",
+    "w": 800,
+    "h": 800,
+    "kb": 77.9,
+    "ts": 1797275465
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://raajkart.com/doms-wonder-women-stationery-kit-art-no-81321.html",
+    "imgs": [
+     "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_wonder_women_stationery_kit_art_no._81321.jpg"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://shreemahavir.in/product/doms-stationery-kits-speedz-wonder-woman-batman-superman-unicorn?variant=Q78ny",
+    "imgs": [
+     "https://shreemahavir.in/storage/photos/shares/Doms/Kits/doms-wonderwoman-kit-a.jpg"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/d/o/doms_wonder_women_stationery_kit_art_no._81321.jpg",
+  "source": "Raajkart (पेज से)",
+  "file": "b8904411813216-p7ecc64.jpg",
+  "w": 265,
+  "h": 265,
+  "kb": 14.7,
+  "kind": "shop",
+  "credit": null
+ },
+ "b8906073779022": {
+  "n": "G0025",
+  "name": "DOMS WOW KIT",
+  "size": "",
+  "bc": "8906073779022",
+  "ts": 1797275466,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "http://topperskit.com/cdn/shop/files/DOMSWOWKitWatercolorPens.png?v=1794480732",
+    "source": "Topperskit (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0025",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://topperskit.com/products/doms-wow-kit-premium-7-piece-pack-of-1",
+    "notes": "Matched Doms Wow Kit and barcode 8906073779022",
+    "from_page": "https://topperskit.com/products/doms-wow-kit-premium-7-piece-pack-of-1",
+    "ok": true,
+    "why": "",
+    "file": "b8906073779022-pc84968.jpg",
+    "w": 1254,
+    "h": 1254,
+    "kb": 328.5,
+    "ts": 1797275467
+   },
+   {
+    "url": "https://topperskit.com/cdn/shop/files/DOMSWOWKitWatercolorPens.png?v=1794480732",
+    "source": "Topperskit (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0025",
+    "kind": "shop",
+    "bc_match": "yes",
+    "size_matched": "yes",
+    "page_url": "https://topperskit.com/products/doms-wow-kit-premium-7-piece-pack-of-1",
+    "notes": "Matched Doms Wow Kit and barcode 8906073779022",
+    "from_page": "https://topperskit.com/products/doms-wow-kit-premium-7-piece-pack-of-1",
+    "ok": true,
+    "why": "",
+    "file": "b8906073779022-pea2fcf.jpg",
+    "w": 1254,
+    "h": 1254,
+    "kb": 328.5,
+    "ts": 1797275467
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://topperskit.com/products/doms-wow-kit-premium-7-piece-pack-of-1",
+    "imgs": [
+     "http://topperskit.com/cdn/shop/files/DOMSWOWKitWatercolorPens.png?v=1794480732",
+     "https://topperskit.com/cdn/shop/files/DOMSWOWKitWatercolorPens.png?v=1794480732",
+     "https://topperskit.com/cdn/shop/files/DOMSWOWKitWatercolorPens.png?v=1794480732\\u0026width=1920"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "http://topperskit.com/cdn/shop/files/DOMSWOWKitWatercolorPens.png?v=1794480732",
+  "source": "Topperskit (पेज से)",
+  "file": "b8906073779022-pc84968.jpg",
+  "w": 1254,
+  "h": 1254,
+  "kb": 328.5,
+  "kind": "shop",
+  "credit": null
+ },
+ "g-doms-x-tra-super-dark-pencils-1-pc-pc": {
+  "n": "G0026",
+  "name": "DOMS X-TRA SUPER DARK PENCILS 1 PC",
+  "size": "1 PC",
+  "bc": "",
+  "ts": 1797275468,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8906079510834": {
+  "n": "G0030",
+  "name": "20-20 CHIA SEED 200 G JAR",
+  "size": "200g",
+  "bc": "8906079510834",
+  "ts": 1797275468,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-1.webp",
+    "source": "2020 Dry Fruits (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0030",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://2020dryfruits.com/product/buy-chia-seeds-online-200g/",
+    "notes": "Official brand page for 20-20 High-Fiber Chia Seeds 200g jar",
+    "from_page": "https://2020dryfruits.com/product/buy-chia-seeds-online-200g/",
+    "ok": true,
+    "why": "",
+    "file": "b8906079510834-p5a6863.webp",
+    "w": 1100,
+    "h": 1100,
+    "kb": 39.7,
+    "ts": 1797275472
+   },
+   {
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-2.webp",
+    "source": "2020 Dry Fruits (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0030",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://2020dryfruits.com/product/buy-chia-seeds-online-200g/",
+    "notes": "Official brand page for 20-20 High-Fiber Chia Seeds 200g jar",
+    "from_page": "https://2020dryfruits.com/product/buy-chia-seeds-online-200g/",
+    "ok": true,
+    "why": "",
+    "file": "b8906079510834-pc1ff8a.webp",
+    "w": 1100,
+    "h": 1100,
+    "kb": 69.1,
+    "ts": 1797275472
+   },
+   {
+    "url": "https://rukminim3.flixcart.com/image/300/300/kzpw2vk0/edible-seed/s/2/l/200-chia-seeds-200g-for-eating-superfood-diet-snacks-without-original-imagbz2eqnpdnr5t.jpeg",
+    "source": "2020 Dry Fruits (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0030",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://2020dryfruits.com/product/buy-chia-seeds-online-200g/",
+    "notes": "Official brand page for 20-20 High-Fiber Chia Seeds 200g jar",
+    "from_page": "https://www.flipkart.com/20-20-dry-fruits-raw-chia-seeds-eating-superfood-diet-snacks-healthy-200-g/p/itm1511145e8ecc2",
+    "ok": true,
+    "why": "",
+    "file": "b8906079510834-p331804.webp",
+    "w": 207,
+    "h": 300,
+    "kb": 9.0,
+    "ts": 1797275473
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://2020dryfruits.com/product/buy-chia-seeds-online-200g/",
+    "imgs": [
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-1.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-2.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-3.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-4.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-5.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-6.webp"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://www.flipkart.com/20-20-dry-fruits-raw-chia-seeds-eating-superfood-diet-snacks-healthy-200-g/p/itm1511145e8ecc2",
+    "imgs": [
+     "https://rukminim3.flixcart.com/image/300/300/kzpw2vk0/edible-seed/s/2/l/200-chia-seeds-200g-for-eating-superfood-diet-snacks-without-original-imagbz2eqnpdnr5t.jpeg"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/Chia-seed-1.webp",
+  "source": "2020 Dry Fruits (पेज से)",
+  "file": "b8906079510834-p5a6863.webp",
+  "w": 1100,
+  "h": 1100,
+  "kb": 39.7,
+  "kind": "shop",
+  "credit": null
+ },
+ "b38678984326": {
+  "n": "G0031",
+  "name": "20-20 CLASSIC KIMIA DATES 500 G BOX",
+  "size": "500g",
+  "bc": "38678984326",
+  "ts": 1797275474,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8906079510162": {
+  "n": "G0032",
+  "name": "20-20 DIVINE ROASTED & SALTED PISTACHIOS",
+  "size": "250g",
+  "bc": "8906079510162",
+  "ts": 1797275474,
+  "ok": false,
+  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://nainji.in/product/divine-roasted-salted-20-20-pistachios-250gm/",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   }
+  ],
+  "url": "https://nainji.in/product/divine-roasted-salted-20-20-pistachios-250gm/"
+ },
+ "b8906079510407": {
+  "n": "G0033",
+  "name": "20-20 DIVINE ROASTED & SALTED PISTACHIOS CALIFORNIA JUMBO 250 G",
+  "size": "250g",
+  "bc": "8906079510407",
+  "ts": 1797275475,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8906079510322": {
+  "n": "G0034",
+  "name": "20-20 DIVINE ROASTED CASHEW SALTED 200 G POUCH",
+  "size": "200g",
+  "bc": "8906079510322",
+  "ts": 1797275475,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b38612261457": {
+  "n": "G0035",
+  "name": "20-20 FLAX SEED 200 G JAR",
+  "size": "200g",
+  "bc": "38612261457",
+  "ts": 1797275475,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "g-2020-golden-dates-500-g": {
+  "n": "G0036",
+  "name": "20-20 GOLDEN DATES 500 G",
+  "size": "500g",
+  "bc": "",
+  "ts": 1797275475,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8906079510452": {
+  "n": "G0037",
+  "name": "20-20 HEALTHY RAISINS ABJOSH CLASSIC 250 G BOX",
+  "size": "250g",
+  "bc": "8906079510452",
+  "ts": 1797275475,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://rukminim3.flixcart.com/image/300/300/xif0q/nut-dry-fruit/7/2/g/250-abjosh-munakka-250g-1-box-20-20-dry-fruits-original-imahhn5yrfnft8hg.jpeg",
+    "source": "Flipkart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0037",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://www.flipkart.com/20-20-dry-fruits-abjosh-munakka-250g-raisins/p/itm9439db251f4ba",
+    "notes": "Matched 20-20 Dry Fruits Abjosh Munakka 250g raisins",
+    "from_page": "https://www.flipkart.com/20-20-dry-fruits-abjosh-munakka-250g-raisins/p/itm9439db251f4ba",
+    "ok": true,
+    "why": "",
+    "file": "b8906079510452-p3723ce.webp",
+    "w": 300,
+    "h": 300,
+    "kb": 20.9,
+    "ts": 1797275476
+   },
+   {
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/7/2/g/250-abjosh-munakka-250g-1-box-20-20-dry-fruits-original-imahhn5yrfnft8hg.jpeg?q=70",
+    "source": "Flipkart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0037",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://www.flipkart.com/20-20-dry-fruits-abjosh-munakka-250g-raisins/p/itm9439db251f4ba",
+    "notes": "Matched 20-20 Dry Fruits Abjosh Munakka 250g raisins",
+    "from_page": "https://www.flipkart.com/20-20-dry-fruits-abjosh-munakka-250g-raisins/p/itm9439db251f4ba",
+    "ok": true,
+    "why": "",
+    "file": "b8906079510452-p69949e.webp",
+    "w": 1500,
+    "h": 1500,
+    "kb": 113.4,
+    "ts": 1797275477
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://www.flipkart.com/20-20-dry-fruits-abjosh-munakka-250g-raisins/p/itm9439db251f4ba",
+    "imgs": [
+     "https://rukminim3.flixcart.com/image/300/300/xif0q/nut-dry-fruit/7/2/g/250-abjosh-munakka-250g-1-box-20-20-dry-fruits-original-imahhn5yrfnft8hg.jpeg",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/7/2/g/250-abjosh-munakka-250g-1-box-20-20-dry-fruits-original-imahhn5yrfnft8hg.jpeg?q=70",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/h/a/a/250-abjosh-munakka-250g-1-box-20-20-dry-fruits-original-imahhn5ygdkdkcyg.jpeg?q=70",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/u/k/m/250-munakka-abjosh-royal-1-box-20-20-dry-fruits-original-imah8xtrrrccjvph.jpeg?q=70",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/d/a/l/250-munakka-abjosh-royal-1-box-20-20-dry-fruits-original-imah8xtrbdnxcmtu.jpeg?q=70",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/f/q/9/250-munakka-abjosh-royal-1-box-20-20-dry-fruits-original-imah8xtrabhnk2ma.jpeg?q=70"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://rukminim3.flixcart.com/image/300/300/xif0q/nut-dry-fruit/7/2/g/250-abjosh-munakka-250g-1-box-20-20-dry-fruits-original-imahhn5yrfnft8hg.jpeg",
+  "source": "Flipkart (पेज से)",
+  "file": "b8906079510452-p3723ce.webp",
+  "w": 300,
+  "h": 300,
+  "kb": 20.9,
+  "kind": "shop",
+  "credit": null
+ },
+ "b8906079510247": {
+  "n": "G0038",
+  "name": "20-20 KISHMISH 250G",
+  "size": "250g",
+  "bc": "8906079510247",
+  "ts": 1797275477,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://rukminim3.flixcart.com/image/300/300/xif0q/nut-dry-fruit/q/s/c/250-20-20-healthy-raisins-1-pouch-20-20-dry-fruits-original-imahrwxa6bgsxm89.jpeg",
+    "source": "Flipkart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0038",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://www.flipkart.com/hi/20-20-dry-fruits-healthy-raisins/p/itmb4f1403f2896b",
+    "notes": "Matched 20-20 Dry Fruits Healthy Raisins Kishmish 250g",
+    "from_page": "https://www.flipkart.com/hi/20-20-dry-fruits-healthy-raisins/p/itmb4f1403f2896b",
+    "ok": true,
+    "why": "",
+    "file": "b8906079510247-pd68387.webp",
+    "w": 300,
+    "h": 288,
+    "kb": 19.1,
+    "ts": 1797275479
+   },
+   {
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/q/s/c/250-20-20-healthy-raisins-1-pouch-20-20-dry-fruits-original-imahrwxa6bgsxm89.jpeg?q=70",
+    "source": "Flipkart (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0038",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://www.flipkart.com/hi/20-20-dry-fruits-healthy-raisins/p/itmb4f1403f2896b",
+    "notes": "Matched 20-20 Dry Fruits Healthy Raisins Kishmish 250g",
+    "from_page": "https://www.flipkart.com/hi/20-20-dry-fruits-healthy-raisins/p/itmb4f1403f2896b",
+    "ok": true,
+    "why": "",
+    "file": "b8906079510247-p7cdfd7.webp",
+    "w": 1500,
+    "h": 1439,
+    "kb": 75.7,
+    "ts": 1797275479
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://www.flipkart.com/hi/20-20-dry-fruits-healthy-raisins/p/itmb4f1403f2896b",
+    "imgs": [
+     "https://rukminim3.flixcart.com/image/300/300/xif0q/nut-dry-fruit/q/s/c/250-20-20-healthy-raisins-1-pouch-20-20-dry-fruits-original-imahrwxa6bgsxm89.jpeg",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/q/s/c/250-20-20-healthy-raisins-1-pouch-20-20-dry-fruits-original-imahrwxa6bgsxm89.jpeg?q=70",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/w/m/c/250-20-20-healthy-raisins-1-pouch-20-20-dry-fruits-original-imahrwxa6mztkbr8.jpeg?q=70"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://rukminim3.flixcart.com/image/300/300/xif0q/nut-dry-fruit/q/s/c/250-20-20-healthy-raisins-1-pouch-20-20-dry-fruits-original-imahrwxa6bgsxm89.jpeg",
+  "source": "Flipkart (पेज से)",
+  "file": "b8906079510247-pd68387.webp",
+  "w": 300,
+  "h": 288,
+  "kb": 19.1,
+  "kind": "shop",
+  "credit": null
+ },
+ "g-2020-raisins-regular-250-g": {
+  "n": "G0039",
+  "name": "20-20 HEALTHY RAISINS KISHMISH REGULAR 250 G",
+  "size": "250g",
+  "bc": "",
+  "ts": 1797275480,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8906079510803": {
+  "n": "G0040",
+  "name": "20-20 PUMPKIN SEED 200 G JAR",
+  "size": "200g",
+  "bc": "8906079510803",
+  "ts": 1797275480,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/S-Jar-Pmpkin-200-New-1.webp",
+    "source": "2020 Dry Fruits (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0040",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/",
+    "notes": "Official brand page for 20-20 Premium Dried Pumpkin Seeds 200g jar",
+    "from_page": "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/",
+    "ok": true,
+    "why": "",
+    "file": "b8906079510803-p879dad.webp",
+    "w": 1000,
+    "h": 1000,
+    "kb": 31.0,
+    "ts": 1797275485
+   },
+   {
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/S-Jar-Pmpkin-200-New-2.webp",
+    "source": "2020 Dry Fruits (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0040",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/",
+    "notes": "Official brand page for 20-20 Premium Dried Pumpkin Seeds 200g jar",
+    "from_page": "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/",
+    "ok": true,
+    "why": "",
+    "file": "b8906079510803-p0b9cee.webp",
+    "w": 1000,
+    "h": 1000,
+    "kb": 31.8,
+    "ts": 1797275485
+   },
+   {
+    "url": "https://rukminim3.flixcart.com/image/300/300/xif0q/edible-seed/t/g/p/200-snack-size-1-raw-plastic-bottle-20-20-dry-fruits-whole-original-imah94ez5r8t7grg.jpeg",
+    "source": "2020 Dry Fruits (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0040",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/",
+    "notes": "Official brand page for 20-20 Premium Dried Pumpkin Seeds 200g jar",
+    "from_page": "https://www.flipkart.com/20-20-dry-fruits-snack-size-pumpkin-seeds/p/itm421ecce8c1494",
+    "ok": false,
+    "why": "200px से छोटी (116×300)",
+    "w": 116,
+    "h": 300,
+    "ts": 1797275486
+   },
+   {
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/edible-seed/t/g/p/200-snack-size-1-raw-plastic-bottle-20-20-dry-fruits-whole-original-imah94ez5r8t7grg.jpeg?q=70",
+    "source": "2020 Dry Fruits (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0040",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/",
+    "notes": "Official brand page for 20-20 Premium Dried Pumpkin Seeds 200g jar",
+    "from_page": "https://www.flipkart.com/20-20-dry-fruits-snack-size-pumpkin-seeds/p/itm421ecce8c1494",
+    "ok": true,
+    "why": "",
+    "file": "b8906079510803-pec09e1.webp",
+    "w": 578,
+    "h": 1500,
+    "kb": 46.1,
+    "ts": 1797275488
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://2020dryfruits.com/product/premium-pumpkin-seeds-online-200g/",
+    "imgs": [
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/S-Jar-Pmpkin-200-New-1.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/S-Jar-Pmpkin-200-New-2.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/Pumpkin-seed-2.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/Pumpkin-seed-5.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/Pumpkin-seed-3.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/Pumpkin-seed-4.webp"
+    ],
+    "why": ""
+   },
+   {
+    "page": "https://www.flipkart.com/20-20-dry-fruits-snack-size-pumpkin-seeds/p/itm421ecce8c1494",
+    "imgs": [
+     "https://rukminim3.flixcart.com/image/300/300/xif0q/edible-seed/t/g/p/200-snack-size-1-raw-plastic-bottle-20-20-dry-fruits-whole-original-imah94ez5r8t7grg.jpeg",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/edible-seed/t/g/p/200-snack-size-1-raw-plastic-bottle-20-20-dry-fruits-whole-original-imah94ez5r8t7grg.jpeg?q=70",
+     "https://rukmini1.flixcart.com/image/1500/1500/xif0q/edible-seed/g/q/j/200-snack-size-1-raw-plastic-bottle-20-20-dry-fruits-whole-original-imah94ezyryj7dyw.jpeg?q=70"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/S-Jar-Pmpkin-200-New-1.webp",
+  "source": "2020 Dry Fruits (पेज से)",
+  "file": "b8906079510803-p879dad.webp",
+  "w": 1000,
+  "h": 1000,
+  "kb": 31.0,
+  "kind": "shop",
+  "credit": null
+ },
+ "g-20-20-roasted-makhana-black-pepper-70-g-": {
+  "n": "G0041",
+  "name": "20-20 ROASTED MAKHANA BLACK PEPPER 70 G JAR",
+  "size": "70g",
+  "bc": "",
+  "ts": 1797275489,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "g-20-20-roasted-makhana-mint-masala-70-g-j": {
+  "n": "G0042",
+  "name": "20-20 ROASTED MAKHANA MINT MASALA 70 G JAR",
+  "size": "70g",
+  "bc": "",
+  "ts": 1797275489,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "g-20-20-roasted-makhana-peri-peri-70-g-jar": {
+  "n": "G0043",
+  "name": "20-20 ROASTED MAKHANA PERI PERI 70 G JAR",
+  "size": "70g",
+  "bc": "",
+  "ts": 1797275489,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8906079510841": {
+  "n": "G0044",
+  "name": "20-20 SUNFLOWER SEED 200 G JAR",
+  "size": "200g",
+  "bc": "8906079510841",
+  "ts": 1797275489,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-1.webp",
+    "source": "2020 Dry Fruits (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0044",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://2020dryfruits.com/product/buy-sunflower-seeds-online-200g/",
+    "notes": "Official brand page for 20-20 Premium Sunflower Seeds 200g jar",
+    "from_page": "https://2020dryfruits.com/product/buy-sunflower-seeds-online-200g/",
+    "ok": true,
+    "why": "",
+    "file": "b8906079510841-pb26865.webp",
+    "w": 1100,
+    "h": 1100,
+    "kb": 36.6,
+    "ts": 1797275491
+   },
+   {
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-2.webp",
+    "source": "2020 Dry Fruits (पेज से)",
+    "csv": "photo-links-BATCH-01-GEMINI.csv",
+    "n": "G0044",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "yes",
+    "page_url": "https://2020dryfruits.com/product/buy-sunflower-seeds-online-200g/",
+    "notes": "Official brand page for 20-20 Premium Sunflower Seeds 200g jar",
+    "from_page": "https://2020dryfruits.com/product/buy-sunflower-seeds-online-200g/",
+    "ok": true,
+    "why": "",
+    "file": "b8906079510841-pa3fe5e.webp",
+    "w": 1100,
+    "h": 1100,
+    "kb": 68.1,
+    "ts": 1797275492
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://2020dryfruits.com/product/buy-sunflower-seeds-online-200g/",
+    "imgs": [
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-1.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-2.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-5.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-3.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-4.webp",
+     "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-6.webp"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/sunflower-seed-1.webp",
+  "source": "2020 Dry Fruits (पेज से)",
+  "file": "b8906079510841-pb26865.webp",
+  "w": 1100,
+  "h": 1100,
+  "kb": 36.6,
+  "kind": "shop",
+  "credit": null
+ },
+ "b8901262151306": {
+  "n": "G0047",
+  "name": "AMUL KOOL CAFE CLASSIC 200 ML CAN",
+  "size": "200ml",
+  "bc": "8901262151306",
+  "ts": 1797275492,
+  "ok": false,
+  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://pujanenterprise.com/home/product-information.php?search_value=2186",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   }
+  ],
+  "url": "https://pujanenterprise.com/home/product-information.php?search_value=2186"
+ },
+ "b8901652141344": {
+  "n": "G0080",
+  "name": "PRIYAGOLD BUTTER BITE BUTTER COOKIES 130G",
+  "size": "130g",
+  "bc": "8901652141344",
+  "ts": 1797275493,
+  "ok": false,
+  "why": "पेज से: HTTP 404",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.neerajonlinestore.com/product/12963870/Priyagold-Butter-Bite-Biscuits-130g",
+    "imgs": [],
+    "why": "HTTP 404"
+   }
+  ],
+  "url": "https://www.neerajonlinestore.com/product/12963870/Priyagold-Butter-Bite-Biscuits-130g"
+ },
+ "b8901652140026": {
+  "n": "G0081",
+  "name": "PRIYAGOLD BUTTER BITE BUTTER COOKIES 65G",
+  "size": "65g",
+  "bc": "8901652140026",
+  "ts": 1797275495,
+  "ok": false,
+  "why": "पेज से: HTTP 403",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/40287311/priyagold-butter-bite-cookies-teatime-snack-100-g/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://www.bigbasket.com/pd/40287311/priyagold-butter-bite-cookies-teatime-snack-100-g/"
+ },
+ "b8901652142143": {
+  "n": "G0082",
+  "name": "PRIYAGOLD BUTTER DELITE NAMKEEN BISCUITS 70G",
+  "size": "70g",
+  "bc": "8901652142143",
+  "ts": 1797275520,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "http://www.zipgro.in/cdn/shop/files/rn-image_picker_lib_temp_1680a5bc-04bd-429a-9811-56a852ac10ce.jpg?v=1774245729",
+    "source": "ZipGro (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0082",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://www.zipgro.in/products/butter-delight-namkeen-butter-biscuit",
+    "notes": "Exact 70g pack on ZipGro; searched barcode 8901652142143 & priyagold.com",
+    "from_page": "https://www.zipgro.in/products/butter-delight-namkeen-butter-biscuit",
+    "ok": true,
+    "why": "",
+    "file": "b8901652142143-p63fba9.jpg",
+    "w": 1080,
+    "h": 1080,
+    "kb": 133.6,
+    "ts": 1797275521
+   },
+   {
+    "url": "https://www.zipgro.in/cdn/shop/files/rn-image_picker_lib_temp_1680a5bc-04bd-429a-9811-56a852ac10ce.jpg?v=1774245729",
+    "source": "ZipGro (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0082",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://www.zipgro.in/products/butter-delight-namkeen-butter-biscuit",
+    "notes": "Exact 70g pack on ZipGro; searched barcode 8901652142143 & priyagold.com",
+    "from_page": "https://www.zipgro.in/products/butter-delight-namkeen-butter-biscuit",
+    "ok": true,
+    "why": "",
+    "file": "b8901652142143-pb7ee8d.jpg",
+    "w": 1080,
+    "h": 1080,
+    "kb": 133.6,
+    "ts": 1797275521
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://www.zipgro.in/products/butter-delight-namkeen-butter-biscuit",
+    "imgs": [
+     "http://www.zipgro.in/cdn/shop/files/rn-image_picker_lib_temp_1680a5bc-04bd-429a-9811-56a852ac10ce.jpg?v=1774245729",
+     "https://www.zipgro.in/cdn/shop/files/rn-image_picker_lib_temp_1680a5bc-04bd-429a-9811-56a852ac10ce.jpg?v=1774245729",
+     "https://www.zipgro.in/cdn/shop/files/rn-image_picker_lib_temp_1680a5bc-04bd-429a-9811-56a852ac10ce.jpg?v=1774245729\\u0026width=1920"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "http://www.zipgro.in/cdn/shop/files/rn-image_picker_lib_temp_1680a5bc-04bd-429a-9811-56a852ac10ce.jpg?v=1774245729",
+  "source": "ZipGro (पेज से)",
+  "file": "b8901652142143-p63fba9.jpg",
+  "w": 1080,
+  "h": 1080,
+  "kb": 133.6,
+  "kind": "shop",
+  "credit": null
+ },
+ "b8901652142105": {
+  "n": "G0083",
+  "name": "PRIYAGOLD CHEESE CRACKER 70G",
+  "size": "70g",
+  "bc": "8901652142105",
+  "ts": 1797275522,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://cdn2.clevup.in/532544/p1796097729968_0-1796097733533.jpg?format=webp",
+    "source": "Kaka Traders (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0083",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://www.kakatraders.in/products/priyagold-cheese-cracker-biscuits-70g",
+    "notes": "Exact 70g pack on Kaka Traders; searched barcode 8901652142105 & priyagold.com",
+    "from_page": "https://www.kakatraders.in/products/priyagold-cheese-cracker-biscuits-70g",
+    "ok": true,
+    "why": "",
+    "file": "b8901652142105-pefa200.webp",
+    "w": 896,
+    "h": 1200,
+    "kb": 142.3,
+    "ts": 1797275525
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://www.kakatraders.in/products/priyagold-cheese-cracker-biscuits-70g",
+    "imgs": [
+     "https://cdn2.clevup.in/532544/p1796097729968_0-1796097733533.jpg?format=webp"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://cdn2.clevup.in/532544/p1796097729968_0-1796097733533.jpg?format=webp",
+  "source": "Kaka Traders (पेज से)",
+  "file": "b8901652142105-pefa200.webp",
+  "w": 896,
+  "h": 1200,
+  "kb": 142.3,
+  "kind": "shop",
+  "credit": null
+ },
+ "b8906029791177": {
+  "n": "G0084",
+  "name": "PRIYAGOLD CHOCO GOLD FRUIT & NUT",
+  "size": "",
+  "bc": "8906029791177",
+  "ts": 1797275525,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8906029790262": {
+  "n": "G0085",
+  "name": "PRIYAGOLD CHOCO GOLD MILK CHOCOLATE 10 G",
+  "size": "10g",
+  "bc": "8906029790262",
+  "ts": 1797275525,
+  "ok": false,
+  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://nainji.in/product/priyagold-choco-gold-milk-14gm/",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   }
+  ],
+  "url": "https://nainji.in/product/priyagold-choco-gold-milk-14gm/"
+ },
+ "b8901652140200": {
+  "n": "G0086",
+  "name": "PRIYAGOLD CLASSIC CREME CHOCO BISCUIT",
+  "size": "",
+  "bc": "8901652140200",
+  "ts": 1797275526,
+  "ok": false,
+  "why": "पेज से: HTTP 403",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/70000422/priyagold-sandwich-creme-biscuits-chocolate-400-g-pouch/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://www.bigbasket.com/pd/70000422/priyagold-sandwich-creme-biscuits-chocolate-400-g-pouch/"
+ },
+ "b8901652140262": {
+  "n": "G0087",
+  "name": "PRIYAGOLD CLASSIC CREME ELAICHI BISCUIT 74G",
+  "size": "74g",
+  "bc": "8901652140262",
+  "ts": 1797275551,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8901652140231": {
+  "n": "G0088",
+  "name": "PRIYAGOLD CLASSIC CREME ORANGE BISCUIT",
+  "size": "",
+  "bc": "8901652140231",
+  "ts": 1797275551,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8901652140156": {
+  "n": "G0089",
+  "name": "PRIYAGOLD COCONUT CRUNCH GOLD COOKIES 65G",
+  "size": "65g",
+  "bc": "8901652140156",
+  "ts": 1797275551,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8901652141511": {
+  "n": "G0090",
+  "name": "PRIYAGOLD MAGIC FRUIT CAKE 150 G",
+  "size": "150g",
+  "bc": "8901652141511",
+  "ts": 1797275551,
+  "ok": false,
+  "why": "पेज से: HTTP 403",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/70000434/priyagold-magic-fruit-cake-150-g-pouch/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://www.bigbasket.com/pd/70000434/priyagold-magic-fruit-cake-150-g-pouch/"
+ },
+ "b8901652140903": {
+  "n": "G0091",
+  "name": "PRIYAGOLD MARIE LITE BISCUIT",
+  "size": "",
+  "bc": "8901652140903",
+  "ts": 1797275576,
+  "ok": false,
+  "why": "पेज से: HTTP 403",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.bigbasket.com/pd/70000418/priyagold-biscuits-marie-lite-300-g-pouch/",
+    "imgs": [],
+    "why": "HTTP 403"
+   }
+  ],
+  "url": "https://www.bigbasket.com/pd/70000418/priyagold-biscuits-marie-lite-300-g-pouch/"
+ },
+ "b8901652140583": {
+  "n": "G0092",
+  "name": "PRIYAGOLD PUFF CHOCO VANILLA 80 G",
+  "size": "80g",
+  "bc": "8901652140583",
+  "ts": 1797275601,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://cdn.shopify.com/s/files/1/0523/9934/1736/files/995683ad-b68d-45d2-8f7c-d0e774148f03.webp?v=1745012216",
+    "source": "Fetch N Buy (पेज से)",
+    "csv": "photo-links-BATCH-02-GEMINI.csv",
+    "n": "G0092",
+    "kind": "shop",
+    "bc_match": "no",
+    "size_matched": "yes",
+    "page_url": "https://fetchnbuy.in/products/priyagold-puff-choco-vanilla-80g",
+    "notes": "Exact 80g pack on Fetch N Buy; searched barcode 8901652140583 & priyagold.com",
+    "from_page": "https://fetchnbuy.in/products/priyagold-puff-choco-vanilla-80g",
+    "ok": true,
+    "why": "",
+    "file": "b8901652140583-pe672d6.jpg",
+    "w": 700,
+    "h": 700,
+    "kb": 56.6,
+    "ts": 1797275602
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://fetchnbuy.in/products/priyagold-puff-choco-vanilla-80g",
+    "imgs": [
+     "https://cdn.shopify.com/s/files/1/0523/9934/1736/files/995683ad-b68d-45d2-8f7c-d0e774148f03.webp?v=1745012216"
+    ],
+    "why": ""
+   }
+  ],
+  "url": "https://cdn.shopify.com/s/files/1/0523/9934/1736/files/995683ad-b68d-45d2-8f7c-d0e774148f03.webp?v=1745012216",
+  "source": "Fetch N Buy (पेज से)",
+  "file": "b8901652140583-pe672d6.jpg",
+  "w": 700,
+  "h": 700,
+  "kb": 56.6,
+  "kind": "shop",
+  "credit": null
+ },
+ "b8901652142549": {
+  "n": "G0093",
+  "name": "PRIYAGOLD SNAKKER CHOCO SANDWICH BISCUITS 50G",
+  "size": "50g",
+  "bc": "8901652142549",
+  "ts": 1797275602,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8908004942000": {
+  "n": "G0094",
+  "name": "TAPARIA CHILLI POWDER 100G",
+  "size": "100G",
+  "bc": "8908004942000",
+  "ts": 1797275602,
+  "ok": false,
+  "why": "पेज से: HTTP 429",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.indiamart.com/proddetail/100g-taparia-red-chilli-powder-spices-2858948853797.html",
+    "imgs": [],
+    "why": "HTTP 429"
+   }
+  ],
+  "url": "https://www.indiamart.com/proddetail/100g-taparia-red-chilli-powder-spices-2858948853797.html"
+ },
+ "b8908004942031": {
+  "n": "G0095",
+  "name": "TAPARIA CHILLI POWDER 200G",
+  "size": "200G",
+  "bc": "8908004942031",
+  "ts": 1797275628,
+  "ok": false,
+  "why": "पेज से: HTTP 429",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.indiamart.com/proddetail/200g-taparia-red-chilli-powder-spices-2858948875830.html",
+    "imgs": [],
+    "why": "HTTP 429"
+   }
+  ],
+  "url": "https://www.indiamart.com/proddetail/200g-taparia-red-chilli-powder-spices-2858948875830.html"
+ },
+ "b8908004942062": {
+  "n": "G0096",
+  "name": "TAPARIA CHILLI POWDER 500G",
+  "size": "500G",
+  "bc": "8908004942062",
+  "ts": 1797275653,
+  "ok": false,
+  "why": "पेज से: HTTP 429",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.indiamart.com/proddetail/500g-taparia-red-chilli-powder-spices-2858948909730.html",
+    "imgs": [],
+    "why": "HTTP 429"
+   }
+  ],
+  "url": "https://www.indiamart.com/proddetail/500g-taparia-red-chilli-powder-spices-2858948909730.html"
+ },
+ "g-taparia-classic-besan-500g": {
+  "n": "G0097",
+  "name": "TAPARIA CLASSIC BESAN 500G",
+  "size": "500G",
+  "bc": "",
+  "ts": 1797275678,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8908004942055": {
+  "n": "G0098",
+  "name": "TAPARIA DHANIYA POWDER 200G",
+  "size": "200G",
+  "bc": "8908004942055",
+  "ts": 1797275678,
+  "ok": false,
+  "why": "पेज से: HTTP 429",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.indiamart.com/proddetail/200g-taparia-coriander-powder-spices-2858948699173.html",
+    "imgs": [],
+    "why": "HTTP 429"
+   }
+  ],
+  "url": "https://www.indiamart.com/proddetail/200g-taparia-coriander-powder-spices-2858948699173.html"
+ },
+ "b8908004942086": {
+  "n": "G0099",
+  "name": "TAPARIA DHANIYA POWDER 500G",
+  "size": "500G",
+  "bc": "8908004942086",
+  "ts": 1797275703,
+  "ok": false,
+  "why": "पेज से: HTTP 429",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.indiamart.com/proddetail/500g-taparia-coriander-powder-spices-2858948700733.html",
+    "imgs": [],
+    "why": "HTTP 429"
+   }
+  ],
+  "url": "https://www.indiamart.com/proddetail/500g-taparia-coriander-powder-spices-2858948700733.html"
+ },
+ "b8908004942048": {
+  "n": "G0100",
+  "name": "TAPARIA HALDI POWDER 200G",
+  "size": "200G",
+  "bc": "8908004942048",
+  "ts": 1797275728,
+  "ok": false,
+  "why": "पेज से: HTTP 429",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://www.indiamart.com/proddetail/200g-taparia-turmeric-powder-spices-2858948963312.html",
+    "imgs": [],
+    "why": "HTTP 429"
+   }
+  ],
+  "url": "https://www.indiamart.com/proddetail/200g-taparia-turmeric-powder-spices-2858948963312.html"
  }
 }
