@@ -45,15 +45,19 @@ async def main():
           let opt=null;window.echarts={getInstanceByDom:()=>null,init:()=>({setOption:o=>{opt=o},resize(){},dispose(){}})};
           S.tab='report';showTab();S.repSel='charts';renderReport();await new Promise(r=>setTimeout(r,300));
           const out={n:B.length,topH:H.topH,mx:H.mx,ptot:P.tot,k80:P.k80,loss:P.loss.map(o=>o.p),noCost:P.noCost,st:St.map(o=>[o.name,o.tot,o.n,o.rc]),
-            cov:C.L.map(o=>[o.st,o.perDay,o.days,o.need]),heatSeries:opt&&opt.series[0].type,info:(document.getElementById('schInfo')||{}).innerText};
-          const tabs={};for(const k of ['pareto','cover','staff']){opt=null;document.querySelector(`[data-scht="${k}"]`).click();await new Promise(r=>setTimeout(r,250));tabs[k]=opt?opt.series.map(s=>s.type).join(','):null}
+            cov:C.L.map(o=>[o.st,o.perDay,o.days,o.need]),dinSeries:opt&&opt.series[0].type,info:(document.getElementById('schInfo')||{}).innerText};
+          const Dy=SCH.daily(B,3);out.daily=[Dy.days.length,Dy.sum,Dy.nd,Dy.tot[2]];
+          const Rz=SCH.rise({a1:{c:110,p:100,s:'X',d:'2026-12-01'},a2:{c:102,p:100},a3:{c:80,p:100},a4:{c:50}});out.rise=[Rz.L.map(o=>[o.id,o.ch]),Rz.down];
+          const tabs={};for(const k of ['heat','pareto','cover','staff','bhav']){opt=null;document.querySelector(`[data-scht="${k}"]`).click();await new Promise(r=>setTimeout(r,250));tabs[k]=opt?opt.series.map(s=>s.type).join(','):null}
           out.tabs=tabs;return out}""")
         print(r)
         assert r["n"]==4 and r["topH"]==[9,18] and r["mx"]==500, r
         assert r["ptot"]==130 and r["k80"]==1 and r["loss"]==[] and r["noCost"]==200, r   # c 120 + a (20−10)=10 ; d का खरीद भाव नहीं → noCost
         assert r["st"][0][0]=="मनजीत भाई" and r["st"][0][1]==500 and r["st"][0][3]==1, r
         assert r["cov"] and r["cov"][0][0]==2 and r["cov"][0][1]==3 and r["cov"][0][3]==19, r
-        assert r["heatSeries"]=="heatmap" and r["tabs"]=={"pareto":"bar,line","cover":"bar","staff":"bar,bar,bar"}, r
+        assert r["dinSeries"]=="bar" and r["tabs"]["heat"]=="heatmap" and {k:r["tabs"][k] for k in ("pareto","cover","staff")}=={"pareto":"bar,line","cover":"bar","staff":"bar,bar,bar"}, r
+        assert r["daily"]==[3,660,1,660], r   # 📅 14-12: रोज़ की बिक्री (4 बिल ₹660 आज)
+        assert r["rise"]==[[["a1",10]],1], r   # 🔴 महँगा आया: 3%+ ही, सस्ते गिने
         assert "भीड़" in r["info"] or "बिक्री" in r["info"], r
         assert not [e for e in errs if "404" not in e], errs
         print("✅ चार्ट-घर टेस्ट पास")
