@@ -2,7 +2,7 @@
 """📒 खरीद-रजिस्टर — GitHub ही असली जगह (विक्रम जी, 10-12-2026). पूरा तरीका: docs/खरीद-रजिस्टर-GitHub-प्रॉम्प्ट-10-12.txt
 
   python3 scripts/bahi.py add <बिल.json> [और…]   नया बिल जाँचकर bills/ + fp/ में, फिर सब दोबारा बनाए
-  python3 scripts/bahi.py build                  रजिस्टर (xlsx + csv + हालत.md) + web/data/kharid/bhav.json बनाए
+  python3 scripts/bahi.py build                  रजिस्टर (xlsx + csv + हालत.md) + web/data/kharid/bhav.json + sup.json (सप्लायर, बिना भाव) बनाए
   python3 scripts/bahi.py check                  सिर्फ़ जाँच (कुछ नहीं लिखता; गड़बड़ हो तो exit 1)
 
 बिल.json (data/bills का ही ढाँचा): {"sup":"दुकान (पता, फोन)","no":"बिल नंबर","date":"YYYY-MM-DD","total":कुल,
@@ -185,6 +185,7 @@ def build(quiet=False):
     os.makedirs(os.path.dirname(APPJ), exist_ok=True)
     tot = r2(sum(N(b.get("total")) for _, b in bills))
     json.dump({"_org": org(), "v": 1, "bills": len(bills), "lines": len(L), "items": A}, open(APPJ, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    sup_json(L)
     # ── हालत.md ──
     S = {}
     for _, b in bills:
@@ -208,6 +209,59 @@ def build(quiet=False):
     if not quiet:
         print(f"✅ रजिस्टर बना: {len(bills)} बिल, {len(L)} लाइनें, ₹{tot:,.2f} · ऐप के {len(A)} सामान · जाँच {len(W)}")
     return bills, L, W
+
+
+SUPJ = os.path.join(R, "web", "data", "kharid", "sup.json")
+
+
+def pack_of(l, mult=1.0):
+    """पेटी/डिब्बे में कितने (ऐप की इकाई में): uc हो तो रेट÷uc, नहीं तो pp; fit {id: गुणा} में 1÷गुणा (जैसे 500G = 2 प्रति किलो)"""
+    r, uc, pp = N(l.get("rate")), N(l.get("uc")), N(l.get("pp"))
+    if mult != 1.0:
+        per = 1 / mult if mult > 0 else 0
+        return int(round(per)) if per and abs(per - round(per)) < 0.05 and 2 <= round(per) <= 50 else 0
+    if uc > 0 and r > 0:
+        k = r / uc
+        if abs(k - round(k)) < 0.05 and round(k) > 1:
+            return int(round(k))
+    return int(pp) if pp > 1 and abs(pp - round(pp)) < 0.01 else 0
+
+
+def sup_json(L):
+    """🏭 14-12-2026 (कंपनी-वार माँग, se-dem.js): हर सामान का आख़िरी सप्लायर + पेटी का नाप + आख़िरी मात्रा → web/data/kharid/sup.json.
+    ⛔ इसमें कोई भाव नहीं (साथी के फोन भी पढ़ते हैं)। items = ऐप id (iid/fit), bc = बिल पर बारकोड, nm = बाकी लाइनें नाम से। _org ग़लत = ऐप नहीं मानता."""
+    IT, BC, NM = {}, {}, {}
+    for x in L:  # तारीख़ के क्रम में — आख़िरी वाला जीतता है
+        l = x["l"]
+        nm = re.sub(r"\s+", " ", str(l.get("nm") or l.get("n") or "").upper()).strip()
+        if N(l.get("qty")) <= 0 or SKIP.search(nm) or re.search(r"ROUND|CLAIM|DISCOUNT|छूट", nm, re.I):
+            continue
+        base = {"s": x["shop"], "d": x["d"]}
+        done = False
+        if l.get("iid"):
+            pk = pack_of(l)
+            q = N(l.get("qty")) * (pk if N(l.get("uc")) > 0 and pk else 1)
+            IT[l["iid"]] = {**base, **({"pk": pk} if pk > 1 else {}), "q": r2(q)}
+            done = True
+        if isinstance(l.get("fit"), dict):
+            for k, m in l["fit"].items():
+                if N(m) <= 0:
+                    continue
+                pk = pack_of(l, N(m))
+                IT[k] = {**base, **({"pk": pk} if pk > 1 else {}), "q": r2(N(l.get("qty")) / N(m))}
+                done = True
+        if done:
+            continue
+        pk = pack_of(l)
+        o = {**base, **({"pk": pk} if pk > 1 else {}), "q": r2(N(l.get("qty")))}
+        bc = re.sub(r"\D", "", str(l.get("bc") or ""))
+        if len(bc) >= 6:
+            BC[bc] = o
+        elif nm:
+            NM[nm] = o
+    os.makedirs(os.path.dirname(SUPJ), exist_ok=True)
+    json.dump({"_org": org(), "v": 1, "items": IT, "bc": BC, "nm": NM}, open(SUPJ, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    return IT, BC, NM
 
 
 def xlsx(B, L, H, W):
