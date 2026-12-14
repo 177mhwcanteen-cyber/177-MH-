@@ -38,7 +38,7 @@ jobs:
           python-version: "3.12"
       - name: playwright + हिंदी फ़ॉन्ट (फोन जैसा दिखे)
         run: |
-          pip install -q playwright pillow numpy opencv-python-headless openpyxl==3.1.5
+          pip install -q playwright pillow numpy opencv-python-headless openpyxl==3.1.5 cryptography
           python -m playwright install --with-deps chromium
           sudo apt-get install -y -q fonts-noto-core fonts-noto-color-emoji > /dev/null
       - name: जाँच
@@ -69,6 +69,6 @@ jobs:
           EOF
       - name: नतीजा (सिर्फ़ इस शाखा का — design-jaanch नहीं छूता)
         run: |
-          cat out/summary.txt; echo ---; cat out/tests.txt
+          cat out/summary.txt; echo ---; cat out/tests.txt; for n in $(grep '^FAIL' out/tests.txt | cut -d' ' -f2); do echo "=== $n"; tail -n 60 out/t-$n.log; done
           ! grep -q FAIL out/tests.txt
           ! grep -E "^(layout|a11y|e2e) exit [1-9]" out/summary.txt
