@@ -91,7 +91,9 @@ SDM.lcat=function(it){const s=String((it&&it.name)||"")+" "+String((it&&it.hi)||
 SDM.sj=null;let _sjP=null;SDM.supReset=()=>{SDM.sj=null;_sjP=null};
 SDM.supLoad=function(){if(SDM.sj)return Promise.resolve(SDM.sj);if(_sjP)return _sjP;
   const u=(window.SPK&&SPK.url?SPK.url("data/kharid/sup.json"):"data/kharid/sup.json")+"?h="+Math.floor(Date.now()/36e5);
-  _sjP=fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{const o=((window.SE_CONFIG||{}).org)||"mh177";
+  /* 🔒 14-12: मालिक = ताले वाली बही (SPC.khAll → sup); साथी/न खुले = पुराना खुला sup.json (अब ठूँठ, खाली) */
+  const lk=window.SPC&&SPC.khAll?SPC.khAll().then(J=>J&&J.sup&&J.sup.items?J.sup:null).catch(()=>null):Promise.resolve(null);
+  _sjP=lk.then(J=>J||fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null)).then(j=>{const o=((window.SE_CONFIG||{}).org)||"mh177";
     SDM.sj=j&&j._org===o&&j.items?j:{items:{},bc:{},nm:{}};return SDM.sj}).catch(()=>{_sjP=null;return {items:{},bc:{},nm:{}}});return _sjP};
 let SUPD={M:{},lead0:2,lead:{},ts:0};
 const sref=()=>DB()?DB().doc("days/_mang/meta/sup"):null;

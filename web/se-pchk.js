@@ -208,9 +208,20 @@ SPC.preview=function(it,mrp,sale,cost){mrp=n(mrp);sale=n(sale);cost=own()?n(cost
   return P.join(" · ")};
 /* 📒 10-12-2026: GitHub खरीद-रजिस्टर (scripts/bahi.py → data/kharid/bhav.json) — हर जुड़े सामान का आख़िरी खरीद भाव; सिर्फ़ मालिक को */
 SPC.kh=null;SPC._khP=null;
+/* 🔒 14-12-2026 (विक्रम जी): बही निजी हिसाब-रिपो में — ऐप-रिपो में सिर्फ़ data/kharid/kh.vbe.json (मालिक की चाबी का ताला, scripts/kharid_lock.py)।
+   SPC.khAll() = {bhav,sup} सिर्फ़ मालिक के फ़ोन पर (SBK.openChunk); साथी को कुछ नहीं। पुराना खुला bhav.json/sup.json अब ठूँठ (locked) — हो तो पीछे का रास्ता। */
+const kURL=f=>(window.SPK&&SPK.url?SPK.url("data/kharid/"+f):"data/kharid/"+f)+"?h="+Math.floor(Date.now()/36e5);
+const kOrg=()=>((window.SE_CONFIG||{}).org)||"mh177";
+SPC.khErr="";SPC._kaP=null;
+SPC.khAll=function(){if(!own())return Promise.resolve(null);if(SPC._kaP)return SPC._kaP;
+  SPC._kaP=fetch(kURL("kh.vbe.json"),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(async j=>{
+    if(!j||j.t!=="vbe-kh"||j.org!==kOrg()||!window.SBK||!SBK.openChunk)return null;
+    try{const J=await SBK.openChunk(j);SPC.khErr="";return J&&typeof J==="object"?J:null}catch(e){SPC.khErr=String((e&&e.message)||e);return null}})
+    .catch(()=>{SPC._kaP=null;return null});return SPC._kaP};
+SPC.khPlain=f=>fetch(kURL(f),{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
 SPC.khLoad=function(){if(SPC.kh)return Promise.resolve(SPC.kh);if(SPC._khP)return SPC._khP;
-  const u=(window.SPK&&SPK.url?SPK.url("data/kharid/bhav.json"):"data/kharid/bhav.json")+"?h="+Math.floor(Date.now()/36e5);
-  SPC._khP=fetch(u,{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{const o=((window.SE_CONFIG||{}).org)||"mh177";SPC.kh=j&&j._org===o&&j.items?j:{items:{}};return SPC.kh}).catch(()=>{SPC._khP=null;return {items:{}}});return SPC._khP};
+  SPC._khP=SPC.khAll().then(J=>J&&J.bhav&&J.bhav._org===kOrg()&&J.bhav.items?J.bhav:SPC.khPlain("bhav.json"))
+    .then(j=>{SPC.kh=j&&j._org===kOrg()&&j.items?j:{items:{}};return SPC.kh}).catch(()=>{SPC._khP=null;return {items:{}}});return SPC._khP};
 SPC.khOf=it=>it&&SPC.kh&&SPC.kh.items?SPC.kh.items[it.id]||null:null;
 SPC.khHTML=function(it){const k=SPC.khOf(it);if(!k)return `<span class="spc-khn">📒 खरीद-रजिस्टर में इसका बिल नहीं जुड़ा</span>`;
   const dd=String(k.d||"").split("-").reverse().join("-");

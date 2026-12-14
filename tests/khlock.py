@@ -1,0 +1,106 @@
+"""🔒 ख़रीद-बही निजी रिपो में + ऐप तक ताले में (14-12-2026, विक्रम जी: "हाँ, ले जाओ"):
+scripts/kharid_lock.py → web/data/kharid/kh.vbe.json (मालिक की चाबी) + खाली ठूँठ bhav/sup.json; फ़ोन पर सिर्फ़ मालिक खोले (SPC.khAll),
+साथी को कोई भाव/सप्लायर नहीं; दूसरी संस्था का ताला नहीं खुलता; org-guard ठूँठ में खुला भाव पकड़े।
+उपयोग: python3 tests/khlock.py <www फ़ोल्डर> <स्क्रीनशॉट फ़ोल्डर>"""
+import asyncio, base64, json, os, shutil, subprocess, sys, tempfile, threading, http.server, functools
+from playwright.async_api import async_playwright
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+
+WWW, SHOTS = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
+os.makedirs(SHOTS, exist_ok=True)
+H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(H, ".."))
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8799), functools.partial(http.server.SimpleHTTPRequestHandler, directory=WWW))
+srv.RequestHandlerClass.log_message = lambda *a: None
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+MOCK = open(os.path.join(H, "mock-firebase.js"), encoding="utf8").read() + "\n" + open(os.path.join(R, "node_modules/jsbarcode/dist/JsBarcode.all.min.js"), encoding="utf8").read()
+errs = []
+b64 = lambda x: base64.b64encode(x).decode()
+KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+PUB = b64(KEY.public_key().public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo))
+PRIV = b64(KEY.private_bytes(serialization.Encoding.DER, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+KID = "otest1"
+
+
+def cli():
+    """बही (निजी रिपो की नकल) → ताला; ऐप की नकल में खुला कुछ नहीं"""
+    T = tempfile.mkdtemp(); APP = os.path.join(T, "app"); HS = os.path.join(T, "mh177-hisab"); B = os.path.join(HS, "kharid-bahi", "data")
+    for d in ("bills", "fp"): os.makedirs(os.path.join(B, d))
+    os.makedirs(os.path.join(APP, "web", "data", "kharid"))
+    open(os.path.join(APP, "web", "config.js"), "w").write('window.SE_CONFIG={org:"mh177",firebase:{projectId:"mh177-canteen",apiKey:"x"}}')
+    json.dump({"_org": "mh177", "v": 1, "items": {"old": {"c": 9}}}, open(os.path.join(APP, "web/data/kharid/bhav.json"), "w"))
+    bill = {"sup": "RAMESH SALES", "no": "A1", "date": "2026-12-10", "total": 480, "pay": "नकद",
+            "lines": [{"nm": "CADBURY 10", "qty": 2, "u": "box", "rate": 240, "pp": 24, "iid": "g-cad", "bc": "8901233000000"}]}
+    json.dump(bill, open(os.path.join(B, "bills", "a1.json"), "w"), ensure_ascii=False)
+    env = {**os.environ, "KH_APP": APP, "KH_PUB": KID + ":" + PUB}
+    r = subprocess.run(["python3", os.path.join(R, "scripts/kharid_lock.py"), HS], env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    kd = os.path.join(APP, "web", "data", "kharid")
+    lk = json.load(open(os.path.join(kd, "kh.vbe.json")))
+    raw = json.dumps(lk) + open(os.path.join(kd, "bhav.json")).read() + open(os.path.join(kd, "sup.json")).read()
+    assert lk["t"] == "vbe-kh" and lk["org"] == "mh177" and lk["k"][0]["kid"] == KID, lk
+    assert "RAMESH" not in raw and "240" not in raw.replace(lk["ct"], "") and "g-cad" not in raw, "खुले में भाव/सप्लायर"
+    st = json.load(open(os.path.join(kd, "bhav.json")))
+    assert st.get("locked") == 1 and not st["items"], st
+    assert os.path.exists(os.path.join(HS, "kharid-bahi", "रजिस्टर", "खरीद-रजिस्टर.xlsx")), "रजिस्टर निजी रिपो में नहीं बना"
+    assert json.load(open(os.path.join(HS, "kharid-bahi", "app", "bhav.json")))["items"]["g-cad"]["c"] == 240, "निजी भाव"
+    # संस्था-पहरा: भैरव का हिसाब-रिपो 177 ऐप में नहीं
+    r2 = subprocess.run(["python3", os.path.join(R, "scripts/kharid_lock.py"), os.path.join(T, "bhairav-hisab")], env=env, capture_output=True, text=True)
+    assert r2.returncode != 0 and "संस्था" in (r2.stdout + r2.stderr), r2.stdout + r2.stderr
+    # बही ऐप-रिपो में न हो तो bahi.py साफ़ बताए
+    r3 = subprocess.run(["python3", os.path.join(R, "scripts/bahi.py"), "build"], env={**os.environ, "BAHI_ROOT": APP}, capture_output=True, text=True)
+    assert r3.returncode == 2 and "निजी" in r3.stdout, r3.stdout
+    # org-guard: ताला हो और ठूँठ में खुला भाव → रुके
+    W = os.path.join(T, "w"); shutil.copytree(os.path.join(APP, "web"), os.path.join(W, "web"))
+    og = ["node", "--input-type=module", "-e", f"import {{orgGuard}} from 'file://{R}/scripts/org-guard.mjs';orgGuard(process.argv[1])", W]
+    genv = {**os.environ, "GITHUB_REPOSITORY": ""}
+    ok = subprocess.run(og, capture_output=True, text=True, env=genv)
+    json.dump({"_org": "mh177", "items": {"x": {"c": 1}}}, open(os.path.join(W, "web/data/kharid/sup.json"), "w"))
+    bad = subprocess.run(og, capture_output=True, text=True, env=genv)
+    print("org-guard:", ok.returncode, bad.returncode, (bad.stdout + bad.stderr).strip()[-120:])
+    shutil.rmtree(T)
+    print("✓ kharid_lock.py: ताला, ठूँठ, निजी रजिस्टर, संस्था-पहरा")
+    return lk, ok.returncode, bad.returncode
+
+
+async def main():
+    lk, gok, gbad = cli()
+    async with async_playwright() as p:
+        br = await p.chromium.launch()
+        cx = await br.new_context(viewport={"width": 400, "height": 860}, service_workers="block")
+        pg = await cx.new_page()
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        M = {"ownerCfg": {"obk": {"kid": KID, "pub": PUB, "priv": PRIV, "ts": 1}}}
+        await pg.add_init_script(f"window.__MOCK__={json.dumps(M)};window.__USERS__={{}};if(window===window.top)localStorage.clear();")
+        await pg.route("**/lib/vendor.js", lambda r: r.fulfill(body=MOCK, content_type="application/javascript"))
+        await pg.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={};", content_type="application/javascript"))
+        LK = {"v": json.dumps(lk)}
+        await pg.route("**/data/kharid/kh.vbe.json*", lambda r: r.fulfill(body=LK["v"], content_type="application/json"))
+        stub = json.dumps({"_org": "mh177", "v": 2, "locked": 1, "items": {}})
+        await pg.route("**/data/kharid/bhav.json*", lambda r: r.fulfill(body=stub, content_type="application/json"))
+        await pg.route("**/data/kharid/sup.json*", lambda r: r.fulfill(body=stub, content_type="application/json"))
+        await pg.goto("http://127.0.0.1:8799/index.html"); await pg.wait_for_timeout(1500)
+        await pg.evaluate("S.isOwner=true;S.demo=false;S.db=firebase.firestore();S.uid='own';S.staff='विक्रम जी'")
+        R1 = """async()=>{SPC.kh=null;SPC._khP=null;SPC._kaP=null;SDM.supReset();SBK._pk=null;const k=await SPC.khLoad();const s=await SDM.supLoad();
+          return {k:(k.items['g-cad']||{}).c||0,s:(s.items['g-cad']||{}).s||'',err:SPC.khErr}}"""
+        o = await pg.evaluate(R1)
+        print("मालिक:", o)
+        assert o["k"] == 240 and o["s"] == "RAMESH SALES", ("मालिक को ताले वाली बही नहीं खुली", o)
+        await pg.evaluate("S.isOwner=false;S.uid='u2'")
+        s = await pg.evaluate(R1)
+        print("साथी:", s)
+        assert s["k"] == 0 and s["s"] == "", ("साथी को भाव/सप्लायर मिला", s)
+        # दूसरी संस्था का ताला / पुरानी चाबी: कुछ नहीं, बिना गलती
+        await pg.evaluate("S.isOwner=true;S.uid='own'")
+        LK["v"] = json.dumps({**lk, "org": "bhairav"})
+        x = await pg.evaluate(R1)
+        LK["v"] = json.dumps({**lk, "k": [{**lk["k"][0], "kid": "oold"}]})
+        y = await pg.evaluate(R1)
+        print("दूसरी संस्था:", x, "पुरानी चाबी:", y)
+        assert x["k"] == 0 and x["s"] == "" and y["k"] == 0 and "पहले" in y["err"], (x, y)
+    srv.shutdown()
+    assert gok == 0 and gbad != 0, ("org-guard", gok, gbad)
+    assert not errs, errs
+    print("✅ ख़रीद-बही ताला टेस्ट पास")
+
+asyncio.run(main())

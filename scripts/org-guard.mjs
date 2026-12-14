@@ -30,6 +30,9 @@ export function orgGuard(R) {
   // 📒 10-12-2026: खरीद-रजिस्टर का ऐप-हिस्सा (scripts/bahi.py) — दूसरी संस्था का हो तो build रुके
   const KJ = path.join(W, "data", "kharid", "bhav.json");
   if (fs.existsSync(KJ)) { const j = JSON.parse(fs.readFileSync(KJ, "utf8")); if (j._org !== org) bad.push(`data/kharid/bhav.json का _org ${j._org || "(नहीं)"} ≠ ${org}`); }
+  // 🔒 14-12-2026: ताले वाली बही (scripts/kharid_lock.py) — संस्था वही, और खुले bhav/sup.json में भाव/सप्लायर नहीं (ठूँठ या पुराना)
+  for (const f of ["kh.vbe.json", "sup.json"]) { const P = path.join(W, "data", "kharid", f); if (fs.existsSync(P)) { const j = JSON.parse(fs.readFileSync(P, "utf8")); const o = f === "kh.vbe.json" ? j.org : j._org; if (o !== org) bad.push(`data/kharid/${f} की संस्था ${o || "(नहीं)"} ≠ ${org}`); } }
+  if (fs.existsSync(path.join(W, "data", "kharid", "kh.vbe.json"))) for (const f of ["bhav.json", "sup.json"]) { const P = path.join(W, "data", "kharid", f); if (fs.existsSync(P)) { const j = JSON.parse(fs.readFileSync(P, "utf8")); if (Object.keys(j.items || {}).length || Object.keys(j.bc || {}).length || Object.keys(j.nm || {}).length) bad.push(`ताला लगा है, फिर भी data/kharid/${f} में खुला भाव/सप्लायर`); } }
   // 🗂️ 07-12-2026 (विक्रम जी की पक्की मंज़ूरी): 177 की "पहचान-सूची" सिर्फ़ भैरव में, सिर्फ़ इन खेतों के साथ —
   // स्टॉक/सप्लायर/रैक/उधार/बिल/तम्बाकू-कोड (secret, rack, qty…) आया तो build रुकेगा · खरीद भाव pc ठीक (09-12-2026, विक्रम जी: एक संस्था, एक भाव)
   const PD = path.join(W, "data", "pehchan");

@@ -13,9 +13,12 @@
 import csv, datetime, glob, json, os, re, sys
 
 R = os.environ.get("BAHI_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))  # जाँच के लिए अलग फ़ोल्डर
-BH = os.path.join(R, "docs", "खरीद-बही")
+# 🔒 14-12-2026 (विक्रम जी: "हाँ, ले जाओ"): बही अब निजी हिसाब-रिपो (mh177-hisab / bhairav-hisab) की kharid-bahi/ में।
+#   BAHI_DIR = बही का फ़ोल्डर (निजी रिपो में), BAHI_OUT = bhav.json/sup.json कहाँ लिखें (निजी; ऐप तक ताले में — scripts/kharid_lock.py)
+BH = os.environ.get("BAHI_DIR") or os.path.join(R, "docs", "खरीद-बही")
 BILLS, FP, OUT = os.path.join(BH, "data", "bills"), os.path.join(BH, "data", "fp"), os.path.join(BH, "रजिस्टर")
-APPJ = os.path.join(R, "web", "data", "kharid", "bhav.json")
+KOUT = os.environ.get("BAHI_OUT") or os.path.join(R, "web", "data", "kharid")
+APPJ = os.path.join(KOUT, "bhav.json")
 
 
 def org():
@@ -211,7 +214,7 @@ def build(quiet=False):
     return bills, L, W
 
 
-SUPJ = os.path.join(R, "web", "data", "kharid", "sup.json")
+SUPJ = os.path.join(KOUT, "sup.json")
 
 
 def pack_of(l, mult=1.0):
@@ -387,6 +390,8 @@ def add(paths):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] in ("add", "build") and not os.path.isdir(os.path.join(BH, "data")):
+        print("🔒 खरीद-बही अब निजी हिसाब-रिपो में है — चलाओ: python3 scripts/kharid_lock.py <हिसाब-रिपो> [add <बिल.json>…]"); sys.exit(2)
     if not a or a[0] not in ("add", "build", "check"):
         print(__doc__); sys.exit(1)
     if a[0] == "build":
