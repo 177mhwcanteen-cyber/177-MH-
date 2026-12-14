@@ -16,7 +16,13 @@ window.SNT=(function(){
   /* आज का stockLog (सिर्फ़ मालिक — साथी के लिए नियम नहीं, ज़रूरत भी नहीं) */
   SNT.load=async function(force){const d=T();if(!own()||S.demo||!S.db)return SNT.log;
     if(!force&&SNT.logD===d&&Date.now()-SNT.logTs<60000)return SNT.log;
-    try{const q=await S.db.collection("stockLog").where("date","==",d).get();SNT.log=q.docs.map(x=>x.data());SNT.logD=d;SNT.logTs=Date.now()}catch(e){SNT._failTs=Date.now()}
+    /* 🔥 14-12: पहले हर मिनट आज का पूरा stockLog दोबारा (13-12: 3,252 पढ़ाई) — अब पूरा 3 घंटे में एक बार, बीच में सिर्फ़ नया (ts > आख़िरी − 30 मिनट) */
+    const full=force||SNT.logD!==d||!SNT._ids||Date.now()-(SNT._fullTs||0)>3*36e5;
+    try{if(full){const q=await S.db.collection("stockLog").where("date","==",d).get();SNT._ids={};SNT.log=[];
+        q.docs.forEach(x=>{SNT._ids[x.id]=1;SNT.log.push(x.data())});SNT._fullTs=Date.now()}
+      else{const mx=SNT.log.reduce((m,r)=>Math.max(m,+r.ts||0),0);const q=await S.db.collection("stockLog").where("ts",">",Math.max(0,mx-30*60e3)).get();
+        q.docs.forEach(x=>{if(SNT._ids[x.id])return;const v=x.data();if(v.date!==d)return;SNT._ids[x.id]=1;SNT.log.push(v)})}
+      SNT.logD=d;SNT.logTs=Date.now()}catch(e){SNT._failTs=Date.now()}
     return SNT.log};
   const pid=(id,q)=>typeof packMap==="function"?packMap(id,q):[id,q];
   const tracked=id=>{const it=typeof item==="function"?item(id):null;return !!(it&&(it.track||(it.packOf&&typeof item==="function"&&(item(it.packOf)||{}).track)))};

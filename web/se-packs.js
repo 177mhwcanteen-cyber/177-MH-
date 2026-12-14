@@ -83,7 +83,7 @@ async function one(x,pk,R){
   if(ex&&x.upd&&typeof x.upd==="object"&&typeof applyUpd==="function"){try{const n=await applyUpd({_upd:{items:{[ex.id]:x.upd}}});if(n)R.upd=(R.upd||0)+n}catch(e){}}
   /* गिनती → सिर्फ़ ओपनिंग गिनती (स्टॉक नहीं) */
   const o=x.open;if(o&&o.qty!=null&&o.qty!==""){
-    await S.db.collection("openings").doc("cnt_"+x._id).set({kind:"count",itemId:x._id,qty:+o.qty||0,exp:o.exp||"",batchNo:o.batchNo||"",rack:x.rack||"",pack:pk,ts,by:S.uid||"",done:false},{merge:true});R.cnt++}}
+    await S.db.collection("openings").doc("cnt_"+x._id).set({kind:"count",itemId:x._id,qty:+o.qty||0,exp:o.exp||"",batchNo:o.batchNo||"",rack:x.rack||"",pack:pk,ts,by:S.uid||"",done:false},{merge:true});R.cnt++;SPK._cnt=null}}
 /* 🏭 कंपनी (निर्माता/वितरक) — सीधा कंपनी से मंगाने के लिए। suppliers/<id> kind:"company"; पहले से हो तो सिर्फ़ खाली खाने भरो */
 const CF=["name","phone","care","email","web","addr","city","fssai","gst","brands","dist","note"];
 async function company(c,pk,R){
@@ -168,7 +168,7 @@ SPK.autoStock=async function(){if(!own())return 0;let L=[];try{L=await SPK.count
   for(const c of L){if((S.pstock||{})[c.itemId])continue;const q=+c.qty||0;
     try{await S.db.collection("pstock").doc(c.itemId).set({qty:q,ts,by:S.uid||"",byName:nm,last:"📦 खेप की गिनती"},{merge:true});
       S.db.collection("stockLog").doc("a"+ts.toString(36)+n).set({itemId:c.itemId,d:q,why:"📦 खेप की गिनती ("+(c.pack||"")+")"+(c.rack?" · 📍 "+c.rack:""),ts,date:today(),by:S.uid||"",byName:nm}).catch(()=>{});
-      await S.db.collection("openings").doc(c.id).update({done:true,doneTs:ts,auto:true});
+      await S.db.collection("openings").doc(c.id).update({done:true,doneTs:ts,auto:true});c.done=true;
       S.pstock=S.pstock||{};S.pstock[c.itemId]={qty:q,ts};n++}catch(e){}}
   if(n)say("📦 "+n+" सामान की गिनती स्टॉक में जुड़ गई — 🔢 स्टॉक → गिनती (रैक चुनकर) से कभी भी मिलाएँ");
   return n};
@@ -182,10 +182,14 @@ SPK.fillExp=async function(){if(!own()||!(S.items||[]).length)return 0;/* सा
       if(Object.keys(p).length){try{await S.db.collection("items").doc(it.id).set(p,{merge:true});Object.assign(it,p);n++}catch(e){}}}
     try{localStorage.setItem("spk_exp2","1")}catch(e){}if(u)say("✅ "+u+" सामान फिर से बिल में जुड़ेंगे — खेप की तारीख अब सिर्फ़ चेतावनी है, बिल नहीं रोकती")}catch(e){}return n};
 /* ▶ बिलिंग चालू / गिनती को स्टॉक बनाओ */
-SPK.counts=async function(){if(!own())return [];const s=await S.db.collection("openings").where("kind","==","count").get();return s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>!x.done&&item(x.itemId))};
+/* 🔥 14-12 (Firebase पढ़ाई): पहले हर ऐप-खुलने पर सारी गिनतियाँ (पूरी हुई भी) पढ़ी जाती थीं (13-12: 7,142 पढ़ाई) — अब सिर्फ़ बाकी (done==false), 5 मिनट याद */
+SPK._cnt=null;
+SPK.counts=async function(force){if(!own())return [];const c=SPK._cnt;if(!force&&c&&Date.now()-c.ts<5*60e3)return c.L.filter(x=>!x.done&&item(x.itemId));
+  const s=await S.db.collection("openings").where("kind","==","count").where("done","==",false).get();
+  const L=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.kind==="count"&&!x.done);SPK._cnt={ts:Date.now(),L};return L.filter(x=>item(x.itemId))};
 SPK.goLive=async function(){
-  if(!own())return 0;const L=await SPK.counts();const ts=Date.now(),nm=typeof biller==="function"?biller():"";let n=0;
-  let stale=0;
+  if(!own())return 0;const L=await SPK.counts(true);const ts=Date.now(),nm=typeof biller==="function"?biller():"";let n=0;
+  let stale=0;SPK._cnt=null;
   for(const c of L){const ps=(S.pstock||{})[c.itemId],old=+(ps||{}).qty||0,q=+c.qty||0;
     /* 22-11: स्टॉक गिनती के बाद बदल चुका (बिक्री/खरीद हुई) तो पुरानी गिनती से स्टॉक मत बदलो — वह बिक्री मिट जाती */
     if(ps&&+ps.ts>+(c.ts||0)){stale++;try{await S.db.collection("openings").doc(c.id).update({done:true,doneTs:Date.now(),stale:true})}catch(e){}continue}

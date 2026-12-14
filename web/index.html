@@ -18,6 +18,7 @@
 <script src="se-platform.js"></script>
 <script src="se-delta.js"></script>
 <script src="se-reads.js"></script>
+<script src="se-dbc.js"></script>
 <script src="se-scx.js"></script>
 <script src="se-nutri.js"></script>
 <style>
@@ -2370,7 +2371,7 @@ async function flushOutbox(){
      3 बार अटका बिल मालिक के फोन से चढ़ता है (OBR)। सिर्फ़ नेट/कोटा वाली गलती पर रुको। ब्योरा docs/बिल-कतार-अटकी-प्रॉम्प्ट-10-12.txt */
   for(const item of [...o]){if(S._inflight&&S._inflight[item.bill.no]&&Date.now()-S._inflight[item.bill.no]<60000)continue;/* ⚡ पीछे पहले से भेजा जा रहा — दोबारा नहीं (स्टॉक दोहरा न कटे) */
     try{await commitBill(item);o=outbox().filter(x=>x.bill.no!==item.bill.no);saveOutbox(o);sent++;S.obErr="";try{window.SBK&&SBK.ok(item.bill.no)}catch(x){}}
-    catch(e){const code=String(e&&(e.code||e.name)||"unknown"),msg=String(e&&(e.message||e.msg)||e||"").slice(0,140),hard=OBR.hard(code);S.obErr=code;
+    catch(e){const code=String(e&&(e.code||e.name)||"unknown"),msg=String(e&&(e.message||e.msg)||(code==="timeout"?"नेट धीमा — समय पर जवाब नहीं":"")||(typeof e==="object"?JSON.stringify(e):e)||"").slice(0,140),hard=OBR.hard(code);S.obErr=code;
       const cur=outbox();const i=cur.findIndex(x=>x.bill.no===item.bill.no);
       if(i>-1){const pe=cur[i].err||{};cur[i].done=item.done;cur[i].err={c:code,m:msg,ts:Date.now(),n:(pe.c===code?(+pe.n||0):0)+1};saveOutbox(cur);
         if(!pe.rep||pe.c!==code){cur[i].err.rep=1;saveOutbox(cur);try{window.SEW&&SEW.report("बिल कतार में अटका: "+code+" — "+msg,{bill:item.bill.no,n:cur.length,hard})}catch(x){}}}

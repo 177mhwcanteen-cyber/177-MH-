@@ -79,8 +79,13 @@ SRD.phones=function(){const d=SRD.qday(),out=[],mine=cur(),nm=me();out.push({nam
   try{(typeof S!=="undefined"&&S.presence||[]).forEach(p=>{const x=p&&p.rd;if(!x||x.d!==d||p.name===nm)return;out.push({name:p.name||"?",r:+x.r||0,w:+x.w||0,top:x.top||[],tw:x.tw||[],ts:+x.ts||+p.ts||0})})}catch(e){}
   return out.sort((a,b)=>b.r-a.r)};
 /* 🔔 घंटी-सेवा (APK) की पूछताछ — JS में नहीं गिनती; अंदाज़ा: खुले समय में हर `every` से. 1 + गल्ला हर 3 मिनट 1, बंद समय हर 2 मिनट 1 */
+/* 14-12: जिन फ़ोन ने आज ऐप चलाया पर गिनती नहीं भेजी (पुराना ऐप) — उनकी पढ़ाई ऊपर के जोड़ में नहीं, Firebase कंसोल में ज़्यादा दिखेगी */
+SRD.silent=function(){const d=SRD.qday(),nm=me(),t0=new Date(d+"T00:00:00-08:00").getTime()-36e5,out=[];
+  try{(typeof S!=="undefined"&&S.presence||[]).forEach(p=>{if(!p||p.name===nm||+p.ts<t0)return;const x=p.rd;if(x&&x.d===d)return;out.push({name:p.name||"?",ts:+p.ts||0,v:p.app||p.ver||p.v||""})})}catch(e){}
+  return out};
 SRD.ringEst=function(n){try{if(!window.SRG||!SRG.native||!SRG.native())return 0;const ev=SRG.every?SRG.every():20;return Math.round((15*3600/ev+15*20+9*30)*(n||1))}catch(e){return 0}};
-SRD.total=function(){const P=SRD.phones();return {r:P.reduce((s,p)=>s+p.r,0),w:P.reduce((s,p)=>s+p.w,0),n:P.length,P}};
+SRD.total=function(){const P=SRD.phones();let se=0;try{const L=SRD.silent();if(L.length){const o=P.filter(p=>!p.me);const av=o.length?o.reduce((a,p)=>a+p.r,0)/o.length:0;se=Math.round(L.length*Math.max(3000,av))}}catch(e){}
+  return {r:P.reduce((s,p)=>s+p.r,0),w:P.reduce((s,p)=>s+p.w,0),n:P.length,P,se}};
 SRD.parts=function(P,key){const m={};(P||SRD.phones()).forEach(p=>(p[key||"top"]||[]).forEach(([l,v])=>{const k=SRD.name(l);m[k]=(m[k]||0)+(+v||0)}));return Object.entries(m).sort((a,b)=>b[1]-a[1])};
 const bar=(v,lim)=>{const f=Math.min(1,v/lim),c=f>=.8?"var(--chili)":f>=.5?"var(--haldi)":"var(--leaf)";return `<div style="height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 8px"><div style="height:100%;width:${Math.round(f*100)}%;background:${c}"></div></div>`};
 const ago=ts=>{const m=Math.round((Date.now()-ts)/60000);return m<1?"अभी":m<60?m+" मिनट पहले":Math.round(m/60)+" घंटे पहले"};
@@ -94,10 +99,10 @@ SRD.html=function(){try{const T=SRD.total(),re=SRD.ringEst(Math.max(1,T.n));cons
     <div>✍️ लिखाई <b>${fmt(T.w)}</b> / 20,000</div>${bar(T.w,SRD.LIM.w)}
     <table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left">किस हिस्से ने पढ़ा</th><th style="text-align:right">पढ़ाई</th></tr>${pr||`<tr><td colspan="2" class="note">अभी कुछ नहीं</td></tr>`}</table>
     ${pw?`<table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:8px"><tr><th style="text-align:left">किसने लिखा</th><th style="text-align:right">लिखाई</th></tr>${pw}</table>`:""}
-    <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:8px"><tr><th style="text-align:left">फ़ोन</th><th style="text-align:right">पढ़ाई</th><th style="text-align:right">लिखाई</th></tr>${ph}</table>
+    <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:8px"><tr><th style="text-align:left">फ़ोन</th><th style="text-align:right">पढ़ाई</th><th style="text-align:right">लिखाई</th></tr>${ph}</table>${(()=>{const L=SRD.silent();return L.length?`<div class="note" style="margin-top:6px;color:var(--chili)">⚠ इन फ़ोन में पुराना ऐप — इनकी पढ़ाई ऊपर नहीं गिनी, Firebase कंसोल में ज़्यादा दिखेगी: <b>${L.map(p=>esc(p.name)+" ("+ago(p.ts)+")").join(", ")}</b>। इन पर "ऐप अपडेट करें" दबवाएँ।</div>`:""})()}${window.SBD&&SBD.html?SBD.html():""}
     <div class="note" style="margin-top:6px">आधी सीमा (25,000 पढ़ाई या 10,000 लिखाई) पर ऊपर पीली पट्टी आएगी। बिलिंग कभी नहीं रुकती — सीमा भरे तो बिल फ़ोन में रुककर दोपहर 1:30 के बाद अपने-आप चढ़ते हैं।</div></div>`}catch(e){return ""}};
 /* ⚠ चेतावनी — सिर्फ़ मालिक, हर स्तर दिन में एक बार, कभी रोक नहीं */
-SRD.level=function(t){const fr=Math.max((t.r+SRD.ringEst(Math.max(1,t.n)))/SRD.LIM.r,t.w/SRD.LIM.w);return fr>=.8?80:fr>=.7?70:fr>=.5?50:0}; /* 13-12 (विक्रम जी): 70% पर पहले से पीली चेतावनी — भरने से पहले पता चले */
+SRD.level=function(t){const fr=Math.max((t.r+(+t.se||0)+SRD.ringEst(Math.max(1,t.n)))/SRD.LIM.r,t.w/SRD.LIM.w);return fr>=.8?80:fr>=.7?70:fr>=.5?50:0}; /* 13-12 (विक्रम जी): 70% पर पहले से पीली चेतावनी — भरने से पहले पता चले */
 SRD.check=function(){if(!own())return 0;const t=SRD.total(),lv=SRD.level(t);if(!lv)return 0;const k="srd_warn_"+SRD.qday();let done=0;try{done=+localStorage.getItem(k)||0}catch(e){}
   if(done>=lv||document.getElementById("srdNag"))return lv;try{localStorage.setItem(k,String(lv))}catch(e){}
   const el=document.createElement("div");el.id="srdNag";el.className="sgnag";el.setAttribute("role","status");
