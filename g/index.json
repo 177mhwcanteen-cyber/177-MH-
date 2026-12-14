@@ -14576,5 +14576,1810 @@
   },
   "rej": {},
   "why": ""
+ },
+ "g-gud-500-g": {
+  "name": "GUD JAGGERY 500 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/10000488/bb-royal-jaggery-round-500-g/": "HTTP 403",
+   "https://www.indiamart.com/proddetail/500gm-gud-jaggery-2850010139412.html": "HTTP 429"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/10000488_1-bb-royal-jaggery-round-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/10000488_2-bb-royal-jaggery-round-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/10000488_3-bb-royal-jaggery-round-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/10000488_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/10000488_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-hing-jeera-chana-500-g-shraddha": {
+  "name": "HING JEERA CHANA 500 G (SHRADDHA BITES)",
+  "files": [
+   {
+    "f": "g-hing-jeera-chana-500-g-shraddha_1.jpg",
+    "url": "https://shraddhabites.com/wp-content/uploads/2023/10/hing_jeera-removebg-preview.png",
+    "page": "https://shraddhabites.com/product/hing-jeera-chana/",
+    "host": "shraddhabites.com",
+    "w": 450,
+    "h": 555,
+    "kb": 40.0,
+    "dh": "33372f2f07273737",
+    "sha": "1324f5dc",
+    "ts": 1797289869
+   }
+  ],
+  "pages": {
+   "https://shraddhabites.com/product/hing-jeera-chana/": "2 फोटो-लिंक"
+  },
+  "rej": {
+   "https://shraddhabites.com/wp-content/uploads/2023/10/hing_jeera-removebg-preview-100x100.png": "300px से छोटी (100×100)"
+  },
+  "why": ""
+ },
+ "g-jrex-super-padlock-no-1": {
+  "name": "J.REX SUPER PADLOCK NO. 1",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/square-stainless-steel-padlock-20569699355.html": "HTTP 429",
+   "https://www.indiamart.com/proddetail/crab-hi-tech-jointless-square-60mm-padlock-2853680051773.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-jay-mahakali-cotton-wicks-gol-batti": {
+  "name": "JAY MAHAKALI COTTON WICKS (GOL BATTI)",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/fulvat-jay-mahakali-rui-batti-hand-made-23858785097.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-jeera-100g": {
+  "name": "JEERA 100G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40067272/bb-popular-cuminjeera-whole-100-g/": "HTTP 403",
+   "https://www.bigbasket.com/pd/279864/24-mantra-organic-cumin-seed-whole-100-g-pouch/": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40067272_1-bb-popular-cuminjeera-whole-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40067272_2-bb-popular-cuminjeera-whole-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40067272_3-bb-popular-cuminjeera-whole-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40067272_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40067272_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/279864_1-24-mantra-organic-cumin-seed-whole-100-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/279864_2-24-mantra-organic-cumin-seed-whole-100-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/279864_3-24-mantra-organic-cumin-seed-whole-100-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/279864_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/279864_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-jeera-250g": {
+  "name": "JEERA 250G",
+  "files": [
+   {
+    "f": "g-jeera-250g_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40223190_1-jk-masale-jeera-whole-250-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40223190/jk-masale-jeera-whole-250-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.9,
+    "dh": "2b0b23232b332b0b",
+    "sha": "e710daa2",
+    "ts": 1797290106
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40223190/jk-masale-jeera-whole-250-g/": "HTTP 403",
+   "https://www.bigbasket.com/pd/10000486/bb-royal-cuminjeera-whole-200-g-pouch/": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40223190_2-jk-masale-jeera-whole-250-g.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40223190_3-jk-masale-jeera-whole-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40223190_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40223190_2.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/10000486_1-bb-royal-cuminjeera-whole-200-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/10000486_2-bb-royal-cuminjeera-whole-200-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/10000486_3-bb-royal-cuminjeera-whole-200-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/10000486_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/10000486_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "g-kali-mirch-black-pepper-100-g-pack": {
+  "name": "KALI MIRCH (BLACK PEPPER) 100 G PACK",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40000206/bb-royal-black-pepperkali-mirch-100-g/": "HTTP 403",
+   "https://www.bigbasket.com/pd/40100967/bb-royal-organic-black-pepper-powder-100-g/": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40000206_1-bb-royal-black-pepperkali-mirch-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40000206_2-bb-royal-black-pepperkali-mirch-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40000206_3-bb-royal-black-pepperkali-mirch-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40000206_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40000206_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40100967_1-bb-royal-organic-black-pepper-powder-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40100967_2-bb-royal-organic-black-pepper-powder-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40100967_3-bb-royal-organic-black-pepper-powder-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40100967_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40100967_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-kansuee-double-sided-foam-tape-pc": {
+  "name": "KANSUEE DOUBLE SIDED FOAM TAPE",
+  "files": [
+   {
+    "f": "g-kansuee-double-sided-foam-tape-pc_1.jpg",
+    "url": "https://img.4imz.com/media/ULUCC2R1/product/double-sided-foam-tape-1723814673.jpg",
+    "page": "https://www.kansuee.co.in/products/double-sided-foam-tape.html",
+    "host": "www.kansuee.co.in",
+    "w": 800,
+    "h": 800,
+    "kb": 32.0,
+    "dh": "0e0b1d3131130b0e",
+    "sha": "16b7f5c3",
+    "ts": 1797290248
+   },
+   {
+    "f": "g-kansuee-double-sided-foam-tape-pc_2.jpg",
+    "url": "https://img.4imz.com/media/ULUCC2R1/product-thumb/double-side-blue-gray-foam-tape-1723814666.jpg",
+    "page": "https://www.kansuee.co.in/products/double-sided-foam-tape.html",
+    "host": "www.kansuee.co.in",
+    "w": 300,
+    "h": 300,
+    "kb": 7.3,
+    "dh": "0e1e17272707060e",
+    "sha": "fce49366",
+    "ts": 1797290253
+   },
+   {
+    "f": "g-kansuee-double-sided-foam-tape-pc_3.jpg",
+    "url": "https://img.4imz.com/media/ULUCC2R1/product-thumb/double-sided-foam-tape1-1723814681.jpg",
+    "page": "https://www.kansuee.co.in/products/double-sided-foam-tape.html",
+    "host": "www.kansuee.co.in",
+    "w": 300,
+    "h": 300,
+    "kb": 5.1,
+    "dh": "1607070606060606",
+    "sha": "d817734f",
+    "ts": 1797290256
+   }
+  ],
+  "pages": {
+   "https://www.kansuee.co.in/products/double-sided-foam-tape.html": "8 फोटो-लिंक",
+   "https://offikart.com/p/double-side-foam-tape-24-mm-x-35-m": "2 फोटो-लिंक"
+  },
+  "rej": {
+   "https://img.4imz.com/media/ULUCC2R1/product-thumb/double-sided-foam-tape-1723814673.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-mushroom-safety-matches-10-box": {
+  "name": "MACHIS BOX",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/anand-mushroom-21-safety-matches-21565133773.html": "HTTP 429",
+   "https://www.indiamart.com/proddetail/safety-match-box-2851074022497.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-mahi-suji-500g": {
+  "name": "MAHI PREMIUM SUJI 500G",
+  "files": [],
+  "pages": {
+   "https://atozgarhwa.in/product.php?id=16549": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-kulhad-lassi-50": {
+  "name": "KULHAD LASSI",
+  "files": [],
+  "pages": {
+   "https://blinkit.com/prn/frubon-kulhad-makhaniya-lassi/prid/745142": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-manoj-stainless-steel-5-compartment-plat": {
+  "name": "MANOJ STAINLESS STEEL 5 COMPARTMENT PLATE",
+  "files": [
+   {
+    "f": "g-manoj-stainless-steel-5-compartment-plat_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/plate-tray-dish/t/v/j/stainless-steel-heavy-gauge-5-in-1-compartment-divided-dinner-original-imagmyche6rrhqxb.jpeg?q=70",
+    "page": "https://www.flipkart.com/manoj-stainless-steel-heavy-gauge-5-1-compartment-divided-dinner-plate/p/itm5cf593e637803",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 901,
+    "kb": 38.1,
+    "dh": "000309636b2f3000",
+    "sha": "a1a1ec60",
+    "ts": 1797290356
+   },
+   {
+    "f": "g-manoj-stainless-steel-5-compartment-plat_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/shopsy-dinner-set/l/6/u/no-steel-heavy-guag-5-in-1-compartment-divided-dinner-plate-4-original-imaghya3yftdzyqk.jpeg?q=70",
+    "page": "https://www.flipkart.com/manoj-stainless-steel-heavy-gauge-5-1-compartment-divided-dinner-plate/p/itm5cf593e637803",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1059,
+    "kb": 37.5,
+    "dh": "001d3c3c29adaf00",
+    "sha": "ce83ee78",
+    "ts": 1797290360
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/manoj-stainless-steel-heavy-gauge-5-1-compartment-divided-dinner-plate/p/itm5cf593e637803": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://rukminim3.flixcart.com/image/300/300/xif0q/plate-tray-dish/t/v/j/stainless-steel-heavy-gauge-5-in-1-compartment-divided-dinner-original-imagmyche6rrhqxb.jpeg": "300px से छोटी (300×180)"
+  },
+  "why": ""
+ },
+ "g-marudhar-ajwain-500-g": {
+  "name": "MARUDHAR AJWAIN 500 G",
+  "files": [
+   {
+    "f": "g-marudhar-ajwain-500-g_1.jpg",
+    "url": "http://marudharmewa.com/cdn/shop/files/C5D_4035.webp?v=1716195168",
+    "page": "https://marudharmewa.com/products/ajwain",
+    "host": "marudharmewa.com",
+    "w": 1440,
+    "h": 810,
+    "kb": 35.5,
+    "dh": "00490f070f0d4100",
+    "sha": "c4c0964d",
+    "ts": 1797290399
+   }
+  ],
+  "pages": {
+   "https://www.indiamart.com/proddetail/marudhar-ajwain-seeds-20572587797.html": "HTTP 429",
+   "https://marudharmewa.com/products/ajwain": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://marudharmewa.com/cdn/shop/files/C5D_4035.webp?v=1716195168": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0689/6661/3219/files/C5D_4035.webp?v=1716195168": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-masoor-dal-500-g-packed": {
+  "name": "MASOOR DAL 500 G (PACKED)",
+  "files": [
+   {
+    "f": "g-masoor-dal-500-g-packed_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/30007755_3-tata-sampann-unpolished-masoor-dal-split-500-g.jpg",
+    "page": "https://www.bigbasket.com/pd/30007755/tata-sampann-unpolished-masoor-dal-split-500-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.7,
+    "dh": "69594747514b4b55",
+    "sha": "539cb32d",
+    "ts": 1797290443
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/30007755/tata-sampann-unpolished-masoor-dal-split-500-g/": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30007755_1-tata-sampann-unpolished-masoor-dal-split-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007755_2-tata-sampann-unpolished-masoor-dal-split-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007755_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007755_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "g-meibao-padlock": {
+  "name": "MEIBAO PADLOCK",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/meibao-padlock-2860121379933.html": "HTTP 429",
+   "https://www.indiamart.com/proddetail/meibao-padlock-23687197733.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-methi-dana-fenugreek-200-g": {
+  "name": "METHI DANA (FENUGREEK) 200 G",
+  "files": [
+   {
+    "f": "g-methi-dana-fenugreek-200-g_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40359815_1-khetika-banaskantha-fenugreek-whole-200-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40359815/khetika-banaskantha-fenugreek-whole-200-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.5,
+    "dh": "33271f1f273b3733",
+    "sha": "91f7893d",
+    "ts": 1797290538
+   },
+   {
+    "f": "g-methi-dana-fenugreek-200-g_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40359815_2-khetika-banaskantha-fenugreek-whole-200-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40359815/khetika-banaskantha-fenugreek-whole-200-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.0,
+    "dh": "2d75313333333323",
+    "sha": "2ae0eef5",
+    "ts": 1797290541
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40359815/khetika-banaskantha-fenugreek-whole-200-g/": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40359815_3-khetika-banaskantha-fenugreek-whole-200-g.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40359815_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40359815_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-metro-gold-fork-100pc": {
+  "name": "METRO GOLD DISPOSABLE FORK 100 PCS",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/metro-gold-disposable-pp-fork-2854532531612.html": "HTTP 429",
+   "https://www.indiamart.com/proddetail/disposable-plastic-fork-18155897230.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-miracle-garbage-bags-large-61x81-cm-15-b": {
+  "name": "MIRACLE GARBAGE BAGS LARGE 61X81 CM 15 BAGS",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/miracle-large-ldpe-garbage-bag-2854313392248.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-miracle-garbage-bags-medium-48x54-cm-30-": {
+  "name": "MIRACLE GARBAGE BAGS MEDIUM 48X54 CM 30 BAGS",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/miracle-medium-garbage-bag-2854313652848.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-mishri-dali-rock-sugar-crystal-200-g": {
+  "name": "MISHRI DALI (ROCK SUGAR CRYSTAL) 200 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/20000570/bb-royal-misri-diamond-sugar-200-g/": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/20000570_1-bb-royal-misri-diamond-sugar-200-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20000570_2-bb-royal-misri-diamond-sugar-200-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20000570_3-bb-royal-misri-diamond-sugar-200-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20000570_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20000570_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-nainy-birthday-candles-box": {
+  "name": "NAINY PRABHAT BIRTHDAY CANDLES BOX",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/prabhat-candles-2851075177255.html": "HTTP 429",
+   "https://www.indiamart.com/proddetail/nainy-number-candle-23181451533.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-nataraj-621-bold-pencils-1-pc-pc": {
+  "name": "NATARAJ 621 BOLD PENCILS 1 PC",
+  "files": [
+   {
+    "f": "g-nataraj-621-bold-pencils-1-pc-pc_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40188556_3-nataraj-621-bold-writing-pencils-easy-to-sharpen-50-pcs-jar.jpg",
+    "page": "https://www.bigbasket.com/pd/40188556/nataraj-621-bold-writing-pencils-easy-to-sharpen-50-pcs-jar/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 24.6,
+    "dh": "0c0e0e0e0e0e0e0c",
+    "sha": "89e43d16",
+    "ts": 1797290819
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40188556/nataraj-621-bold-writing-pencils-easy-to-sharpen-50-pcs-jar/": "HTTP 403",
+   "https://www.momsgenie.com/en/product/nataraj-621-bold-hb-pencil-1-pc": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40188556_1-nataraj-621-bold-writing-pencils-easy-to-sharpen-50-pcs-jar.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40188556_2-nataraj-621-bold-writing-pencils-easy-to-sharpen-50-pcs-jar.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40188556_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40188556_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "g-nataraj-hidey-pencil-pc": {
+  "name": "NATARAJ HIDEY CAMOUFLAGE PENCIL",
+  "files": [
+   {
+    "f": "g-nataraj-hidey-pencil-pc_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40336363_1-nataraj-hidey-camouflage-pencil-super-black-lead-for-dark-writing-soft-wood-for-easy-sharpening-non-toxic-lead-good-handwriting-10-pcs.jpg",
+    "page": "https://www.bigbasket.com/pd/40336363/nataraj-hidey-camouflage-pencil-super-black-lead-for-dark-writing-soft-wood-for-easy-sharpening-non-toxic-lead-good-handwriting-10-pcs/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 30.8,
+    "dh": "16161606161e061e",
+    "sha": "cd084fb5",
+    "ts": 1797290865
+   },
+   {
+    "f": "g-nataraj-hidey-pencil-pc_2.jpg",
+    "url": "https://natarajofficial.com/wp-content/uploads/2025/04/Hidey-pencil.png",
+    "page": "https://natarajofficial.com/product/hidey-pencils/",
+    "host": "natarajofficial.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 19.3,
+    "dh": "0c0c0c0c0c0c0c0c",
+    "sha": "80b12469",
+    "ts": 1797290891
+   },
+   {
+    "f": "g-nataraj-hidey-pencil-pc_3.jpg",
+    "url": "https://natarajofficial.com/wp-content/uploads/2025/04/Hidey-pencil-4.png",
+    "page": "https://natarajofficial.com/product/hidey-pencils/",
+    "host": "natarajofficial.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 36.9,
+    "dh": "61d1e47c6f636131",
+    "sha": "b2398f4d",
+    "ts": 1797290902
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40336363/nataraj-hidey-camouflage-pencil-super-black-lead-for-dark-writing-soft-wood-for-easy-sharpening-non-toxic-lead-good-handwriting-10-pcs/": "HTTP 403",
+   "https://natarajofficial.com/product/hidey-pencils/": "4 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40336363_2-nataraj-hidey-camouflage-pencil-super-black-lead-for-dark-writing-soft-wood-for-easy-sharpening-non-toxic-lead-good-handwriting-10-pcs.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40336363_3-nataraj-hidey-camouflage-pencil-super-black-lead-for-dark-writing-soft-wood-for-easy-sharpening-non-toxic-lead-good-handwriting-10-pcs.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40336363_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40336363_2.jpg": "दोहरी फोटो",
+   "https://natarajofficial.com/wp-content/uploads/2025/04/Hidey-pencil-3.png": "दोहरी फोटो",
+   "https://natarajofficial.com/wp-content/uploads/2025/04/Hidey-pencil-2.png": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-oddy-inkjet-glossy-paper-a4-130-gsm-1-pc-pc": {
+  "name": "ODDY INKJET GLOSSY PAPER A4 130 GSM 1 PC",
+  "files": [
+   {
+    "f": "g-oddy-inkjet-glossy-paper-a4-130-gsm-1-pc-pc_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/paper/k/g/q/adhesive-coated-glossy-paper-a4-paper-1-oddy-original-imahpf66zvkaf3xt.jpeg?q=70",
+    "page": "https://www.flipkart.com/oddy-inkjet-glossy-paper-plain-210x297-mm-130-gsm-a4/p/itm425371dac312a",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1496,
+    "kb": 39.6,
+    "dh": "1b03232f2f272b2f",
+    "sha": "00d546dd",
+    "ts": 1797290937
+   },
+   {
+    "f": "g-oddy-inkjet-glossy-paper-a4-130-gsm-1-pc-pc_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/paper/6/9/w/adhesive-coated-glossy-paper-a4-paper-1-oddy-original-imahpf66gx2pzvsd.jpeg?q=70",
+    "page": "https://www.flipkart.com/oddy-inkjet-glossy-paper-plain-210x297-mm-130-gsm-a4/p/itm425371dac312a",
+    "host": "www.flipkart.com",
+    "w": 1499,
+    "h": 1500,
+    "kb": 36.9,
+    "dh": "003b332736391706",
+    "sha": "937c1e36",
+    "ts": 1797290942
+   },
+   {
+    "f": "g-oddy-inkjet-glossy-paper-a4-130-gsm-1-pc-pc_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/paper/s/d/s/adhesive-coated-glossy-paper-a4-paper-1-oddy-original-imahpf66jhgxhttz.jpeg?q=70",
+    "page": "https://www.flipkart.com/oddy-inkjet-glossy-paper-plain-210x297-mm-130-gsm-a4/p/itm425371dac312a",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.0,
+    "dh": "0061191d1d450300",
+    "sha": "79db87c1",
+    "ts": 1797290946
+   }
+  ],
+  "pages": {
+   "https://www.indiamart.com/proddetail/oddy-130-gsm-inkjet-glossy-paper-26583361462.html": "HTTP 429",
+   "https://www.flipkart.com/oddy-inkjet-glossy-paper-plain-210x297-mm-130-gsm-a4/p/itm425371dac312a": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-paper-glass-brown-pc": {
+  "name": "PAPER GLASS (1 PC)",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/brown-paper-glass-25107003573.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-parkash-twisted-candle-pastel-yellow-pac": {
+  "name": "PARKASH TWISTED CANDLE PASTEL YELLOW (PACK OF 2)",
+  "files": [
+   {
+    "f": "g-parkash-twisted-candle-pastel-yellow-pac_1.jpg",
+    "url": "https://5.imimg.com/data5/SELLER/Default/2022/4/RC/VQ/GR/99733173/bc-01-500x500.JPG",
+    "page": "https://www.parkashcandle.net/birthday-candle.html",
+    "host": "www.parkashcandle.net",
+    "w": 500,
+    "h": 315,
+    "kb": 36.6,
+    "dh": "00752b0b072f0f00",
+    "sha": "3452d6e4",
+    "ts": 1797290986
+   }
+  ],
+  "pages": {
+   "https://www.parkashcandle.net/birthday-candle.html": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-peanut-chikki-box-krishna": {
+  "name": "PEANUT CHIKKI BOX (KRISHNA)",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/peanut-chikki-2859753182662.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-pearl-premium-garbage-bags-10-bags": {
+  "name": "PEARL PREMIUM GARBAGE BAGS 10 BAGS",
+  "files": [
+   {
+    "f": "g-pearl-premium-garbage-bags-10-bags_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40184920_3-pearl-luxury-100-compostable-bio-degradable-garbage-bags-large-24x32-10-pcs.jpg",
+    "page": "https://www.bigbasket.com/pd/40184920/pearl-luxury-100-compostable-bio-degradable-garbage-bags-large-24x32-10-pcs/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 23.0,
+    "dh": "0000616125350000",
+    "sha": "afc5a935",
+    "ts": 1797291055
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40184920/pearl-luxury-100-compostable-bio-degradable-garbage-bags-large-24x32-10-pcs/": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40184920_1-pearl-luxury-100-compostable-bio-degradable-garbage-bags-large-24x32-10-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40184920_2-pearl-luxury-100-compostable-bio-degradable-garbage-bags-large-24x32-10-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40184920_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40184920_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "g-pentonic-0-6-gel-pen-blue-1-pc-pc": {
+  "name": "PENTONIC 0.6 GEL PEN BLUE 1 PC",
+  "files": [
+   {
+    "f": "g-pentonic-0-6-gel-pen-blue-1-pc-pc_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40290221_1-linc-pentonic-gel-pen-blue-ink-10-pcs.jpg",
+    "page": "https://www.bigbasket.com/pd/40290221/linc-pentonic-gel-pen-blue-ink-10-pcs/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 34.6,
+    "dh": "16171b2323131716",
+    "sha": "362ae5cb",
+    "ts": 1797291097
+   },
+   {
+    "f": "g-pentonic-0-6-gel-pen-blue-1-pc-pc_2.jpg",
+    "url": "https://dukaan.b-cdn.net/1000x1000/webp/media/594030e0-cc7d-4f18-8932-9cb8b82fe91e.jpg",
+    "page": "https://thelittle.in/products/linc-pentonic-gel-pen-0-6mm-blue-1pc",
+    "host": "thelittle.in",
+    "w": 1000,
+    "h": 667,
+    "kb": 37.7,
+    "dh": "001d3303130b1b00",
+    "sha": "8c967355",
+    "ts": 1797291116
+   },
+   {
+    "f": "g-pentonic-0-6-gel-pen-blue-1-pc-pc_3.jpg",
+    "url": "https://dukaan.b-cdn.net/700x700/webp/upload_file_service/220e1909-236b-451c-8ca0-8475c52f610b/9kouyjzyqs1cny0ubkcyvstijnyyydugu32qzl7j.jpeg",
+    "page": "https://thelittle.in/products/linc-pentonic-gel-pen-0-6mm-blue-1pc",
+    "host": "thelittle.in",
+    "w": 700,
+    "h": 700,
+    "kb": 18.0,
+    "dh": "c06030180c070101",
+    "sha": "7acc247e",
+    "ts": 1797291118
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40290221/linc-pentonic-gel-pen-blue-ink-10-pcs/": "HTTP 403",
+   "https://thelittle.in/products/linc-pentonic-gel-pen-0-6mm-blue-1pc": "4 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40290221_2-linc-pentonic-gel-pen-blue-ink-10-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40290221_3-linc-pentonic-gel-pen-blue-ink-10-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40290221_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40290221_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "g-pista-chikki-400-g-box": {
+  "name": "PISTA CHIKKI 400 G BOX",
+  "files": [
+   {
+    "f": "g-pista-chikki-400-g-box_1.jpg",
+    "url": "https://rukminim3.flixcart.com/image/480/640/krz97rk0/sweet-mithai/g/l/1/300-dryfruit-chikki-kaju-badam-pista-chikki-300gm-chikki-prizex-original-imag5n5kzhrrnyjk.jpeg?q=20",
+    "page": "https://www.flipkart.com/prizex-dryfruit-chikki-kaju-badam-pista-400gm-pouch/p/itm2ce63cd101bba",
+    "host": "www.flipkart.com",
+    "w": 383,
+    "h": 640,
+    "kb": 36.3,
+    "dh": "0e1616161717170f",
+    "sha": "f58fd010",
+    "ts": 1797291128
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/prizex-dryfruit-chikki-kaju-badam-pista-400gm-pouch/p/itm2ce63cd101bba": "5 फोटो-लिंक"
+  },
+  "rej": {
+   "https://rukminim3.flixcart.com/image/300/300/krz97rk0/sweet-mithai/g/l/1/300-dryfruit-chikki-kaju-badam-pista-chikki-300gm-chikki-prizex-original-imag5n5kzhrrnyjk.jpeg": "300px से छोटी (179×300)",
+   "https://rukminim3.flixcart.com/image/1600/1600/krz97rk0/sweet-mithai/g/l/1/300-dryfruit-chikki-kaju-badam-pista-chikki-300gm-chikki-prizex-original-imag5n5kzhrrnyjk.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/1000/1000/krz97rk0/sweet-mithai/g/l/1/300-dryfruit-chikki-kaju-badam-pista-chikki-300gm-chikki-prizex-original-imag5n5kzhrrnyjk.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/480/480/krz97rk0/sweet-mithai/g/l/1/300-dryfruit-chikki-kaju-badam-pista-chikki-300gm-chikki-prizex-original-imag5n5kzhrrnyjk.jpeg?q=20": "300px से छोटी (287×480)"
+  },
+  "why": ""
+ },
+ "g-punjabi-chikki-200-g": {
+  "name": "PUNJABI CHIKKI 200 G",
+  "files": [
+   {
+    "f": "g-punjabi-chikki-200-g_1.jpg",
+    "url": "https://rukminim3.flixcart.com/image/480/640/kyag87k0/sweet-mithai/z/g/i/400-gol-peanut-chikki-punjabi-chikki-400g-1-chikki-chatokde-original-imagak9fwz6dznu2.jpeg?q=20",
+    "page": "https://www.flipkart.com/chatokde-gol-peanut-chikki-punjabi-200g-vacuum-pack/p/itm9171d66bc4b45",
+    "host": "www.flipkart.com",
+    "w": 480,
+    "h": 441,
+    "kb": 36.1,
+    "dh": "6965d0e1707cfcf9",
+    "sha": "d797afb0",
+    "ts": 1797291149
+   },
+   {
+    "f": "g-punjabi-chikki-200-g_2.jpg",
+    "url": "https://rukminim3.flixcart.com/image/1600/1600/kyag87k0/sweet-mithai/b/b/8/400-gol-peanut-chikki-punjabi-chikki-400g-1-chikki-chatokde-original-imagak9fjvrgz5jh.jpeg?q=80",
+    "page": "https://www.flipkart.com/chatokde-gol-peanut-chikki-punjabi-200g-vacuum-pack/p/itm9171d66bc4b45",
+    "host": "www.flipkart.com",
+    "w": 1600,
+    "h": 1600,
+    "kb": 36.2,
+    "dh": "511f1f5b610d1741",
+    "sha": "af8a37c8",
+    "ts": 1797291163
+   },
+   {
+    "f": "g-punjabi-chikki-200-g_3.jpg",
+    "url": "https://rukminim3.flixcart.com/image/1600/1600/kyag87k0/sweet-mithai/b/5/t/400-gol-peanut-chikki-punjabi-chikki-400g-1-chikki-chatokde-original-imagak9fe4fjsxhp.jpeg?q=80",
+    "page": "https://www.flipkart.com/chatokde-gol-peanut-chikki-punjabi-200g-vacuum-pack/p/itm9171d66bc4b45",
+    "host": "www.flipkart.com",
+    "w": 1296,
+    "h": 1600,
+    "kb": 37.9,
+    "dh": "0769234363733333",
+    "sha": "2e3c3f03",
+    "ts": 1797291172
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/chatokde-gol-peanut-chikki-punjabi-200g-vacuum-pack/p/itm9171d66bc4b45": "11 फोटो-लिंक"
+  },
+  "rej": {
+   "https://rukminim3.flixcart.com/image/300/300/kyag87k0/sweet-mithai/z/g/i/400-gol-peanut-chikki-punjabi-chikki-400g-1-chikki-chatokde-original-imagak9fwz6dznu2.jpeg": "300px से छोटी (300×276)",
+   "https://rukminim3.flixcart.com/image/1600/1600/kyag87k0/sweet-mithai/z/g/i/400-gol-peanut-chikki-punjabi-chikki-400g-1-chikki-chatokde-original-imagak9fwz6dznu2.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/1000/1000/kyag87k0/sweet-mithai/z/g/i/400-gol-peanut-chikki-punjabi-chikki-400g-1-chikki-chatokde-original-imagak9fwz6dznu2.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/480/480/kyag87k0/sweet-mithai/z/g/i/400-gol-peanut-chikki-punjabi-chikki-400g-1-chikki-chatokde-original-imagak9fwz6dznu2.jpeg?q=20": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/1000/1000/kyag87k0/sweet-mithai/b/b/8/400-gol-peanut-chikki-punjabi-chikki-400g-1-chikki-chatokde-original-imagak9fjvrgz5jh.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/480/480/kyag87k0/sweet-mithai/b/b/8/400-gol-peanut-chikki-punjabi-chikki-400g-1-chikki-chatokde-original-imagak9fjvrgz5jh.jpeg?q=80": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-rai-black-mustard-seed-200-g-pack": {
+  "name": "RAI 200G",
+  "files": [
+   {
+    "f": "g-rai-black-mustard-seed-200-g-pack_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40343086_1-kesarco-raiblack-mustard-seeds-200-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40343086/kesarco-raiblack-mustard-seeds-200-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.1,
+    "dh": "330f0f2b333b3333",
+    "sha": "f996ed40",
+    "ts": 1797291203
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40343086/kesarco-raiblack-mustard-seeds-200-g/": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40343086_2-kesarco-raiblack-mustard-seeds-200-g.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40343086_3-kesarco-raiblack-mustard-seeds-200-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40343086_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40343086_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-rajma-red-kidney-beans-500-g-packed": {
+  "name": "RAJMA (RED KIDNEY BEANS) 500 G (PACKED)",
+  "files": [
+   {
+    "f": "g-rajma-red-kidney-beans-500-g-packed_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/kfpq5jk0/pulses/p/f/h/500-rajma-red-rajma-unbranded-original-imafw49gvyhttfn2.jpeg?q=70",
+    "page": "https://www.flipkart.com/rajma-red/p/itm5bf4d21c59553",
+    "host": "www.flipkart.com",
+    "w": 1065,
+    "h": 1500,
+    "kb": 36.1,
+    "dh": "0b371b0f1f2f2307",
+    "sha": "bd4b625f",
+    "ts": 1797291227
+   },
+   {
+    "f": "g-rajma-red-kidney-beans-500-g-packed_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/pulses/n/s/q/-original-imah4zet4zmagheq.jpeg?q=70",
+    "page": "https://www.flipkart.com/rajma-red/p/itm5bf4d21c59553",
+    "host": "www.flipkart.com",
+    "w": 1069,
+    "h": 1500,
+    "kb": 37.1,
+    "dh": "1317170707070707",
+    "sha": "a43216d0",
+    "ts": 1797291232
+   },
+   {
+    "f": "g-rajma-red-kidney-beans-500-g-packed_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/pulses/d/4/l/-original-imah4zetcyguyjwt.jpeg?q=70",
+    "page": "https://www.flipkart.com/rajma-red/p/itm5bf4d21c59553",
+    "host": "www.flipkart.com",
+    "w": 934,
+    "h": 1500,
+    "kb": 38.9,
+    "dh": "0f1313131b030e07",
+    "sha": "3d1e2ca7",
+    "ts": 1797291235
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/rajma-red/p/itm5bf4d21c59553": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-roasted-peanuts-250g": {
+  "name": "ROASTED PEANUTS 250 G",
+  "files": [
+   {
+    "f": "g-roasted-peanuts-250g_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/h/t/u/250-bhatter-s-premium-roasted-peanuts-250g-crunchy-salted-original-imahmgtvufkujbvk.jpeg?q=70",
+    "page": "https://www.flipkart.com/bhatter-s-groceries-gourmets-premium-roasted-peanuts-250g-crunchy-salted-moongfali-snack-assorted-nuts/p/itm257d3e89654b0",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 36.5,
+    "dh": "0707074f47474341",
+    "sha": "b5a0c6d9",
+    "ts": 1797291243
+   },
+   {
+    "f": "g-roasted-peanuts-250g_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/c/b/5/250-bhatter-s-premium-nuts-value-pack-with-indian-taste-250-original-imaha77hfbyktgqs.jpeg?q=70",
+    "page": "https://www.flipkart.com/bhatter-s-groceries-gourmets-premium-roasted-peanuts-250g-crunchy-salted-moongfali-snack-assorted-nuts/p/itm257d3e89654b0",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 37.1,
+    "dh": "6767475747474361",
+    "sha": "9646424b",
+    "ts": 1797291247
+   },
+   {
+    "f": "g-roasted-peanuts-250g_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/nut-dry-fruit/u/y/a/250-bhatter-s-premium-roasted-peanuts-250g-crunchy-salted-original-imahmgtvvggsvtgf.jpeg?q=70",
+    "page": "https://www.flipkart.com/bhatter-s-groceries-gourmets-premium-roasted-peanuts-250g-crunchy-salted-moongfali-snack-assorted-nuts/p/itm257d3e89654b0",
+    "host": "www.flipkart.com",
+    "w": 1215,
+    "h": 1500,
+    "kb": 38.9,
+    "dh": "0723232323333307",
+    "sha": "480a2013",
+    "ts": 1797291251
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/bhatter-s-groceries-gourmets-premium-roasted-peanuts-250g-crunchy-salted-moongfali-snack-assorted-nuts/p/itm257d3e89654b0": "5 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-roasted-peanuts-500g": {
+  "name": "ROASTED PEANUTS 500 G",
+  "files": [
+   {
+    "f": "g-roasted-peanuts-500g_1.jpg",
+    "url": "https://rukminim3.flixcart.com/image/480/640/xif0q/pulses/m/z/m/1-roasted-peanuts-unsalted-skin-removed-1-peanut-food-essential-original-imagkt9bvyjcvwsw.jpeg?q=20",
+    "page": "https://www.flipkart.com/food-essential-roasted-peanuts/p/itmd99d400859dc2",
+    "host": "www.flipkart.com",
+    "w": 453,
+    "h": 640,
+    "kb": 38.7,
+    "dh": "0f0f07272f2f1723",
+    "sha": "0a828a8e",
+    "ts": 1797291260
+   },
+   {
+    "f": "g-roasted-peanuts-500g_2.jpg",
+    "url": "https://rukminim3.flixcart.com/image/1600/1600/xif0q/pulses/h/w/u/1-roasted-peanuts-unsalted-skin-removed-1-peanut-food-essential-original-imagkt9bhgrpgwfa.jpeg?q=80",
+    "page": "https://www.flipkart.com/food-essential-roasted-peanuts/p/itmd99d400859dc2",
+    "host": "www.flipkart.com",
+    "w": 1158,
+    "h": 1600,
+    "kb": 37.4,
+    "dh": "1f2b2b2b23231733",
+    "sha": "b103a733",
+    "ts": 1797291273
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/food-essential-roasted-peanuts/p/itmd99d400859dc2": "8 फोटो-लिंक"
+  },
+  "rej": {
+   "https://rukminim3.flixcart.com/image/300/300/xif0q/pulses/m/z/m/1-roasted-peanuts-unsalted-skin-removed-1-peanut-food-essential-original-imagkt9bvyjcvwsw.jpeg": "300px से छोटी (212×300)",
+   "https://rukminim3.flixcart.com/image/1600/1600/xif0q/pulses/m/z/m/1-roasted-peanuts-unsalted-skin-removed-1-peanut-food-essential-original-imagkt9bvyjcvwsw.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/1000/1000/xif0q/pulses/m/z/m/1-roasted-peanuts-unsalted-skin-removed-1-peanut-food-essential-original-imagkt9bvyjcvwsw.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/480/480/xif0q/pulses/m/z/m/1-roasted-peanuts-unsalted-skin-removed-1-peanut-food-essential-original-imagkt9bvyjcvwsw.jpeg?q=20": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/1000/1000/xif0q/pulses/h/w/u/1-roasted-peanuts-unsalted-skin-removed-1-peanut-food-essential-original-imagkt9bhgrpgwfa.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/480/480/xif0q/pulses/h/w/u/1-roasted-peanuts-unsalted-skin-removed-1-peanut-food-essential-original-imagkt9bhgrpgwfa.jpeg?q=80": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-royal-funny-soft-tissue-35": {
+  "name": "ROYAL FUNNY SOFT TISSUE 30X30 CM",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/royal-funny-soft-tissue-paper-25494117933.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-sabut-dhaniya-200-g-loose": {
+  "name": "SABUT DHANIYA 200 G",
+  "files": [
+   {
+    "f": "g-sabut-dhaniya-200-g-loose_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/herb-seasoning/u/z/k/200-0-sabut-dhaniya-whole-coriander-seeds-200g-aromatic-farm-original-imahm9rqhkpy6cwy.jpeg?q=70",
+    "page": "https://www.flipkart.com/roods-fresh-sabut-dhaniya-whole-coriander-seeds-200g-aromatic-farm-fresh-whole-spice/p/itm3195f648cf9ac",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 38.3,
+    "dh": "376d6d67490b4901",
+    "sha": "b7643e81",
+    "ts": 1797291363
+   },
+   {
+    "f": "g-sabut-dhaniya-200-g-loose_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/vitamin-supplement/4/z/7/200-0-pure-singada-water-chestnut-flour-200g-natural-gluten-free-original-imahk692d2ryguch.jpeg?q=70",
+    "page": "https://www.flipkart.com/roods-fresh-sabut-dhaniya-whole-coriander-seeds-200g-aromatic-farm-fresh-whole-spice/p/itm3195f648cf9ac",
+    "host": "www.flipkart.com",
+    "w": 1060,
+    "h": 1500,
+    "kb": 37.4,
+    "dh": "0d1e1e1606160741",
+    "sha": "46b18b93",
+    "ts": 1797291366
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40281706/aaryavrat-coriander-seeds-sabut-dhaniya-seed-200g-200-gm-pouch/": "HTTP 403",
+   "https://www.flipkart.com/roods-fresh-sabut-dhaniya-whole-coriander-seeds-200g-aromatic-farm-fresh-whole-spice/p/itm3195f648cf9ac": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40281706_1-aaryavrat-coriander-seeds-sabut-dhaniya-seed-200g-200-gm-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40281706_2-aaryavrat-coriander-seeds-sabut-dhaniya-seed-200g-200-gm-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40281706_3-aaryavrat-coriander-seeds-sabut-dhaniya-seed-200g-200-gm-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40281706_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40281706_2.jpg": "HTTP 404",
+   "https://rukminim2.flixcart.com/image/300/300/xif0q/herb-seasoning/u/z/k/200-0-sabut-dhaniya-whole-coriander-seeds-200g-aromatic-farm-original-imahm9rqhkpy6cwy.jpeg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-sabut-lal-mirch-100g": {
+  "name": "SABUT LAL MIRCH 100G",
+  "files": [
+   {
+    "f": "g-sabut-lal-mirch-100g_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40314379_1-mai-rasoi-lal-mirch-gundu-sabutred-chilli-round-whole-100-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40314379/mai-rasoi-lal-mirch-gundu-sabutred-chilli-round-whole-100-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.0,
+    "dh": "69494b47676f6970",
+    "sha": "ca5aa3c8",
+    "ts": 1797291406
+   },
+   {
+    "f": "g-sabut-lal-mirch-100g_2.jpg",
+    "url": "https://rukminim3.flixcart.com/image/480/640/kly2aa80/spice-masala/v/z/u/100-hot-dried-red-chilli-sabut-lal-mirch-red-chilli-whole-100-original-imagyyushsfc5zjs.jpeg?q=20",
+    "page": "https://www.flipkart.com/simply-raw-hot-dried-red-chilli-sabut-lal-mirch-red-whole-100-grams/p/itma6c3fae7e4463",
+    "host": "www.flipkart.com",
+    "w": 480,
+    "h": 349,
+    "kb": 21.7,
+    "dh": "0010070b171f1c00",
+    "sha": "3df6c3bd",
+    "ts": 1797291428
+   },
+   {
+    "f": "g-sabut-lal-mirch-100g_3.jpg",
+    "url": "https://rukminim3.flixcart.com/image/1600/1600/kly2aa80/spice-masala/h/u/9/100-hot-dried-red-chilli-sabut-lal-mirch-red-chilli-whole-100-original-imagyyusuztxzafg.jpeg?q=80",
+    "page": "https://www.flipkart.com/simply-raw-hot-dried-red-chilli-sabut-lal-mirch-red-whole-100-grams/p/itma6c3fae7e4463",
+    "host": "www.flipkart.com",
+    "w": 947,
+    "h": 1600,
+    "kb": 38.4,
+    "dh": "130b132727330717",
+    "sha": "621dea1a",
+    "ts": 1797291440
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40314379/mai-rasoi-lal-mirch-gundu-sabutred-chilli-round-whole-100-g/": "HTTP 403",
+   "https://www.flipkart.com/simply-raw-hot-dried-red-chilli-sabut-lal-mirch-red-whole-100-grams/p/itma6c3fae7e4463": "8 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40314379_2-mai-rasoi-lal-mirch-gundu-sabutred-chilli-round-whole-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40314379_3-mai-rasoi-lal-mirch-gundu-sabutred-chilli-round-whole-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40314379_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40314379_2.jpg": "HTTP 404",
+   "https://rukminim3.flixcart.com/image/300/300/kly2aa80/spice-masala/v/z/u/100-hot-dried-red-chilli-sabut-lal-mirch-red-chilli-whole-100-original-imagyyushsfc5zjs.jpeg": "300px से छोटी (300×218)",
+   "https://rukminim3.flixcart.com/image/1600/1600/kly2aa80/spice-masala/v/z/u/100-hot-dried-red-chilli-sabut-lal-mirch-red-chilli-whole-100-original-imagyyushsfc5zjs.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/1000/1000/kly2aa80/spice-masala/v/z/u/100-hot-dried-red-chilli-sabut-lal-mirch-red-chilli-whole-100-original-imagyyushsfc5zjs.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/480/480/kly2aa80/spice-masala/v/z/u/100-hot-dried-red-chilli-sabut-lal-mirch-red-chilli-whole-100-original-imagyyushsfc5zjs.jpeg?q=20": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-safed-til-200-g-loose": {
+  "name": "SAFED TIL 200 G",
+  "files": [
+   {
+    "f": "g-safed-til-200-g-loose_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/l2krs7k0/edible-seed/i/0/g/100-premium-quality-raw-safed-til-white-sesame-seeds-100-g-1-raw-original-imagdvzurpckryub.jpeg?q=70",
+    "page": "https://www.flipkart.com/naturewise-premium-quality-raw-safed-til-white-sesame-seeds-200-g/p/itm0abfa167f7912",
+    "host": "www.flipkart.com",
+    "w": 1327,
+    "h": 1500,
+    "kb": 38.6,
+    "dh": "6169594545595161",
+    "sha": "7a65ea99",
+    "ts": 1797291447
+   },
+   {
+    "f": "g-safed-til-200-g-loose_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/l2krs7k0/edible-seed/5/x/0/100-premium-quality-raw-safed-til-white-sesame-seeds-100-g-1-raw-original-imagdvzuya9nadvj.jpeg?q=70",
+    "page": "https://www.flipkart.com/naturewise-premium-quality-raw-safed-til-white-sesame-seeds-200-g/p/itm0abfa167f7912",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.2,
+    "dh": "0a074f4f4f070f39",
+    "sha": "22a1d7b3",
+    "ts": 1797291451
+   },
+   {
+    "f": "g-safed-til-200-g-loose_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/l2krs7k0/edible-seed/e/f/s/100-premium-quality-raw-safed-til-white-sesame-seeds-100-g-1-raw-original-imagdvzuruhhwpzf.jpeg?q=70",
+    "page": "https://www.flipkart.com/naturewise-premium-quality-raw-safed-til-white-sesame-seeds-200-g/p/itm0abfa167f7912",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 36.9,
+    "dh": "0761676355556965",
+    "sha": "a5bb0f97",
+    "ts": 1797291455
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/naturewise-premium-quality-raw-safed-til-white-sesame-seeds-200-g/p/itm0abfa167f7912": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-sania-active-padlock-43-mm-pc": {
+  "name": "SANIA ACTIVE PADLOCK 43 MM 1 PC",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/sania-atoot-40-double-lock-2850640057362.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-saunf-100g": {
+  "name": "SAUNF 100G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40133697/bb-popular-fennelsaunf-big-100-g/": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40133697_1-bb-popular-fennelsaunf-big-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40133697_2-bb-popular-fennelsaunf-big-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40133697_3-bb-popular-fennelsaunf-big-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40133697_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40133697_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-shakkar-biscuit-gajak-450-g": {
+  "name": "SHAKKAR BISCUIT GAJAK 450 G",
+  "files": [
+   {
+    "f": "g-shakkar-biscuit-gajak-450-g_1.jpg",
+    "url": "https://www.shahifood.in/wp-content/uploads/2023/08/kaju-pista-shakkar-ki-gajak-1.jpg",
+    "page": "https://www.shahifood.in/product/kaju-pista-shakkar-ki-gajak/",
+    "host": "www.shahifood.in",
+    "w": 700,
+    "h": 700,
+    "kb": 36.6,
+    "dh": "00c049616165fc80",
+    "sha": "a6ffa484",
+    "ts": 1797291539
+   },
+   {
+    "f": "g-shakkar-biscuit-gajak-450-g_2.jpg",
+    "url": "https://www.shahifood.in/wp-content/uploads/2023/08/kaju-pista-shakkar-ki-gajak-2.jpg",
+    "page": "https://www.shahifood.in/product/kaju-pista-shakkar-ki-gajak/",
+    "host": "www.shahifood.in",
+    "w": 700,
+    "h": 700,
+    "kb": 28.5,
+    "dh": "00060713610f1c00",
+    "sha": "2cc2fe35",
+    "ts": 1797291543
+   },
+   {
+    "f": "g-shakkar-biscuit-gajak-450-g_3.jpg",
+    "url": "https://www.shahifood.in/wp-content/uploads/2023/08/kaju-pista-shakkar-ki-gajak.jpg",
+    "page": "https://www.shahifood.in/product/kaju-pista-shakkar-ki-gajak/",
+    "host": "www.shahifood.in",
+    "w": 700,
+    "h": 700,
+    "kb": 37.0,
+    "dh": "030b0b0f171b4367",
+    "sha": "12610b13",
+    "ts": 1797291547
+   }
+  ],
+  "pages": {
+   "https://www.shahifood.in/product/kaju-pista-shakkar-ki-gajak/": "3 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-shape-highlighter-pc": {
+  "name": "SHAPE MARK HIGHLIGHTER",
+  "files": [
+   {
+    "f": "g-shape-highlighter-pc_1.jpg",
+    "url": "https://shapestationery.com/wp-content/uploads/2026/01/Highlighters-5-pcs.png",
+    "page": "https://shapestationery.com/product/highlighter/",
+    "host": "shapestationery.com",
+    "w": 730,
+    "h": 730,
+    "kb": 34.5,
+    "dh": "aa5357452d650522",
+    "sha": "ec661f08",
+    "ts": 1797291561
+   }
+  ],
+  "pages": {
+   "https://shapestationery.com/product/highlighter/": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-chatpata-chana-shraddha-bites": {
+  "name": "CHATPATA CHANA 500 G (SHRADDHA BITES)",
+  "files": [
+   {
+    "f": "g-chatpata-chana-shraddha-bites_1.jpg",
+    "url": "https://shraddhabites.com/wp-content/uploads/2023/10/chatpata_chana-removebg-preview.png",
+    "page": "https://shraddhabites.com/product/chatpata-chana/",
+    "host": "shraddhabites.com",
+    "w": 446,
+    "h": 560,
+    "kb": 35.9,
+    "dh": "3337272707273737",
+    "sha": "306c70a1",
+    "ts": 1797291570
+   },
+   {
+    "f": "g-chatpata-chana-shraddha-bites_2.jpg",
+    "url": "https://rukminim3.flixcart.com/image/480/640/xif0q/snack-savourie/x/f/w/800-shraddha-chatpata-chana-flavoured-chana-roasted-chana-snack-original-imahhmugfwmnhgtv.jpeg?q=20",
+    "page": "https://www.flipkart.com/shraddha-bites-chatpata-chana-flavoured-roasted-snack-namkeen/p/itm93ad0246bd0ee",
+    "host": "www.flipkart.com",
+    "w": 480,
+    "h": 509,
+    "kb": 35.5,
+    "dh": "7373317373333373",
+    "sha": "41539d71",
+    "ts": 1797291579
+   },
+   {
+    "f": "g-chatpata-chana-shraddha-bites_3.jpg",
+    "url": "https://rukminim3.flixcart.com/image/1000/1330/xif0q/snack-savourie/z/5/d/800-shraddha-chatpata-chana-flavoured-chana-roasted-chana-snack-original-imahhmugjndykc6j.jpeg?q=80",
+    "page": "https://www.flipkart.com/shraddha-bites-chatpata-chana-flavoured-roasted-snack-namkeen/p/itm93ad0246bd0ee",
+    "host": "www.flipkart.com",
+    "w": 1000,
+    "h": 1224,
+    "kb": 38.8,
+    "dh": "0f3327270f273f37",
+    "sha": "a17f4d12",
+    "ts": 1797291594
+   }
+  ],
+  "pages": {
+   "https://shraddhabites.com/product/chatpata-chana/": "2 फोटो-लिंक",
+   "https://www.flipkart.com/shraddha-bites-chatpata-chana-flavoured-roasted-snack-namkeen/p/itm93ad0246bd0ee": "12 फोटो-लिंक"
+  },
+  "rej": {
+   "https://shraddhabites.com/wp-content/uploads/2023/10/chatpata_chana-removebg-preview-100x100.png": "300px से छोटी (100×100)",
+   "https://rukminim3.flixcart.com/image/300/300/xif0q/snack-savourie/x/f/w/800-shraddha-chatpata-chana-flavoured-chana-roasted-chana-snack-original-imahhmugfwmnhgtv.jpeg": "300px से छोटी (283×300)",
+   "https://rukminim3.flixcart.com/image/1600/2130/xif0q/snack-savourie/x/f/w/800-shraddha-chatpata-chana-flavoured-chana-roasted-chana-snack-original-imahhmugfwmnhgtv.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/1000/1330/xif0q/snack-savourie/x/f/w/800-shraddha-chatpata-chana-flavoured-chana-roasted-chana-snack-original-imahhmugfwmnhgtv.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/1600/2130/xif0q/snack-savourie/z/5/d/800-shraddha-chatpata-chana-flavoured-chana-roasted-chana-snack-original-imahhmugjndykc6j.jpeg?q=80": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-silver-plate-pack-15": {
+  "name": "SILVER FOIL PLATE PACKET (15 PC)",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/silver-foil-plate-14990946497.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-sparkel-spoon-100pc": {
+  "name": "SPARKEL DISPOSABLE SPOON 100 PCS",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/transparent-sparkel-disposable-plastic-spoon-2853723208433.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-sri-meenakshi-appalam-urad-papad-size-4-": {
+  "name": "SRI MEENAKSHI APPALAM (URAD PAPAD) SIZE 4 90 G",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/indian-appalam-papad-madurai-sri-meenakshi-appalam-2851733286833.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-subh-grass-broom": {
+  "name": "SUBH GRASS BROOM",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/green-plastic-handle-grass-broom-2852712432155.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-sukha-nariyal-jata-pc": {
+  "name": "SUKHA NARIYAL (JATA WALA)",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/sukha-nariyal-gola-2854651306191.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-sunstar-haldi-powder-1kg": {
+  "name": "SUNSTAR HALDI POWDER 1KG",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/spices-turmeric-haldi-powder-3596231348.html": "HTTP 429",
+   "https://www.indiamart.com/proddetail/turmeric-powder-17995420548.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-super-nandi-desiccated-coconut-powder": {
+  "name": "SUPER NANDI DESICCATED COCONUT POWDER",
+  "files": [
+   {
+    "f": "g-super-nandi-desiccated-coconut-powder_1.jpg",
+    "url": "https://tiimg.tistatic.com/fp/1/007/842/25-kg-packaging-size-fresh-a-grade-super-nandi-desiccated-coconut-powder--372.jpg",
+    "page": "https://www.tradeindia.com/products/100-organic-25-kg-fresh-a-grade-premium-quality-super-nandi-desiccated-coconut-powder-7842372.html",
+    "host": "www.tradeindia.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.8,
+    "dh": "3139616d3d3b3361",
+    "sha": "b0c46728",
+    "ts": 1797291834
+   },
+   {
+    "f": "g-super-nandi-desiccated-coconut-powder_2.jpg",
+    "url": "https://tiimg.tistatic.com/fp/1/007/842/100-original-and-pure-food-grade-high-fat-white-fresh-coconut-powder-212.jpg",
+    "page": "https://www.tradeindia.com/products/100-organic-25-kg-fresh-a-grade-premium-quality-super-nandi-desiccated-coconut-powder-7842372.html",
+    "host": "www.tradeindia.com",
+    "w": 500,
+    "h": 500,
+    "kb": 22.0,
+    "dh": "007161303c4d0600",
+    "sha": "6d7354dc",
+    "ts": 1797291836
+   },
+   {
+    "f": "g-super-nandi-desiccated-coconut-powder_3.jpg",
+    "url": "https://tiimg.tistatic.com/fp/1/008/317/mild-taste-dried-raw-coconut-powder-154.jpg",
+    "page": "https://www.tradeindia.com/products/100-organic-25-kg-fresh-a-grade-premium-quality-super-nandi-desiccated-coconut-powder-7842372.html",
+    "host": "www.tradeindia.com",
+    "w": 484,
+    "h": 500,
+    "kb": 20.3,
+    "dh": "071b3f6f5b56661c",
+    "sha": "30c6a1db",
+    "ts": 1797291844
+   }
+  ],
+  "pages": {
+   "https://www.tradeindia.com/products/100-organic-25-kg-fresh-a-grade-premium-quality-super-nandi-desiccated-coconut-powder-7842372.html": "11 फोटो-लिंक",
+   "https://www.indiamart.com/proddetail/desiccated-coconut-powder-21101858748.html": "HTTP 429"
+  },
+  "rej": {
+   "https://cpimg.tistatic.com/10734671/s/4/Organic-Coconut-Powder..jpg": "300px से छोटी (200×200)",
+   "https://cpimg.tistatic.com/08344810/s/4/Coconut-Powder-Packaging-Pouch.jpg": "300px से छोटी (200×200)"
+  },
+  "why": ""
+ },
+ "g-supreme-register-180-pages": {
+  "name": "SUPREME REGISTER 180 PAGES",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/180p-ace-supreme-practical-note-book-2854275588530.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-tapi-imali-ball-toffee-jar-125-loose-1-p-pc": {
+  "name": "TAPI IMALI BALL TOFFEE 1 PC",
+  "files": [
+   {
+    "f": "g-tapi-imali-ball-toffee-jar-125-loose-1-p-pc_1.jpg",
+    "url": "https://kanpurgrocers.odoo.com/web/image/product.product/20/image_1920?unique=58d0f0c",
+    "page": "https://kanpurgrocers.odoo.com/shop/tapi-imli-ball-toffee-20",
+    "host": "kanpurgrocers.odoo.com",
+    "w": 451,
+    "h": 600,
+    "kb": 30.0,
+    "dh": "0e07131105030303",
+    "sha": "bdf10fba",
+    "ts": 1797291881
+   }
+  ],
+  "pages": {
+   "https://kanpurgrocers.odoo.com/shop/tapi-imli-ball-toffee-20": "2 फोटो-लिंक"
+  },
+  "rej": {
+   "https://kanpurgrocers.odoo.com/web/image/product.template/20/image_1024?unique=58d0f0c": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-think-light-lighter-20": {
+  "name": "THINK LIGHT UNIGLOW LIGHTER ₹20",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/cigarette-lighter-2857460795448.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-til-papdi-500-g-kamlesh": {
+  "name": "TIL PAPDI 500 G (BADAM PISTA ELAICHI)",
+  "files": [
+   {
+    "f": "g-til-papdi-500-g-kamlesh_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/sweet-mithai/z/b/q/1000-till-papdi-gajak-pack-of-2-2-til-papadi-shivam-original-imahsuhdnpckrhye.jpeg?q=70",
+    "page": "https://www.flipkart.com/shivam-till-papdi-gajak/p/itmc018860c49044",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1289,
+    "kb": 35.8,
+    "dh": "01054c2a7072501f",
+    "sha": "3f749a5b",
+    "ts": 1797291923
+   },
+   {
+    "f": "g-til-papdi-500-g-kamlesh_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/sweet-mithai/c/y/a/1500-till-papdi-gajak-pack-of-2-3-til-papadi-shivam-original-imah6ue78gsnuszy.jpeg?q=70",
+    "page": "https://www.flipkart.com/shivam-till-papdi-gajak/p/itmc018860c49044",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1118,
+    "kb": 35.8,
+    "dh": "0873c55731392900",
+    "sha": "0e986fb8",
+    "ts": 1797291927
+   },
+   {
+    "f": "g-til-papdi-500-g-kamlesh_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/sweet-mithai/r/z/3/1500-till-papdi-gajak-pack-of-2-3-til-papadi-shivam-original-imah6ue7v5yhtg9m.jpeg?q=70",
+    "page": "https://www.flipkart.com/shivam-till-papdi-gajak/p/itmc018860c49044",
+    "host": "www.flipkart.com",
+    "w": 1477,
+    "h": 1500,
+    "kb": 23.3,
+    "dh": "f08c8e96968e8cb0",
+    "sha": "8ba9c5c9",
+    "ts": 1797291931
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/shivam-till-papdi-gajak/p/itmc018860c49044": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-tirupati-double-side-foam-tape-pc": {
+  "name": "TIRUPATI DOUBLE SIDE FOAM TAPE 1 YDS",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/double-sided-foam-tape-2854913610248.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-tirupati-double-side-foam-tape-24mm-roll": {
+  "name": "TIRUPATI DOUBLE SIDE FOAM TAPE 24MM ROLL",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/1-inch-double-sided-adhesive-foam-3m-attachment-tape-4-meter-2854514066988.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-toor-dal-500-g-packed": {
+  "name": "TOOR DAL 500 G (PACKED)",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/10000444/bb-royal-toor-dalarhar-dal-desi-500-g-pouch/": "HTTP 403",
+   "https://www.jiomart.com/p/groceries/good-life-toor-dal-500-g/491187263": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/10000444_1-bb-royal-toor-dalarhar-dal-desi-500-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/10000444_2-bb-royal-toor-dalarhar-dal-desi-500-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/10000444_3-bb-royal-toor-dalarhar-dal-desi-500-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/10000444_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/10000444_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-toy-car-candy-5": {
+  "name": "TOY CAR CANDY ₹5",
+  "files": [],
+  "pages": {
+   "https://m.indiamart.com/proddetail/car-candy-toy-2859246698112.html": "HTTP 429",
+   "https://www.indiamart.com/proddetail/plastic-car-candy-toy-2849224529462.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-transparent-packing-tape-roll": {
+  "name": "TRANSPARENT PACKING TAPE ROLL",
+  "files": [
+   {
+    "f": "g-transparent-packing-tape-roll_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/hardware-tape/d/t/t/1-65-super-clear-transparent-packing-tape-2-inch-48mm-x-65-meter-original-imahmm32aebjgdcg.jpeg?q=70",
+    "page": "https://www.flipkart.com/ank-super-clear-transparent-packing-tape-2-inch-48mm-x-65-meter-cm-single-sided/p/itm9ba6551e3db30",
+    "host": "www.flipkart.com",
+    "w": 1497,
+    "h": 1500,
+    "kb": 39.3,
+    "dh": "0e1f73617133170f",
+    "sha": "dc739a2c",
+    "ts": 1797292109
+   },
+   {
+    "f": "g-transparent-packing-tape-roll_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/hardware-tape/d/h/x/1-65-super-clear-transparent-packing-tape-2-inch-48mm-x-65-meter-original-imahmm32znurm22k.jpeg?q=70",
+    "page": "https://www.flipkart.com/ank-super-clear-transparent-packing-tape-2-inch-48mm-x-65-meter-cm-single-sided/p/itm9ba6551e3db30",
+    "host": "www.flipkart.com",
+    "w": 1129,
+    "h": 1500,
+    "kb": 37.5,
+    "dh": "3b2f0f1f1b1b1b19",
+    "sha": "531c4910",
+    "ts": 1797292113
+   },
+   {
+    "f": "g-transparent-packing-tape-roll_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/hardware-tape/d/z/z/4-150-super-clear-tape-2-inch-48-mm-65-m-transparent-packing-original-imahk3vt4jy7wkw8.jpeg?q=70",
+    "page": "https://www.flipkart.com/ank-super-clear-transparent-packing-tape-2-inch-48mm-x-65-meter-cm-single-sided/p/itm9ba6551e3db30",
+    "host": "www.flipkart.com",
+    "w": 1368,
+    "h": 1500,
+    "kb": 37.9,
+    "dh": "1d2f073333171f7f",
+    "sha": "5f4fac72",
+    "ts": 1797292117
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/ank-super-clear-transparent-packing-tape-2-inch-48mm-x-65-meter-cm-single-sided/p/itm9ba6551e3db30": "6 फोटो-लिंक",
+   "https://www.flipkart.com/flexo-transparent-packing-tape-100-m-single-sided/p/itm7bc67ad70a15b": "3 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-transparent-tape-small-roll": {
+  "name": "TRANSPARENT TAPE SMALL ROLL",
+  "files": [
+   {
+    "f": "g-transparent-tape-small-roll_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40347276_1-cubic-transparent-tape-25-cm-small-6-pcs.jpg",
+    "page": "https://www.bigbasket.com/pd/40347276/cubic-transparent-tape-25-cm-small-6-pcs/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 16.9,
+    "dh": "6161557169717971",
+    "sha": "882a9c1b",
+    "ts": 1797292151
+   },
+   {
+    "f": "g-transparent-tape-small-roll_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40347276_2-cubic-transparent-tape-25-cm-small-6-pcs.jpg",
+    "page": "https://www.bigbasket.com/pd/40347276/cubic-transparent-tape-25-cm-small-6-pcs/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 13.6,
+    "dh": "694d717171714161",
+    "sha": "526b5b00",
+    "ts": 1797292155
+   },
+   {
+    "f": "g-transparent-tape-small-roll_3.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40347276_3-cubic-transparent-tape-25-cm-small-6-pcs.jpg",
+    "page": "https://www.bigbasket.com/pd/40347276/cubic-transparent-tape-25-cm-small-6-pcs/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 33.2,
+    "dh": "e56569797161414d",
+    "sha": "9d61c20a",
+    "ts": 1797292160
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40347276/cubic-transparent-tape-25-cm-small-6-pcs/": "HTTP 403",
+   "https://www.flipkart.com/gadgetschroma-65-meter-length-24mm-1-inch-small-cello-tape-manual/p/itm6905987cd49ae": "7 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-tree-birds-vanilla-special-essence-100-m": {
+  "name": "TREE BIRDS VANILLA SPECIAL ESSENCE 100 ML",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/tree-birds-vanilla-jm-52-food-flavor-powder-2856403578062.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-urad-dal-dhuli-500-g-packed": {
+  "name": "URAD DAL DHULI 500 G (PACKED)",
+  "files": [
+   {
+    "f": "g-urad-dal-dhuli-500-g-packed_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40344222_1-bharat-organics-unpolished-urad-dal-white-dhuli-500-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40344222/bharat-organics-unpolished-urad-dal-white-dhuli-500-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 34.5,
+    "dh": "131323232b2b2b2b",
+    "sha": "7c7fea4f",
+    "ts": 1797292265
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40064999/just-organik-urad-dal-dhuli-500-g/": "HTTP 403",
+   "https://www.bigbasket.com/pd/40344222/bharat-organics-unpolished-urad-dal-white-dhuli-500-g/": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40064999_1-just-organik-urad-dal-dhuli-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40064999_2-just-organik-urad-dal-dhuli-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40064999_3-just-organik-urad-dal-dhuli-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40064999_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40064999_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40344222_2-bharat-organics-unpolished-urad-dal-white-dhuli-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40344222_3-bharat-organics-unpolished-urad-dal-white-dhuli-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40344222_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40344222_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "g-urad-sabut-kali-500-g-packed": {
+  "name": "URAD SABUT KALI 500 G (PACKED)",
+  "files": [
+   {
+    "f": "g-urad-sabut-kali-500-g-packed_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40363337_1-mangat-ram-pulses-unpolished-urad-sabut-500-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40363337/mangat-ram-pulses-unpolished-urad-sabut-500-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.5,
+    "dh": "2b4d654d71710721",
+    "sha": "c95e7f22",
+    "ts": 1797292316
+   },
+   {
+    "f": "g-urad-sabut-kali-500-g-packed_2.jpg",
+    "url": "https://rukminim3.flixcart.com/image/480/640/l4u7vrk0/pulses/a/f/q/2-urad-sabut-4-urad-dal-rajdhani-original-imagfnhpgkaganpn.jpeg?q=20",
+    "page": "https://www.flipkart.com/rajdhani-black-urad-dal-whole/p/itmf6y2dq3grzgwr",
+    "host": "www.flipkart.com",
+    "w": 480,
+    "h": 486,
+    "kb": 38.0,
+    "dh": "3331313131331133",
+    "sha": "55443c28",
+    "ts": 1797292341
+   },
+   {
+    "f": "g-urad-sabut-kali-500-g-packed_3.jpg",
+    "url": "https://rukminim3.flixcart.com/image/1600/1600/l4x2rgw0/pulses/o/n/a/2-urad-sabut-4-urad-dal-rajdhani-original-imagfphzf7dmmm3v.jpeg?q=80",
+    "page": "https://www.flipkart.com/rajdhani-black-urad-dal-whole/p/itmf6y2dq3grzgwr",
+    "host": "www.flipkart.com",
+    "w": 1600,
+    "h": 1225,
+    "kb": 37.5,
+    "dh": "00838f8b87859988",
+    "sha": "23dfee87",
+    "ts": 1797292354
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40363337/mangat-ram-pulses-unpolished-urad-sabut-500-g/": "HTTP 403",
+   "https://www.flipkart.com/rajdhani-black-urad-dal-whole/p/itmf6y2dq3grzgwr": "8 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40363337_2-mangat-ram-pulses-unpolished-urad-sabut-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40363337_3-mangat-ram-pulses-unpolished-urad-sabut-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40363337_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40363337_2.jpg": "HTTP 404",
+   "https://rukminim3.flixcart.com/image/300/300/l4u7vrk0/pulses/a/f/q/2-urad-sabut-4-urad-dal-rajdhani-original-imagfnhpgkaganpn.jpeg": "300px से छोटी (297×300)",
+   "https://rukminim3.flixcart.com/image/1600/1600/l4u7vrk0/pulses/a/f/q/2-urad-sabut-4-urad-dal-rajdhani-original-imagfnhpgkaganpn.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/1000/1000/l4u7vrk0/pulses/a/f/q/2-urad-sabut-4-urad-dal-rajdhani-original-imagfnhpgkaganpn.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/480/480/l4u7vrk0/pulses/a/f/q/2-urad-sabut-4-urad-dal-rajdhani-original-imagfnhpgkaganpn.jpeg?q=20": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-vi-brand-magaj-melon-seeds-sortex-1-kg": {
+  "name": "VI BRAND MAGAJ (MELON SEEDS) SORTEX 1 KG",
+  "files": [
+   {
+    "f": "g-vi-brand-magaj-melon-seeds-sortex-1-kg_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40112886_2-best-price-tarbooz-magaj-horeca-1-kg.jpg",
+    "page": "https://www.bigbasket.com/pd/40112886/best-price-tarbooz-magaj-horeca-1-kg/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.4,
+    "dh": "cd4f25622b350c25",
+    "sha": "ca5606c6",
+    "ts": 1797292392
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40112886/best-price-tarbooz-magaj-horeca-1-kg/": "HTTP 403",
+   "https://www.flipkart.com/dobariya-watermelon-seeds-tarbuj-magaj-1-kg/p/itm3aede2cff28e8": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40112886_1-best-price-tarbooz-magaj-horeca-1-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40112886_3-best-price-tarbooz-magaj-horeca-1-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40112886_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40112886_2.jpg": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/300/300/kit6hzk0-0/edible-seed/w/x/h/250-pouch-raw-dobariya-whole-original-imafygrgvwerphyu.jpeg": "300px से छोटी (187×300)"
+  },
+  "why": ""
+ },
+ "g-vinayak-cashews-w320-250-g": {
+  "name": "VINAYAK CASHEWS W320 250 G",
+  "files": [
+   {
+    "f": "g-vinayak-cashews-w320-250-g_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40142880_3-regency-cashew-w320-250-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40142880/regency-cashew-w320-250-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 36.2,
+    "dh": "47476763676b4b49",
+    "sha": "7c43b006",
+    "ts": 1797292474
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40142880/regency-cashew-w320-250-g/": "HTTP 403",
+   "https://www.indiamart.com/proddetail/siddhi-vinayak-cashews-nut-23114100548.html": "HTTP 429"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40142880_1-regency-cashew-w320-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40142880_2-regency-cashew-w320-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40142880_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40142880_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "g-vip-disposable-katori": {
+  "name": "VIP DISPOSABLE KATORI PACKET",
+  "files": [
+   {
+    "f": "g-vip-disposable-katori_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40090058_2-ecoware-bowl-340-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/40090058/ecoware-bowl-340-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 8.0,
+    "dh": "000e0703030b0d00",
+    "sha": "eb5a2f6a",
+    "ts": 1797292542
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40090058/ecoware-bowl-340-ml/": "HTTP 403",
+   "https://www.indiamart.com/proddetail/disposable-plastic-food-container-300-ml-2850577622473.html": "HTTP 429"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40090058_1-ecoware-bowl-340-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40090058_3-ecoware-bowl-340-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40090058_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40090058_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-yellow-moong-dal-500-g-loose": {
+  "name": "YELLOW MOONG DAL 500 G",
+  "files": [
+   {
+    "f": "g-yellow-moong-dal-500-g-loose_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40304990_1-truefarm-organic-yellow-moong-dal-500-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40304990/truefarm-organic-yellow-moong-dal-500-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.7,
+    "dh": "6369696969696163",
+    "sha": "a7f040eb",
+    "ts": 1797292591
+   },
+   {
+    "f": "g-yellow-moong-dal-500-g-loose_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/j8rnpu80/pulses/m/j/c/1-moong-dal-moong-dal-un-branded-original-imaeymjgdha3wqts.jpeg?q=70",
+    "page": "https://www.flipkart.com/moong-dal-yellow-split-500g/p/itmewwbtgmpdhy5y",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1134,
+    "kb": 38.3,
+    "dh": "00800f4d0f0e0e00",
+    "sha": "5e9cccac",
+    "ts": 1797292613
+   },
+   {
+    "f": "g-yellow-moong-dal-500-g-loose_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/j8t35ow0/pulses/6/f/c/500-moong-dal-moong-dal-un-branded-original-imaeymjgyqjmhhgb.jpeg?q=70",
+    "page": "https://www.flipkart.com/moong-dal-yellow-split-500g/p/itmewwbtgmpdhy5y",
+    "host": "www.flipkart.com",
+    "w": 1162,
+    "h": 1500,
+    "kb": 39.3,
+    "dh": "032b3b3333332323",
+    "sha": "ab33dd96",
+    "ts": 1797292617
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40304990/truefarm-organic-yellow-moong-dal-500-g/": "HTTP 403",
+   "https://www.flipkart.com/moong-dal-yellow-split-500g/p/itmewwbtgmpdhy5y": "6 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40304990_2-truefarm-organic-yellow-moong-dal-500-g.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40304990_3-truefarm-organic-yellow-moong-dal-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40304990_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40304990_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-yummino-vermicelli-1kg": {
+  "name": "YUMMINO VERMICELLI 1KG",
+  "files": [
+   {
+    "f": "g-yummino-vermicelli-1kg_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/vermicelli/2/u/k/1-plain-vermicelli-hard-wheat-semolina-1-plain-bambino-original-imahsnxdxahjstye.jpeg?q=70",
+    "page": "https://www.flipkart.com/bambino-plain-vermicelli-1-kg/p/itmbb2ad185cb458",
+    "host": "www.flipkart.com",
+    "w": 1128,
+    "h": 1500,
+    "kb": 39.9,
+    "dh": "33332b333b1b3b37",
+    "sha": "ecae57b9",
+    "ts": 1797292669
+   },
+   {
+    "f": "g-yummino-vermicelli-1kg_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/vermicelli/b/e/i/1-plain-vermicelli-hard-wheat-semolina-1-plain-bambino-original-imahsnxdhjydffvy.jpeg?q=70",
+    "page": "https://www.flipkart.com/bambino-plain-vermicelli-1-kg/p/itmbb2ad185cb458",
+    "host": "www.flipkart.com",
+    "w": 943,
+    "h": 1500,
+    "kb": 38.4,
+    "dh": "0f0b0b0b0b0b0b2f",
+    "sha": "62a92a7a",
+    "ts": 1797292673
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/60000321/savorit-vermicelli-toasted-1-kg-pouch/": "HTTP 403",
+   "https://www.flipkart.com/bambino-plain-vermicelli-1-kg/p/itmbb2ad185cb458": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/60000321_1-savorit-vermicelli-toasted-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/60000321_2-savorit-vermicelli-toasted-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/60000321_3-savorit-vermicelli-toasted-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/60000321_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/60000321_2.jpg": "HTTP 404",
+   "https://rukminim3.flixcart.com/image/300/300/xif0q/vermicelli/2/u/k/1-plain-vermicelli-hard-wheat-semolina-1-plain-bambino-original-imahsnxdxahjstye.jpeg": "300px से छोटी (226×300)"
+  },
+  "why": ""
+ },
+ "g-zodiac-comb-5in": {
+  "name": "ZODIAC COMB 5 INCH",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/zodiac-hair-comb-23170784862.html": "HTTP 429",
+   "https://www.indiamart.com/proddetail/zodiac-nwd-16-neem-wood-comb-2854457752597.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
  }
 }
