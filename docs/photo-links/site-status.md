@@ -10,45 +10,96 @@ Rule: per product only 1-2 photos (front, back); product, size and pack design m
 
 | Site | Status | Pages tried | Photos taken | Problems |
 |---|---|---|---|---|
+| aapkabazar.co | ✅ works | 12 | 43 |  |
+| bigbasket.com | ✅ works | 80 | 42 | HTTP 403 ×79 |
 | 2020dryfruits.com | ✅ works | 8 | 40 |  |
-| aapkabazar.co | ✅ works | 7 | 30 |  |
-| flipkart.com | ✅ works | 8 | 10 | HTTP 429 ×4 |
+| flipkart.com | ✅ works | 19 | 35 | HTTP 429 ×4 |
+| jiomart.com | ✅ works | 8 | 21 | page opened, no product photo found (JS-only page) ×2 |
+| rambandhu.com | ✅ works | 5 | 12 |  |
 | topperskit.com | ✅ works | 4 | 10 |  |
-| rapiddeliveryservices.in | ✅ works | 8 | 7 |  |
-| jiomart.com | ✅ works | 2 | 5 | page opened, no product photo found (JS-only page) ×1 |
+| world.openfoodfacts.org | ✅ works | 2 | 10 | page opened, no product photo found (JS-only page) ×2 |
+| rapiddeliveryservices.in | ✅ works | 9 | 9 |  |
+| indiagatefoods.com | ✅ works | 9 | 9 |  |
+| budgetbazaar.online | ✅ works | 8 | 8 | page opened, no product photo found (JS-only page) ×3 |
 | knowhowartcraft.com | ✅ works | 1 | 5 |  |
 | kheliyatoys.com | ✅ works | 1 | 5 |  |
+| fetchnbuy.in | ✅ works | 5 | 4 |  |
 | panchanathanstores.com | ✅ works | 1 | 4 |  |
 | harmalstore.com | ✅ works | 1 | 3 |  |
+| neelamfoodlandmumbai.com | ✅ works | 1 | 3 |  |
+| instamart.in | ✅ works | 1 | 3 |  |
+| hyperpure.com | ✅ works | 1 | 3 |  |
+| sssupermart.com | ✅ works | 1 | 3 |  |
+| itsybitsy.in | ✅ works | 1 | 3 |  |
+| tradeindia.com | ✅ works | 1 | 3 |  |
+| raajkart.com | ✅ works | 7 | 2 |  |
+| bikaji.com | ✅ works | 7 | 2 |  |
+| zofoss.com | ✅ works | 3 | 2 |  |
+| ducem.ae | ✅ works | 2 | 2 |  |
 | bbag.in | ✅ works | 2 | 2 |  |
 | shreemahavir.in | ✅ works | 2 | 2 |  |
+| rkbazar.in | ✅ works | 2 | 2 |  |
 | kundantraders.co.in | ✅ works | 1 | 2 |  |
-| zofoss.com | ✅ works | 1 | 1 |  |
+| bighypermart.in | ✅ works | 1 | 2 |  |
+| giftsandpens.com | ✅ works | 1 | 2 |  |
 | foodpremium.co.in | ✅ works | 1 | 1 |  |
 | quickcartapp.in | ✅ works | 1 | 1 |  |
-| fetchnbuy.in | ✅ works | 1 | 1 |  |
 | storeinfinity.in | ✅ works | 1 | 1 |  |
+| spsfrozenmart.com | ✅ works | 1 | 1 |  |
+| suvidhasupermart.com | ✅ works | 1 | 1 |  |
+| starquik.com | ✅ works | 1 | 1 |  |
+| tawarereliablefoodhub.com | ✅ works | 1 | 1 |  |
+| zipgro.in | ✅ works | 1 | 1 |  |
+| kakatraders.in | ✅ works | 1 | 1 |  |
+| agamyastore.com | ✅ works | 1 | 1 |  |
+| ikart.in | ✅ works | 1 | 1 |  |
+| roshansupermarket.in | ✅ works | 1 | 1 |  |
+| mystore.in | ✅ works | 1 | 1 | page opened, no product photo found (JS-only page) ×1 |
+| pelicanconfpvtltd.com | ✅ works | 1 | 1 |  |
+| pharmeasy.in | ✅ works | 1 | 1 |  |
+| mydukaan.io | ✅ works | 1 | 1 |  |
+| vasudevcommodity.in | ✅ works | 1 | 1 |  |
 | bbassets.com | ✅ works | 0 | 1 |  |
 | cdn.grofers.com | ✅ works | 0 | 1 |  |
-| bigbasket.com | ⛔ blocks automated download | 20 | 0 | HTTP 403 ×20 |
+| images.apollo247.in | ✅ works | 0 | 1 |  |
+| indiamart.com | ⛔ blocks automated download | 38 | 0 | HTTP 429 ×38 |
 | domsindia.com | ⚠️ opens, but photos not usable | 12 | 0 |  |
-| raajkart.com | ⚠️ opens, but photos not usable | 5 | 0 |  |
+| zepto.com | ⚠️ opens, no photos found | 8 | 0 | page opened, no product photo found (JS-only page) ×8 |
+| blinkit.com | ⛔ blocks automated download | 6 | 0 | HTTP 403 ×6 |
+| souqalbuhair.com | ⛔ blocks automated download | 5 | 0 | HTTP 403 ×5 |
+| nainji.in | ⚠️ opens, but photos not usable | 5 | 0 | page opened, no product photo found (JS-only page) ×4 |
+| savourindia.com | ⚠️ opens, no photos found | 5 | 0 | URLError ×4; रुकावट (captcha/access denied) ×1 |
 | swiggy.com | ⚠️ opens, but photos not usable | 4 | 0 | page opened, no product photo found (JS-only page) ×3 |
-| budgetbazaar.online | ⚠️ opens, no photos found | 2 | 0 | page opened, no product photo found (JS-only page) ×2 |
-| zepto.com | ⚠️ opens, no photos found | 2 | 0 | page opened, no product photo found (JS-only page) ×2 |
-| himanshustore.com | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
+| sanglimart.com | ⚠️ opens, no photos found | 4 | 0 | page opened, no product photo found (JS-only page) ×4 |
+| tmdbasket.com | ⛔ blocks automated download | 4 | 0 | HTTP 403 ×4 |
+| himanshustore.com | ⚠️ opens, no photos found | 2 | 0 | page opened, no product photo found (JS-only page) ×2 |
+| fast24delivery.com | ⚠️ opens, no photos found | 2 | 0 | page opened, no product photo found (JS-only page) ×2 |
+| qkart.in | ⚠️ opens, no photos found | 2 | 0 | page opened, no product photo found (JS-only page) ×2 |
+| fortunefoods.com | ⚠️ opens, but photos not usable | 2 | 0 |  |
+| tmdbasket.tmdsuite.com | ⚠️ opens, no photos found | 2 | 0 | HTTP 404 ×2 |
 | jammubasket.com | ⚠️ opens, but photos not usable | 1 | 0 |  |
 | sagatrends.com | ⛔ blocks automated download | 1 | 0 | HTTP 403 ×1 |
 | qualitywala.co.in | ⚠️ opens, but photos not usable | 1 | 0 |  |
 | orangegroceries.com | ⚠️ opens, no photos found | 1 | 0 | HTTP 500 ×1 |
-| qkart.in | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
-| sanglimart.com | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
 | faujimartenterprises.in | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
 | cityhypermart.in | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
 | vinodpustakbhandar.com | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
-| souqalbuhair.com | ⛔ blocks automated download | 1 | 0 | HTTP 403 ×1 |
-| nainji.in | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
 | pujanenterprise.com | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
 | gcecomart.com | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
-| blinkit.com | ⛔ blocks automated download | 1 | 0 | HTTP 403 ×1 |
 | democompany.linker.store | ⛔ blocks automated download | 1 | 0 | HTTP 403 ×1 |
+| shop.amul.com | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
+| speedbazar.co.in | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
+| neerajonlinestore.com | ⚠️ opens, no photos found | 1 | 0 | HTTP 404 ×1 |
+| msmemart.com | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
+| snapto.in | ⚠️ opens, but photos not usable | 1 | 0 |  |
+| shubhavaluecart.in | ⚠️ opens, but photos not usable | 1 | 0 |  |
+| vidyasagarfoods.com | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
+| getdropin.in | ⚠️ opens, but photos not usable | 1 | 0 |  |
+| in-hi.openfoodfacts.org | ⚠️ opens, but photos not usable | 1 | 0 |  |
+| apollopharmacy.in | ⚠️ opens, but photos not usable | 1 | 0 |  |
+| svsmartmart.in | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
+| daarulkitab.com | ⚠️ opens, no photos found | 1 | 0 | HTTP 404 ×1 |
+| sastasundar.com | ⚠️ opens, but photos not usable | 1 | 0 |  |
+| bi-mart.in | ⚠️ opens, but photos not usable | 1 | 0 |  |
+| kokuyocamlin.com | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
+| kiranamarket.com | ⚠️ opens, no photos found | 1 | 0 | HTTP 404 ×1 |
