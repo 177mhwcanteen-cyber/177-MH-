@@ -56,7 +56,7 @@ async def main():
           M[P].g4={kind:'count',total:5555,ts:now-1000,date:d,by:'u2',byName:'मनोहर जी'};S.db.collection(P).doc('g4').set(M[P].g4);await W(150);
           o.stN2=S.galla.length;o.st2=(SG.staffStatus()||{}).t||'';o.own5=/5,555|5555/.test(SG.dayHTML());
           /* पुराने 7 दिन: सिर्फ़ अपनी */
-          const y=dayAdd(d,-1);M['days/'+y+'/galla']={y1:{kind:'count',total:3333,ts:now-864e5,date:y,by:'u3',byName:'मुकेश भाई'}};
+          const y=(()=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')})();M['days/'+y+'/galla']={y1:{kind:'count',total:3333,ts:now-864e5,date:y,by:'u3',byName:'मुकेश भाई'}};
           let ok=true;try{await SG.loadOld()}catch(e){ok=false}o.old=ok;o.oldLeak=JSON.stringify(SG.advAll()).includes('3333');
           try{SG._u&&SG._u()}catch(e){}S.isOwner=true;S.uid='own';S.staff='विक्रम जी';SG._u=SG.listen(d);await W(150);return o}""")
         print(r)
