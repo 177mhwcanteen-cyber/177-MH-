@@ -4,6 +4,7 @@
 
 - `photo-links-GEMINI-50.csv`: Gemini, 50 सामान (गैलरी की पहली खेप); इसकी पंक्तियाँ `docs/photo-links.csv` में भी जोड़ी गई हैं।
 - `photo-links-BATCH-01-GEMINI.csv`: Gemini BATCH-01 (G0001-G0050), `page_url` + `backup_page_url`.
+- `photo-links-BATCH-02-GEMINI.csv`: Gemini BATCH-02 (G0051-G0100). G0079, G0081, G0085: page weight differs from ours (company changed it), use only after checking the photo. IndiaMART pages (G0094-G0100): only photos of that exact product.
 - `177_MH_FIRST_100_PHOTO_LINKS.csv`: ChatGPT की 626-सूची के पहले 100; पंक्तियाँ `docs/photo-links.csv` में भी।
 
 Scripts `scripts/link_photos.py` (main photo candidates → branch foto-web) and `scripts/gallery_photos.py`

@@ -27,6 +27,7 @@ LAST = re.compile(r"amazon|amzn|flipkart|flixcart|rukminim|blinkit|grofers", re.
 COMPANY = re.compile(r"(^|\.)(amul\.com|amul\.coop|banasdairy\.coop|bikaji\.com|haldirams\.com|britannia\.co\.in|parleproducts\.com|"
                      r"nestle\.in|everestspices\.com|domsindia\.com|tataconsumer\.com|dabur\.com|cadbury\.co\.in|coca-colaindia\.com)$", re.I)
 JUNK = re.compile(r"logo|favicon|placeholder|default[-_]?image|sprite|banner|icon|badge|offer|sale|promo|payment|app[-_]?store|play[-_]?store", re.I)
+STOP = {"pack", "pouch", "gram", "grams", "carton", "bottle", "premium", "quality", "box", "with", "free", "pieces", "jar", "retail", "old", "plain"}
 HTML = "text/html,application/xhtml+xml,*/*;q=0.8"
 
 
@@ -51,7 +52,7 @@ def pause():
     time.sleep(2 + random.random())
 
 
-def gallery_links(page):
+def gallery_links(page, name=""):
     """पेज की HTML → (प्रोडक्ट-गैलरी के फोटो-लिंक, कारण)। og/twitter/JSON-LD + दुकान के हिसाब से gallery।"""
     data, why = get(page, accept=HTML)
     if not data:
@@ -89,6 +90,13 @@ def gallery_links(page):
             found += [x.get("src") for x in json.loads(j.decode("utf-8", "ignore"))["product"]["images"] if x.get("src")]
         except Exception:
             pass
+    # 14-12: पेज JS से फोटो भरता हो तो — <img> src/data-src/srcset/zoom में वही फोटो जिसके फ़ाइल-नाम में सामान के नाम के 2+ शब्द हों
+    toks = [t for t in re.findall(r"[a-z]{4,}", name.lower()) if t not in STOP]
+    if len(found) < 3 and len(toks) >= 2:
+        for u in re.findall(r'(?:src|data-src|data-lazy-src|data-zoom-image|data-original|href|srcset)=["\']([^"\'\s]+\.(?:jpe?g|png|webp)[^"\'\s]*)', html, re.I):
+            fn = urllib.parse.unquote(urllib.parse.urlsplit(u).path.rsplit("/", 1)[-1]).lower()
+            if sum(t in fn for t in toks) >= 2:
+                found.append(u)
     out = []
     for u in found:
         u = u.replace("&amp;", "&").replace("\\/", "/").replace("\\u002F", "/").strip()
@@ -193,7 +201,7 @@ def main():
             if rank(pg) == 9 and len(have) + len([c for c in cands if c[0] < 9]) >= PER:
                 rec["pages"][pg] = "छोड़ा — दूसरी जगह से काफ़ी फोटो"; continue
             pause()
-            gl, why = gallery_links(pg)
+            gl, why = gallery_links(pg, it.get("name", ""))
             rec["pages"][pg] = why or f"{len(gl)} फोटो-लिंक"
             cands += [(rank(pg), u, pg) for u in gl]
         cands.sort(key=lambda c: c[0])

@@ -32,6 +32,10 @@ def main():
     repo, gd, out = a[0], a[1], a[2]
     opt = lambda k: [x for x in (a[a.index(k) + 1] if k in a else "").split(",") if x]
     idx = json.load(open(os.path.join(gd, "g", "index.json"), encoding="utf-8"))
+    try:
+        jn = json.load(open(os.path.join(repo, "docs/gallery-jaanch.json"), encoding="utf-8"))
+    except Exception:
+        jn = {}
     items = load_items(repo)
     ids = opt("--ids") or list(idx)
     skip = set(opt("--skip"))
@@ -68,6 +72,8 @@ def main():
                       ("" if fs else "क्यों नहीं: " + (rec.get("why") or "")[:30])):
                 if l:
                     d.text((tx, yy), l, fill="#555", font=f2); yy += 20
+            if (jn.get(pid) or {}).get("note"):
+                d.text((tx, yy), jn[pid]["note"][:42], fill="#b00", font=f2); yy += 20
             blk = [h for p, h in (rec.get("pages") or {}).items() if not h.endswith("फोटो-लिंक")]
             if blk:
                 d.text((tx, yy), ("पेज: " + blk[0])[:40], fill="#b00", font=f2)
