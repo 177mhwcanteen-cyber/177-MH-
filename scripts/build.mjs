@@ -29,6 +29,8 @@ await build({ entryPoints: [path.join(W, "src/echarts.js")], bundle: true, minif
 for (const f of ["index.html", "display.html", "pehchan.json", "se-platform.js", "se-delta.js", "se-reads.js", "se-dbc.js", "se-features.js", "se-nutri.js", "se-route.js", "se-pay.js", "se-bill.js", "se-stock.js", "se-intake.js", "se-market.js", "se-label.js", "se-receipt.js", "se-quick.js", "se-photo.js", "se-bcode.js", "se-rack.js", "se-rkx.js", "se-menu.js", "se-pehchan.js", "se-transfer.js", "se-ring.js", "se-kharid.js", "se-packs.js", "se-khula.js", "se-desk.js", "se-sabji.js", "se-claude.js", "se-slim.js", "se-fast.js", "se-disp.js", "se-xyz.js", "se-qpad.js", "se-wt.js", "se-lbx.js", "se-tob.js", "se-audit.js", "se-parchi.js", "se-dena.js","se-adv.js","se-foto.js", "se-inv.js", "se-salah.js", "se-patri.js", "se-dem.js", "se-aaj.js", "se-scx.js", "se-saathi.js", "se-polish.js", "se-fastprint.js", "se-orail.js", "se-watch.js", "se-plus.js", "se-online.js", "se-galla.js", "se-charts.js", "se-pchk.js", "se-mrp.js", "se-mtag.js", "se-prnguard.js", "se-repx.js", "se-bbar.js", "se-rpt.js", "se-night.js", "se-sar.js", "se-health.js", "se-bkp.js", "se-apk.js", "se-gtk.js", "se-khata.js", "se-sudhar.js", "se-open.js", "se-return.js", "se-items.js", "se-order.js", "h.html", "o.html", "config.js", "manifest.webmanifest", "migrate.json", "icon.png"])
   if (fs.existsSync(path.join(W, f))) cp(path.join(W, f), path.join(OUT, f));
 if (fs.existsSync(path.join(W, "order"))) cp(path.join(W, "order"), path.join(OUT, "order")); /* 🛵 ग्राहक का ऑर्डर पेज (/order/) */
+/* 🖼️ 15-12: ऑर्डर पेज की आगे/पीछे फोटो (order/g) सिर्फ़ वेबसाइट पर — ऐप के ऑफ़लाइन कैश (sw.js) और OTA ज़िप में कभी नहीं (विक्रम जी: बिलिंग में ये कभी लोड न हों) */
+if (fs.existsSync(path.join(OUT, "order", "g"))) fs.rmSync(path.join(OUT, "order", "g"), { recursive: true, force: true });
 if (fs.existsSync(path.join(W, "sounds"))) cp(path.join(W, "sounds"), path.join(OUT, "sounds")); /* 🎵 घंटी की धुनें (ऐप में सुनने को) */
 if (fs.existsSync(path.join(W, "img"))) cp(path.join(W, "img"), path.join(OUT, "img")); else fs.mkdirSync(path.join(OUT, "img"), { recursive: true });
 cp(path.join(R, "node_modules/qrcodejs/qrcode.min.js"), path.join(OUT, "lib/qrcode.min.js"));
@@ -84,6 +86,7 @@ try { new Function(fs.readFileSync(path.join(OUT, "sw.js"), "utf8")); } catch (e
 cp(OUT, DIST);
 /* 📦 सामान की खेपें + असली फोटो: सिर्फ़ वेबसाइट (Pages/CDN) पर — OTA ज़िप में नहीं, ताकि 5000 फोटो के बाद भी अपडेट हल्का रहे */
 for (const d of ["data", "p"]) if (fs.existsSync(path.join(W, d))) cp(path.join(W, d), path.join(DIST, d));
+if (fs.existsSync(path.join(W, "order", "g"))) cp(path.join(W, "order", "g"), path.join(DIST, "order", "g"));
 fs.mkdirSync(path.join(DIST, "update"), { recursive: true });
 const zipName = `bundle-${VERSION}.zip`;
 execSync(`cd "${OUT}" && zip -qr "${path.join(DIST, "update", zipName)}" . -x sw.js "order/*.pdf"`);
