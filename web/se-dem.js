@@ -31,28 +31,31 @@ const WHO=()=>({by:(typeof S!=="undefined"&&S.uid)||"",byName:typeof biller==="f
 const toastS=m=>{try{if(typeof toast==="function")toast(m)}catch(e){}};
 const REAL=it=>window.SIV&&SIV.real?SIV.real(it):!!it&&it.active!==false&&!it.virtual&&!it.packOf;
 SDM.reads={dsale:0,bills:0,thaila:0,slip:0,sup:0,brand:0};SDM.writes={dsale:0};
-SDM.DAYS=30;SDM.AVG=28;SDM.HOT=7;SDM.SAFE=3;SDM.COVER=14;SDM.LOW=7;SDM.CLIP=3;SDM.DEADMIN=20;
+SDM.PHMAX=6144;SDM.PHN=10;SDM.DAYS=30;SDM.AVG=28;SDM.HOT=7;SDM.SAFE=3;SDM.COVER=14;SDM.LOW=7;SDM.CLIP=3;SDM.DEADMIN=20;
 
 /* ================= A2: शुद्ध हिसाब (टेस्ट: tests/dem.py, node) =================
    ser = खुले दिनों की बिक्री (पुराना→नया, आख़िरी = कल), stock = अभी का स्टॉक (null = गिना नहीं जाता)
    • औसत: आख़िरी 28 दिन; आख़िरी 7 दिन का वज़न 2। • त्योहार-उछाल काट: बिक्री वाले दिनों का बीच का मान (median) × 3 से ऊपर का दिन = उतना ही
-     (कम से कम 4 बिक्री-दिन हों तभी काट)। • दिन बचे = स्टॉक ÷ औसत। • माँगो जब दिन बचे < लाने के दिन (lead, पहले से 2) + 3 सुरक्षा।
-   • सुझाव = 14 दिन की बिक्री − स्टॉक, पेटी (pk) पर ऊपर गोल। • स्टॉक माइनस / गिना नहीं जाता = "count" (⚠ पहले गिनती, सुझाव नहीं)।
+     (4+ बिक्री-दिन = median×3; 14-12: 2-3 बिक्री-दिन = दूसरा सबसे बड़ा (कम से कम 1) ×3; 1 दिन = कोई काट नहीं)। • दिन बचे = स्टॉक ÷ औसत। • माँगो जब दिन बचे < लाने के दिन (lead, पहले से 2) + 3 सुरक्षा।
+   • सुझाव = 14 दिन की बिक्री − स्टॉक, पेटी (pk) पर ऊपर गोल। • स्टॉक माइनस = "count" (⚠ पहले गिनती, सुझाव नहीं)।
+   • 14-12: track:false (स्टॉक गिना ही नहीं जाता, stock=null) = "nt" (⚪ गिना नहीं जाता — धूसर, सुझाव नहीं, "पहले गिनें" में नहीं गिना)।
    • सारे दिन (कम से कम 20 खुले दिन) 0 बिक्री = "dead" (🪦 मरा माल, माँग में नहीं)। */
 const med=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 SDM.calc=function(ser,stock,o){o=o||{};ser=(ser||[]).map(n);const lead=o.lead!=null?n(o.lead):2,safe=o.safe!=null?n(o.safe):SDM.SAFE,cover=o.cover||SDM.COVER,pk=Math.max(1,Math.round(n(o.pk)||1));
-  const L=ser.slice(-SDM.AVG),nz=L.filter(x=>x>0),m=med(nz),cap=nz.length>=4?m*SDM.CLIP:Infinity;
+  const L=ser.slice(-SDM.AVG),nz=L.filter(x=>x>0),m=med(nz),sz=[...nz].sort((a,b)=>a-b);
+  const cap=nz.length>=4?m*SDM.CLIP:nz.length>=2?Math.max(1,sz[sz.length-2])*SDM.CLIP:Infinity;
   let sw=0,sv=0;L.forEach((x,i)=>{const w=i>=L.length-SDM.HOT?2:1;sw+=w;sv+=w*Math.min(x,cap)});
   const avg=sw?sv/sw:0,sum=ser.reduce((a,x)=>a+x,0),clip=L.filter(x=>x>cap).length;
   const r={avg:Math.round(avg*1000)/1000,cap:isFinite(cap)?R2(cap):null,clip,sum:R2(sum),dl:null,need:false,sugg:0,st:"ok",lead,pk};
   if(stock!=null&&n(stock)<-0.001){r.st="count";return r}  /* माइनस = गड़बड़ → पहले गिनती (मरा माल से भी पहले) */
   if(sum<=0&&ser.length>=(o.deadMin||SDM.DEADMIN)){r.st="dead";r.dl=stock==null?null:(n(stock)>0?Infinity:0);return r}
-  if(stock==null||!isFinite(n(stock))){r.st="count";return r}
+  if(stock==null){r.st="nt";return r}  /* 14-12: गिना नहीं जाता — अलग हाल, सुझाव नहीं */
+  if(!isFinite(Number(stock))){r.st="count";return r}
   const st=n(stock);r.dl=avg>0?Math.round(st/avg*10)/10:(st>0?Infinity:0);
   r.need=avg>0&&r.dl<lead+safe;
   if(r.need){const raw=Math.max(1,Math.ceil(cover*avg-st-1e-9));r.sugg=Math.ceil(raw/pk)*pk}
   r.st=st<=0?"out":r.dl<SDM.LOW?"low":"ok";return r};
-SDM.ST={ok:["🟢","है"],low:["🟡","कम"],out:["🔴","ख़त्म"],count:["⚠","पहले गिनती"],dead:["🪦","मरा माल"]};
+SDM.ST={ok:["🟢","है"],low:["🟡","कम"],out:["🔴","ख़त्म"],count:["⚠","पहले गिनती"],nt:["⚪","गिना नहीं जाता"],dead:["🪦","मरा माल"]};
 
 /* ---------- A1: कंपनी ---------- */
 SDM.BUILTIN=["CADBURY","BIKAJI","EVEREST","AMUL","HALDIRAM","PARLE","BRITANNIA","NESTLE","MDH","TATA","DABUR","PATANJALI","ITC","SUNFEAST","LAYS","KURKURE","COLGATE","HUL",
@@ -101,12 +104,17 @@ const pIdx=()=>{const P=purchAll(),k=P.length+"|"+P.reduce((a,p)=>a+(p.ts||0),0)
   for(const p of P){if(!p||p.cancelled||!p.supName)continue;for(const l of p.lines||[]){if(!l||!l.id)continue;const x=IT(l.id),id=x&&x.packOf?x.packOf:l.id;if(!M[id]||String(p.date||"")>String(M[id].date||""))M[id]=p}}
   PIX={k,M};return M};
 const purchAll=()=>{if(typeof S==="undefined")return [];const seen=new Set(),out=[];[...(S.purch||[]),...(S.purchHist||[])].forEach(p=>{if(p&&!seen.has(p.id)){seen.add(p.id);out.push(p)}});return out};
-/* सप्लायर कौन: मालिक का चुना → खरीद-बही (id → बारकोड → नाम) → इस फोन की खरीद (मालिक) → सामान का supplier खाना */
-SDM.supOf=function(it){if(!it)return {s:"",src:""};if(SUPD.M[it.id])return {s:SDM.supName(SUPD.M[it.id]),src:"own"};const J=SDM.sj||{};
-  let x=(J.items||{})[it.id];if(!x&&J.bc)for(const c of codesOf(it)){if(J.bc[c]){x=J.bc[c];break}}
-  if(!x&&J.nm){const k=String(it.name||"").replace(/\s+/g," ").trim().toUpperCase();x=J.nm[k]}
-  if(x&&x.s)return {s:SDM.supName(x.s),src:"bahi",d:x.d,pk:x.pk,q:x.q};
-  const best=pIdx()[it.id];if(best)return {s:SDM.supName(best.supName),src:"app",d:best.date};
+/* सप्लायर कौन: मालिक का चुना → खरीद-बही (id → बारकोड → नाम; 14-12: न मिले तो इसके पैकेट वाले सामान (packOf) से, पीस में) → इस फोन की खरीद (मालिक) → सामान का supplier खाना
+   PI = pIdx() एक बार (SDM.rows/bagGroups देते हैं) — हर सामान पर दोबारा नहीं */
+const jLook=(J,it)=>{let x=(J.items||{})[it.id];if(!x&&J.bc)for(const c of codesOf(it)){if(J.bc[c]){x=J.bc[c];break}}
+  if(!x&&J.nm){const k=String(it.name||"").replace(/\s+/g," ").trim().toUpperCase();x=J.nm[k]}return x&&x.s?x:null};
+let PKO=null;const pkOf=()=>{const M={};ITEMS().forEach(x=>{if(x&&x.packOf&&n(x.perPack)>0&&x.active!==false)(M[x.packOf]=M[x.packOf]||[]).push(x)});return M};
+SDM.supOf=function(it,PI){if(!it)return {s:"",src:""};if(SUPD.M[it.id])return {s:SDM.supName(SUPD.M[it.id]),src:"own"};const J=SDM.sj||{};
+  const x=jLook(J,it);if(x)return {s:SDM.supName(x.s),src:"bahi",d:x.d,pk:x.pk,q:x.q};
+  /* 📦 पैकेट (packOf = यह पीस) खरीद-बही में — पेटी = पैकेट/पेटी × perPack पीस (SDM.pack जैसा, पीस में) */
+  if(!it.packOf)for(const pp of (PKO||(PKO=pkOf()))[it.id]||[]){const y=jLook(J,pp);if(!y)continue;const per=n(pp.perPack);
+    return {s:SDM.supName(y.s),src:"bahi",d:y.d,pk:Math.round((n(y.pk)>1?n(y.pk):1)*per),q:y.q!=null?R2(n(y.q)*per):y.q,via:pp.id}}
+  const best=(PI||pIdx())[it.id];if(best)return {s:SDM.supName(best.supName),src:"app",d:best.date};
   if(it.supplier)return {s:SDM.supName(it.supplier),src:"item"};return {s:"",src:""}};
 let PKM=null;const pkMap=()=>{const M={};ITEMS().forEach(x=>{if(x&&x.packOf&&n(x.perPack)>1&&x.active!==false&&!M[x.packOf])M[x.packOf]=n(x.perPack)});return M};
 SDM.pack=function(it,sp){const s=sp||SDM.supOf(it);if(s.pk>1)return Math.round(s.pk);const pm=PKM||pkMap();if(pm[it.id])return Math.round(pm[it.id]);
@@ -116,26 +124,42 @@ SDM.SUPS=()=>{const set=new Set();Object.values((SDM.sj||{}).items||{}).forEach(
   ((typeof S!=="undefined"&&S.suppliers)||[]).forEach(x=>x&&x.name&&set.add(SDM.supName(x.name)));Object.values(SUPD.M||{}).forEach(x=>set.add(SDM.supName(x)));return [...set].filter(Boolean).sort()};
 
 /* ---------- बिक्री का सार: days/<d>/meta/dsale (एक बार लिखा, फिर सिर्फ़ 1 doc) ---------- */
+/* 🛡 14-12 (जाँच): कमज़ोर/बंद नेट पर पढ़ाई ग़लत/खाली न हो — बिल और dsale सिर्फ़ सर्वर से ({source:"server"}); सर्वर न मिले तो cache/SRR से
+   दिखाओ पर न लिखो, न याद रखो। dsale लिखना + फोन की याद सिर्फ़ जब n>0 और दिन ≤ आज−2 (कल = गिनो पर पक्का नहीं — देर से चढ़े बिल)।
+   a (₹) सिर्फ़ मालिक का फोन लिखे/रखे; साथी के फोन q/n ही (नियम 10)। याद से बाहर वाली (t:1) सिर्फ़ इस बार की। */
 let DS=LS.g("sdm_ds",{})||{};
-const dsKeep=()=>{const lim=dAdd(T(),-(SDM.DAYS+10));Object.keys(DS).forEach(d=>{if(d<lim)delete DS[d]});LS.s("sdm_ds",DS)};
+const DCUT=()=>dAdd(T(),-2);
+const dsKeep=()=>{const lim=dAdd(T(),-(SDM.DAYS+10)),cut=DCUT(),O=own(),keep={};Object.keys(DS).forEach(d=>{if(d<lim){delete DS[d];return}const x=DS[d];
+  if(!x||x.t||d>cut||!(n(x.n)>0))return;keep[d]=O?x:{v:1,q:x.q||{},n:n(x.n)}});LS.s("sdm_ds",keep)};
 SDM.daySum=function(bills){const st=window.SIV&&SIV.stat?SIV.stat(bills):{};const q={},a={};Object.entries(st).forEach(([id,o])=>{if(o.q){q[id]=R2(o.q);a[id]=Math.round(n(o.amt))}});
   return {v:1,q,a,n:(bills||[]).filter(b=>b&&!b.cancelled&&b.mode!=="inst").length}};
 SDM.days=()=>{const t=T(),L=[];for(let i=SDM.DAYS;i>=1;i--)L.push(dAdd(t,-i));return L};
-SDM.loadDay=async function(d,force){if(!force&&DS[d])return DS[d];const db=DB();
-  if(!db){if(window.SRR&&SRR.dayBills){try{const b=await SRR.dayBills(d);const s=SDM.daySum(b);if(s.n)DS[d]=s;return s}catch(e){}}return null}
-  const ref=db.doc("days/"+d+"/meta/dsale");let ex=null;
-  try{const g=await ref.get();SDM.reads.dsale++;ex=g&&g.exists?g.data():null}catch(e){return null}
-  if(ex&&ex.v===1&&!force){DS[d]={v:1,q:ex.q||{},a:ex.a||{},n:n(ex.n)};return DS[d]}
-  let bills=[];try{bills=window.SRR&&SRR.dayBills?await SRR.dayBills(d):(await db.collection("days/"+d+"/bills").get()).docs.map(x=>x.data())}catch(e){return null}
-  SDM.reads.bills+=bills.length;const s=SDM.daySum(bills);DS[d]=s;
-  if(d<T()&&(!ex||(force&&n(ex.n)!==s.n))){try{await ref.set({...s,ts:Date.now(),...WHO()});SDM.writes.dsale++}catch(e){}}  /* सिर्फ़ बीते दिन; पहले से हो तो नहीं (मालिक का 🔄 = बिल-गिनती बदली हो तो) */
-  return s};
+/* याद में रखो: ok = सर्वर से पक्का + दिन ≤ आज−2 → फोन की याद; नहीं तो सिर्फ़ इस बार (t:1)। n=0 = याद में नहीं (अगली बार फिर देखो) */
+const dsPut=(d,s,ok)=>{const x={v:1,q:(s&&s.q)||{},n:n(s&&s.n),...(own()&&s&&s.a?{a:s.a}:{})};if(x.n>0){if(!(ok&&d<=DCUT()))x.t=1;DS[d]=x}return x};
+/* 14-12: कल का दिन (याद में पक्का नहीं) — फ़ोन में 6 घंटे तक वही, हर बार ऐप खुलने पर कल के बिल दोबारा न पढ़ें (Firebase सीमा) */
+const YK="sdm_y",yGet=d=>{try{const y=JSON.parse(localStorage.getItem(YK)||"null");if(y&&y.d===d&&Date.now()-y.ts<216e5&&!!y.o===own())return y.s}catch(e){}return null},
+  ySet=(d,s)=>{try{localStorage.setItem(YK,JSON.stringify({d,ts:Date.now(),o:own()?1:0,s:{q:s.q,n:s.n,...(own()&&s.a?{a:s.a}:{})}}))}catch(e){}};
+SDM.loadDay=async function(d,force){if(!force&&DS[d])return DS[d];const db=DB(),pers=d<=DCUT();
+  if(!pers&&!force){const y=yGet(d);if(y)return dsPut(d,y,false)}
+  if(!db){if(window.SRR&&SRR.dayBills){try{return dsPut(d,SDM.daySum(await SRR.dayBills(d)),false)}catch(e){}}return null}
+  const ref=db.doc("days/"+d+"/meta/dsale");let ex=null,off=false;
+  if(pers){try{const g=await ref.get({source:"server"});SDM.reads.dsale++;ex=g&&g.exists?g.data():null}
+    catch(e){off=true;try{const g=await ref.get({source:"cache"});ex=g&&g.exists?g.data():null}catch(x){}}
+    /* पहले से लिखा — बस वही (मालिक के फोन पर ₹ न हो = साथी ने लिखा → एक बार बिल से ₹ जोड़ो) */
+    if(ex&&ex.v===1&&!force&&n(ex.n)>0&&(off||!own()||ex.a))return dsPut(d,ex,!off)}
+  let bills=null;
+  if(!off){try{bills=(await db.collection("days/"+d+"/bills").get({source:"server"})).docs.map(x=>x.data());SDM.reads.bills+=bills.length}catch(e){off=true}}
+  if(bills==null){try{bills=window.SRR&&SRR.dayBills?await SRR.dayBills(d):[]}catch(e){bills=[]}}  /* बिना सर्वर: दिखाओ, लिखो/याद मत रखो */
+  const s=SDM.daySum(bills),x=dsPut(d,s,!off);if(!pers&&!off&&s.n>0)ySet(d,s);
+  if(!off&&pers&&s.n>0&&(!ex||!(n(ex.n)>0)||(force&&n(ex.n)!==s.n)||(own()&&!ex.a))){try{await ref.set({v:1,q:s.q,n:s.n,...(own()?{a:s.a}:{}),ts:Date.now(),...WHO()});SDM.writes.dsale++}catch(e){}}
+  /* सिर्फ़ ≤ आज−2; पहले से हो तो नहीं (पुराना खाली doc = ठीक करो; मालिक का 🔄 = बिल-गिनती बदली हो तो; मालिक के फोन पर ₹ न हो तो एक बार) */
+  return x};
 let LD=null;SDM.prog="";
-SDM.loadSales=function(force){if(LD&&!force)return LD;LD=(async()=>{const L=SDM.days(),miss=L.filter(d=>!DS[d]);let k=0;if(miss.length)SDM.prog="0/"+miss.length;
+SDM.loadSales=function(force){if(LD&&!force)return LD;LD=(async()=>{const L=SDM.days(),cut=DCUT();Object.keys(DS).forEach(d=>{if(d>cut&&DS[d]&&!DS[d].t)delete DS[d]});/* पुराने ऐप ने कल का भी याद रखा था */const miss=L.filter(d=>!DS[d]);let k=0;if(miss.length)SDM.prog="0/"+miss.length;
     for(let i=0;i<miss.length;i+=4){await Promise.all(miss.slice(i,i+4).map(d=>SDM.loadDay(d).catch(()=>null)));k+=Math.min(4,miss.length-i);SDM.prog=k+"/"+miss.length;
       const p=document.getElementById("sdmProg");if(p)p.textContent="⏳ "+SDM.DAYS+" दिन की बिक्री पढ़ रहे हैं — "+SDM.prog}
     dsKeep();SDM.prog="";return DS})().catch(()=>DS);return LD};
-SDM.refresh=async function(){if(!own())return;for(const d of [1,2,3].map(i=>dAdd(T(),-i)))await SDM.loadDay(d,true);dsKeep();LD=null;await SDM.loadSales()};
+SDM.refresh=async function(){if(!own())return;for(const d of [1,2,3].map(i=>dAdd(T(),-i)))await SDM.loadDay(d,true);/* 🔄 = कल सिर्फ़ दिखाओ, लिखो सिर्फ़ ≤ आज−2 (loadDay) */dsKeep();LD=null;await SDM.loadSales()};
 SDM.todayBills=()=>{try{return typeof S!=="undefined"&&S.billsDate===T()&&Array.isArray(S.dayBills)?S.dayBills:[]}catch(e){return []}};
 
 /* ---------- हर सामान की पंक्ति ---------- */
@@ -143,15 +167,15 @@ SDM.series=function(id,DSx){DSx=DSx||DS;return SDM.days().filter(d=>DSx[d]&&n(DS
 const wk=(id,a,b)=>{let s=0;for(let i=a;i<=b;i++){const x=DS[dAdd(T(),-i)];if(x)s+=n((x.a||{})[id])}return s};
 let RW=null,RWts=0;
 SDM.rows=function(force){if(RW&&!force&&Date.now()-RWts<4000)return RW;SDM.brandIdx();const td=SDM.daySum(SDM.todayBills());
-  PKM=pkMap();
-  RW=ITEMS().filter(REAL).map(it=>{const sp=SDM.supOf(it),stock=it.track?STK(it.id):null,pk=SDM.pack(it,sp),b=SDM.brandOf(it),c=SDM.calc(SDM.series(it.id),stock,{lead:SDM.leadOf(sp.s),pk});
+  PKM=pkMap();PKO=pkOf();const PI=pIdx();
+  RW=ITEMS().filter(REAL).map(it=>{const sp=SDM.supOf(it,PI),stock=it.track?STK(it.id):null,pk=SDM.pack(it,sp),b=SDM.brandOf(it),c=SDM.calc(SDM.series(it.id),stock,{lead:SDM.leadOf(sp.s),pk});
     return {id:it.id,it,nm:NM(it),br:b?(BRK.nm[brKey(b)]||b):"",brk:b?brKey(b):"",gs:b?"":SDM.guess(it),sup:sp.s,ssrc:sp.src,stock,rk:CANON(it.rack),pk,unit:it.unit||"",
       ...c,tq:n(td.q[it.id]),w7:wk(it.id,1,7),p7:wk(it.id,8,14),cost:n(it.cost)}});RWts=Date.now();return RW};
 SDM.groups=function(rows){const G={};for(const r of rows){const k=r.brk||"_local",g=G[k]||(G[k]={k,nm:r.br||"🏷 लोकल / खुला",local:!r.brk,L:[],out:0,low:0,need:0,cnt:0,dead:0,w7:0,p7:0,sug:0});
     g.L.push(r);g.w7+=r.w7;g.p7+=r.p7;if(r.st==="out")g.out++;else if(r.st==="low")g.low++;else if(r.st==="count")g.cnt++;else if(r.st==="dead")g.dead++;if(r.need){g.need++;g.sug+=r.sugg}}
   return Object.values(G).sort((a,b)=>(a.local-b.local)||(b.need-a.need)||(b.out-a.out)||(b.w7-a.w7)||String(a.nm).localeCompare(String(b.nm)))};
 SDM.trend=g=>g.p7>0?Math.round((g.w7-g.p7)/g.p7*100):(g.w7>0?100:0);
-const ORD={out:0,count:1,low:2,ok:3,dead:4};
+const ORD={out:0,count:1,low:2,ok:3,nt:4,dead:5};
 const sortR=L=>[...L].sort((a,b)=>(b.need-a.need)||(ORD[a.st]-ORD[b.st])||((a.dl==null?1e9:a.dl)-(b.dl==null?1e9:b.dl))||a.nm.localeCompare(b.nm));
 
 /* ---------- A3: माँग-थैला (एक doc, सब फोन) ---------- */
@@ -168,7 +192,11 @@ SDM.bagAdd=async function(src,q){q=n(q)||1;const w=WHO(),ts=Date.now();let k,e;
   if(typeof src==="string"){const it=IT(src);if(!it)return null;k=it.id;const old=BAG.L[k];
     if(old){const f=FV();await bput({L:{[k]:{q:f&&f.increment?f.increment(q):n(old.q)+q,ub:w.by,ubName:w.byName,uts:ts}}},()=>{BAG.L[k]={...old,q:R2(n(old.q)+q),ub:w.by,ubName:w.byName,uts:ts}});return BAG.L[k]}
     e={id:it.id,nm:NM(it),q:R2(q),...w,ts}}
-  else{const nm=String(src&&src.nm||"").replace(/\s+/g," ").trim().toUpperCase();if(!nm)return null;k="n_"+ts.toString(36);e={nm,q:R2(q),...w,ts,new:1,...(src.ph?{ph:src.ph}:{})}}
+  else{const nm=String(src&&src.nm||"").replace(/\s+/g," ").trim().toUpperCase();if(!nm)return null;k="n_"+ts.toString(36);
+    /* 📷 14-12: थैला एक doc (1 MB) — फोटो ≤6 KB, ज़्यादा से ज़्यादा 10 फोटो; बाकी बिना फोटो */
+    let ph=String(src.ph||"");if(ph&&(ph.length>SDM.PHMAX||!/^data:image\//.test(ph)))ph="";
+    if(ph&&Object.values(BAG.L).filter(x=>x&&x.ph).length>=SDM.PHN){ph="";toastS("फोटो 10 तक — यह सामान बिना फोटो जुड़ा")}
+    e={nm,q:R2(q),...w,ts,new:1,...(ph?{ph}:{})}}
   await bput({L:{[k]:e}},()=>{BAG.L[k]=e});return e};
 SDM.bagStep=async function(k,d){const o=BAG.L[k];if(!o)return null;const nq=R2(n(o.q)+n(d)),w=WHO();if(nq<=0)return SDM.bagDel(k);
   const f=FV();await bput({L:{[k]:{q:f&&f.increment?f.increment(n(d)):nq,ub:w.by,ubName:w.byName,uts:Date.now()}}},()=>{BAG.L[k]={...o,q:nq,ub:w.by,ubName:w.byName}});return BAG.L[k]};
@@ -178,8 +206,8 @@ SDM.bagAll=async function(rows){const w=WHO(),ts=Date.now(),add={};(rows||SDM.ro
   const k=Object.keys(add).length;if(!k)return 0;await bput({L:add},()=>{Object.assign(BAG.L,add)});return k};
 SDM.entries=()=>Object.entries(BAG.L).map(([k,v])=>({k,...v})).filter(e=>n(e.q)>0);
 /* थैला → सप्लायर → कंपनी → सामान */
-SDM.bagGroups=function(){const rows=SDM.rows(),RI={};rows.forEach(r=>RI[r.id]=r);const G={};
-  for(const e of SDM.entries()){const r=e.id?RI[e.id]:null,it=e.id?IT(e.id):null,sp=it?SDM.supOf(it).s:"",s=sp||"",b=r?(r.br||"🏷 लोकल / खुला"):(e.new?"🆕 नया सामान":"🏷 लोकल / खुला");
+SDM.bagGroups=function(){const rows=SDM.rows(),RI={},PI=pIdx();rows.forEach(r=>RI[r.id]=r);const G={};
+  for(const e of SDM.entries()){const r=e.id?RI[e.id]:null,it=e.id?IT(e.id):null,sp=r?r.sup:it?SDM.supOf(it,PI).s:"",s=sp||"",b=r?(r.br||"🏷 लोकल / खुला"):(e.new?"🆕 नया सामान":"🏷 लोकल / खुला");
     const g=G[s]||(G[s]={sup:s,C:{},n:0});(g.C[b]=g.C[b]||[]).push({...e,r,pk:r?r.pk:1});g.n++}
   return Object.values(G).sort((a,b)=>(!a.sup)-(!b.sup)||a.sup.localeCompare(b.sup)).map(g=>({sup:g.sup,n:g.n,cos:Object.entries(g.C).sort((a,b)=>a[0].localeCompare(b[0])).map(([br,L])=>({br,L:L.sort((x,y)=>String(x.nm).localeCompare(String(y.nm)))}))}))};
 
@@ -265,7 +293,7 @@ function cardHTML(r){const e=BAG.L[r.id],it=r.it;
   return `<div class="sdm-card ${r.st}" data-sdmc="${E(r.id)}"><div class="sdm-ph">${typeof tileHTML==="function"?tileHTML(it):`<div class="tile"></div>`}</div>
   <div class="sdm-inf"><b class="sdm-nm">${E(r.nm)}</b>${pill(r)}
    <div class="sdm-kv"><span>📦 स्टॉक <b>${r.stock==null?"—":qT(r.stock,r.unit)}</b></span><span>📈 रोज़ <b>${R2(r.avg)}</b></span><span>⏳ चलेगा <b>${dlT(r)}</b></span>${r.rk?`<span>📍 <b>${E(r.rk)}</b></span>`:""}</div>
-   ${r.need?`<div class="sdm-sg">🧠 सुझाव <b>${r.sugg}</b>${r.pk>1?" ("+pety(r.sugg,r.pk)+")":""}</div>`:r.st==="count"?`<div class="sdm-sg w">⚠ पहले गिनती — फिर सुझाव</div>`:""}
+   ${r.need?`<div class="sdm-sg">🧠 सुझाव <b>${r.sugg}</b>${r.pk>1?" ("+pety(r.sugg,r.pk)+")":""}</div>`:r.st==="count"?`<div class="sdm-sg w">⚠ पहले गिनती — फिर सुझाव</div>`:r.st==="nt"?`<div class="sdm-sg">⚪ स्टॉक गिना नहीं जाता — ज़रूरत हो तो ＋ दबाएँ</div>`:""}
    ${e?stepHTML(r.id,e.q,r.pk):`<button type="button" class="big sdm-add" data-sdma="${E(r.id)}">＋ माँग में${r.sugg?" ("+r.sugg+")":""}</button>`}</div></div>`}
 function coHTML(){const rows=SDM.rows(),O=own();const q=V.q.trim().toUpperCase();
   const srch=`<input class="inp sdm-q" id="sdmQ" type="search" value="${E(V.q)}" placeholder="🔍 कंपनी या सामान खोजें" autocomplete="off" aria-label="कंपनी या सामान खोजें">`;
@@ -287,7 +315,7 @@ function coHTML(){const rows=SDM.rows(),O=own();const q=V.q.trim().toUpperCase()
   <div class="sdm-cg">${G.map(g=>{const tr=SDM.trend(g);return `<button type="button" class="sdm-co${g.local?" loc":""}" data-sdmco="${E(g.k)}"><b>${E(g.nm)}</b><span>${g.L.length} सामान</span>
     <span>${g.out?`<em class="r">🔴 ${g.out}</em>`:""}${g.low?`<em class="y">🟡 ${g.low}</em>`:""}${g.need?`<em class="n">🛒 ${g.need}</em>`:""}${!g.out&&!g.low&&!g.need?`<em class="g">🟢 ठीक</em>`:""}</span>
     ${O&&g.w7?`<span class="w">${RS(g.w7)} <i class="${tr<0?"dn":"up"}">${tr<0?"▼":"▲"}${Math.abs(tr)}%</i></span>`:""}</button>`}).join("")}</div>
-  <p class="note">🟢 है · 🟡 कम (${SDM.LOW} दिन से कम) · 🔴 ख़त्म · ⚠ पहले गिनती · माँगो जब ${SDM.leadOf("")}+${SDM.SAFE} दिन से कम बचे</p>`}
+  <p class="note">🟢 है · 🟡 कम (${SDM.LOW} दिन से कम) · 🔴 ख़त्म · ⚠ पहले गिनती · ⚪ गिना नहीं जाता · माँगो जब ${SDM.leadOf("")}+${SDM.SAFE} दिन से कम बचे</p>`}
 function bagHTML(){const G=SDM.bagGroups(),O=own(),camOn=document.documentElement.classList.contains("camon"),q=V.nq.trim().toUpperCase();
   const R=q.length>=2?ITEMS().filter(REAL).filter(i=>(String(i.name||"")+" "+String(i.short||"")+" "+String(i.hi||"")+" "+String(i.code||"")+" "+String(i.bc||"")).toUpperCase().includes(q)).slice(0,6):[];
   let h=`<div class="sdm-row">${btn("data-sdmcam",camOn?"📷 कैमरा बंद":"📷 स्कैन करके जोड़ें")}${btn("data-sdmallg","🧠 सुझाव सब डालो","pri")}</div>
@@ -334,20 +362,30 @@ function draw(){try{const sh=document.getElementById("sheet");if(!sh)return;cons
   <div class="sdm-tabs" role="tablist">${T0.map(([k,t])=>`<button type="button" role="tab" class="chip" data-sdmtab="${k}" aria-selected="${V.tab===k}" aria-pressed="${V.tab===k}">${t}</button>`).join("")}</div>
   <div class="sdm-body">${body}</div></div></div>`;V.open=true;if(keep){const nw=sh.querySelector(".sdm-sh");if(nw)nw.scrollTop=st}}catch(e){try{if(window.SEW&&SEW.report)SEW.report("sdm-draw",{m:String(e&&e.message||e)})}catch(x){}}}
 let dsT=0;const drawSoft=()=>{clearTimeout(dsT);dsT=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest(".sdm-sh")&&a.matches("input,select"))return;if(SDM.isOpen())draw()},120)};
-SDM.open=async function(tab,co){try{if(typeof S==="undefined")return;V.open=true;V.tab=tab||"co";V.co=co||null;V.sl=null;draw();
-    const jobs=[SDM.supLoad(),SDM.supDocLoad(),SDM.bagLoad()];if(own()&&window.SPC&&SPC.khLoad)jobs.push(SPC.khLoad());await Promise.all(jobs.map(p=>Promise.resolve(p).catch(()=>null)));
-    SDM.bagWatch();RW=null;if(SDM.isOpen())draw();await SDM.loadSales();RW=null;if(SDM.isOpen())draw();
+/* 14-12 (जाँच): शीट किसी भी तरह बंद हुई (✕, पीछे, दूसरी शीट) → थैले का सुनना बंद (SCX.uxOpen जैसा हल्का पहरा, हर 1.5 s) */
+let clT=0;const watchClose=()=>{clearInterval(clT);clT=setInterval(()=>{if(!document.querySelector(".sdm-sh")){clearInterval(clT);clT=0;SDM.close()}},1500)};
+SDM.open=async function(tab,co){try{if(typeof S==="undefined")return;V.open=true;V.tab=tab||"co";V.co=co||null;V.sl=null;draw();watchClose();
+    /* थैला: सुनना चलेगा तो उसी का पहला snapshot (अलग get की पढ़ाई नहीं) */
+    const jobs=[SDM.supLoad(),SDM.supDocLoad()];if(bref())SDM.bagWatch();else jobs.push(SDM.bagLoad());
+    if(own()&&window.SPC&&SPC.khLoad)jobs.push(SPC.khLoad());await Promise.all(jobs.map(p=>Promise.resolve(p).catch(()=>null)));
+    RW=null;if(SDM.isOpen())draw();await SDM.loadSales();RW=null;if(SDM.isOpen())draw();
     if(["slip","mil","sar"].includes(V.tab)&&SDM.isOpen())await goTab(V.tab);
     if(own())SDM.brandLog().then(()=>{if(SDM.isOpen()&&V.tab==="sar")draw()}).catch(()=>{})}catch(e){}};
-SDM.close=()=>{V.open=false;SDM.unwatch()};
+SDM.close=()=>{V.open=false;clearInterval(clT);clT=0;SDM.unwatch()};
 async function goTab(t){V.tab=t;V.co=null;draw();try{if(t==="slip"){SLV=await SDM.slipsLoad(7);if(SDM.isOpen()&&V.tab==="slip")draw()}
   if(t==="mil"&&own()){MIL=null;draw();const sl=await SDM.slipsLoad(7);MIL=SDM.match(sl,purchAll());if(SDM.isOpen()&&V.tab==="mil")draw()}
   if(t==="sar"&&own()){await SDM.brandLog();if(SDM.isOpen()&&V.tab==="sar")draw()}}catch(e){}}
+/* 📷 14-12: नए सामान की फोटो — थैले के doc में सीधी, इसलिए बहुत छोटी: ≤6 KB data-URL (128→60px, JPEG .7→.3; se-photo.js जैसा canvas) */
+SDM.tiny=function(f){return new Promise(res=>{let u="";const done=v=>{try{if(u)URL.revokeObjectURL(u)}catch(e){}res(v||"")};
+  try{u=URL.createObjectURL(f);const im=new Image();im.onerror=()=>done("");im.onload=()=>{try{for(const sd of [128,104,88,72,60]){const sc=Math.min(1,sd/Math.max(im.width,im.height,1)),c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+      for(let q=.7;q>=.29;q-=.1){const s=c.toDataURL("image/jpeg",q);if(s.length<=SDM.PHMAX)return done(s)}}}catch(e){}done("")};im.src=u}catch(e){done("")}})};
 /* 📷 स्कैन — थैला/कंपनी खुला हो तो स्कैन = थैले में +1 (index.html handleScan → SIV.scan से पहले, नीचे लपेट; शीट पर data-camscan = कैमरा चलता रहे, index camBusy) */
-SDM.scan=function(code){try{if(!SDM.isOpen()||!["bag","co"].includes(V.tab))return false;let it=typeof findByCode==="function"?findByCode(code):null;
-  if(it&&it.packOf&&IT(it.packOf))it=IT(it.packOf);if(typeof beep==="function")beep(!!it);
+SDM.scan=function(code){try{if(!SDM.isOpen()||!["bag","co"].includes(V.tab))return false;let it=typeof findByCode==="function"?findByCode(code):null,add=1;
+  /* 📦 14-12: पैकेट का बारकोड = perPack पीस (थैला पीस में), 1 नहीं */
+  if(it&&it.packOf&&IT(it.packOf)){add=n(it.perPack)>0?n(it.perPack):1;it=IT(it.packOf)}if(typeof beep==="function")beep(!!it);
   if(!it){toastS("यह बारकोड किसी सामान पर नहीं — नाम लिखकर नया जोड़ें");V.tab="bag";V.nq="";draw();return true}
-  const r=SDM.rows().find(x=>x.id===it.id),had=!!BAG.L[it.id];SDM.bagAdd(it.id,had?1:(r&&r.sugg)||1).then(()=>{toastS("✓ "+NM(it)+" थैले में");if(SDM.isOpen())draw()});return true}catch(e){return false}};
+  const r=SDM.rows().find(x=>x.id===it.id),had=!!BAG.L[it.id];SDM.bagAdd(it.id,had?add:(r&&r.sugg)||add).then(()=>{toastS("✓ "+NM(it)+(add>1?" +"+add+" पीस":"")+" थैले में");if(SDM.isOpen())draw()});return true}catch(e){return false}};
 const wrapScan=()=>{if(!window.SIV||!SIV.scan||SIV.scan._sdm)return !!(window.SIV&&SIV.scan&&SIV.scan._sdm);const o=SIV.scan;SIV.scan=function(c){if(SDM.scan(c))return true;return o.apply(this,arguments)};SIV.scan._sdm=1;return true};
 if(!wrapScan()){let t=0;const iv=setInterval(()=>{if(wrapScan()||++t>40)clearInterval(iv)},250)}
 document.addEventListener("input",e=>{const t=e.target;if(!t.closest||!t.closest(".sdm-sh"))return;
@@ -355,7 +393,7 @@ document.addEventListener("input",e=>{const t=e.target;if(!t.closest||!t.closest
   if(t.id==="sdmNq"){V.nq=t.value;const it=t.value.length>=6&&/^\d+$/.test(t.value)&&typeof findByCode==="function"?findByCode(t.value):null;if(it){V.nq="";SDM.scan(t.value);return}
     const p=t.selectionStart;draw();const x=document.getElementById("sdmNq");if(x){x.focus();try{x.setSelectionRange(p,p)}catch(_){}}}});
 document.addEventListener("change",async e=>{const t=e.target;if(!t.closest||!t.closest(".sdm-sh"))return;
-  if(t.id==="sdmPh"&&t.files&&t.files[0]){try{V.nph=window.SPH&&SPH.compress?await SPH.compress(t.files[0]):"";if(V.nph&&V.nph.length>28000)V.nph=""}catch(x){V.nph=""}draw();return}
+  if(t.id==="sdmPh"&&t.files&&t.files[0]){try{V.nph=await SDM.tiny(t.files[0])}catch(x){V.nph=""}if(!V.nph)toastS("फोटो नहीं बनी — बिना फोटो भी जोड़ सकते हैं");draw();return}
   if(t.matches("[data-sdmprc]")){LS.s("sdm_prc",t.checked?1:0);draw();return}
   if(t.matches("[data-sdmsup]")&&own()&&t.value){const id=t.dataset.sdmsup,s=t.value;SUPD.M[id]=s;const r=sref();if(r){try{await r.set({M:{[id]:s}},{merge:true})}catch(x){}}RW=null;toastS("✓ सप्लायर: "+s);draw()}});
 document.addEventListener("keydown",e=>{const t=e.target;if(e.key!=="Enter"||!t.closest||!t.closest(".sdm-sh"))return;if(t.matches("[data-sdmbi]")){e.preventDefault();const b=document.querySelector(`.sdm-sh [data-sdmbt="${t.dataset.sdmbi}"]`);if(b)b.click()}});
@@ -369,7 +407,7 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.c
   if(g("[data-sdmdel]")){await SDM.bagDel(b.dataset.sdmdel);draw();return}
   if(g("[data-sdmall]")){const gg=SDM.groups(SDM.rows()).find(x=>x.k===b.dataset.sdmall);const k=await SDM.bagAll(gg?gg.L:[]);toastS(k?"🧠 "+k+" सुझाव थैले में":"सब पहले से थैले में");draw();return}
   if(g("[data-sdmallg]")){const k=await SDM.bagAll();toastS(k?"🧠 "+k+" सुझाव थैले में":"कोई नया सुझाव नहीं");draw();return}
-  if(g("[data-sdmnew]")){const nm=V.nq.trim();if(!nm){toastS("नाम लिखें");return}await SDM.bagAdd({nm,ph:V.nph||""},1);V.nq="";V.nph="";toastS("✓ नया सामान थैले में");draw();return}
+  if(g("[data-sdmnew]")){const nm=V.nq.trim();if(!nm){toastS("नाम लिखें");return}const many=!!V.nph&&SDM.entries().filter(x=>x.ph).length>=SDM.PHN;await SDM.bagAdd({nm,ph:V.nph||""},1);V.nq="";V.nph="";toastS(many?"✓ नया सामान थैले में — फोटो 10 तक, यह बिना फोटो":"✓ नया सामान थैले में");draw();return}
   if(g("[data-sdmslip]")){if(V.busy)return;V.busy=true;try{const G=SDM.bagGroups(),gg=G[+b.dataset.sdmslip];if(!gg)return;const sl=SDM.mkSlip(gg);if(await SDM.saveSlip(sl)){V.sl=sl;V.tab="slip";SLV=await SDM.slipsLoad(7);draw()}}finally{V.busy=false}return}
   if(g("[data-sdmprn]")){const sl=(V.sl&&String(V.sl.ts)===b.dataset.sdmprn?V.sl:null)||SLV.find(x=>String(x.ts)===b.dataset.sdmprn);if(sl)await SDM.print(sl);return}
   if(g("[data-sdmwa]")){const sl=(V.sl&&String(V.sl.ts)===b.dataset.sdmwa?V.sl:null)||SLV.find(x=>String(x.ts)===b.dataset.sdmwa);if(sl)SDM.wa(sl);return}
@@ -393,11 +431,11 @@ const css=document.createElement("style");css.id="sdm-css";css.textContent=`
 .sdm-cards{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0}@media(min-width:760px){.sdm-cards{grid-template-columns:1fr 1fr}}
 .sdm-card{display:grid;grid-template-columns:min(50vw,300px) minmax(0,1fr);gap:10px;padding:8px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-left:5px solid var(--line)}
 @media(min-width:760px){.sdm-card{grid-template-columns:50% minmax(0,1fr)}}
-.sdm-card.out{border-left-color:var(--chili)}.sdm-card.low{border-left-color:var(--warn-ink)}.sdm-card.count{border-left-color:var(--warn-ink)}
+.sdm-card.out{border-left-color:var(--chili)}.sdm-card.low{border-left-color:var(--warn-ink)}.sdm-card.count{border-left-color:var(--warn-ink)}.sdm-card.nt{border-left-color:var(--line)}
 .sdm-ph{min-width:0}.sdm-ph .tile{width:100%!important;height:auto!important;aspect-ratio:1/1!important;border-radius:14px!important}.sdm-ph .tile .em{font-size:64px}
 .sdm-inf{display:flex;flex-direction:column;gap:5px;min-width:0}.sdm-nm{font-size:15px;line-height:1.25;color:var(--ink);word-break:break-word}
 .sdm-pill{align-self:flex-start;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:700;background:var(--leaf-bg);color:var(--ink)}
-.sdm-pill.low,.sdm-pill.count{background:var(--warn-bg);color:var(--warn-ink)}.sdm-pill.out{background:var(--chili-bg);color:var(--chili)}.sdm-pill.dead{background:var(--line);color:var(--muted)}
+.sdm-pill.low,.sdm-pill.count{background:var(--warn-bg);color:var(--warn-ink)}.sdm-pill.out{background:var(--chili-bg);color:var(--chili)}.sdm-pill.dead,.sdm-pill.nt{background:var(--line);color:var(--muted)}
 .sdm-kv{display:grid;grid-template-columns:1fr;gap:1px;font-size:13px;color:var(--muted)}.sdm-kv b{color:var(--ink)}
 .sdm-sg{font-size:13px;color:var(--ink)}.sdm-sg.w{color:var(--warn-ink)}
 .sdm-add{min-height:44px;width:100%;margin-top:auto}

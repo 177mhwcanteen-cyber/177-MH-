@@ -75,9 +75,12 @@ SCX._pre=m=>{PRE=m instanceof Map?m:null};/* जाँच (tests/scanfast.py) �
 SCX.idOf=function(c){const V=VAR(c);if(A&&A.length&&sOK()){const it=SCX.find(c);return it?it.id:""}
   if(!PRE)return "";for(const v of V){const x=PRE.get(v);if(x)return x}return PRE.get("#"+V[0])||""};
 /* ऐप अभी खुला, सामान की सूची आई नहीं, पर यह बारकोड याद में है → "अनजान" शीट नहीं, सूची आते ही अपने-आप वही स्कैन (8 s तक) */
-SCX.wait=function(code,again){if(!sOK()||S.items.length||!SCX.idOf(code))return false;
+/* 14-12 (जाँच): एक कोड = एक इंतज़ार (W) — गन से वही कोड बार-बार आए तो सब नहीं जुड़ते; 8 s में सूची न आई = "अनजान" (beep + शीट), चुपचाप गुम नहीं */
+const W={};
+SCX.wait=function(code,again){code=String(code||"");if(W[code])return true;if(!sOK()||S.items.length||!SCX.idOf(code))return false;
   try{if(typeof toast==="function")toast("⏳ सामान की सूची आ रही है — अपने-आप जुड़ेगा")}catch(e){}
-  const t0=Date.now(),iv=setInterval(()=>{if(sOK()&&S.items.length){clearInterval(iv);try{(again||window.handleScan)(code)}catch(e){}}else if(Date.now()-t0>8000)clearInterval(iv)},150);return true};
+  const t0=Date.now();W[code]=setInterval(()=>{if(sOK()&&S.items.length){clearInterval(W[code]);delete W[code];try{(again||window.handleScan)(code)}catch(e){}}
+    else if(Date.now()-t0>8000){clearInterval(W[code]);delete W[code];try{if(typeof beep==="function")beep(false);if(typeof unknownCode==="function")unknownCode(code)}catch(e){}}},150);return true};
 /* ---------- B5 नाप ---------- */
 let CUR=null,RING=null,rgT=0;
 const ring=()=>{if(RING)return RING;try{RING=JSON.parse(localStorage.getItem("se_scxt")||"[]")}catch(e){RING=[]}if(!Array.isArray(RING))RING=[];return RING};
