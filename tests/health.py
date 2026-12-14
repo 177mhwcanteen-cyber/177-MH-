@@ -53,7 +53,8 @@ async def main():
             clearCache:async()=>(calls.push('c'),{before:320e6,after:5e6,freed:315e6}),openCleaner:async()=>(calls.push('f'),{how:'files-clean'}),restartApp:async()=>(calls.push('r'),{}),powerMenu:async()=>(calls.push('p'),{ok:false,need:'a11y'})}}};
           SE.isNative=true;
           // ☰ में टाइल
-          SMN.home();await W(150);o.tile=!!document.querySelector('#smnHome [data-hmgo="health"]');document.querySelector('#smnHome [data-hmgo="health"]').click();await W(400);
+          /* 🧹 14-12 सफ़ाई 10: ☰ → 🔧 फ़ोन और ऐप → 📱 फोन की सेहत */
+          SMN.home();await W(150);const gx=document.querySelector('#smnHome .hm-grid [data-hmgo="xapp"]');gx.click();await W(200);const pk=document.querySelector('#sheet [data-smnpk="health"]');o.tile=!!pk||!!document.querySelector('#sheet .shl');if(pk)pk.click();await W(400);
           o.sheet=!!document.querySelector('#sheet .shl');o.warn=(document.querySelector('.shl-w')||{}).textContent||'';o.rings=document.querySelectorAll('.shl-g svg').length;
           document.querySelector('[data-shl="clean"]').click();for(let i=0;i<30&&!document.querySelector('.shl-done');i++)await W(100);o.done=(document.querySelector('.shl-done')||{}).textContent||'';
           o.kept=['se_outbox','se_tabs','se_cnt_'+today(),'se_spare_no'].map(k=>localStorage.getItem(k)!=null);o.wx=localStorage.getItem('se_wx');o.sw=(await caches.keys()).length;o.srr=Object.keys(SRR.C).length;

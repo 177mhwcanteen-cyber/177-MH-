@@ -366,7 +366,7 @@ SRP.exportData=async function(from,to,onp){const P=x=>{SRP.X.prog=x;if(onp)onp(x
     items:ITEM,bills:out,cust:CU,plog:PL,days};
 };
 SRP.cldxHTML=function(){if(!own())return `<div class="srp-e">यह सिर्फ़ विक्रम जी के फोन पर</div>`;const X=SRP.X,r=X.res;
-  return bar()+SRP.card({id:"cldx",ic:"🤖",title:"Claude के लिए सारा बिल-डेटा — एक फ़ाइल",
+  return bar()+`<p class="note srp-old">🗃️ पुराना तरीका — बिल-डेटा अब अपने-आप (claude-data शाखा से) हर घंटे निजी हिसाब-रिपो में पहुँचता है। यह फ़ाइल सिर्फ़ तब, जब Claude अलग से माँगे।</p>`+SRP.card({id:"cldx",ic:"🤖",title:"Claude के लिए सारा बिल-डेटा — एक फ़ाइल",
     mean:"एक दबाव में आज तक का हर बिल, हर सामान, समय, साथी, भुगतान, ग्राहक (नंबर छिपाकर), भाव-बदलाव, गल्ला-खर्चा — एक फ़ाइल में। उसे Claude को भेजें: किस दिन/घंटे क्या बिकता है, कौन-से सामान साथ में बिकते हैं, ग्राहकों की आदत, क्या मँगवाएँ, क्या बंद करें — पूरी योजना बनेगी।",
     body:`<ol class="srp-steps"><li><b>🟢 बिलिंग शुरू से</b> दबाएँ (या ऊपर तारीख चुनकर 📅)</li><li>फ़ाइल बनते ही <b>📤 भेजें</b> → <b>Claude</b> ऐप चुनें (या WhatsApp/Drive में अपने पास)</li><li>Claude की चैट में लिखें: <i>"यह 177 का बिल-डेटा है, पूरा विश्लेषण करो"</i></li></ol>
       <div class="srp-btns"><button type="button" class="big" data-srpx="all"${X.busy?" disabled":""}>🟢 बिलिंग शुरू से — फ़ाइल बनाएँ</button><button type="button" class="big ghost" data-srpx="rng"${X.busy?" disabled":""}>📅 ऊपर चुनी तारीख (${E(window.SRR?SRR.label():"")})</button></div>
@@ -431,18 +431,27 @@ SRP.patch=function(REP,R){try{const rep=(id,f)=>{const r=REP.find(x=>x.id===id);
   rep("full",r=>{const o=r.html;r.html=()=>isToday()?bar()+o():SRP.fullRangeHTML();r.t="पूरा हिसाब (आज · तारीख से–तक)"});
   rep("galla",r=>{const o=r.html;r.html=()=>isToday()?bar()+o():SRP.gallaRangeHTML();r.t="गल्ला मिलान (आज · तारीख से–तक)"});
   const at=REP.findIndex(r=>r.id==="full");
-  const D=[R("cldx","day","🤖","Claude के लिए सारा बिल-डेटा (एक फ़ाइल) — पूरा विश्लेषण","",SRP.cldxHTML),R("sum","day","📅","बिक्री का सार (तारीख से–तक · तुलना)",window.SRR?SRR.label():"",SRP.sumHTML),R("night","day","🌙","रात का एक पन्ना (WhatsApp / A4)","",SRP.nightHTML),R("speed","day","⚡","बिल कितनी जल्दी बना","",SRP.speedHTML)];
+  const D=[R("sum","day","📅","बिक्री का सार (तारीख से–तक · तुलना)",window.SRR?SRR.label():"",SRP.sumHTML),R("night","day","🌙","रात का एक पन्ना (WhatsApp / A4)","",SRP.nightHTML),R("speed","day","⚡","बिल कितनी जल्दी बना","",SRP.speedHTML)];
   REP.splice(at+1,0,...D);
   const ik=REP.findIndex(r=>r.id==="rkchk");if(ik>=0)REP.splice(ik+1,0,R("rkacc","item","🎯","रैक-सटीकता — रैक जाँच बनाम ऐप (तारीख से–तक)","",SRP.rkHTML));
   const ip=REP.findIndex(r=>r.id==="profit");REP.splice(ip+1,0,R("cat","item","🍩","श्रेणी-वार बिक्री / मुनाफ़ा (डोनट)","",SRP.catHTML));
   const ia=REP.findIndex(r=>r.id==="ledger");const ag=SRP.agingRows();REP.splice(ia+1,0,R("aging","party","⏳","उधार कितना पुराना (0-7 / 8-30 / 31-60 / 60+)",ag.B[3].v>0?SRP.k(ag.B[3].v)+" 60+":"",SRP.agingHTML,ag.B[3].v>0));
   const it=REP.findIndex(r=>r.id==="topc");REP.splice(it,0,R("cust","party","👥","ग्राहक — नए · पुराने · बार-बार","",SRP.custHTML));
   const ch=REP.findIndex(r=>r.id==="charts");REP.splice(ch+1,0,R("ff","long","🎟️","फास्ट फूड टोकन घंटे-वार","",SRP.ffHTML),...(own()?[R("pvs","long","🔁","खरीद बनाम बिक्री (महीना-वार)","",SRP.pvsHTML)]:[]));
+  /* 🧹 14-12 सफ़ाई 12 (विक्रम जी): Claude तक डेटा का मुख्य रास्ता = claude-data शाखा (हिसाब-रिपो हर घंटे) — यह फ़ाइल "🗃️ पुराना तरीका", सबसे नीचे; काम वैसा ही */
+  REP.push(R("cldx","long","🗃️","पुराना तरीका · 🤖 Claude के लिए बिल-डेटा फ़ाइल","",SRP.cldxHTML));
   }catch(e){try{window.SEW&&SEW.report("SRP.patch "+(e&&e.message))}catch(x){}}};
 const _rr=typeof renderReport==="function"?renderReport:null;
 if(_rr){renderReport=function(){const r=_rr.apply(this,arguments);try{const p=document.getElementById("p-report");if(p&&S.repSel)SRP.mount();
-    else if(p&&own()){const h=p.querySelector(".daterow");if(h&&!p.querySelector(".srp-home")){h.insertAdjacentHTML("afterend",SRP.homeHTML())}}}catch(e){}return r}}
+    else if(p&&own()){const h=p.querySelector(".daterow");if(h&&!p.querySelector(".srp-home")){h.insertAdjacentHTML("afterend",SRP.homeHTML())}
+      /* 🧹 14-12 सफ़ाई 5: 📊 चार्ट-घर रिपोर्ट के ऊपर एक पट्टी (☰ का अलग बटन "📈 रिपोर्ट और चार्ट" में मिला) — नई पढ़ाई नहीं, सिर्फ़ रास्ता */
+      if(window.SCH&&!p.querySelector(".srp-chs")){const at=p.querySelector(".srp-home")||h;const x=`<button type="button" class="srp-chs" data-srpchs><i aria-hidden="true">📊</i><span><b>चार्ट-घर</b><small>भीड़ का समय · मुनाफ़ा · स्टॉक कितने दिन · साथी-वार</small></span><u aria-hidden="true">›</u></button>`;
+        if(at)at.insertAdjacentHTML("beforebegin",x);else p.insertAdjacentHTML("afterbegin",x)}}}catch(e){}return r}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-srpchs]");if(!b||typeof S==="undefined")return;S.repSel="charts";try{renderReport()}catch(x){}try{window.scrollTo(0,0)}catch(x){}});
 const css=document.createElement("style");css.textContent=`
+.srp-chs{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:0 0 10px;padding:8px 12px;border:0;border-radius:14px;background:var(--surface,#fff);color:var(--ink);text-align:left;box-shadow:var(--shadow);font:inherit}
+.srp-chs i{font-style:normal;font-size:22px;flex:none}.srp-chs span{flex:1;min-width:0}.srp-chs b{display:block;font-size:15px}.srp-chs small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srp-chs u{text-decoration:none;color:var(--muted);font-size:22px}
+.srp-old{margin:0 0 8px;padding:8px 10px;border-radius:12px;background:var(--warn-bg,#fef3c7);color:var(--warn-ink,#92400e)}
 .srp-c{background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb);border-radius:16px;padding:12px;margin:0 0 12px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
 .srp-c.warn{border-color:#fca5a5;box-shadow:0 0 0 2px rgba(220,38,38,.08)}
 .srp-c .srp-h h3{margin:0;font-size:16px;line-height:1.25}.srp-m{margin:4px 0 8px;font-size:13px;line-height:1.45;color:var(--muted)}.srp-m b{color:var(--ink)}

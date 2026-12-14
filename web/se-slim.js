@@ -268,6 +268,11 @@ R.slimSample=function(withTok){const t=Date.now(),lines=[{id:"ff-chowmein",name:
 
 /* ================= ⚙️ सेटिंग कार्ड: 2 इंच के 7 डिज़ाइन + टोकन के 7 डिज़ाइन ================= */
 R._slTab="bill";
+/* 🧹 14-12 सफ़ाई 18 (विक्रम जी): हर तरफ़ 2 डिज़ाइन सामने (नियम 15 के सादे), बाकी "और डिज़ाइन" में — चुना हुआ हमेशा सामने और चुना हुआ दिखे।
+   सिर्फ़ चुनने का रूप बदला; छपाई का कोड, settings की चाबियाँ (theme/tok2/tokRaster) वही। */
+R.SLIM_MAIN=["classic","mini"];R.TOK_MAIN=["txt","box"];
+R.pickGrid=function(arr,main,cur,btn){const top=arr.filter(([k])=>main.includes(k)||k===cur),rest=arr.filter(([k])=>!main.includes(k)&&k!==cur);
+  return `<div class="sl2-grid">${top.map(btn).join("")}</div>`+(rest.length?`<details class="sl2-more"><summary>➕ और डिज़ाइन (${rest.length})</summary><div class="sl2-grid">${rest.map(btn).join("")}</div></details>`:"")};
 R.slimSettingsHTML=function(){if(typeof S==="undefined"||!S.isOwner)return "";const sc=R.slimCfg(),T=R._slTab;setTimeout(R.drawSlimPrevs,0);
   const tg=(arr,cur,attr)=>`<div class="sl-tg">${arr.map(([kk,v])=>`<label class="sl-sw${cur[kk]?" on":""}"><input type="checkbox" data-${attr}="${kk}" ${cur[kk]?"checked":""}><span>${v}</span></label>`).join("")}</div>`;
   return `<div class="card2 sl2" id="slimDesign"><h3>🧾 2 इंच पर्ची · 📄 चालान · 🎟️ टोकन</h3>
@@ -275,8 +280,8 @@ R.slimSettingsHTML=function(){if(typeof S==="undefined"||!S.isOwner)return "";co
   <div class="sl-tabs" role="tablist">${[["bill","🧾 2 इंच बिल"],["ch","📄 2 इंच चालान"],["tok","🎟️ टोकन"]].map(([k2,v])=>`<button type="button" role="tab" class="chip" data-sltab="${k2}" aria-selected="${T===k2}" aria-pressed="${T===k2}">${v}</button>`).join("")}</div>
   <div data-slpane="bill" ${T!=="bill"?"hidden":""}>
   <label class="fld">🏪 पर्ची पर दुकान का नाम<input class="inp" data-slf="shop" value="${esc(sc.shop)}" maxlength="24" style="text-transform:uppercase"></label>
-  <b class="sl-t">1️⃣ पर्ची का डिज़ाइन (7) — टैप करके चुनें</b>
-  <div class="sl2-grid">${R.SLIM_THEMES.map(([kk,v])=>`<button type="button" class="sl2-c${sc.theme===kk?" on":""}" data-slth="${kk}" aria-pressed="${sc.theme===kk}"><canvas data-slp="${kk}"></canvas><span>${v}</span></button>`).join("")}</div>
+  <b class="sl-t">1️⃣ पर्ची का डिज़ाइन — टैप करके चुनें</b>
+  ${R.pickGrid(R.SLIM_THEMES,R.SLIM_MAIN,sc.theme,([kk,v])=>`<button type="button" class="sl2-c${sc.theme===kk?" on":""}" data-slth="${kk}" aria-pressed="${sc.theme===kk}"><canvas data-slp="${kk}"></canvas><span>${v}</span></button>`)}
   <b class="sl-t">2️⃣ पर्ची पर क्या-क्या छपे</b>${tg(R.SLIM_SHOW,sc.show,"slshow")}
   <b class="sl-t">3️⃣ अपनी लाइनें (ऑफ़र / सूचना — 3 तक)</b>
   ${[0,1,2].map(i=>`<input class="inp" data-slline="${i}" value="${esc(sc.lines[i]||"")}" maxlength="40" placeholder="${["जैसे: Sunday 5% OFF on Sweets","जैसे: Fresh Momos 11 AM – 9 PM","जैसे: Follow us on WhatsApp"][i]}">`).join("")}</div>
@@ -287,8 +292,8 @@ R.slimSettingsHTML=function(){if(typeof S==="undefined"||!S.isOwner)return "";co
   <b class="sl-t">ऐसा दिखेगा <small class="note">(नमूना चालान)</small></b><div class="slimprev" style="max-height:none"><canvas id="slChPrev" aria-label="चालान की झलक"></canvas></div></div>
   <div data-slpane="tok" ${T!=="tok"?"hidden":""}>
   <p class="note" style="margin:0">⚡ फास्ट फूड (चाउमीन, मोमोज़, पाव भाजी) वाले बिल के नीचे यह टोकन अपने-आप छपता है — ✂ लाइन से काटकर रसोई में दें।</p>
-  <b class="sl-t">1️⃣ टोकन का डिज़ाइन (7) — टैप करके चुनें</b>
-  <div class="sl2-grid">${R.TOK_THEMES.map(([kk,v])=>`<button type="button" class="sl2-c${R.tokTheme()===kk?" on":""}" data-sltok="${kk}" aria-pressed="${R.tokTheme()===kk}"><canvas data-stp="${kk}"></canvas><span>${v}</span></button>`).join("")}</div>
+  <b class="sl-t">1️⃣ टोकन का डिज़ाइन — टैप करके चुनें</b>
+  ${R.pickGrid(R.TOK_THEMES,R.TOK_MAIN,R.tokTheme(),([kk,v])=>`<button type="button" class="sl2-c${R.tokTheme()===kk?" on":""}" data-sltok="${kk}" aria-pressed="${R.tokTheme()===kk}"><canvas data-stp="${kk}"></canvas><span>${v}</span></button>`)}
   <b class="sl-t">2️⃣ टोकन पर क्या-क्या छपे</b>${tg(R.TOK_SHOW,sc.tk,"tkshow")}
   <b class="sl-t">3️⃣ असल में ऐसा छपेगा <small class="note">(बिल + नीचे टोकन, एक ही पर्ची)</small></b><div class="slimprev" style="max-height:none"><canvas id="slTkPrev" aria-label="बिल और टोकन की झलक"></canvas></div></div>
   <button type="button" class="big ghost" data-prnsheet>🖨️ प्रिंटर · 🧾 टेस्ट पर्ची</button></div>`};
@@ -341,6 +346,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-prnlabel]")){R.
 
 const st=document.createElement("style");st.textContent=`
 .sl2{display:grid;gap:8px}.sl-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sl-tabs .chip{min-height:44px;justify-content:center;font-weight:800;font-size:13.5px}.sl2 [data-slpane]{display:grid;gap:8px}.sl2 [data-slpane][hidden]{display:none}.sl2-grid{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.sl2-more summary{min-height:40px;display:flex;align-items:center;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
 .sl2-c{flex:none;width:132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;align-items:stretch;border:2px solid var(--line,#e2e8f0);border-radius:12px;background:#f8fafc;padding:6px;cursor:pointer;color:inherit;font:inherit}
 .sl2-c canvas{width:100%;height:190px;object-fit:contain;object-position:top;background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .sl2-c span{font-size:12.5px;font-weight:800;text-align:center}.sl2-c.on{border-color:#ea580c;background:#fff7ed;box-shadow:0 0 0 3px #ea580c33}

@@ -190,6 +190,11 @@ async def main():
         await pg.evaluate("S.isOwner=true;S.uid='own'")
         await pg.evaluate("(()=>{const d=document.createElement('div');d.id='tmpSet';d.innerHTML=SRc.slimSettingsHTML();document.body.prepend(d)})()"); await pg.wait_for_timeout(300)
         assert await pg.locator("#tmpSet [data-slth]").count() == 7 and await pg.locator("#tmpSet [data-sltok]").count() == 9
+        # 🧹 14-12 सफ़ाई 18: सामने 2-2 (+ चुना हुआ), बाकी "➕ और डिज़ाइन" में — सब DOM में, छपाई वही
+        sv = await pg.evaluate("(()=>{const c=SRc.slimCfg(),top=s=>[...document.querySelectorAll('#tmpSet [data-slpane=\"'+s+'\"] > .sl2-grid .sl2-c')].map(b=>b.dataset.slth||b.dataset.sltok);return {b:top('bill'),t:top('tok'),th:c.theme,tk:SRc.tokTheme(),more:document.querySelectorAll('#tmpSet details.sl2-more').length}})()")
+        assert sv["more"] == 2 and set(["classic", "mini"]) <= set(sv["b"]) and sv["th"] in sv["b"] and len(sv["b"]) <= 3, sv
+        assert set(["txt", "box"]) <= set(sv["t"]) and sv["tk"] in sv["t"] and len(sv["t"]) <= 3, sv
+        await pg.evaluate("document.querySelectorAll('#tmpSet details.sl2-more').forEach(d=>d.open=true)")
         await pg.click('#tmpSet [data-slth="vip"]'); await pg.click('#tmpSet [data-sltab="tok"]'); await pg.click('#tmpSet [data-sltok="ticket"]'); await pg.wait_for_timeout(700)
         # 🎟️ 02-12: टोकन के बटन + "बिल + टोकन" झलक; 📄 2 इंच चालान + उसके बटन
         assert await pg.locator("#tmpSet [data-tkshow]").count() == 8 and await pg.evaluate("document.getElementById('slTkPrev').height") > 600

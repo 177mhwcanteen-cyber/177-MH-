@@ -78,6 +78,10 @@ async def main():
           await SIV.open();await W(400);o.tabs=[...document.querySelectorAll('.siv-sh [data-sivtab]')].map(b=>b.dataset.sivtab);
           o.score=!!document.querySelector('.siv-sh .siv-ring');const seen={};
           for(const t of o.tabs){document.querySelector('.siv-sh [data-sivtab="'+t+'"]').click();await W(150);seen[t]=document.querySelector('.siv-sh .siv-body').innerText.length>10}
+          /* 🧹 14-12 सफ़ाई 1/8/9: 📋 पुरानी स्टॉक-सूची चिप · मँगाना में 🛍 थैले में · आज में 🚀 तेज़ · पुराना "fast" = आज */
+          o.old=!!document.querySelector('.siv-sh [data-sivold]');document.querySelector('.siv-sh [data-sivtab="buy"]').click();await W(150);
+          o.bagCol=!(window.SDM&&SDM.bagAdd)||!!document.querySelector('.siv-sh [data-sivbago]');
+          SIV.open('fast');await W(300);o.fastTo=(document.querySelector('.siv-sh [data-sivtab][aria-selected="true"]')||{}).dataset;o.fastTo=o.fastTo&&o.fastTo.sivtab;
           o.seen=seen;document.querySelector('.siv-sh [data-sivtab="rack"]').click();await W(100);const rc=document.querySelector('.siv-sh [data-sivrk="7"]');if(rc){rc.click();await W(100)}
           o.rackItems=document.querySelector('.siv-sh .siv-body').innerText.includes(SE.capNm(item('k1001').short||item('k1001').name));
           document.querySelector('.siv-sh [data-sivtab="cnt"]').click();await W(100);
@@ -86,8 +90,9 @@ async def main():
           o.stock=S.pstock.k1001.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get();const L=(g.data()||{}).log||[];o.log=L.map(e=>[e.id,e.cnt,e.app,e.d,e.own,e.rk]);
           const ps=await S.db.doc('pstock/k1001').get();o.dbq=(ps.data()||{}).qty;return o}""")
         print(r)
-        assert r["menu"] and r["score"] and r["tabs"]==["aud","aaj","rack","buy","fast","xyz","gap","slh","cnt"] and all(r["seen"].values()), r
+        assert r["menu"] and r["score"] and r["tabs"]==["aud","aaj","rack","buy","xyz","gap","slh","cnt"] and all(r["seen"].values()), r   # 14-12 सफ़ाई 9: 🚀 तेज़/धीमा → आज + 💡 सलाह
         assert r["rackItems"] and r["rk73"] in r["rk"] and r["card"], r
+        assert r["old"] and r["bagCol"] and r["fastTo"]=="aaj", r
         assert r["stock"]==7 and r["log"] and r["log"][-1][:5]==["k1001",7,3,4,1] and r["log"][-1][5]==r["rk73"], r
         await pg.screenshot(path=os.path.join(SHOTS,"inv-owner.png"),full_page=False)
         # 🔟 14-12 सुझाव 4: रोज़ 10 बड़े सामान की अंधी गिनती (बारी-बारी, मालिक का फ़ोन सूची रखे)

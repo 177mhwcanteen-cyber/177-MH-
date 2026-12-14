@@ -31,7 +31,10 @@ async def main():
         # ---- 🏠 सब काम ----
         assert await pg.is_visible("#smnBtn")
         await pg.click("#smnBtn"); await pg.wait_for_selector("#smnHome")
-        n = await pg.locator("#hmMain .hm-t").count(); assert n >= 14, n
+        n = await pg.locator("#hmMain .hm-t").count(); assert n >= 12, n   # 14-12 सफ़ाई: 10 बटन मिले (पहले ≥14)
+        # 📍 क्या कहाँ गया — पहली बार ☰ खुलते ही सबसे ऊपर (एक बार), बिलिंग पर कुछ नहीं
+        assert await pg.locator("#hmMain .smn-kkg").count() == 1 and await pg.evaluate("document.querySelector('#hmMain').firstElementChild.classList.contains('smn-kkg')")
+        assert await pg.locator("#hmMain .smn-kkg .kk-r").count() >= 8 and await pg.locator("#sheet .scrim").count() == 0
         # हर टाइल पर नाम + "यह क्या करता है" वाली लाइन
         assert await pg.evaluate("[...document.querySelectorAll('#hmMain .hm-t')].every(t=>t.querySelector('b').textContent.trim()&&t.querySelector('small').textContent.trim().length>8)")
         assert await pg.evaluate("document.getElementById('hmMain').scrollWidth<=document.getElementById('hmMain').clientWidth+1")
@@ -39,13 +42,16 @@ async def main():
         # 🧩 12-12: काम के हिसाब से घर — पैसा · निगरानी; ऑडिटर/भाव जाँच/सुधार/चार्ट-घर एक जगह; ⚠ आज ध्यान दें
         hh = await pg.evaluate("[...document.querySelectorAll('#hmMain .hm-h')].map(h=>h.textContent)")
         assert any("पैसा और गिनती" in h for h in hh) and any("निगरानी और जाँच" in h for h in hh), hh
-        for k in ["sau", "spc", "sud", "sch", "khula"]:
-            assert await pg.locator(f'#hmMain [data-hmgo="{k}"]').count() >= 1, k
+        # 🧹 14-12 सफ़ाई: मिले बटन जाली में, पुराने बटन जाली में नहीं (पर ACTS में + खोज में)
+        for k in ["xfix", "xrep", "xapp", "xlbl", "xstk", "xrack", "khula"]:
+            assert await pg.locator(f'#hmMain .hm-grid [data-hmgo="{k}"]').count() >= 1, k
+        for k in ["sau", "spc", "sud", "sch", "stock", "label", "rkx", "mtag", "sbc", "health"]:
+            assert await pg.locator(f'#hmMain .hm-grid [data-hmgo="{k}"]').count() == 0, k
         r = await pg.evaluate("""(async()=>{const W=t=>new Promise(r=>setTimeout(r,t));const o={};
           S.presence=[{uid:'zz',name:'मुकेश',pending:2,obErr:'permission-denied',ts:Date.now()}];
           SMN.closeHome();SMN.home();await W(150);o.att=!!document.querySelector('#hmMain .smn-attn[data-hmgo="sau"]');
           o.attTxt=(document.querySelector('#hmMain .smn-attn')||{}).textContent||'';
-          document.querySelector('#hmMain [data-hmgo="sch"]').click();await W(400);o.tab=S.tab;o.sel=S.repSel;
+          SMN.go('sch');await W(400);o.tab=S.tab;o.sel=S.repSel;
           S.repSel='';S.presence=[];S.tab='bill';showTab();return o})()""")
         assert r["att"] and "2 बिल अटके" in r["attTxt"] and r["tab"] == "report" and r["sel"] == "charts", r
         # 🏛️ 13-12 महा-जाँच चरण 6: मालिक का केंद्र (☰ में सबसे ऊपर, 6 खाने, घंटे-वार चार्ट, कोई नई पढ़ाई नहीं) + छिपे काम सिर्फ़ खोज में
@@ -60,21 +66,22 @@ async def main():
           o.info=(document.getElementById('hubInfo')||{}).textContent||'';const D=SMN.hubData();o.n=D.n;o.sale=D.sale;o.h11=D.hours[11];o.h14=D.hours[14];
           const sh=document.querySelector('#sheet .sheet.hub');o.ovf=sh.scrollWidth<=sh.clientWidth+1;
           o.tileOvf=[...document.querySelectorAll('#sheet .hub-t')].every(b=>b.scrollWidth<=b.clientWidth+1);
-          o.links=[...document.querySelectorAll('#sheet .hub-l [data-hubgo]')].map(b=>b.dataset.hubgo);
+          o.links=[...document.querySelectorAll('#sheet .hub-l [data-hubgo]')].map(b=>b.dataset.hubgo).slice(0,3);o.links2=[...document.querySelectorAll('#sheet .hub-l [data-hubgo]')].map(b=>b.dataset.hubgo).slice(3);
           document.querySelector('#sheet [data-hubgo="stock"]').click();await W(400);o.siv=!!(window.SIV&&SIV.isOpen&&SIV.isOpen());try{SIV.close&&SIV.close()}catch(e){}closeSheet();
           SMN.hub();await W(100);document.querySelector('#sheet [data-hubgo="rack"]').click();await W(300);o.spc=SPC.f;closeSheet();
           SMN.hub();await W(100);document.querySelector('#sheet .hub .x').click();await W(100);o.closed=!document.querySelector('#sheet .sheet.hub');
           /* छिपाना: ☰ में नहीं, खोज में हाँ, ACTS में रहता है */
-          SMN.home();await W(120);o.hidGrid=['rkv','rki','sbcslip'].some(k=>!!document.querySelector('#hmMain [data-hmgo="'+k+'"]'));o.rkx=!!document.querySelector('#hmMain [data-hmgo="rkx"]');
+          SMN.home();await W(120);o.hidGrid=['rkv','rki','sbcslip'].some(k=>!!document.querySelector('#hmMain [data-hmgo="'+k+'"]'));o.rkx=!!document.querySelector('#hmMain .hm-grid [data-hmgo="xrack"]');
           o.orIcon=(document.querySelector('#hmMain [data-hmgo="oreport"] i')||{textContent:'🛵'}).textContent;o.udIcon=(document.querySelector('#hmMain [data-hmgo="udhar"] i')||{}).textContent;
           const q=document.getElementById('hmQ');q.value='रैक देखें';q.dispatchEvent(new Event('input',{bubbles:true}));await W(120);o.hidSearch=!!document.querySelector('#hmMain [data-hmgo="rkv"]');
           q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));SMN.closeHome();
           const dm=S.demo;S.isOwner=false;S.demo=false;SMN.home();await W(120);o.staffHub=!!document.querySelector('#hmMain .smn-hub, #hmMain [data-hmgo="hub"]');SMN.closeHome();S.isOwner=true;S.demo=dm;
           S.dayBills=old;S.tab='bill';showTab();return o})()""")
-        assert r["row"] and r["first"] and r["open"] and not r["home"], r
+        assert r["row"] and r["first"] and r["open"] and not r["home"], r   # first = 🏛️ (📍 कार्ड एक बार दिख चुका)
         assert r["tiles"] == ["aaj", "galla", "stock", "gadbad", "mangana", "rack"], r
         assert r["n"] == 3 and r["sale"] == 250 and r["h11"] == 200 and r["h14"] == 50 and "250" in r["aaj"] and "3 बिल" in r["aajS"], r
         assert "11–12" in r["info"] and r["ovf"] and r["tileOvf"] and r["links"] == ["sch", "report", "sau"], r
+        assert set(r["links2"]) <= {"sivaud", "saj"}, r   # 🧹 14-12 सफ़ाई 3: इन्वेंट्री की सेहत · आज की रिपोर्ट केंद्र में
         assert r["siv"] and r["spc"] == "norack" and r["closed"], r
         assert not r["hidGrid"] and r["hidSearch"] and r["rkx"] and r["orIcon"] == "🛵" and r["udIcon"] == "📒" and not r["staffHub"], r
         print("  ✓ 🏛️ मालिक का केंद्र (6 खाने, घंटे-वार, टैप = वही स्क्रीन) + छिपे काम सिर्फ़ खोज में")
@@ -89,16 +96,37 @@ async def main():
         await pg.click('#hmMain [data-hmset="rc"]'); await pg.wait_for_timeout(300)
         assert await pg.evaluate("S.tab") == "set" and (await pg.evaluate("SMN.setState().cur")) == "rc" and await pg.locator("#smnHome").count() == 0
         assert await pg.is_visible("#rcDesign") and not await pg.is_visible("#slDesign")
-        # टाइल = सीधा काम
-        await pg.click("#smnBtn"); await pg.click('[data-hmgo="stock"]'); await pg.wait_for_timeout(300)
-        assert await pg.evaluate("S.tab") == "stock" and await pg.locator("#smnHome").count() == 0
+        # टाइल = सीधा काम · 🧹 14-12: मिला बटन = छोटी चुनाव-शीट → पुरानी स्क्रीन
+        await pg.click("#smnBtn"); await pg.click('#hmMain .hm-grid [data-hmgo="xstk"]'); await pg.wait_for_timeout(250)
+        assert await pg.locator("#smnHome").count() == 0 and await pg.locator('#sheet .smn-pk [data-smnpk="stock"]').count() == 1
+        assert await pg.locator('#sheet .smn-pk [data-smnpk="siv"]').count() == (1 if await pg.evaluate("!!window.SIV") else 0)
+        await pg.screenshot(path=f"{SHOTS}/m2-pick.png")
+        await pg.click('#sheet [data-smnpk="stock"]'); await pg.wait_for_timeout(300)
+        assert await pg.evaluate("S.tab") == "stock" and await pg.locator("#smnHome").count() == 0 and await pg.locator("#sheet .smn-pk").count() == 0
+        # हर मिला बटन: शीट में उतनी ही पंक्तियाँ जितने काम इस आदमी के; हर पुराना काम खोज में पुराने नाम से
+        r = await pg.evaluate("""(async()=>{const W=t=>new Promise(r=>setTimeout(r,t));const o={bad:[],miss:[],groups:0};
+          for(const a of SMN.acts().filter(a=>a.kids)){const L=SMN.kidsOf(a);o.groups++;SMN.go(a.k);await W(120);
+            const rows=[...document.querySelectorAll('#sheet .smn-pk [data-smnpk]')].map(b=>b.dataset.smnpk);
+            if(L.length>1&&rows.join()!==L.map(c=>c.k).join())o.bad.push([a.k,rows,L.map(c=>c.k)]);try{if(window.SIV&&SIV.close)SIV.close();if(window.SRX&&SRX.isOpen&&SRX.isOpen())SRX.close()}catch(e){}closeSheet();S.tab='bill';showTab()}
+          const H=SMN.hidKeys();for(const a of SMN.acts().filter(a=>H.has(a.k))){SMN.home();const q=document.getElementById('hmQ');q.value=a.t;q.dispatchEvent(new Event('input',{bubbles:true}));await W(40);
+            if(!document.querySelector('#hmMain [data-hmgo="'+a.k+'"]'))o.miss.push(a.k)}
+          SMN.closeHome();return o})()""")
+        assert r["groups"] >= 6 and not r["bad"] and not r["miss"], r
+        print("  ✓ 🧹 सफ़ाई: मिले बटन → चुनाव-शीट, हर पुराना काम खोज में")
+        # 📍 क्या कहाँ गया: दोबारा ☰ पर नहीं; खोज "क्या कहाँ गया" से शीट
+        await pg.click("#smnBtn"); await pg.wait_for_timeout(100)
+        assert await pg.locator("#hmMain .smn-kkg").count() == 0
+        await pg.fill("#hmQ", "क्या कहाँ गया"); await pg.wait_for_timeout(150)
+        await pg.click('#hmMain [data-hmgo="kkg"]'); await pg.wait_for_timeout(200)
+        assert await pg.locator("#sheet .kk-r").count() >= 8
+        await pg.click("#sheet .smn-pk .x"); await pg.wait_for_timeout(100)
         await pg.click("#smnBtn"); await pg.fill("#hmQ", "रैक देखें"); await pg.wait_for_timeout(150); await pg.click('#hmMain [data-hmgo="rkv"]'); await pg.wait_for_timeout(300)  # 13-12: ☰ में छिपा, खोज से
         assert await pg.evaluate("SRX.isOpen()") and (await pg.locator("#rxMain .rx-rack").count() > 5 or "नक्शा अभी नहीं बना" in await pg.inner_text("#rxMain"))
         assert await pg.evaluate("SMN.back()") == "srx" and not await pg.evaluate("SRX.isOpen()")
         # ⭐ ज़्यादा इस्तेमाल वाले ऊपर
         for _ in range(2):
-            await pg.click("#smnBtn"); await pg.click('[data-hmgo="label"]'); await pg.wait_for_timeout(150)
-        await pg.click("#smnBtn"); await pg.click('[data-hmgo="stock"]'); await pg.wait_for_timeout(150)
+            await pg.click("#smnBtn"); await pg.click('#hmMain .hm-grid [data-hmgo="udhar"]'); await pg.wait_for_timeout(150)
+        await pg.click("#smnBtn"); await pg.click('#hmMain .hm-grid [data-hmgo="xstk"]'); await pg.wait_for_timeout(150); await pg.click('#sheet [data-smnpk="stock"]'); await pg.wait_for_timeout(150)
         await pg.click("#smnBtn"); await pg.wait_for_timeout(150)
         assert "ज़्यादा यही करते हैं" in await pg.inner_text("#hmMain")
         await pg.click("[data-hmclose]")
@@ -112,6 +140,8 @@ async def main():
         h = await pg.evaluate("document.documentElement.scrollHeight"); assert h < 2400, h   # पहले ~11,700px
         assert await pg.evaluate("[...document.querySelectorAll('#p-set > [data-smn]')].every(e=>e.offsetParent===null)"), "मेन्यू में कोई हिस्सा खुला नहीं"
         assert "undefined" not in await pg.inner_text("#p-set .smn")
+        # 🧹 14-12 सफ़ाई 11-12: खरीद-जाँच नीचे "🗃️ पुराना तरीका" में (हटी नहीं)
+        assert await pg.evaluate("(()=>{const h=[...document.querySelectorAll('#p-set .smn-gh')];const o=h.find(x=>x.textContent.includes('पुराना तरीका'));return !!o&&o===h[h.length-1]&&!!o.nextElementSibling.querySelector('[data-smnopen=\"skj\"]')})()")
         await pg.screenshot(path=f"{SHOTS}/m3-set.png")
         # हर हिस्सा खुले, सिर्फ़ वही दिखे, ‹ से वापस — और किसी हिस्से का कोई बटन/खाना ग़ायब नहीं
         tot = await pg.evaluate("[...document.querySelectorAll('#p-set > [data-smn]:not(.snav)')].reduce((a,e)=>a+e.querySelectorAll('button,input,select').length,0)")
@@ -159,6 +189,13 @@ async def main():
         acts = await pg.evaluate("SMN.acts().map(a=>a.k)")
         assert "bill" in acts and "set" not in acts and "report" not in acts, acts
         assert "sau" not in acts and "sch" not in acts, acts   # ऑडिटर/चार्ट सिर्फ़ मालिक
+        assert "xrep" not in acts and "hub" not in acts and "sivbuy" not in acts and "sivrack" not in acts, acts   # 🧹 मिले बटन से कोई नया अधिकार नहीं
+        r = await pg.evaluate("""(async()=>{const W=t=>new Promise(r=>setTimeout(r,t));S.uid='saathi-test';SMN.home();await W(120);const K=new Set(SMN.acts().map(a=>a.k));
+          const rows=[...document.querySelectorAll('#hmMain .smn-kkg .kk-r')].map(b=>b.dataset.hmgo);const o={card:!!document.querySelector('#hmMain .smn-kkg'),rows,ok:rows.every(k=>K.has(k))};
+          o.own=rows.filter(k=>['hub','set','report','xrep'].includes(k));
+          o.kids=SMN.acts().filter(a=>a.kids).map(a=>[a.k,SMN.kidsOf(a).map(c=>c.k)]);o.kidsOk=o.kids.every(([g,L])=>L.every(k=>K.has(k)));
+          document.querySelector('#hmMain [data-kkgok]').click();await W(50);o.gone=!document.querySelector('#hmMain .smn-kkg');SMN.closeHome();SMN.home();await W(80);o.again=!!document.querySelector('#hmMain .smn-kkg');SMN.closeHome();return o})()""")
+        assert r["card"] and r["ok"] and not r["own"] and r["kidsOk"] and r["gone"] and not r["again"], r
         assert await pg.evaluate("SMN.openSet('rc')") is False
         await pg.click("#smnBtn"); await pg.fill("#hmQ", "प्रिंटर"); await pg.wait_for_timeout(150)
         assert await pg.locator("#hmMain [data-hmset]").count() == 0
