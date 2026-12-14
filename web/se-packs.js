@@ -66,7 +66,7 @@ async function one(x,pk,R){
       code:String(x.code&&!(S.items||[]).some(i=>String(i.code)===String(x.code))?x.code:(typeof nextCode==="function"?nextCode(x.cat||"kirana"):nextPkCode())),barcode:String(x.barcode||""),mrp:+x.mrp||0,sale:+x.sale||+x.mrp||0,cost:+x.cost||0,
       perPack:+x.perPack||0,...(x.packOf?{packOf:x.packOf}:{}),track:x.track!=null?!!x.track:!x.packOf,min:+x.min||(x.packOf?0:2),
       rack:x.rack||"",secret:x.secret||"",ph:x.ph||"",...(normExp((x.open||{}).exp||x.exp)?{pexp:normExp((x.open||{}).exp||x.exp)}:{}),...(x.mfr?{mfr:x.mfr}:{}),...(+x.ctn>1?{ctn:+x.ctn}:{}),hue:Math.floor(Math.random()*360),active:true,
-      order:(S.items||[]).length+1,src:"pack:"+pk,addedTs:ts,addedBy:S.uid||""};
+      order:(S.items||[]).length+1,src:"pack:"+pk,addedTs:ts,addedBy:S.uid||"",...(x.mrpOk?{mrpOk:ts,mrpBy:"पैकेट की फोटो (Claude)"}:{})};/* 📸 14-12: MRP पैकेट से पक्का — वरना "📸 MRP पक्की करें" सूची में (SMR) */
     if(!d.barcode&&typeof ean13==="function")d.barcode=ean13((SE.OWNPFX.slice(0,6)+d.code.padStart(5,"0")).slice(0,11)+"0");
     await S.db.collection("items").doc(x.id).set(d);/* 19-11: set के बाद onSnapshot पहले ही जोड़ देता है → push से टाइल दो बार दिखती थी */if(!item(x.id))S.items.push({id:x.id,...d});R.add++;x._id=x.id;if(!x.barcode&&!x.packOf)R.lbl++}
   else{

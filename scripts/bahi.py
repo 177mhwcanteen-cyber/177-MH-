@@ -212,6 +212,12 @@ def build(quiet=False):
             HI.setdefault(iid, []).append([x["d"], c, x["shop"], 1 if b.get("purana") else 0] + ([sc] if sc else []))
             o = A.get(iid)
             A[iid] = {"c": c, "d": x["d"], "s": x["shop"], "b": x["bid"], "n": (o["n"] + 1) if o else 1, **({"p": o["c"]} if o and o["c"] != c else ({"p": o["p"]} if o and "p" in o else {}))}
+            # 📸 14-12: बिल पर छपा MRP (1 पीस) — ऐप का MRP अलग हो तो मालिक-फ़ोन उसे "📸 MRP पक्की करें" सूची में डालता है (SMR.khSync)
+            mm = N(l.get("mrp"))
+            if mm > 0 and not l.get("fit"):
+                A[iid]["m"] = mm
+            elif o and o.get("m"):
+                A[iid]["m"] = o["m"]
     os.makedirs(os.path.dirname(APPJ), exist_ok=True)
     tot = r2(sum(N(b.get("total")) for _, b in bills))
     json.dump({"_org": org(), "v": 1, "bills": len(bills), "lines": len(L), "items": A, "h": {k: v[-60:] for k, v in HI.items()}}, open(APPJ, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)

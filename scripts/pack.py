@@ -16,7 +16,7 @@ P = os.path.join(R, "web", "p")
 IDX = os.path.join(D, "index.json")
 ORG = (re.search(r'org:\s*"([a-z0-9]+)"', open(os.path.join(R, "web", "config.js"), encoding="utf8").read()) or [None, "mh177"])[1]  # 🏢 संस्था
 KEEP = ["id", "name", "short", "hi", "brand", "size", "alias", "emoji", "cat", "sub", "unit", "code", "barcode", "mrp", "sale", "cost",
-        "perPack", "packOf", "track", "min", "rack", "secret", "ph", "mfr", "fotos", "ctn", "open", "offer", "packMrp", "subtitle", "xloc", "inq", "bill", "upd", "find", "phid", "tag"]
+        "perPack", "packOf", "track", "min", "rack", "secret", "ph", "mfr", "fotos", "ctn", "open", "offer", "packMrp", "subtitle", "xloc", "inq", "bill", "upd", "find", "phid", "tag", "mrpOk"]
 CKEEP = ["id", "name", "phone", "care", "email", "web", "addr", "city", "fssai", "gst", "brands", "dist", "note"]
 
 
@@ -129,6 +129,12 @@ def add(path):
     idx["packs"] = [p for p in idx["packs"] if p["id"] != pid] + [{"id": pid, "n": len(out), "sha": sha, "date": doc["date"]}]
     json.dump(idx, open(IDX, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print(f"✅ खेप {pid}: {len(out)} सामान, फोटो {kb // 1024} KB")
+    # 📸 14-12 (विक्रम जी): हर नए सामान/नई खेप पर पैकेट के MRP की फोटो ज़रूरी — Claude ने पैकेट की फोटो से MRP पढ़ा हो तो "mrpOk":"packet-photo";
+    # बाकी नए सामान ऐप की "📸 MRP पक्की करें" सूची में जाते हैं (साथी फोटो लें, विक्रम जी मंज़ूर करें) — बिलिंग नहीं रुकती
+    nm = [x["name"] for x in out if (x.get("mrp") or x.get("sale")) and not x.get("mrpOk") and not x.get("find") and not x.get("inq") and not x.get("upd")
+          and x.get("sub") != "tob" and x.get("unit", "pc") != "kg" and x.get("cat") not in ("mithai", "fast", "sabzi", "mela")]
+    if nm:
+        print(f"📸 {len(nm)} सामान पर पैकेट के MRP की फोटो पक्की नहीं (mrpOk नहीं) — ऐप में '📸 MRP पक्की करें' सूची में जाएँगे: " + ", ".join(nm[:12]) + (" …" if len(nm) > 12 else ""))
     if os.path.exists(os.path.join(os.path.dirname(D), "kharid", "kh.vbe.json")) and any("cost" in x or x.get("bill") or "cost" in (x.get("upd") or {}) for x in out):
         print("🔒 इस खेप में ख़रीद भाव/बिल है — push से पहले: python3 scripts/kharid_lock.py <हिसाब-रिपो> (खुले से हटाकर ताले में; वरना org-guard build रोकेगा)")
     check()
