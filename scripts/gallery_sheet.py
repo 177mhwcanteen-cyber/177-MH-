@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""🖼️ गैलरी जाँच-शीट (14-12-2026 रात, विक्रम जी): हर पंक्ति = पुरानी फोटो (web/p) | नई मुख्य फोटो (_1) | बाकी फोटो (_2.._5) | नाम+साइज़+बारकोड।
+"""🖼️ गैलरी जाँच-शीट (14-12-2026 रात, विक्रम जी): हर पंक्ति = पुरानी फोटो (web/p) | आगे | पीछे | नाम+साइज़+बारकोड।
+📜 15-12 पक्का नियम: हर सामान की सिर्फ़ 1-2 फोटो (आगे + पीछे) — आँख से चुनी फोटो docs/gallery-chunav.json से दिखती हैं।
 10 सामान एक पन्ने पर → <बाहर>/gallery-1.jpg, -2.jpg …
 उपयोग: python3 scripts/gallery_sheet.py <रिपो> <foto-gallery फ़ोल्डर> <बाहर> [--ids a,b,…] [--skip a,b]"""
 import json, os, sys
@@ -40,15 +41,20 @@ def main():
     ids = opt("--ids") or list(idx)
     skip = set(opt("--skip"))
     ids = [i for i in ids if i not in skip and not (jn.get(i) or {}).get("skip")]
+    try:
+        ch = json.load(open(os.path.join(repo, "docs/gallery-chunav.json"), encoding="utf-8"))
+    except Exception:
+        ch = {}
+    ids = [i for i in ids if i in ch]
     os.makedirs(out, exist_ok=True)
     B, S, TW, H = 190, 128, 330, 200
-    W = 50 + B * 2 + S * 4 + 30 + TW
+    W = 50 + B * 3 + 30 + TW
     f1, f2, fh = font(17), font(14), font(20)
     pages = [ids[k:k + 10] for k in range(0, len(ids), 10)]
     n = 0
     for pn, pg in enumerate(pages, 1):
         im = Image.new("RGB", (W, 40 + H * len(pg)), "white"); d = ImageDraw.Draw(im)
-        for x, t in ((50, "पुरानी (ऐप में)"), (50 + B, "नई मुख्य"), (50 + 2 * B, "बाकी फोटो (ऑर्डर पेज)"), (50 + 2 * B + S * 4 + 30, "नाम · साइज़ · बारकोड · स्रोत")):
+        for x, t in ((50, "पुरानी (ऐप में)"), (50 + B, "आगे (ऐप+ऑनलाइन)"), (50 + 2 * B, "पीछे (ऑनलाइन)"), (50 + 3 * B + 30, "नाम · साइज़ · बारकोड · स्रोत")):
             d.text((x, 8), t, fill="#0a6", font=fh)
         for r, pid in enumerate(pg):
             n += 1; y = 40 + r * H
@@ -58,10 +64,11 @@ def main():
             bad = (jn.get(pid) or {}).get("urls", {})
             fs = [os.path.join(gd, "g", f["f"]) for f in rec.get("files", []) if f.get("url") not in bad]
             im.paste(tile(os.path.join(repo, "web/p", pid + ".jpg"), B - 10), (50, y + 5))
-            im.paste(tile(fs[0] if fs else None, B - 10), (50 + B, y + 5))
-            for k in range(4):
-                im.paste(tile(fs[k + 1] if len(fs) > k + 1 else None, S - 8), (50 + 2 * B + k * S, y + 5 + (B - S) // 2))
-            tx = 50 + 2 * B + S * 4 + 30
+            e = ch[pid]
+            fs = [os.path.join(gd, "g", e[k]) for k in ("aage", "peeche") if e.get(k)]
+            im.paste(tile(fs[0], B - 10), (50 + B, y + 5))
+            im.paste(tile(fs[1] if len(fs) > 1 else None, B - 10), (50 + 2 * B, y + 5))
+            tx = 50 + 3 * B + 30
             nm = it.get("name") or rec.get("name") or pid
             lines = [nm[k:k + 30] for k in range(0, min(len(nm), 60), 30)]
             for k, l in enumerate(lines):
