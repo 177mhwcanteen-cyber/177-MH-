@@ -4,12 +4,14 @@
 सिर्फ़ GitHub Actions में चलता है (workflow .github/workflows/photo-link.yml) — docs/photo-links.csv बदलते ही।
 CSV कॉलम: number,product_id,url,source,barcode_matched — या (14-12 ChatGPT सूची) number,product_id,product_name,pack_size,
 image_url,backup_image_url,page_url,source,barcode_matched,size_matched,notes (image_url न चले तो backup_image_url)
-⛔ नियम 08-12 (विक्रम जी): सिर्फ़ कंपनी की अपनी साइट या Open Food Facts — दूसरी दुकान (BigBasket, JioMart, Blinkit, Instamart,
-Walmart…) की फोटो उतारी ही नहीं जाती (ok:false "दूसरी दुकान")। विक्रम जी नियम बदलें तभी: --shops (workflow input shops=yes)।
 हर url से फोटो उतारता है (ब्राउज़र जैसा User-Agent, 3 बार कोशिश), असली फ़ाइल `web/<product_id>.jpg` + `web/index.json`
 {id: {url, source, ok, why, w, h, kb, ts, ...}} शाखा foto-web में रखता है।
 ⛔ web/p को कभी नहीं छूता — Claude जाँच-शीट (scripts/photo_pick.py) बनाकर विक्रम जी को दिखाता है, उनकी "हाँ" के बाद ही web/p।
-अपने-आप ok:false: 200px से छोटी · फोटो न खुले · ऐप में ऐसा सामान नहीं · दुकान/प्लेटफ़ॉर्म (Blinkit, Amazon…) की फोटो · ⛔ तम्बाकू।
+अपने-आप ok:false: 200px से छोटी · फोटो न खुले · ऐप में ऐसा सामान नहीं · ⛔ तम्बाकू।
+14-12 (विक्रम जी के दूसरे/तीसरे संदेश): docs/photo-links*.csv सारी फ़ाइलें, हर अलग लिंक एक उम्मीदवार (`cands`) —
+web/<id>.<ext> (पहला), web/<id>-2.<ext>… (बाकी); jpg/png/webp अपने ext से। हर उम्मीदवार पर kind = off/company/shop (दुकान वाली
+फोटो भी उतरती है — जाँच-शीट पर विक्रम जी तय करें)। docs/photo-jaanch.json: {id: {skip:1, why}} = उतारो ही नहीं;
+{id: {urls: {url: कारण}}} = आँख से जाँच में नहीं चली।
 वॉटरमार्क/गलत सामान आँख से दिखता है → Claude docs/photo-jaanch.json में {id: {url, why}} लिखता है, यह स्क्रिप्ट उसे ok:false कर देती है।
 Open Food Facts की फोटो पर credit = "फोटो: Open Food Facts (CC BY-SA)"।
 उपयोग: python3 scripts/link_photos.py <रिपो> <foto-web फ़ोल्डर> [--force]
@@ -96,6 +98,25 @@ def get(url, tries=3):
     return None, why
 
 
+EXT = {"JPEG": "jpg", "PNG": "png", "WEBP": "webp"}
+
+
+def to_file(data):
+    """असली फ़ाइल जैसी है वैसी (jpg/png/webp अपने ext से; बाकी → jpg) → (bytes, ext, w, h, कारण)"""
+    from PIL import Image
+    try:
+        im = Image.open(io.BytesIO(data)); fmt = im.format; im.load()
+    except Exception:
+        return None, "", 0, 0, "फोटो नहीं खुली (HTML/टूटी फ़ाइल?)"
+    w, h = im.size
+    if min(w, h) < MIN_SIDE:
+        return None, "", w, h, f"{MIN_SIDE}px से छोटी ({w}×{h})"
+    if fmt in EXT:
+        return data, EXT[fmt], w, h, ""
+    j, w, h, why = to_jpg(data)
+    return j, "jpg", w, h, why
+
+
 def to_jpg(data):
     """असली नाप में JPEG (पहले से JPEG हो तो वही बाइट) → (bytes, w, h, कारण)"""
     from PIL import Image
@@ -115,93 +136,113 @@ def to_jpg(data):
     return b.getvalue(), w, h, ""
 
 
+def read_rows(repo):
+    """docs/photo-links*.csv — सारी फ़ाइलें (विक्रम जी 14-12: "दोनों पर काम करना है")"""
+    rows = []
+    for f in sorted(glob.glob(os.path.join(repo, "docs/photo-links*.csv"))):
+        for r in csv.DictReader(open(f, encoding="utf-8-sig", newline="")):
+            r = {(k or "").strip().lower(): (v or "").strip() for k, v in r.items()}
+            r["_csv"] = os.path.basename(f); rows.append(r)
+    return rows
+
+
 def main():
     repo, out = sys.argv[1], sys.argv[2]
     force = "--force" in sys.argv
-    shops = "--shops" in sys.argv
-    csv_p = os.path.join(repo, "docs/photo-links.csv")
-    jaanch = {}
-    try:
-        jaanch = json.load(open(os.path.join(repo, "docs/photo-jaanch.json"), encoding="utf-8"))
-    except Exception:
-        pass
+    jaanch = jl(os.path.join(repo, "docs/photo-jaanch.json"))
     os.makedirs(os.path.join(out, "web"), exist_ok=True)
     idx_p = os.path.join(out, "web", "index.json")
-    idx = json.load(open(idx_p, encoding="utf-8")) if os.path.exists(idx_p) else {}
-    if not os.path.exists(csv_p):
-        print("ℹ docs/photo-links.csv नहीं — कुछ नहीं"); return
+    old_idx = jl(idx_p)
+    rows = read_rows(repo)
+    if not rows:
+        print("ℹ docs/photo-links*.csv नहीं — कुछ नहीं"); return
     items = load_items(repo)
-    rows = list(csv.DictReader(open(csv_p, encoding="utf-8-sig", newline="")))
-    got = bad = skip = 0
-    won = set()  # एक सामान की कई लाइनें: पहली ठीक फोटो जीते, बाकी "alt" में
-    for row in rows:
-        row = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
-        pid, src = row.get("product_id", ""), row.get("source", "")
-        urls = [u for u in (row.get("image_url", ""), row.get("backup_image_url", ""), row.get("url", "")) if re.match(r"https?://", u, re.I)]
-        url = urls[0] if urls else (row.get("image_url") or row.get("url") or "")
+    # एक ही नंबर+नाम की लाइन दूसरी फ़ाइल में ऐप वाले id से हो तो वही id (फ़ाइल नहीं बदलते)
+    known = {(r.get("number"), r.get("product_name", "").upper()): r["product_id"] for r in rows if r.get("product_id") in items}
+    groups = {}
+    for r in rows:
+        pid = r.get("product_id", "")
+        if pid and pid not in items:
+            alt = known.get((r.get("number"), r.get("product_name", "").upper()))
+            if alt:
+                r["_alias"] = pid; pid = alt
         if not pid:
             continue
+        g = groups.setdefault(pid, {"rows": [], "urls": []})
+        g["rows"].append(r)
+        for u in (r.get("image_url", ""), r.get("backup_image_url", ""), r.get("url", "")):
+            if re.match(r"https?://", u, re.I) and u not in [x[0] for x in g["urls"]]:
+                g["urls"].append((u, r))
+    idx = {}
+    got = bad = 0
+    for pid, g in groups.items():
         it = items.get(pid)
-        rec = {"n": row.get("number", ""), "url": url, "source": src, "bc_match": row.get("barcode_matched", ""), "ts": int(time.time())}
-        for k in ("page_url", "size_matched", "notes"):
-            if row.get(k): rec[k] = row[k][:300]
-        if it:
-            rec.update({"name": it.get("name", ""), "size": it.get("size", ""), "bc": str(it.get("barcode") or "")})
-        old = idx.get(pid) or {}
-        if pid in won and old.get("url") != url:
-            if not any(a.get("url") == url for a in old.get("alt", [])):
-                old.setdefault("alt", []).append({"url": url, "source": src, "n": rec["n"], "why": "उसी सामान की पहली ठीक फोटो पहले से"})
-            continue
-        if not force and old.get("url") == url and (old.get("ok") or old.get("why")) and not (pid in jaanch):
-            skip += 1; continue
-        f = os.path.join(out, "web", pid + ".jpg")
+        r0 = g["rows"][0]
+        rec = {"n": ",".join(sorted({r.get("number", "") for r in g["rows"]})), "name": (it or {}).get("name", r0.get("product_name", "")),
+               "size": (it or {}).get("size", ""), "bc": str((it or {}).get("barcode") or ""), "ts": int(time.time()), "ok": False, "why": "", "cands": []}
+        if any(r.get("_alias") for r in g["rows"]):
+            rec["alias"] = sorted({r["_alias"] for r in g["rows"] if r.get("_alias")})
         if not re.fullmatch(r"[A-Za-z0-9_-]{2,60}", pid):
-            continue  # अजीब id = फ़ाइल-नाम में गड़बड़ नहीं
+            continue
+        j = jaanch.get(pid) or {}
         if not it:
-            rec.update(ok=False, why="ऐप में यह सामान नहीं")
+            rec["why"] = "ऐप में यह सामान नहीं"
         elif is_tob(it):
-            rec = {"ok": False, "why": "⛔ तम्बाकू — कभी नहीं", "ts": rec["ts"]}
-            if os.path.exists(f): os.remove(f)  # तम्बाकू की फोटो शाखा में भी न रहे
-        elif not urls:
-            rec.update(ok=False, why="फोटो का लिंक नहीं" + (f" ({url})" if url else ""))
+            rec = {"ok": False, "why": "⛔ तम्बाकू — कभी नहीं", "ts": rec["ts"], "cands": []}
+            for f in glob.glob(os.path.join(out, "web", pid + "*")): os.remove(f)
+        elif j.get("skip"):
+            rec["why"] = j.get("why") or "छोड़ा (विक्रम जी)"
+        elif not g["urls"]:
+            rec["why"] = "फोटो का लिंक नहीं"
         else:
-            jpg = None; why2 = ""; w = h = 0
-            for u in urls:
-                kd = kind(u, it); rec.update(url=u, kind=kd)
-                if SHOPS.search(urllib.parse.urlsplit(u).netloc or "") and not shops:
-                    why2 = "दूसरी दुकान/प्लेटफ़ॉर्म की फोटो — नियम 08-12 से नहीं"; continue
-                if kd == "shop" and not shops:
-                    why2 = "दूसरी दुकान की फोटो (" + (src or urllib.parse.urlsplit(u).hostname or "")[:40] + ") — नियम 08-12: सिर्फ़ कंपनी/OFF"; continue
-                data, why = get(u)
-                jpg, w, h, why2 = to_jpg(data) if data else (None, 0, 0, why)
-                if jpg:
-                    if is_off(u, src):
-                        rec["credit"] = "फोटो: Open Food Facts (CC BY-SA)"; rec["license"] = "CC BY-SA 3.0 — Open Food Facts contributors"
-                    break
-            if jpg:
-                open(f, "wb").write(jpg)
-                rec.update(ok=True, why="", w=w, h=h, kb=round(len(jpg) / 1024, 1))
+            oldc = {c.get("url"): c for c in (old_idx.get(pid) or {}).get("cands", [])}
+            for k, (u, r) in enumerate(g["urls"]):
+                c = {"url": u, "source": r.get("source", ""), "csv": r["_csv"], "n": r.get("number", ""), "kind": kind(u, it),
+                     "bc_match": r.get("barcode_matched", ""), "size_matched": r.get("size_matched", ""),
+                     "page_url": r.get("page_url", ""), "notes": r.get("notes", "")[:300]}
+                if is_off(u, c["source"]):
+                    c["credit"] = "फोटो: Open Food Facts (CC BY-SA)"; c["license"] = "CC BY-SA 3.0 — Open Food Facts contributors"
+                oc = oldc.get(u)
+                if oc and not force and (oc.get("ok") and os.path.exists(os.path.join(out, "web", oc.get("file", ""))) or (oc.get("why") and not oc.get("retry"))):
+                    c.update({kk: oc[kk] for kk in ("ok", "why", "file", "w", "h", "kb", "ts", "retry") if kk in oc})
+                else:
+                    data, why = get(u)
+                    b, ext, w, h, why2 = to_file(data) if data else (None, "", 0, 0, why)
+                    if b:
+                        fn = f"{pid}.{ext}" if k == 0 else f"{pid}-{k + 1}.{ext}"
+                        for f in glob.glob(os.path.join(out, "web", (pid if k == 0 else f"{pid}-{k + 1}") + ".*")): os.remove(f)
+                        open(os.path.join(out, "web", fn), "wb").write(b)
+                        c.update(ok=True, why="", file=fn, w=w, h=h, kb=round(len(b) / 1024, 1), ts=int(time.time()))
+                    else:
+                        c.update(ok=False, why=why2 or why or "डाउनलोड नहीं हुई", w=w, h=h, ts=int(time.time()))
+                        if why.startswith("HTTP 5") or why in ("URLError", "TimeoutError", "timeout", "RemoteDisconnected"): c["retry"] = 1
+                    time.sleep(0.4)
+                jm = (jaanch.get(pid) or {}).get("urls", {}).get(u) or ((jaanch.get(pid) or {}).get("why") if (jaanch.get(pid) or {}).get("url") == u else None)
+                if c.get("ok") and jm:
+                    c.update(ok=False, why=jm, manual=1)
+                rec["cands"].append(c)
+            best = next((c for c in rec["cands"] if c.get("ok")), None)
+            if best:
+                rec.update({kk: best.get(kk) for kk in ("url", "source", "file", "w", "h", "kb", "kind", "credit")}, ok=True, why="")
             else:
-                rec.update(ok=False, why=why2 or "डाउनलोड नहीं हुई", w=w, h=h)
-        j = jaanch.get(pid)
-        if rec.get("ok") and j and (not j.get("url") or j.get("url") == url):
-            rec.update(ok=False, why=j.get("why") or "आँख से जाँच में नहीं चली", manual=1)
-        if old.get("ok") and not rec.get("ok") and old.get("url") != url and not old.get("manual"):
-            old.setdefault("alt", []).append({"url": url, "source": src, "n": rec["n"], "why": rec.get("why", "")})
-            won.add(pid); bad += 1; continue  # पुरानी ठीक फोटो पर नई ख़राब लाइन न चढ़े
+                c0 = rec["cands"][0]; rec.update(url=c0["url"], source=c0["source"], why=c0.get("why", ""))
         idx[pid] = rec
-        if rec.get("ok") or rec.get("manual"): won.add(pid)
         if rec.get("ok"): got += 1
         else: bad += 1
-        print(f"{'✅' if rec.get('ok') else '✖'} {pid} {rec.get('name', '')[:30]} {rec.get('why', '')}", flush=True)
-        time.sleep(0.5)
-    # 📝 आँख वाली जाँच पुराने (छोड़े गए) रिकॉर्ड पर भी लगे
-    for pid, j in jaanch.items():
-        r = idx.get(pid)
-        if r and r.get("ok") and (not j.get("url") or j.get("url") == r.get("url")):
-            r.update(ok=False, why=j.get("why") or "आँख से जाँच में नहीं चली", manual=1)
+        nok = sum(1 for c in rec.get("cands", []) if c.get("ok"))
+        print(f"{'✅' if rec.get('ok') else '✖'} {pid} {str(rec.get('name', ''))[:30]} · {nok}/{len(rec.get('cands', []))} फोटो {rec.get('why', '')}", flush=True)
+    for pid, r in old_idx.items():  # पुराने रिकॉर्ड कभी न मिटें
+        idx.setdefault(pid, r)
     json.dump(idx, open(idx_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"✅ पूरा: {len(rows)} लाइन · नई ठीक {got} · नहीं {bad} · पहले से {skip} · कुल ठीक {sum(1 for v in idx.values() if v.get('ok'))}")
+    nf = sum(sum(1 for c in v.get("cands", []) if c.get("ok")) for v in idx.values())
+    print(f"✅ पूरा: {len(rows)} लाइन ({len(groups)} सामान) · फोटो वाले सामान {got} · बिना {bad} · कुल फोटो-फ़ाइलें {nf}")
+
+
+def jl(p):
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return {}
 
 
 if __name__ == "__main__":
