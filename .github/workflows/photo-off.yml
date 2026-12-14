@@ -1,5 +1,6 @@
 # 📸 Open Food Facts से सामान की फोटो → शाखा foto-off (web/p को नहीं छूता; Claude जाँचकर लगाता है)
-# चलाना: .github/photo-request बदलो (उसमें "only=id1,id2" भी लिख सकते हैं) या Actions → photo-off → Run
+# चलाना: .github/photo-request बदलो (उसमें "only=id1,id2" या "new" = सिर्फ़ नए बारकोड लिख सकते हैं) या Actions → photo-off → Run
+# ⛔ तम्बाकू कभी नहीं (off_photos.py is_tob)
 name: photo-off
 on:
   push:
@@ -24,11 +25,12 @@ jobs:
         continue-on-error: true
         run: |
           ONLY=$(grep -o 'only=[^ ]*' .github/photo-request 2>/dev/null | cut -d= -f2 || true)
-          if [ -n "$ONLY" ]; then python3 scripts/off_photos.py . /tmp/fo --only "$ONLY"; else python3 scripts/off_photos.py . /tmp/fo; fi
+          NEW=$(grep -qw 'new' .github/photo-request 2>/dev/null && echo --new || true)  # 14-12: "new" = सिर्फ़ नए बारकोड
+          if [ -n "$ONLY" ]; then python3 scripts/off_photos.py . /tmp/fo --only "$ONLY"; else python3 scripts/off_photos.py . /tmp/fo $NEW; fi
       - name: सहेजो
         if: always()
         run: |
           cd /tmp/fo
           git config user.name "photo-off bot"; git config user.email "actions@users.noreply.github.com"
           git add -A; git commit -qm "📸 OFF फोटो $(date -u +%F)" || echo "कुछ नया नहीं"
-          git push -q origin foto-off
+          for k in 1 2 3; do git push -q origin foto-off && break; git pull -q --rebase origin foto-off || true; sleep 5; done
