@@ -111,7 +111,7 @@ SIV.approve=async function(ts,yes){if(!own())return false;const e=(CN.D.log||[])
 /* ---------- शीट ---------- */
 const V={open:false,tab:"aud",rk:"",id:"",q:"",list:"",gap:"cost",rack:null,days:14,busy:false,sc:{}};/* sc = 📷 14-12: स्कैन से गिने (सेव से पहले, सिर्फ़ इस फोन की याद) */
 SIV.isOpen=()=>V.open&&!!document.querySelector(".siv-sh");
-const TABS=()=>own()?[["aud","🩺 ऑडिटर"],["aaj","📅 आज"],["rack","🗄️ रैक"],["buy","🛒 मँगाना"],["fast","🚀 तेज़/धीमा"],["xyz","🅧 XYZ"],["gap","🧹 कमी"],["cnt","🔢 गिनती"]]:[["cnt","🔢 गिनती"]];
+const TABS=()=>own()?[["aud","🩺 ऑडिटर"],["aaj","📅 आज"],["rack","🗄️ रैक"],["buy","🛒 मँगाना"],["fast","🚀 तेज़/धीमा"],["xyz","🅧 XYZ"],["gap","🧹 कमी"],["slh","💡 सलाह"],["cnt","🔢 गिनती"]]:[["cnt","🔢 गिनती"]];
 const fq=(v,u)=>v==null?"—":R2(v)+(u==="kg"?" कि.":"");
 const cov=c=>c==null?"—":c>=999?"∞":c<1?"<1 दिन":Math.round(c)+" दिन";
 const btn=(a,t,x)=>`<button type="button" class="chip" ${a}${x?' style="'+x+'"':""}>${t}</button>`;
@@ -182,7 +182,7 @@ function topHTML(){const t=SIV.topDone();if(!t.length)return "";const k=t.filter
 function listHTML(){if(!V.list)return "";const code=CANON(V.list);let L=window.SRK&&SRK.of?SRK.of(code):[];L=L.filter(SIV.real);if(!L.length)return `<p class="note">${E(code)} में कोई सामान नहीं मिला</p>`;
   return `<div class="siv-w"><table class="siv-t"><tbody>${L.map(i=>`<tr><th>${E(NM(i))}<small>📍${E(CANON(i.rack))}${own()&&i.track?" · ऐप "+R2(STK(i.id)):""}</small></th><td><input class="inp siv-li" inputmode="decimal" data-sivli="${E(i.id)}" placeholder="गिनती" aria-label="${E(NM(i))} कितने"></td></tr>`).join("")}</tbody></table></div><button type="button" class="big" data-sivlsave>✓ सब सेव (${L.length})</button>`}
 function draw(){const sh=document.getElementById("sheet");if(!sh)return;const T0=TABS();if(!T0.some(t=>t[0]===V.tab))V.tab=T0[0][0];
-  const body={aud:audHTML,aaj:aajHTML,rack:rackHTML,buy:buyHTML,fast:fastHTML,xyz:xyzHTML,gap:gapHTML,cnt:cntHTML}[V.tab]();
+  const body={aud:audHTML,aaj:aajHTML,rack:rackHTML,buy:buyHTML,fast:fastHTML,xyz:xyzHTML,gap:gapHTML,slh:()=>window.SSL?SSL.html():"",cnt:cntHTML}[V.tab]();
   sh.innerHTML=`<div class="scrim" data-close><div class="sheet px siv-sh" role="dialog" aria-label="इन्वेंट्री-केंद्र"${V.tab==="cnt"?" data-camscan":""}><div class="grab"></div>
   <div class="sh-head"><div><h3>📦 इन्वेंट्री-केंद्र</h3><span class="note">${own()?"ऑडिटर · रैक · मँगाना · गिनती":"स्कैन करके गिनती डालें"}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
   ${T0.length>1?`<div class="siv-tabs" role="tablist">${T0.map(([k,t])=>`<button type="button" role="tab" class="chip" data-sivtab="${k}" aria-selected="${V.tab===k}" aria-pressed="${V.tab===k}">${t}</button>`).join("")}</div>`:""}
@@ -191,6 +191,7 @@ SIV.open=async function(tab){if(typeof S==="undefined")return;V.open=true;V.tab=
   const jobs=[SIV.loadCnt(true)];if(own()){jobs.push(SIV.loadBills(V.days));if(window.SNT&&SNT.load)jobs.push(SNT.load())}
   try{await Promise.all(jobs)}catch(e){}if(own()&&B.bills){try{await SIV.saveTop(SIV.rows(B.bills,V.days))}catch(e){}}if(SIV.isOpen())draw()};
 SIV.close=()=>{V.open=false};
+SIV.redraw=()=>{if(SIV.isOpen())draw()};/* 💡 14-12: सलाह-टैब (se-salah.js) डेटा आने पर */
 /* 📷 स्कैन (index.html handleScan → SIV.scan) — सिर्फ़ गिनती टैब खुला हो तब */
 SIV.scan=function(code){if(!SIV.isOpen()||V.tab!=="cnt")return false;const c=String(code||"").trim().toUpperCase();
   const m=/^R?(\d{1,2}[-–]\d{1,2})$/.exec(c);if(m&&window.SRK){const p=SRK.parse(m[1]);if(p&&p.info){if(V.rk!==p.code)V.sc={};/* 14-12: नया खाना = नई स्कैन-गिनती */V.rk=p.code;if(typeof beep==="function")beep(true);draw();return true}}
