@@ -1,0 +1,21 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261204-04",
+ "date": "2026-12-04",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 04-12: VIP KATORI PKT (#1465, ₹160) — पुरानी उल्टी/धुंधली की जगह विक्रम जी की नई फोटो, काटकर साफ़ की (upd ph)",
+ "items": [
+  {
+   "id": "g-vip-disposable-katori",
+   "name": "VIP DISPOSABLE KATORI PACKET",
+   "upd": {
+    "ph": {
+     "from": "3f4df5bd",
+     "to": "be80718e"
+    }
+   }
+  }
+ ]
+}

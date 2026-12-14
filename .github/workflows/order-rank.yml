@@ -1,0 +1,25 @@
+# 🔥 ग्राहक-पेज का बिक्री-क्रम (14-12-2026, विक्रम जी): रोज़ एक बार pub/rates (सार्वजनिक, बिना लॉगिन — दुकान का फोन उसमें हर सामान का
+# क्रम r रखता है) पढ़कर web/order/rank.json — सिर्फ़ क्रम, कोई गिनती/₹/तम्बाकू नहीं (scripts/order_rank.py का पहरा + tests/rank.py --file)।
+# Firebase में कुछ नहीं लिखता, 1 पढ़ाई/दिन। कोई Claude रूटीन नहीं — सिर्फ़ यह Action। बदला हो तभी commit (GITHUB_TOKEN का push build नहीं चलाता;
+# फ़ाइल अगले deploy के साथ Pages पर जाती है — ग्राहक-पेज को ताज़ा क्रम वैसे भी pub/rates से उसी एक पढ़ाई में मिलता है)।
+name: order-rank
+on:
+  schedule: [{ cron: "50 21 * * *" }]   # रोज़ 03:20 IST
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: order-rank, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: क्रम बनाओ + जाँचो
+        run: python3 scripts/order_rank.py --fetch web/config.js web/order/rank.json && python3 tests/rank.py --file web/order/rank.json
+      - name: बदला हो तो रखो
+        run: |
+          git config user.name "order-rank" && git config user.email "order-rank@users.noreply.github.com"
+          git add web/order/rank.json
+          git diff --cached --quiet && { echo "क्रम वही"; exit 0; }
+          git commit -qm "🔥 ऑर्डर-पेज का बिक्री-क्रम $(TZ=Asia/Kolkata date '+%d-%m')"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

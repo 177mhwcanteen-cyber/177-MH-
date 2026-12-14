@@ -1,0 +1,24 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261213-07",
+ "date": "2026-12-13",
+ "by": "विक्रम जी",
+ "note": "13-12 मनजीत भाई: Silk Hazelnut ₹100 (रमेश सेल्स cost 87.51 + 30)",
+ "items": [
+  {
+   "id": "b7622202842269",
+   "name": "CADBURY DAIRY MILK SILK HAZELNUT",
+   "short": "CADBURY SILK HAZELNUT",
+   "cat": "kirana",
+   "sub": "choco",
+   "unit": "pc",
+   "barcode": "7622202842269",
+   "mrp": 100,
+   "sale": 100,
+   "ph": "edd054ac",
+   "inq": 30
+  }
+ ]
+}

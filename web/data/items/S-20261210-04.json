@@ -1,0 +1,23 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261210-04",
+ "date": "2026-12-10",
+ "by": "विक्रम जी",
+ "note": "चीज़ क्यूब खुला पीस: अपना बारकोड (स्टिकर छापकर चिपकाने के लिए) + MRP 15.25→20 (विक्रम जी: खुले में ₹20)",
+ "items": [
+  {
+   "id": "g-amul-cheese-cubes-40-retail-pack-1-pc-pc",
+   "name": "AMUL CHEESE CUBES 40 (RETAIL PACK) 1 PC",
+   "short": "AMUL CHEESE CUBES 40 (RE",
+   "barcode": "2000000404004",
+   "upd": {
+    "mrp": {
+     "from": 15.25,
+     "to": 20
+    }
+   }
+  }
+ ]
+}

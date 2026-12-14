@@ -1,0 +1,24 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261213-08",
+ "date": "2026-12-13",
+ "by": "विक्रम जी",
+ "note": "13-12 मनजीत भाई: Silk Oreo ₹215 (रमेश सेल्स cost 188.13 + 12)",
+ "items": [
+  {
+   "id": "b7622202326080",
+   "name": "CADBURY DAIRY MILK SILK OREO RS 215",
+   "short": "CADBURY SILK OREO 215",
+   "cat": "kirana",
+   "sub": "choco",
+   "unit": "pc",
+   "barcode": "7622202326080",
+   "mrp": 215,
+   "sale": 215,
+   "ph": "136f2ffa",
+   "inq": 12
+  }
+ ]
+}

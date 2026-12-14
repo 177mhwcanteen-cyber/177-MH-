@@ -1,0 +1,17 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261129-02",
+ "date": "2026-11-29",
+ "by": "विक्रम जी",
+ "note": "AMUL BINDAAZ वेफर 1 पीस पर कंपनी बारकोड 8901262070379 जोड़ा (विक्रम जी: हाँ)",
+ "items": [
+  {
+   "id": "g-amul-bindaaz-coated-wafer-12-g-jar-75-lo-pc",
+   "name": "AMUL BINDAAZ COATED WAFER 12 G 1 PC",
+   "barcode": "8901262070379"
+  }
+ ],
+ "min": "1.221"
+}

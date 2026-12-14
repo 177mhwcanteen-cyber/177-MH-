@@ -1,0 +1,85 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261213-04",
+ "date": "2026-12-13",
+ "by": "विक्रम जी",
+ "note": "13-12 मनजीत भाई: Crispello, Munch King (रमेश सेल्स cost+स्टॉक), Alpenliebe 2, Mentos Rainbow, Chupa Chups",
+ "items": [
+  {
+   "id": "b7622202324758",
+   "name": "CADBURY DAIRY MILK CRISPELLO 35G",
+   "short": "CADBURY CRISPELLO 35G",
+   "cat": "kirana",
+   "sub": "choco",
+   "unit": "pc",
+   "barcode": "7622202324758",
+   "mrp": 40,
+   "sale": 40,
+   "ph": "57bc2fdd",
+   "inq": 28
+  },
+  {
+   "id": "b8901393018752",
+   "name": "ALPENLIEBE CARAMEL STICK",
+   "short": "ALPENLIEBE CARAMEL STICK",
+   "cat": "kirana",
+   "sub": "candy",
+   "unit": "pc",
+   "barcode": "8901393018752",
+   "mrp": 10,
+   "sale": 10,
+   "ph": "5791a82e"
+  },
+  {
+   "id": "b8901393024630",
+   "name": "MENTOS RAINBOW STICK",
+   "short": "MENTOS RAINBOW STICK",
+   "cat": "kirana",
+   "sub": "candy",
+   "unit": "pc",
+   "barcode": "8901393024630",
+   "mrp": 35,
+   "sale": 35,
+   "ph": "747ef984"
+  },
+  {
+   "id": "b8901058022179",
+   "name": "NESTLE MUNCH KING SIZE",
+   "short": "NESTLE MUNCH KING SIZE",
+   "cat": "kirana",
+   "sub": "choco",
+   "unit": "pc",
+   "barcode": "8901058022179",
+   "mrp": 10,
+   "sale": 10,
+   "ph": "664e6f28",
+   "inq": 48
+  },
+  {
+   "id": "b8901393029130",
+   "name": "CHUPA CHUPS BUBBLE GUM COLA LEMON",
+   "short": "CHUPA CHUPS BUBBLE COLA",
+   "cat": "kirana",
+   "sub": "candy",
+   "unit": "pc",
+   "barcode": "8901393029130",
+   "mrp": 10,
+   "sale": 10,
+   "ph": "fb857585"
+  },
+  {
+   "id": "b8901393018769",
+   "name": "ALPENLIEBE CREAM STRAWBERRY STICK",
+   "short": "ALPENLIEBE STRAWBERRY ST",
+   "cat": "kirana",
+   "sub": "candy",
+   "unit": "pc",
+   "barcode": "8901393018769",
+   "mrp": 10,
+   "sale": 10,
+   "ph": "d53ab113"
+  }
+ ]
+}

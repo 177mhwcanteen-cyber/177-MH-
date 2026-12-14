@@ -1,0 +1,1847 @@
+/* 177 वेट कैंटीन — खरीद, सप्लायर, बिल-फोटो (Drive), रात का स्टॉक, दिन का पूरा हिसाब, बारकोड लेबल
+   मुख्य ऐप (index.html) के S, $, esc, rs, r2, fq, item, toast… इस्तेमाल करता है। */
+(function(){
+"use strict";
+const SF=window.SF={};
+const CFG=window.SE_CONFIG||{};
+const LS={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const dayAdd=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return today(x)};
+const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite(n)?n:0};
+const PAY={vikram:"विक्रम जी ने दिया",galla:"गल्ले से नकद",adv:"🛒 एडवांस से",upi:"मेरे UPI से",udhar:"बाकी (उधार)",mh:"177 MH खाते में (ट्रांसफर)"};
+const MH="177 वेट कैंटीन";
+
+/* =============== डेटा =============== */
+S.purch=[];S.purchHist=[];S.suppliers=[];S.supPay=[];S.prevStock={};
+let unsubP=null;
+SF.onDb=function(db){
+  SF.watchCancelReqs(db);
+  db.collection("suppliers").onSnapshot(s=>{S.suppliers=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.lastTs||0)-(a.lastTs||0));if(S.tab==="kharid")SF.renderKharid()},()=>{});
+  db.collection("supPay").onSnapshot(s=>{S.supPay=s.docs.map(d=>({id:d.id,...d.data()}))},()=>{});
+  db.collection("batches").where("date",">=",dayAdd(today(),-400)).onSnapshot(s=>{S.batches=s.docs.map(d=>({id:d.id,...d.data()}));if(S.tab==="bill"&&typeof billSoon==="function")billSoon();else if(S.tab==="bill")renderBill()},()=>{});
+  loadHist();
+  setTimeout(SF.flushPhotos,6000);setInterval(SF.flushPhotos,60000);
+  window.addEventListener("online",()=>setTimeout(SF.flushPhotos,2000));
+  if(S.isOwner){ensurePLU();setTimeout(ensurePLU,25000)}/* सामान लोड होने के बाद भी एक बार */
+};
+/* पिछले 20 दिन की खरीद — भाव की तुलना और संस्था का खरीद भाव */
+async function loadHist(){
+  if(S.demo||!S.db)return;
+  /* 🔐 11-12 शाम (नए Firebase नियम): साथी सिर्फ़ अपनी खरीद पढ़ सकते हैं (खरीद भाव मालिक का) — इसलिए साथी के फोन पर by==uid से माँगो, तारीख फोन में छाँटो (नया index नहीं चाहिए) */
+  try{const f0=dayAdd(today(),-20),C=S.db.collection("purchases");const q=S.isOwner?await C.where("date",">=",f0).get():await C.where("by","==",S.uid||"-").get();S.purchHist=q.docs.map(d=>({id:d.id,...d.data()})).filter(p=>S.isOwner||String(p.date||"")>=f0)}catch(e){}
+}
+SF.onDate=function(d){
+  if(S.demo||!S.db)return;
+  if(unsubP)try{unsubP()}catch(e){}
+  unsubP=(S.isOwner?S.db.collection("purchases"):S.db.collection("purchases").where("by","==",S.uid||"-")).where("date","==",d).onSnapshot(s=>{/* 🔐 11-12: साथी = सिर्फ़ अपनी खरीद */
+    S.purch=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>a.ts-b.ts);
+    S.purch.forEach(p=>{const i=S.purchHist.findIndex(h=>h.id===p.id);if(i>-1)S.purchHist[i]=p;else S.purchHist.push(p)});
+    if(S.tab==="kharid")SF.renderKharid();else if(S.tab==="day"&&!$("#p-day").contains(document.activeElement))renderDay();
+  },()=>{});
+  if(S.isOwner){SF._rev=null;if(SF._unRev)try{SF._unRev()}catch(e){}SF._unRev=S.db.doc("ownerCfg/rev_"+d).onSnapshot(x=>{SF._rev=x.exists?x.data():null;if(S.tab==="day")renderDay()},()=>{});
+    if(SF._unN)try{SF._unN()}catch(e){}SF._nt=undefined;
+    if(d===today())SF._unN=S.db.doc("days/"+d+"/meta/stock").onSnapshot(x=>{const v=x.exists?x.data():null;const nt=v&&v.nightTs;if(SF._nt!==undefined&&nt&&nt!==SF._nt&&v.by!==S.uid)setTimeout(()=>{const D=nightDiffs(),tot=r2(D.filter(y=>y.r.short>0).reduce((a,y)=>a+y.val,0));toast("🌙 "+(v.nightBy||"साथी")+" ने रात का स्टॉक लिखा"+(D.length?" · "+D.length+" में फर्क"+(tot>0?" · लगभग "+rs(tot):"")+" — दिन का हिसाब देखें":" · हिसाब मिल गया 👍"))},900);SF._nt=nt||null},()=>{})}
+  S.prevStock={};SF.loadCopy(d);SF.loadGpay(d);SF.watchClose(d);SF.loadNobuy(d);
+  S.db.doc("days/"+dayAdd(d,-1)+"/meta/stock").get().then(x=>{S.prevStock=(x.exists&&x.data().items)||{};if(S.tab==="day")renderDay()}).catch(()=>{});
+};
+const livePurch=()=>S.purch.filter(p=>!p.cancelled);
+/* किसी सामान का आज का खरीद (मात्रा, रकम) */
+function buyOf(id,list){let q=0,a=0;(list||livePurch()).forEach(p=>(p.lines||[]).forEach(l=>{if(l.id===id){q+=num(l.qty);a+=num(l.amt)}}));return {q:r2(q*1000)/1000,a:r2(a)}}
+/* पिछला खरीद भाव (इस खरीद से पहले का) */
+function lastRate(id,beforeTs){
+  let best=null;S.purchHist.forEach(p=>{if(p.cancelled||(beforeTs&&p.ts>=beforeTs))return;(p.lines||[]).forEach(l=>{if(l.id===id&&num(l.rate)>0&&(!best||p.ts>best.ts))best={rate:num(l.rate),ts:p.ts,date:p.date}})});
+  if(best)return best;
+  const it=item(id);if(it&&it.lastBuy&&num(it.lastBuy.rate)>0)return {rate:num(it.lastBuy.rate),date:it.lastBuy.date||"",ts:0};
+  return it&&num(it.cost)>0?{rate:num(it.cost),date:"",ts:0}:null;
+}
+/* संस्था को किस भाव पर दें: आज की खरीद का औसत → पिछली खरीद → मालिक का खरीद भाव */
+SF.costOf=function(it){if(!it)return 0;const b=buyOf(it.id,S.purchHist.filter(p=>!p.cancelled&&p.date===today()));if(b.q>0)return r2(b.a/b.q);const l=lastRate(it.id);return l?l.rate:(+it.cost||0)};
+SF.gallaPaid=function(){return r2(livePurch().filter(p=>p.pay==="galla").reduce((a,p)=>a+num(p.paid),0))};
+/* 💵 11-12 (ऑडिट-2): सप्लायर का "बाकी का भुगतान" गल्ले से दिया हो तो वह भी गल्ले से निकला — पहले गल्ले के "होना चाहिए" में घटता नहीं था (झूठी कमी दिखती) */
+SF.gallaSupPay=function(d,t0,t){d=d||S.billsDate;const seen=new Set();return r2((S.supPay||[]).filter(x=>{if(x.mode!=="galla"||(x.date||"")!==d)return false;if(t0!=null&&!(x.ts>t0&&x.ts<=t))return false;const k=[x.supId,x.amt,x.ts].join("|");if(seen.has(k))return false;seen.add(k);return true}).reduce((a,x)=>a+num(x.amt),0))};
+
+/* =============== बिल फोटो: फोन में कतार → Google Drive → फोन से मिटाओ =============== */
+const IDB={db:null,
+  open(){return this.db||(this.db=new Promise((res,rej)=>{const r=indexedDB.open("se-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("q",{keyPath:"k"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+  async tx(mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction("q",mode);const st=t.objectStore("q");const out=fn(st);t.oncomplete=()=>res(out&&out.result!==undefined?out.result:out);t.onerror=()=>rej(t.error)})},
+  put(v){return this.tx("readwrite",s=>s.put(v))},del(k){return this.tx("readwrite",s=>s.delete(k))},all(){return this.tx("readonly",s=>s.getAll())}};
+function shrinkPhoto(file,max=1600,q=.72){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const sc=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("photo")),"image/jpeg",q)};img.onerror=rej;img.src=u})}
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(blob)});
+let flushing=false;
+SF.pendingPhotos=async()=>{try{return (await IDB.all()).length}catch(e){return 0}};
+SF.flushPhotos=async function(){
+  if(flushing||S.demo||!S.db||!SE.scriptUrl()||navigator.onLine===false)return;
+  flushing=true;
+  try{
+    const list=await IDB.all();
+    for(const ph of list){
+      try{
+        const tok=await firebase.auth().currentUser.getIdToken();
+        const r=await fetch(SE.scriptUrl(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+          body:JSON.stringify({idToken:tok,apiKey:CFG.firebase.apiKey,pid:ph.pid,date:ph.date,name:ph.name,mime:"image/jpeg",b64:await b64(ph.blob)})});
+        const j=await r.json();if(!j.ok)throw new Error(j.error||"upload");
+        const F=firebase.firestore.FieldValue;
+        if(ph.kind==="bill")await S.db.doc("days/"+ph.date+"/meta/billPhotos").set({[ph.no]:F.arrayUnion({id:j.id,url:j.url,ts:Date.now(),by:ph.by||""})},{merge:true});
+        else await S.db.doc("purchases/"+ph.pid).update({photos:F.arrayUnion({id:j.id,url:j.url,ts:Date.now()}),photoPending:F.increment(-1)});
+        await IDB.del(ph.k);
+      }catch(e){break}
+    }
+  }catch(e){}
+  flushing=false;
+};
+
+/* =============== 🛒 खरीद स्क्रीन =============== */
+let P=null;
+/* पिछली बार इसी फोन से जिस दुकान से खरीदा — वही पहले से भरी मिले */
+function shopKnown(nm,ph){ph=String(ph||"").replace(/\D/g,"").slice(-10);return (ph.length===10&&S.suppliers.find(s=>String(s.phone||"")===ph))||(nm&&S.suppliers.find(s=>String(s.name||"").trim()===String(nm).trim()))||null}
+function blankP(src){return src==="mh"?{src:"mh",shop:MH,phone:"",lines:[],pay:"mh",paid:"",net:"",note:"",photos:0,q:""}:{src:"shop",shop:"",phone:"",lines:[],pay:"vikram",paid:"",net:"",note:"",photos:0,q:""}}
+function loadDraft(){try{P=JSON.parse(LS.get("se_pdraft")||"null")}catch(e){P=null}if(!P)P=blankP();if(!P.lines)P.lines=[]}
+const saveDraft=()=>LS.set("se_pdraft",JSON.stringify({...P,photos:0}));
+let draftPhotos=[];
+const lAmt=l=>r2(num(l.qty)*num(l.rate));
+const pTotal=()=>r2(P.lines.reduce((a,l)=>a+lAmt(l),0)); // बिल का जोड़
+const pNet=()=>{const g=pTotal();const n=String(P.net??"").trim();return n===""?g:Math.max(0,Math.min(g,r2(num(n))))}; // असल में देने हैं
+const pDisc=()=>r2(pTotal()-pNet());
+const pNo=(p,idx)=>{const [y,m,d]=(p?p.date:today()).split("-");return `ख-${d}/${m}-${String(idx).padStart(2,"0")}`};
+function supDue(id){const due=S.purchHist.concat(S.purch).filter((p,i,a)=>!p.cancelled&&p.supId===id&&a.findIndex(x=>x.id===p.id)===i).reduce((a,p)=>a+num(p.due),0);const paid=S.supPay.filter(x=>x.supId===id).reduce((a,x)=>a+num(x.amt),0);return r2(due-paid-(window.SV?SV.supCredit(id):0))}
+// 🔒 फ़ैसला 5 (11-12): खरीद भाव स्क्रीन पर सिर्फ़ मालिक को — हिसाब (बिल-पंक्ति cost, prev) वैसा ही
+const seeLr=id=>S.isOwner?lastRate(id):null;
+function rateBadge(id,rate){
+  const l=seeLr(id);if(!l||!(rate>0))return "";const d=r2(rate-l.rate);
+  const when=l.date?" ("+fdate(l.date).slice(0,5)+")":"";
+  if(Math.abs(d)<0.5)return `<span class="pill green">पिछली बार भी ${rs(l.rate)}${when}</span>`;
+  const pct=Math.round(d/l.rate*100);
+  return d>0?`<span class="pill red">🔺 पिछली बार ${rs(l.rate)}${when} → ${rs(rate)} (+${pct}%)</span>`:`<span class="pill blue">🔻 पिछली बार ${rs(l.rate)}${when} → ${rs(rate)} (${pct}%)</span>`;
+}
+const uOf=it=>it?(UNITS[it.unit]||it.unit):"नग";
+function pPick(){const qq=(P.q||"").trim().toLowerCase().replace(/\s*\d+([.,]\d+)?\s*(kg|किलो)?$/i,"").trim();
+  return S.items.filter(i=>i.active!==false&&!i.virtual&&(!qq||(i.name+" "+(i.hi||"")+" "+(i.alias||"")+" "+i.id+" "+(i.code||"")+" "+(window.SN?SN.en(i):"")).toLowerCase().includes(qq)))}
+function pGridHTML(){
+  return pPick().map(it=>{const lr=seeLr(it.id);const inC=P.lines.filter(l=>l.id===it.id).reduce((a,l)=>a+num(l.qty),0);
+    return `<button class="card" data-pitem="${esc(it.id)}">${tileHTML(it)}${inC?`<span class="badge">${fq(inC,it.unit)}</span>`:""}<span class="nm">${esc(SE.capNm(it.name))}${window.SN&&SN.en(it)?`<small class="en">${esc(SN.en(it))}</small>`:""}</span><span class="pr">${lr?`पिछली <b>${rs(lr.rate)}</b>/${uOf(it)}`:S.isOwner?"पहली खरीद":"भाव डालें"}</span></button>`}).join("")
+  +`<button class="card addnew" data-pitem=""><span class="tile"><span class="em">📦</span></span><span class="nm">दूसरा सामान<small class="en">पॉलीथीन, रस्सी…</small></span><span class="pr">लिस्ट में नहीं</span></button>`;
+}
+SF.renderKharid=function(force){
+  if(window.SI&&SI.active())return SI.render($("#p-kharid"));
+  if(!P)loadDraft();if(P.shop==null)P.shop="";if(P.phone==null)P.phone="";
+  const el=$("#p-kharid");if(!el)return;
+  if(!force&&el.contains(document.activeElement)&&document.activeElement.matches("input#pq,input#pShop,input#pPh"))return;
+  const tot=pTotal();
+  const list=livePurch(),nextNo=pNo(null,S.purch.length+1);
+  const names=[...new Set(S.suppliers.map(x=>x.name).filter(Boolean))].slice(0,80);
+  const mh=P.src==="mh";
+  el.innerHTML=`<div class="daterow"><h2 class="sec" style="margin:0;flex:1">📦 माल आया</h2><span class="pill blue" style="font-size:14px">नया: ${nextNo}</span></div>
+  ${window.SI?SI.cardHTML():""}
+  <div class="paym srcsel" style="margin:0 0 10px"><button data-psrc="shop" aria-pressed="${!mh}">🏪 दुकान / सप्लायर से</button><button data-psrc="mh" aria-pressed="${mh}">🏥 177 MH से आया</button></div>
+  ${window.SR&&SR.quickStripHTML?SR.quickStripHTML():""}
+  ${SF.morningHTML()}
+  ${S.isOwner&&window.SP?SP.cardHTML():""}
+  ${mh?`<div class="card2 mhnote"><b>🏥 177 वेट कैंटीन से माल</b><span class="note">सेव करते ही इसकी पर्ची बनेगी — WhatsApp पर विक्रम जी को जाएगी, ताकि 177 MH रजिस्टर में भी चढ़ जाए।</span></div>`:`<div class="shoprow"><label class="fld">🏪 दुकान का नाम<input class="inp" id="pShop" value="${esc(P.shop)}" placeholder="कुछ भी — जैसे गणेश ट्रेडर्स" autocomplete="off"></label>
+    <label class="fld">📞 मोबाइल<input class="inp" id="pPh" inputmode="tel" value="${esc(P.phone)}" placeholder="ज़रूरी नहीं" autocomplete="off"></label></div>
+  <div class="shopsug" id="shopSug" hidden></div>`}
+  <datalist id="shopList">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+  <div class="pqrow"><input class="inp" id="pq" type="search" placeholder="🔍 सामान खोजें — नाम या कोड" value="${esc(P.q||"")}" autocomplete="off" aria-label="सामान खोजें"><button class="scanbtn" type="button" data-pscan aria-label="बारकोड स्कैन करके जोड़ें">📷</button></div>
+  <div class="grid" id="pgrid">${pGridHTML()}</div>
+  ${list.length?`<h3 style="margin:16px 0 6px">आज की खरीद · ${list.length} बिल · ${rs(r2(list.reduce((a,p)=>a+num(p.total),0)))}</h3>
+  <div class="list">${list.map((p,i)=>`<button class="li" data-pview="${esc(p.id)}"><div class="mid"><b>${pNo(p,i+1)} · ${p.src==="mh"?"🏥 ":""}${esc(p.supName||"दुकान")}</b><span>${ftime(p.ts)} · ${esc(p.byName||"")} · ${PAY[p.pay]||""}${num(p.disc)>0?" · छूट "+rs(p.disc):""}${num(p.due)>0?" · बाकी "+rs(p.due):""} · ${(p.photos||[]).length?"📷 "+(p.photos||[]).length:num(p.photoPending)>0?"📷 भेजनी बाकी":"फोटो नहीं"}</span></div><div class="rt">${rs(p.total)}<small>${(p.lines||[]).length} सामान</small></div></button>`).join("")}</div>`:""}
+  ${S.isOwner?supSummaryHTML():""}
+  <div style="height:${P.lines.length?96:16}px"></div>
+  ${P.lines.length?`<div class="cartbar px"><button class="cartbtn pbarbtn" data-pbill><span class="c">${P.lines.length} सामान<br>${esc(P.shop||"दुकान")}</span><span class="t">${rs(tot)}</span><span class="go">खरीद बिल ›</span></button></div>`:""}`;
+};
+function supSummaryHTML(){
+  const rows=S.suppliers.map(s=>({s,due:supDue(s.id)})).filter(x=>Math.abs(x.due)>=1);
+  if(!rows.length)return "";
+  return `<h3 style="margin:14px 0 6px">दुकानों का बाकी (हमें देना है)</h3><div class="list">${rows.map(x=>`<div class="li"><div class="mid"><b>🏪 ${esc(x.s.name)}</b><span>${esc(x.s.phone||"")}</span></div><div class="rt" style="color:var(--chili)">${rs(x.due)}<small><button class="lnk" data-spay="${esc(x.s.id)}">भुगतान दर्ज करें</button></small></div></div>`).join("")}</div>`;
+}
+/* सामान दबाते ही बिक्री जैसा छोटा पॉपअप: वज़न → Enter → भाव → Enter = जुड़ गया, फिर सीधा खोज */
+function pItemSheet(id,idx,qty0){
+  const ln=idx!=null?P.lines[idx]:null;if(ln)id=ln.id;
+  const it=id?item(id):null,lr=it?seeLr(it.id):null,u=uOf(it),kg=!it||it.unit==="kg";
+  const q0=ln?ln.qty:(qty0||""),r0=ln?ln.rate:"",pk=it&&isPc(it.unit)&&it.cat!=="fast",e0=ln?(ln.exp||""):"";
+  const hd=$("header").getBoundingClientRect(),top=Math.max(8,Math.round(hd.bottom)+6);
+  const chips=kg&&it?[[5,"5"],[10,"10"],[20,"20"],[50,"50"]]:[[1,"1"],[5,"5"],[10,"10"],[20,"20"]];
+  /* 📦 कार्टून/पेटी (विक्रम जी, 09-11-2026): कितने कार्टून × एक में कितने × भाव (कार्टून का या एक पीस का) → पीस और पीस का भाव अपने-आप */
+  const LSk=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSs=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const ctnOk=!!(it&&pk);let CT=ctnOk&&(ln?!!ln.ctn:LSk("mk_ct_"+it.id)==="1"),RM=(ln&&ln.ctn&&ln.ctn.rm)||LSk("mk_rm_"+(it&&it.id))||"ctn";
+  const per0=ln&&ln.ctn?ln.ctn.per:(it?(+LSk("mk_per_"+it.id)||(+it.ctn>1?+it.ctn:"")||(+it.perPack>1&&!it.packOf?+it.perPack:"")):"");
+  $("#sheet").innerHTML=`<div class="qscrim" data-close></div><div class="qpop" style="top:${top}px" role="dialog" aria-label="खरीद: ${it?esc(SE.capNm(it.name)):"दूसरा सामान"}">
+    <div class="qh">${it?tileHTML(it):'<span class="tile"><span class="em">📦</span></span>'}<div class="qn"><b>${it?esc(SE.capNm(it.name)):"दूसरा सामान"}</b><span>${lr?`पिछली खरीद ${rs(lr.rate)}/${u}${lr.date?" · "+fdate(lr.date).slice(0,5):""}`:S.isOwner?"पहली बार खरीद":"कितना लिया, किस भाव"}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    ${it?"":`<label class="qf"><input id="piN" autocomplete="off" placeholder="क्या लिया — पॉलीथीन, रस्सी…" value="${esc(ln?ln.name:"")}" style="font-size:20px"></label>`}
+    ${ctnOk?`<div class="seg pi-ct" role="group" aria-label="कैसे आया"><button type="button" class="chip" data-pict="0" aria-pressed="${!CT}">🔹 पीस में</button><button type="button" class="chip" data-pict="1" aria-pressed="${CT}">📦 कार्टून / पेटी में</button></div>
+    <div class="qrow" id="piCR" ${CT?"":"hidden"}><label class="qf"><span>एक कार्टून में</span><input id="piC" inputmode="numeric" autocomplete="off" placeholder="24" value="${per0}" aria-label="एक कार्टून में कितने पीस"><span>पीस</span></label></div>
+    <div class="seg" id="piRM" ${CT?"":"hidden"} role="group" aria-label="भाव किसका"><button type="button" class="chip" data-pirm="ctn" aria-pressed="${RM==="ctn"}">₹ पूरे कार्टून का</button><button type="button" class="chip" data-pirm="pc" aria-pressed="${RM==="pc"}">₹ एक पीस का</button></div>`:""}
+    <div class="qrow"><label class="qf"><input id="piQ" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="0" value="${ln&&ln.ctn?ln.ctn.n:q0}" aria-label="वज़न"><span>${kg&&it?"कि.ग्रा":u}</span></label>
+      <span class="or">×</span><label class="qf"><span>₹</span><input id="piR" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="${lr?lr.rate:"भाव"}" value="${ln&&ln.ctn?ln.ctn.r:r0}" aria-label="भाव"><span>/${kg&&it?"kg":u}</span></label></div>
+    ${it&&+it.perPack>1&&!it.packOf?`<label class="note" id="piPkL" ${CT?"hidden":""} style="display:flex;gap:8px;align-items:center;font-size:15px"><input type="checkbox" id="piPk" ${CT?"":"checked"} style="width:22px;height:22px"> 📦 पैकेट में लिख रहे हैं (1 पैकेट = ${+it.perPack} पीस) — मात्रा पैकेट, भाव ₹/पैकेट</label>`:""}
+    ${pk?`<label class="qf qexp"><span>एक्सपायरी</span><input id="piE" type="date" value="${esc(e0)}" aria-label="एक्सपायरी तारीख"></label>${+it.mrp?`<span class="note" style="margin:-4px 2px 0">MRP ₹${+it.mrp} · बिक्री ₹${+it.sale||0}</span>`:""}`:""}
+    <div class="qchips2">${chips.map(([v,l])=>`<button type="button" data-piq="${v}">${l}${kg&&it?" किलो":""}</button>`).join("")}</div>
+    ${it&&window.SRX?`<label class="qf pi-rk"><span>📍 कहाँ रखेंगे</span><input id="piK" class="code" autocomplete="off" placeholder="6-2 · खाने का स्टिकर स्कैन" value="${esc((ln&&ln.rk)||(typeof rkOf==="function"?rkOf(it):"")||"")}" aria-label="किस खाने में रखेंगे"></label>`:""}
+    ${it&&pk&&!ln&&window.SBC&&SBC.cand&&SBC.cand(it)&&!SBC.co(it)?`<label class="note pi-lb" style="display:flex;gap:8px;align-items:center;font-size:15px;margin:2px 2px 0"><input type="checkbox" id="piL" checked style="width:22px;height:22px"> 🏷️ कंपनी का बारकोड नहीं — जितने आए उतने लेबल अभी छापें</label>`:""}
+    <div id="piB" class="pbadge" style="min-height:0"></div>
+    <button class="big" data-pisave disabled>वज़न और भाव लिखें</button>
+    <div style="display:flex;justify-content:space-between;align-items:center"><button class="lnk" data-pitot>सिर्फ़ कुल रकम पता है?</button>${ln?'<button class="lnk" data-pidel style="color:var(--chili)">हटाएँ</button>':""}</div>
+  </div>`;
+  const sh=$("#sheet"),Q=$("#piQ"),Rt=$("#piR"),btn=sh.querySelector("[data-pisave]");
+  const cper=()=>CT?num(($("#piC")||{}).value):0;
+  const rate=()=>num(Rt.value)>0?num(Rt.value):(String(Rt.value).trim()===""&&lr?(CT&&RM==="ctn"&&cper()>0?r2(lr.rate*cper()):lr.rate):0);
+  const pkN=()=>it&&+it.perPack>1&&!it.packOf&&!CT&&$("#piPk")&&$("#piPk").checked?+it.perPack:1;
+  const updC=()=>{const c=cper(),q=num(Q.value),r=rate(),pr=RM==="ctn"&&c>0?r/c:r,pcs=q*c;btn.disabled=!(q>0&&r>0&&c>0);
+    try{Q.nextElementSibling.textContent="कार्टून";Rt.nextElementSibling.textContent=RM==="ctn"?"/कार्टून":"/पीस";Rt.setAttribute("aria-label",RM==="ctn"?"एक कार्टून का भाव":"एक पीस का भाव")}catch(e){}
+    btn.textContent=!(c>0)?"एक कार्टून में कितने पीस — लिखें":q>0&&r>0?`${ln?"बदलें":"जोड़ें"} · ${q} कार्टून × ${c} = ${r2(pcs)} पीस · ${rs(Math.round(pr*100)/100)}/पीस · कुल ${rs(r2(pcs*pr))}`:"कितने कार्टून और भाव लिखें";
+    if(it)$("#piB").innerHTML=r>0&&c>0&&String(Rt.value).trim()!==""?rateBadge(it.id,Math.round(pr*10000)/10000):""};
+  const upd=()=>{if(CT)return updC();const q=num(Q.value),r=rate(),n=pkN();btn.disabled=!(q>0&&r>0);
+    try{Q.nextElementSibling.textContent=n>1?"पैकेट":(kg&&it?"कि.ग्रा":u);Rt.nextElementSibling.textContent=n>1?"/पैकेट":"/"+(kg&&it?"kg":u)}catch(e){}
+    btn.textContent=q>0&&r>0?(n>1?`${ln?"बदलें":"जोड़ें"} · ${q} पैकेट (${q*n} पीस) × ${rs(r)} = ${rs(r2(q*r))}`:`${ln?"बदलें":"जोड़ें"} · ${fq(q,kg&&it?"kg":(it?it.unit:"pc"))} × ${rs(r)} = ${rs(r2(q*r))}`):"वज़न और भाव लिखें";
+    if(it)$("#piB").innerHTML=r>0&&String(Rt.value).trim()!==""?rateBadge(it.id,Math.round(r/n*10000)/10000):""};
+  const save=()=>{
+    const PK=CT?cper():it&&+it.perPack>1&&!it.packOf&&$("#piPk")&&$("#piPk").checked?+it.perPack:1;
+    if(CT&&!(PK>0)){toast("एक कार्टून में कितने पीस — लिखें");$("#piC").focus();return}
+    const q=r2(num(Q.value)*PK*1000)/1000,r=Math.round((CT&&RM==="pc"?rate():rate()/PK)*10000)/10000,nm=it?it.name:String(($("#piN")||{}).value||"").trim();
+    if(!it&&!nm){toast("क्या लिया — यह लिखें");$("#piN").focus();return}if(!(q>0)){Q.focus();return}if(!(r>0)){Rt.focus();return}
+    const xd=pk&&$("#piE")?$("#piE").value:"";
+    if(xd&&xd<today()){toast("यह माल पहले से एक्सपायर है — तारीख जाँचें");$("#piE").focus();return}
+    /* 🛡️ C6: रकम को भाव वाले खाने में लिखने की गलती (पुराना ₹7,040 वाला मामला) */
+    if(r>=1000&&P._bigR!==r+"|"+nm){P._bigR=r+"|"+nm;toast(`एक ${it&&it.unit==="kg"?"किलो":"पीस"} का भाव ₹${r}? पूरी रकम नहीं, एक का भाव लिखें — सही है तो दोबारा दबाएँ`);return}
+    if(it&&it.cost>0&&(r>it.cost*3||r<it.cost/3)&&P._oddR!==r+"|"+it.id){P._oddR=r+"|"+it.id;toast(S.isOwner?`पिछली खरीद ₹${it.cost} थी, अब ₹${r}? सही है तो दोबारा दबाएँ`:`₹${r} भाव बहुत अलग लग रहा है — सही है तो दोबारा दबाएँ`);return}
+    const line={id:it?it.id:"",name:nm,unit:it?it.unit:"pc",qty:q,rate:r,...(xd?{exp:xd}:{}),...(CT?{ctn:{n:num(Q.value),per:PK,rm:RM,r:num(Rt.value)||rate()}}:{})};
+    const rkIn=$("#piK"),rkv=rkIn&&window.SRK?SRK.canon(rkIn.value):rkIn?String(rkIn.value).trim():"";if(rkv)line.rk=rkv;
+    const wantLbl=!!($("#piL")&&$("#piL").checked);
+    if(it){LSs("mk_ct_"+it.id,CT?"1":"0");if(CT){LSs("mk_per_"+it.id,String(PK));LSs("mk_rm_"+it.id,RM)}}
+    if(ln)P.lines[idx]=line;else{const ex=it&&!CT?P.lines.findIndex(l=>l.id===it.id&&num(l.rate)===r&&!l.ctn):-1;if(ex>-1&&(P.lines[ex].exp||"")===(line.exp||""))P.lines[ex]={...line,qty:r2((num(P.lines[ex].qty)+q)*1000)/1000};else P.lines.push(line)}
+    P.q="";P.net="";saveDraft();closeSheet();SF.renderKharid(1);beep(true);toast("✓ "+nm+" "+fq(q,line.unit)+" × "+rs(r)+" = "+rs(r2(q*r)));
+    /* 📍 जहाँ रखा (पहले वाला खाना डिफ़ॉल्ट) + 🏷️ बिना कंपनी-बारकोड वाले के उतने लेबल एक क्लिक में (विक्रम जी, 09-11-2026) */
+    if(it&&line.rk&&!ln&&window.SRX&&SRX.addAt)SRX.addAt(it.id,line.rk,q).catch(()=>{});
+    if(it&&wantLbl&&window.SL&&SL.print){const n=Math.min(600,Math.round(q));if(n>0)setTimeout(()=>SL.print([{id:it.id,n}]),150)}
+    if(ln){pBillSheet();return}
+    setTimeout(()=>{const s2=$("#pq");if(s2){s2.focus();s2.scrollIntoView({block:"center"})}},60);
+  };
+  upd();setTimeout(()=>{const f=it?(q0?Rt:Q):$("#piN");if(f){f.focus();try{f.select()}catch(e){}}},40);
+  sh.oninput=upd;
+  sh.onkeydown=e=>{if(e.key!=="Enter")return;e.preventDefault();if(e.target.id==="piN"){Q.focus();return}if(e.target.id==="piC"){Q.focus();return}if(e.target===Q){if(num(Q.value)>0){Rt.focus();try{Rt.select()}catch(x){}}return}save()};
+  sh.onclick=e=>{
+    if(e.target.matches("[data-close]")){closeSheet();return}
+    const c=e.target.closest("[data-piq]");if(c){Q.value=c.dataset.piq;upd();Rt.focus();return}
+    const ct=e.target.closest("[data-pict]");if(ct){CT=ct.dataset.pict==="1";sh.querySelectorAll("[data-pict]").forEach(b=>b.setAttribute("aria-pressed",String(b===ct)));
+      ["#piCR","#piRM"].forEach(s=>{const x=$(s);if(x)x.hidden=!CT});const pl=$("#piPkL");if(pl)pl.hidden=CT;if(!CT){try{Q.nextElementSibling.textContent=kg&&it?"कि.ग्रा":u}catch(x){}}
+      upd();const f=CT&&!num(($("#piC")||{}).value)?$("#piC"):Q;if(f)f.focus();return}
+    const rm=e.target.closest("[data-pirm]");if(rm){RM=rm.dataset.pirm;sh.querySelectorAll("[data-pirm]").forEach(b=>b.setAttribute("aria-pressed",String(b===rm)));upd();Rt.focus();return}
+    if(e.target.closest("[data-pitot]")){const t=num(prompt("कुल कितने रुपये दिए? (भाव अपने-आप निकलेगा)")||"");const q=num(Q.value);if(t>0&&q>0){Rt.value=r2(t/q);upd()}else if(t>0)toast("पहले वज़न लिखें");return}
+    if(e.target.closest("[data-pidel]")){P.lines.splice(idx,1);P.net="";saveDraft();closeSheet();SF.renderKharid(1);if(P.lines.length)pBillSheet();return}
+    if(e.target.closest("[data-pisave]"))save();
+  };
+}
+/* बिक्री जैसा कागज़ी खरीद बिल — छूट, भुगतान, फोटो, सेव */
+function pBillSheet(){
+  const sup=shopKnown(P.shop,P.phone),g=pTotal(),net=pNet(),disc=pDisc(),no=pNo(null,S.purch.length+1);
+  const paidNow=P.pay==="udhar"?Math.min(num(P.paid),net):net;
+  $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="खरीद बिल"><div class="grab"></div>
+  <div class="sh-head"><div><h3>🧾 खरीद बिल</h3><span class="note">पंक्ति पर दबाकर मात्रा/भाव बदलें</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+  <div class="pp-slot"><div class="pp-printer"></div><div class="paper pp-anim">
+    <div class="pp-head"><div class="pp-logo">🛒</div><b>${P.src==="mh"?"177 MH से माल":"खरीद बिल"}</b><small>177 वेट कैंटीन · बाड़मेर</small></div>
+    <div class="pp-rule"></div>
+    <div class="pp-tag ud" style="border-color:#7c3aed;color:#6d28d9">🏪 ${esc(P.shop||"दुकान का नाम नहीं लिखा")}${P.phone?" · "+esc(P.phone):""}</div>
+    <div class="pp-meta"><span>खरीद नं <b>${no}</b></span><span>${fdate(P.day==="yday"?dayAdd(today(),-1):today())} · ${ftime(Date.now())}</span></div>
+    <div class="pp-meta"><span>खरीदार: <b>${esc(biller())}</b></span><span>${P.lines.length} सामान</span></div>
+    <div class="pp-dash"></div>
+    <table class="pp-t"><thead><tr><th>क्र.</th><th>सामान</th><th class="r">मात्रा</th><th class="r">भाव</th><th class="r">रकम</th><th></th></tr></thead><tbody>
+    ${P.lines.map((l,i)=>{const it=l.id?item(l.id):null;const lr=it?seeLr(it.id):null;const up=lr&&num(l.rate)>lr.rate*1.03;
+      return `<tr data-pedit="${i}"><td>${i+1}</td><td>${esc(l.name||(it&&it.name)||"")}${l.exp?` <small class="pp-en">⏰ ${fdate(l.exp)}</small>`:""}${l.ctn?` <small class="pp-en">📦 ${l.ctn.n} कार्टून × ${l.ctn.per}${l.ctn.rm==="ctn"?" · ₹"+l.ctn.r+"/कार्टून":""}</small>`:""}${up?` <span class="pp-chg">🔺 पहले ₹${lr.rate}</span>`:""}</td><td class="r">${fq(l.qty,l.unit||(it&&it.unit)||"pc").replace(" कि.ग्रा"," kg")}</td><td class="r">₹${l.rate}</td><td class="r"><b>₹${lAmt(l)}</b></td><td><button class="pp-x" data-pdel="${i}" aria-label="हटाएँ">✕</button></td></tr>`}).join("")}
+    </tbody></table>
+    <div class="pp-dash"></div>
+    <div class="pp-row"><span>बिल का जोड़</span><span>₹${g}</span></div>
+    ${disc>0?`<div class="pp-row" style="color:#1f8a4c;font-weight:700"><span>छूट (कम दिए)</span><span>−₹${disc}</span></div>`:""}
+    <div class="pp-total"><span>देने हैं</span><b>₹${net}</b></div>
+    ${P.pay==="udhar"?`<div class="pp-row"><span>अभी दिए</span><span>₹${r2(paidNow)}</span></div><div class="pp-row" style="color:var(--chili);font-weight:800"><span>दुकान का बाकी</span><span>₹${r2(net-paidNow)}</span></div>`:""}
+    ${sup&&supDue(sup.id)>0?`<div class="pp-row note"><span>इस दुकान का पहले का बाकी</span><span>₹${supDue(sup.id)}</span></div>`:""}
+  </div></div>
+  <div class="card2" style="margin-top:6px"><h3>📅 किस दिन की खरीद?</h3><div class="paym" style="margin:0">${[["today","आज · "+fdate(today()).slice(0,5)],["yday","कल · "+fdate(dayAdd(today(),-1)).slice(0,5)]].map(([k,v])=>`<button data-pday="${k}" aria-pressed="${(P.day||"today")===k}">${v}</button>`).join("")}</div>
+    <p class="note" style="margin:4px 0 0">सुबह न जुड़ पाई तो दोपहर/शाम/रात को भी जोड़ सकते हैं। आधी रात के बाद पिछले दिन की खरीद हो तो "कल" चुनें।</p></div>
+  <div class="card2"><h3>🏷️ छूट — दुकान ने कम लिए?</h3>
+    <div class="row2" style="margin:0"><label class="fld">असल में देने हैं ₹<input class="inp big-in" id="pNet" inputmode="decimal" value="${esc(P.net??"")}" placeholder="${g}"></label>
+    <label class="fld">या छूट ₹<input class="inp big-in" id="pDisc" inputmode="decimal" value="${disc||""}" placeholder="0"></label></div>
+    <p class="note" style="margin:4px 0 0">जैसे बिल ₹1620 का बना पर ₹1500 लिए — "देने हैं" में 1500 लिखें, छूट ₹120 अपने-आप।</p></div>
+  <div class="card2"><h3>💳 भुगतान किसने किया?</h3>
+    <div class="paym" style="margin:0">${Object.entries(PAY).filter(([k])=>P.src==="mh"?k==="mh":k!=="mh").map(([k,v])=>`<button data-ppay="${k}" aria-pressed="${P.pay===k}">${v}</button>`).join("")}</div>
+    ${P.pay==="udhar"?`<label class="fld">अभी कितना दिया ₹ (कुछ नहीं दिया तो 0)<input class="inp" id="pPaid" inputmode="decimal" value="${esc(P.paid??"")}" placeholder="0"></label>`:""}
+    <input class="inp" id="pNote" placeholder="कुछ लिखना हो (ज़रूरी नहीं)" value="${esc(P.note||"")}" aria-label="नोट" style="margin-top:8px"></div>
+  <div class="card2"><h3>📷 दुकान के बिल की फोटो</h3><p class="note" style="margin:0">नेट मिलते ही Google Drive में चली जाएगी, फिर फोन से अपने-आप मिटेगी।</p>
+    <button class="big ghost" data-pphoto>📷 फोटो लें ${draftPhotos.length?"("+draftPhotos.length+" ली गईं ✓)":""}</button></div>
+  <button class="big" data-psave ${net>0?"":"disabled"}>✓ खरीद सेव करें · ${rs(net)}</button>
+  <p class="note" style="text-align:center;margin:6px 0 0">सेव करते ही माल स्टॉक में जुड़ जाएगा · खरीद नं अपने-आप${P.src==="mh"?" · फिर 177 MH की पर्ची":""}</p>
+  </div></div>`;
+  const sh=$("#sheet");
+  sh.oninput=e=>{const t=e.target;
+    if(t.id==="pNet"){P.net=t.value;saveDraft();const d=$("#pDisc");if(d)d.value=pDisc()||"";return}
+    if(t.id==="pDisc"){const d=Math.max(0,num(t.value));P.net=d>0?String(r2(pTotal()-d)):"";saveDraft();const n=$("#pNet");if(n)n.value=P.net;return}
+    if(t.id==="pPaid"){P.paid=t.value;saveDraft();return}
+    if(t.id==="pNote"){P.note=t.value;saveDraft();return}};
+  sh.onchange=e=>{if(e.target.id==="pNet"||e.target.id==="pDisc"||e.target.id==="pPaid"){const y=sh.querySelector(".sheet").scrollTop;pBillSheet();const s2=sh.querySelector(".sheet");if(s2){s2.scrollTop=y;s2.querySelector(".pp-anim")&&s2.querySelector(".pp-anim").classList.remove("pp-anim")}}};
+  sh.onclick=e=>{
+    if(e.target.matches("[data-close]")){closeSheet();return}
+    const del=e.target.closest("[data-pdel]");if(del){P.lines.splice(+del.dataset.pdel,1);P.net="";saveDraft();SF.renderKharid(1);if(P.lines.length)pBillSheet();else closeSheet();return}
+    const ed=e.target.closest("[data-pedit]");if(ed){pItemSheet(null,+ed.dataset.pedit);return}
+    const pd=e.target.closest("[data-pday]");if(pd){P.day=pd.dataset.pday;saveDraft();const y=sh.querySelector(".sheet").scrollTop;pBillSheet();const s2=sh.querySelector(".sheet");if(s2)s2.scrollTop=y;return}
+    const pp=e.target.closest("[data-ppay]");if(pp){P.pay=pp.dataset.ppay;if(P.pay==="udhar"&&P.paid==="")P.paid="0";saveDraft();const y=sh.querySelector(".sheet").scrollTop;pBillSheet();const s2=sh.querySelector(".sheet");if(s2)s2.scrollTop=y;return}
+    if(e.target.closest("[data-pphoto]")){pickPhoto(b=>{draftPhotos.push(b);toast("📷 फोटो ली गई ("+Math.round(b.size/1024)+" KB)");pBillSheet()});return}
+    if(e.target.closest("[data-psave]")){savePurchase();return}
+  };
+}
+SF.pBillSheet=pBillSheet;
+async function savePurchase(){
+  const gross=pTotal();if(!(gross>0)){toast("पहले सामान, मात्रा और भाव लिखें");return}
+  const bad=P.lines.find(l=>!(num(l.qty)>0)||!(num(l.rate)>0)||(!l.id&&!String(l.name||"").trim()));if(bad){toast("हर लाइन में मात्रा और भाव दोनों लिखें");return}
+  if(S.saving)return;S.saving=true;
+  const isMH=P.src==="mh",shop=isMH?MH:(String(P.shop||"").trim()||"दुकान"),ph=isMH?"":String(P.phone||"").replace(/\D/g,"").slice(-10);
+  let sup=shopKnown(shop,ph);
+  /* 🛡️ C6: नया सप्लायर सिर्फ़ मोबाइल नंबर के साथ (पहले एक ही सप्लायर 3 नामों से बना था) */
+  if(!sup&&!isMH&&ph.length!==10){S.saving=false;toast("नए सप्लायर का 10 अंक मोबाइल नंबर लिखें — ताकि एक ही दुकान दो नाम से न बने");return}
+  if(!sup){const sid="s"+uid(),d={name:shop,phone:ph.length===10?ph:"",ts:Date.now(),lastTs:Date.now(),by:S.uid||"",byName:biller()};
+    if(!S.demo)S.db.collection("suppliers").doc(sid).set(d).catch(()=>{});sup={id:sid,...d};S.suppliers.unshift(sup)}
+  const net=pNet(),disc=r2(gross-net),f=gross>0?net/gross:1;
+  /* 🛡️ दोहरी एंट्री: यही बिल (दुकान + रकम + 3 दिन) पहले से चढ़ा है? साथी = रुको, मालिक = दोबारा दबाकर ही */
+  {const pd0=P.day==="yday"?dayAdd(today(),-1):today(),dup=window.SKJ&&SKJ.dupOf?SKJ.dupOf({sup:shop,total:net,date:pd0,lines:P.lines.map(l=>({nm:l.id&&item(l.id)?item(l.id).name:l.name}))}):null;
+    if(dup&&!(S.isOwner&&P._dupOk===dup.id)){S.saving=false;if(S.isOwner){P._dupOk=dup.id;toast("⚠ यह बिल शायद पहले से चढ़ा है: "+dup.txt+" — फिर भी चढ़ाना है तो दोबारा दबाएँ")}
+      else toast("⛔ यह बिल पहले से चढ़ा है: "+dup.txt+" — दोबारा सिर्फ़ विक्रम जी की अनुमति से");beep(false);return}}
+  const ts=Date.now(),id="p"+uid(),paid=P.pay==="udhar"?Math.min(num(P.paid),net):net;
+  // छूट हर सामान में बराबर हिस्से से — ताकि स्टॉक की लागत असली रहे
+  const lines=P.lines.map(l=>{const it=l.id?item(l.id):null;const lr=it?lastRate(it.id):null;const amt=lAmt(l);
+    return {id:l.id||"",name:it?it.name:String(l.name).trim(),unit:it?it.unit:(l.unit||"pc"),qty:r2(num(l.qty)*1000)/1000,rate:r2(num(l.rate)),amt:disc>0?r2(amt*f):amt,billAmt:amt,prev:lr?lr.rate:0,...(l.exp?{exp:l.exp}:{}),...(l.ctn?{ctn:l.ctn}:{})}});
+  const pdate=P.day==="yday"?dayAdd(today(),-1):today();
+  const doc={date:pdate,ts,...(P.day==="yday"?{late:true}:{}),...((window.SR&&SR.locNow&&SR.locNow())?{loc:SR.locNow()}:{}),by:S.uid||"",byName:biller(),supId:sup.id,supName:shop,supPhone:ph.length===10?ph:(ph||""),lines,gross,disc,total:net,pay:isMH?"mh":P.pay,paid:isMH?0:r2(paid),due:isMH?0:r2(net-paid),src:isMH?"mh":"shop",note:String(P.note||"").trim(),photos:[],photoPending:draftPhotos.length,cancelled:false};
+  /* 🛒 11-12 (फ़ैसला 13): "गल्ले से" + खरीदने वाले के नाम खुला एडवांस → एडवांस से जुड़े, गल्ले से दोबारा न घटे */
+  const advX=window.SAD&&SAD.linkPurch?SAD.linkPurch(doc,biller()):null;
+  try{
+    if(S.demo){S.purch.push({id,...doc});}
+    else{
+      for(let i=0;i<draftPhotos.length;i++)await IDB.put({k:id+"_"+i,pid:id,date:doc.date,name:`${doc.date}_${shop}_${i+1}.jpg`,blob:draftPhotos[i],ts});
+      S.db.collection("purchases").doc(id).set(doc).catch(e=>toast("खरीद सर्वर पर नहीं गई: "+(e.code||"")));
+      S.db.collection("suppliers").doc(sup.id).update({lastTs:ts}).catch(()=>{});
+    }
+    S.purchHist.push({id,...doc});
+    const n=pNo(doc,S.purch.filter(p=>p.date===doc.date).length+(S.purch.find(p=>p.id===id)?0:1));
+    // पैकेट वाला माल सीधे स्टॉक में + हर खेप की एक्सपायरी (पुराना माल पहले बिके)
+    await adjStock(lines.filter(l=>l.id&&(item(l.id)?.track||item(item(l.id)?.packOf||"")?.track)).map(l=>[l.id,l.qty]),"खरीद "+n+" · "+shop);
+    for(const l of lines.filter(l=>l.id&&l.exp)){const bt={itemId:l.id,exp:l.exp,qty:l.qty,date:doc.date,ts,pid:id,src:doc.src};S.batches.push({id:"t"+uid(),...bt});if(!S.demo)S.db.collection("batches").doc("x"+uid()).set(bt).catch(()=>{})}
+    P=blankP();draftPhotos=[];saveDraft();S.saving=false;closeSheet();SF.renderKharid(1);beep(true);
+    if(!isMH)toast("✓ खरीद "+n+" सेव · "+rs(net)+(disc>0?" (छूट "+rs(disc)+")":"")+" · माल स्टॉक में जुड़ा"+(window.SAD&&advX?SAD.note(advX):""));
+    setTimeout(SF.flushPhotos,1500);
+    if(isMH){P=blankP("mh");saveDraft();SF.renderKharid(1);mhSlip({id,...doc},n)}
+  }catch(e){S.saving=false;toast("सेव नहीं हुई: "+(e.message||e.code||""))}
+}
+/* 🏥 177 MH पर्ची — WhatsApp पर विक्रम जी को, ताकि 177 MH रजिस्टर में भी चढ़े */
+function mhText(p,n){
+  return `🏥➡️🛒 *177 MH से 177 वेट कैंटीन माल*\nतारीख: ${fdate(p.date)} · ${ftime(p.ts)}\nपर्ची: ${n}\n────────\n`+
+    (p.lines||[]).map((l,i)=>`${i+1}. ${l.name} — ${fq(l.qty,l.unit)} × ₹${l.rate} = ₹${num(l.billAmt)||l.amt}${l.exp?" (एक्स. "+fdate(l.exp)+")":""}`).join("\n")+
+    `\n────────\n*कुल: ₹${p.total}*${num(p.disc)>0?" (छूट ₹"+p.disc+")":""}\nलिया: ${p.byName||""}${p.note?"\nनोट: "+p.note:""}\n\n_177 MH रजिस्टर में चढ़ाएँ_`;
+}
+function mhPhone(){const d=String(S.settings.ownerPh||"").replace(/\D/g,"").slice(-10);return d.length===10?d:"9509553600"}
+function mhSlip(p,n){
+  const t=mhText(p,n);
+  $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="177 MH पर्ची"><div class="grab"></div>
+  <div class="sh-head"><div><h3>🏥 177 MH पर्ची तैयार</h3><span class="note">माल भैरव के स्टॉक में जुड़ गया · अब 177 MH रजिस्टर के लिए भेजें</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+  <pre class="mhslip">${esc(t.replace(/\*/g,"").replace(/_/g,""))}</pre>
+  <a class="big" style="text-align:center;text-decoration:none;display:block" target="_blank" rel="noopener" href="${waLink(t,mhPhone())}" data-mhsent>🟢 WhatsApp पर भेजें</a>
+  <button class="big ghost" data-mhcopy style="margin-top:6px">📋 कॉपी करें</button></div></div>`;
+  $("#sheet").onclick=async e=>{if(e.target.matches("[data-close]")){closeSheet();return}
+    if(e.target.closest("[data-mhsent]")){if(!S.demo)S.db.doc("purchases/"+p.id).update({mhSent:Date.now()}).catch(()=>{});const x=S.purch.find(q=>q.id===p.id);if(x)x.mhSent=Date.now();setTimeout(()=>{closeSheet();SF.renderKharid(1)},400);return}
+    if(e.target.closest("[data-mhcopy]")){try{await navigator.clipboard.writeText(t);toast("📋 कॉपी हो गया")}catch(err){toast("कॉपी नहीं हुआ")}}};
+}
+SF.mhSlip=mhSlip;
+/* खरीद में बारकोड स्कैन: पहले से है तो +1, नहीं तो मात्रा-भाव पूछो */
+SF.scanAdd=function(it){
+  if(!P)loadDraft();
+  const i=P.lines.findIndex(l=>l.id===it.id);
+  if(i>-1&&isPc(it.unit)){P.lines[i].qty=r2(num(P.lines[i].qty)+1);P.net="";saveDraft();SF.renderKharid(1);toast("✓ "+it.name+" · अब "+fq(P.lines[i].qty,it.unit)+" × "+rs(P.lines[i].rate));return}
+  if($("#sheet").innerHTML.trim())return;
+  pItemSheet(it.id,null,isPc(it.unit)?1:"");
+};
+/* खेप (FEFO): बचा माल नई खेपों का माना जाता है — सबसे पुरानी एक्सपायरी वाला पहले बिकता है */
+S.batches=[];
+SF.nearExp=function(it){
+  const Q=+(S.pstock[it.id]?.qty)||0;const B=S.batches.filter(b=>b.itemId===it.id&&b.exp&&!(it.openTs&&(+b.ts||0)<it.openTs)).sort((a,b)=>a.exp<b.exp?1:-1);
+  if(!B.length)return it.exp||"";if(Q<=0)return "";
+  let left=Q,near="";for(const b of B){if(left<=0)break;near=b.exp;left-=num(b.qty)}
+  if(left>0&&it.exp)near=it.exp<near?it.exp:near;
+  return near;
+};
+SF.batchList=function(it){const Q=+(S.pstock[it.id]?.qty)||0;const B=S.batches.filter(b=>b.itemId===it.id&&b.exp&&!(it.openTs&&(+b.ts||0)<it.openTs)).sort((a,b)=>a.exp<b.exp?1:-1);let left=Q;const out=[];
+  for(const b of B){if(left<=0)break;const q=Math.min(left,num(b.qty));out.push({exp:b.exp,qty:q});left-=q}if(left>0)out.push({exp:it.exp||"",qty:left,old:true});return out.reverse()};
+function viewPurchase(p){
+  const idx=S.purch.findIndex(x=>x.id===p.id)+1;const g=num(p.gross)||num(p.total);
+  $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="खरीद"><div class="grab"></div>
+  <div class="sh-head"><div><h3>खरीद ${pNo(p,idx||1)}</h3><span class="note">${esc(p.supName)} · ${fdate(p.date)} ${ftime(p.ts)} · ${esc(p.byName||"")}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+  <div class="paper"><div class="pp-head"><div class="pp-logo">🛒</div><b>खरीद बिल</b><small>${esc(p.supName)}${p.supPhone?" · "+esc(p.supPhone):""}</small></div><div class="pp-rule"></div>
+  <table class="pp-t"><thead><tr><th>क्र.</th><th>सामान</th><th class="r">मात्रा</th><th class="r">भाव</th><th class="r">रकम</th></tr></thead><tbody>
+  ${(p.lines||[]).map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.name)}${l.prev&&l.rate>l.prev*1.03?` <span class="pp-chg">🔺 पहले ₹${l.prev}</span>`:""}</td><td class="r">${fq(l.qty,l.unit).replace(" कि.ग्रा"," kg")}</td><td class="r">₹${l.rate}</td><td class="r"><b>₹${num(l.billAmt)||l.amt}</b></td></tr>`).join("")}</tbody></table>
+  <div class="pp-dash"></div><div class="pp-row"><span>बिल का जोड़</span><span>₹${g}</span></div>${num(p.disc)>0?`<div class="pp-row" style="color:#1f8a4c;font-weight:700"><span>छूट</span><span>−₹${p.disc}</span></div>`:""}
+  <div class="pp-total"><span>दिए / देने</span><b>₹${p.total}</b></div>
+  <div class="pp-stamp${p.pay==="udhar"&&num(p.due)>0?" red":""}">${PAY[p.pay]||""}${p.pay==="udhar"?" · दिया ₹"+p.paid+" · बाकी ₹"+p.due:""}</div>${p.note?`<p class="note">📝 ${esc(p.note)}</p>`:""}</div>
+  ${p.src==="mh"?`<button class="big ghost" data-mhagain style="margin-top:8px">🏥 177 MH पर्ची ${p.mhSent?"दोबारा ":""}भेजें${p.mhSent?" (भेजी जा चुकी ✓)":""}</button>`:""}
+  ${window.SP?SP.purchaseInfoHTML(p):""}
+  ${window.SV?SV.purBtnHTML(p):""}
+  <h4 style="margin:10px 0 6px">बिल की फोटो</h4>
+  ${(p.photos||[]).length?(p.photos||[]).map((f,i)=>`<a class="big ghost" style="margin-bottom:6px" target="_blank" rel="noopener" href="${esc(f.url)}">📷 फोटो ${i+1} देखें (Google Drive)</a>`).join(""):`<p class="note">${num(p.photoPending)>0?"📷 फोटो अभी उस फोन से Drive पर जानी बाकी है":"इस खरीद की फोटो नहीं ली गई"}</p>`}
+  ${p.by===S.uid&&!p.cancelled&&!S.demo?`<button class="big ghost" data-paddphoto style="margin-top:8px">📷 और फोटो जोड़ें</button>`:""}
+  </div></div>`;
+  $("#sheet").onclick=e=>{if(e.target.matches("[data-close]")){closeSheet();return}
+    if(e.target.closest("[data-mhagain]")){mhSlip(p,pNo(p,idx||1));return}
+    if(e.target.closest("[data-paddphoto]")){pickPhoto(async blob=>{const k=p.id+"_x"+Date.now();await IDB.put({k,pid:p.id,date:p.date,name:`${p.date}_${p.supName}_x.jpg`,blob,ts:Date.now()});S.db.doc("purchases/"+p.id).update({photoPending:firebase.firestore.FieldValue.increment(1)}).catch(()=>{});toast("फोटो जुड़ी — नेट मिलते ही Drive पर जाएगी");closeSheet();SF.flushPhotos()})}};
+}
+/* बिल की फोटो: छोटी (लगभग 40KB) — Firestore में अलग जगह, बिल हल्का रहे */
+/* 📸 23-11: Firestore में जाने वाली हर फोटो ≤20 KB (पक्का नियम) — पहले बिल की फोटो ~40-60 KB जाती थी */
+function smallPhoto(blob){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(blob);img.onload=()=>{URL.revokeObjectURL(u);let out="";
+  /* पहले रंगीन; न समाए तो काली-सफ़ेद (कागज़ के बिल की लिखावट 20 KB में ज़्यादा साफ़ रहती है) */
+  for(const gray of [false,true])for(const m of gray?[720,600,500,420,340]:[640,520]){const sc=Math.min(1,m/Math.max(img.width,img.height));const cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(img.width*sc));cv.height=Math.max(1,Math.round(img.height*sc));const g=cv.getContext("2d");if(gray)g.filter="grayscale(1) contrast(1.25)";g.drawImage(img,0,0,cv.width,cv.height);
+    for(const q of [.6,.5,.42,.36]){out=cv.toDataURL("image/jpeg",q);if(out.length*.75<=20*1024)return res(out)}}res(out)};img.onerror=rej;img.src=u})}
+function confirmPhotoRetake(){return false}
+SF.addBillPhoto=function(b,done){pickPhoto(async blob=>{try{const k="b_"+b.no+"_"+Date.now();
+  await IDB.put({k,kind:"bill",no:b.no,pid:b.no,date:b.date||today(),by:biller(),name:`${b.date||today()}_बिल_${b.no}_${(b.photoN||0)+1}.jpg`,blob,ts:Date.now()});
+  b.photoN=(b.photoN||0)+1;
+  /* भैरव: मालिक को तुरंत दिखे — पहली फोटो का छोटा (~40KB) रूप Firestore में भी (Drive लिंक हो या न हो) */
+  try{S.billPhotos=S.billPhotos||{};if(!S.billPhotos[b.no]){const d=await smallPhoto(blob);S.billPhotos[b.no]=d;
+    if(!S.demo)S.db.collection("billPhotos").doc(b.no).set({d,no:b.no,date:b.date||today(),ts:Date.now(),by:S.uid||"",byName:biller()}).catch(()=>{})}}catch(x){}
+  toast("📷 फोटो बिल "+b.no+" के साथ जुड़ी");SF.flushPhotos();if(done)done()}catch(e){toast("फोटो सेव नहीं हुई")}})};
+function pickPhoto(cb){const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.capture="environment";
+  fi.onchange=async()=>{const f=fi.files[0];if(!f)return;try{toast("फोटो छोटी कर रहे हैं…");cb(await shrinkPhoto(f))}catch(e){toast("फोटो नहीं ली जा सकी")}};fi.click()}
+function supPaySheet(sid){
+  const s=S.suppliers.find(x=>x.id===sid);if(!s)return;
+  $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="दुकान को भुगतान"><div class="grab"></div>
+  <div class="sh-head"><h3>🏪 ${esc(s.name)} को भुगतान</h3><button class="x" data-close aria-label="बंद करें">✕</button></div>
+  <p class="note">अभी बाकी: <b style="color:var(--chili)">${rs(supDue(sid))}</b></p>
+  <label class="fld">कितना दिया ₹<input class="inp" id="spAmt" inputmode="decimal"></label>
+  <div class="paym">${["vikram","galla","upi"].map((k,i)=>`<button data-spm="${k}" aria-pressed="${i===0}">${PAY[k]}</button>`).join("")}</div>
+  <button class="big" data-spsave>सेव करें</button></div></div>`;
+  let m="vikram";
+  $("#sheet").onclick=async e=>{if(e.target.matches("[data-close]")){closeSheet();return}
+    const b=e.target.closest("[data-spm]");if(b){m=b.dataset.spm;document.querySelectorAll("[data-spm]").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
+    if(e.target.closest("[data-spsave]")){const amt=num($("#spAmt").value);if(!(amt>0)){toast("रकम लिखें");return}
+      const d={supId:sid,supName:s.name,amt:r2(amt),mode:m,date:today(),ts:Date.now(),by:S.uid||"",byName:biller()};
+      if(S.demo)S.supPay.push({id:uid(),...d});else S.db.collection("supPay").doc("s"+uid()).set(d).catch(()=>toast("सेव नहीं हुआ"));
+      S.supPay.push({id:"tmp",...d});closeSheet();toast(s.name+" को "+rs(amt)+" दर्ज");SF.renderKharid(1)}};
+}
+/* 🏪 दुकान का नाम टाइप करते ही पुराने सप्लायर (नाम/नंबर) — टैप करें तो नाम + नंबर भर जाए */
+const latinHi=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim();
+function shopSug(q){const box=$("#shopSug");if(!box)return;q=latinHi(q);const dq=q.replace(/\D/g,"");
+  const L=S.suppliers.filter(s=>s.name&&(!q||latinHi(s.name).includes(q)||(dq.length>=3&&String(s.phone||"").includes(dq)))).filter(s=>latinHi(s.name)!==q).slice(0,6);
+  if(!L.length){box.hidden=true;box.innerHTML="";return}
+  box.hidden=false;box.innerHTML=L.map(s=>{const ago=s.lastTs?Math.floor((Date.now()-s.lastTs)/864e5):null;return `<button type="button" data-shopsug="${esc(s.id)}"><b>${esc(s.name)}</b><span>${s.phone?esc(s.phone)+" · ":""}${ago==null?"":ago<1?"आज":ago===1?"कल":ago+" दिन पहले"}</span></button>`}).join("")}
+SF.shopSug=shopSug;
+SF.bindKharid=function(){
+  const el=$("#p-kharid");
+  el.addEventListener("focusin",e=>{if(e.target.id==="pShop")shopSug(e.target.value)});
+  el.addEventListener("focusout",e=>{if(e.target.id==="pShop")setTimeout(()=>{const b=$("#shopSug");if(b&&!b.contains(document.activeElement))b.hidden=true},250)});
+  el.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-shopsug]");if(!b)return;e.preventDefault();const s=S.suppliers.find(x=>x.id===b.dataset.shopsug);if(!s)return;
+    P.shop=s.name;P.phone=s.phone||"";saveDraft();const a=$("#pShop"),p=$("#pPh");if(a)a.value=P.shop;if(p)p.value=P.phone;const box=$("#shopSug");if(box)box.hidden=true;const q=$("#pq");if(q)q.focus()});
+  el.addEventListener("input",e=>{const t=e.target;
+    if(t.id==="pq"){P.q=t.value;const g=$("#pgrid");if(g)g.innerHTML=pGridHTML();return}
+    if(t.id==="pShop"){P.shop=t.value;saveDraft();shopSug(t.value);return}
+    if(t.id==="pPh"){P.phone=t.value;saveDraft();return}
+  });
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pq"){e.preventDefault();const cq=String(P.q||"").trim();const ci=/^\d{4}$/.test(cq)&&S.items.find(i=>String(i.code)===cq);if(ci){P.q="";pItemSheet(ci.id,null,isPc(ci.unit)?1:"");return}const L=pPick();const m=String(P.q||"").match(/(\d+(?:[.,]\d+)?)\s*(kg|किलो)?\s*$/i);if(L.length)pItemSheet(L[0].id,null,m?num(m[1]):"")}});
+  el.addEventListener("click",async e=>{
+    const a=e.target.closest("[data-pitem]");if(a){const m=String(P.q||"").match(/(\d+(?:[.,]\d+)?)\s*(kg|किलो)?\s*$/i);pItemSheet(a.dataset.pitem||null,null,m?num(m[1]):"");return}
+    if(e.target.closest("[data-pbill]")){pBillSheet();return}
+    const sr=e.target.closest("[data-psrc]");if(sr){const to=sr.dataset.psrc;if((P.src||"shop")===to)return;
+      if(to==="mh"){P.src="mh";P.shop=MH;P.phone="";P.pay="mh"}else{P.src="shop";if(P.shop===MH)P.shop="";if(P.pay==="mh")P.pay="vikram"}
+      saveDraft();SF.renderKharid(1);return}
+    if(e.target.closest("[data-pscan]")){if(typeof liveScan==="function")liveScan();return}
+    const v=e.target.closest("[data-pview]");if(v){const p=S.purch.find(x=>x.id===v.dataset.pview);if(p)viewPurchase(p);return}
+    const pay=e.target.closest("[data-spay]");if(pay){supPaySheet(pay.dataset.spay);return}
+  });
+};
+
+/* =============== 🌙 रात का स्टॉक + 📊 दिन का पूरा हिसाब =============== */
+function dayRows(){
+  const st=S.stock.items||{},ps=S.prevStock||{},bills=liveBills();
+  return S.items.filter(i=>!i.track&&!i.virtual).map(it=>{
+    const o=st[it.id]||{},pv=ps[it.id]||{};
+    const prev=pv.close!==undefined&&pv.close!==""?num(pv.close):0;
+    const extra=num(o.open); // पुराने तरीके से हाथ से लिखा "सुबह आया"
+    const b=buyOf(it.id);const buyQ=r2((b.q+extra)*1000)/1000,buyA=r2(b.a+num(o.amt));
+    let instQ=0,saleQ=0;bills.forEach(x=>(x.lines||[]).forEach(l=>{if(l.id===it.id){if(x.mode==="inst")instQ+=num(l.qty);else saleQ+=num(l.qty)}}));
+    instQ=r2(instQ*1000)/1000;saleQ=r2(saleQ*1000)/1000;
+    const waste=num(o.waste),hasClose=o.close!==undefined&&o.close!=="",close=hasClose?num(o.close):null;
+    const avail=r2((prev+buyQ)*1000)/1000,expect=r2((avail-instQ-saleQ-waste)*1000)/1000;
+    const short=hasClose?r2((expect-close)*1000)/1000:null,tol=it.unit==="kg"?0.15:0.99;
+    const rate=buyQ>0&&buyA>0?r2(buyA/buyQ):SF.costOf(it);
+    return {it,prev,buyQ,buyA,instQ,saleQ,waste,close,expect,avail,short,rate,flag:short!=null&&short>tol,extra:short!=null&&short<-tol,active:avail>0||instQ>0||saleQ>0||hasClose};
+  });
+}
+/* 🛒 खरीद बाकी? — जो सामान (कल रात बचा + आज की खरीद) से ज़्यादा बिक गई, उसकी खरीद अभी नहीं जुड़ी */
+SF.missingBuy=function(){if(!S.isOwner)return [];/* सिर्फ़ मालिक — साथी को बिक्री की मात्रा नहीं दिखती */return dayRows().filter(r=>r.active&&(r.saleQ+r.instQ)>0&&r.avail-(r.saleQ+r.instQ)<-(r.it.unit==="kg"?0.2:0.99)).map(r=>({it:r.it,need:r2((r.saleQ+r.instQ-r.avail)*1000)/1000,avail:r.avail}))};
+SF.missingBuyHTML=function(){const M=SF.missingBuy();if(!M.length)return "";
+  return `<div class="card2 mbuy"><h3>🛒 खरीद की एंट्री छूटी? (${M.length})</h3><p class="note" style="margin:0 0 6px">ये सब्ज़ियाँ (कल रात बचा + आज दर्ज खरीद) से ज़्यादा बिकीं — या तो खरीद की एंट्री छूटी है, या कल रात का स्टॉक कम लिखा गया। साथी को यह नहीं दिखता; पूछना हो तो सिर्फ़ "आज की खरीद पूरी डालें" कहें।</p>
+  <div class="mbuy-l">${M.map(x=>`<span>${esc(SE.capNm(x.it.name))} <b>+${fq(x.need,x.it.unit)}</b></span>`).join("")}</div></div>`};
+/* 📊 विक्रम जी, आज का सार — खरीद कितनी दर्ज, बिक्री कितनी, रात का स्टॉक भरा या नहीं (सिर्फ़ मालिक) */
+SF.ownerBriefHTML=function(){
+  if(!S.isOwner)return "";const d=S.billsDate,B=S.dayBills.filter(b=>!b.cancelled),P=livePurch();
+  const sale=B.filter(b=>b.mode!=="inst"),sum=(L,f)=>r2(L.reduce((a,b)=>a+num(f(b)),0));
+  const tot=sum(sale,b=>b.total),upi=sum(sale,b=>b.pay&&b.pay.upi),cash=sum(sale,b=>b.pay&&b.pay.cash),ud=sum(sale,b=>b.pay&&b.pay.udhar),due=sum(sale.filter(b=>b.settled===false),b=>b.total),inst=sum(B.filter(b=>b.mode==="inst"),b=>b.total);
+  const buy=sum(P,p=>p.total),lastP=P.reduce((a,p)=>Math.max(a,p.ts||0),0),M=SF.missingBuy(),late=P.filter(p=>p.late).length;
+  return `<div class="card2 obrief"><h3>📊 विक्रम जी, ${d===today()?"आज":fdate(d)} का सार <small class="note">· ${ftime(Date.now())}</small></h3>
+  <div class="ob-g"><div><span>🛒 खरीद दर्ज</span><b>${rs(buy)}</b><small>${P.length?P.length+" पर्ची · आख़िरी "+ftime(lastP)+(late?" · "+late+" बाद में जोड़ी":""):SF.nobuy?"आज खरीद नहीं हुई — "+esc(SF.nobuy.byName||"")+" ने बताया":"अभी कोई खरीद नहीं जुड़ी"}</small></div>
+  <div><span>🧾 बिक्री</span><b>${rs(tot)}</b><small>${sale.length} बिल · UPI ${rs(upi)} · नकद ${rs(cash)}${ud?" · उधार "+rs(ud):""}${due?" · ⏳ बाकी "+rs(due):""}</small></div>
+  <div><span>🏢 संस्था (खरीद भाव)</span><b>${rs(inst)}</b><small>${B.filter(b=>b.mode==="inst").length} चालान</small></div>
+  <div><span>🌙 रात का स्टॉक</span><b>${S.stock&&S.stock.nightTs?"✓ भरा":"— अभी नहीं"}</b><small>${S.stock&&S.stock.nightTs?esc(S.stock.nightBy||"")+" · "+ftime(S.stock.nightTs):"दुकान बंद होने पर"}</small></div>${SF.gallaTileHTML()}</div>
+  ${M.length?`<p class="ud-w" style="margin:6px 0 0">⚠ ${M.length} सामान स्टॉक से ज़्यादा बिके (खरीद की एंट्री छूटी?): ${M.map(x=>esc(SE.capNm(x.it.name))+" +"+fq(x.need,x.it.unit)).join(", ")}</p>`:""}</div>`;
+};
+document.addEventListener("click",e=>{if(e.target.closest("[data-gokharid]")){closeSheet&&closeSheet();if(typeof setTab==="function")setTab("kharid");else{const t=document.querySelector('[data-tab="kharid"]');if(t)t.click()}}});
+SF.dayStockHTML=function(){
+  const rows=dayRows().filter(r=>r.active);
+  const flags=rows.filter(r=>r.flag);
+  const P2=dayMoney(rows);
+  if(!S.isOwner)return `${window.SR&&SR.quickStripHTML?SR.quickStripHTML():""}
+  <div class="card2"><h3>🌙 रात का स्टॉक</h3><p class="note" style="margin:0">दुकान बंद करते समय दुकान में जो माल बचा है, तौलकर/गिनकर लिखें।</p>
+    <button class="big" data-night>🌙 रात का स्टॉक डालें</button>${S.stock&&S.stock.nightTs?`<p class="note" style="margin:6px 0 0">✓ ${esc(S.stock.nightBy||"")} ने ${ftime(S.stock.nightTs)} पर भरा — बदलना हो तो फिर से दबाएँ</p>`:""}</div>
+  <div class="card2"><h3>🛒 माल की खरीद</h3><p class="note" style="margin:0">सुबह न जुड़ पाई तो दोपहर, शाम या रात को "खरीद" में डाल दें। आधी रात के बाद हो तो वहाँ "कल" चुनें।</p>
+    <button class="big ghost" data-gokharid>🛒 खरीद डालें</button></div>
+  <div class="card2"><h3>🖼️ आज का भाव-पोस्टर</h3><p class="note" style="margin:0">सामान की फोटो और आज के भाव वाली सुंदर तस्वीर — WhatsApp ग्रुप या स्टेटस पर डालें।</p><button class="big ghost" data-sxposter>🖼️ पोस्टर बनाएँ और भेजें</button></div>`;
+  return `<div data-ds="sar">${P2.html}${SF.xyzWarnHTML()}${window.SR&&SR.miniMapHTML?SR.miniMapHTML():""}</div>
+  <div data-ds="paisa">${SF.gpayCardHTML()}</div>
+  <div data-ds="ai">${window.SCL&&SCL.cardHTML?SCL.cardHTML():""}${SF.copyCardHTML()+SF.auditCardHTML()}</div>
+  <div data-ds="maal">${window.SX?SX.mandiHTML()+SX.priceHTML():""}${SF.liveStockHTML()+SF.nightReviewHTML()}
+  ${SF.missingBuyHTML()}
+  <div class="card2"><h3>🌙 रात का स्टॉक</h3>
+    <p class="note" style="margin:0">दुकान बंद करते समय बचा माल तौलकर डालें। "होना चाहिए" = कल रात का + आज की खरीद − बिका − संस्था।</p>
+    <button class="big" data-night>🌙 रात का स्टॉक डालें</button></div>
+  ${flags.length?`<div class="warn">⚠ ${flags.length} सामान में माल कम निकला: ${flags.map(r=>esc(SE.capNm(r.it.name))+" "+fq(r.short,r.it.unit)).join(", ")}</div>`:""}
+  <h3 style="margin:0 0 4px">माल का हिसाब (सामान-वार)</h3>
+  <div class="list">${rows.map(r=>{const it=r.it,id=esc(it.id);return `<div class="stkrow" data-sid="${id}">${tileHTML(it)}<div style="min-width:0">
+    <div class="stkmeta"><b style="color:var(--ink);font-size:16px">${esc(SE.capNm(it.name))}</b><span>${r.rate?`खरीद ${rs(r.rate)}/${UNITS[it.unit]||it.unit}`:""}</span></div>
+    <div class="dgrid"><span>कल रात<b>${fq(r.prev,it.unit)}</b></span><span>+ खरीदा<b>${fq(r.buyQ,it.unit)}</b></span><span>− बिका<b>${fq(r.saleQ,it.unit)}</b></span><span>− संस्था<b>${fq(r.instQ,it.unit)}</b></span></div>
+    <div class="stkf" style="grid-template-columns:1fr 1fr"><label class="fld">खराब हुआ<input class="inp" id="sw-${id}" data-sk="waste" inputmode="decimal" value="${r.waste||""}"></label>
+    <label class="fld">रात बचा (होना चाहिए ${fq(Math.max(0,r.expect),it.unit)})<input class="inp ${r.flag?"bad":""}" id="sc-${id}" data-sk="close" inputmode="decimal" value="${r.close??""}"></label></div>
+    ${(()=>{const o=(S.stock.items||{})[it.id]||{};return S.isOwner&&o.recount&&o.close1!=null?`<div class="note" style="margin-top:4px">⚖️ पहली गिनती ${fq(num(o.close1),it.unit)} → दोबारा ${fq(num(o.close),it.unit)}${o.closeBy?" · "+esc(o.closeBy):""}</div>`:""})()}
+    ${r.short!=null?`<div class="stkmeta" style="margin-top:4px">${r.flag?`<span class="pill red">कमी ${fq(r.short,it.unit)} · ${rs(r2(r.short*(+it.sale||0)))}</span>`:r.extra?`<span class="pill blue">${fq(-r.short,it.unit)} ज़्यादा बचा</span>`:'<span class="pill green">✓ हिसाब मिला</span>'}</div>`:""}
+  </div></div>`}).join("")||'<div class="empty">आज अभी कोई माल नहीं — "माल आया" में खरीद डालें</div>'}</div></div>`;
+};
+function dayMoney(rows){
+  const bills=liveBills(),sale=bills.filter(b=>b.mode!=="inst"),inst=bills.filter(b=>b.mode==="inst");
+  const sum=(a,f)=>r2(a.reduce((x,y)=>x+f(y),0));
+  const openVal=r2(rows.reduce((a,r)=>a+r.prev*r.rate,0));
+  const buyAll=sum(livePurch(),p=>num(p.total))+r2(rows.reduce((a,r)=>a+num((S.stock.items||{})[r.it.id]?.amt),0));
+  const instVal=sum(inst,b=>b.total);
+  const allClosed=rows.length&&rows.every(r=>r.close!=null);
+  const closeVal=r2(rows.reduce((a,r)=>a+(r.close!=null?r.close:Math.max(0,r.expect))*r.rate,0));
+  const cogs=r2(openVal+buyAll-instVal-closeVal);
+  const sales=sum(sale,b=>b.total);let profit=r2(sales-cogs),noCostAmt=0;
+  /* 04-12 (#79): दुकान का माल (रोज़ की गिनती वाली पंक्तियाँ नहीं) — मुनाफ़ा बिल-पंक्तियों के खरीद भाव से; जिसका खरीद भाव नहीं, उसकी बिक्री नहीं गिनी */
+  /* 13-12 महा-जाँच (b/c): 177 में हर सामान की रात की गिनती नहीं होती → कल/आज रात = 0, लागत 0, मुनाफ़ा = पूरी बिक्री (12-12: ₹40,850) दिखता था।
+     अब रात की गिनती/कल रात का माल न हो तो मुनाफ़ा बिल-पंक्तियों के खरीद भाव से; खरीद भाव न हो तो वह बिक्री "अनजान"; बोर्ड भाव भी बिल-पंक्तियों से। */
+  const noNight=!rows.some(r=>r.close!=null||r.prev>0);
+  const byBills=(!rows.length||noNight)&&SF.billProfit;if(byBills){profit=0;sale.forEach(b=>{const x=SF.billProfit(b);if(x){profit+=x.p;noCostAmt+=x.missAmt||0}});profit=r2(profit);noCostAmt=r2(noCostAmt)}
+  const expSale=byBills?SF.boardSale(sale):r2(rows.reduce((a,r)=>{const used=r.avail-r.instQ-(r.close!=null?r.close:Math.max(0,r.expect))-r.waste;return a+Math.max(0,used)*(+r.it.sale||0)},0));
+  const gap=r2(expSale-sales);
+  const html=`<div class="card2"><h3>📊 आज का पूरा हिसाब ${allClosed?"":'<span class="pill blue">रात का स्टॉक बाकी — अभी अंदाज़ा</span>'}</h3>
+    ${byBills?`<p class="note" style="margin:0 0 4px">रात की गिनती नहीं — मुनाफ़ा हर बिल-पंक्ति के खरीद भाव से</p>
+    <div class="stkmeta"><span>आज की खरीद (${livePurch().length} बिल)</span><b>${rs(buyAll)}</b></div>`:`<div class="stkmeta"><span>कल रात बचा माल (खरीद भाव)</span><b>${rs(openVal)}</b></div>
+    <div class="stkmeta"><span>+ आज की खरीद (${livePurch().length} बिल)</span><b>${rs(buyAll)}</b></div>
+    <div class="stkmeta"><span>− संस्थाओं को दिया</span><b>${rs(instVal)}</b></div>
+    <div class="stkmeta"><span>− आज रात बचा माल</span><b>${rs(closeVal)}</b></div>`}
+    <div class="amtline" style="margin:0"><span>= ग्राहकों को बिका माल (लागत)</span><b>${rs(byBills?r2(sales-noCostAmt-profit):cogs)}</b></div>
+    <div class="stkmeta"><span>ग्राहकों से बिक्री</span><b>${rs(sales)}</b></div>
+    <div class="amtline" style="margin:0;background:${profit>=0?"var(--leaf-bg,#e7f5ec)":"var(--chili-bg)"}"><span>असली मुनाफ़ा</span><b style="color:${profit>=0?"var(--leaf)":"var(--chili)"}">${rs(profit)}</b></div>
+    ${noCostAmt>0?`<div class="warn" style="margin:0">⚠ ${rs(noCostAmt)} की बिक्री के सामान का खरीद भाव नहीं भरा — वह मुनाफ़े में नहीं गिनी। सेटिंग → सामान और भाव में "खरीद ₹" भरें।</div>`:""}
+    <div class="stkmeta"><span>मैनेजर के भाव पर बिक्री होनी चाहिए थी</span><b>${rs(expSale)}</b></div>
+    ${Math.abs(gap)>=20?`<div class="${gap>0?"warn":"note"}" style="margin:0">${gap>0?`⚠ ${rs(gap)} की बिक्री कम आई — कम भाव, मुफ्त, खराब या माल कम`:`बोर्ड भाव से ${rs(-gap)} ज़्यादा बिका`}</div>`:'<span class="pill green">✓ बिक्री भाव के हिसाब से ठीक</span>'}
+  </div>`;
+  return {html,openVal,buyAll,instVal,closeVal,cogs,sales,profit,expSale,gap,byBills:!!byBills,noCostAmt,known:r2(sales-noCostAmt)};
+}
+/* 13-12 महा-जाँच: बोर्ड भाव पर कितनी बिक्री होनी थी — बिल-पंक्तियों से (मात्रा × बोर्ड/बिक्री भाव; XYZ नहीं, मुफ्त भी गिना) */
+SF.boardSale=function(sale){let a=0;(sale||[]).forEach(b=>(b.lines||[]).forEach(l=>{if(l.id==="xyz")return;const it=l.id?item(l.id):null;
+  const bd=num(l.board)||num(it&&it.sale)||num(l.rate);a+=num(l.qty)*bd}));return r2(a)};
+SF.dayKpi=()=>{const rows=dayRows().filter(r=>r.active);return {buy:dayMoney(rows).buyAll,short:r2(rows.reduce((a,r)=>a+(r.flag?r.short*(+r.it.sale||0):0),0))}};
+/* 🌙 रात का स्टॉक — साथी एक बार लिखे (बिना "होना चाहिए" देखे); फर्क की जानकारी सिर्फ़ मालिक को, फैसला मालिक का */
+const nTol=r=>r.it.unit==="kg"?Math.max(0.2,r2(r.avail*0.03)):0.99;
+/* =============== 🌙 रात का बचा माल — बिलिंग जैसा (खोजें/टाइल → मात्रा) =============== */
+const HARDY=new Set(["aloo","pyaj","lahsun","adrak","nariyal","kaddu","lalaloo","shakarkand","arbi","haldi","kinnu","malta","mausami"]);
+const shelfDays=it=>it.cat==="patta"||["harapyaj","sarson","mushroom"].includes(it.id)?1:HARDY.has(it.id)?2.5:1.5;
+/* पिछले 7 दिन में रोज़ औसतन कितना गया (ग्राहक + संस्था) — जिन दिनों दुकान चली */
+SF._vel=null;
+SF.velocity=async function(){
+  const end=S.billsDate||today();if(SF._vel&&SF._vel.date===end&&Date.now()-SF._vel.ts<10*60000)return SF._vel.m;
+  const use={};let days=0;
+  for(let k=0;k<7;k++){const d=dayAdd(end,-k);let L;
+    if(d===S.billsDate)L=S.dayBills;else{try{L=S.demo||!S.db?[]:(await S.db.collection("days/"+d+"/bills").get()).docs.map(x=>x.data())}catch(e){L=[]}}
+    L=(L||[]).filter(b=>!b.cancelled);if(!L.length)continue;days++;
+    L.forEach(b=>(b.lines||[]).forEach(l=>{if(l.id&&!l.free)use[l.id]=(use[l.id]||0)+num(l.qty)}))}
+  const m={};Object.keys(use).forEach(id=>m[id]=r2(use[id]/Math.max(1,days)*1000)/1000);
+  SF._vel={date:end,ts:Date.now(),m,days};return m;
+};
+SF.buyAdvice=function(it,left,avg){
+  const T=shelfDays(it);left=num(left);avg=num(avg);
+  if(!(avg>0))return left>0?{lv:"hi",t:"बिक नहीं रही — कल मत खरीदें",cover:null,need:0}:null;
+  const cover=left/avg,step=it.unit==="kg"?0.5:1,need=Math.max(0,Math.ceil((avg*1.1-left)/step)*step);
+  if(cover>=T)return {lv:"hi",t:"ज़्यादा है — कल मत खरीदें",cover,need:0};
+  if(cover>=T*0.5)return {lv:"mid",t:"थोड़ा ही लें",cover,need};
+  return {lv:"lo",t:"खरीदना है",cover,need};
+};
+function nightVal(N){let v=0;Object.entries(N).forEach(([id,q])=>{if(q===""||q==null)return;const it=item(id);if(it)v+=num(q)*num(SF.costOf(it))});return r2(v)}
+function nightSheet(){
+  if(S.billsDate!==today()&&!S.isOwner){toast("रात का स्टॉक आज का ही भरें");return}
+  const I=S.stock.items||{};const N={};Object.entries(I).forEach(([id,o])=>{if(o&&o.close!==undefined&&o.close!=="")N[id]=num(o.close)});
+  let q="",pop=null;const KG=[0.25,0.5,1,2,5,10];
+  const list=()=>S.items.filter(i=>i.active!==false&&!i.virtual&&!i.track&&!i.pending);
+  const match=qq=>{const t=qq.toLowerCase().replace(/\s*\d+([.,]\d+)?\s*(kg|किलो|किग्रा|pc|पीस|नग)?\s*$/i,"").trim();return t?list().filter(i=>(i.name+" "+(window.SN?SN.en(i):"")+" "+i.id+" "+(i.alias||"")).toLowerCase().includes(t)):list()};
+  const draw=(keepFocus)=>{
+    const L=match(q),ent=Object.entries(N).filter(([id,v])=>v!==""&&v!=null&&item(id));const val=nightVal(N);
+    $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px ns2" role="dialog" aria-label="रात का बचा माल"><div class="grab"></div>
+    <div class="sh-head"><div><h3>🌙 रात का बचा माल · ${fdate(S.billsDate).slice(0,5)}</h3><span class="note">भरने वाले: <b>${esc(biller()||"—")}</b> · दुकान में जो बचा है, तौलकर/गिनकर डालें</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    <input class="inp" id="nsq" type="search" placeholder="🔍 खोजें — जैसे: मैगी 15 (Enter)" value="${esc(q)}" autocomplete="off" enterkeyhint="done" aria-label="सब्ज़ी खोजें">
+    <div class="ns-grid" id="nsg">${L.slice(0,q?24:60).map(it=>{const v=N[it.id];return `<button class="ns-t ${v!==undefined&&v!==""?"on":""}" data-nst="${esc(it.id)}">${tileHTML(it)}<span>${esc(SE.capNm(it.name))}</span>${v!==undefined&&v!==""?`<b>${num(v)>0?fq(num(v),it.unit):"खत्म"}</b>`:""}</button>`}).join("")||'<p class="note">नहीं मिली — दूसरा नाम लिखें</p>'}</div>
+    <h4 style="margin:10px 0 4px">📋 बचा माल (${ent.length})</h4>
+    <div class="ns-l">${ent.length?ent.map(([id,v])=>{const it=item(id);const c=num(SF.costOf(it));return `<div class="ns-r" data-nse="${esc(id)}"><span class="ns-n">${esc(SE.capNm(it.name))}</span><b>${num(v)>0?fq(num(v),it.unit):"खत्म (0)"}</b><small>${S.isOwner&&c>0&&num(v)>0?"₹"+r2(num(v)*c):""}</small><button class="pp-x" data-nsx="${esc(id)}" aria-label="${esc(SE.capNm(it.name))} हटाएँ">✕</button></div>`}).join(""):'<p class="note" style="margin:0">ऊपर खोजें या टाइल दबाएँ — जैसे "आलू 15"</p>'}</div>
+    ${S.isOwner?`<div class="ns-sum"><span>आज लगभग बचा माल (खरीद भाव से)</span><b>₹${val}</b></div>`:""}
+    <button class="big" data-nsave ${ent.length?"":"disabled"}>✓ रात का स्टॉक सेव करें · ${ent.length} सामानज़ी</button>
+    ${pop?popHTML(pop):""}</div></div>`;
+    if(keepFocus){const f=$("#nsq");if(f){f.focus();try{f.setSelectionRange(q.length,q.length)}catch(e){}}}
+    if(pop){const f=$("#nsQ");if(f){f.focus();f.select()}}
+  };
+  const popHTML=id=>{const it=item(id);const kg=it.unit==="kg";const v=N[id];
+    return `<div class="ns-pop" role="dialog" aria-label="${esc(SE.capNm(it.name))} कितना बचा"><div class="ns-pb">
+    <div class="qh">${tileHTML(it)}<div class="qn"><b>${esc(SE.capNm(it.name))}</b><span>रात को कितना बचा? (${kg?"किलो":"गिनती / पीस"})</span></div><button class="x" data-nspx aria-label="बंद करें">✕</button></div>
+    ${kg?`<div class="ns-kg">${KG.map(k=>`<button data-nsk="${k}">${k<1?(k===0.25?"¼":"½"):k} kg</button>`).join("")}</div>`:`<div class="ns-pc"><button data-nsm aria-label="कम">−</button><button data-nsp aria-label="ज़्यादा">+</button></div>`}
+    <div class="ns-in"><input class="inp big-in" id="nsQ" inputmode="decimal" value="${v!==undefined&&v!==""?num(v):""}" placeholder="${kg?"किलो":"गिनती"}" aria-label="मात्रा"><span>${kg?"किलो":"पीस"}</span></div>
+    <div class="row2" style="margin:8px 0 0"><button class="big ghost" data-ns0>खत्म (0)</button><button class="big" data-nsok>✓ जोड़ें</button></div></div></div>`};
+  const setQ=(id,v)=>{if(v===""||v==null||isNaN(v))return false;N[id]=Math.max(0,r2(num(v)*1000)/1000);return true};
+  draw();
+  const sh=$("#sheet");
+  sh.oninput=e=>{if(e.target.id==="nsq"){q=e.target.value;const g=$("#nsg");const L=match(q);if(g){g.innerHTML=L.slice(0,q?24:60).map(it=>{const v=N[it.id];return `<button class="ns-t ${v!==undefined&&v!==""?"on":""}" data-nst="${esc(it.id)}">${tileHTML(it)}<span>${esc(SE.capNm(it.name))}</span>${v!==undefined&&v!==""?`<b>${num(v)>0?fq(num(v),it.unit):"खत्म"}</b>`:""}</button>`}).join("")||'<p class="note">नहीं मिली — दूसरा नाम लिखें</p>'}}};
+  sh.onkeydown=e=>{
+    if(e.key==="Enter"&&e.target.id==="nsq"){e.preventDefault();const m=/(\d+([.,]\d+)?)\s*(kg|किलो|किग्रा|pc|पीस|नग)?\s*$/i.exec(q);const L=match(q);
+      if(L.length===1&&m){setQ(L[0].id,num(m[1]));q="";draw(true);toast("✓ "+L[0].name+" "+fq(N[L[0].id],L[0].unit));return}
+      if(L.length>=1){pop=L[0].id;if(m)N[pop]=num(m[1]);draw();return}toast("नहीं मिली");return}
+    if(e.key==="Enter"&&e.target.id==="nsQ"){e.preventDefault();if(setQ(pop,num(e.target.value))||e.target.value.trim()===""){pop=null;q="";draw(true)}}};
+  sh.onclick=async e=>{
+    if(e.target.matches("[data-close]")){closeSheet();return}
+    if(e.target.closest("[data-nspx]")){pop=null;draw();return}
+    const t=e.target.closest("[data-nst]");if(t){pop=t.dataset.nst;draw();return}
+    const ed=e.target.closest("[data-nsx]");if(ed){N[ed.dataset.nsx]="";delete N[ed.dataset.nsx];N["__rm_"+ed.dataset.nsx]=1;draw();return}
+    const r=e.target.closest("[data-nse]");if(r){pop=r.dataset.nse;draw();return}
+    const k=e.target.closest("[data-nsk]");if(k){const f=$("#nsQ");if(f)f.value=k.dataset.nsk;return}
+    if(e.target.closest("[data-nsm]")||e.target.closest("[data-nsp]")){const f=$("#nsQ");if(f){const v=Math.max(0,num(f.value)+(e.target.closest("[data-nsp]")?1:-1));f.value=v}return}
+    if(e.target.closest("[data-ns0]")){setQ(pop,0);pop=null;draw();return}
+    if(e.target.closest("[data-nsok]")){const f=$("#nsQ");if(!f||f.value.trim()===""){toast("मात्रा लिखें");return}setQ(pop,num(f.value));pop=null;q="";draw(true);return}
+    if(e.target.closest("[data-nsave]")){
+      const items=S.stock.items||(S.stock.items={});let n=0;const now=Date.now(),by=biller();
+      Object.keys(N).filter(k=>k.startsWith("__rm_")).forEach(k=>{const id=k.slice(5);if(items[id]&&N[id]===undefined){delete items[id].close;delete items[id].closeBy;delete items[id].closeTs}});
+      Object.entries(N).forEach(([id,v])=>{if(id.startsWith("__rm_")||v===""||v==null)return;const o=items[id]||(items[id]={});o.close=num(v);o.closeBy=by;o.closeTs=now;n++});
+      S.stock.nightBy=by;S.stock.nightTs=now;S.stock.nightVal=nightVal(Object.fromEntries(Object.entries(N).filter(([k])=>!k.startsWith("__rm_"))));S.stock.nightN=n;
+      await saveStock();renderDay();SF.nightDoneSheet();
+    }
+  };
+}
+/* सेव के बाद: कितने रुपए का माल बचा + कल की खरीद की सलाह (साथी को बिना बिक्री के आँकड़े) */
+SF.nightDoneSheet=async function(){
+  const own=S.isOwner,I=S.stock.items||{};
+  $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="रात का स्टॉक सेव"><div class="grab"></div>
+  <div class="done"><div class="tick">✓</div><h3 style="margin:0">रात का स्टॉक सेव हुआ</h3><p class="note" style="margin:4px 0 0">${esc(S.stock.nightBy||"")} · ${ftime(S.stock.nightTs||Date.now())} · ${S.stock.nightN||0} सब्ज़ी</p></div>
+  ${S.isOwner?`<div class="ns-sum big"><span>आज बचा माल (खरीद भाव से)</span><b>₹${r2(S.stock.nightVal||0)}</b></div>`:""}
+  <div id="nsadv"><p class="note">⏳ कल की खरीद की सलाह बन रही है…</p></div>
+  <button class="big ghost" data-close style="margin-top:8px">बंद करें</button></div></div>`;
+  $("#sheet").onclick=e=>{if(e.target.matches("[data-close]"))closeSheet()};
+  let V={};try{V=await SF.velocity()}catch(e){}
+  const el=document.getElementById("nsadv");if(!el)return;el.innerHTML=SF.adviceHTML(V,own,true);
+};
+SF.adviceHTML=function(V,own,staff){
+  const I=S.stock.items||{};const G={hi:[],mid:[],lo:[]};
+  S.items.filter(i=>i.active!==false&&!i.virtual&&!i.track).forEach(it=>{const o=I[it.id];const left=o&&o.close!==undefined&&o.close!==""?num(o.close):0;const a=SF.buyAdvice(it,left,V[it.id]);if(!a)return;if(a.lv==="lo"&&!(V[it.id]>0))return;G[a.lv].push({it,left,a,avg:V[it.id]||0})});
+  const sec=(k,h,cls)=>G[k].length?`<div class="adv ${cls}"><h4>${h} (${G[k].length})</h4>${own?`<div class="adv-t">${G[k].map(x=>`<div><b>${esc(SE.capNm(x.it.name))}</b><span>बचा ${fq(x.left,x.it.unit)} · ${x.avg>0?"रोज़ ~"+fq(x.avg,x.it.unit):"7 दिन में नहीं बिकी"}${x.a.cover!=null?" · "+(Math.round(x.a.cover*10)/10)+" दिन का माल":""}${x.a.need?" · लें ~"+fq(x.a.need,x.it.unit):""}</span></div>`).join("")}</div>`:`<p>${G[k].map(x=>esc(SE.capNm(x.it.name))+(x.left>0?" ("+fq(x.left,x.it.unit)+" बचा)":"")).join(" · ")}</p>`}</div>`:"";
+  const body=sec("hi","🔴 ज़्यादा है — कल मत खरीदें","hi")+sec("mid","🟡 थोड़ा ही लें","mid")+sec("lo","🟢 खरीदना है","lo");
+  return body?`<h4 style="margin:8px 0 4px">🛒 कल की खरीद की सलाह</h4>${body}<p class="note" style="margin:4px 0 0">पिछले 7 दिन की बिक्री और सब्ज़ी कितने दिन टिकती है, इसके हिसाब से।</p>`:'<p class="note">सलाह के लिए अभी बिक्री का पूरा आँकड़ा नहीं है।</p>';
+};
+/* 🌅 सुबह: कल रात साथी ने जो लिखा, वही आज की शुरुआत */
+SF.morningHTML=function(){
+  if(S.billsDate!==today())return "";const ps=S.prevStock||{};
+  const L=Object.entries(ps).filter(([id,o])=>o&&o.close!=null&&o.close!==""&&num(o.close)>0).map(([id,o])=>{const it=item(id);return it?`${esc(SE.capNm(it.name))} ${fq(num(o.close),it.unit)}`:""}).filter(Boolean);
+  if(!L.length)return "";
+  return `<div class="morning"><b>🌅 कल रात आपने लिखा था</b><span>${L.join(" · ")}</span><small>आज की खरीद इसमें जुड़ती जाएगी</small></div>`;
+};
+/* 🌙 मालिक: रात का मिलान — फर्क, रकम, कॉल/WhatsApp, फैसला */
+function nightDiffs(){return dayRows().filter(r=>r.active&&r.avail>0&&r.close!=null&&r.short!=null&&Math.abs(r.short)>nTol(r)).map(r=>({r,val:r2(r.short*num(r.it.sale))}))}
+SF.liveStockHTML=function(){
+  if(!S.isOwner||S.billsDate!==today())return "";
+  const rows=dayRows().filter(r=>r.avail>0||r.saleQ>0).sort((a,b)=>Math.max(0,b.expect)*num(b.it.sale)-Math.max(0,a.expect)*num(a.it.sale));
+  const sale=liveBills().filter(b=>b.mode!=="inst"),amt=r2(sale.reduce((a,b)=>a+num(b.total),0));
+  const val=r2(rows.reduce((a,r)=>a+Math.max(0,r.expect)*num(r.it.sale),0));
+  return `<div class="card2 livestk"><h3>📦 अभी दुकान में (लाइव) · ${ftime(Date.now())}</h3>
+  <div class="kpis" style="margin:0 0 6px"><div class="kpi"><span>आज अब तक बिक्री</span><b>${rs(amt)}</b></div><div class="kpi"><span>बिल</span><b>${sale.length}</b></div><div class="kpi"><span>दुकान में माल (बिक्री भाव)</span><b>${rs(val)}</b></div></div>
+  ${rows.length?`<div class="lsgrid">${rows.map(r=>`<div><b>${esc(SE.capNm(r.it.name))}</b><span>${fq(Math.max(0,r.expect),r.it.unit)}</span><small>बिका ${fq(r.saleQ,r.it.unit)}</small></div>`).join("")}</div>`:'<p class="note" style="margin:0">आज अभी कोई माल नहीं — खरीद डलते ही यहाँ दिखेगा</p>'}
+  <p class="note" style="margin:6px 0 0">= कल रात का + आज खरीदा − बिका − संस्था − खराबी। मौके पर जाकर कभी भी मिलान कर सकते हैं।</p></div>`;
+};
+/* मालिक: रात के स्टॉक में जो सामान नहीं डाला (पर होनी चाहिए थी) + कल की खरीद की सलाह आँकड़ों के साथ */
+SF.nightExtraHTML=function(){
+  if(!S.isOwner||!S.stock||!S.stock.nightTs)return "";
+  const miss=dayRows().filter(r=>r.active&&r.avail>0&&r.close==null&&r.expect>(r.it.unit==="kg"?0.2:0.99));
+  const V=SF._vel&&SF._vel.date===S.billsDate?SF._vel.m:null;
+  if(!V&&!SF._velBusy){SF._velBusy=1;SF.velocity().then(()=>{SF._velBusy=0;if(S.tab==="day")renderDay()}).catch(()=>{SF._velBusy=0})}
+  return `${miss.length?`<div class="warn" style="margin:8px 0 0">📦 <b>रात के स्टॉक में नहीं डाली (${miss.length}):</b> ${miss.map(r=>`${esc(SE.capNm(r.it.name))} — होनी चाहिए ${fq(Math.max(0,r.expect),r.it.unit)} (₹${r2(Math.max(0,r.expect)*num(r.rate))})`).join(" · ")}<br><span class="note">कल रात बचा + आज खरीदा − बिका − संस्था के हिसाब से ये बचनी चाहिए थीं। यह सिर्फ़ आपको दिखता है।</span></div>`:""}
+  <p class="note" style="margin:6px 0 0">भरने वाले: <b>${esc(S.stock.nightBy||"")}</b> · ${ftime(S.stock.nightTs)}${S.stock.nightVal!=null?` · बचा माल ₹${r2(S.stock.nightVal)} (खरीद भाव)`:""}</p>
+  ${V?SF.adviceHTML(V,true):'<p class="note">⏳ कल की खरीद की सलाह बन रही है…</p>'}`;
+};
+SF.nightReviewHTML=function(){const c=SF._nightReviewCore();if(!c)return "";const x=SF.nightExtraHTML();return x?c.replace(/<\/div>\s*$/,x+"</div>"):c};
+SF._nightReviewCore=function(){
+  if(!S.isOwner||!S.stock||!S.stock.nightTs)return "";
+  const D=nightDiffs(),who=S.stock.nightBy||"",st=(S.staffDocs||[]).find(x=>x.name===who||x.id===S.stock.by)||{};const ph=String(st.phone||"").replace(/\D/g,"").slice(-10);
+  const rev=SF._rev&&SF._rev.date===S.billsDate?SF._rev:null;
+  const short=D.filter(x=>x.r.short>0),tot=r2(short.reduce((a,x)=>a+x.val,0));
+  if(!D.length)return `<div class="card2 nrev ok"><h3>🌙 रात का मिलान</h3><p style="margin:0">✓ ${esc(who)} का लिखा हिसाब एकदम मिल गया 👍 <span class="note">${ftime(S.stock.nightTs)}</span></p>
+    ${ph?`<a class="big ghost" style="margin-top:8px;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLink(who+", आज का हिसाब एकदम सही मिला 👍 बहुत बढ़िया। धन्यवाद 🙏",ph)}">🟢 शाबाशी भेजें</a>`:""}</div>`;
+  const msg=`${who}, आज के हिसाब में ${short.map(x=>`${x.r.it.name} लगभग ${fq(x.r.short,x.r.it.unit)}`).join(", ")} कम लग रहा है। कोई सामान खराब हुआ, किसी संस्था/ग्राहक को दिया, या तौल में फर्क रहा क्या? बता दीजिए तो हिसाब में लिख दूँ 🙏`;
+  return `<div class="card2 nrev"><h3>🌙 रात का मिलान — आपका फैसला</h3>
+  <p class="note" style="margin:0 0 6px">${esc(who)} ने ${ftime(S.stock.nightTs)} पर लिखा · ${D.length} ${D.length>1?"सामानों":"सामान"} में फर्क${tot>0?` · कमी लगभग <b style="color:var(--chili)">${rs(tot)}</b>`:""} · यह सिर्फ़ आपको दिखता है</p>
+  <div class="list" style="margin:0">${D.map(({r,val})=>`<div class="li"><div class="mid"><b>${esc(SE.capNm(r.it.name))}</b><span>होना चाहिए ${fq(Math.max(0,r.expect),r.it.unit)} · लिखा ${fq(r.close,r.it.unit)}</span></div><div class="rt" style="color:${r.short>0?"var(--chili)":"var(--leaf)"}">${r.short>0?"कम "+fq(r.short,r.it.unit):"ज़्यादा "+fq(-r.short,r.it.unit)}<small>${rs(Math.abs(val))}</small></div></div>`).join("")}</div>
+  ${rev?`<p class="pill green" style="margin:8px 0 0;display:inline-block">✓ आपने देख लिया · ${ftime(rev.ts)}${rev.note?" · "+esc(rev.note):""}</p>`:""}
+  <div class="sp-btns" style="margin-top:8px">${ph?`<a class="big ghost" style="text-align:center;text-decoration:none" href="tel:+91${ph}">📞 कॉल करें</a><a class="big ghost" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLink(msg,ph)}">🟢 प्यार से पूछें</a>`:`<span class="note">साथी का नंबर सेटिंग में नहीं मिला</span><span></span>`}
+  <button class="big" data-nrevok>✓ ठीक है, समझ गया</button><button class="big ghost" data-nrevnote>📝 नोट लिखें</button></div></div>`;
+};
+SF.saveReview=async function(note){
+  const d={date:S.billsDate,ts:Date.now(),note:note||"",diffs:nightDiffs().map(x=>({id:x.r.it.id,name:x.r.it.name,short:x.r.short,val:x.val}))};
+  try{if(!S.demo)await S.db.doc("ownerCfg/rev_"+S.billsDate).set(d);SF._rev=d;renderDay();toast("✓ दर्ज हुआ")}catch(e){toast("सेव नहीं हुआ")}
+};
+SF.nightSheet=nightSheet;
+/* दिन में: दुकान में अभी कितना माल होना चाहिए (टाइल पर) */
+SF.liveLeftMap=function(){if(S.billsDate!==today())return null;const m={};dayRows().forEach(r=>{if(r.avail>0)m[r.it.id]=Math.max(0,r2(r.expect*1000)/1000)});return m};
+SF.bindDay=function(){$("#p-day").addEventListener("click",e=>{if(e.target.closest("[data-night]"))nightSheet();
+  if(e.target.closest("[data-nrevok]"))SF.saveReview("");if(e.target.closest("[data-nrevnote]")){const n=prompt("क्या पता चला? (जैसे 2 किलो खराब हुआ था)");if(n!=null)SF.saveReview(n.trim())}
+  if(e.target.closest("[data-audcopy]"))SF.auditCopy();if(e.target.closest("[data-audfile]"))SF.auditFile()})};
+/* =============== 🤖 AI ऑडिट पैक — "कोई टोपी न पहना सके" =============== */
+SF.xyzWarnHTML=function(){
+  const L=[];liveBills().forEach(b=>(b.lines||[]).forEach(l=>{if(l.id==="xyz")L.push({b,l})}));if(!L.length)return "";
+  return `<div class="warn">🅧 आज XYZ (अन्य पैसा) से ${L.length} बार · ${rs(r2(L.reduce((a,x)=>a+num(x.l.amt),0)))}: ${L.map(x=>`${esc(x.l.note||x.l.name)} ${rs(x.l.amt)} (${esc(x.b.byName||"")} ${ftime(x.b.ts)})`).join(" · ")}</div>`;
+};
+SF.auditCardHTML=function(){
+  return `<div class="card2 audcard"><h3>🤖 AI ऑडिट पैक · ${fdate(S.billsDate)}</h3>
+  <p class="note" style="margin:0">इस तारीख का पूरा हिसाब + ऑडिटर की हिदायत एक साथ। Claude या किसी भी AI में चिपकाएँ — हर गड़बड़ रकम सहित मिलेगी।</p>
+  <div class="row2" style="margin:8px 0 0"><button class="big" data-audcopy>📋 कॉपी करें</button><button class="big ghost" data-audfile>⬇️ फाइल</button></div></div>`;
+};
+const T=(rows)=>rows.map(r=>"| "+r.map(x=>String(x??"").replace(/\|/g,"/").replace(/\n/g," ")).join(" | ")+" |").join("\n");
+const TH=(h)=>T([h])+"\n|"+h.map(()=>"---").join("|")+"|";
+SF.auditPack=async function(){
+  const d=S.billsDate,all=S.dayBills||[],bills=all.filter(b=>!b.cancelled),sale=bills.filter(b=>b.mode!=="inst"),inst=bills.filter(b=>b.mode==="inst");
+  const rows=dayRows().filter(r=>r.active),M=dayMoney(rows),C=typeof cashCalc==="function"?cashCalc(d):null;
+  const sum=(a,f)=>r2(a.reduce((x,y)=>x+num(f(y)),0));
+  const U=it=>UNITS[it.unit]||it.unit;
+  let t=`# 🔍 177 वेट कैंटीन — AI ऑडिट पैक · ${fdate(d)}
+(बाड़मेर · 177 वेट कैंटीन · बनाया: ${new Date().toLocaleString("hi-IN")} · ऐप ${(window.SE&&SE.version)||""})
+
+## 🧑‍⚖️ AI के लिए हिदायत — पहले पूरा पढ़ें
+आप विक्रम जी (मालिक) के ईमानदार मुनीम और फॉरेंसिक ऑडिटर हैं। विक्रम जी को अकाउंटिंग नहीं आती — इसलिए **सरल हिंदी**, छोटे वाक्य, हर रकम का जोड़ दिखाकर लिखें।
+काम: नीचे दिए आँकड़ों से पकड़ें कि कहीं माल या पैसा कम तो नहीं, कोई "टोपी" तो नहीं पहनाई गई। सिर्फ़ इन्हीं आँकड़ों से बात करें; जहाँ पक्का सबूत नहीं, वहाँ "शक" लिखें, इल्ज़ाम नहीं।
+
+जाँच का तरीका (अंतरराष्ट्रीय रिटेल ऑडिट — stock reconciliation, cash reconciliation, exception review):
+1. **माल का मिलान (हर सामान)**: कल रात बचा + आज खरीदा − ग्राहक को बिका − संस्था को − खराब = रात को होना चाहिए। फिर "होना चाहिए − असल में बचा" = कमी। कमी × बिक्री भाव = नुकसान ₹। किलो वाली में 150 ग्राम तक (सूखना/तौल) और पीस वाली में 1 तक माफ़। रात का स्टॉक नहीं लिखा हो तो सबसे बड़ा खतरा यही बताएँ।
+2. **पैसे का मिलान**: गल्ले में होना चाहिए (सुबह खुला + नकद बिक्री + नकद वसूली − नकद खर्च − गल्ले से खरीद) बनाम गिना हुआ। UPI और उधार अलग देखें। ₹5 से ज़्यादा का फर्क लिखें।
+3. **खरीद की जाँच**: भाव पिछली खरीद से 5% से ज़्यादा ऊपर? एक ही सामान दो बार? बिल की फोटो नहीं? गल्ले से भुगतान हुआ तो गल्ले के हिसाब में घटा या नहीं? खरीद ज़्यादा पर बिक्री कम?
+4. **बिक्री की जाँच (exceptions)**: भाव बदले/कम किए, मुफ्त, छूट, 🅧 XYZ (अन्य पैसा — हर एक को ध्यान से), रद्द बिल, बिल नंबर का क्रम टूटा, संस्था को ज़्यादा या बार-बार माल, उधार किसके नाम, बहुत छोटे-छोटे बिल एक साथ, गोल रकमें।
+5. **रूट/लोकेशन**: साथी कहाँ कितनी देर रुका, कहाँ बिक्री कम, लोकेशन कब बंद रही, बिना जगह वाले बिल। लोकेशन बंद रहने के समय बिक्री कम है तो शक लिखें।
+6. **मुनाफ़ा**: असली मुनाफ़ा = ग्राहकों से बिक्री − (कल रात का माल + आज खरीद − संस्था − आज रात का माल, सब खरीद भाव पर) − खर्च। जोड़ दिखाएँ।
+
+जवाब इसी क्रम में दें:
+A. **एक लाइन फैसला** — जैसे "आज ₹___ का हिसाब नहीं मिला" या "हिसाब ठीक है"।
+B. **🚨 गड़बड़ी तालिका** — | क्रम | क्या गड़बड़ | सबूत (आँकड़े) | रकम ₹ | पक्का / शक | — सबसे बड़ी रकम ऊपर।
+C. **असली मुनाफ़ा** — पूरा जोड़ दिखाकर।
+D. **साथी से पूछने वाले सवाल** — WhatsApp पर सीधे भेजने लायक, क्रम नंबर के साथ, विनम्र भाषा में।
+E. **कल के लिए 3 सुझाव** — कमाई बढ़ाने / चोरी रोकने के लिए (कौन सी जगह, कौन सा समय, कौन सा सामान)।
+F. **कौन सा आँकड़ा अधूरा है** — जो ऐप में भरना रह गया।
+
+---
+## 1. एक नज़र में
+- कुल बिल: ${all.length} (रद्द ${all.length-bills.length}) · ग्राहक बिल ${sale.length} · संस्था बिल ${inst.length}
+- ग्राहकों से बिक्री: ₹${M.sales} · नकद ₹${sum(sale,b=>b.pay&&b.pay.cash)} · UPI ₹${sum(sale,b=>b.pay&&b.pay.upi)} · उधार ₹${sum(sale,b=>b.pay&&b.pay.udhar)}
+- संस्था को दिया: ₹${M.instVal}
+- माल खरीद (ऐप में चढ़ी): ₹${M.buyAll} (${livePurch().length} बिल)${livePurch().length?"":" ⚠ आज ऐप में कोई खरीद नहीं चढ़ी — खरीद-बही (GitHub) वाली अलग है"}
+${M.byBills?`- 🌙 रात की गिनती नहीं हुई → मुनाफ़ा हर बिल-पंक्ति के खरीद भाव से
+- असली मुनाफ़ा (जिन सामान का खरीद भाव पता है): ₹${M.profit} — ₹${M.known} की बिक्री पर
+- ⚠ मुनाफ़ा अनजान: ₹${M.noCostAmt} की बिक्री के सामान का खरीद भाव नहीं (इसे मुनाफ़ा मत मानो)`:`- कल रात का माल (खरीद भाव): ₹${M.openVal} · आज रात का माल: ₹${M.closeVal}${rows.length&&rows.every(r=>r.close!=null)?"":" ⚠ (रात का स्टॉक पूरा नहीं लिखा — अंदाज़ा)"}
+- ऐप का निकाला मुनाफ़ा (खर्च घटाए बिना): ₹${M.profit}`}
+- बोर्ड भाव से बिक्री होनी चाहिए थी: ₹${M.expSale} · असल ₹${M.sales} · फर्क ₹${M.gap}${M.byBills?" (बिल-पंक्तियों से: मात्रा × बोर्ड भाव)":""}
+`;
+  if(C)t+=`
+## 2. गल्ला मिलान (नकद)
+- सुबह खुला पैसा: ₹${C.float}
+- + नकद बिक्री: ₹${C.cashSale}
+- + उधारी की नकद वसूली: ₹${C.jamaCash}
+- − नकद खर्च + गल्ले से खरीद: ₹${C.khCash}
+- − गल्ले से पैसा दिया/निकाला (वापस आया घटाकर): ₹${C.out||0}
+- ± ↩️ वापसी (ग्राहक को नकद लौटाया − / मिला +): ₹${C.rv||0}
+- = गल्ले में होना चाहिए: ₹${C.expected}${Math.abs(r2(C.float+C.cashSale+C.jamaCash-C.khCash-(C.out||0)+(C.rv||0))-C.expected)>0.5?" ⚠ जोड़ मेल नहीं खाता":" (जोड़ ✓)"}${SF.gallaRowsText()}
+- गिना हुआ: ${C.counted==null?"⚠ गिना ही नहीं गया":"₹"+C.counted+(S.close&&S.close.byName?" ("+S.close.byName+" ने "+ftime(S.close.ts)+" पर गिना)":"")}
+- फर्क: ${C.diff==null?"—":"₹"+C.diff}
+- कुल खर्च (नकद+UPI): ₹${C.khAll}
+`;
+  else t+=`
+## 2. गल्ला मिलान (नकद)
+⚠ आज गल्ला न खोला गया, न गिना गया
+`;
+  t+=`
+## 3. माल का मिलान (हर सामान)
+${TH(["सामान","इकाई","कल रात","+खरीदा","खरीद भाव ₹","−ग्राहक","−संस्था","−खराब","होना चाहिए","रात बचा (लिखा)","कमी","कमी ₹ (बिक्री भाव)","बिक्री भाव ₹"])}
+${T(rows.map(r=>[r.it.name,U(r.it),r.prev,r.buyQ,r.rate,r.saleQ,r.instQ,r.waste,Math.max(0,r.expect),r.close==null?"⚠ नहीं लिखा":r.close,r.short==null?"—":r.short,r.short!=null&&r.short>0?r2(r.short*num(r.it.sale)):"",num(r.it.sale)]))}
+${await (async()=>{/* 11-12 (Duet जाँच): पैकेट/गिने जाने वाले माल का भी पूरा हिसाब पैक में — पहले सिर्फ़ रोज़ वाले (dayRows, track नहीं) थे */
+  try{if(!window.SNT||d!==today())return "";await SNT.load();const x=SNT.calc();if(!x.stock.length)return "";
+  return `\n## 3b. गिने जाने वाले माल का हिसाब (stockLog से, पीस में) — सुबह + आया − बिका ± दूसरा = अभी\n${x.hasLog?"":"⚠ आज का स्टॉक-लॉग नहीं आया — सुबह/आया अधूरे\n"}${TH(["सामान","सुबह","+आया","−बिका (बिल)","± दूसरा (गिनती/रद्द/खराब)","अभी (ऐप)","बिल से स्टॉक घटा"])}
+${T(x.stock.map(r=>[r.name,r.morning,r.in,r.sold,r.oth,r.now,r.cut]))}
+${x.bad.length?"\n⚠ स्टॉक गड़बड़: "+x.bad.map(b=>b.name+" ("+b.why+")").join("; "):"\n✅ बिका = स्टॉक से घटा (हर सामान)"}${x.low.length?"\n📉 कम स्टॉक: "+x.low.map(l=>l.name+" "+l.now).join(", "):""}\n`}catch(e){return "\n(3b नहीं बना: "+String(e&&e.message||e).slice(0,60)+")\n"}})()}
+## 4. माल खरीद
+${TH(["नं","समय","दुकान","किसने","सामान","मात्रा","भाव ₹","पिछला भाव ₹","फर्क %","रकम ₹","भुगतान","फोटो"])}
+${T(livePurch().flatMap((p,i)=>(p.lines||[]).map(l=>{const pr=lastRate(l.id,p.ts);const diff=pr&&pr.rate>0?r2((num(l.rate)-pr.rate)/pr.rate*100):"";
+  return [pNo(p,i+1),ftime(p.ts),p.supName||"",p.byName||"",l.name,num(l.qty),num(l.rate),pr?pr.rate:"",diff,r2(num(l.qty)*num(l.rate)),PAY[p.pay]||p.pay||"",(p.photos&&p.photos.length)||p.photoPending?"हाँ":"⚠ नहीं"]})))}
+${livePurch().filter(p=>num(p.disc)>0).length?"\nछूट मिली: "+livePurch().filter(p=>num(p.disc)>0).map(p=>(p.supName||"")+" बिल ₹"+p.gross+" → दिए ₹"+p.total+" (छूट ₹"+p.disc+")").join("; "):""}
+${S.purch.filter(p=>p.cancelled).length?"\nरद्द खरीद: "+S.purch.filter(p=>p.cancelled).map(p=>(p.supName||"")+" ₹"+p.total).join(", "):""}
+
+## 4b. 🔐 UPI भुगतान मिलान (स्क्रीनशॉट से — असली पाने वाला)
+${window.SP?SP.auditText(d):"—"}
+
+## 4c. 📱 Google Pay मिलान (मालिक की डाली फ़ाइल से)
+${SF.gpAuditText()}
+
+## 5. खर्च
+${S.kharch&&S.kharch.length?TH(["क्या","₹","कैसे","किसने"])+"\n"+T(S.kharch.map(k=>[k.what||k.note||k.name||"",num(k.amt),k.mode==="upi"?"UPI":"नकद",k.byName||""])):"कोई खर्च नहीं लिखा"}
+
+## 5b. खराबी (साथी ने लिखी)
+${(()=>{const W=(S.stock&&S.stock.wlog)||[];return W.length?TH(["समय","सामान","मात्रा","वजह","किसने"])+"\n"+T(W.map(w=>[ftime(w.ts),w.name,fq(w.qty,w.unit),w.reason||"",w.byName||""])):"कोई खराबी नहीं लिखी"})()}
+
+## 5c. रात की गिनती
+${(()=>{const I=(S.stock&&S.stock.items)||{};const R=rows.filter(r=>I[r.it.id]&&I[r.it.id].recount);return (S.stock&&S.stock.nightBy?"गिनती: "+S.stock.nightBy+" · "+ftime(S.stock.nightTs)+"\n":"⚠ रात की गिनती नहीं हुई\n")+(R.length?"दोबारा तौलने पर: "+R.map(r=>r.it.name+" पहली "+I[r.it.id].close1+" → दोबारा "+I[r.it.id].close).join("; ")+"\n":"")+(SF._rev&&SF._rev.date===d?"मालिक ने मिलान देखा: "+ftime(SF._rev.ts)+(SF._rev.note?" · नोट: "+SF._rev.note:""):"मालिक ने अभी मिलान नहीं देखा")})()}
+
+## 5d. भाव बदलाव (बिक्री भाव)
+${(S.priceLog||[]).filter(l=>dOf(l.ts)===d&&l.field!=="cost").map(l=>"- "+ftime(l.ts)+" · "+l.name+" ₹"+l.old+" → ₹"+l.new+" · "+(l.byName||"")).join("\n")||"कोई बिक्री भाव नहीं बदला"}
+${(()=>{const C=(S.priceLog||[]).filter(l=>dOf(l.ts)===d&&l.field==="cost");return C.length?"\n(खरीद भाव अपडेट — बिक्री भाव नहीं: "+C.length+" सामान, "+(C[0].byName||"")+" "+ftime(C[0].ts)+")":""})()}
+
+## 6. उधार (आज)
+${(()=>{const L=(S.ledger||[]).filter(l=>l.date===d);return L.length?TH(["किसका","दिया/जमा","₹","कैसे","बिल","किसने"])+"\n"+T(L.map(l=>[l.partyName||"",l.type==="jama"?"जमा (वसूली)":"उधार दिया",num(l.amt),l.mode||"",l.billNo||"",l.byName||""])):"आज कोई उधार/वसूली नहीं"})()}
+
+## 7. अपवाद (exceptions) — ध्यान से देखें
+`;
+  const ex=[];
+  all.forEach(b=>{
+    if(b.cancelled)ex.push(["रद्द बिल",b.no,ftime(b.ts),b.byName,"₹"+b.total,b.cancelReason||""]);
+    if(b.settled===false&&!b.cancelled)ex.push(["⏳ भुगतान बाकी (सेटल नहीं हुआ)",b.no,ftime(b.ts),b.byName,"₹"+b.total,""]);
+    (b.edits||[]).forEach(x=>ex.push(["✏️ सेव के बाद बिल बदला",b.no,ftime(x.ts),x.byName,"₹"+x.totalBefore+" → ₹"+x.totalAfter,x.diff]));
+    if(num(b.disc)>0)ex.push(["छूट",b.no,ftime(b.ts),b.byName,"₹"+b.disc,b.partyName||""]);
+    (b.lines||[]).forEach(l=>{
+      if(l.id==="xyz")ex.push(["🅧 XYZ अन्य पैसा",b.no,ftime(b.ts),b.byName,"₹"+l.amt,l.note||l.name]);
+      else if(l.free)ex.push(["मुफ्त दिया",b.no,ftime(b.ts),b.byName,l.name+" "+fq(l.qty,l.unit),""]);
+      else if(l.changed)ex.push(["भाव बदला",b.no,ftime(b.ts),b.byName,l.name+": बोर्ड ₹"+l.board+" → ₹"+l.rate,"फर्क ₹"+r2((num(l.board)-num(l.rate))*num(l.qty))]);
+    });
+  });
+  const dec=all.map(b=>SF.decodeBill(b.no)).filter(Boolean).filter(x=>x.date===d);
+  const bySlot={};dec.forEach(x=>(bySlot[x.dev||0]||(bySlot[x.dev||0]=[])).push(x.serial));
+  Object.entries(bySlot).forEach(([dev,ss])=>{ss.sort((a,b)=>a-b);const miss=[];for(let i=1;i<=ss[ss.length-1];i++)if(!ss.includes(i))miss.push(i);if(miss.length)ex.push(["बिल नंबर का क्रम टूटा",dev==="0"?"सर्वर क्रम":"फोन-क्रम "+dev,"","","गायब क्रम: "+miss.slice(0,30).join(", "),"(बिल बना पर सेव नहीं हुआ या मिटा)"])});
+  (S.cancelReqs||[]).filter(r=>r.date===d).forEach(r=>ex.push(["रद्द की अर्ज़ी (बाकी)",r.no,"",r.byName,"₹"+r.total,r.reason]));
+  S.items.filter(i=>i.addedTs&&dOf(i.addedTs)===d).forEach(i=>ex.push(["नया सामान जोड़ा",i.name,ftime(i.addedTs),i.addedByName||"","₹"+i.sale+"/"+U(i),i.pending?"मंज़ूरी बाकी":""]));
+  t+=ex.length?TH(["किस्म","बिल/सामान","समय","किसने","क्या","टिप्पणी"])+"\n"+T(ex):"कोई अपवाद नहीं";
+  const staff={};bills.forEach(b=>{const k=b.byName||"—";const o=staff[k]||(staff[k]={n:0,sale:0,cash:0,upi:0,ud:0,inst:0,first:b.ts,last:b.ts});o.n++;o.first=Math.min(o.first,b.ts);o.last=Math.max(o.last,b.ts);
+    if(b.mode==="inst")o.inst+=num(b.total);else{o.sale+=num(b.total);o.cash+=num(b.pay&&b.pay.cash);o.upi+=num(b.pay&&b.pay.upi);o.ud+=num(b.pay&&b.pay.udhar)}});
+  t+=`
+
+## 8. साथी-वार
+${TH(["साथी","बिल","पहला","आखिरी","बिक्री ₹","नकद","UPI","उधार","संस्था ₹"])}
+${T(Object.entries(staff).map(([k,o])=>[k,o.n,ftime(o.first),ftime(o.last),r2(o.sale),r2(o.cash),r2(o.upi),r2(o.ud),r2(o.inst)]))}
+
+## 9. घंटे के हिसाब से बिक्री
+${(()=>{const H={};sale.forEach(b=>{const h=new Date(b.ts).getHours();const o=H[h]||(H[h]={n:0,a:0});o.n++;o.a+=num(b.total)});return TH(["समय","बिल","₹"])+"\n"+T(Object.keys(H).sort((a,b)=>a-b).map(h=>[h+"–"+(+h+1)+" बजे",H[h].n,r2(H[h].a)]))})()}
+
+## 10. साथी का रूट और जगह
+${window.SR?await SR.routeText(d):"—"}
+
+## 11. सभी बिल
+${TH(["बिल","समय","किसने","ग्राहक","मोड","सामान","₹","नकद","UPI","उधार","जगह","स्थिति"])}
+${T(all.slice().sort((a,b)=>a.ts-b.ts).map(b=>[b.no,ftime(b.ts),b.byName||"",(b.partyName||"")+(b.custPhone?" "+b.custPhone:""),b.mode==="inst"?"संस्था":b.mode==="udhar"?"उधार खाता":"ग्राहक",
+  (b.lines||[]).map(l=>l.name+" "+fq(l.qty,l.unit)+"×"+l.rate+(l.changed?"(बदला)":"")+(l.free?"(मुफ्त)":"")).join("; "),b.total,num(b.pay&&b.pay.cash),num(b.pay&&b.pay.upi),num(b.pay&&b.pay.udhar),b.place||(b.loc?"दर्ज":"—"),b.cancelled?"रद्द":b.pending?"फोन में (सर्वर पर नहीं गया)":"ठीक"]))}
+
+${SF.copyAuditText()}
+---
+(ऊपर की हिदायत के हिसाब से A से F तक जवाब दें।)
+`;
+  try{t+="\n## 13. 🤖 मशीन-डेटा (हिसाब-रिपो का aaj.json इसी से — AI इसे न पढ़े, ऊपर की तालिकाएँ पढ़े)\n<!--JSON\n"+JSON.stringify(await SF.auditData(d,{all,bills,sale,inst,rows,M,C}))+"\nJSON-->\n"}catch(e){t+="\n(मशीन-डेटा नहीं बना: "+String(e&&e.message||e).slice(0,60)+")\n"}
+  return t;
+};
+/* 13-12 महा-जाँच: गल्ले की हर एंट्री — किसने, कब, क्या (पैक में) */
+SF.gallaRowsText=function(){try{const L=(window.SG&&SG.list?SG.list():[]).filter(g=>g.kind!=="count");if(!L.length)return "";
+  const K={open:"खोला",close:"बंद/गिना",out:"पैसा दिया",in:"गल्ले में डाला",back:"बचे पैसे वापस",khula:"खुले का डिब्बा",krefill:"खुले भरे",kset:"खुले तय",kcnt:"खुले गिने"};
+  return "\n- गल्ले की एंट्री: "+L.map(g=>ftime(g.ts)+" "+(K[g.kind]||g.kind)+" ₹"+num(g.total)+" ("+(g.byName||"")+(g.to||g.person?" → "+(g.to||"")+" "+(g.person||""):"")+(g.note?" · "+g.note:"")+")").join("; ")}catch(e){return ""}};
+/* 13-12 महा-जाँच: हिसाब-रिपो के लिए साफ़ आँकड़े (ताले में ही जाते हैं; हिसाब-रिपो निजी) */
+SF.auditData=async function(d,X){
+  const {all,sale,inst,rows,M,C}=X;const sum=(a,f)=>r2(a.reduce((x,y)=>x+num(f(y)),0));
+  const hrs={},items={},staff={},ex={xyz:[0,0],disc:[0,0],free:[0,0],chg:[0,0],cancel:[0,0],edit:0,due:[0,0]};
+  sale.forEach(b=>{const h=new Date(b.ts).getHours(),o=hrs[h]||(hrs[h]=[0,0]);o[0]++;o[1]=r2(o[1]+num(b.total))});
+  (X.bills||[]).forEach(b=>{const k=b.byName||"—",o=staff[k]||(staff[k]={n:0,sale:0,cash:0,upi:0,ud:0,inst:0,first:b.ts,last:b.ts});o.n++;o.first=Math.min(o.first,b.ts);o.last=Math.max(o.last,b.ts);
+    if(b.mode==="inst")o.inst=r2(o.inst+num(b.total));else{o.sale=r2(o.sale+num(b.total));o.cash=r2(o.cash+num(b.pay&&b.pay.cash));o.upi=r2(o.upi+num(b.pay&&b.pay.upi));o.ud=r2(o.ud+num(b.pay&&b.pay.udhar))}
+    if(num(b.disc)>0){ex.disc[0]++;ex.disc[1]=r2(ex.disc[1]+num(b.disc))}if(b.settled===false){ex.due[0]++;ex.due[1]=r2(ex.due[1]+num(b.total))}ex.edit+=(b.edits||[]).length;
+    (b.lines||[]).forEach(l=>{if(l.id==="xyz"){ex.xyz[0]++;ex.xyz[1]=r2(ex.xyz[1]+num(l.amt));return}
+      const it=l.id?item(l.id):null,bd=num(l.board)||num(it&&it.sale)||num(l.rate);
+      if(l.free){ex.free[0]++;ex.free[1]=r2(ex.free[1]+num(l.qty)*bd)}else if(l.changed){ex.chg[0]++;ex.chg[1]=r2(ex.chg[1]+(num(l.board)-num(l.rate))*num(l.qty))}
+      if(b.mode==="inst")return;const c=SF.lineCost(l,b.date||d),id=l.id||("n:"+l.name);
+      const o=items[id]||(items[id]={n:(it&&it.name)||l.realName||l.name,u:(it&&it.unit)||l.unit||"",c:(it&&(typeof mcat==="function"?mcat(it):it.cat))||"",q:0,a:0,bd:0,ca:0,ka:0});
+      o.q=r2((o.q+num(l.qty))*1000)/1000;o.a=r2(o.a+(l.free?0:num(l.amt)));o.bd=r2(o.bd+num(l.qty)*bd);if(c>0){o.ka=r2(o.ka+(l.free?0:num(l.amt)));o.ca=r2(o.ca+num(l.qty)*c)}})});
+  all.filter(b=>b.cancelled).forEach(b=>{ex.cancel[0]++;ex.cancel[1]=r2(ex.cancel[1]+num(b.total))});
+  let stock=null,neg=[];try{if(window.SNT&&d===today()){await SNT.load();const x=SNT.calc();stock={};(x.stock||[]).forEach(r=>{stock[r.id||r.name]=[r.name,num(r.now),num(r.sold),num(r.in),r.unit||""]});neg=(x.stock||[]).filter(r=>num(r.now)<0).map(r=>{let w="";try{const it=r.id&&item(r.id);w=it&&window.SIV&&SIV.negWhy?(SIV.negWhy(it)||{}).t||"":""}catch(e){}return [r.name,num(r.now),num(r.in),num(r.sold),w]})}}catch(e){}
+  const L=k=>{try{return window.SUD&&SUD.list?SUD.list(k):[]}catch(e){return []}};
+  const G=window.SG&&SG.list?SG.list():[];
+  return {v:1,org:(window.SE_CONFIG&&SE_CONFIG.org)||"",d,ts:Date.now(),ver:(window.SE&&SE.version)||"",
+    sale:{tot:M.sales,n:sale.length,cash:sum(sale,b=>b.pay&&b.pay.cash),upi:sum(sale,b=>b.pay&&b.pay.upi),ud:sum(sale,b=>b.pay&&b.pay.udhar),inst:M.instVal,instN:inst.length,board:M.expSale,profit:M.profit,known:M.known!=null?M.known:r2(M.sales-(M.noCostAmt||0)),noCost:M.noCostAmt||0,byBills:!!M.byBills},
+    purch:{n:livePurch().length,amt:M.buyAll},hrs,items,staff,ex,
+    galla:C?{float:C.float,cashSale:C.cashSale,jama:C.jamaCash,kh:C.khCash,out:C.out||0,rv:C.rv||0,exp:C.expected,counted:C.counted,diff:C.diff,rows:G.filter(g=>g.kind!=="count").map(g=>[g.kind,num(g.total),g.byName||"",g.to||g.person||"",g.ts])}:null,
+    price:(S.priceLog||[]).filter(l=>dOf(l.ts)===d&&l.field!=="cost").map(l=>[l.name,num(l.old),num(l.new),l.byName||"",l.ts]),
+    night:{done:!!(S.stock&&S.stock.nightTs),by:(S.stock&&S.stock.nightBy)||""},
+    kharch:(S.kharch||[]).map(k=>[k.what||k.note||k.name||"",num(k.amt),k.mode==="upi"?"upi":"cash",k.byName||""]),
+    stock,neg,flags:{noCost:L("cost").length,noMrp:L("mrp").length,noRack:L("rack").length,overMrp:L("overmrp").map(i=>[i.name,num(i.sale),num(i.mrp)]),loss:L("loss").map(i=>[i.name,num(i.sale)])},
+    /* 📊 13-12 महा-जाँच चरण 4: तैयारी (जगह · MRP · फोटो) — हिसाब-रिपो में दिन-ब-दिन घटती "बाकी" दिखे; नई पढ़ाई नहीं */
+    prep:(()=>{try{const p=window.SPC&&SPC.prog?SPC.prog():null;return p?{rk:p.rk,mrp:p.mrp,ph:p.ph,low:p.racks.slice(0,6).map(g=>[g.k,g.ok,g.n])}:null}catch(e){return null}})(),
+    /* 🔥 13-12 महा-जाँच चरण 7: Firebase पढ़ाई (सब फ़ोन मिलाकर, presence.rd से — कोई नई पढ़ाई नहीं) */
+    fb:(()=>{try{if(!window.SRD||!SRD.total)return null;const T=SRD.total();return {d:SRD.qday(),r:T.r,w:T.w,n:T.n,ring:SRD.ringEst?SRD.ringEst(Math.max(1,T.n)):0,top:SRD.parts(T.P).slice(0,8),ph:T.P.map(p=>[p.name,p.r,p.w])}}catch(e){return null}})()};
+};
+const dOf=ts=>today(new Date(ts));
+SF.auditCopy=async function(){
+  toast("⏳ ऑडिट पैक बन रहा है…");const t=await SF.auditPack();
+  try{await navigator.clipboard.writeText(t);toast("📋 कॉपी हो गया — अब Claude खोलकर चिपकाएँ (Paste)")}
+  catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("📋 कॉपी हो गया — Claude में चिपकाएँ")}catch(x){toast("कॉपी नहीं हुआ — फाइल वाला बटन दबाएँ")}a.remove()}
+};
+SF.auditFile=async function(){
+  toast("⏳ ऑडिट फाइल बन रही है…");const t=await SF.auditPack();
+  if(window.SR)await SR.saveFile("MH177Canteen_Audit_"+S.billsDate+".txt",t,"text/plain");
+};
+
+/* =============== 🏷️ बारकोड लेबल =============== */
+/* दुकान के अंदर वाला GS1 तरीका (20–29 सिर्फ़ अपनी दुकान के लिए): 20 + सामान कोड(5) + 00000 + जाँच अंक = पक्का कोड।
+   (21 + कोड + वज़न ग्राम भी पढ़ लेता है — आगे तराज़ू वाले लेबल के लिए) */
+function ean13check(d12){let s=0;for(let i=0;i<12;i++)s+=(+d12[i])*(i%2?3:1);return String((10-s%10)%10)}
+SF.vwCode=(plu,kind,val)=>{const d=(kind==="wt"?"21":"20")+String(plu).padStart(5,"0").slice(-5)+String(kind==="wt"?Math.round(val):0).padStart(5,"0").slice(-5);return d+ean13check(d)};
+SF.parseVW=function(code){
+  code=String(code||"").trim();if(!/^2[01]\d{11}$/.test(code)||ean13check(code.slice(0,12))!==code[12])return null;
+  const plu=+code.slice(2,7),v=+code.slice(7,12);const it=S.items.find(i=>+i.plu===plu);if(!it)return {bad:true,plu};
+  return code[1]==="1"?{it,qty:r2(v/1000*1000)/1000,kind:"wt"}:{it,qty:1,kind:"fix"};
+};
+async function ensurePLU(){
+  if(S.demo||!S.isOwner||ensurePLU.busy)return;ensurePLU.busy=true;try{
+  const used=new Set(S.items.filter(i=>!i.sx).map(i=>+i.plu).filter(Boolean));let next=Math.max(100,...used)+1;
+  for(const it of S.items.filter(i=>!i.plu&&!i.virtual)){while(used.has(next))next++;used.add(next);it.plu=next;try{await S.db.doc("items/"+it.id).update({plu:next})}catch(e){}next++}
+  /* 🔢 23-11: बिना 4 अंक कोड वाले सामान (बिलिंग से "नया सामान" वगैरह) — खाली खाने में कोड (पुराना कोड कभी नहीं बदलता) */
+  if(typeof nextCode==="function")for(const it of S.items.filter(i=>!i.virtual&&i.id!=="xyz"&&i.active!==false&&!String(i.code||"").trim())){/* 24-11: बंद (पुराने) सामान को कोड नहीं — किस्म के खाने न भरें */const c=nextCode(typeof mcat==="function"?mcat(it):(it.cat||"kirana"));it.code=c;try{await S.db.doc("items/"+it.id).update({code:c})}catch(e){}}
+  }finally{ensurePLU.busy=false}
+}
+SF.ensurePLU=ensurePLU;
+const SIZES=SF.SIZES={"50x25":[50,25],"40x30":[40,30],"38x25":[38,25],"60x40":[60,40],"75x50":[75,50],"100x50":[100,50],"100x75":[100,75]};
+/* दो तरह के लेबल:
+   🛒 सब्ज़ी — टोकरी/लोरी के खाने पर एक बार चिपकाओ: नाम + भाव/किलो + बारकोड (स्कैन पर वज़न पूछेगा)
+   🛒 किराना — हर पैकेट पर पक्का: दुकान का नाम, सामान, पैकेट की मात्रा, कीमत, एक्सपायरी, बारकोड */
+let L={id:"",type:"kirana",copies:"1",size:LS.get("se_lsize")||"50x25",pack:"",price:"",exp:"",mfg:"",q:""};
+const isKirana=it=>it&&(it.cat==="kirana"||it.cat==="packed"||isPc(it.unit)&&it.cat!=="sabzi"&&it.cat!=="patta"&&it.cat!=="fal"&&it.cat!=="fast");
+const ownBar=it=>new RegExp("^"+SE.OWNPFX+"\\d{6}$").test(String(it.barcode||"").split(",")[0]);
+/* ⚠️ उलझन वाले कंपनी-बारकोड (विक्रम जी, 22-11-2026): एक ही कंपनी-बारकोड दो सामान पर (20-20 अखरोट 250G और 20-20 गोल्डन खजूर 500G)।
+   ऐसा कोड स्कैन हो तो ऐप कुछ नहीं जोड़ता — "यह कौन सा है?" पूछता है (SF.dupPick); दोनों सामान का अपना बारकोड (20+सामान-कोड) ही छपता/चलता है।
+   नए जोड़ने हों तो settings/main.dupc = {"<कोड>":["<id1>","<id2>"]} (मालिक) — DUPC0 के ऊपर मिलते हैं। */
+const DUPC0={"8906079510872":["b8906079510872","g-2020-golden-dates-500-g"],"8906079510247":["b8906079510247","g-2020-raisins-regular-250-g"]};/* अखरोट/खजूर; किशमिश VIP नीला ₹195 / रेगुलर लाल ₹175 */
+SF.dupc=()=>{const m={...DUPC0};try{const x=(S.settings||{}).dupc||{};for(const k in x)if(Array.isArray(x[k]))m[k]=x[k]}catch(e){}return m};
+/* 🔗 23-11 (विक्रम जी की बाकी सूची): "एक बारकोड पर दो सामान" की जोड़ी ऐप से ही — ⚙️ सामान → 🔗 जोड़ी। settings/main.dupc[कोड]=[id…] (सिर्फ़ मालिक) */
+SF.dupSheet=function(id,code){if(!S.isOwner){toast("सिर्फ़ विक्रम जी");return}const it=item(id);if(!it)return;
+  const cos=String(it.barcode||"").split(/[,\s]+/).filter(c=>/^\d{8,14}$/.test(c)&&!/^2[01]\d{11}$/.test(c));
+  if(!cos.length){toast("⚠ इस सामान पर कंपनी का बारकोड नहीं — पहले बारकोड डालें");return}
+  code=code&&cos.includes(code)?code:cos[0];let q="";
+  const cur=()=>{const m=SF.dupc();return (m[code]||[]).slice()};
+  const save=async L=>{const x={...((S.settings||{}).dupc||{})};if(L.length>=2)x[code]=L;else delete x[code];
+    try{if(typeof saveSetting==="function")await saveSetting({dupc:x});else S.settings.dupc=x}catch(e){toast("सेव नहीं हुआ");return false}S.settings.dupc=x;return true};
+  const draw=()=>{const L=cur(),own=new Set(L),ql=q.trim().toLowerCase();
+    const hits=ql?S.items.filter(i=>!i.virtual&&i.active!==false&&!own.has(i.id)&&i.id!==it.id&&((i.name+" "+(i.short||"")+" "+(i.hi||"")).toLowerCase().includes(ql)||String(i.code||"")===q.trim())).slice(0,10):[];
+    $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="एक बारकोड दो सामान"><div class="grab"></div>
+    <div class="sh-head"><div><h3>🔗 एक बारकोड — दो सामान</h3><span class="note">जब कंपनी ने दो अलग सामान पर एक ही बारकोड छापा हो (जैसे किशमिश नीला/लाल) — स्कैन पर ऐप पूछेगा "कौन सा?"</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    ${cos.length>1?`<div class="seg">${cos.map(c=>`<button class="chip" data-dupc="${esc(c)}" aria-pressed="${c===code}">${esc(c)}</button>`).join("")}</div>`:`<p class="note code" style="margin:0 0 6px">बारकोड: <b>${esc(code)}</b></p>`}
+    <h4 style="margin:6px 0">इस बारकोड पर अभी:</h4>
+    ${L.length>=2?L.map(x=>{const y=item(x);return `<div class="sbe-row"><div class="sbe-n"><b>${esc(y?SE.capNm(y.name):x)}</b><span>${y?"₹"+(+y.sale||0)+(y.code?" · #"+esc(y.code):""):"सामान नहीं मिला"}</span></div>${DUPC0[code]&&DUPC0[code].includes(x)?'<span class="note">पक्की</span>':`<button class="chip" data-dupx="${esc(x)}">✕ हटाएँ</button>`}</div>`}).join(""):`<p class="note">अभी कोई जोड़ी नहीं — सिर्फ़ ${esc(SE.capNm(it.name))}</p>`}
+    <label class="fld" style="margin-top:8px">➕ दूसरा सामान जोड़ें (नाम / 4 अंक कोड)<input class="inp" id="dupQ" value="${esc(q)}" autocomplete="off" placeholder="जैसे किशमिश"></label>
+    <div class="nb-hits">${hits.map(i=>`<button type="button" data-dupadd="${esc(i.id)}">${esc(SE.capNm(i.name))}${i.code?" · #"+esc(i.code):""} · ₹${+i.sale||0}</button>`).join("")||(ql?'<p class="note">नहीं मिला</p>':"")}</div></div></div>`;
+    const f=$("#dupQ");if(f&&q){f.focus();try{f.setSelectionRange(q.length,q.length)}catch(e){}}};
+  draw();const sh=$("#sheet");
+  sh.oninput=e=>{if(e.target.id==="dupQ"){q=e.target.value;draw()}};
+  sh.onclick=async e=>{const t=e.target;if(t.matches("[data-close]")){closeSheet();return}let b;
+    if((b=t.closest("[data-dupc]"))){code=b.dataset.dupc;draw();return}
+    if((b=t.closest("[data-dupadd]"))){const L=cur();if(!L.includes(it.id))L.unshift(it.id);if(!L.includes(b.dataset.dupadd))L.push(b.dataset.dupadd);if(await save(L)){q="";toast("🔗 जोड़ी बनी — अब "+code+" स्कैन पर \"कौन सा?\" पूछेगा");draw()}return}
+    if((b=t.closest("[data-dupx]"))){const L=cur().filter(x=>x!==b.dataset.dupx);if(await save(L)){toast("हटाया");draw()}return}}};
+SF.isDup=c=>{const k=String(c||"").trim();if(!k)return false;const m=SF.dupc();if(m[k])return true;try{return (window.SE&&SE.codeVariants?SE.codeVariants(k):[k]).some(v=>m[v])}catch(e){return false}};
+SF.dupKey=c=>{const m=SF.dupc(),k=String(c||"").trim();if(m[k])return k;try{return (SE.codeVariants?SE.codeVariants(k):[k]).find(v=>m[v])||""}catch(e){return ""}};
+SF.ownCodeOf=it=>it&&it.plu?SF.vwCode(it.plu,"fix",0):"";
+SF.dupPick=function(code){const key=SF.dupKey(code),L=(SF.dupc()[key]||[]).map(id=>typeof item==="function"?item(id):null).filter(Boolean);
+  try{beep(false)}catch(e){}
+  if(!L.length){toast("⚠️ यह बारकोड ("+key+") दो सामान पर एक है — नाम से खोजें");return true}
+  $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px dupk" role="dialog" aria-label="यह कौन सा सामान है"><div class="grab"></div>
+    <h3 style="margin:0 0 4px">⚠️ यह कौन सा सामान है?</h3>
+    <p class="note" style="margin:0 0 10px">यह <b>कंपनी का बारकोड (${esc(key)})</b> ${L.length} सामान पर एक ही है, इसलिए ऐप ने खुद नहीं जोड़ा। हाथ में जो है उसे दबाएँ। इस पैकेट पर <b>ऐप का अपना लेबल</b> लगा दें, फिर ऐसा नहीं पूछेगा।</p>
+    <div class="dupk-g">${L.map(it=>`<button type="button" class="dupk-b" data-dupk="${esc(it.id)}">${typeof tileHTML==="function"?`<div class="dupk-ph">${tileHTML(it)}</div>`:""}<b>${esc(SE.capNm?SE.capNm(it.name):it.name)}</b><span>₹${typeof priceOf==="function"?priceOf(it):it.sale}${it.rack?" · 📍 "+esc(it.rack):""}</span></button>`).join("")}</div>
+    <button type="button" class="big ghost" data-close style="margin-top:10px">रद्द करें</button></div></div>`;
+  $("#sheet").onclick=e=>{const b=e.target.closest("[data-dupk]");if(b){const it=item(b.dataset.dupk);closeSheet();if(!it)return;const oc=SF.ownCodeOf(it);
+      SF._force=it;try{handleScan(code)}finally{SF._force=null}return}/* वही रास्ता जो स्कैन का — भाव-मोड, लेबल-मोड, माल आया, गिनती, खरीद सब सही */
+    if(e.target.matches("[data-close]")||e.target.closest("button[data-close]"))closeSheet()};
+  return true};
+function itemCode(it){
+  const own=String(it.barcode||"").split(",").map(x=>x.trim()).filter(c=>c&&!SF.isDup(c))[0];
+  if(own)return own;                       // कंपनी का अपना बारकोड (पैकेट पर पहले से छपा)
+  return it.plu?SF.vwCode(it.plu,"fix",0):""; // हमारा अपना पक्का कोड: 20 + सामान कोड + 00000
+}
+SF.itemCode=itemCode;SF.isKirana=isKirana;SF.lblState=()=>L;
+function labelSpec(){
+  const it=item(L.id);if(!it)return null;
+  const kir=L.type==="kirana";
+  return specOf(it,kir,{price:num(L.price),pack:L.pack,exp:L.exp,mfg:L.mfg});
+}
+function specOf(it,kir,o){o=o||{};const ex=o.exp!=null&&o.exp!==""?o.exp:(it.exp||"");
+  return {it,kir,code:itemCode(it),name:(typeof shortNm==="function"?shortNm(it):it.name),
+    price:kir?(o.price||+it.sale||0):(+it.sale||0),mrp:+it.mrp||0,icode:it.code||"",unit:it.unit,
+    pack:kir?(String(o.pack||it.size||it.pack||"").trim()):"",
+    exp:kir&&ex?fdate(ex):"",mfg:kir&&o.mfg?fdate(o.mfg):""};
+}
+SF.labelCanvas=function(sp,sizeKey){
+  if(sp.kir&&window.SL)return SL.draw(SL.dataOf(sp.it,{price:sp.price}),null,sizeKey||L.size);/* 🛒 पैकेट लेबल = नया डिज़ाइन (se-label.js) */
+  const [wmm,hmm]=SIZES[sizeKey||L.size]||SIZES["50x25"];const W=wmm*8,H=hmm*8,P=24,TOP=18,BOT=14;/* 3 mm बाएँ-दाएँ, 2 mm ऊपर — छपाई कभी किनारे से न कटे */
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#000";x.textBaseline="top";
+  const F='"Baloo 2","Mukta","Noto Sans Devanagari",sans-serif';
+  const font=(t,sz,maxW,w)=>{let s=sz;do{x.font=`${w||700} ${s}px ${F}`;s--}while(x.measureText(t).width>maxW&&s>9);return s+1};
+  const ctr=(t,y,sz,w)=>{const s=font(t,sz,W-2*P,w);const tw=x.measureText(t).width;x.fillText(t,(W-tw)/2,y);return s};
+  let y=TOP;
+  if(sp.kir){
+    y+=ctr("177 वेट कैंटीन · बाड़मेर"+(sp.icode?"   #"+sp.icode:""),y,Math.round(H*.075),600)+1;x.fillRect(P,y,W-2*P,2);y+=4;
+    y+=ctr(sp.name,y,Math.round(H*.13),800)+1;
+    const pr="₹"+sp.price,mr=sp.mrp>sp.price?"MRP ₹"+sp.mrp:"";
+    const s=font([sp.pack,mr,pr].filter(Boolean).join("   "),Math.round(H*.12),W-2*P,800);
+    if(sp.pack)x.fillText(sp.pack,P,y);const pw=x.measureText(pr).width;x.fillText(pr,W-P-pw,y);
+    if(mr){const sv=x.font;x.font=`600 ${Math.round(s*.72)}px ${F}`;const mw=x.measureText(mr).width,mx=W-P-pw-mw-8,my=y+Math.round(s*.2);x.fillText(mr,mx,my);const mm=x.measureText(mr);x.fillRect(mx,Math.round(my+(mm.actualBoundingBoxDescent-mm.actualBoundingBoxAscent)/2),mw,2);x.font=sv}
+    y+=s+1;
+    const dt=[sp.mfg?"पैक: "+sp.mfg:"",sp.exp?"एक्सपायरी: "+sp.exp:""].filter(Boolean).join("   ");
+    if(dt)y+=ctr(dt,y,Math.round(H*.068),700)+2;
+  }else{
+    y+=ctr(sp.name,y,Math.round(H*.2),800)+1;
+    y+=ctr("₹"+sp.price+" / "+(sp.unit==="kg"?"किलो":(UNITS[sp.unit]||sp.unit)),y,Math.round(H*.13),800)+2;
+  }
+  if(sp.code&&window.JsBarcode){const bc=document.createElement("canvas");const ean=/^\d{13}$/.test(sp.code)&&ean13check(sp.code.slice(0,12))===sp.code[12];
+    try{const mk=w=>JsBarcode(bc,sp.code,{format:ean?"EAN13":"CODE128",width:w,height:60,displayValue:true,fontSize:16+(w-2)*4,margin:0,textMargin:1,background:"#fff",lineColor:"#000",flat:true});mk(3);if(bc.width>W-2*P)mk(2);if(bc.width>W-2*P)mk(1);
+      const bh=H-y-BOT,sc=Math.min((W-2*P)/bc.width,bh/bc.height);const k=sc>=1?Math.floor(sc):sc;/* पूरे-पूरे डॉट — बार साफ़, स्कैनर तुरंत पढ़े */const bw=Math.round(bc.width*k),bhh=Math.round(bc.height*Math.min(sc,bh/bc.height));x.imageSmoothingEnabled=false;x.drawImage(bc,Math.round((W-bw)/2),H-bhh-BOT,bw,bhh)}catch(e){}}
+  return c;
+};
+/* 🧪 जाँच लेबल: किनारे पर फ्रेम + बीच में क्रॉस + हर किनारे पर निशान — देखकर पता चले किस तरफ़ कटा */
+SF.calibCanvas=function(sizeKey,side){const [wmm,hmm]=SIZES[sizeKey||L.size]||SIZES["50x25"];const W=wmm*8,H=hmm*8;const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#000";x.strokeStyle="#000";
+  x.lineWidth=2;x.strokeRect(8,8,W-16,H-16);/* 1 mm अंदर फ्रेम */
+  x.lineWidth=4;x.strokeRect(24,24,W-48,H-48);/* 3 mm अंदर मोटा फ्रेम = सुरक्षित जगह */
+  x.fillRect(W/2-1,H/2-30,2,60);x.fillRect(W/2-30,H/2-1,60,2);
+  for(let m=0;m<=wmm;m+=5){x.fillRect(m*8,0,2,m%10?10:18)}for(let m=0;m<=hmm;m+=5){x.fillRect(0,m*8,m%10?10:18,2)}
+  x.font='700 22px "Baloo 2","Noto Sans Devanagari",sans-serif';x.textBaseline="middle";x.textAlign="center";
+  x.font='700 18px sans-serif';if(side&&SE.lcols(wmm)===2){x.font='800 20px sans-serif';x.fillText(side+" लेबल",W/2,H/2+28);x.font='700 18px sans-serif'}x.fillText("ऊपर ↑",W/2,40);x.fillText("← बायाँ",70,H/2);x.fillText("दायाँ →",W-70,H/2);x.fillText("नीचे ↓",W/2,H-40);return c};
+/* TSPL लेबल प्रिंटर के लिए बाइट */
+function tspl(cv,sizeKey,copies){const [w,h]=SIZES[sizeKey]||SIZES["50x25"];return SE.tspl(cv,{wmm:w,hmm:h,copies})}
+SF.labelPrinter={get addr(){return LS.get("se_lbl")},get name(){return LS.get("se_lbl_n")},get type(){return LS.get("se_lbl_t")||"tspl"}};
+async function printLabels(){
+  const sp=labelSpec();if(!sp){toast("पहले सामान चुनें");return}
+  if(!sp.code){toast("इस सामान का कोड नहीं बना — विक्रम जी एक बार ऐप खोलें");return}
+  if(!(sp.price>0)){toast("कीमत लिखें");return}
+  const n=Math.max(1,Math.min(300,Math.round(num(L.copies)||1)));const cv=SF.labelCanvas(sp,L.size);
+  const how=LS.get("se_lout")||"label";
+  try{
+    if(how==="a4"){const url=cv.toDataURL("image/png");const [w,h]=SIZES[L.size];
+      await SE.printA4("बारकोड लेबल · "+sp.name,`<style>.lg{display:flex;flex-wrap:wrap;gap:2mm}.lg img{width:${w}mm;height:${h}mm;border:0.2mm dashed #bbb}</style><div class="lg">${Array.from({length:n},()=>`<img src="${url}">`).join("")}</div>`)}
+    else if(!SE.canDirect("label")){const url=cv.toDataURL("image/png");const [w,h]=SIZES[L.size];
+      await SE.printA4("लेबल",`<style>@page{size:${w}mm ${h}mm;margin:0}body{margin:0}h1,.sub{display:none}img{width:${w}mm;height:${h}mm;display:block;page-break-after:always}</style>${Array.from({length:n},()=>`<img src="${url}">`).join("")}`)}
+    else{const pr=SF.labelPrinter;if(!pr.addr)throw {msg:"इस फोन में लेबल प्रिंटर नहीं चुना — \"लेबल\" टैब में ऊपर 🖨️ प्रिंटर से चुनें"};
+      if(pr.type==="escpos"){const one=SE.escpos(cv);let all="";for(let i=0;i<n;i++)all+=atob(one);await SE.rawPrint(pr.addr,btoa(all),"label")}
+      else await SE.rawPrint(pr.addr,tspl(cv,L.size,n),"label");
+      toast("🏷️ "+n+" लेबल छप रहे हैं")}
+    if(!S.demo)S.db.collection("labelLog").doc("l"+uid()).set({itemId:sp.it.id,name:sp.name,type:L.type,code:sp.code,price:sp.price,pack:sp.pack,exp:L.exp||"",copies:n,date:today(),ts:Date.now(),by:S.uid||"",byName:biller()}).catch(()=>{});
+    // किराना: पैकेट की मात्रा याद रखो (मालिक के फोन से)
+    if(sp.kir&&S.isOwner&&!S.demo&&sp.pack&&sp.pack!==(sp.it.pack||""))S.db.doc("items/"+sp.it.id).update({pack:sp.pack}).catch(()=>{});
+  }catch(e){toast(e.msg||("प्रिंट नहीं हुआ: "+(e.message||"")))}
+}
+function pickList(type,qq){
+  return S.items.filter(i=>i.active!==false&&(type==="kirana"?isKirana(i):!isKirana(i))&&(!qq||(i.name+" "+(i.alias||"")).toLowerCase().includes(qq))).slice(0,qq?24:60)
+    .map(i=>`<button data-lpick="${esc(i.id)}">${tileHTML(i)}<span>${esc(SE.capNm(i.name))}</span></button>`).join("");
+}
+SF.renderLabel=function(force){
+  const el=$("#p-label");if(!el)return;
+  if(L.type!=="sabzi"&&window.SL)return SL.render(force);/* 🛒 सामान: छापने की लिस्ट (se-label.js) */
+  if(!force&&el.contains(document.activeElement)&&document.activeElement.matches("input"))return SF.drawPreview();
+  const it=item(L.id),qq=(L.q||"").trim().toLowerCase();
+  const head=`<h2 class="sec">🏷️ बारकोड लेबल</h2>
+  <div class="paym" style="margin:0 0 12px"><button data-ltype="kirana" aria-pressed="${L.type==="kirana"}">🛒 सामान · लिस्ट से</button><button data-ltype="sabzi" aria-pressed="${L.type==="sabzi"}">🥬 सब्ज़ी-फल (वज़न)</button></div>`;
+  if(!L.type){el.innerHTML=head+`<div class="card2"><p class="note" style="margin:0"><b>🛒 सब्ज़ी:</b> लोरी/टोकरी के खाने पर एक बार चिपकाएँ — नाम, भाव और बारकोड। स्कैन करने पर ऐप वज़न पूछेगा।<br><b>🛒 किराना:</b> हर पैकेट पर पक्का लेबल — दुकान का नाम, सामान, मात्रा (जैसे ½ किलो), कीमत, एक्सपायरी और बारकोड। स्कैन करते ही बिल में।</p></div>`;return}
+  if(!it){el.innerHTML=head+`<div class="card2"><h3>${L.type==="kirana"?"कौन-सा किराना सामान?":"कौन-सी सब्ज़ी?"}</h3>
+    <input class="inp" id="lq" type="search" placeholder="🔍 खोजें" value="${esc(L.q||"")}" autocomplete="off" aria-label="खोजें">
+    <div class="ppick">${pickList(L.type,qq)||'<p class="note">कोई सामान नहीं मिला।</p>'}</div></div>
+    ${L.type==="kirana"?SF.batchHTML():""}
+    ${L.type==="kirana"&&S.isOwner?SF.kNewHTML():""}`;return}
+  const kir=L.type==="kirana";
+  el.innerHTML=head+`<div class="card2"><div class="supsel">${tileHTML(it)}<b>${esc(SE.capNm(it.name))}</b><span class="note">${it.code?"#"+esc(it.code)+" · ":""}${ownBar(it)?"अपना बारकोड":it.barcode?"कंपनी बारकोड":"कोड "+(it.plu||"—")} · ${rs(+it.sale||0)}${kir?"":"/"+(UNITS[it.unit]||it.unit)}</span><button class="lnk" data-lpick="">बदलें</button></div>
+    ${kir?`<div class="row2" style="margin:0"><label class="fld">पैकेट की मात्रा<input class="inp" id="lPack" value="${esc(L.pack||it.pack||"")}" placeholder="जैसे 500 ग्राम"></label><label class="fld">कीमत ₹<input class="inp" id="lPrice" inputmode="decimal" value="${esc(L.price||it.sale||"")}"></label></div>
+    <div class="row2" style="margin:0"><label class="fld">पैक तारीख (ज़रूरी नहीं)<input class="inp" id="lMfg" type="date" value="${esc(L.mfg)}"></label><label class="fld">एक्सपायरी<input class="inp" id="lExp" type="date" value="${esc(L.exp)}"></label></div>`
+    :`<p class="note" style="margin:0">भाव "सेटिंग" वाला ही छपेगा। भाव बदले तो नया लेबल छापकर पुराने के ऊपर चिपका दें — बारकोड वही रहेगा।</p>`}
+    <div class="row2" style="margin:0"><label class="fld">कितने लेबल<input class="inp" id="lCopies" inputmode="numeric" value="${esc(L.copies)}"></label><span></span></div>
+    <div class="seg" style="margin:0">${Object.keys(SIZES).map(k=>`<button class="chip" data-lsize="${k}" aria-pressed="${L.size===k}">${k.replace("x","×")} mm</button>`).join("")}</div>
+    <div class="lprev"><canvas id="lPrev"></canvas></div>
+    <div class="paym" style="margin:0"><button data-lout="label" aria-pressed="${(LS.get("se_lout")||"label")==="label"}">🏷️ लेबल प्रिंटर</button><button data-lout="a4" aria-pressed="${LS.get("se_lout")==="a4"}">📄 A4 स्टिकर शीट</button></div>
+    <button class="big" data-lprint>🖨️ लेबल छापें</button>
+    <p class="note" style="margin:0">${kir?"बिलिंग में यह पैकेट स्कैन करते ही 1 पैकेट बिल में जुड़ जाएगा।":"बिलिंग में यह बारकोड स्कैन करते ही "+esc(SE.capNm(it.name))+" का वज़न पूछेगा।"}</p></div>`;
+  SF.drawPreview();
+};
+SF.drawPreview=function(){const cv=$("#lPrev");if(!cv)return;const sp=labelSpec();if(!sp)return;const src=SF.labelCanvas(sp,L.size);cv.width=src.width;cv.height=src.height;cv.getContext("2d").drawImage(src,0,0);
+  const b=$("[data-lprint]");if(b)b.textContent=`🖨️ ${Math.max(1,Math.round(num(L.copies)||1))} लेबल छापें`};
+SF.bindLabel=function(){
+  const el=$("#p-label");
+  el.addEventListener("input",e=>{const t=e.target;
+    if(t.id==="lq"){L.q=t.value;const box=el.querySelector(".ppick");if(box)box.innerHTML=pickList(L.type,t.value.trim().toLowerCase());return}
+    const map={lPack:"pack",lPrice:"price",lCopies:"copies",lExp:"exp",lMfg:"mfg"};if(map[t.id]){L[map[t.id]]=t.value;SF.drawPreview()}});
+  el.addEventListener("click",async e=>{
+    const ty=e.target.closest("[data-ltype]");if(ty){L.type=ty.dataset.ltype;L.id="";L.q="";SF.renderLabel(1);return}
+    const p=e.target.closest("[data-lpick]");if(p){L.id=p.dataset.lpick;L.q="";const it=item(L.id);L.pack=it&&(it.size||it.pack)||"";L.exp=it&&it.exp||"";L.price="";SF.renderLabel(1);return}
+    const s=e.target.closest("[data-lsize]");if(s){L.size=s.dataset.lsize;LS.set("se_lsize",L.size);SF.renderLabel(1);return}
+    const o=e.target.closest("[data-lout]");if(o){LS.set("se_lout",o.dataset.lout);SF.renderLabel(1);return}
+    if(e.target.closest("[data-lprint]")){printLabels();return}
+    const bm=e.target.closest("[data-lbatch]");if(bm){SF.batchA4(bm.dataset.lbatch);return}
+    if(e.target.closest("[data-knew]")){
+      const name=$("#kNm").value.trim(),pack=$("#kPk").value.trim(),sale=num($("#kPr").value),cost=num($("#kCo").value),bc=$("#kBc").value.replace(/\s/g,"");
+      if(!name||!(sale>0)){toast("नाम और बिक्री ₹ लिखें");return}
+      if(bc&&findByCode(bc)){toast("यह बारकोड पहले से "+findByCode(bc).name+" में है");return}
+      const id="k"+uid(),used=S.items.map(i=>+i.plu||0);
+      const code=nextCode("kirana");
+      const it={name,size:pack,pack,emoji:"🛒",cat:"kirana",unit:"pc",sale,cost,code,min:5,hue:210,order:S.items.length+1,active:true,barcode:bc||ean13(SE.OWNPFX+code+"0"),track:true,alias:"",plu:Math.max(100,...used)+1};
+      try{if(!S.demo)await S.db.collection("items").doc(id).set(it);if(!item(id))S.items.push({id,...it});if(!S.demo&&window.logPrice)logPrice(id,"sale",0,sale);
+        L.id=id;L.pack=pack;SF.renderLabel(1);toast(name+" जुड़ गया — अब लेबल छापें")}catch(err){toast("नहीं जुड़ा — सिर्फ़ विक्रम जी जोड़ सकते हैं")}}
+  });
+};
+SF.kNewHTML=()=>`<div class="card2"><h3>+ नया किराना सामान</h3>
+      <input class="inp" id="kNm" placeholder="छोटा नाम (जैसे Moong Dal 500g)">
+      <div class="row2" style="margin:0"><input class="inp" id="kPk" placeholder="साइज़ (जैसे 500g)"><input class="inp" id="kPr" inputmode="decimal" placeholder="बिक्री ₹"></div>
+      <div class="row2" style="margin:0"><input class="inp" id="kCo" inputmode="decimal" placeholder="खरीद ₹ (ज़रूरी नहीं)"><input class="inp" id="kBc" inputmode="numeric" placeholder="कंपनी का बारकोड (हो तो)"></div>
+      <button class="big ghost" data-knew>सामान जोड़ें</button></div>`;
+/* 📄 एक साथ: जिन सामान का अपना (2000000…) बारकोड है, उन सबके स्टिकर एक A4 शीट पर */
+SF.batchHTML=function(){
+  const own=S.items.filter(i=>i.active!==false&&isKirana(i)&&ownBar(i)).length;
+  return `<div class="card2"><h3>📄 सब सामान के स्टिकर एक साथ</h3>
+  <p class="note" style="margin:0 0 8px">जिन ${own} सामान पर कंपनी का बारकोड नहीं है (हमारा अपना 2000000… वाला), उनके स्टिकर एक A4 शीट पर — काटकर पैकेट/रैक पर चिपकाएँ।</p>
+  <div class="row2" style="margin:0"><button class="big ghost" data-lbatch="one">हर सामान का 1 स्टिकर</button><button class="big ghost" data-lbatch="stock">जितना स्टॉक, उतने स्टिकर</button></div>
+  <button class="big ghost" data-lbatch="all" style="margin-top:6px">सभी सामान (कंपनी बारकोड वाले भी) · 1-1</button></div>`;
+};
+SF.batchA4=async function(mode){
+  const list=S.items.filter(i=>i.active!==false&&isKirana(i)&&(mode==="all"||ownBar(i))&&itemCode(i)).sort((a,b)=>(+a.code||9999)-(+b.code||9999));
+  if(!list.length){toast("कोई सामान नहीं मिला");return}
+  const [w,h]=SIZES[L.size]||SIZES["50x25"];let n=0;const imgs=[];
+  for(const it of list){const c=mode==="stock"?Math.max(0,Math.min(60,Math.round(+(S.pstock[it.id]?.qty)||0))):1;if(!c)continue;
+    const url=SF.labelCanvas(specOf(it,true),L.size).toDataURL("image/png");for(let i=0;i<c;i++){imgs.push(url);n++}}
+  if(!n){toast("स्टॉक शून्य है — '1 स्टिकर' वाला चुनें");return}
+  if(n>400){imgs.length=400;n=400;toast("एक बार में 400 तक — बाकी दोबारा छापें")}
+  await SE.printA4("बारकोड स्टिकर · "+n+" लेबल",`<style>.lg{display:flex;flex-wrap:wrap;gap:2mm}.lg img{width:${w}mm;height:${h}mm;border:0.2mm dashed #bbb}</style><div class="lg">${imgs.map(u=>`<img src="${u}">`).join("")}</div>`);
+  toast("📄 "+n+" स्टिकर की शीट खुल गई");
+  if(!S.demo)S.db.collection("labelLog").doc("l"+uid()).set({batch:mode,copies:n,date:today(),ts:Date.now(),by:S.uid||"",byName:biller()}).catch(()=>{});
+};
+/* सेटिंग में लेबल प्रिंटर */
+SF.labelSettingsHTML=function(noDesign){
+  const pr=SF.labelPrinter;
+  return `<div class="card2"><h3>🏷️ बारकोड लेबल प्रिंटर</h3>
+  <p class="note" style="margin:0">${SE.isNative?(pr.addr?`चुना हुआ: <b>${esc(pr.name)}</b> · ${pr.type==="escpos"?"रसीद वाला (ESC/POS)":"लेबल वाला (TSPL)"}`:"पहले फोन की Bluetooth सेटिंग में लेबल प्रिंटर pair करें।"):"फोन के ऐप में लेबल प्रिंटर यहीं चुना जाता है। लैपटॉप/कंप्यूटर पर नीचे वाले 💻 कार्ड से जोड़ें।"}</p>
+  ${SE.isNative?`<div class="row2" style="margin:0"><button class="big ghost" data-lprn="tspl">लेबल प्रिंटर (TSC/Xprinter)</button><button class="big ghost" data-lprn="escpos">रसीद प्रिंटर पर लेबल</button></div><div class="lprnList" id="lprnList"></div>
+  ${SF.lblRO()?`<p class="note" style="margin:0 0 6px">🔒 ये बारीक सेटिंग (गैप, उल्टा रंग, खिसकाना, गहराई) मालिक के फोन से सब फोन पर एक जैसी आती हैं — बदलनी हों तो विक्रम जी से कहें।</p>`:(typeof S!=="undefined"&&S.isOwner?`<p class="note" style="margin:0 0 6px">👑 यहाँ जो रखेंगे, वही सब साथियों के फोन पर लगेगा।</p>`:"")}
+  <div class="lr2" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px"><b>🧻 रोल</b><span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="chip${SE.lcfg("se_lcols")==="2"?"":" on"}" data-lcols="1" ${SF.lblRO()} aria-pressed="${SE.lcfg("se_lcols")!=="2"}">1 लाइन (एक लेबल)</button><button type="button" class="chip${SE.lcfg("se_lcols")==="2"?" on":""}" data-lcols="2" ${SF.lblRO()} aria-pressed="${SE.lcfg("se_lcols")==="2"}">2 लाइन (2UP)</button></span></div>
+  ${SE.lcfg("se_lcols")==="2"?`<div class="row2" style="margin:0 0 6px"><label class="fld">दोनों लेबल के बीच (mm)<input class="inp" id="lCg" ${SF.lblRO()} inputmode="decimal" value="${esc(String(SE.lcg()))}"></label><p class="note" style="margin:0;align-self:end">पंक्ति = ${SE.rowW(50)} mm · बाएँ-दाएँ जोड़ी में छपेंगे</p></div>`:""}
+  <div class="row2" style="margin:0"><label class="fld">लेबल के बीच गैप (mm)<input class="inp" id="lGap" ${SF.lblRO()} inputmode="decimal" value="${esc(SE.lcfg("se_lgap")||"2")}"></label>
+  <label class="note lsw" style="align-self:end"><input type="checkbox" id="lInv" ${SF.lblRO()} ${SE.lcfg("se_linv")==="1"?"checked":""}> लेबल उल्टा (काला-सफ़ेद) छपे तो</label></div>
+  <div class="row2" style="margin:6px 0 0"><label class="fld">↔ खिसकाएँ (mm) <small>+ दाएँ</small><input class="inp" id="lSx" ${SF.lblRO()} inputmode="decimal" value="${esc(SE.lcfg("se_lsx")||"0")}"></label><label class="fld">↕ खिसकाएँ (mm) <small>+ नीचे</small><input class="inp" id="lSy" ${SF.lblRO()} inputmode="decimal" value="${esc(SE.lcfg("se_lsy")||"0")}"></label></div>
+  <div class="row2" style="margin:6px 0 0"><label class="fld">गहराई (कालापन 1-15)<input class="inp" id="lDen" ${SF.lblRO()} inputmode="numeric" value="${esc(SE.lcfg("se_lden")||"10")}"></label><span></span></div>
+  <div class="row2" style="margin:6px 0 0"><button class="big ghost" data-lcal="gap">📏 लेबल नापें (प्रिंटर खुद)</button><button class="big ghost" data-lcal="test">🧪 जाँच लेबल छापें</button></div>
+  <p class="note" style="margin:4px 0 0">${SE.lcfg("se_lcols")==="2"?"🧻 2UP: रोल डालकर दोनों गाइड किनारों से सटाएँ, प्रिंटर का FEED दबाकर 1 बीप पर छोड़ें — फिर ":""}① पहले "📏 लेबल नापें" — प्रिंटर 2-3 खाली लेबल निकालकर गैप सीखेगा ② फिर "🧪 जाँच लेबल" — मोटा फ्रेम पूरा दिखे तो ठीक; बाएँ कटे तो ↔ में +1, दाएँ कटे तो −1; ऊपर कटे तो ↕ में +1, नीचे कटे तो −1।</p>`:""}</div>`+(window.SL&&!noDesign?SL.settingsHTML():"");
+};
+SF.bindLabelSettings=function(){
+  document.addEventListener("click",async e=>{
+    const lc=e.target.closest("[data-lcal]");if(lc){const pr=SF.labelPrinter;if(!pr.addr){toast("पहले ऊपर से लेबल प्रिंटर चुनें");return}
+      const [w,h]=SIZES[L.size]||SIZES["50x25"];lc.disabled=true;try{
+        const data=lc.dataset.lcal==="gap"?SE.tsplCalib(w,h):SE.tsplMany([{cv:SF.calibCanvas(L.size,"बायाँ"),n:1},{cv:SF.calibCanvas(L.size,"दायाँ"),n:SE.lcols(w)===2?1:0}],{wmm:w,hmm:h});
+        await SENative.BtPrinter.print({address:pr.addr,data});toast(lc.dataset.lcal==="gap"?"📏 प्रिंटर लेबल नाप रहा है — 2-3 खाली लेबल निकलेंगे":"🧪 जाँच लेबल छपा — फ्रेम देखें")}
+      catch(err){toast("प्रिंटर से जुड़ नहीं पाया: "+((err&&err.message)||err))}finally{lc.disabled=false}return}
+    const b=e.target.closest("[data-lprn]");if(b){try{const list=await SE.printer.list();(b.closest(".card2").querySelector(".lprnList")||{}).innerHTML=list.map(d=>`<button class="big ghost" data-lprnset="${esc(d.address)}" data-n="${esc(d.name||d.address)}" data-t="${b.dataset.lprn}">🏷️ ${esc(d.name||d.address)}</button>`).join("")||'<p class="note">कोई pair किया प्रिंटर नहीं मिला।</p>'}catch(err){toast(err.msg||err.message||"Bluetooth की अनुमति दें")}return}
+    const lcb=e.target.closest("[data-lcols]");if(lcb&&!lcb.disabled){LS.set("se_lcols",lcb.dataset.lcols);SF.lblPush("se_lcols");(typeof prnRefresh==="function"?prnRefresh():renderSettings());toast(lcb.dataset.lcols==="2"?"🧻 2 लाइन (2UP) — अब 📏 लेबल नापें, फिर 🧪 जाँच":"🧻 1 लाइन — 📏 लेबल नापें एक बार");return}
+    const s=e.target.closest("[data-lprnset]");if(s){LS.set("se_lbl",s.dataset.lprnset);LS.set("se_lbl_n",s.dataset.n);LS.set("se_lbl_t",s.dataset.t);(typeof prnRefresh==="function"?prnRefresh():renderSettings());toast("लेबल प्रिंटर चुना: "+s.dataset.n)}});
+  document.addEventListener("change",e=>{if(e.target.id==="lSx")LS.set("se_lsx",String(Math.max(-8,Math.min(8,parseFloat(e.target.value)||0))));if(e.target.id==="lSy")LS.set("se_lsy",String(Math.max(-8,Math.min(8,parseFloat(e.target.value)||0))));if(e.target.id==="lDen")LS.set("se_lden",String(Math.max(1,Math.min(15,parseInt(e.target.value)||10))));if(e.target.id==="lGap")LS.set("se_lgap",e.target.value.trim()||"2");if(e.target.id==="lInv")LS.set("se_linv",e.target.checked?"1":"0");if(e.target.id==="lCg")LS.set("se_lcg",String(Math.max(0,Math.min(10,parseFloat(e.target.value)||0))));{const K={lSx:"se_lsx",lSy:"se_lsy",lDen:"se_lden",lGap:"se_lgap",lInv:"se_linv",lCg:"se_lcg"}[e.target.id];if(K)SF.lblPush(K)}});
+/* मालिक की लेबल सेटिंग → settings/main.lblCfg (सब साथियों के फोन पर वही) */
+SF.lblRO=()=>{try{return typeof S!=="undefined"&&!S.isOwner&&!S.demo&&!!(S.settings||{}).lblCfg?"disabled":""}catch(e){return ""}};
+SF.lblPush=function(ck){try{if(typeof S==="undefined"||!S.isOwner||S.demo||!S.db)return;const has=!!(S.settings||{}).lblCfg;if(!ck&&has)return;const o={},D={se_lgap:"2",se_linv:"0",se_lsx:"0",se_lsy:"0",se_lden:"10",se_lcols:"1",se_lcg:"2"};
+  for(const k of SE.LBLK){const v=k===ck?LS.get(k):(has?SE.lcfg(k):LS.get(k));o[k]=v==null||v===""?D[k]:String(v)}
+  S.settings=S.settings||{};S.settings.lblCfg=o;S.db.doc("settings/main").set({lblCfg:o},{merge:true}).catch(()=>{})}catch(e){}};
+};
+/* =============== 📈 रिपोर्ट के ग्राफ़ (हल्के SVG, कोई भारी लाइब्रेरी नहीं) =============== */
+const CH={data:null,at:0,busy:false};
+async function loadWeek(){
+  if(CH.busy||S.demo||!S.db)return;CH.busy=true;
+  try{const end=S.repDate||today(),days=[];for(let i=6;i>=0;i--)days.push(dayAdd(end,-i));
+    const bills=await Promise.all(days.map(d=>d===S.billsDate?Promise.resolve(S.dayBills):S.db.collection("days/"+d+"/bills").get().then(q=>q.docs.map(x=>x.data())).catch(()=>[])));
+    const pur=await S.db.collection("purchases").where("date",">=",days[0]).get().then(q=>q.docs.map(x=>x.data())).catch(()=>[]);
+    CH.data=days.map((d,i)=>{const b=bills[i].filter(x=>!x.cancelled);const sale=r2(b.filter(x=>x.mode!=="inst").reduce((a,x)=>a+(x.total||0),0));
+      const cost=r2(b.filter(x=>x.mode!=="inst").reduce((a,x)=>a+(x.lines||[]).reduce((y,l)=>y+(l.cost||0)*(l.qty||0),0),0));
+      const buy=r2(pur.filter(p=>p.date===d&&!p.cancelled).reduce((a,p)=>a+num(p.total),0));return {d,sale,buy,gm:r2(sale-cost),n:b.length}});
+    CH.at=Date.now();CH.end=end;
+  }catch(e){}
+  CH.busy=false;if(S.tab==="report")renderReport();
+}
+function weekSVG(rows){
+  const W=340,H=170,L=34,B=24,T=10,max=Math.max(100,...rows.map(r=>Math.max(r.sale,r.buy)));
+  const bw=(W-L-6)/rows.length,y=v=>T+(H-T-B)*(1-v/max),ticks=[0,max/2,max];
+  const k=v=>v>=1000?(Math.round(v/100)/10)+"k":Math.round(v);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="7 दिन की बिक्री और खरीद">
+  ${ticks.map(t=>`<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="currentColor" opacity=".12"/><text x="${L-4}" y="${y(t)+4}" font-size="10" text-anchor="end" fill="currentColor" opacity=".6">${k(t)}</text>`).join("")}
+  ${rows.map((r,i)=>{const x=L+i*bw+bw*.12,w=bw*.36;const [,m,dd]=r.d.split("-");const tod=r.d===today();
+    return `<rect x="${x}" y="${y(r.sale)}" width="${w}" height="${Math.max(0,H-B-y(r.sale))}" rx="3" fill="var(--ck-2,#1f8a4c)"><title>${fdate(r.d)} बिक्री ${rs(r.sale)}</title></rect>
+    <rect x="${x+w+2}" y="${y(r.buy)}" width="${w}" height="${Math.max(0,H-B-y(r.buy))}" rx="3" fill="var(--ck-1,#f0a500)"><title>${fdate(r.d)} खरीद ${rs(r.buy)}</title></rect>
+    ${r.sale?`<text x="${x+w/2}" y="${y(r.sale)-3}" font-size="9" text-anchor="middle" fill="currentColor">${k(r.sale)}</text>`:""}
+    <text x="${x+w+1}" y="${H-8}" font-size="10" text-anchor="middle" fill="currentColor" font-weight="${tod?800:400}">${dd}/${m}</text>`}).join("")}
+  </svg>`;
+}
+SF.chartsHTML=function(){
+  if(!S.isOwner)return "";
+  const end=S.repDate||today();
+  if(!CH.data||CH.end!==end||Date.now()-CH.at>120000)setTimeout(loadWeek,0);
+  const bills=liveBills(),sale=bills.filter(b=>b.mode!=="inst"),inst=bills.filter(b=>b.mode==="inst");
+  const sum=(a,f)=>r2(a.reduce((x,y)=>x+f(y),0));
+  /* 🎨 14-12 चार्ट-किट: रंग नाम से पक्के (नकद केसरिया, UPI नील, उधार हरा-नीला, संस्था सुनहरा) — se-charts.js SCK */
+  const mix=[["नकद",sum(sale,b=>b.pay.cash||0),"var(--ck-2,#1f8a4c)"],["UPI",sum(sale,b=>b.pay.upi||0),"var(--ck-1,#2f6fdb)"],["उधार",sum(sale,b=>b.pay.udhar||0),"var(--ck-3,#d64545)"],["संस्था",sum(inst,b=>b.total),"var(--ck-4,#8a63d2)"]];
+  const MN=t=>window.SCK?SCK.mean(t):"";
+  const mt=mix.reduce((a,m)=>a+m[1],0);
+  const per={};sale.forEach(b=>(b.lines||[]).forEach(l=>{per[l.name]=r2((per[l.name]||0)+(l.amt||0))}));
+  const top=Object.entries(per).sort((a,b)=>b[1]-a[1]).slice(0,8),tmax=top.length?top[0][1]:1;
+  const hours=new Array(24).fill(0);sale.forEach(b=>{hours[new Date(b.ts).getHours()]+=b.total||0});
+  const hs=hours.map((v,h)=>({h,v})).filter(x=>x.h>=6&&x.h<=22),hmax=Math.max(1,...hs.map(x=>x.v));
+  const wk=CH.data&&CH.end===end?CH.data:null;
+  const wkSale=wk?r2(wk.reduce((a,r)=>a+r.sale,0)):0,wkBuy=wk?r2(wk.reduce((a,r)=>a+r.buy,0)):0;
+  return `<div class="chart"><h3>📊 पिछले 7 दिन</h3><p class="note">${wk?`कुल बिक्री ${rs(wkSale)} · कुल माल खरीद ${rs(wkBuy)}`:"लोड हो रहा है…"}</p>
+    ${wk?weekSVG(wk):'<div style="height:170px"></div>'}
+    <div class="legend"><span><i style="background:var(--ck-2,#1f8a4c)"></i>बिक्री (ग्राहक)</span><span><i style="background:var(--ck-1,#f0a500)"></i>माल खरीद</span></div></div>
+  ${mt>0?`<div class="chart"><h3>💳 आज पैसा कैसे आया</h3>${(()=>{const m=mix.slice().sort((a,b)=>b[1]-a[1])[0];return MN(`आज सबसे ज़्यादा पैसा <b>${m[0]}</b> में आया (${Math.round(m[1]/mt*100)}%)।`)})()}
+    <div class="mixbar">${mix.filter(m=>m[1]>0).map(m=>`<span style="flex:${m[1]};background:${m[2]}">${Math.round(m[1]/mt*100)}%</span>`).join("")}</div>
+    <div class="legend">${mix.map(m=>`<span><i style="background:${m[2]}"></i>${m[0]} ${rs(m[1])}</span>`).join("")}</div></div>`:""}
+  ${top.length?`<div class="chart"><h3>🥇 आज सबसे ज़्यादा बिकी</h3>${MN(`सबसे ऊपर <b>${esc(top[0][0])}</b> (${rs(top[0][1])}) — इनका माल भरा रखें।`)}${top.map(([n,v])=>`<div class="hbar"><span>${esc(n)}</span><span class="t"><i style="width:${Math.max(3,v/tmax*100)}%"></i></span><b>${rs(v)}</b></div>`).join("")}</div>`:""}
+  ${sale.length?`<div class="chart"><h3>⏰ किस समय कितनी बिक्री</h3>${(()=>{const b=hs.slice().sort((a,b)=>b.v-a.v)[0];return b&&b.v>0?MN(`सबसे ज़्यादा बिक्री <b>${b.h>12?b.h-12:b.h}${b.h>=12?"pm":"am"}</b> वाले घंटे में — उस समय काउंटर पर पूरा साथी रखें।`):""})()}
+    <svg viewBox="0 0 340 90" role="img" aria-label="घंटे के हिसाब से बिक्री">${hs.map((x,i)=>{const bw=340/hs.length,hh=x.v/hmax*62;return `<rect x="${i*bw+2}" y="${70-hh}" width="${bw-4}" height="${hh}" rx="2" fill="var(--ck-2,#1f8a4c)" opacity="${x.v?1:.15}"><title>${x.h}–${x.h+1} बजे: ${rs(x.v)}</title></rect>${x.h%3===0?`<text x="${i*bw+bw/2}" y="86" font-size="12" text-anchor="middle" fill="var(--muted,currentColor)">${x.h>12?x.h-12:x.h}${x.h>=12?"pm":"am"}</text>`:""}`}).join("")}</svg></div>`:""}`;
+};
+
+/* =============== बिल नंबर: हर दिन 1 से, पर ग्राहक/बाहर वाले को तारीख या गिनती नहीं दिखती =============== */
+/* अंदर: (दिन-क्रमांक × 10 + फोन) × 1000 + आज का क्रम → गुप्त गुणा → 6 अक्षर।  ऐप वापस खोलकर तारीख और क्रम बता देता है। */
+const BN={M:2176782336n,A:1000000007n,B:555555555n,AI:1863926711n,E:Date.UTC(2026,0,1)};
+const dayIdx=d=>Math.round((Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))-BN.E)/864e5);
+/* 🔢 01-12-2026 (विक्रम जी): नया बिल नंबर = महीने का अक्षर (A=जनवरी … L=दिसंबर) + तारीख + उस दिन का क्रम → L01-7। बिना नेट: L01-P3-7।
+   पुराने BW-XXXXXX बिल वैसे ही (SF.decodeOld)। docs/फास्ट-फूड-और-बिल-नंबर-प्रॉम्प्ट.txt */
+const MON="ABCDEFGHIJKL";
+SF.encodeBill=function(date,serial,dev){const m=+date.slice(5,7),d=date.slice(8,10);return MON[m-1]+d+"-"+(dev?"P"+dev+"-":"")+serial};
+SF.billRe=/^([A-La-l])\s*0?(\d{1,2})\s*[-\s/.]?\s*(?:P(\d)\s*-?\s*)?(\d{1,4})$/i;
+/* "l1-7", "L 01 7" → "L01-7" (खोज/स्कैन) */
+SF.normBill=function(t){const m=SF.billRe.exec(String(t||"").trim());if(!m)return "";const d=+m[2];if(d<1||d>31||+m[4]<1)return "";return m[1].toUpperCase()+String(d).padStart(2,"0")+"-"+(m[3]?"P"+m[3]+"-":"")+(+m[4])};
+SF.decodeOld=function(no){const m=/^BW-([0-9A-Z]{6})$/.exec(String(no||""));if(!m)return null;
+  const y=BigInt(parseInt(m[1],36));const x=Number((((y-BN.B)%BN.M+BN.M)%BN.M*BN.AI)%BN.M);
+  const serial=x%1000,dev=Math.floor(x/1000)%10,di=Math.floor(x/10000);if(di<0||di>40000||serial<1)return null;
+  const dt=new Date(BN.E+di*864e5);const date=dt.getUTCFullYear()+"-"+String(dt.getUTCMonth()+1).padStart(2,"0")+"-"+String(dt.getUTCDate()).padStart(2,"0");
+  return {date,serial,dev}};
+SF.decodeBill=function(no){const o=SF.decodeOld(no);if(o)return o;const n=SF.normBill(no);if(!n||n!==String(no||"").toUpperCase())return null;
+  const m=SF.billRe.exec(n),mo=MON.indexOf(m[1].toUpperCase())+1,dd=+m[2],t=today();let y=+t.slice(0,4);
+  const ds=yy=>yy+"-"+String(mo).padStart(2,"0")+"-"+String(dd).padStart(2,"0");if(ds(y)>t)y--;/* साल नहीं लिखा — सबसे पास वाली बीती तारीख */
+  return {date:ds(y),serial:+m[4],dev:+(m[3]||0)}};
+SF.billLabel=no=>{const d=SF.decodeBill(no);return d?`${fdate(d.date)} का बिल #${d.serial}${d.dev?" · बिना नेट बना":""}`:""};
+function devSlot(){let v=LS.get("se_dev");if(!v){v=String(1+Math.floor(Math.random()*9));LS.set("se_dev",v)}return +v}
+SF.reserveBillNo=async function(){
+  const d=today(),k="se_cnt_"+d,loc=+LS.get(k)||0;
+  if(!S.demo&&S.db&&navigator.onLine!==false){
+    try{const ref=S.db.doc("days/"+d+"/meta/counter");
+      const n=await Promise.race([S.db.runTransaction(async t=>{const g=await t.get(ref);const n=Math.max(g.exists?(+g.data().n||0):0,loc)+1;t.set(ref,{n,ts:Date.now()},{merge:true});return n}),
+        new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),5000))]);
+      if(n>=1&&n<=9999){LS.set(k,String(n));return SF.encodeBill(d,n,0)}
+    }catch(e){}
+  }
+  return SF.offBillNo();
+};
+/* बिना नेट: आगे का क्रम इसी फोन से; फोन-निशान अलग ताकि दो फोन का कोड कभी न टकराए। नेट आने पर सर्वर का क्रम इससे आगे बढ़ेगा।
+   06-12 (योजना भाग B2): नेट धीमा हो तो 800 ms बाद यही — कभी इंतज़ार नहीं (SBB.noFast) */
+SF.offBillNo=function(){const d=today(),k="se_cnt_"+d,n=(+LS.get(k)||0)+1;LS.set(k,String(n));return SF.encodeBill(d,Math.min(n,9999),devSlot())};
+
+/* =============== 🧾 कागज़ जैसी रसीद + सेटल + शेयर =============== */
+SF.qrCanvas=function(amount,no){
+  if(!window.QRCode||!upiId())return null;const box=document.createElement("div");
+  const upi=`upi://pay?pa=${encodeURIComponent(upiId())}&pn=${encodeURIComponent(UPI_FIXED.payee)}${amount>0?"&am="+(+amount).toFixed(2):""}&cu=INR&tn=${encodeURIComponent("177 Wet Canteen | Bill No "+no)}`;
+  /* 04-12: मज़बूत QR — Error-Correction Q (25% कटा/धुँधला भी पढ़ा जाए; H से मॉड्यूल 3 डॉट रह जाते, Q में 4 डॉट — थर्मल पर साफ़), 4 मॉड्यूल खाली किनारा, हर मॉड्यूल पूरा पिक्सल (धूसर लकीरें नहीं),
+     छोटा नोट = कम मॉड्यूल। qrcodejs सिर्फ़ नक्शा देता है; खींचना यहाँ। कुछ गड़बड़ हो तो पुराना तरीका — बिल कभी न अटके */
+  try{const txt=`upi://pay?pa=${encodeURIComponent(upiId())}&pn=${encodeURIComponent(UPI_FIXED.payee)}${amount>0?"&am="+(+amount).toFixed(2):""}&cu=INR&tn=${encodeURIComponent("Bill "+no)}`;
+    const q=new QRCode(box,{text:txt,width:64,height:64,correctLevel:QRCode.CorrectLevel.Q}),m=q&&q._oQRCode;
+    if(m&&m.getModuleCount){const n=m.getModuleCount(),Z=4,N=n+2*Z,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d");
+      x.fillStyle="#fff";x.fillRect(0,0,N,N);x.fillStyle="#000";for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(m.isDark(r,k))x.fillRect(k+Z,r+Z,1,1);
+      c.dataset.crisp="1";c.dataset.mods=String(n);c.dataset.text=txt;return c}}catch(e){}
+  try{box.innerHTML="";new QRCode(box,{text:upi,width:240,height:240,correctLevel:QRCode.CorrectLevel.M})}catch(e){return null}
+  return box.querySelector("canvas");
+};
+/* ग्राहक पर छपने वाला निशान + घर बैठे ऑर्डर नंबर */
+SF.orderPh=function(){const d=String(S.settings.shopPh||S.settings.ownerPh||"").replace(/\D/g,"").slice(-10);return d.length===10?d:""};
+SF.fmtPh=d=>d?d.slice(0,5)+" "+d.slice(5):"";
+SF.custTag=function(b){return b.mode==="inst"?"🏢 संस्था चालान · खरीद भाव":b.mode==="udhar"?"📒 क्रेडिट / उधार खाता":"⭐ VIP ग्राहक ⭐"};
+/* QR हर बिल पर (संस्था छोड़कर): बाकी हो तो उसी रकम का, उधार खाते का कुल बाकी, पैसा मिल चुका हो तो बिना रकम का */
+SF.qrFor=function(b){
+  if(!b||b.mode==="inst"||b.cancelled||!upiId())return null;
+  if(b.settled===false||!b.pay)return {amt:r2(b.total),label:"स्कैन करके भुगतान करें · ₹"+r2(b.total)};
+  const due=b.partyId?r2(bal(b.partyId)):0;
+  if(due>0)return {amt:due,label:"खाते में कुल बाकी ₹"+due+" — इसी QR से चुकाएँ"};
+  return {amt:0,label:"✓ भुगतान हो गया · अगली बार भी इसी QR से भुगतान करें"};
+};
+/* 🟢 दो ठप्पे — बाएँ: पैसा कैसे आया, दाएँ: बिल किसने बनाया (जिम्मेदारी) — मालिक का नाम कहीं नहीं */
+SF.stampPay=function(b,hint){
+  if(b.cancelled)return {cls:"red",l1:"❌ रद्द",l2:""};
+  const p=b.pay||{};
+  if(b.settled===false||!b.pay){const H={upi:["📱 UPI","स्कैन करें"],cash:["💵 नकद","लेना है"],udhar:["📒 उधार","खाते में"],split:["🔀 नकद+उधार",""]}[hint||"upi"]||["⏳ भुगतान","बाकी"];return {cls:"due",l1:H[0],l2:H[1]}}
+  const parts=[p.upi?"UPI ₹"+p.upi:"",p.cash?"नकद ₹"+p.cash:""].filter(Boolean);
+  if(!parts.length&&p.udhar)return {cls:"ud",l1:"📒 उधार",l2:"खाते में ₹"+p.udhar};
+  return {cls:"paid",l1:"✅ PAID",l2:(p.upi&&!p.cash?"by UPI":p.cash&&!p.upi?"नकद":"")+(parts.length>1||!(p.upi||p.cash)?parts.join(" + "):""),l3:p.udhar?"उधार ₹"+p.udhar:""};
+};
+SF.stampBy=function(b){return {cls:"by",l1:"🧑‍🌾 बिलिंग",l2:b.byName||"—",l3:ftime(b.ts||Date.now())}};
+const stampHTML=s=>`<div class="stmp ${s.cls}"><b>${esc(s.l1)}</b>${s.l2?`<span>${esc(s.l2)}</span>`:""}${s.l3?`<small>${esc(s.l3)}</small>`:""}</div>`;
+SF.stampHTML=stampHTML;
+SF.rcptOpts=function(b,withQr){
+  const due=b.pay?(b.pay.udhar||0):b.total;
+  const inst=b.mode==="inst";
+  return {shop:"177 वेट कैंटीन",tag:inst?"माल चालान — "+(b.partyName||""):"किराना · मिठाई · फास्ट फूड",addr:"बाड़मेर",phone:inst?"":SF.fmtPh(SF.orderPh()),nutri:false,custTag:SF.custTag(b),vip:b.mode!=="inst"&&b.mode!=="udhar",
+    date:fdate(b.date||today())+"  "+ftime(b.ts||Date.now()),fq,qr:(q=>q?SF.qrCanvas(q.amt,b.no):null)(SF.qrFor(b)),qrLabel:(SF.qrFor(b)||{}).label||"",upi:upiId(),payee:"",stampL:b.mode==="inst"?null:SF.stampPay(b),stampR:b.mode==="inst"?null:SF.stampBy(b),
+    balance:b.partyId?r2(bal(b.partyId)+(b.pay?0:0)):null,paid:!!b.pay,saved:savedOf(b)};
+};
+SF.nutriHTML=function(b){
+  const t=window.SN&&SN.ofBill(b);if(!t)return "";
+  return `<div class="pp-nut"><div class="pn-h">🥗 इस थैले में आपकी सेहत <small>(लगभग)</small></div>
+  <div class="pn-g">${SN.cells(t).map(c=>`<div><i>${c[0]}</i><span>${c[1]}</span><b>${c[2]}</b></div>`).join("")}</div>
+  ${SN.headline(t)?`<div class="pn-x">${SN.headline(t)}</div>`:""}
+  <div class="pn-top">${SN.top(t,3).map(x=>`<div><b>${esc(x.name)} (${esc(x.en)})</b> — ${esc(x.why)}</div>`).join("")}</div>
+  ${SN.cheer(t)?`<div class="pn-c">${SN.cheer(t)}</div>`:""}
+  <div class="pn-n">${SN.note}</div></div>`;
+};
+/* चेकआउट के लिए छोटा, कसा हुआ बिल — 10 सामान भी एक नज़र में, QR हमेशा कुल रकम के पास */
+SF.compactPaperHTML=function(b,o){
+  o=o||{};const ed=!!o.editable,sub=r2((b.lines||[]).reduce((a,l)=>a+(l.amt||0),0));
+  const cust=b.custPhone&&(!b.partyName||b.partyName==="ग्राहक "+b.custPhone||b.partyName==="VIP ग्राहक")?"📞 "+b.custPhone:(b.partyName||"")+(b.custPhone?" · "+b.custPhone:"");
+  const tag=b.mode==="inst"?'<span class="ppc-tag inst">🏢 संस्था</span>':b.mode==="udhar"?'<span class="ppc-tag ud">📒 उधार</span>':'<span class="ppc-tag vip">⭐ VIP</span>';
+  const qr=o.qr&&b.mode!=="inst"&&upiId();
+  return `<div class="paper pp-c${o.anim?" pp-anim":""}">
+  <div class="ppc-head"><span class="ppc-logo">🛒</span><b>177 वेट कैंटीन</b>${tag}</div>
+  <div class="ppc-meta"><span><b>${esc(b.no||"…")}</b> · ${fdate(b.date||today()).slice(0,5)} · ${ftime(b.ts||Date.now())}</span><span class="ppc-cust">${esc(cust)}</span></div>
+  ${o.tap?'<div class="ppc-meta ppc-by"><span class="note">👆 सामान पर टैप = मात्रा बदलें</span></div>':""}
+  <table class="pp-t ppc-t"><thead><tr><th>#</th><th>सामान</th><th class="r">मात्रा</th><th class="r">भाव</th><th class="r">रकम</th>${ed?"<th></th>":""}</tr></thead><tbody>
+  ${(b.lines||[]).map((l,i)=>`<tr${ed?` data-edit="${i}"`:o.tap?` data-sbrow="${i}" class="tap"`:""}><td>${i+1}</td><td>${esc(l.name)}${window.SN&&SN.en(l.name)?` <small class="pp-en">${esc(SN.en(l.name))}</small>`:""}${l.changed&&S.isOwner?' <span class="pp-chg">भाव बदला</span>':""}${l.free?' <span class="pp-chg">मुफ्त</span>':""}</td><td class="r">${fq(l.qty,l.unit).replace(" कि.ग्रा"," kg")}</td><td class="r">${l.free?"—":"₹"+l.rate}</td><td class="r"><b>₹${l.amt}</b></td>${ed?`<td><button class="pp-x" data-del="${i}" aria-label="${esc(l.name)} हटाएँ">✕</button></td>`:""}</tr>`).join("")}
+  </tbody></table>
+  ${b.disc?`<div class="pp-row"><span>जोड़ ₹${sub}</span><span>छूट −₹${b.disc}</span></div>`:""}
+  <div class="ppc-sum"><span>कुल रकम · ${(b.lines||[]).length} सामान${SF.roff(b)?`<small class="roff">जोड़ ₹${r2(num(b.sub!=null?b.sub:sub))} · ${SF.roffTxt(SF.roff(b))}</small>`:""}</span><b>₹${b.total}</b>${savedOf(b)>0?`<small class="ppc-save">🎉 MRP से ₹${savedOf(b)} की बचत</small>`:""}</div>
+  ${b.mode==="inst"?"":`<div class="ppc-row3">${stampHTML(SF.stampPay(b,o.hint))}${qr?`<div class="ppc-qr" id="${o.qrId||"ppqr"}"></div>`:"<div></div>"}${stampHTML(SF.stampBy(b))}</div>
+  ${qr?`<div class="ppc-upi">📱 स्कैन करके भुगतान · UPI: ${esc(upiId())}</div>`:""}`}
+  </div>`;
+};
+SF.paperHTML=function(b,o){
+  if(b.mode==="inst"&&window.SB&&SB.challanHTML)return SB.challanHTML(b,o);
+  o=o||{};const ed=!!o.editable;const sub=r2((b.lines||[]).reduce((a,l)=>a+(l.amt||0),0));
+  const pay=b.pay;const stamp=b.settled===false?"⏳ भुगतान बाकी":pay?[pay.cash?"नकद "+rs(pay.cash):"",pay.upi?"UPI "+rs(pay.upi):"",pay.udhar?"उधार "+rs(pay.udhar):"",b.mode==="inst"?"संस्था · खरीद भाव":""].filter(Boolean).join(" · "):"";
+  return `<div class="paper${o.anim?" pp-anim":""}">
+  <div class="pp-head"><div class="pp-logo">🛒</div><b>177 वेट कैंटीन</b><small>किराना · मिठाई · फास्ट फूड · बाड़मेर${SF.orderPh()?" · 📞 "+SF.fmtPh(SF.orderPh()):""}</small></div>
+  <div class="pp-rule"></div>
+  <div class="pp-tag ${b.mode==="inst"?"inst":b.mode==="udhar"?"ud":"vip"}">${SF.custTag(b)}</div>
+  <div class="pp-meta"><span>बिल नं <b>${esc(b.no||"…")}</b></span><span>${fdate(b.date||today())} · ${ftime(b.ts||Date.now())}</span></div>
+  <div class="pp-meta"><span>ग्राहक: <b>${esc(b.partyName||"VIP ग्राहक")}</b>${b.custPhone?" · "+esc(b.custPhone):""}</span><span>बिलर: ${esc(b.byName||"")}</span></div>
+  <div class="pp-dash"></div>
+  <table class="pp-t"><thead><tr><th>क्र.</th><th>सामान</th><th class="r">मात्रा</th><th class="r">भाव</th><th class="r">रकम</th>${ed?"<th></th>":""}</tr></thead><tbody>
+  ${(b.lines||[]).map((l,i)=>`<tr${ed?` data-edit="${i}"`:""}><td>${i+1}</td><td>${esc(l.name)}${window.SN&&SN.en(l.name)?` <small class="pp-en">(${esc(SN.en(l.name))})</small>`:""}${l.changed&&S.isOwner?' <span class="pp-chg">भाव बदला</span>':""}${l.free?' <span class="pp-chg">मुफ्त</span>':""}</td><td class="r">${fq(l.qty,l.unit).replace(" कि.ग्रा"," kg")}</td><td class="r">${l.free?"—":"₹"+l.rate}</td><td class="r"><b>₹${l.amt}</b></td>${ed?`<td><button class="pp-x" data-del="${i}" aria-label="${esc(l.name)} हटाएँ">✕</button></td>`:""}</tr>`).join("")}
+  </tbody></table>
+  <div class="pp-dash"></div>
+  ${b.disc?`<div class="pp-row"><span>जोड़</span><span>₹${sub}</span></div><div class="pp-row"><span>छूट</span><span>−₹${b.disc}</span></div>`:""}
+  ${SF.roff(b)?`<div class="pp-row roff"><span>जोड़ ₹${r2(num(b.sub!=null?b.sub:sub))}</span><span>${SF.roffTxt(SF.roff(b))}</span></div>`:""}
+  <div class="pp-total"><span>कुल रकम</span><b>₹${b.total}</b></div>
+  ${savedOf(b)>0?`<div class="pp-save">🎉 आपने MRP से <b>₹${savedOf(b)}</b> बचाए</div>`:""}
+  <div class="pp-row note"><span>${(b.lines||[]).length} सामान</span><span>${b.partyId&&!ed&&bal(b.partyId)>0?"खाते में कुल बाकी ₹"+r2(bal(b.partyId)):""}</span></div>
+  ${b.cancelled?`<div class="pp-stamp red">रद्द · ${esc(b.cancelReason||"")}</div>`:""}
+  ${b.mode==="inst"?"":`<div class="pp-row3">${stampHTML(SF.stampPay(b))}${o.qr&&SF.qrFor(b)?`<div class="pp-qrbox"><div id="${o.qrId||"ppqr"}"></div></div>`:"<div></div>"}${stampHTML(SF.stampBy(b))}</div>
+  ${o.qr&&SF.qrFor(b)?`<div class="pp-qr"><b>${esc(SF.qrFor(b).label)}</b><span>UPI: ${esc(upiId())}</span></div>`:""}`}
+  <div class="pp-dash"></div>
+  ${SF.nutriHTML(b)}
+  ${SF.orderPh()?`<div class="pp-order"><b>📲 घर बैठे सामान मँगाएँ</b><span>WhatsApp या कॉल करें</span><big>${SF.fmtPh(SF.orderPh())}</big></div>`:""}
+  <div class="pp-thanks">🙏 धन्यवाद! फिर पधारें</div>
+  </div>`;
+};
+function drawQR(id,amt,no,size){const el=document.getElementById(id);if(!el||!window.QRCode||!upiId())return;el.innerHTML="";
+  try{new QRCode(el,{text:`upi://pay?pa=${encodeURIComponent(upiId())}&pn=${encodeURIComponent(UPI_FIXED.payee)}${+amt>0?"&am="+(+amt).toFixed(2):""}&cu=INR&tn=${encodeURIComponent("177 Wet Canteen | Bill No "+no)}`,width:size||190,height:size||190,correctLevel:QRCode.CorrectLevel.M})}catch(e){}}
+SF.drawQR=drawQR;
+SF.drawPaperQR=function(b,id,size){const q=SF.qrFor(b);if(q)drawQR(id||"ppqr",q.amt,b.no,size||150)};
+function draftBill(){
+  const c=S.chk,party=S.parties.find(p=>p.id===S.partyId);
+  const custName=S.mode==="inst"?S.inst:S.mode==="udhar"?(party?party.name:""):(S.cust.name||(S.cust.phone?"ग्राहक "+S.cust.phone:"VIP ग्राहक"));
+  return {no:c.no,date:today(),ts:c.ts||(c.ts=Date.now()),mode:S.mode,partyId:S.mode==="udhar"?S.partyId:"",partyName:custName,custPhone:S.cust.phone||(party&&party.phone)||"",
+    byName:biller(),lines:S.cart,sub:cartTotal(),disc:+c.disc||0,total:chkTotal()};
+}
+SF.shareBill=function(b,phone,saved){if(window.SR&&SR.shareAsk)return SR.shareAsk(b,phone,saved);return SF._shareNow(b,phone,saved)};
+SF._shareNow=async function(b,phone,saved){
+  try{toast("📄 बिल का PDF बन रहा है…");
+    const how=await SE.shareReceipt(b,SF.rcptOpts(b,!saved||(b.pay&&b.pay.udhar>0)),phone,receiptText(b));
+    if(how==="download")toast("बिल की फोटो डाउनलोड हुई — WhatsApp में भेज दें")}
+  catch(e){if(e&&e.code==="oldapk"){toast(e.msg);SE.wa(phone,receiptText(b));return}toast(e.msg||("शेयर नहीं हुआ: "+(e.message||"")))}
+};
+/* "बिल देखें" दबाते ही बिल सेव होता है (SB.autoSave) — यहाँ सिर्फ़ सेव होते समय का दृश्य; ✕/हटाने/भाव बदलने का कोई बटन नहीं */
+SF.drawCheckout=function(){
+  if(S.chk)S.chk.disc=0; // छूट बंद — किसी को छूट नहीं
+  const c=S.chk,b=draftBill();
+  if(S.mode==="inst"&&window.SB){const x={...b,lines:b.lines.map(l=>({...l}))};SB.instReprice(x);Object.assign(b,x)}
+  $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="बिल"><div class="grab"></div>
+    <div class="sh-head ppc-sh"><h3>🧾 ${S.mode==="inst"?"संस्था चालान":"बिल"} <small class="note">· ${esc(biller())}</small></h3><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    ${window.SB?SB.savingHTML(b):SF.compactPaperHTML(b,{})}</div></div>`;
+  const sh=$("#sheet");sh.oninput=null;sh.onchange=null;
+  sh.onclick=e=>{
+    if(e.target.matches("[data-close]")){if(S.saving){toast("बिल सेव हो रहा है, एक पल…");return}closeSheet();return}
+    if(e.target.closest("[data-billsave]")){c.pay=S.mode==="inst"?"inst":"pending";saveBill();return}
+  };
+};
+
+/* =============== 🚫 बिल रद्द करने की अर्ज़ी → विक्रम जी के WhatsApp + ऐप में =============== */
+S.cancelReqs=[];
+SF.watchCancelReqs=function(db){
+  db.collection("cancelReq").where("status","==","pending").onSnapshot(s=>{const prev=(S.cancelReqs||[]).filter(r=>r.by===S.uid);
+    S.cancelReqs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);
+    if(S.isOwner){renderTabs();try{paneSoon()}catch(x){}if(S.cancelReqs.length&&!SF._crToast){SF._crToast=1;toast("🚫 "+S.cancelReqs.length+" बिल रद्द करने की अर्ज़ी आई है — रिपोर्ट में देखें")}}
+    else{/* 23-11: साथी — अर्ज़ी भेजते ही बिल "भुगतान बाकी" से हटे; विक्रम जी का फ़ैसला आते ही बताओ */
+      try{paneSoon()}catch(x){}
+      const now=new Set(S.cancelReqs.map(r=>r.id));prev.filter(r=>!now.has(r.id)&&!r._local).forEach(r=>setTimeout(()=>{const b=(S.dayBills||[]).find(x=>x.no===r.no);
+        toast(b&&b.cancelled?"✅ विक्रम जी ने बिल "+r.no+" रद्द कर दिया":"↩ विक्रम जी ने बिल "+r.no+" रद्द नहीं किया — बिल चालू है, भुगतान लें");try{paneSoon()}catch(x){}},1500))}},()=>{});
+};
+/* 🚫 23-11 (विक्रम जी): अर्ज़ी गई बिल — साथी के "भुगतान बाकी"/बिल-सूची से हटे, सीधा मालिक के पास; मालिक बिल खोले तो वहीं ✓ रद्द / ✗ मना */
+SF.crOf=no=>(S.cancelReqs||[]).find(r=>r.no===no)||null;
+SF.crBoxHTML=function(r){if(!r||!S.isOwner)return "";const req=r.done===false;
+  return `<div class="crbox" style="border:2px solid var(--chili);border-radius:14px;padding:10px;margin:0 0 10px;background:rgba(220,38,38,.07);display:grid;gap:4px">
+    <b style="color:var(--chili)">🚫 ${esc(r.byName||"साथी")} ने ${req?"यह बिल रद्द करने की अर्ज़ी भेजी":"यह बिल रद्द किया"} · ${ftime(r.ts)}</b><span>📝 वजह: ${esc(r.reason||"—")}</span>${r.settled?`<span>💰 इस बिल का पैसा लिया जा चुका है — रद्द करें तो ग्राहक को लौटाना होगा</span>`:`<span class="note">⏳ इस बिल का भुगतान अभी नहीं हुआ था</span>`}
+    <div class="row2" style="margin:6px 0 0">${req?`<button class="big" data-crdo="1" data-crid="${esc(r.id)}" style="background:var(--chili);color:#fff">✓ हाँ, बिल रद्द करें</button><button class="big ghost" data-crdo="0" data-crid="${esc(r.id)}">✗ मना करें — बिल चालू</button>`
+      :`<button class="big" data-crdo="1" data-crid="${esc(r.id)}">✓ ठीक है, देख लिया</button><button class="big ghost" data-crdo="0" data-crid="${esc(r.id)}">↩ गलत — बिल वापस चालू</button>`}</div></div>`};
+/* अर्ज़ी की पूरी झलक (सामान, रकम, किसने, क्यों) — यहीं एक दबाव में फ़ैसला */
+SF.crSheet=async function(id){const r=(S.cancelReqs||[]).find(x=>x.id===id);if(!r){toast("यह अर्ज़ी पहले ही निपट चुकी है");return}
+  let b=(S.dayBills||[]).find(x=>x.no===r.no);if(!b&&!S.demo&&S.db){try{const g=await S.db.doc("days/"+r.date+"/bills/"+r.no).get();if(g.exists)b=g.data()}catch(e){}}
+  $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="रद्द की अर्ज़ी"><div class="grab"></div>
+    <div class="sh-head"><div><h3>🚫 ${r.done===false?"रद्द करने की अर्ज़ी":"रद्द हुआ बिल"}</h3><span class="note">बिल ${esc(r.no)} · ${fdate(r.date)}${b?" · "+ftime(b.ts):""} · बनाया ${esc(r.billBy||(b&&b.byName)||"")}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    ${SF.crBoxHTML(r)}
+    ${b?(SF.compactPaperHTML?SF.compactPaperHTML(b,{}):""):`<p class="warn">⏳ बिल अभी सर्वर पर नहीं मिला — साथी के फोन में नेट आते ही आ जाएगा</p>`}</div></div>`;
+  $("#sheet").oninput=null;$("#sheet").onchange=null;$("#sheet").onclick=e=>{if(e.target.matches("[data-close]"))closeSheet()}};
+/* फ़ैसले के बटन — कहीं भी हों (रिपोर्ट का कार्ड, बिल की शीट, अर्ज़ी की शीट) */
+document.addEventListener("click",async e=>{const v=e.target.closest("[data-crview]");if(v){e.stopPropagation();SF.crSheet(v.dataset.crview);return}
+  const b=e.target.closest("[data-crdo]");if(!b||!S.isOwner)return;e.preventDefault();e.stopPropagation();
+  const box=b.closest(".crbox,.creq-row")||b.parentNode,bs=[...box.querySelectorAll("[data-crdo]")];if(bs.some(x=>x.disabled))return;
+  const t0=b.textContent;bs.forEach(x=>x.disabled=true);b.textContent="⏳ हो रहा है…";
+  const done=await SF.decideCancel(b.dataset.crid,b.dataset.crdo==="1");
+  if(done){if(b.closest("#sheet"))closeSheet()}else if(b.isConnected){bs.forEach(x=>x.disabled=false);b.textContent=t0}},true);
+/* वजह के बटन — "dykzru3" जैसी बेमतलब वजह की जगह एक दबाव (23-11) */
+SF.CRWHY=["ग्राहक ने सामान नहीं लिया","गलत सामान / गलत मात्रा","एक ही बिल दो बार बना","भाव गलत लगा","ग्राहक ने पैसे नहीं दिए"];
+SF.crWhyHTML=()=>`<div class="seg" style="margin:4px 0 0">${SF.CRWHY.map(w=>`<button type="button" class="chip" data-crwhy="${esc(w)}">${esc(w)}</button>`).join("")}</div>`;
+document.addEventListener("click",e=>{const w=e.target.closest("[data-crwhy]");if(!w)return;const i=document.getElementById("crWhy");if(i){i.value=w.dataset.crwhy;w.parentNode.querySelectorAll("[data-crwhy]").forEach(x=>x.setAttribute("aria-pressed",String(x===w)))}});
+SF.cancelReqHTML=function(b,fresh){
+  if(S.isOwner||S.demo||b.cancelled||b.pending)return "";
+  const mine=S.cancelReqs.find(r=>r.no===b.no);
+  if(mine)return `<div class="warn" style="margin-top:10px">⏳ इस बिल को रद्द करने की अर्ज़ी${mine.by&&mine.by!==S.uid?" ("+esc(mine.byName||"")+" की)":""} विक्रम जी के पास है — उनके फ़ैसले तक भुगतान न लें</div>`;
+  return `<details class="creq"><summary>🚫 यह बिल रद्द करना है?</summary>
+    <label class="fld">रद्द करने की वजह<input class="inp" id="crWhy" placeholder="जैसे ग्राहक ने सामान लौटाया / गलत बिल बना"></label>${SF.crWhyHTML()}
+    <p class="note" style="margin:4px 0 0">अर्ज़ी विक्रम जी के पास जाएगी — वे मंज़ूर करें तो बिल रद्द होगा और माल स्टॉक में वापस।</p>
+    <button class="big ghost" data-creq style="margin-top:8px;color:var(--chili)">📩 रद्द की अर्ज़ी भेजें</button></details>`;
+};
+/* 🚫 साथी वजह लिखकर रद्द करे → बिल तुरंत रद्द (माल स्टॉक में वापस, उधार खाते से हटे), मालिक को सिर्फ़ सूचना (ऐप + चाहें तो WhatsApp) */
+/* 23-11: रद्द होने पर स्टॉक में वही लौटे जो ग्राहक के पास था — पहले "माल वापसी" में लौट चुका माल दोबारा नहीं जुड़ता */
+SF.cancelLines=function(b){const ret={};try{if(window.SV&&SV.ofBill)SV.ofBill(b.no).forEach(r=>(r.lines||[]).forEach(l=>{ret[l.k]=(ret[l.k]||0)+num(l.qty)}))}catch(e){}
+  return (b.lines||[]).map((l,i)=>({...l,qty:Math.max(0,r2(num(l.qty)-(ret[i+"|"+l.id]||0)))})).filter(l=>l.qty>0)};
+SF.doCancel=async function(b,why){
+  if(b.cancelled||b._cx)return;b._cx=1;/* 23-11: जल्दी-जल्दी दबाने पर माल दो बार स्टॉक में न जुड़े */
+  try{await SF.doCancel0(b,why)}finally{delete b._cx}};
+SF.doCancel0=async function(b,why){
+  const ch={cancelled:true,cancelledBy:S.uid||"",cancelByName:biller(),cancelReason:why,cancelTs:Date.now()};
+  const before={cancelled:b.cancelled,cancelledBy:b.cancelledBy,cancelByName:b.cancelByName,cancelReason:b.cancelReason,cancelTs:b.cancelTs};
+  /* 🧮 11-12 (ऑडिट-2 बात 18): नेट हो तो रद्द + उधार हटना + माल वापस स्टॉक में = एक transaction (बीच में टूटे तो कुछ नहीं बदलता) */
+  if(!S.demo&&S.db&&S.db.runTransaction&&typeof stockW==="function"&&!(SB.inOutbox&&SB.inOutbox(b.no))){
+    const pairs=stockPairs(trackedPairs(SF.cancelLines(b),1)),bref=S.db.doc("days/"+b.date+"/bills/"+b.no),ud=b.pay&&num(b.pay.udhar)>0;let skip=0;
+    if(ud){try{G.okdel.add(b.no)}catch(x){}}
+    await withTimeout(S.db.runTransaction(async tx=>{const g=await tx.get(bref);if(g.exists&&(g.data()||{}).cancelled){skip=1;return}
+      tx.update(bref,ch);if(ud)tx.delete(S.db.doc("ledger/"+b.no));stockW(tx,pairs,"रद्द बिल "+b.no,"c"+b.no)}),12000);
+    Object.assign(b,ch);if(ud)S.ledger=(S.ledger||[]).filter(l=>l.id!==b.no);if(!skip)stockMem(pairs);
+    const cr0=S.isOwner&&SF.crOf(b.no);if(cr0){try{await S.db.doc("cancelReq/"+cr0.id).update({status:"approved",decidedTs:Date.now(),decidedBy:biller()})}catch(x){}S.cancelReqs=S.cancelReqs.filter(x=>x.id!==cr0.id);try{renderTabs()}catch(x){}}
+    return}
+  try{await SB.patchBill(b,ch)}catch(e){Object.assign(b,before);throw e}
+  if(b.pay&&num(b.pay.udhar)>0){try{G.okdel.add(b.no)}catch(x){}try{if(!S.demo&&S.db)await S.db.doc("ledger/"+b.no).delete()}catch(x){}S.ledger=(S.ledger||[]).filter(l=>l.id!==b.no)}
+  try{await adjStock(trackedPairs(SF.cancelLines(b),1),"रद्द बिल "+b.no)}catch(x){}
+  /* मालिक ने खुद रद्द किया और उसी बिल की अर्ज़ी पड़ी थी → अर्ज़ी भी निपटी (कार्ड में न अटके) */
+  const cr=S.isOwner&&SF.crOf(b.no);if(cr&&!S.demo&&S.db){try{await S.db.doc("cancelReq/"+cr.id).update({status:"approved",decidedTs:Date.now(),decidedBy:biller()})}catch(x){}S.cancelReqs=S.cancelReqs.filter(x=>x.id!==cr.id);try{renderTabs()}catch(x){}}
+};
+SF.sendCancelReq=async function(b){
+  const why=($("#crWhy")?.value||"").trim();if(why.length<3){toast("पहले रद्द करने की वजह लिखें");return}
+  SF._crB=SF._crB||{};if(SF._crB[b.no]||b.cancelled)return;SF._crB[b.no]=1;/* 24-11: रोक सिर्फ़ इसी बिल पर (नेट अटके तो दूसरे बिल की अर्ज़ी न रुके) */try{await SF.sendCancelReq0(b,why)}finally{delete SF._crB[b.no]}};
+SF.sendCancelReq0=async function(b,why){
+  /* 23-11: साथी सीधे रद्द नहीं कर सकते (सर्वर-नियम: रद्द सिर्फ़ मालिक) — पहले कोशिश करके बिल पल भर को "रद्द" दिखता था; अब सीधी अर्ज़ी */
+  let done=false;
+  if(S.isOwner){done=true;try{await SF.doCancel(b,why)}catch(e){done=false}}
+  const req={no:b.no,date:b.date,total:b.total,partyName:b.partyName||"",byName:biller(),by:S.uid||"",reason:why,ts:Date.now(),status:"pending",billBy:b.byName||"",settled:b.settled!==false,done};if(window.SR&&SR.locNow&&SR.locNow())req.loc=SR.locNow();
+  let queued=false;
+  try{if(!S.demo&&S.db)await Promise.race([S.db.collection("cancelReq").doc(b.no).set(req),new Promise((_,rj)=>setTimeout(()=>rj({code:"slow"}),7000))])}
+  catch(e){if(e&&e.code==="slow")queued=true;else if(!done){toast("अर्ज़ी नहीं गई: "+(e.code||"")+" — नेट देखकर दोबारा दबाएँ");return}}
+  S.cancelReqs=(S.cancelReqs||[]).filter(r=>r.id!==b.no).concat([{id:b.no,...req,_local:queued}]);
+  const txt=`🚫 *बिल ${done?"रद्द किया गया":"रद्द करने की अर्ज़ी"}*\n177 वेट कैंटीन\n━━━━━━━━━━━━\n🧾 बिल नं: ${b.no}\n📅 ${fdate(b.date)} · ${ftime(b.ts)}\n👤 ग्राहक: ${b.partyName||""}\n💰 रकम: ₹${b.total}\n🛒 ${(b.lines||[]).map(l=>l.name+" "+fq(l.qty,l.unit)).join(", ")}\n📝 वजह: ${why}\n🧑‍🌾 ${done?"रद्द किया":"अर्ज़ी भेजी"}: ${biller()} · ${ftime(Date.now())}\n━━━━━━━━━━━━\n${done?"माल स्टॉक में वापस जुड़ गया। ठीक न लगे तो ऐप की \"रिपोर्ट\" से बिल वापस चालू कर सकते हैं।":"विक्रम जी, ऐप की \"रिपोर्ट\" में मंज़ूर करें।"}`;
+  closeSheet();try{renderPane()}catch(x){}
+  toast(done?"🚫 बिल "+b.no+" रद्द — माल स्टॉक में वापस · विक्रम जी को सूचना गई":queued?"📴 अर्ज़ी फोन में — नेट आते ही विक्रम जी को जाएगी":"📩 अर्ज़ी विक्रम जी को गई — बिल अब उनके पास, आपकी सूची से हटा");
+  const ph=String(S.settings.ownerPh||"").replace(/\D/g,"").slice(-10);
+  if(ph.length===10)setTimeout(()=>{SB.waNotice&&SB.waNotice(txt,ph)},400);
+};
+SF.cancelReqsHTML=function(){
+  if(!S.isOwner||!S.cancelReqs.length)return "";const L=S.cancelReqs,nReq=L.filter(r=>r.done===false).length;
+  const cust=r=>{const n=String(r.partyName||"").trim();return !n||n==="VIP ग्राहक"?"VIP ग्राहक":n};
+  return `<div class="card2" style="border:2px solid var(--chili)"><h3 style="color:var(--chili)">🚫 ${nReq===L.length?"बिल रद्द करने की अर्ज़ी":nReq?"रद्द बिल और अर्ज़ी":"साथी ने बिल रद्द किए"} (${L.length})</h3>
+  ${L.map(r=>`<div class="creq-row"><div data-crview="${esc(r.id)}" role="button" tabindex="0" style="cursor:pointer"><b>${esc(r.no)} · ${rs(r.total)} ${r.done===false?'<span class="pill red">अर्ज़ी — आपके फ़ैसले का इंतज़ार</span>':'<span class="pill red">रद्द हो गया</span>'}</b><span class="note">${fdate(r.date)} · ${ftime(r.ts)} · 👤 ${esc(cust(r))} · बिल बनाया ${esc(r.billBy||"")} · ${r.done===false?"अर्ज़ी भेजी":"रद्द किया"} ${esc(r.byName||"")}</span><span>📝 ${esc(r.reason)} <u style="color:var(--chili)">· बिल देखें ›</u></span></div>
+    <div class="row2" style="margin:0">${r.done===false?`<button class="big" data-crview="${esc(r.id)}" style="background:var(--chili);color:#fff">✓ रद्द करें</button><button class="big ghost" data-crdo="0" data-crid="${esc(r.id)}">✗ मना करें</button>`:`<button class="big" data-crdo="1" data-crid="${esc(r.id)}">✓ ठीक है, देख लिया</button><button class="big ghost" data-crview="${esc(r.id)}">↩ गलत — बिल वापस चालू</button>`}</div></div>`).join("")}</div>`;
+};
+SF.decideCancel=async function(id,ok){
+  const r=(S.cancelReqs||[]).find(x=>x.id===id);if(!r){toast("यह अर्ज़ी पहले ही निपट चुकी है");return false}
+  SF._dcB=SF._dcB||{};if(SF._dcB[id]){toast("⏳ इस अर्ज़ी का फ़ैसला सेव हो रहा है…");return false}SF._dcB[id]=1;/* 24-11: रोक सिर्फ़ इसी अर्ज़ी पर */
+  try{
+    if(ok){const ref=S.db.doc("days/"+r.date+"/bills/"+r.no);const g=await ref.get();if(!g.exists){toast("⏳ बिल अभी सर्वर पर नहीं पहुँचा (साथी के फोन में नेट नहीं) — थोड़ी देर बाद दबाएँ");return false}const b=g.data();
+      if(!b.cancelled){const ch={cancelled:true,cancelledBy:S.uid||"",cancelByName:biller(),cancelReason:"अर्ज़ी: "+r.reason+" ("+r.byName+")",cancelTs:Date.now()};await ref.update(ch);
+        SF._lastCx={no:r.no,paid:b.settled!==false?r2(num(b.pay&&b.pay.cash)+num(b.pay&&b.pay.upi)):0};
+        const lb=(S.dayBills||[]).find(x=>x.no===r.no);if(lb)Object.assign(lb,ch);
+        if(b.pay&&b.pay.udhar>0){try{G.okdel.add(b.no)}catch(x){}try{await S.db.doc("ledger/"+b.no).delete()}catch(e){}S.ledger=(S.ledger||[]).filter(l=>l.id!==b.no)}
+        await adjStock(trackedPairs(SF.cancelLines(b),1),"रद्द बिल "+b.no)}}
+    if(!ok){const ref=S.db.doc("days/"+r.date+"/bills/"+r.no);const g=await ref.get();const b=g.exists?g.data():null;
+      if(b&&b.cancelled){await ref.update({cancelled:false,restoredTs:Date.now(),restoredBy:S.uid||"",cancelNote:"रद्द वापस — "+(b.cancelReason||"")});
+        if(b.pay&&b.pay.udhar>0&&b.partyId)await S.db.collection("ledger").doc(b.no).set({ts:b.ts,date:b.date,partyId:b.partyId,partyName:b.partyName||"",type:"udhar",amt:b.pay.udhar,billNo:b.no,by:b.by||"",byName:b.byName||"",restored:true});
+        await adjStock(trackedPairs(SF.cancelLines(b),-1),"रद्द वापस "+b.no)}}
+    await S.db.doc("cancelReq/"+id).update({status:ok?"approved":"rejected",decidedTs:Date.now(),decidedBy:biller()});
+    S.cancelReqs=S.cancelReqs.filter(x=>x.id!==id);try{renderTabs();renderPane(true)}catch(x){}
+    const back=ok&&SF._lastCx&&SF._lastCx.no===r.no?SF._lastCx.paid:0;
+    toast(ok?"✓ बिल "+r.no+" रद्द — माल स्टॉक में वापस"+(back>0?" · ग्राहक को "+rs(back)+" लौटाएँ":""):r.done===false?"↩ अर्ज़ी मना — बिल "+r.no+" चालू है (भुगतान बाकी में दिखेगा)":"↩ बिल "+r.no+" वापस चालू");return true;
+  }catch(e){toast("नहीं हुआ: "+(e.code||e.message||"")+" — नेट देखकर दोबारा दबाएँ");return false}finally{delete SF._dcB[id]}
+};
+
+/* A4 रिपोर्ट में खरीद */
+SF.purchA4HTML=function(){
+  const list=livePurch();if(!list.length)return "";
+  const tot=r2(list.reduce((a,p)=>a+num(p.total),0));
+  const by={};list.forEach(p=>{by[p.pay]=r2((by[p.pay]||0)+num(p.paid));});
+  return `<h2>माल खरीद (${list.length} बिल · ${rs(tot)})</h2><table><tr><th>नं</th><th>दुकान</th><th>किसने</th><th>सामान</th><th class="r">रकम</th><th>भुगतान</th><th>फोटो</th></tr>
+  ${list.map((p,i)=>`<tr><td>${pNo(p,i+1)}</td><td>${esc(p.supName||"")}</td><td>${esc(p.byName||"")}</td><td>${(p.lines||[]).map(l=>`${esc(l.name)} ${fq(l.qty,l.unit)}×${rs(l.rate)}${l.prev&&l.rate>l.prev*1.03?" 🔺":""}`).join(", ")}</td><td class="r">${rs(p.total)}</td><td>${PAY[p.pay]||""}${num(p.due)>0?" · बाकी "+rs(p.due):""}</td><td>${(p.photos||[]).length?(p.photos||[]).map((f,j)=>`<a href="${esc(f.url)}">${j+1}</a>`).join(" "):"—"}</td></tr>`).join("")}</table>
+  <p>भुगतान: ${Object.entries(by).map(([k,v])=>`${PAY[k]||k} ${rs(v)}`).join(" · ")}</p>`;
+};
+/* =============== 💹 हर बिल का मुनाफ़ा (सिर्फ़ मालिक, सूची में — बिल पर नहीं छपता) =============== */
+SF.lineCost=function(l,date){const it=l.id?item(l.id):null;if(!it)return num(l.cost);
+  const b=buyOf(it.id,S.purchHist.filter(p=>!p.cancelled&&p.date===(date||today())));if(b.q>0)return r2(b.a/b.q);
+  if(num(l.cost)>0)return num(l.cost);return num(SF.costOf(it))};
+/* राउंड ऑफ: कुल रकम पूरे रुपये में, जोड़ और कुल का फर्क (संस्था में नहीं) */
+SF.roff=function(b){if(!b||b.mode==="inst")return 0;const sub=b.sub!=null?num(b.sub):(b.lines||[]).reduce((a,l)=>a+num(l.amt),0);const r=r2(num(b.total)-(sub-num(b.disc)));return Math.abs(r)>=0.01&&Math.abs(r)<1?r:0};
+SF.roffTxt=r=>"राउंड ऑफ "+(r>0?"+":"−")+"₹"+Math.abs(r).toFixed(2);
+SF.billProfit=function(b){
+  if(!b||b.cancelled)return null;if(b.mode==="inst")return {p:0,pct:0,inst:true,miss:0};
+  /* जिस सामान का खरीद भाव पता नहीं, उसकी बिक्री मुनाफ़े में नहीं गिनते (पहले पूरी बिक्री मुनाफ़ा दिखती थी) */
+  let p=0,miss=0,missAmt=0;(b.lines||[]).forEach(l=>{if(l.id==="xyz")return;/* 11-12-2026 (विक्रम जी, फ़ैसला 15): XYZ का मुनाफ़ा 0 — पहले पूरी रकम मुनाफ़े में जुड़ती थी */const c=SF.lineCost(l,b.date);if(!(c>0)){miss++;missAmt+=l.free?0:num(l.amt);return}p+=(l.free?0:num(l.amt))-num(l.qty)*c});
+  p=r2(p-num(b.disc)+SF.roff(b));const base=num(b.total)-missAmt;return {p,pct:base>0?Math.round(p/base*100):0,miss,missAmt:r2(missAmt)}};
+SF.billProfitTag=function(b){const x=SF.billProfit(b);if(!x)return "";if(x.inst)return '<small class="pf z">खरीद भाव</small>';
+  return `<small class="pf ${x.p<0?"neg":x.pct<20?"low":""}">${x.p<0?"घाटा":"फायदा"} ₹${Math.abs(Math.round(x.p))} · ${x.pct}%${x.miss?" *":""}</small>`};
+SF.profitKpiHTML=function(L){const P=L.map(SF.billProfit).filter(Boolean);const p=r2(P.reduce((a,x)=>a+x.p,0)),t=r2(L.filter(b=>b.mode!=="inst").reduce((a,b)=>a+num(b.total),0));
+  const lowN=P.filter(x=>!x.inst&&x.pct<20).length,miss=P.some(x=>x.miss);
+  return `<div class="pfk"><span>💹 इन बिलों पर कुल फायदा <small>(सिर्फ़ आपको दिखता है)</small></span><b>${rs(Math.round(p))}</b><small>बिक्री ${rs(t)} · औसत ${t>0?Math.round(p/t*100):0}%${lowN?` · ${lowN} बिल में 20% से कम`:""}${miss?" · * कुछ सामान का खरीद भाव नहीं मिला":""}</small></div>`};
+
+/* =============== 🤖 साथी की कॉपी → AI → ऐप (सिर्फ़ मालिक) =============== */
+SF.PROMPT_DAY=`तुम 177 वेट कैंटीन (कैंटीन, बाड़मेर) के हिसाब-किताब के मुंशी हो।
+मैं साथी (दिनेश जी) की हाथ से लिखी कॉपी के पन्नों की फोटो दे रहा हूँ। इनमें ये हो सकता है:
+(1) माल की खरीद — सामान, किलो/नग × भाव = रकम, और कई लाइनों के ब्रैकेट वाले जोड़
+(2) होटल/संस्था को दिया माल (मारवाड़ रसोई, 177 वेट कैंटीन, डोसा पॉइंट, 177 वेट कैंटीन) — सामान, मात्रा, रकम
+(3) "अवेलेबल माल" = रात को दुकान में बचा माल, और "बेकार/खराब" वाला माल
+(4) बिक्री — ऑनलाइन, कैश, और किस-किस के नाम "बाकी" (उधार)
+(5) खर्च — टैक्सी किराया, भाड़ा, हम्माली वगैरह
+
+नियम (ध्यान से):
+• जो लिखा है वही लिखो — अपनी तरफ़ से कुछ मत जोड़ो, अंदाज़ा मत लगाओ।
+• पन्ने पर लिखी तारीख का महीना अक्सर गलत होता है (जैसे 02/10/26 असल में 02/11/26) — मैं जो तारीख बताऊँ वही लिखो: तारीख = ____ (YYYY-MM-DD)।
+• ग्राम को किलो में बदलो: 500 gm = 0.5, 300 gm = 0.3; "1½" = 1.5, "20½" = 20.5। नग/पीस/Pac/Nos वाले सामान में unit = "pc"।
+• हर खरीद लाइन में मात्रा × भाव खुद गुणा करके देखो; लिखी रकम से न मिले तो वह लाइन "unclear" में भी लिखो (लिखी रकम + तुम्हारा गुणा)।
+• ब्रैकेट वाले जोड़ और कुल जोड़ (जैसे "टोटल माल 6700") भी खुद जोड़कर देखो; न मिले तो "unclear" में लिखो।
+• नाम वैसे ही लिखो जैसे कॉपी में है (जैसे G4, मोटी मिर्च, बिन्स, नारंगी)। जो शब्द पढ़ा न जाए उसके आगे (?) लगाओ।
+• सिर्फ़ नीचे वाला JSON दो — कोई और बात, शीर्षक या समझाइश नहीं।
+
+{"type":"sabji-copy","date":"YYYY-MM-DD",
+ "kharid":[{"name":"खीरा","qty":30,"unit":"kg","rate":30,"amount":900,"shop":""}],
+ "kharidTotalWritten":0,
+ "sanstha":[{"to":"मारवाड़ रसोई","name":"खीरा","qty":5,"unit":"kg","amount":150}],
+ "night":[{"name":"आलू","qty":30,"unit":"kg"}],
+ "kharab":[{"name":"पपीता","qty":2.5,"unit":"kg"}],
+ "sale":{"online":0,"cash":0,"udhar":[{"name":"अफसर मेस","amount":500,"items":""}],"totalWritten":0,"bachatWritten":0},
+ "kharch":[{"what":"टैक्सी किराया","amount":250}],
+ "unclear":["जो पढ़ा न गया या जोड़ न मिला — साफ़ लिखो"]}`;
+SF.PROMPT_NIGHT=`तुम 177 वेट कैंटीन के स्टॉक मुंशी हो। फोटो में साथी की कॉपी का "अवेलेबल माल" (रात को दुकान में बचा माल) वाला पन्ना है, और साथ में "बेकार/खराब" वाला हिस्सा भी हो सकता है।
+नियम:
+• हर सामान जैसा लिखा है वैसे ही, उसकी मात्रा के साथ — अपनी तरफ़ से कुछ मत जोड़ो।
+• ग्राम को किलो में: 500 gm = 0.5, 300 gm = 0.3, 700 gm = 0.7; "1½" = 1.5। नग/पीस/Pac/Nos = unit "pc"। जहाँ सिर्फ़ गिनती है (नारियल, कीवी, मक्का) वहाँ "pc"।
+• "बेकार/खराब" वाली लाइनें "kharab" में, बाकी "night" में।
+• जो पढ़ा न जाए उसके आगे (?) और "unclear" में लिखो।
+• तारीख = ____ (YYYY-MM-DD) — पन्ने की तारीख का महीना गलत हो सकता है, मेरी बताई तारीख लिखो।
+• सिर्फ़ यह JSON दो, और कुछ नहीं:
+{"type":"sabji-night","date":"YYYY-MM-DD","night":[{"name":"आलू","qty":30,"unit":"kg"}],"kharab":[{"name":"पपीता","qty":2.5,"unit":"kg"}],"unclear":[]}`;
+const NAL={"g4":"harimirch","जी4":"harimirch","मिर्ची":"harimirch","मिर्च":"harimirch","हरीमिर्च":"harimirch","मोटीमिर्च":"motimirch","बड़ीमिर्च":"motimirch","बडीमिर्च":"motimirch","शिमला":"shimla","शिमलामिर्च":"shimla","नारंगी":"malta","संतरा":"malta","ऑरेंज":"malta","बिन्स":"beans","बीन्स":"beans","निम्बू":"nimbu","नींबू":"nimbu","पोदीना":"podina","पुदीना":"podina","कोदीना":"podina","मक्का":"makka","स्वीटकॉर्न":"makka","तुरई":"toroi","तोरी":"toroi","तोरई":"toroi","गोभी":"phoolgobhi","फुलगोभी":"phoolgobhi","पतागोभी":"pattagobhi","पत्तागोबी":"pattagobhi","अमरुद":"amrood","अमरूद":"amrood","तरबुज":"tarbooj","तरबूज":"tarbooj","कदु":"kaddu","कद्दू":"kaddu","कड्डू":"kaddu","कीवि":"kiwi","किवी":"kiwi","पपिता":"papita","अनानास":"ananas","पाइनेपल":"ananas","सहजन":"sahjan","सेब":"seb","केला":"kela","धनिया":"dhaniya","मटर":"matar","आलू":"aloo","लालआलू":"lalaloo","प्याज":"pyaj","प्याज़":"pyaj","चुकंदर":"chukandar","चकुन्दर":"chukandar","खीरा":"kheera"};
+const nrm2=s=>String(s||"").toLowerCase().replace(/\(\?\)|\?/g,"").replace(/[\s.\-_()]/g,"").replace(/ं/g,"ं");
+SF.matchItem=function(name){const n=nrm2(name);if(!n)return null;if(NAL[n]&&item(NAL[n]))return item(NAL[n]);
+  const L=S.items.filter(i=>!i.virtual);return L.find(i=>nrm2(i.name)===n)||L.find(i=>nrm2(String(i.name).replace(/\(.*\)/,""))===n)||L.find(i=>(window.SN&&nrm2(SN.en(i))===n))||L.find(i=>nrm2(i.name).includes(n)||n.includes(nrm2(String(i.name).replace(/\(.*\)/,""))))||L.find(i=>String(i.alias||"").toLowerCase().split(/\s+/).includes(String(name).toLowerCase()))||null};
+SF.parseCopy=function(txt){const s=String(txt||"");const i=s.indexOf("{"),j=s.lastIndexOf("}");if(i<0||j<i)throw new Error("JSON नहीं मिला");
+  const o=JSON.parse(s.slice(i,j+1).replace(/[“”]/g,'"'));if(!o||(o.type!=="sabji-copy"&&o.type!=="sabji-night"))throw new Error("type sabji-copy या sabji-night नहीं");return o};
+SF.copyDoc=null;
+SF.loadCopy=function(d){SF.copyDoc=null;if(!S.isOwner||S.demo||!S.db)return;S.db.doc("days/"+d+"/meta/copy").get().then(x=>{SF.copyDoc=x.exists?x.data():null;if(S.tab==="day")renderDay()}).catch(()=>{})};
+SF.copyCardHTML=function(){
+  if(!S.isOwner)return "";const C=SF.copyDoc&&SF.copyDoc.day,N=SF.copyDoc&&SF.copyDoc.night;
+  const yd=dayAdd(today(),-1),d=S.billsDate;
+  return `<div class="card2 cpy"><h3>🤖 साथी की कॉपी → AI → ऐप</h3>
+  <div class="cpd"><span>📅 पन्ना किस दिन का है?</span><div class="rt-chips">${[[today(),"आज"],[yd,"कल"]].map(([v,t])=>`<button class="chip" data-cpday="${v}" aria-pressed="${d===v}">${t} · ${fdate(v).slice(0,5)}</button>`).join("")}<input class="inp" type="date" id="cpyDate" value="${d}" aria-label="पन्ने की तारीख"></div>
+  <b class="cpd-now">अभी चुनी तारीख: ${fdate(d)}</b></div>
+  <p class="note" style="margin:6px 0">① ऊपर पन्ने की तारीख चुनें ② प्रॉम्प्ट कॉपी करें — उसमें यही तारीख अपने-आप लिखी होगी ③ AI (Claude / ChatGPT / Gemini) में पन्नों की फोटो + प्रॉम्प्ट ④ AI का JSON यहाँ चिपकाएँ — यह इसी तारीख में सेव होगा, पन्ने पर लिखी गलत तारीख से फर्क नहीं पड़ेगा। यह सिर्फ़ आपको दिखता है।</p>
+  <div class="row2" style="margin:0"><button class="big ghost" data-cpp="day">📋 पूरे दिन का प्रॉम्प्ट</button><button class="big ghost" data-cpp="night">📋 सिर्फ़ रात का स्टॉक</button></div>
+  <textarea class="inp" id="cpyIn" rows="3" placeholder="AI का जवाब (JSON) यहाँ चिपकाएँ" style="margin-top:8px;width:100%"></textarea>
+  <button class="big" data-cpsave style="margin-top:6px">✓ पढ़ें और सेव करें</button>
+  ${C||N?SF.copyCompareHTML(C,N):""}</div>`;
+};
+function sumA(L,f){return r2((L||[]).reduce((a,x)=>a+num(f(x)),0))}
+SF.copyCompareHTML=function(C,N){
+  const bills=S.dayBills.filter(b=>!b.cancelled),sale=bills.filter(b=>b.mode!=="inst");
+  const app={upi:sumA(sale,b=>b.pay&&b.pay.upi),cash:sumA(sale,b=>b.pay&&b.pay.cash),ud:sumA(sale,b=>b.pay&&b.pay.udhar),tot:sumA(sale,b=>b.total),inst:sumA(bills.filter(b=>b.mode==="inst"),b=>b.total)};
+  const row=(t,a,b)=>{const d=r2(num(a)-num(b));return `<tr><td>${t}</td><td class="r">${rs(a)}</td><td class="r">${rs(b)}</td><td class="r ${Math.abs(d)>5?"bad":""}">${d>0?"+":""}${rs(d)}</td></tr>`};
+  let h="";
+  if(C){const cs=C.sale||{},cud=sumA(cs.udhar,x=>x.amount),ctot=r2(num(cs.online)+num(cs.cash)+cud);
+    h+=`<h4>🧾 बिक्री — कॉपी बनाम ऐप</h4><table class="cpt"><tr><th></th><th class="r">कॉपी</th><th class="r">ऐप</th><th class="r">फर्क</th></tr>${row("ऑनलाइन / UPI",cs.online,app.upi)}${row("नकद",cs.cash,app.cash)}${row("उधार",cud,app.ud)}${row("<b>कुल</b>",ctot,app.tot)}</table>
+    ${Math.abs(ctot-app.tot)>5?`<p class="ud-w">⚠ कॉपी में ${rs(ctot)} की बिक्री, ऐप में ${rs(app.tot)} के बिल — ${rs(Math.abs(r2(ctot-app.tot)))} ${ctot>app.tot?"की बिक्री बिना बिल के":"का फर्क"}</p>`:""}
+    ${(()=>{const A={};(S.ledger||[]).filter(l=>l.date===S.billsDate&&l.type==="udhar").forEach(l=>A[l.partyName]=(A[l.partyName]||0)+num(l.amt));const K=new Set([...(cs.udhar||[]).map(x=>x.name),...Object.keys(A)]);
+      return K.size?`<p class="note" style="margin:4px 0 0">📒 उधार: ${[...K].map(k=>{const c=num(((cs.udhar||[]).find(x=>x.name===k)||{}).amount),a=num(A[k]);return `${esc(k)} कॉपी ${rs(c)} / ऐप ${rs(a)}${Math.abs(c-a)>1?" ⚠":""}`}).join(" · ")}</p>`:""})()}`;
+    const PA={};livePurch().forEach(p=>(p.lines||[]).forEach(l=>{const k=l.id||l.name;PA[k]=(PA[k]||0)+num(l.billAmt||l.amt)}));const used=new Set();
+    const pr=(C.kharid||[]).map(x=>{const it=SF.matchItem(x.name);const k=it?it.id:x.name;used.add(k);const a=r2(PA[k]||0),calc=num(x.qty)*num(x.rate);return {n:x.name,it,c:num(x.amount),a,calc,q:x.qty,u:x.unit,r:x.rate}});
+    Object.entries(PA).forEach(([k,a])=>{if(!used.has(k)){const it=item(k);pr.push({n:it?it.name:k,it,c:0,a:r2(a),calc:0})}});
+    const pc=sumA(C.kharid,x=>x.amount),pa=sumA(livePurch(),p=>p.total);
+    h+=`<h4>🛒 खरीद — कॉपी बनाम ऐप</h4><table class="cpt"><tr><th>सामान</th><th class="r">कॉपी</th><th class="r">ऐप</th><th class="r">फर्क</th></tr>${pr.map(x=>{const d=r2(x.c-x.a);const bad=Math.abs(d)>5||(x.calc>0&&Math.abs(x.calc-x.c)>5);return `<tr class="${bad?"bad":""}"><td>${esc(x.n)}${x.it?"":" <small>(ऐप में नहीं मिला)</small>"}${x.calc>0&&Math.abs(x.calc-x.c)>5?` <small>⚠ ${x.q}×${x.r}=${rs(x.calc)}</small>`:""}</td><td class="r">${rs(x.c)}</td><td class="r">${rs(x.a)}</td><td class="r">${d>0?"+":""}${rs(d)}</td></tr>`}).join("")}${row("<b>कुल</b>",pc,pa)}</table>
+    ${num(C.kharidTotalWritten)&&Math.abs(num(C.kharidTotalWritten)-pc)>5?`<p class="ud-w">⚠ कॉपी में कुल ${rs(C.kharidTotalWritten)} लिखा, लाइनों का जोड़ ${rs(pc)}</p>`:""}`;
+    const sc=sumA(C.sanstha,x=>x.amount);if(sc||app.inst)h+=`<h4>🏢 संस्था — कॉपी ${rs(sc)} · ऐप ${rs(app.inst)}</h4>${sc&&!app.inst?`<p class="ud-w">⚠ संस्था का माल ऐप में चालान बनाए बिना गया</p>`:""}<p class="note" style="margin:0">${(C.sanstha||[]).map(x=>esc((x.to?x.to+": ":"")+x.name+" "+x.qty+(x.unit==="pc"?" नग":" kg")+" ₹"+num(x.amount))).join(" · ")}</p>`;
+    const kc=sumA(C.kharch,x=>x.amount);if(kc)h+=`<p class="note">💸 खर्च (कॉपी): ${(C.kharch||[]).map(x=>esc(x.what)+" ₹"+num(x.amount)).join(" · ")} · ऐप में ${rs(sumA(S.kharch,k=>k.amt))}</p>`;
+    if((C.unclear||[]).length)h+=`<p class="ud-w">❓ AI को साफ़ नहीं: ${(C.unclear||[]).map(esc).join(" · ")}</p>`;
+  }
+  const NN=(N&&N.night)||(C&&C.night)||[],KK=(N&&N.kharab)||(C&&C.kharab)||[];
+  if(NN.length){const I=S.stock.items||{};const M=NN.map(x=>({x,it:SF.matchItem(x.name)}));const un=M.filter(m=>!m.it);const appFilled=!!(S.stock&&S.stock.nightTs);
+    h+=`<h4>🌙 रात का बचा माल — कॉपी${appFilled?" बनाम ऐप":""}</h4><div class="mbuy-l">${M.map(({x,it})=>{const a=it&&I[it.id]&&I[it.id].close!==undefined?num(I[it.id].close):null;return `<span>${esc(x.name)} <b>${x.qty}${x.unit==="pc"?" नग":" kg"}</b>${appFilled&&it?(a==null?" · ऐप: —":Math.abs(a-num(x.qty))>0.15?` · ऐप ${a} ⚠`:" ✓"):""}${it?"":" (?)"}</span>`}).join("")}</div>
+    ${KK.length?`<p class="note" style="margin:4px 0 0">🗑️ खराब (कॉपी): ${KK.map(x=>esc(x.name)+" "+x.qty+(x.unit==="pc"?" नग":" kg")).join(" · ")}</p>`:""}
+    ${un.length?`<p class="ud-w">ऐप में नाम नहीं मिला: ${un.map(m=>esc(m.x.name)).join(", ")}</p>`:""}
+    <button class="big" data-cpnight style="margin-top:6px">🌙 कॉपी वाला रात का स्टॉक${KK.length?" + खराबी":""} ऐप में चढ़ाएँ${appFilled?" (जो ऐप में नहीं भरा, सिर्फ़ वही)":""}</button>`}
+  return h;
+};
+SF.copySave=async function(){
+  const t=($("#cpyIn")||{}).value||"";let o;try{o=SF.parseCopy(t)}catch(e){toast("❌ "+e.message+" — AI का पूरा जवाब चिपकाएँ");return}
+  const aiDate=o.date;o.date=S.billsDate;/* तारीख हमेशा ऐप में चुनी हुई — पन्ने/AI की तारीख नहीं */
+  if(aiDate&&aiDate!==S.billsDate)toast("ℹ️ AI ने तारीख "+aiDate+" लिखी थी — "+fdate(S.billsDate)+" में सेव कर रहे हैं");
+  const doc={...(SF.copyDoc||{}),ts:Date.now(),by:biller()};if(o.type==="sabji-night")doc.night=o;else doc.day=o;
+  try{await S.db.doc("days/"+S.billsDate+"/meta/copy").set(doc);SF.copyDoc=doc;toast("✓ कॉपी का हिसाब सेव — नीचे मिलान देखें");renderDay()}catch(e){toast("सेव नहीं हुआ: "+(e.code||""))}
+};
+SF.copyApplyNight=async function(){
+  const C=SF.copyDoc||{};const NN=(C.night&&C.night.night)||(C.day&&C.day.night)||[],KK=(C.night&&C.night.kharab)||(C.day&&C.day.kharab)||[];
+  const items=S.stock.items||(S.stock.items={});const now=Date.now(),by="कॉपी से (AI) · "+biller();let n=0,w=0;
+  NN.forEach(x=>{const it=SF.matchItem(x.name);if(!it)return;const o=items[it.id]||(items[it.id]={});if(o.close!==undefined&&o.close!=="")return;o.close=num(x.qty);o.closeBy=by;o.closeTs=now;o.src="copy";n++});
+  KK.forEach(x=>{const it=SF.matchItem(x.name);if(!it)return;const o=items[it.id]||(items[it.id]={});if(num(o.waste)>0)return;o.waste=num(x.qty);o.wasteSrc="copy";w++;
+    (S.stock.wlog||(S.stock.wlog=[])).push({id:it.id,name:it.name,unit:it.unit,qty:num(x.qty),reason:"कॉपी में खराब लिखा",ts:now,by:S.uid||"",byName:by})});
+  if(!S.stock.nightTs){S.stock.nightBy=by;S.stock.nightTs=now}
+  await saveStock();renderDay();toast("🌙 "+n+" सामान रात के स्टॉक में"+(w?" · "+w+" खराबी":"")+" चढ़ीं");
+};
+SF.setDayDate=function(d){if(!d||d===S.billsDate)return;S.billsDate=d;S.repDate=d;try{subBills()}catch(x){}setTimeout(()=>{try{renderDay()}catch(x){}},300)};
+document.addEventListener("change",e=>{if(e.target.id==="cpyDate"&&e.target.value)SF.setDayDate(e.target.value)});
+document.addEventListener("click",async e=>{
+  const cd=e.target.closest("[data-cpday]");if(cd){SF.setDayDate(cd.dataset.cpday);return}
+  const p=e.target.closest("[data-cpp]");if(p){const t=(p.dataset.cpp==="day"?SF.PROMPT_DAY:SF.PROMPT_NIGHT).replace("तारीख = ____ (YYYY-MM-DD)","तारीख = "+S.billsDate);try{await navigator.clipboard.writeText(t);toast("📋 प्रॉम्प्ट कॉपी हुआ — AI में फोटो के साथ चिपकाएँ")}catch(x){const ta=$("#cpyIn");if(ta){ta.value=t;ta.select()}toast("प्रॉम्प्ट डिब्बे में है — कॉपी कर लें")}return}
+  if(e.target.closest("[data-cpsave]")){SF.copySave();return}
+  if(e.target.closest("[data-cpnight]")){SF.copyApplyNight();return}
+});
+SF.copyAuditText=function(){const C=SF.copyDoc;if(!C)return "";const D=C.day||{},N=C.night||{};const cs=D.sale||{};
+  return `\n## 12. साथी की कॉपी (AI से पढ़ी — मिलान के लिए)\n- बिक्री (कॉपी): ऑनलाइन ₹${num(cs.online)} · नकद ₹${num(cs.cash)} · उधार ${(cs.udhar||[]).map(x=>x.name+" ₹"+num(x.amount)).join(", ")||"—"} · लिखा कुल ₹${num(cs.totalWritten)}\n- खरीद (कॉपी): ${(D.kharid||[]).map(x=>x.name+" "+x.qty+"×"+x.rate+"="+x.amount).join("; ")||"—"} · लिखा कुल ₹${num(D.kharidTotalWritten)}\n- संस्था (कॉपी): ${(D.sanstha||[]).map(x=>(x.to||"")+" "+x.name+" ₹"+x.amount).join("; ")||"—"}\n- रात का बचा (कॉपी): ${((N.night)||D.night||[]).map(x=>x.name+" "+x.qty+(x.unit==="pc"?"नग":"kg")).join(", ")||"—"}\n- खराब (कॉपी): ${((N.kharab)||D.kharab||[]).map(x=>x.name+" "+x.qty).join(", ")||"—"}\n- खर्च (कॉपी): ${(D.kharch||[]).map(x=>x.what+" ₹"+x.amount).join(", ")||"—"}\n- AI को साफ़ नहीं: ${(D.unclear||[]).concat(N.unclear||[]).join("; ")||"—"}\n`};
+/* =============== 📱 Google Pay मिलान (सिर्फ़ मालिक) — GPay Business की CSV फ़ाइल → हर पेमेंट किस बिल का =============== */
+/* 1) नोट में बिल नंबर (बिल वाला QR) 2) वही रकम, बिल से 15 मिनट पहले से 25 मिनट बाद तक 3) ₹1 से कम का फर्क = "लगभग" */
+SF.gp=null;
+SF.loadGpay=function(d){SF.gp=null;if(!S.isOwner||S.demo||!S.db)return;S.db.doc("ownerCfg/gpay_"+d).get().then(x=>{SF.gp=x.exists?x.data():null;if(S.billsDate===d&&(S.tab==="day"||S.tab==="bills"))renderPane()}).catch(()=>{})};
+function csvRows(t){const R=[];let row=[],f="",q=false;t=String(t||"").replace(/^﻿/,"");
+  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);f="";if(row.some(x=>x.trim()))R.push(row);row=[]}else f+=c}
+  row.push(f);if(row.some(x=>x.trim()))R.push(row);return R}
+const noKey=n=>String(n||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+SF.parseGpay=function(text){
+  const R=csvRows(text);if(!R.length)return [];const H=R[0].map(h=>h.trim().toLowerCase());
+  const ix=k=>H.findIndex(h=>h.includes(k));const iN=ix("payer"),iT=ix("creation"),iX=ix("transaction id"),iA=H.findIndex(h=>h==="amount"),iS=ix("status"),iO=ix("notes"),iY=H.findIndex(h=>h==="type"),iV=ix("paid via");
+  if(iT<0||iA<0)return [];
+  return R.slice(1).map(r=>{const tm=(r[iT]||"").trim(),note=(r[iO]||"").trim(),m=noKey(note).match(/BILLNO(SE[A-Z0-9]{6})/);
+    return {name:(r[iN]||"").trim(),ts:new Date(tm.replace(" ","T")+"+05:30").getTime(),date:tm.slice(0,10),txn:(r[iX]||"").trim(),amt:num(r[iA]),ok:iS<0||/success/i.test(r[iS]||""),note,via:((iV>-1?r[iV]:"")+" "+(iY>-1?r[iY]:"")).trim(),bill:m?m[1]:""}})
+    .filter(p=>p.ok&&p.amt>0&&p.ts>0);
+};
+/* मिलान — बिल हर बार ताज़ा (नए/बदले बिल भी गिने जाते हैं) */
+SF.gpMatch=function(pays,bills){
+  const B=(bills||[]).filter(b=>!b.cancelled&&b.mode!=="inst"&&num(b.pay&&b.pay.upi)>0);const used=new Set(),out=pays.map(p=>({p,b:null,how:""}));
+  const byK={};B.forEach(b=>byK[noKey(b.no)]=b);
+  out.forEach(o=>{const b=o.p.bill&&byK[o.p.bill];if(b&&!used.has(b.no)){used.add(b.no);o.b=b;o.how=Math.abs(num(b.pay.upi)-o.p.amt)<0.01?"नोट":"नोट (रकम अलग)"}});
+  const pass=(tol,how)=>out.forEach(o=>{if(o.b)return;const c=B.filter(b=>!used.has(b.no)&&Math.abs(num(b.pay.upi)-o.p.amt)<tol&&o.p.ts-b.ts>=-15*60000&&o.p.ts-b.ts<=25*60000).sort((x,y)=>Math.abs(o.p.ts-x.ts)-Math.abs(o.p.ts-y.ts));
+    if(c.length){used.add(c[0].no);o.b=c[0];o.how=how}});
+  pass(0.01,"रकम+समय");pass(1.01,"लगभग");
+  return {rows:out,free:out.filter(o=>!o.b),miss:B.filter(b=>!used.has(b.no)),upiApp:r2(B.reduce((a,b)=>a+num(b.pay.upi),0)),gp:r2(pays.reduce((a,p)=>a+p.amt,0))};
+};
+SF.gpNow=function(){if(!SF.gp||!(SF.gp.pays||[]).length)return null;return SF.gpMatch(SF.gp.pays,S.dayBills)};
+const gpNear=o=>o.how==="लगभग"||o.how==="नोट (रकम अलग)";
+SF.gpTag=function(b){if(!S.isOwner)return "";const M=SF.gpNow();if(!M)return "";const o=M.rows.find(x=>x.b&&x.b.no===b.no);
+  if(o)return `<small class="gp-tag">📱 ${esc(o.p.name)}${gpNear(o)?" · ₹"+o.p.amt:""}</small>`;
+  const last=M.rows.reduce((a,x)=>Math.max(a,x.p.ts),0);
+  return num(b.pay&&b.pay.upi)>0&&!b.cancelled&&b.mode!=="inst"&&b.ts<=last?`<small class="gp-tag bad">🚨 UPI नहीं आया</small>`:""};
+SF.gpayCardHTML=function(){
+  if(!S.isOwner)return "";const M=SF.gpNow(),d=S.billsDate;
+  const head=`<div class="card2 gpc"><h3>📱 Google Pay मिलान <small class="note">· सिर्फ़ आपको</small></h3>
+  <p class="note" style="margin:0 0 6px">Google Pay Business → Transactions → डाउनलोड (CSV) → यहाँ फ़ाइल चुनें। हर पेमेंट अपने बिल से मिलेगा, बिल पर भरने वाले का नाम जुड़ेगा।</p>
+  <label class="big ghost gp-file">📂 Google Pay फ़ाइल चुनें<input type="file" id="gpFile" accept=".csv,text/csv,text/plain" hidden></label>`;
+  if(!M)return head+`<p class="note" style="margin:6px 0 0">${fdate(d)} की कोई फ़ाइल अभी नहीं डाली।</p></div>`;
+  const ok=M.rows.filter(o=>o.b),near=ok.filter(gpNear),fr=r2(M.free.reduce((a,o)=>a+o.p.amt,0)),ms=r2(M.miss.reduce((a,b)=>a+num(b.pay.upi),0));
+  const last=M.rows.reduce((a,o)=>Math.max(a,o.p.ts),0),df=r2(M.gp-M.upiApp);
+  return head+`<div class="gp-sum"><div><span>Google Pay में आया</span><b>${rs(M.gp)}</b><small>${M.rows.length} पेमेंट · ${ftime(last)} तक</small></div><div><span>बिलों में UPI</span><b>${rs(M.upiApp)}</b><small>फर्क ${df>=0?"+":"−"}${rs(Math.abs(df))}</small></div><div><span>✅ बिल से मिले</span><b>${ok.length}</b><small>${near.length?near.length+" लगभग":"सब पक्के"}</small></div></div>
+  ${M.free.length?`<div class="gp-l bad"><b>⚠ पैसा आया, पर बिल नहीं मिला — ${M.free.length} · ${rs(fr)}</b>${M.free.map(o=>`<span>${ftime(o.p.ts)} · ${esc(o.p.name)} · <b>${rs(o.p.amt)}</b>${o.p.bill?" · नोट में बिल "+esc(o.p.bill):""}</span>`).join("")}<small>पूछें: किस चीज़ का पैसा है? (पुरानी उधारी, बिना बिल की बिक्री?)</small></div>`:""}
+  ${M.miss.length?`<div class="gp-l bad"><b>🚨 बिल में UPI लिखा, पर पैसा नहीं आया — ${M.miss.length} · ${rs(ms)}</b>${M.miss.map(b=>`<span>${ftime(b.ts)} · ${esc(b.no)} · ${esc(b.byName||"")} · <b>${rs(b.pay.upi)}</b>${b.ts>last?" · (फ़ाइल के बाद का बिल)":""}</span>`).join("")}<small>या तो नकद लिया गया, या पैसा आया ही नहीं — साथी से पूछें।</small></div>`:""}
+  ${near.length?`<div class="gp-l"><b>≈ लगभग मिले (रकम में थोड़ा फर्क)</b>${near.map(o=>`<span>${esc(o.b.no)} बिल ${rs(o.b.pay.upi)} · आया ${rs(o.p.amt)} · ${esc(o.p.name)}</span>`).join("")}</div>`:""}
+  ${!M.free.length&&!M.miss.length?`<p class="ok" style="margin:6px 0 0">✅ हर UPI बिल का पैसा आया, हर पेमेंट का बिल मिला</p>`:""}</div>`;
+};
+SF.gpAuditText=function(){const M=SF.gpNow();if(!M)return "Google Pay फ़ाइल नहीं डाली गई।";
+  const ok=M.rows.filter(o=>o.b);
+  return `- Google Pay में आया: ₹${M.gp} (${M.rows.length} पेमेंट) · ऐप के बिलों में UPI: ₹${M.upiApp} · फर्क ₹${r2(M.gp-M.upiApp)}
+- बिल से मिले: ${ok.length} (${ok.filter(o=>o.how==="नोट").length} बिल नंबर से, ${ok.filter(o=>o.how==="रकम+समय").length} रकम+समय से, ${ok.filter(gpNear).length} लगभग)
+- पैसा आया पर बिल नहीं: ${M.free.length?M.free.map(o=>ftime(o.p.ts)+" "+o.p.name+" ₹"+o.p.amt).join("; "):"कोई नहीं"}
+- बिल में UPI पर पैसा नहीं आया: ${M.miss.length?M.miss.map(b=>b.no+" "+ftime(b.ts)+" "+(b.byName||"")+" ₹"+num(b.pay.upi)).join("; "):"कोई नहीं"}
+- लगभग: ${ok.filter(gpNear).map(o=>o.b.no+" बिल ₹"+num(o.b.pay.upi)+" आया ₹"+o.p.amt).join("; ")||"—"}`};
+SF.importGpay=async function(text){
+  if(!S.isOwner)return;const P=SF.parseGpay(text);if(!P.length){toast("इस फ़ाइल में Google Pay के पेमेंट नहीं मिले — सही CSV फ़ाइल चुनें");return}
+  const by={};P.forEach(p=>(by[p.date]=by[p.date]||[]).push(p));const dates=Object.keys(by).sort();let named=0;
+  for(const d of dates){
+    let old=[];if(d===S.billsDate&&SF.gp)old=SF.gp.pays||[];else if(!S.demo&&S.db){try{const x=await S.db.doc("ownerCfg/gpay_"+d).get();old=(x.exists&&x.data().pays)||[]}catch(e){}}
+    const seen=new Set(old.map(p=>p.txn));const pays=[...old,...by[d].filter(p=>!seen.has(p.txn))].sort((a,b)=>b.ts-a.ts);
+    let bills=d===S.billsDate?S.dayBills:null;
+    if(!bills&&!S.demo&&S.db){try{const q=await S.db.collection("days/"+d+"/bills").get();bills=q.docs.map(x=>x.data())}catch(e){bills=[]}}
+    const M=SF.gpMatch(pays,bills||[]);
+    const doc={date:d,pays,ts:Date.now(),by:S.uid||"",n:pays.length};
+    if(!S.demo&&S.db){try{await S.db.doc("ownerCfg/gpay_"+d).set(doc)}catch(e){toast("सेव नहीं हुआ: "+(e.code||""));return}}
+    for(const o of M.rows){if(!o.b||(o.b.upiPayer&&o.b.upiPayer.txn===o.p.txn))continue;const up={name:o.p.name,txn:o.p.txn,amt:o.p.amt,ts:o.p.ts,how:o.how};o.b.upiPayer=up;named++;
+      if(!S.demo&&S.db)try{await S.db.doc("days/"+d+"/bills/"+o.b.no).update({upiPayer:up})}catch(e){}}
+    if(d===S.billsDate)SF.gp=doc;
+  }
+  const d=dates[dates.length-1];
+  if(d!==S.billsDate&&SF.setDayDate)SF.setDayDate(d);else renderPane();
+  const M=SF.gpNow();
+  toast("📱 "+P.length+" पेमेंट पढ़े · "+named+" बिलों पर नाम जुड़ा"+(M&&(M.free.length||M.miss.length)?" · ⚠ "+(M.free.length+M.miss.length)+" बेमेल":""));
+};
+document.addEventListener("change",e=>{if(e.target.id!=="gpFile")return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>SF.importGpay(String(r.result||""));r.readAsText(f);e.target.value=""});
+/* 💵 रात की गल्ला गिनती — मालिक को अपने-आप नतीजा (साथी को "होना चाहिए" कभी नहीं दिखता) */
+SF.watchClose=function(d){if(SF._unC)try{SF._unC()}catch(e){}SF._ct=undefined;if(!S.isOwner||S.demo||!S.db||d!==today())return;
+  SF._unC=S.db.doc("days/"+d+"/meta/close").onSnapshot(x=>{const v=x.exists?x.data():null;const k=v&&v.counted!=null&&v.counted!==""?String(v.counted)+"|"+(v.ts||""):"";
+    if(SF._ct!==undefined&&k&&k!==SF._ct&&v.by!==S.uid)setTimeout(()=>{S.close=v;const c=cashCalc(d);const bad=c.diff!=null&&c.diff<-5;
+      toast((bad?"🚨 ":"💵 ")+(v.byName||"साथी")+" ने ₹"+c.counted+" गिना · होना चाहिए ₹"+c.expected+" → "+(c.diff===0?"ठीक":(c.diff>0?"+₹"+c.diff+" ज़्यादा":"₹"+Math.abs(c.diff)+" कम")));if(bad)try{beep(false)}catch(e){}},900);
+    SF._ct=k},()=>{})};
+SF.gallaTileHTML=function(){if(!S.isOwner)return "";const c=cashCalc(S.billsDate);
+  return `<div><span>💵 गल्ला गिनती</span><b>${c.counted==null?"— अभी नहीं":rs(c.counted)}</b><small>होना चाहिए ${rs(c.expected)}${c.diff!=null?" · "+(c.diff===0?"✅ ठीक":c.diff>0?"+"+rs(c.diff):"🚨 "+rs(Math.abs(c.diff))+" कम"):""}${S.close&&S.close.byName&&c.counted!=null?" · "+esc(S.close.byName):""}</small></div>`};
+/* 🛒 साथी को छोटी याद: आज की माल खरीद ऐप में नहीं डली (पहली 15 मिनट बाद, फिर हर 45 मिनट; 9 से 10 बजे रात तक) */
+SF.nobuy=null;
+SF.loadNobuy=function(d){SF.nobuy=null;if(S.demo||!S.db)return;S.db.doc("days/"+d+"/meta/nobuy").get().then(x=>{SF.nobuy=x.exists?x.data():null}).catch(()=>{})};
+SF.buyNag=function(force){
+  if(S.isOwner||!S.db||!biller()||S.billsDate!==today())return false;
+  const h=new Date().getHours();if(!force&&(h<9||h>=22))return false;
+  if(livePurch().length||SF.nobuy)return false;
+  if(document.querySelector("#sheet .scrim")||document.getElementById("buyNag"))return false;
+  const k="se_nag_"+today();let last=0;try{last=+localStorage.getItem(k)||0}catch(e){}
+  if(!force&&Date.now()-last<45*60000)return false;
+  try{localStorage.setItem(k,String(Date.now()))}catch(e){}
+  const el=document.createElement("div");el.id="buyNag";el.className="buynag";el.setAttribute("role","status");
+  el.innerHTML=`<b>🛒 आज की माल खरीद अभी ऐप में नहीं डली</b><span>${esc(biller())} जी, जब भी फ्री हों — बाहर से खरीदा माल "खरीद" में डाल दें 🙏</span><div><button class="nag-go" data-nag="go">🛒 अभी डालें</button><button data-nag="later">⏰ बाद में</button><button data-nag="none">आज खरीद नहीं हुई</button></div>`;
+  document.body.appendChild(el);return true;
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nag]");if(!b)return;const k=b.dataset.nag;const el=document.getElementById("buyNag");if(el)el.remove();
+  if(k==="go"){const t=document.querySelector('[data-tab="kharid"]');if(t)t.click()}
+  if(k==="none"){const d={by:S.uid||"",byName:biller(),ts:Date.now()};SF.nobuy=d;if(!S.demo&&S.db)S.db.doc("days/"+today()+"/meta/nobuy").set(d).catch(()=>{});toast("ठीक है — आज खरीद की याद नहीं आएगी")}});
+setTimeout(()=>{try{SF.buyNag()}catch(e){}},15*60000);setInterval(()=>{try{SF.buyNag()}catch(e){}},5*60000);
+
+/* 📑 दिन का हिसाब (मालिक) — खंड-पट्टी */
+const DSEG=[["sar","📊 सार"],["paisa","💵 पैसा"],["maal","📦 माल"],["ai","🤖 कॉपी·AI"]];
+SF.dseg=(()=>{try{return localStorage.getItem("se_dseg")||"sar"}catch(e){return "sar"}})();
+SF.dsegHTML=function(){let fl=0,mb=0;try{fl=dayRows().filter(r=>r.active&&r.flag).length}catch(e){}try{mb=SF.missingBuy().length}catch(e){}
+  const c=cashCalc(S.billsDate),gb=c.diff!=null&&c.diff<-5?1:0;const bad={maal:fl+mb,paisa:gb};
+  return `<nav class="dseg" role="tablist" aria-label="दिन का हिसाब — खंड">${DSEG.map(([k,t])=>`<button role="tab" data-dseg="${k}" aria-pressed="${SF.dseg===k}">${t}${bad[k]?`<i>${bad[k]}</i>`:""}</button>`).join("")}</nav>${window.SR&&SR.quickStripHTML?SR.quickStripHTML():""}`};
+SF.dsegApply=function(){const el=$("#p-day");if(!el)return;if(S.isOwner)el.dataset.dsec=SF.dseg;else delete el.dataset.dsec;
+  const h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--hdrh",h.offsetHeight+"px")};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dseg]");if(!b)return;SF.dseg=b.dataset.dseg;try{localStorage.setItem("se_dseg",SF.dseg)}catch(x){}
+  document.querySelectorAll("[data-dseg]").forEach(x=>x.setAttribute("aria-pressed",x===b));SF.dsegApply();if(SF.dseg==="sar"&&window.SR&&SR.miniInit)SR.miniInit();
+  const n=document.querySelector(".dseg");if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:"start"})});
+/* =============== 🧾 आज के बिल (मालिक) — ऊपर टिके फिल्टर + तारीख "से–तक" =============== */
+SF.bf={mode:"all",who:"",q:"",from:"",to:""};
+SF.rng={key:"",bills:[],loading:false};
+const dayList=(a,b)=>{const L=[];let d=a;for(let i=0;i<93&&d<=b;i++){L.push(d);d=dayAdd(d,1)}return L};
+SF.fetchRange=async function(from,to){const key=from+"|"+to;if(SF.rng.key===key&&!SF.rng.loading&&Date.now()-(SF.rng.ts||0)<120000)return SF.rng.bills;
+  SF.rng={key,bills:SF.rng.key===key?SF.rng.bills:[],loading:true,ts:0};let out=[];
+  try{for(const d of dayList(from,to)){if(d===S.billsDate){out=out.concat(S.dayBills.map(b=>({...b,date:b.date||d})));continue}
+      if(S.demo||!S.db)continue;const q=await S.db.collection("days/"+d+"/bills").get();out=out.concat(q.docs.map(x=>({...x.data(),date:x.data().date||d})))}}catch(e){}
+  SF.rng={key,bills:out,loading:false,ts:Date.now()};return out};
+const BF=[["all","सब"],["cash","💵 नकद"],["upi","📱 UPI"],["udhar","📒 उधार"],["inst","🏢 संस्था"],["pend","⏳ बाकी"],["cancel","🚫 रद्द"],["phone","☎️ नंबर वाले"],["edit","✏️ बदले गए"]];
+const bfOk={all:b=>true,cash:b=>!b.cancelled&&num(b.pay&&b.pay.cash)>0,upi:b=>!b.cancelled&&num(b.pay&&b.pay.upi)>0,udhar:b=>!b.cancelled&&num(b.pay&&b.pay.udhar)>0,inst:b=>!b.cancelled&&b.mode==="inst",
+  pend:b=>!b.cancelled&&b.settled===false&&!SF.crOf(b.no),cancel:b=>!!b.cancelled||!!SF.crOf(b.no),phone:b=>String(b.custPhone||"").length===10,edit:b=>num(b.editCount)>0};
+SF.bfRange=function(){const f=SF.bf,from=f.from||S.billsDate,to=f.to||S.billsDate;if(from===to)return [S.billsDate,S.billsDate];return from<=to?[from,to]:[to,from]};
+SF.renderBills=function(){
+  const el=$("#p-bills");if(!el)return;const f=SF.bf,[from,to]=SF.bfRange(),multi=from!==to;
+  let all=multi?(SF.rng.key===from+"|"+to?SF.rng.bills:null):S.dayBills;
+  if(multi&&(!all||Date.now()-(SF.rng.ts||0)>120000)&&!SF.rng.loading){SF.fetchRange(from,to).then(()=>{if(S.tab==="bills")SF.renderBills()})}
+  all=(all||[]).slice().sort((a,b)=>b.ts-a.ts);
+  const q=f.q.trim().toLowerCase();
+  const base=all.filter(b=>(!f.who||b.byName===f.who)&&(!q||[b.no,b.partyName,b.custName,b.custPhone,(b.upiPayer||{}).name,(b.lines||[]).map(l=>l.name).join(" ")].join(" ").toLowerCase().includes(q)));
+  const list=base.filter(bfOk[f.mode]||bfOk.all),live=list.filter(b=>!b.cancelled);
+  const sum=k=>r2(live.reduce((a,b)=>a+num(b.pay&&b.pay[k]),0)),saleT=r2(live.filter(b=>b.mode!=="inst").reduce((a,b)=>a+num(b.total),0)),instT=r2(live.filter(b=>b.mode==="inst").reduce((a,b)=>a+num(b.total),0));
+  const who=[...new Set(all.map(b=>b.byName).filter(Boolean))];
+  const y=dayAdd(today(),-1),mStart=today().slice(0,8)+"01";
+  /* 06-12 (विक्रम जी: "हर तारीख पर 7 दिन और वित्त वर्ष"): + 30 दिन · पिछला महीना · वित्त वर्ष (1 अप्रैल से) */
+  const pmEnd=dayAdd(mStart,-1),pmStart=pmEnd.slice(0,8)+"01",fy=(+today().slice(5,7)>=4?+today().slice(0,4):+today().slice(0,4)-1)+"-04-01";
+  const qk=[[today(),today(),"आज"],[y,y,"कल"],[dayAdd(today(),-6),today(),"7 दिन"],[dayAdd(today(),-29),today(),"30 दिन"],[mStart,today(),"इस महीने"],[pmStart,pmEnd,"पिछला महीना"],[fy,today(),"📅 वित्त वर्ष"]];
+  el.innerHTML=liveHTML()+`<div class="bfbar">
+    <div class="bf-r">${qk.map(([a,b,t])=>`<button class="chip" data-bfq="${a}|${b}" aria-pressed="${from===a&&to===b}">${t}</button>`).join("")}
+      <label class="bf-d">से<input type="date" id="bfFrom" value="${from}"></label><label class="bf-d">तक<input type="date" id="bfTo" value="${to}"></label></div>
+    <div class="bf-r">${BF.map(([k,t])=>{const n=base.filter(bfOk[k]).length;return k!=="all"&&!n?"":`<button class="chip" data-bfm="${k}" aria-pressed="${f.mode===k}">${t} <small>${n}</small></button>`}).join("")}</div>
+    <div class="bf-r"><input class="inp bf-q" id="bfQ" type="search" value="${esc(f.q)}" placeholder="🔍 बिल नं / ग्राहक / नंबर / सामान" autocomplete="off">${who.length>1?`<select class="inp bf-w" id="bfW" aria-label="साथी"><option value="">👥 सब</option>${who.map(w=>`<option ${w===f.who?"selected":""}>${esc(w)}</option>`).join("")}</select>`:""}</div>
+  </div>
+  ${multi&&SF.rng.loading?'<p class="note">⏳ '+fdate(from)+' से '+fdate(to)+' तक के बिल आ रहे हैं…</p>':""}
+  <div class="kpis k4"><div class="kpi"><span>बिल</span><b>${live.length}</b></div><div class="kpi"><span>बिक्री</span><b>${rs(saleT)}</b></div><div class="kpi"><span>नकद</span><b>${rs(sum("cash"))}</b></div><div class="kpi blue"><span>UPI</span><b>${rs(sum("upi"))}</b></div><div class="kpi red"><span>उधार</span><b>${rs(sum("udhar"))}</b></div><div class="kpi"><span>संस्था</span><b>${rs(instT)}</b></div></div>
+  ${SF.profitKpiHTML?SF.profitKpiHTML(live):""}
+  ${window.SRP&&SRP.billsSpark?SRP.billsSpark(live,from,to):""}
+  <div class="list">${list.length?list.map(b=>`<button class="li${b.cancelled?" bcx":""}" data-bill="${esc(b.no)}" data-bdate="${esc(b.date||"")}"><div class="mid"><b>${b.pending?"📴 ":""}${esc(b.partyName)} ${b.rateChanged||b.disc?'<span class="pill red">ध्यान दें</span>':""}${b.cancelled?' <span class="pill red">रद्द</span>':SF.crOf(b.no)?' <span class="pill red">🚫 रद्द-अर्ज़ी</span>':""}</b><span>${multi?fdate(b.date).slice(0,5)+" ":""}${ftime(b.ts)} · ${esc(b.no)} · ${esc(b.byName)} · ${(b.lines||[]).length} चीज़ें${b.custPhone?" · ☎️ "+esc(b.custPhone):""}</span></div><div class="rt">${rs(b.total)}<small>${b.mode==="inst"?"संस्था":b.payMode==="upi"?"UPI":b.payMode==="cash"?"नकद":b.payMode==="split"?"नकद+उधार":b.settled===false?"⏳ बाकी":"उधार"}</small>${!b.cancelled&&SF.billProfitTag?SF.billProfitTag(b):""}${SF.gpTag&&!multi?SF.gpTag(b):""}</div></button>`).join(""):`<div class="empty"><b>इस फिल्टर में कोई बिल नहीं</b>ऊपर फिल्टर बदलें।</div>`}</div>`;
+  const h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--hdrh",h.offsetHeight+"px");
+};
+document.addEventListener("click",e=>{
+  const qb=e.target.closest("[data-bfq]");if(qb){const [a,b]=qb.dataset.bfq.split("|");SF.bf.from=a;SF.bf.to=b;if(a===b&&a!==S.billsDate&&SF.setDayDate){SF.setDayDate(a);return}SF.renderBills();return}
+  const mb=e.target.closest("[data-bfm]");if(mb){SF.bf.mode=mb.dataset.bfm;SF.renderBills();return}
+  const bb=e.target.closest("#p-bills [data-bill]");if(bb&&S.isOwner&&!S.dayBills.find(y=>y.no===bb.dataset.bill)){const x=(SF.rng.bills||[]).find(y=>y.no===bb.dataset.bill);if(x&&typeof showReceipt==="function")showReceipt(x,false)}
+});
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.id==="bfFrom"||t.id==="bfTo"){SF.bf[t.id==="bfFrom"?"from":"to"]=t.value||today();const [a,b]=SF.bfRange();if(a===b&&a!==S.billsDate&&SF.setDayDate){SF.setDayDate(a);return}SF.renderBills();return}
+  if(t.id==="bfW"){SF.bf.who=t.value;SF.renderBills()}});
+document.addEventListener("input",e=>{if(e.target.id!=="bfQ")return;SF.bf.q=e.target.value;clearTimeout(SF._bfT);SF._bfT=setTimeout(()=>{const pos=e.target.selectionStart;SF.renderBills();const x=$("#bfQ");if(x){x.focus();try{x.setSelectionRange(pos,pos)}catch(y){}}},250)});
+
+/* =============== 📅 अवधि रिपोर्ट (मालिक) — से–तक, दिन-वार =============== */
+SF.rr={from:"",to:"",open:false};
+SF.rangeHTML=function(){if(!S.isOwner)return "";const r=SF.rr;const to=r.to||today(),from=r.from||dayAdd(to,-6);const key=from+"|"+to;const B=SF.rng.key===key?SF.rng.bills:null;
+  if(r.open&&!B&&!SF.rng.loading)SF.fetchRange(from,to).then(()=>{if(S.tab==="report")renderReport()});
+  let body="";
+  if(r.open&&B){const days={};B.forEach(b=>{const d=b.date;const o=days[d]||(days[d]={n:0,sale:0,cash:0,upi:0,ud:0,inst:0,pf:0,cx:0});if(b.cancelled){o.cx++;return}o.n++;
+      if(b.mode==="inst")o.inst+=num(b.total);else{o.sale+=num(b.total);o.cash+=num(b.pay&&b.pay.cash);o.upi+=num(b.pay&&b.pay.upi);o.ud+=num(b.pay&&b.pay.udhar);try{o.pf+=num(SF.billProfit(b).p)}catch(x){}}});
+    const D=Object.keys(days).sort();const T={n:0,sale:0,cash:0,upi:0,ud:0,inst:0,pf:0,cx:0};D.forEach(d=>Object.keys(T).forEach(k=>T[k]+=days[d][k]));
+    const per={};B.filter(b=>!b.cancelled&&b.mode!=="inst").forEach(b=>{const o=per[b.byName||"—"]||(per[b.byName||"—"]={n:0,sale:0});o.n++;o.sale+=num(b.total)});
+    const td=v=>`<td class="r">${rs(r2(v))}</td>`;
+    body=D.length?`<div class="tblwrap"><table class="rrt"><thead><tr><th>दिन</th><th class="r">बिल</th><th class="r">बिक्री</th><th class="r">नकद</th><th class="r">UPI</th><th class="r">उधार</th><th class="r">संस्था</th><th class="r">फायदा</th></tr></thead><tbody>
+      ${D.map(d=>{const o=days[d];return `<tr><td>${fdate(d).slice(0,5)}</td><td class="r">${o.n}${o.cx?` <small>(${o.cx} रद्द)</small>`:""}</td>${td(o.sale)}${td(o.cash)}${td(o.upi)}${td(o.ud)}${td(o.inst)}${td(o.pf)}</tr>`}).join("")}
+      <tr class="tot"><td>कुल</td><td class="r">${T.n}</td>${td(T.sale)}${td(T.cash)}${td(T.upi)}${td(T.ud)}${td(T.inst)}${td(T.pf)}</tr></tbody></table></div>
+      <p class="note" style="margin:6px 0 0">रोज़ औसत बिक्री ${rs(r2(T.sale/Math.max(1,D.length)))} · औसत फायदा ${rs(r2(T.pf/Math.max(1,D.length)))} · ${Object.entries(per).map(([k,o])=>esc(k)+": "+o.n+" बिल "+rs(r2(o.sale))).join(" · ")}</p>`:'<p class="note">इन तारीखों में कोई बिल नहीं</p>';}
+  else if(r.open)body='<p class="note">⏳ बिल आ रहे हैं…</p>';
+  return `<div class="card2 rrc"><div class="rr-h"><h3 style="margin:0">📅 अवधि रिपोर्ट</h3><button class="lnk" data-rropen>${r.open?"बंद करें":"खोलें ›"}</button></div>
+    ${r.open?`<div class="bf-r" style="margin:6px 0">${[[dayAdd(today(),-6),today(),"7 दिन"],[today().slice(0,8)+"01",today(),"इस महीने"],[dayAdd(today(),-29),today(),"30 दिन"]].map(([a,b,t])=>`<button class="chip" data-rrq="${a}|${b}" aria-pressed="${from===a&&to===b}">${t}</button>`).join("")}<label class="bf-d">से<input type="date" id="rrFrom" value="${from}"></label><label class="bf-d">तक<input type="date" id="rrTo" value="${to}"></label></div>${body}`:'<p class="note" style="margin:4px 0 0">किसी भी तारीख से किसी तारीख तक — दिन-वार बिक्री, नकद, UPI, उधार, संस्था, फायदा</p>'}</div>`};
+document.addEventListener("click",e=>{if(e.target.closest("[data-rropen]")){SF.rr.open=!SF.rr.open;renderReport();return}
+  const q=e.target.closest("[data-rrq]");if(q){const [a,b]=q.dataset.rrq.split("|");SF.rr.from=a;SF.rr.to=b;renderReport()}});
+document.addEventListener("change",e=>{if(e.target.id==="rrFrom"||e.target.id==="rrTo"){SF.rr[e.target.id==="rrFrom"?"from":"to"]=e.target.value;if(SF.rr.from&&SF.rr.to&&SF.rr.from>SF.rr.to){const t=SF.rr.from;SF.rr.from=SF.rr.to;SF.rr.to=t}renderReport()}});
+
+/* 📒 उधार खाता — खोज + फिल्टर + क्रम (मालिक को रकम वाले फिल्टर; साथी को सिर्फ़ खोज) */
+SF.uf={q:"",mode:"all",sort:"bal"};
+SF.udBarHTML=function(){const f=SF.uf;const M=[["all","सब"],["due","बाकी वाले"],["old","15+ दिन पुराने"],["clear","साफ़"],["hide","🔒 छिपे"]];
+  return `<div class="bfbar udbar"><div class="bf-r"><input class="inp bf-q" id="ufQ" type="search" value="${esc(f.q)}" placeholder="🔍 नाम / नंबर / क्वार्टर" autocomplete="off">${S.isOwner?`<select class="inp bf-w" id="ufS" aria-label="क्रम"><option value="bal" ${f.sort==="bal"?"selected":""}>ज़्यादा बाकी ऊपर</option><option value="age" ${f.sort==="age"?"selected":""}>सबसे पुराना ऊपर</option><option value="name" ${f.sort==="name"?"selected":""}>नाम से</option></select>`:""}</div>
+  ${S.isOwner?`<div class="bf-r">${M.map(([k,t])=>`<button class="chip" data-ufm="${k}" aria-pressed="${f.mode===k}">${t}</button>`).join("")}</div>`:""}</div>`};
+SF.udFilter=function(rows){const f=SF.uf,q=f.q.trim().toLowerCase();let L=rows.filter(r=>!q||[r.name,r.phone,r.qtr].join(" ").toLowerCase().includes(q));
+  if(S.isOwner){const age=r=>{try{return udharAge(r.id)||0}catch(e){return 0}};
+    L=L.filter(r=>f.mode==="all"?true:f.mode==="due"?r.b>0:f.mode==="old"?r.b>0&&age(r)>15:f.mode==="clear"?!r.hide&&r.b<=0:f.mode==="hide"?!!r.hide:true);
+    if(f.sort==="name")L.sort((a,b)=>String(a.name).localeCompare(String(b.name),"hi"));else if(f.sort==="age")L.sort((a,b)=>age(b)-age(a))}
+  return L};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ufm]");if(!b)return;SF.uf.mode=b.dataset.ufm;renderUdhar()});
+document.addEventListener("change",e=>{if(e.target.id==="ufS"){SF.uf.sort=e.target.value;renderUdhar()}});
+document.addEventListener("input",e=>{if(e.target.id!=="ufQ")return;SF.uf.q=e.target.value;clearTimeout(SF._ufT);SF._ufT=setTimeout(()=>{const pos=e.target.selectionStart;renderUdhar();const x=$("#ufQ");if(x){x.focus();try{x.setSelectionRange(pos,pos)}catch(y){}}},250)});
+SF.dayRows=dayRows;SF.lastRate=lastRate;SF.seeLr=seeLr;SF.livePurch=livePurch;SF.viewPurchase=viewPurchase;
+SF.bindKharid();SF.bindLabel();SF.bindDay();SF.bindLabelSettings();
+})();

@@ -1,0 +1,59 @@
+🔥 Firebase की पढ़ाई (Reads) घटाना — 177 MH (फिर भैरव में सिंक)   ·   07-12-2026
+=====================================================================================
+
+समस्या (विक्रम जी, 07-12 सुबह का स्क्रीनशॉट):
+  mh177-canteen = Spark (फ्री) प्लान → रोज़ 50,000 Reads। 07-12 को 10:38 बजे तक 49K (पिछले हफ़्ते का दुगना),
+  Writes 5.6K (20K सीमा, ठीक)। सीमा पार = "Quota exceeded" (RESOURCE_EXHAUSTED) → बिल/सामान अटकते हैं।
+  कोटा रोज़ 13:30 IST (Pacific आधी रात) फिर भरता है। भैरव (bhairav-canteen) पर सिर्फ़ ~400 — कोई दिक्कत नहीं।
+
+मुख्य कारण (जाँचा हुआ):
+  index.html ~2931: db.collection("items").onSnapshot(...) — पूरा संग्रह (≈2000 सामान)।
+  enablePersistence है, पर ऐप दोबारा खुलने/"ऐप अपडेट करें"/restartApp/30 मिनट से ज़्यादा बंद रहने पर
+  Firestore resume-token नहीं चलता → हर फोन हर बार पूरे ~2000 docs दोबारा पढ़ता है (हर doc = 1 read)।
+  कई फोन × दिन में कई बार खुलना × हर push पर अपडेट = 40-50K।
+  छोटे कारण (बाद में देखो): bills के listener (हर फोन हर बिल), रिपोर्ट SRR.fetch (8-8 दिन, लंबी तारीख),
+  se-night.js SNT.load (stockLog where date==आज, दिन में एक बार — फेल हो तो हर मिनट दोबारा कोशिश; इसे भी रोकना)।
+
+✅ 07-12 दोपहर बन गया (इसी चैट ने): web/se-delta.js = window.SDL — नीचे का "तरीका" लगभग वैसा ही, फ़र्क:
+   • अपनी IndexedDB नहीं — Firestore का अपना कैश (enablePersistence) `get({source:"cache"})`, cacheSizeBytes 200 MB।
+   • uts = Date.now()+घड़ी-सुधार (SDL.clock: days/<d>/meta/clk_<uid> serverTimestamp, दिन में 1 बार) — serverTimestamp नहीं, ताकि बिना नेट भी अपना बदलाव तुरंत दिखे।
+   • 15 मिनट की छूट, 3 दिन में एक बार पूरा, याद <90% = पूरा।
+   • चालू: मालिक का फोन SDL.tryOn (हर 30 मिनट) — rulesv/uts1 पढ़ा जाए (नए नियम) + presence में पिछले 3 दिन के हर साथी-फोन पर dv:1 + पुराने docs में uts (रोज़ ≤6000) → settings/main.sdl.on। बंद करना: settings/main.sdl.off=true।
+   • मिटाना (सिर्फ़ मालिक): settings/sdlDel (10 दिन)।  • se-night: फेल पर 10 मिनट रुकना।
+   • tests/mock-firebase.js अब prototype वाला (DocumentReference/WriteBatch/Transaction/CollectionReference) — capGuard भी टेस्ट में चलता है।
+   आगे (बाकी): bills के listener, रिपोर्ट SRR.fetch की पढ़ाई; ☰ → 🔥 में "आज पढ़ा" देखकर तय करना।
+
+लक्ष्य: ऐप खुले तो सामान फोन की याद से तुरंत, Firebase से सिर्फ़ बदला हुआ सामान आए। पढ़ाई ≥60% कम।
+⛔ बिलिंग की गति/सहीपन कभी न बिगड़े। ⛔ पुराना डेटा न मिटे (पत्थर नियम 1)। ⛔ कोई सामान छूटे नहीं।
+
+तरीका (सुझाव — पहले छोटा प्लान बनाकर ही बदलो):
+ 1. हर items doc पर `uts` (ms, Date.now()) — हर लिखाई पर अपने-आप।
+    • सारे items लिखने वाले रास्ते: `grep -n 'collection("items")' web/*.js web/index.html`
+      (≈29 जगह: index.html, se-features, se-online, se-intake, se-pehchan, se-kharid, se-market, se-packs,
+      se-pchk, se-plus, se-route; SPK.apply/migrate.json/applyUpd भी)। एक साझा helper बनाओ (जैसे SE.itemsW(id,data,merge))
+      या हर update/set में uts जोड़ो — एक भी छूटा तो वह बदलाव दूसरे फोन तक नहीं पहुँचेगा।
+    • firestore.rules: items के साथी वाले `onlyKeys([...])` (लाइन ~36-40) में 'uts' जोड़ो, वरना साथी का भाव/रैक/सुधार रुकेगा।
+      ⚠ नियम बदले → विक्रम जी को साफ़ बताओ: दोनों रिपो की firestore.rules (raw लिंक) कॉपी → Firebase कंसोल
+      → mh177-canteen और bhairav-canteen → Firestore → Rules → Publish। नियम चढ़ने से पहले ऐप न जाए (या पुराने नियम में भी चले ऐसा रखो)।
+ 2. एक बार का भराव: मालिक का फोन जिन items में uts नहीं, उनमें uts=अभी लिखे (≈2000 writes, एक बार; batch 400-400,
+    दिन की 20K सीमा में) — meta में निशान ताकि दोबारा न चले।
+ 3. फोन की याद: items + सबसे बड़ा uts → IndexedDB (localStorage 5 MB छोटा पड़ सकता है)। ऐप खुले → याद से S.items तुरंत
+    (_itApply जैसा: sortItems, SR.addVirtual, SSX.merge…), फिर listener सिर्फ़ `where("uts",">",maxUts - 2 मिनट)`।
+    आए docs याद में merge (id से), maxUts आगे।
+ 4. सुरक्षा-जाल: याद खाली/बहुत पुरानी (>3 दिन)/ऐप का बड़ा version बदला/"ताज़ा करें" बटन → एक बार पूरा पढ़ो।
+    मालिक के ☰ या फोन की सेहत (se-health) में "🔄 सामान पूरा ताज़ा करें" बटन। SHL.KEEP का ध्यान (कैश साफ़ करने पर याद मिटे तो पूरा पढ़े — ठीक)।
+ 5. पढ़ाई-गिनती: हर listener/get की docs गिनती (fromCache छोड़कर) days/<d>/meta या फोन में → मालिक को "📊 आज Firebase पढ़ाई ≈"
+    (छोटा, फोन की सेहत में)। ताकि आगे पता चले कौन ज़्यादा पढ़ता है।
+ 6. छोटे सुधार: SNT.load फेल हो तो 10 मिनट रुके; bills/रिपोर्ट के listener जाँचो।
+
+जाँच (पत्थर नियम 3 — www की नकल पर, कभी सीधे web पर नहीं):
+  • नया tests/reads.py: mock-firebase (tests/mock-firebase.js) में where(">") + गिनती। जाँचो: (a) पहली बार पूरा,
+    (b) दोबारा खोलो → items reads ≈0, (c) दूसरे फोन का भाव-बदलाव (uts के साथ) पहुँचे, (d) साथी का onlyKeys वाला update पास,
+    (e) याद मिटाओ → पूरा पढ़े, (f) बिलिंग स्कैन/सेव पहले जितना तेज़ (tests/perf.py)।
+  • पूरे टेस्ट: e2e, slow, perf, packs, pehchan, transfer, night, pchk, sudhar, bbar, layout --strict, a11y … — GitHub पर
+    `.github/design-request` बदलो → design-check → शाखा design-jaanch (summary.txt, tests.txt: 42+ PASS, कोई FAIL नहीं)।
+  • फिर भैरव: `cd bhairav-canteen-app && python3 scripts/mh-sync.py <177 का रास्ता>` → org-guard → टेस्ट → push
+    (mh-sync भैरव का web/data, web/p, migrate.json नहीं छूती)।
+
+आख़िर में: SHURU-YAHAN-SE.md (हिस्से 1-3 + काम-ताला हटाओ), CLAUDE.md में एक लाइन, विक्रम जी को 3-6 लाइन:
+"क्या बदला, ऐप अपडेट करें, नियम बदले तो लिंक"।

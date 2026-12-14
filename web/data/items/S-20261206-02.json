@@ -1,0 +1,26 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261206-02",
+ "date": "2026-12-06",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 06-12 11:00: MEIBAO PADLOCK ₹80 (फोटो से; बारकोड/गिनती नहीं, रैक 11-33 बाकी तालों जैसा)",
+ "items": [
+  {
+   "id": "g-meibao-padlock",
+   "name": "MEIBAO PADLOCK",
+   "short": "MEIBAO PADLOCK",
+   "hi": "मेइबाओ ताला",
+   "brand": "MEIBAO",
+   "alias": "tala lock padlock ताला",
+   "cat": "daily",
+   "sub": "home",
+   "unit": "pc",
+   "mrp": 80,
+   "sale": 80,
+   "rack": "11-33",
+   "ph": "7c24adb5"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261209-04",
+ "date": "2026-12-09",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 09-12: पंचरत्न ₹160 ×10; सनस्टार हल्दी 1kg ₹355; साबुत लाल मिर्च पैकेट ₹230 (पैकेट पर पुराना बारकोड 709351303876)",
+ "items": [
+  {
+   "id": "b8905950004127",
+   "name": "BIKAJI BADAM LACCHA PANCHARATNA",
+   "short": "BIKAJI PANCHARATNA",
+   "hi": "बीकाजी बादाम लच्छा पंचरत्न",
+   "brand": "BIKAJI",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8905950004127",
+   "mrp": 160,
+   "sale": 160,
+   "ph": "69c7808e",
+   "open": {
+    "qty": 10
+   }
+  },
+  {
+   "id": "g-sunstar-haldi-powder-1kg",
+   "name": "SUNSTAR HALDI POWDER 1KG",
+   "short": "SUNSTAR HALDI 1KG",
+   "hi": "सनस्टार हल्दी पाउडर 1 किलो",
+   "brand": "SUNSTAR",
+   "alias": "haldi turmeric हल्दी",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "mrp": 355,
+   "sale": 355,
+   "ph": "a6da8be4"
+  },
+  {
+   "id": "b709351303876",
+   "name": "SABUT LAL MIRCH PACKET",
+   "short": "SABUT LAL MIRCH PKT",
+   "hi": "साबुत लाल मिर्च (पैकेट)",
+   "alias": "lal mirch sukhi red chilli whole साबुत मिर्च",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "709351303876",
+   "mrp": 230,
+   "sale": 230,
+   "ph": "9d0126fe"
+  }
+ ]
+}

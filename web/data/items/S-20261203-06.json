@@ -1,0 +1,17 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261203-06",
+ "date": "2026-12-03",
+ "by": "विक्रम जी",
+ "note": "सुधार: सरप्राइज़ एग के 1 पीस पर बारकोड 8908005285014 (S-20261203-05 में जार से हट गया था पर पीस पर लगा नहीं)",
+ "items": [
+  {
+   "id": "g-krusherz-dodo-surprise-egg-choco-toy-jar-pc",
+   "name": "KRUSHERZ DODO SURPRISE EGG (CHOCO + TOY) 1 PC",
+   "barcode": "8908005285014"
+  }
+ ],
+ "min": "1.221"
+}

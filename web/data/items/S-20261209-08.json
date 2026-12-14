@@ -1,0 +1,42 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261209-08",
+ "date": "2026-12-09",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 09-12 18:59/19:11 (विक्रम जी: ऐड कर दीजिए) — गिनती नहीं बताई",
+ "items": [
+  {
+   "id": "b8908002846041",
+   "name": "GOODRICH PIZZA TOPPING 1KG",
+   "short": "GOODRICH PIZZA TOPPNG 1K",
+   "hi": "गुडरिच पिज़्ज़ा टॉपिंग (चीज़) 1 किलो",
+   "brand": "GOODRICH",
+   "size": "1KG",
+   "alias": "pizza cheese mozzarella topping frozen",
+   "cat": "kirana",
+   "sub": "dairy",
+   "unit": "pc",
+   "barcode": "8908002846041",
+   "mrp": 370,
+   "sale": 370,
+   "ph": "4b028241"
+  },
+  {
+   "id": "b8908009530974",
+   "name": "AGASTYA NOODLES",
+   "short": "AGASTYA NOODLES",
+   "hi": "अगस्त्य नूडल्स",
+   "brand": "AGASTYA",
+   "alias": "noodles chowmein hakka",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8908009530974",
+   "mrp": 40,
+   "sale": 40,
+   "ph": "d3f8ff9d"
+  }
+ ]
+}

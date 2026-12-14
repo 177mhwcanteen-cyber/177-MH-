@@ -1,0 +1,284 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261213-01",
+ "date": "2026-12-13",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 13-12 08:40: DOMS के सारे सामान का बिक्री भाव = MRP से 6% कम (पूरे रुपये), पहले बताए भाव हटाकर",
+ "items": [
+  {
+   "id": "b8904411804740",
+   "name": "DOMS UNICORN STATIONERY KIT",
+   "short": "DOMS UNICORN STATIONERY ",
+   "upd": {
+    "sale": {
+     "from": [
+      150
+     ],
+     "to": 141
+    }
+   }
+  },
+  {
+   "id": "b8904411801831",
+   "name": "DOMS E-RACER ERASER",
+   "short": "DOMS E-RACER ERASER",
+   "upd": {
+    "sale": {
+     "from": [
+      10
+     ],
+     "to": 9
+    }
+   }
+  },
+  {
+   "id": "g-doms-refilo-white-board-marker-box-10-pc-pc",
+   "name": "DOMS REFILO WHITE BOARD MARKER PEN",
+   "short": "DOMS REFILO WHITE BOARD ",
+   "upd": {
+    "sale": {
+     "from": [
+      25.0
+     ],
+     "to": 24
+    }
+   }
+  },
+  {
+   "id": "b8906073774355",
+   "name": "DOMS REFILO WHITE BOARD MARKER BOX (10 PC)",
+   "short": "DOMS REFILO WHITE BOARD ",
+   "upd": {
+    "sale": {
+     "from": [
+      250
+     ],
+     "to": 235
+    }
+   }
+  },
+  {
+   "id": "b8908004279304",
+   "name": "DOMS X-TRA SUPER DARK PENCILS 10 PC",
+   "short": "DOMS X-TRA SUPER DARK PE",
+   "upd": {
+    "sale": {
+     "from": [
+      60
+     ],
+     "to": 56
+    }
+   }
+  },
+  {
+   "id": "b8908000034235",
+   "name": "DOMS PENCIL SHARPENER 20 PC PACK",
+   "short": "DOMS PENCIL SHARPENER 20",
+   "upd": {
+    "sale": {
+     "from": [
+      60
+     ],
+     "to": 56
+    }
+   }
+  },
+  {
+   "id": "b8904411812677",
+   "name": "DOMS SUPERMAN STATIONERY KIT",
+   "short": "DOMS SUPERMAN STATIONERY",
+   "upd": {
+    "sale": {
+     "from": [
+      145
+     ],
+     "to": 141
+    }
+   }
+  },
+  {
+   "id": "b8904411813216",
+   "name": "DOMS WONDER WOMAN STATIONERY KIT",
+   "short": "DOMS WONDER WOMAN STATIO",
+   "upd": {
+    "sale": {
+     "from": [
+      145
+     ],
+     "to": 141
+    }
+   }
+  },
+  {
+   "id": "b8906073774270",
+   "name": "DOMS AQUA COLOUR CAKES 12 SHADES",
+   "short": "DOMS AQUA COLOUR CAKES 1",
+   "upd": {
+    "sale": {
+     "from": [
+      62
+     ],
+     "to": 61
+    }
+   }
+  },
+  {
+   "id": "b8908000034457",
+   "name": "DOMS COLOUR PENCILS 12 SHADES",
+   "short": "DOMS COLOUR PENCILS 12 S",
+   "upd": {
+    "sale": {
+     "from": [
+      57
+     ],
+     "to": 55
+    }
+   }
+  },
+  {
+   "id": "b8906073788000",
+   "name": "DOMS WAX CRAYONS 10 SHADES",
+   "short": "DOMS WAX CRAYONS 10 SHAD",
+   "upd": {
+    "sale": {
+     "from": [
+      10
+     ],
+     "to": 9
+    }
+   }
+  },
+  {
+   "id": "g-doms-refilo-permanent-marker-pc",
+   "name": "DOMS REFILO PERMANENT MARKER PEN",
+   "short": "DOMS REFILO PERMANENT MA",
+   "upd": {
+    "sale": {
+     "from": [
+      20
+     ],
+     "to": 19
+    }
+   }
+  },
+  {
+   "id": "b8906073774140",
+   "name": "DOMS REFILO PERMANENT MARKER BOX (10 PC)",
+   "short": "DOMS REFILO PERMANENT MA",
+   "upd": {
+    "sale": {
+     "from": [
+      200
+     ],
+     "to": 188
+    }
+   }
+  },
+  {
+   "id": "b8906073771248",
+   "name": "DOMS EXTRA LONG WAX CRAYONS 12+1",
+   "short": "DOMS EXTRA LONG WAX CRAY",
+   "upd": {
+    "sale": {
+     "from": [
+      29
+     ],
+     "to": 28
+    }
+   }
+  },
+  {
+   "id": "b8904411803026",
+   "name": "DOMS ACRYLIC COLOURS 12 SHADES 15ML TIN",
+   "short": "DOMS ACRYLIC COLOURS 12 ",
+   "upd": {
+    "sale": {
+     "from": [
+      231
+     ],
+     "to": 235
+    }
+   }
+  },
+  {
+   "id": "b8908000034204",
+   "name": "DOMS DUST FREE ERASER BOX (20 PC)",
+   "short": "DOMS DUST FREE ERASER BO",
+   "upd": {
+    "sale": {
+     "from": [
+      60
+     ],
+     "to": 56
+    }
+   }
+  },
+  {
+   "id": "b8906073784583",
+   "name": "DOMS MODELLING CLAY 8 SHADES 100G",
+   "short": "DOMS MODELLING CLAY 8 SH",
+   "upd": {
+    "sale": {
+     "from": [
+      58
+     ],
+     "to": 56
+    }
+   }
+  },
+  {
+   "id": "b8908000034259",
+   "name": "DOMS EXTRA LONG SHARPENER BOX (20 PC)",
+   "short": "DOMS EXTRA LONG SHARPENE",
+   "upd": {
+    "sale": {
+     "from": [
+      100
+     ],
+     "to": 94
+    }
+   }
+  },
+  {
+   "id": "b8904411801756",
+   "name": "DOMS GEO TRON MATHEMATICAL DRAWING INSTRUMENTS",
+   "short": "DOMS GEO TRON MATHEMATIC",
+   "upd": {
+    "sale": {
+     "from": [
+      105
+     ],
+     "to": 103
+    }
+   }
+  },
+  {
+   "id": "b8908000034563",
+   "name": "DOMS TEMPERA COLOURS 12 SHADES",
+   "short": "DOMS TEMPERA COLOURS 12 ",
+   "upd": {
+    "sale": {
+     "from": [
+      20
+     ],
+     "to": 19
+    }
+   }
+  },
+  {
+   "id": "b8904411803866",
+   "name": "DOMS INXTRA 0.7 BALL PEN BLACK (5 PC)",
+   "short": "DOMS INXTRA 0.7 BALL PEN",
+   "upd": {
+    "sale": {
+     "from": [
+      30
+     ],
+     "to": 28
+    }
+   }
+  }
+ ]
+}

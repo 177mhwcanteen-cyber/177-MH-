@@ -1,0 +1,23 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261213-09",
+ "date": "2026-12-13",
+ "by": "विक्रम जी",
+ "note": "13-12 विक्रम जी: COOL LIP 1 पाउच ₹25 — तम्बाकू (sub tob + secret S-26 → बिल पर Misc Item, ऑनलाइन नहीं); बड़ा पैकेट + तिजोरी बाद में",
+ "items": [
+  {
+   "id": "t-cool-lip",
+   "name": "COOL LIP FILTER TOBACCO (1 पाउच)",
+   "short": "COOL LIP FILTER TOBACCO",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "mrp": 25,
+   "sale": 25,
+   "secret": "S-26",
+   "ph": "e64def6f"
+  }
+ ]
+}

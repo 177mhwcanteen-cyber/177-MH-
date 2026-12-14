@@ -1,0 +1,86 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261209-06",
+ "date": "2026-12-09",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 09-12 16:21: साबुत लाल मिर्च छोटा पैकेट 100 ग्राम ₹49, बिना बारकोड → कोड वाला टैग (tag=1); गिनती/रैक बाकी · साथ में S-20261209-03 के 10 सामान पर tag=1 फिर से (pack.py KEEP में 'tag' नहीं था, इसलिए वहाँ छूट गया था)",
+ "items": [
+  {
+   "id": "g-sabut-lal-mirch-100g",
+   "name": "SABUT LAL MIRCH 100G",
+   "short": "SABUT LAL MIRCH 100G",
+   "hi": "साबुत लाल मिर्च 100 ग्राम",
+   "size": "100G",
+   "alias": "lal mirch sukhi red chilli whole साबुत मिर्च 100 gram",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "mrp": 49,
+   "sale": 49,
+   "ph": "b372f275",
+   "tag": 1
+  },
+  {
+   "id": "ff-kachori",
+   "name": "MARWARI KACHORI",
+   "short": "MARWARI KACHORI",
+   "tag": 1
+  },
+  {
+   "id": "ff-mogar-kachori",
+   "name": "MOGAR KACHORI",
+   "short": "MOGAR KACHORI",
+   "tag": 1
+  },
+  {
+   "id": "ff-samosa",
+   "name": "SAMOSA",
+   "short": "SAMOSA",
+   "tag": 1
+  },
+  {
+   "id": "ff-patties",
+   "name": "VEG PATTIES",
+   "short": "VEG PATTIES",
+   "tag": 1
+  },
+  {
+   "id": "ff-dhokla",
+   "name": "KHAMAN DHOKLA (2PC)",
+   "short": "KHAMAN DHOKLA (2PC)",
+   "tag": 1
+  },
+  {
+   "id": "ff-dhokla-tray",
+   "name": "KHAMAN DHOKLA TRAY (30 PC)",
+   "short": "KHAMAN DHOKLA TRAY (30 P",
+   "tag": 1
+  },
+  {
+   "id": "ff-dabeli",
+   "name": "DABELI",
+   "short": "DABELI",
+   "tag": 1
+  },
+  {
+   "id": "ff-sandwich",
+   "name": "SANDWICH",
+   "short": "SANDWICH",
+   "tag": 1
+  },
+  {
+   "id": "ms-paneer",
+   "name": "LOOSE PANEER (PER KG)",
+   "short": "LOOSE PANEER (PER KG)",
+   "tag": 1
+  },
+  {
+   "id": "g-atulya-frozen-green-peas-loose-kg",
+   "name": "ATULYA FROZEN GREEN PEAS (LOOSE PER KG)",
+   "short": "ATULYA FROZEN GREEN PEAS",
+   "tag": 1
+  }
+ ]
+}

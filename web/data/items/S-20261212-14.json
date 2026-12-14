@@ -1,0 +1,95 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-14",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 12-12 17:42: एवरेस्ट 50 ग्राम के 5 डिब्बे (अमचूर, छोले, पाव भाजी, शाही पनीर, कश्मीरीलाल) + वीकफ़ील्ड बेकिंग सोडा की फोटो",
+ "items": [
+  {
+   "id": "b8901786270507",
+   "name": "EVEREST DRY MANGO (AMCHUR) POWDER 50 G",
+   "short": "EVEREST DRY MANGO (AMCHU",
+   "ph": "9cfcc07a",
+   "upd": {
+    "ph": {
+     "from": [
+      "d43f77e0"
+     ],
+     "to": "9cfcc07a"
+    }
+   }
+  },
+  {
+   "id": "g-weikfield-baking-soda",
+   "name": "WEIKFIELD BAKING SODA",
+   "short": "WEIKFIELD BAKING SODA",
+   "ph": "887d6158",
+   "upd": {
+    "ph": {
+     "from": [
+      "18e34963"
+     ],
+     "to": "887d6158"
+    }
+   }
+  },
+  {
+   "id": "b8901786090501",
+   "name": "EVEREST CHHOLE MASALA 50 G",
+   "short": "EVEREST CHHOLE MASALA 50",
+   "ph": "3e711410",
+   "upd": {
+    "ph": {
+     "from": [
+      "209bfb00"
+     ],
+     "to": "3e711410"
+    }
+   }
+  },
+  {
+   "id": "b8901786070503",
+   "name": "EVEREST PAV BHAJI MASALA 50 G",
+   "short": "EVEREST PAV BHAJI MASALA",
+   "ph": "b1a8ab24",
+   "upd": {
+    "ph": {
+     "from": [
+      "3f48f059"
+     ],
+     "to": "b1a8ab24"
+    }
+   }
+  },
+  {
+   "id": "b8901786530502",
+   "name": "EVEREST SHAHI PANEER MASALA 50 G",
+   "short": "EVEREST SHAHI PANEER MAS",
+   "ph": "e3a47c35",
+   "upd": {
+    "ph": {
+     "from": [
+      "615bc795"
+     ],
+     "to": "e3a47c35"
+    }
+   }
+  },
+  {
+   "id": "b8901786410507",
+   "name": "EVEREST KASHMIRILAL CHILLI POWDER 50 G",
+   "short": "EVEREST KASHMIRILAL CHIL",
+   "ph": "2df83bd7",
+   "upd": {
+    "ph": {
+     "from": [
+      "47490cf5"
+     ],
+     "to": "2df83bd7"
+    }
+   }
+  }
+ ]
+}

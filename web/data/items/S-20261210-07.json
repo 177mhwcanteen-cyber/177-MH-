@@ -1,0 +1,56 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261210-07",
+ "date": "2026-12-10",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 10-12 16:17–17:04 — खुला पैक मसाला (मनजीत भाई: 'ये police shop है'), बिना बारकोड → टैग (tag=1)",
+ "items": [
+  {
+   "id": "g-jeera-100g",
+   "name": "JEERA 100G",
+   "short": "JEERA 100G",
+   "hi": "जीरा 100 ग्राम",
+   "size": "100G",
+   "alias": "jeera cumin jira zeera police shop",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "mrp": 40,
+   "sale": 40,
+   "ph": "4bffd162",
+   "tag": 1
+  },
+  {
+   "id": "g-jeera-250g",
+   "name": "JEERA 250G",
+   "short": "JEERA 250G",
+   "hi": "जीरा 250 ग्राम",
+   "size": "250G",
+   "alias": "jeera cumin jira zeera police shop",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "mrp": 98,
+   "sale": 98,
+   "ph": "115f0a03",
+   "tag": 1
+  },
+  {
+   "id": "g-saunf-100g",
+   "name": "SAUNF 100G",
+   "short": "SAUNF 100G",
+   "hi": "सौंफ 100 ग्राम",
+   "size": "100G",
+   "alias": "saunf fennel sonf police shop",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "mrp": 35,
+   "sale": 35,
+   "ph": "730007b0",
+   "tag": 1
+  }
+ ]
+}

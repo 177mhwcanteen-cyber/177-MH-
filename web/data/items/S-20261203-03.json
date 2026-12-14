@@ -1,0 +1,58 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261203-03",
+ "date": "2026-12-03",
+ "by": "विक्रम जी",
+ "note": "🍽️ 7 AI फोटो (विक्रम जी): प्याज़ डोसा, चीज़ डोसा, उत्तपम ×3, बर्गर (ऐप वाला, कोड 7008), वाइट पेड़ा",
+ "items": [
+  {
+   "id": "ff-dosa-onion",
+   "name": "ONION DOSA",
+   "short": "ONION DOSA",
+   "ph": "52c0157c"
+  },
+  {
+   "id": "ff-dosa-cheese",
+   "name": "MASALA CHEESE DOSA",
+   "short": "MASALA CHEESE DOSA",
+   "ph": "c5dc6799"
+  },
+  {
+   "id": "ff-uttapam-onion",
+   "name": "ONION UTTAPAM",
+   "short": "ONION UTTAPAM",
+   "ph": "b0f1f436"
+  },
+  {
+   "id": "ff-uttapam-ot",
+   "name": "ONION TOMATO UTTAPAM",
+   "short": "ONION TOMATO UTTAPAM",
+   "ph": "f2434d78"
+  },
+  {
+   "id": "ff-uttapam-otc",
+   "name": "ONION TOMATO CAPSICUM UTTAPAM",
+   "short": "ONION TOMATO CAPSICUM UT",
+   "ph": "37ddaf81"
+  },
+  {
+   "id": "ms-white-peda",
+   "name": "WHITE PEDA",
+   "short": "WHITE PEDA",
+   "ph": "19a47a92"
+  },
+  {
+   "id": "ff-burger",
+   "name": "BURGER",
+   "short": "BURGER",
+   "ph": "4156c0d2",
+   "find": {
+    "code": "7008",
+    "name": "BURGER"
+   },
+   "phid": "ff-burger"
+  }
+ ]
+}

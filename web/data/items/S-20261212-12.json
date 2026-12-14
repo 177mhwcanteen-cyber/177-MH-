@@ -1,0 +1,137 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-12",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 12-12 17:35: खुली दालों की 9 साफ़ फोटो (साबुत मूंग, चित्रा राजमा, राजमा, उड़द धुली, मसूर, तूर, काबुली, मूंगफली, काला चना) — पुरानी git इतिहास में",
+ "items": [
+  {
+   "id": "g-sabut-moong-whole-green-gram-500-g-loose",
+   "name": "SABUT MOONG (WHOLE GREEN GRAM) 500 G LOOSE PACK",
+   "short": "SABUT MOONG (WHOLE GREEN",
+   "ph": "e19ab0c6",
+   "upd": {
+    "ph": {
+     "from": [
+      "d1531839"
+     ],
+     "to": "e19ab0c6"
+    }
+   }
+  },
+  {
+   "id": "g-chitra-rajma-500-g-packed",
+   "name": "CHITRA RAJMA 500 G (PACKED)",
+   "short": "CHITRA RAJMA 500 G (PACK",
+   "ph": "c13a45b9",
+   "upd": {
+    "ph": {
+     "from": [
+      "2940ed06"
+     ],
+     "to": "c13a45b9"
+    }
+   }
+  },
+  {
+   "id": "g-rajma-red-kidney-beans-500-g-packed",
+   "name": "RAJMA (RED KIDNEY BEANS) 500 G (PACKED)",
+   "short": "RAJMA (RED KIDNEY BEANS)",
+   "ph": "0f97a5b0",
+   "upd": {
+    "ph": {
+     "from": [
+      "3f0670fa"
+     ],
+     "to": "0f97a5b0"
+    }
+   }
+  },
+  {
+   "id": "g-urad-dal-dhuli-500-g-packed",
+   "name": "URAD DAL DHULI 500 G (PACKED)",
+   "short": "URAD DAL DHULI 500 G (PA",
+   "ph": "bb30d635",
+   "upd": {
+    "ph": {
+     "from": [
+      "11986e54"
+     ],
+     "to": "bb30d635"
+    }
+   }
+  },
+  {
+   "id": "g-masoor-dal-500-g-packed",
+   "name": "MASOOR DAL 500 G (PACKED)",
+   "short": "MASOOR DAL 500 G (PACKED",
+   "ph": "38a3a6b2",
+   "upd": {
+    "ph": {
+     "from": [
+      "86a0c559"
+     ],
+     "to": "38a3a6b2"
+    }
+   }
+  },
+  {
+   "id": "g-toor-dal-500-g-packed",
+   "name": "TOOR DAL 500 G (PACKED)",
+   "short": "TOOR DAL 500 G (PACKED)",
+   "ph": "25cdc19e",
+   "upd": {
+    "ph": {
+     "from": [
+      "af53f6bc"
+     ],
+     "to": "25cdc19e"
+    }
+   }
+  },
+  {
+   "id": "g-kabuli-chana-white-chickpeas-500-g-loose",
+   "name": "KABULI CHANA (WHITE CHICKPEAS) 500 G LOOSE PACK",
+   "short": "KABULI CHANA (WHITE CHIC",
+   "ph": "1f38b01b",
+   "upd": {
+    "ph": {
+     "from": [
+      "73d756e0"
+     ],
+     "to": "1f38b01b"
+    }
+   }
+  },
+  {
+   "id": "g-moongfali-dana-raw-peanuts-500-g-loose-p",
+   "name": "MOONGFALI DANA (RAW PEANUTS) 500 G LOOSE PACK",
+   "short": "MOONGFALI DANA (RAW PEAN",
+   "ph": "5b3c02c2",
+   "upd": {
+    "ph": {
+     "from": [
+      "a2da0997"
+     ],
+     "to": "5b3c02c2"
+    }
+   }
+  },
+  {
+   "id": "g-kala-chana-black-chickpeas-500-g-loose-p",
+   "name": "KALA CHANA (BLACK CHICKPEAS) 500 G LOOSE PACK",
+   "short": "KALA CHANA (BLACK CHICKP",
+   "ph": "2b3b8b7a",
+   "upd": {
+    "ph": {
+     "from": [
+      "b8ef67ea"
+     ],
+     "to": "2b3b8b7a"
+    }
+   }
+  }
+ ]
+}

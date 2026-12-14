@@ -1,0 +1,43 @@
+ऑनलाइन ऑर्डर — पर्ची · एक ऑर्डर = एक बिल · दाएँ पट्टी · सेटल (विक्रम जी, 12-12-2026)
+योजना + मॉकअप: docs/ऑनलाइन-ऑर्डर-पर्ची-पट्टी-योजना-12-12.md, docs/ऑनलाइन-ऑर्डर-मॉकअप-12-12.svg
+जाँच: tests/orail.py (+ online, stores, ring, receipt, tokprn, kabhi, a11y, layout)
+
+1) फ़ाइल web/se-orail.js = window.SOR (पर्ची + पट्टी एक जगह)
+   - SOR.calc(o)  → {p, items[{id,n,q,u,s,a}], sub, off, fee, tot} — ग्राहक का नोट SON.parse से।
+   - SOR.show(o)  → पट्टी में दिखे? (सेटल नहीं, signup/cancel/acct/rs नहीं, SON.isRS नहीं,
+                    done सिर्फ़ SOR.FROM = 12-12-2026 18:00 के बाद वाला — पुराने done कभी नहीं)।
+   - SOR.watch    → orders where ts ≥ अभी−36 घंटे (onSnapshot)। demo/बिना लॉगिन नहीं।
+   - पट्टी #sorRail: बिलिंग टैब पर ही (S.tab=="bill"), खोज (S.q)/लेबल-मोड पर छिपे; पुराना ऊपर;
+     कार्ड = नाम · जगह · ₹ · बीता समय; नया = लाल किनारा; ऊपर "🛵 n" दबाकर सिमटे (ls se_sorMin)।
+     चौड़ाई CSS चर --sorw (JS documentElement पर): 44px सिमटी / 196px (≥700px) / 78px फ़ोन।
+   - SOR.open(id) → शीट: नाम, बड़ा मोबाइल (tel), दूसरा नंबर, पता, "कहाँ देना है", सामान, कुल,
+     🧾 बिल बनाएँ (SOR.bill → SX.orderBill) · 🖨 प्रिंट (SOR.print) · ✅ सेटल (SOR.settle) · पूरा ब्योरा (SON.sheet)।
+   - SOR.settle: orders doc में settled:true, setTs, setBy + SON.step(id,"done")।
+     बिल न बना हो तो पहली दबाई पर "दोबारा दबाएँ" (रोक नहीं — नियम 16)। Firebase नियम नहीं बदले
+     (orders update = active())।
+
+2) पर्ची SOR.slipBytes(o, W)  (W = 384 → 32 अक्षर 2 इंच, 576 → 48 अक्षर 3 इंच)
+   - CAN + ESC @ से शुरू, ESC d 4 + कट से अंत; काली भराई/उल्टा रंग (GS B) कभी नहीं (नियम 15);
+     बड़ा अक्षर सिर्फ़ GS ! 0x11 + मोटा ESC E; तस्वीर सिर्फ़ भुगतान-QR (SF.qrCanvas(tot,"OL-"+ref)).
+   - क्रम: ONLINE ORDER · 177 MH CANTEEN · Order # + समय · नाम · Mob (बड़ा) · Alt · Addr / PICKUP ·
+     Deliver at: नोट · तरीका|भुगतान|कब · सामान-तालिका (नाम, मात्रा×भाव, रकम) · TOTAL · Bill No · QR।
+   - QR छोड़कर ≤ 3 KB (tests/orail.py)। प्रिंटर न जुड़ा / tspl → SOR.preview (झलक + SRc.prnSheet)।
+
+3) एक ऑर्डर = एक बिल (web/order/index.html)
+   - oSt(i): फास्ट फूड और सब्ज़ी → "mh" (177 का एक ऑर्डर); रसोई अलग (स्वरूप जी)।
+     वापस अलग सब्ज़ी-ऑर्डर चाहिए तो pub/rates.cfg.sxSplit = true।
+   - सब्ज़ी अब 177 ऑर्डर में sx-<नाम> के रूप में; sxMirror (सब्ज़ी एक्सप्रेस की नकल) सिर्फ़ sxSplit पर।
+   - 177 में SX.orderBill (se-plus.js): sx- सामान के लिए SSX.load(true)+merge; न मिले तो नाम से
+     (item(id) || byNm); फिर भी न मिले → पीली सूचना "हाथ से जोड़ें" (बिल रुकता नहीं)।
+     बिल सेव होते ही SX.checkOrderDone: ऑर्डर पर billNo + status "pack" → पहुँचाकर ✅ सेटल।
+   - ⚠ बिल में सब्ज़ी का भाव 177 का अपना (SSX.ratePop) हो सकता है — ग्राहक ने सब्ज़ी एक्सप्रेस वाला देखा;
+     बिल बनाने वाला चाहे तो ✏️ से बदल ले।
+
+4) ग्राहक पेज (web/order/index.html)
+   - "Pasta" श्रेणी में अब सिर्फ़ पास्ता/सेवइयाँ/नूडल; बचा किराना → नई "🛒 More Grocery" (पुरानी गलती: सब बचा
+     किराना Pasta में जाता था)।
+   - कार्ड पर साइज़: i.sz नहीं तो नाम से SZ(i) ("200ML" → 200 ml, "3X75G" → 3 × 75 g)।
+   - नाम CAPITAL (CSS .nm), फोटो web/p वाली; तम्बाकू/खरीद भाव कभी नहीं (SON.list / pub के पुराने पहरे वैसे)।
+
+भैरव: कोड mh-sync से; भैरव में सब्ज़ी दुकान नहीं — oSt में sabji आएगा ही नहीं।
+नई APK नहीं चाहिए (सब वेब/OTA)।

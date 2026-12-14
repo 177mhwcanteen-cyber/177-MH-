@@ -1,0 +1,39 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261212-13",
+ "date": "2026-12-12",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 12-12 17:36: IG रोज़ाना 5 किलो, IG मिनी मोगरा II 5 किलो की फोटो बदली",
+ "items": [
+  {
+   "id": "b690225103633",
+   "name": "INDIA GATE FEAST ROZZANA BASMATI RICE 5 KG",
+   "short": "INDIA GATE FEAST ROZZANA",
+   "ph": "54bf8741",
+   "upd": {
+    "ph": {
+     "from": [
+      "07a3aa24"
+     ],
+     "to": "54bf8741"
+    }
+   }
+  },
+  {
+   "id": "b690225106788",
+   "name": "INDIA GATE MINI MOGRA II BASMATI RICE 5 KG",
+   "short": "INDIA GATE MINI MOGRA II",
+   "ph": "cf80be88",
+   "upd": {
+    "ph": {
+     "from": [
+      "7a4daa41"
+     ],
+     "to": "cf80be88"
+    }
+   }
+  }
+ ]
+}

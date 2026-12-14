@@ -1,0 +1,140 @@
+177 MH — 🛍️ एक ऑर्डर-पेज पर तीन दुकानें (11-11-2026) — किसी भी Claude के लिए
+====================================================================
+विक्रम जी: "177 MH वेट कैंटीन, मारवाड़ रसोई रेस्टोरेंट, सब्ज़ी एक्सप्रेस — तीनों पास-पास। ग्राहक एक ही पेज से तीनों से मँगाए;
+पेज खुलते ही पूछे रेस्टोरेंट / हरी सब्ज़ी / ग्रोसरी; तीनों के बिल अलग, ताकि हर दुकान अपना माल समय पर भेजे; रेस्टोरेंट में Swiggy जैसा
+वेज/नॉन-वेज (वेज = सिर्फ़ वेज, नॉन-वेज = नॉन-वेज पहले + वेज भी); मुझे ऐप में दिखे कि ऑनलाइन क्या-क्या है।"
+
+1. ग्राहक पेज web/order/index.html (…github.io/177-MH-/order/)
+   • पहली बार "What would you like to order?" — 3 बड़े कार्ड (🛒 Grocery = 177 MH · 🥬 Vegetables = Sabji Express · 🍛 Restaurant = Marwar Rasoi);
+     फिर ऊपर दुकान-पट्टी (#stores, कार्ट की गिनती), दुकान की श्रेणियाँ, खोज उसी दुकान में। चुनाव याद: localStorage mh_seg।
+   • डेटा: 177 MH = अपना pub/rates (पहले जैसा) · सब्ज़ी = सब्ज़ी एक्सप्रेस Firebase (sabji-express-9a8f0) का pub/rates, REST, बिना लॉगिन
+     (config.js stores.sabji {pid,key,base}), फोटो उसकी साइट base+img/… · रसोई = web/order/rasoi.json (मेन्यू कार्ड से, 60 आइटम)।
+     id: सब्ज़ी "sx-<id>", रसोई "rs-<slug>" — MH के id से कभी नहीं टकराते। L = तीनों का जोड़, हर आइटम st: mh/sabji/rasoi।
+   • रसोई: पहली बार "What do you eat?" (Pure Veg / Non-veg) → mh_veg; पट्टी पर 🟩 Veg only / 🟥 Non-veg + Veg; हर कार्ड पर
+     भारतीय वेज/नॉन-वेज निशान (हरा गोला / भूरा त्रिकोण)। नॉन-वेज = नॉन-वेज की श्रेणियाँ पहले। रसोई का समय (rasoi.json shop.hours) के बाहर
+     "Kitchen opens…" और ऑर्डर से पहले पूछे।
+   • कार्ट दुकान-वार (हर दुकान का जोड़) · "Place order" = हर दुकान का अलग orders doc (Firestore नियम वाले खाने ही):
+     src "web2" (MH) / "web2:sabji" / "web2:rasoi"; नोट में "🏬sabji" और समूह "🧺G…/3"; डिलीवरी शुल्क सिर्फ़ पहले ऑर्डर पर।
+     mh_orders में तीनों (st के साथ) — ट्रैकिंग हर ऑर्डर की अलग।
+2. दुकान का ऐप (web/se-online.js)
+   • ऑर्डर-कार्ड पर दुकान का ठप्पा (🛒/🥬/🍛) + "🧺 एक ही ग्राहक के 3 ऑर्डर"। सब्ज़ी/रसोई के ऑर्डर पर "📲 … को भेजें" (उस दुकान के WhatsApp पर पूरी
+     सूची, पता, नक्शा) और "🧾 बिल" (ग्राहक को उस दुकान का अलग बिल) — MH वाला बिल-बटन सिर्फ़ MH के ऑर्डर पर। स्वीकार/पैक/रास्ते/पहुँचा वही।
+   • ⚙️ ऑनलाइन दुकान → "🛍️ एक पेज पर तीन दुकानें": सब्ज़ी/रसोई ✅/⬜ (ग्राहक-पेज पर छिपे) + हर दुकान का ऑर्डर-WhatsApp नंबर (settings.online.stores).
+   • 🌐 ऑनलाइन मेन्यू (SON.menuSheet; ☰ में भी): ग्राहक को अभी क्या दिख रहा — तीनों दुकानें, फोटो, भाव, रसोई में वेज/नॉन-वेज छाँट।
+   • 🔔 घंटी/पॉप-अप तीनों दुकानों के ऑर्डर पर (पॉप-अप पर दुकान का नाम)।  जाँच: tests/stores.py (+ tests/online.py MH वाला)।
+3. भाव
+   • सब्ज़ी: सब्ज़ी एक्सप्रेस ऐप में भाव बदलें → उसका मालिक-फोन pub/rates अपने-आप भेजता है (6 घंटे/बदलाव पर) → यहाँ अपने-आप।
+   • रसोई: web/order/rasoi.json — विक्रम जी भाव/नया आइटम बताएँ तो Claude यहीं बदले (id न बदलें; हटाना = "off":true जोड़ें, मिटाएँ नहीं)।
+4. 📸 रसोई की फोटो (अभी इमोजी) — विक्रम जी Gemini से बनवाकर ZIP दें: Claude हर फोटो को 480px, ≤20 KB JPEG बनाकर
+   web/order/rasoi/<id>.jpg में रखे और rasoi.json में "p":"order/rasoi/<id>.jpg" जोड़े (असली दुकान की फोटो मिलें तो वही बेहतर)।
+   Gemini प्रॉम्प्ट (हर डिश के लिए, नाम बदलकर):
+   "Realistic restaurant food photo of <DISH NAME>, Indian Rajasthani dhaba style, served in a copper/steel kadai or plate on a wooden table,
+    top-angle 45°, warm natural light, steam, garnish of coriander, appetising, no text, no logo, no hands, square 1:1, high detail."
+   फाइल के नाम ठीक यही रखें:
+   rs-dal-tadka.jpg = DAL TADKA
+   rs-dal-fry.jpg = DAL FRY
+   rs-mushroom-masala.jpg = MUSHROOM MASALA
+   rs-mushroom-paneer.jpg = MUSHROOM PANEER
+   rs-mushroom-matar.jpg = MUSHROOM MATAR
+   rs-mushroom-kaju-masala.jpg = MUSHROOM KAJU MASALA
+   rs-kaju-masala.jpg = KAJU MASALA
+   rs-kaju-paneer-masala.jpg = KAJU PANEER MASALA
+   rs-kaju-curry.jpg = KAJU CURRY
+   rs-matar-paneer.jpg = MATAR PANEER
+   rs-shahi-paneer.jpg = SHAHI PANEER
+   rs-paneer-butter-masala.jpg = PANEER BUTTER MASALA
+   rs-paneer-lababdar.jpg = PANEER LABABDAR
+   rs-paneer-bhurji.jpg = PANEER BHURJI
+   rs-paneer-handi.jpg = PANEER HANDI
+   rs-paneer-masala.jpg = PANEER MASALA
+   rs-kadai-paneer.jpg = KADAI PANEER
+   rs-mix-veg.jpg = MIX VEG
+   rs-sev-tamatar.jpg = SEV TAMATAR
+   rs-manchurian-gravy.jpg = MANCHURIAN GRAVY
+   rs-manchurian-dry.jpg = MANCHURIAN DRY
+   rs-paneer-tikka.jpg = PANEER TIKKA
+   rs-chilli-paneer-gravy.jpg = CHILLI PANEER GRAVY
+   rs-chilli-paneer-dry.jpg = CHILLI PANEER DRY
+   rs-paneer-malai-tikka.jpg = PANEER MALAI TIKKA
+   rs-paneer-hariyali-tikka.jpg = PANEER HARIYALI TIKKA
+   rs-kadai-chicken.jpg = KADAI CHICKEN (नॉन-वेज)
+   rs-chicken-curry.jpg = CHICKEN CURRY (नॉन-वेज)
+   rs-chicken-handi.jpg = CHICKEN HANDI (नॉन-वेज)
+   rs-masala-chicken.jpg = MASALA CHICKEN (नॉन-वेज)
+   rs-garlic-chicken.jpg = GARLIC CHICKEN (नॉन-वेज)
+   rs-butter-chicken.jpg = BUTTER CHICKEN (नॉन-वेज)
+   rs-desi-chicken-half.jpg = DESI CHICKEN (HALF) (नॉन-वेज)
+   rs-desi-chicken-full.jpg = DESI CHICKEN (FULL) (नॉन-वेज)
+   rs-chilli-chicken-dry.jpg = CHILLI CHICKEN DRY (नॉन-वेज)
+   rs-chicken-chilli-gravy.jpg = CHICKEN CHILLI GRAVY (नॉन-वेज)
+   rs-tandoori-chicken-plate.jpg = TANDOORI CHICKEN (PLATE) (नॉन-वेज)
+   rs-tandoori-chicken-half.jpg = TANDOORI CHICKEN (HALF) (नॉन-वेज)
+   rs-tandoori-chicken-full.jpg = TANDOORI CHICKEN (FULL) (नॉन-वेज)
+   rs-chicken-tikka.jpg = CHICKEN TIKKA (नॉन-वेज)
+   rs-chicken-hariyali-tikka.jpg = CHICKEN HARIYALI TIKKA (नॉन-वेज)
+   rs-plain-tandoori-roti.jpg = PLAIN TANDOORI ROTI
+   rs-butter-tandoori-roti.jpg = BUTTER TANDOORI ROTI
+   rs-plain-naan.jpg = PLAIN NAAN
+   rs-butter-naan.jpg = BUTTER NAAN
+   rs-garlic-naan.jpg = GARLIC NAAN
+   rs-lachha-paratha.jpg = LACHHA PARATHA
+   rs-jeera-rice.jpg = JEERA RICE
+   rs-fried-rice.jpg = FRIED RICE
+   rs-veg-pulao.jpg = VEG PULAO
+   rs-plain-rice.jpg = PLAIN RICE
+   rs-veg-biryani.jpg = VEG BIRYANI
+   rs-chicken-biryani.jpg = CHICKEN BIRYANI (नॉन-वेज)
+   rs-hyderabadi-chicken-biryani.jpg = HYDERABADI CHICKEN BIRYANI (नॉन-वेज)
+   rs-chicken-dum-biryani.jpg = CHICKEN DUM BIRYANI (नॉन-वेज)
+   rs-fish-curry.jpg = FISH CURRY (नॉन-वेज)
+   rs-fish-masala.jpg = FISH MASALA (नॉन-वेज)
+   rs-green-salad.jpg = GREEN SALAD
+   rs-dahi.jpg = DAHI
+   rs-water-bottle.jpg = WATER BOTTLE
+
+5. 🥤 "Add with your meal" (12-11-2026, विक्रम जी: "होटल में लोग जो साथ में लेते हैं वह भी दिखे, ताकि ऑर्डर बढ़े")
+   • रसोई के "All" पेज पर एक पट्टी (#c-addon): 177 MH की कोल्ड ड्रिंक → छाछ/लस्सी/दही → आइसक्रीम → मिठाई (हर किस्म के 5 तक, ज़्यादा बिकने वाले पहले,
+     स्टॉक वाले ही)। भाव 177 MH के असली (pub/rates) — कुछ गढ़ा नहीं। कार्ट में ये 177 MH के हिस्से में, बिल/ऑर्डर अलग (web2), डिलीवरी शुल्क एक ही बार।
+   • रसोई में बनने वाली चीज़ें (पापड़, रायता, छाछ, लस्सी, गुलाब जामुन, एक्स्ट्रा बटर…) सिर्फ़ विक्रम जी के बताए भाव से rasoi.json या ऐप के "➕ नई डिश" से — मन से कभी नहीं।
+
+6. 🍛 रसोई के ऑर्डर अब मारवाड़ रसोई के अपने ऐप में (13-11-2026, विक्रम जी: "उसी universal पेज से ऑर्डर हो, मैनेजर के फोन पर घंटी")
+   • web/config.js → stores.rasoi {pid, key} (Firebase marwar-rasoi-24d56; रिपो 177mhwcanteen-cyber/marwar-rasoi-app)। place(): दुकान "rasoi" का ऑर्डर 177 के Firestore में नहीं जाता —
+     सीधा रसोई के `orders` में, उसी ऐप के ढाँचे में: {kind:"order", type: delivery|parcel, table:0, items[{id,n,q,s,veg}], total, note, by:"customer", name, phone, addr, ts, status:"new", log}
+     (खाने वही जो वहाँ के firestore.rules में — नया खाना जोड़ें तो पहले वहाँ का नियम)। 177 के साथी को रसोई का ऑर्डर अब नहीं दिखता/भेजना नहीं पड़ता।
+   • हालत: orderT(o) — o.shop==="rasoi" हो तो रसोई के दस्तावेज़ से (new→acc→cook("Cooking")→out→done | rej), बाकी pub/ot_<id> से। mh_orders में दुकान का नाम `shop` में (st में हालत आ जाती है)।
+   • ⏰ rsState(): रात 10:30–सुबह 8:00 रसोई का ऑर्डर बंद (टोस्ट; नियम भी रोकते हैं); 9 PM के बाद "जल्दी ऑर्डर करें"; रसोई चालू न हो तो "Kitchen starts at 11:30 AM / 7:15 PM — yours first" (#rsmsg)।
+   • stores.rasoi न हो तो पुराना रास्ता (web2:rasoi) अपने-आप चलता है। जाँच: tests/stores.py (window.__rsClock से घड़ी)।
+
+7. 🚚 "मारवाड़ रसोई" को दिया माल → रसोई के ऐप में मिलान (13-11-2026)
+   • web/index.html → rasoiPush(bill): बिल की पार्टी/संस्था के नाम में "रसोई"/"Rasoi" हो तो बिल की लाइनें (id, नाम, इकाई, मात्रा, भाव — तम्बाकू/secret नहीं) रसोई के Firestore `inbox` में (stores.rasoi)।
+     वहाँ स्टोर टैब में "🚚 177 MH कैंटीन से माल" → मैनेजर "✔ पूरा मिल गया" (उसके स्टॉक में जुड़े) या "❌ कम मिला" (मालिक को लाल कार्ड)। बिल कभी नहीं रुकता; ऑफ़लाइन बिल पर संदेश नहीं जाता (अभी)।
+   • इसलिए 177 में रसोई का माल हमेशा "मारवाड़ रसोई" नाम की पार्टी (उधार) या संस्था के नाम से ही बिल करें।
+
+
+⚡ रसोई की फोटो और रफ़्तार (13-11-2026)
+ऑर्डर-पेज की टाइल ~85px चौड़ी है; इसलिए पेज `order/rasoi/s/<id>.jpg` (200px, ~8 KB) दिखाता है — photo() खुद रास्ता बदलता है। rasoi.json का "p" बड़ी फोटो (340px, ≤20 KB) पर ही रहे — मेन्यू PDF वही लेती है।
+रसोई की कोई फोटो बदलें/जोड़ें तो `python3 scripts/rasoi_thumbs.py` ज़रूर चलाएँ, वरना पेज पर पुरानी/खाली फोटो दिखेगी।
+
+5. 🧾 15-11-2026 (विक्रम जी, मारवाड़ रसोई की महायोजना चरण C): कार्ट में हर दुकान के नीचे समय (ETA2: रसोई "minimum 30 min", कैंटीन/सब्ज़ी "जैसे ही डिलीवरी पार्टनर फ्री"),
+   बिल का डिब्बा "Marwar Rasoi · Your bill" (दुकान-वार जोड़), भुगतान में पहले से "📱 Pay now · UPI" (दूसरा: Cash on delivery);
+   ऑर्डर के बाद payHTML: दुकान-वार समय + "Pay ₹X with UPI app" (upi://pay, रकम भरी) + QR (../lib/qrcode.min.js) — UPI = CF.upi (177 का UPI_FIXED)। जाँच tests/stores.py।
+   sandbox में npm/esbuild न हो तो: `cp -r web /tmp/w177` + lib/qrcode.min.js रखकर `python3 tests/stores.py /tmp/w177 <shots>`।
+6. 📍 15-11-2026 (विक्रम जी): फौज के इलाके में ग्राहक की lat/lng (📍 location बटन) बंद — पता = Quarter No.* + Unit* (+ Lines/landmark वैकल्पिक); एक बार भरा तो mh_me में सेव,
+   कार्ट में "📍 Delivery to · Quarter … · Unit …" कार्ड (.adr) + "✏️ Change" (ADED)। ऑर्डर के बाद सबसे ऊपर Pay now, फिर "📸 Paid? Send screenshot on WhatsApp" (waPh = 6367183480), फिर दुकान-वार समय।
+7. 🔐 15-11-2026 ग्राहक-खाता (विक्रम जी): "My orders" में सबसे ऊपर Marwar Rasoi login (mrBox/mrWire) — Username = मोबाइल, Password = विक्रम जी का WhatsApp से भेजा;
+   sha256("mr|मोबाइल|पासवर्ड") → रसोई Firebase `cacc/<hash>` (सिर्फ़ get; डायरेक्टर मारवाड़ रसोई ऐप में JSON चढ़ाते हैं)। दिखे: Jai Hind नाम, रेटिंग (4.8-5.0), टियर (Member/Silver/Gold/Royal VIP),
+   Top X%, यूनिट में रैंक, अगले टियर की पट्टी, पसंद (+ जोड़ें), पिछले 12 ऑर्डर "↻ Order again"। लिंक ?s=rasoi&u=<मोबाइल> → सीधे लॉगिन खुले। mr_cacc में याद (6 घंटे में ताज़ा)। जाँच tests/stores.py 5b।
+8. 15-11 दोपहर: खाते में नाम की जगह "Respected Sir ji" + मोबाइल; नीचे "Billing name" (बड़े अक्षर) + ✏️ Edit (ग्राहक खुद ठीक करे → फोन में तुरंत + रसोई Firebase `cname/*` में डायरेक्टर को, नियम v10) + 🚪 Logout (ऊपर और नीचे; mr_cacc, mh_acc, mh_me साफ़)।
+9. 15-11 शाम: Welcome में तीसरा खाना "Password (optional)" — सही → पूरा खाता (cacc); ग़लत → रुके; खाली → सिर्फ़ ऑर्डर + रसोई Firebase `cfav/sha256("mrf|मोबाइल")` से सिर्फ़ रेटिंग + पसंदीदा डिश (favBox, RFAV; नाम/पता/पुराने ऑर्डर नहीं)।
+   "Get my password on WhatsApp" (pwReq → दुकान के WhatsApp पर नंबर के साथ संदेश)। ?u=<मोबाइल> लिंक से Welcome में नंबर भरा आता है। ध्यान: `FAV` नाम पहले से (⭐ फ़ेवरेट) — रसोई वाला `RFAV`।
+9ख. 🔁 18-11-2026 (विक्रम जी — "पासवर्ड से लोग उलझ रहे हैं"): Welcome में अब सिर्फ़ नाम + मोबाइल (#wpw/#wreq हटे) — कोई भी बिना रुके ऑर्डर करे।
+   मोबाइल से अपने-आप favFetch → "My orders" में सबसे ऊपर रेटिंग + पसंदीदा डिश (favBox) — पता/लोकेशन/रकम/पुराने ऑर्डर कभी नहीं।
+   पासवर्ड वाला लॉगिन (mrLogin: #mru/#mrp/#mrgo + 📲 WhatsApp पर माँगें #mrreq) "My orders" में सबसे नीचे, "(optional)"; ग़लत पासवर्ड = सिर्फ़ लाल लाइन, ऑर्डर कभी नहीं रुकता।
+   सही पासवर्ड → पूरा खाता (mrProf) ऊपर। नियम: Welcome में पासवर्ड दोबारा कभी न जोड़ें। जाँच tests/stores.py 5c।
+10. 15-11 शाम: पता — Quarter / Unit / Address में से कोई भी एक काफ़ी (तीनों खाली हों तभी रोके); ad ≤45 अक्षर (रसोई के नियम में addr ≤100)।
+
+5. 💰 हर दुकान का पैसा उसी के खाते में + 🥬 सब्ज़ी का ऑर्डर सब्ज़ी ऐप में (विक्रम जी 27-11-2026)
+   • "Pay now" अब दुकान-वार (PAYTO/payParts): 🥬 सब्ज़ी → सब्ज़ी एक्सप्रेस का UPI (config stores.sabji.upi, नहीं तो 9460409552@okbizaxis · VIKRAM CHARAN);
+     🛒 177 और 🍛 रसोई → CF.upi / 6367183480@okbizaxis (पहले तीनों का पैसा इसी में जाता था और नाम "Marwar Rasoi" दिखता था)। दो खाते हों तो दो UPI बटन + दो QR।
+   • sxMirror: सब्ज़ी का हर ऑर्डर सब्ज़ी एक्सप्रेस के Firebase orders में भी (उसके नियम वाले खाने ही, id से "sx-" हटाकर) → सब्ज़ी ऐप का 📥 ऑर्डर-डिब्बा →
+     "🧾 बिल बनाएँ" → बिक्री/स्टॉक/UPI सब्ज़ी के हिसाब में। 177 की नकल वैसी ही रहती है (ट्रैकिंग/घंटी)। जाँच tests/stores.py।
