@@ -143,6 +143,10 @@ async def main():
     js = open(os.path.join(ROOT, "web", "se-online.js"), encoding="utf-8").read()
     assert "o.t=Math.round(top[i.id])" not in js and "o.r=rk" in js and "const {rk:_rk,pin:_pin,...c}=SON.cfg()" in js
     assert not errs, errs
+    if os.path.isdir("out"):  # GitHub की डिज़ाइन-जाँच: स्क्रीनशॉट design-jaanch शाखा में (विक्रम जी को भेजने के लिए)
+        import shutil; os.makedirs("out/rank", exist_ok=True)
+        for f in os.listdir(SHOTS):
+            if f.startswith("r") and f.endswith(".png"): shutil.copy(os.path.join(SHOTS, f), "out/rank/" + f)
     print("✅ बिक्री-क्रम, खोज, नाम-पहचान, बैनर, छाँटना — पूरा पास")
 
 asyncio.run(main())
