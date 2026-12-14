@@ -29,5 +29,1147 @@
   },
   "rej": {},
   "why": "कोई फोटो नहीं मिली"
+ },
+ "g-everest-kitchen-king-masala-50-g-old-mrp": {
+  "name": "EVEREST KITCHEN KING MASALA 50 G (OLD MRP 48)",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/282197/everest-kitchen-king-masala-50-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786151004": {
+  "name": "EVEREST MEAT MASALA 100 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/268939/everest-meat-masala-100-g-carton/": "HTTP 403",
+   "https://www.himanshustore.com/shop/page/13/": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786150120": {
+  "name": "EVEREST MEAT MASALA RS 10 PACK",
+  "files": [],
+  "pages": {
+   "https://budgetbazaar.online/product/everest-meat-masala-12gm/": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786070503": {
+  "name": "EVEREST PAV BHAJI MASALA 50 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/260793/everest-pav-bhaji-masala-50-g-carton/": "HTTP 403",
+   "https://www.jiomart.com/p/groceries/everest-pav-bhaji-masala-50-g/490000095": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://www.jiomart.com/images/product/original/490000095/everest-pav-bhaji-masala-50-g-product-images-o490000095-p490000095-0-202510031830.jpg?im=Resize%3D%28420%2C420%29": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906015340082": {
+  "name": "EVEREST RED CHILLI 650G",
+  "files": [
+   {
+    "f": "b8906015340082_1.jpg",
+    "url": "http://harmalstore.com/cdn/shop/files/1779760324544.png?v=1781190708",
+    "page": "https://harmalstore.com/products/everest-red-chilli-sauce-650g-hot-spicy-red-chili-sauce-tangy-flavorful-condiment-perfect-for-snacks-momos-noodles-stir-fry-100-vegetarian",
+    "host": "harmalstore.com",
+    "w": 896,
+    "h": 1195,
+    "kb": 36.7,
+    "dh": "0e0e1e0e0c0e0e0c",
+    "sha": "5935f83e",
+    "ts": 1797272910
+   },
+   {
+    "f": "b8906015340082_2.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0975/6645/8174/files/1779760322488.png?v=1781190751",
+    "page": "https://harmalstore.com/products/everest-red-chilli-sauce-650g-hot-spicy-red-chili-sauce-tangy-flavorful-condiment-perfect-for-snacks-momos-noodles-stir-fry-100-vegetarian",
+    "host": "harmalstore.com",
+    "w": 896,
+    "h": 1195,
+    "kb": 37.6,
+    "dh": "0d0f0f0f0f0f2f2b",
+    "sha": "6735c5e7",
+    "ts": 1797272919
+   },
+   {
+    "f": "b8906015340082_3.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0975/6645/8174/files/1779760328247.png?v=1781190719",
+    "page": "https://harmalstore.com/products/everest-red-chilli-sauce-650g-hot-spicy-red-chili-sauce-tangy-flavorful-condiment-perfect-for-snacks-momos-noodles-stir-fry-100-vegetarian",
+    "host": "harmalstore.com",
+    "w": 896,
+    "h": 1195,
+    "kb": 36.5,
+    "dh": "0e161616060e0e0c",
+    "sha": "d912e5c6",
+    "ts": 1797272922
+   }
+  ],
+  "pages": {
+   "https://harmalstore.com/products/everest-red-chilli-sauce-650g-hot-spicy-red-chili-sauce-tangy-flavorful-condiment-perfect-for-snacks-momos-noodles-stir-fry-100-vegetarian": "5 फोटो-लिंक"
+  },
+  "rej": {
+   "https://harmalstore.com/cdn/shop/files/1779760324544.png?v=1781190708": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0975/6645/8174/files/1779760324544.png?v=1781190708": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8906015342468": {
+  "name": "EVEREST ROOH-E-TASQEEN SYRUP 750 ML",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786130504": {
+  "name": "EVEREST SABJI MASALA 50 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/282201/everest-sabji-masala-50-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786080502": {
+  "name": "EVEREST SAMBHAR MASALA 50 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/278285/everest-masala-sambhar-50-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786141012": {
+  "name": "EVEREST SHAHI BIRYANI MASALA 100 G",
+  "files": [],
+  "pages": {
+   "https://www.flipkart.com/everest-shahi-biryani-masala-100-gram/p/itm765520bc95748": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "k-ev-biryani": {
+  "name": "EVEREST SHAHI BIRYANI MASALA 50 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/268073/everest-masala-shahi-biryani-50-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-everest-shahi-paneer-masala-100g": {
+  "name": "EVEREST SHAHI PANEER MASALA 100G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40059449/everest-masala-shahi-paneer-100-g/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786530502": {
+  "name": "EVEREST SHAHI PANEER MASALA 50 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/30002498/everest-masala-shahi-paneer-50-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786531004": {
+  "name": "EVEREST SHAHI PANEER MASALA BOX",
+  "files": [
+   {
+    "f": "b8901786531004_1.jpg",
+    "url": "https://image.aapkabazar.co/product/1938/1698826517816.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/1938/pd/everest-shahi-paneer-masala-100-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 39.5,
+    "dh": "0f2f0b031f071707",
+    "sha": "f680472e",
+    "ts": 1797273091
+   },
+   {
+    "f": "b8901786531004_2.jpg",
+    "url": "https://image.aapkabazar.co/product/1938/1698826523038.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/1938/pd/everest-shahi-paneer-masala-100-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 36.0,
+    "dh": "131b0b2b2b1f1b13",
+    "sha": "7302002f",
+    "ts": 1797273094
+   },
+   {
+    "f": "b8901786531004_3.jpg",
+    "url": "https://image.aapkabazar.co/product/1938/1698826525704.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/1938/pd/everest-shahi-paneer-masala-100-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 36.9,
+    "dh": "110121432a351101",
+    "sha": "6305930c",
+    "ts": 1797273097
+   },
+   {
+    "f": "b8901786531004_4.jpg",
+    "url": "https://image.aapkabazar.co/product/1938/1698826528622.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/1938/pd/everest-shahi-paneer-masala-100-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 27.3,
+    "dh": "00270d1c370d0c00",
+    "sha": "aeedfa05",
+    "ts": 1797273100
+   },
+   {
+    "f": "b8901786531004_5.jpg",
+    "url": "https://image.aapkabazar.co/product/1938/1698826531843.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/1938/pd/everest-shahi-paneer-masala-100-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 17.9,
+    "dh": "0000291b1b1b0000",
+    "sha": "5727ccc4",
+    "ts": 1797273103
+   }
+  ],
+  "pages": {
+   "https://aapkabazar.co/1938/pd/everest-shahi-paneer-masala-100-gm": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901786530120": {
+  "name": "EVEREST SHAHI PANEER MASALA RS 10 PACK",
+  "files": [],
+  "pages": {
+   "https://budgetbazaar.online/product/everest-shahi-paneer-masala-12gm/": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906015342345": {
+  "name": "EVEREST SOYA DRESSING CULINARY SAUCE 750 G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786171002": {
+  "name": "EVEREST TANDOORI CHICKEN MASALA 100 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/268077/everest-masala-tandoori-chicken-100-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786650071": {
+  "name": "EVEREST TASTEETO PASTA MASALA 7 G",
+  "files": [
+   {
+    "f": "b8901786650071_1.jpg",
+    "url": "https://c.zofoss.com/p/13439/c/Tasteeto-Pasta-tcd.webp",
+    "page": "https://zofoss.com/p/13439/",
+    "host": "zofoss.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 39.1,
+    "dh": "0011436769431100",
+    "sha": "e42f5e9c",
+    "ts": 1797273139
+   }
+  ],
+  "pages": {
+   "https://zofoss.com/p/13439/": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901786020508": {
+  "name": "EVEREST TEA MASALA 50 G",
+  "files": [
+   {
+    "f": "b8901786020508_1.jpg",
+    "url": "https://image.aapkabazar.co/product/3830/1736077990611.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/3830/pd/everest-tea-masala-50-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 32.4,
+    "dh": "27371f1f1733330b",
+    "sha": "beb7d34e",
+    "ts": 1797273145
+   },
+   {
+    "f": "b8901786020508_2.jpg",
+    "url": "https://image.aapkabazar.co/product/3830/1736078010580.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/3830/pd/everest-tea-masala-50-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 36.3,
+    "dh": "2b2b6b676f696961",
+    "sha": "571a6d4f",
+    "ts": 1797273148
+   },
+   {
+    "f": "b8901786020508_3.jpg",
+    "url": "https://image.aapkabazar.co/product/3830/1736078014858.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/3830/pd/everest-tea-masala-50-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 38.4,
+    "dh": "21654b6b71616107",
+    "sha": "2c33fc06",
+    "ts": 1797273151
+   },
+   {
+    "f": "b8901786020508_4.jpg",
+    "url": "https://image.aapkabazar.co/product/3830/1736078020225.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/3830/pd/everest-tea-masala-50-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 36.4,
+    "dh": "00114903271b0100",
+    "sha": "c5e2bfcf",
+    "ts": 1797273154
+   },
+   {
+    "f": "b8901786020508_5.jpg",
+    "url": "https://image.aapkabazar.co/product/3830/1736078025126.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/3830/pd/everest-tea-masala-50-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 15.0,
+    "dh": "00270d1c360d0c00",
+    "sha": "9760de38",
+    "ts": 1797273157
+   }
+  ],
+  "pages": {
+   "https://aapkabazar.co/3830/pd/everest-tea-masala-50-gm": "7 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906015345070": {
+  "name": "EVEREST VINEGAR PLAIN (NON-FRUIT) 700 ML",
+  "files": [],
+  "pages": {
+   "https://jammubasket.com/p/buy/everest-vinegar-700-ml/online/826/": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://jammubasket.com/images/products/thumbnails/826_everest-vinegar-700-ml-5bed5ba33e69bf9956c3dccb767454f6.jpeg": "300px से छोटी (300×233)"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901786330508": {
+  "name": "EVEREST WHITE PEPPER POWDER 50 G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/266581/everest-powder-white-pepper-50-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-amul-bindaaz-coated-wafer-12-g-jar-75-lo-pc": {
+  "name": "AMUL BINDAAZ COATED WAFER 12 G 1 PC",
+  "files": [],
+  "pages": {
+   "https://sagatrends.com/item/bindaaz-amul-8901262070379": "HTTP 403",
+   "https://qualitywala.co.in/p/amul-bindaaz-wafer-chocolate/": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://res.cloudinary.com/dtxmwywkl/image/upload/c_limit,w_800,q_auto,f_auto/v1784541430/images_gdcyon.jpg": "300px से छोटी (340×242)"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262302630": {
+  "name": "AMUL CAKE MAGIC AMERICAN NUTS ICE CREAM CAKE 500 ML",
+  "files": [
+   {
+    "f": "b8901262302630_1.jpg",
+    "url": "https://cdn2.clevup.in/541368/image_15f42e7c-1796795649070.jpeg?format=webp",
+    "page": "https://www.foodpremium.co.in/products/amul-cake-magic-american-nuts-500ml",
+    "host": "www.foodpremium.co.in",
+    "w": 1024,
+    "h": 1024,
+    "kb": 39.0,
+    "dh": "1c3f1b1d1b013133",
+    "sha": "676127dc",
+    "ts": 1797273236
+   }
+  ],
+  "pages": {
+   "https://www.swiggy.com/instamart/item/NNXOW10I4O": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://www.foodpremium.co.in/products/amul-cake-magic-american-nuts-500ml": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901262302609": {
+  "name": "AMUL CAKE MAGIC BLACK FOREST ICE CREAM CAKE 500 ML",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40371598/amul-cake-magic-black-forest-eggless-ice-cream-500-ml/": "HTTP 403",
+   "https://www.swiggy.com/instamart/item/NNXOW10I4O": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262302616": {
+  "name": "AMUL CAKE MAGIC GOLDEN FANTASY ICE CREAM CAKE 500 ML",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40371599/amul-cake-magic-golden-fantasy-eggless-ice-cream-500-ml/": "HTTP 403",
+   "https://www.swiggy.com/city/ahmedabad/amul-ice-cream-vastrapur-rest1404110": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262301459": {
+  "name": "AMUL CASSATTA GOLD ICE CREAM",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40344357/amul-cassatta-gold-ice-cream-150-ml/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-amul-cheese-cubes-40-retail-pack-1-pc-pc": {
+  "name": "AMUL CHEESE CUBES 40 (RETAIL PACK) 1 PC",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262178761": {
+  "name": "AMUL CHEESE POPPONS 260G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262176224": {
+  "name": "AMUL CHOCOBAR PROBIOTIC 60 ML",
+  "files": [
+   {
+    "f": "b8901262176224_1.jpg",
+    "url": "https://quickcartapp.in/uploads/media/2025/0029689_amul-chocobar-probiotic-60ml_510_(1).jpeg",
+    "page": "https://quickcartapp.in/products/details/amul-chocobar-probiotic-60ml-1",
+    "host": "quickcartapp.in",
+    "w": 510,
+    "h": 510,
+    "kb": 18.0,
+    "dh": "0e0e0e0e0e0e0e0e",
+    "sha": "4f704a1f",
+    "ts": 1797273357
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40236559/amul-chocobar-probiotic-gold-stick-ice-cream-rich-creamy-flavour-60-ml-paper-pack/": "HTTP 403",
+   "https://quickcartapp.in/products/details/amul-chocobar-probiotic-60ml-1": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901262177436": {
+  "name": "AMUL CHOCOLATE SUNDAE ICE CREAM CUP 125 ML",
+  "files": [],
+  "pages": {
+   "https://www.orangegroceries.com/product/amul-sundae-chocolate-ice-cream-125-ml": "HTTP 500",
+   "https://www.flipkart.com/amul-chocolate-sundae-ice-cream/p/itm3c6c4866e1965": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262071581": {
+  "name": "AMUL CHOCOZOO CHOCOLATE 250G",
+  "files": [
+   {
+    "f": "b8901262071581_1.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0523/9934/1736/products/pic2.jpg?v=1639814695",
+    "page": "https://fetchnbuy.in/products/amul-chocozoo-chocolate-250g",
+    "host": "fetchnbuy.in",
+    "w": 452,
+    "h": 548,
+    "kb": 38.0,
+    "dh": "3b6d4d0b6f2f2f03",
+    "sha": "833f4b5f",
+    "ts": 1797273422
+   },
+   {
+    "f": "b8901262071581_2.jpg",
+    "url": "https://image.aapkabazar.co/product/7805/1733136913119.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/7805/pd/amul-chocozoo-chocolate-box-250-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 37.6,
+    "dh": "002b0f1f4d2b2f02",
+    "sha": "221ca7c1",
+    "ts": 1797273425
+   },
+   {
+    "f": "b8901262071581_3.jpg",
+    "url": "https://image.aapkabazar.co/product/7805/1733136916062.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/7805/pd/amul-chocozoo-chocolate-box-250-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 35.6,
+    "dh": "03336b6b536f6b3f",
+    "sha": "d4c859a0",
+    "ts": 1797273428
+   },
+   {
+    "f": "b8901262071581_4.jpg",
+    "url": "https://image.aapkabazar.co/product/7805/1733136918539.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/7805/pd/amul-chocozoo-chocolate-box-250-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 39.6,
+    "dh": "00634b694d2b2f12",
+    "sha": "b04a2835",
+    "ts": 1797273431
+   },
+   {
+    "f": "b8901262071581_5.jpg",
+    "url": "https://image.aapkabazar.co/product/7805/1733136920817.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/7805/pd/amul-chocozoo-chocolate-box-250-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 18.3,
+    "dh": "7000000101000000",
+    "sha": "4988bff5",
+    "ts": 1797273433
+   }
+  ],
+  "pages": {
+   "https://fetchnbuy.in/products/amul-chocozoo-chocolate-250g": "1 फोटो-लिंक",
+   "https://aapkabazar.co/7805/pd/amul-chocozoo-chocolate-box-250-gm": "7 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901262202381": {
+  "name": "AMUL DAHI POUCH 700 G",
+  "files": [
+   {
+    "f": "b8901262202381_1.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/4945027321.jpg.c1c23d193d.jpg",
+    "page": "https://www.jiomart.com/product/amul-dahi-creamy-tasty-fresh-curd-800-g-mfpi5s-7588551",
+    "host": "www.jiomart.com",
+    "w": 3000,
+    "h": 3000,
+    "kb": 38.7,
+    "dh": "7967636b6b65716a",
+    "sha": "ad39f878",
+    "ts": 1797273445
+   },
+   {
+    "f": "b8901262202381_2.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/03bopamuldahi700g.jpg.fcc2ae60e7.jpg",
+    "page": "https://www.jiomart.com/product/amul-dahi-creamy-tasty-fresh-curd-800-g-mfpi5s-7588551",
+    "host": "www.jiomart.com",
+    "w": 3000,
+    "h": 3000,
+    "kb": 36.8,
+    "dh": "3e26326646262e52",
+    "sha": "691fceb2",
+    "ts": 1797273448
+   },
+   {
+    "f": "b8901262202381_3.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/11benefitsamuldahi700g.jpg.969f1fdc2a.jpg",
+    "page": "https://www.jiomart.com/product/amul-dahi-creamy-tasty-fresh-curd-800-g-mfpi5s-7588551",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 32.7,
+    "dh": "600c0923232b0c00",
+    "sha": "696b162a",
+    "ts": 1797273452
+   },
+   {
+    "f": "b8901262202381_4.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/07nitableamuldahi700g.jpg.7cfe6fea1c.jpg",
+    "page": "https://www.jiomart.com/product/amul-dahi-creamy-tasty-fresh-curd-800-g-mfpi5s-7588551",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 37.2,
+    "dh": "6003131313330600",
+    "sha": "44916df9",
+    "ts": 1797273455
+   },
+   {
+    "f": "b8901262202381_5.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/49450273217.jpg.7f9edbbddb.jpg",
+    "page": "https://www.jiomart.com/product/amul-dahi-creamy-tasty-fresh-curd-800-g-mfpi5s-7588551",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 26.6,
+    "dh": "8080800f96808080",
+    "sha": "46cd88ef",
+    "ts": 1797273459
+   }
+  ],
+  "pages": {
+   "https://www.jiomart.com/product/amul-dahi-creamy-tasty-fresh-curd-800-g-mfpi5s-7588551": "9 फोटो-लिंक",
+   "https://www.swiggy.com/stores/instamart/p/amul-dahi-pouch-X1OS34ZXIG?locId=MjYuODcyOTA5LDgwLjk1NzMwODM2": "4 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901262020558": {
+  "name": "AMUL DICED CHEESE MOZZARELLA & CHEDDAR 200G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40167237/amul-diced-cheese-blend-200-g-pouch/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262300537": {
+  "name": "AMUL DUETZ MANGO GOLD 60 ML",
+  "files": [],
+  "pages": {
+   "https://www.zepto.com/pn/amul-duetz-mango-gold-ice-cream/pvid/18f4d052-bcbc-442d-ae30-63c806380da6": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262178808": {
+  "name": "AMUL FRENCH FRIES 425G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40119524/amul-happy-treats-french-fries-425-g/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262300155": {
+  "name": "AMUL FUNDOO MANGO DOLLY 45 ML",
+  "files": [],
+  "pages": {
+   "https://qkart.in/product/6a16d87f82491/": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262260114": {
+  "name": "AMUL GOLD FULL CREAM MILK 1 LTR",
+  "files": [
+   {
+    "f": "b8901262260114_1.jpg",
+    "url": "https://image.aapkabazar.co/product/17623/1782458375193.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/17623/pd/amul-gold-full-cream-milk-1-ltr-pouch",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 34.7,
+    "dh": "3b0f1b0b2b3b3939",
+    "sha": "ad48a432",
+    "ts": 1797273557
+   },
+   {
+    "f": "b8901262260114_2.jpg",
+    "url": "https://image.aapkabazar.co/product/17623/1782458433877.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/17623/pd/amul-gold-full-cream-milk-1-ltr-pouch",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 30.3,
+    "dh": "1b131b1f33331b4d",
+    "sha": "72d51cef",
+    "ts": 1797273561
+   },
+   {
+    "f": "b8901262260114_3.jpg",
+    "url": "https://image.aapkabazar.co/product/17623/1782458389081.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/17623/pd/amul-gold-full-cream-milk-1-ltr-pouch",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 36.9,
+    "dh": "0978707609090f0d",
+    "sha": "d326c4b1",
+    "ts": 1797273564
+   },
+   {
+    "f": "b8901262260114_4.jpg",
+    "url": "https://image.aapkabazar.co/product/17623/1782458400769.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/17623/pd/amul-gold-full-cream-milk-1-ltr-pouch",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 30.8,
+    "dh": "7000034b19070000",
+    "sha": "4c1cfecf",
+    "ts": 1797273567
+   },
+   {
+    "f": "b8901262260114_5.jpg",
+    "url": "https://image.aapkabazar.co/product/17623/1782458408272.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/17623/pd/amul-gold-full-cream-milk-1-ltr-pouch",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 38.5,
+    "dh": "040d6d6d6c6d4d00",
+    "sha": "4f451ca1",
+    "ts": 1797273570
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40175764/amul-amul-gold-1-l/": "HTTP 403",
+   "https://aapkabazar.co/17623/pd/amul-gold-full-cream-milk-1-ltr-pouch": "9 फोटो-लिंक"
+  },
+  "rej": {
+   "https://sarasgames.com/wp-content/uploads/2025/05/Amul-Gold-Full-Cream-Fresh-Milk-Pouch-1.webp": "फोटो नहीं खुली"
+  },
+  "why": ""
+ },
+ "b8901262300353": {
+  "name": "AMUL JUMBO TRICONE CHOCO BROWNIE 100 G",
+  "files": [],
+  "pages": {
+   "https://www.sanglimart.com/product-details/amul-jumbo-tricone-choco-brownie-100-gm": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262151931": {
+  "name": "AMUL KADAI DOODH BOTTLE",
+  "files": [],
+  "pages": {
+   "https://www.faujimartenterprises.in/product/319": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262151917": {
+  "name": "AMUL KADHAI DOODH 200 ML CAN",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40128000/amul-kadhai-doodh-200-ml-can/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901262178747": {
+  "name": "AMUL MASALA PANEER NUGGETS 260G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906079510520": {
+  "name": "20-20 ANJEER DAILY NEEDS DRY FIG 250 G BOX",
+  "files": [
+   {
+    "f": "b8906079510520_1.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-1.webp",
+    "page": "https://2020dryfruits.com/product/premium-anjeer-online-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.5,
+    "dh": "1e1e362606161616",
+    "sha": "7afa16bc",
+    "ts": 1797273610
+   },
+   {
+    "f": "b8906079510520_2.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-2.webp",
+    "page": "https://2020dryfruits.com/product/premium-anjeer-online-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 40.0,
+    "dh": "062632121e161616",
+    "sha": "20546d95",
+    "ts": 1797273612
+   },
+   {
+    "f": "b8906079510520_3.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-3.webp",
+    "page": "https://2020dryfruits.com/product/premium-anjeer-online-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 37.1,
+    "dh": "2327133311797939",
+    "sha": "06f3d6a8",
+    "ts": 1797273615
+   },
+   {
+    "f": "b8906079510520_4.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-4.webp",
+    "page": "https://2020dryfruits.com/product/premium-anjeer-online-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.4,
+    "dh": "650f0d617119cfcf",
+    "sha": "e95e230a",
+    "ts": 1797273618
+   },
+   {
+    "f": "b8906079510520_5.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2025/03/ANJEER-DAILY-250-img-5.webp",
+    "page": "https://2020dryfruits.com/product/premium-anjeer-online-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.5,
+    "dh": "5313111391776f1d",
+    "sha": "d06c9f46",
+    "ts": 1797273621
+   }
+  ],
+  "pages": {
+   "https://2020dryfruits.com/product/premium-anjeer-online-250g/": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-2020-anjeer-silver-250-g": {
+  "name": "20-20 ANJEER SILVER PREMIUM DRY FIG 250 G",
+  "files": [
+   {
+    "f": "g-2020-anjeer-silver-250-g_1.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/ANJEER-SILVER-250-img-1.webp",
+    "page": "https://2020dryfruits.com/product/premium-dried-figs-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.8,
+    "dh": "060a0a0e02061616",
+    "sha": "3c352715",
+    "ts": 1797273628
+   },
+   {
+    "f": "g-2020-anjeer-silver-250-g_2.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/ANJEER-SILVER-250-img-2.webp",
+    "page": "https://2020dryfruits.com/product/premium-dried-figs-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 38.9,
+    "dh": "1212322202161616",
+    "sha": "b0acd620",
+    "ts": 1797273631
+   },
+   {
+    "f": "g-2020-anjeer-silver-250-g_3.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/ANJEER-SILVER-250-img-3.webp",
+    "page": "https://2020dryfruits.com/product/premium-dried-figs-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 35.7,
+    "dh": "3d3d31213171614d",
+    "sha": "7273909e",
+    "ts": 1797273635
+   },
+   {
+    "f": "g-2020-anjeer-silver-250-g_4.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/ANJEER-SILVER-250-img-4.webp",
+    "page": "https://2020dryfruits.com/product/premium-dried-figs-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.5,
+    "dh": "61197961074d4d73",
+    "sha": "043dab97",
+    "ts": 1797273637
+   },
+   {
+    "f": "g-2020-anjeer-silver-250-g_5.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/ANJEER-SILVER-250-img-5.webp",
+    "page": "https://2020dryfruits.com/product/premium-dried-figs-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.8,
+    "dh": "d9998fdf2d4c1d27",
+    "sha": "49e215df",
+    "ts": 1797273640
+   }
+  ],
+  "pages": {
+   "https://2020dryfruits.com/product/premium-dried-figs-250g/": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906079510063": {
+  "name": "20-20 ANJEER SILVER PREMIUM DRY FIG 500 G BOX",
+  "files": [
+   {
+    "f": "b8906079510063_1.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/ANJEER-SILVER-500-img-1.webp",
+    "page": "https://2020dryfruits.com/product/premium-dried-figs-500g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 36.5,
+    "dh": "060e0a0e02061616",
+    "sha": "eec987fa",
+    "ts": 1797273646
+   },
+   {
+    "f": "b8906079510063_2.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/ANJEER-SILVER-500-img-2.webp",
+    "page": "https://2020dryfruits.com/product/premium-dried-figs-500g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.0,
+    "dh": "1212322202161616",
+    "sha": "aa11d23b",
+    "ts": 1797273649
+   },
+   {
+    "f": "b8906079510063_3.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/ANJEER-SILVER-500-img-3.webp",
+    "page": "https://2020dryfruits.com/product/premium-dried-figs-500g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 35.7,
+    "dh": "3d3d31212171614d",
+    "sha": "8503a012",
+    "ts": 1797273652
+   },
+   {
+    "f": "b8906079510063_4.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/ANJEER-SILVER-500-img-4.webp",
+    "page": "https://2020dryfruits.com/product/premium-dried-figs-500g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.5,
+    "dh": "61197961074d4d73",
+    "sha": "043dab97",
+    "ts": 1797273655
+   },
+   {
+    "f": "b8906079510063_5.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/ANJEER-SILVER-500-img-5.webp",
+    "page": "https://2020dryfruits.com/product/premium-dried-figs-500g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.8,
+    "dh": "d9998fdf2d4c1d27",
+    "sha": "d7eafd58",
+    "ts": 1797273658
+   }
+  ],
+  "pages": {
+   "https://2020dryfruits.com/product/premium-dried-figs-500g/": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906079510698": {
+  "name": "20-20 BLACK RAISINS SEED 250 G POUCH",
+  "files": [],
+  "pages": {
+   "https://www.flipkart.com/20-20-dry-fruits-black-raisins-seed-kali-kishmish-rish-iron/p/itm7770ec736805e": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906079510872": {
+  "name": "20-20 BRAIN NUT WALNUT KERNELS 250 G BOX",
+  "files": [
+   {
+    "f": "b8906079510872_1.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/AKROT-GIRI-BRAINNUT-250-img-1.webp",
+    "page": "https://2020dryfruits.com/product/brain-nut-walnuts-online-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.8,
+    "dh": "06060e1e1e16062e",
+    "sha": "24d8f277",
+    "ts": 1797273693
+   },
+   {
+    "f": "b8906079510872_2.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/AKROT-GIRI-BRAINNUT-250-img-2.webp",
+    "page": "https://2020dryfruits.com/product/brain-nut-walnuts-online-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 38.6,
+    "dh": "061e3232361e0e06",
+    "sha": "fa601c0d",
+    "ts": 1797273696
+   },
+   {
+    "f": "b8906079510872_3.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/AKROT-GIRI-BRAINNUT-250-img-3.webp",
+    "page": "https://2020dryfruits.com/product/brain-nut-walnuts-online-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.4,
+    "dh": "1b372721c4c1191b",
+    "sha": "1e7d4c92",
+    "ts": 1797273699
+   },
+   {
+    "f": "b8906079510872_4.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/AKROT-GIRI-BRAINNUT-250-img-4.webp",
+    "page": "https://2020dryfruits.com/product/brain-nut-walnuts-online-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 36.6,
+    "dh": "714551796d1fd74f",
+    "sha": "16bdff10",
+    "ts": 1797273701
+   },
+   {
+    "f": "b8906079510872_5.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/AKROT-GIRI-BRAINNUT-250-img-5.webp",
+    "page": "https://2020dryfruits.com/product/brain-nut-walnuts-online-250g/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 38.9,
+    "dh": "2767636585c4691b",
+    "sha": "d296d127",
+    "ts": 1797273705
+   }
+  ],
+  "pages": {
+   "https://2020dryfruits.com/product/brain-nut-walnuts-online-250g/": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906079511121": {
+  "name": "20-20 CALIFORNIA ALMONDS 250 G (YELLOW POUCH)",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906079511138": {
+  "name": "20-20 CALIFORNIA ALMONDS 500 G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906079510001": {
+  "name": "20-20 CALIFORNIA ALMONDS GLUTEN FREE SNACK 250 G (BLUE POUCH)",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-20-20-cardamom-kitchen-elaichi-50-g": {
+  "name": "20-20 CARDAMOM KITCHEN (ELAICHI) 50 G",
+  "files": [],
+  "pages": {
+   "https://www.flipkart.com/20-20-dry-fruits-cardamom-kitchen-mini-pack-whole-green-sabut-hari-elaichi-50-g/p/itm0e52f30c662ba": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906079510261": {
+  "name": "20-20 CASHEW CHOICE PREMIUM QUALITY 250 G",
+  "files": [
+   {
+    "f": "b8906079510261_1.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/KAJUBOX-320-250-img-1.webp",
+    "page": "https://2020dryfruits.com/product/best-quality-cashews-online-premium-w320/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 37.0,
+    "dh": "0636363636160a12",
+    "sha": "26fa621f",
+    "ts": 1797273738
+   },
+   {
+    "f": "b8906079510261_2.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/KAJUBOX-320-250-img-2.webp",
+    "page": "https://2020dryfruits.com/product/best-quality-cashews-online-premium-w320/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 38.9,
+    "dh": "061e120e0e061616",
+    "sha": "b04dc604",
+    "ts": 1797273741
+   },
+   {
+    "f": "b8906079510261_3.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/KAJUBOX-320-250-img-3.webp",
+    "page": "https://2020dryfruits.com/product/best-quality-cashews-online-premium-w320/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.5,
+    "dh": "355753f9cd713939",
+    "sha": "25aa4fb0",
+    "ts": 1797273745
+   },
+   {
+    "f": "b8906079510261_4.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/KAJUBOX-320-250-img-4.webp",
+    "page": "https://2020dryfruits.com/product/best-quality-cashews-online-premium-w320/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 38.4,
+    "dh": "11427666616fe6d7",
+    "sha": "22fe626b",
+    "ts": 1797273748
+   },
+   {
+    "f": "b8906079510261_5.jpg",
+    "url": "https://2020dryfruits.com/wp-content/uploads/2022/04/KAJUBOX-320-250-img-5.webp",
+    "page": "https://2020dryfruits.com/product/best-quality-cashews-online-premium-w320/",
+    "host": "2020dryfruits.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 36.7,
+    "dh": "474c5873737d4d0c",
+    "sha": "dd0b437d",
+    "ts": 1797273751
+   }
+  ],
+  "pages": {
+   "https://2020dryfruits.com/product/best-quality-cashews-online-premium-w320/": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
  }
 }
