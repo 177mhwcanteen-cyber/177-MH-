@@ -23,7 +23,7 @@
 | 2 इंच पर्ची / टोकन / तेज़ पर्ची (`se-slim.js`, `se-fastprint.js` SFP) | `tokprn.py`, `fast.py`, `polish.py` |
 | बिल-प्रिंटर Bluetooth जुड़ाव (`BtPrinter keep/lead/warm`, `SE.prnKeep/prnWarm`) | `prnkeep.py` |
 | फ़ेवरेट / डैशबोर्ड / पॉइंट / याद / AI चाबी (`se-quick.js` SA) | `quick.py` |
-| ऑनलाइन दुकान | `online.py` · तीन दुकानें: `stores.py` · घंटी (`se-ring.js` SRG): `ring.py` |
+| ऑनलाइन दुकान | `online.py` · तीन दुकानें: `stores.py` · ग्राहक-पेज का बिक्री-क्रम/खोज/टैब-नाम (`web/order/`, `SON.rankCalc`, `rank.json`): `rank.py` · घंटी (`se-ring.js` SRG): `ring.py` |
 | ऑनलाइन ऑर्डर की पट्टी/पर्ची/सेटल (`se-orail.js` SOR) | `orail.py` |
 | फोटो (`SPH`, `se-foto.js` SFT) | `photo.py` · असली फोटो वाली टाइल: `look.py` |
 | बारकोड-पहरा / स्कैन-गिनती (`se-bcode.js` SBC) | `bcode.py` |
