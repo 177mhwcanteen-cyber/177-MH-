@@ -34,6 +34,7 @@
 | ख़रीद-रजिस्टर (`scripts/bahi.py`, `SPC.kh`) | `bahi.py` |
 | ख़रीद का ताला (`scripts/kharid_lock.py`, kh.vbe.json) | `khlock.py` (+ `bahi.py`) |
 | 📋 सामान-पत्री / भाव का इतिहास (`se-patri.js` SPT) | `patri.py` |
+| 📸 MRP पक्की करें (`se-mrp.js` SMR) | `mrp.py` (+ `pchk.py`, `aaj.py`) |
 | गल्ला / खुले का डिब्बा / कार्टून खरीद / 4 अंक कोड / बिल-गिनती / 🔔 जोखिम-घंटी (`SAU.bell`) / 🔄 गल्ला सौंपना (`SG.handGaps`) | `galla.py` |
 | गल्ला लाइव (`SG.liveData/liveHTML/liveDraw`) | `glive.py` |
 | GitHub खेप / सामान चढ़ाना (`se-packs.js` SPK) | `packs.py` |
