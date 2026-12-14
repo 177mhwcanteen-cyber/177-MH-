@@ -32,14 +32,14 @@ def main():
     repo, gd, out = a[0], a[1], a[2]
     opt = lambda k: [x for x in (a[a.index(k) + 1] if k in a else "").split(",") if x]
     idx = json.load(open(os.path.join(gd, "g", "index.json"), encoding="utf-8"))
+    items = load_items(repo)
     try:
         jn = json.load(open(os.path.join(repo, "docs/gallery-jaanch.json"), encoding="utf-8"))
     except Exception:
         jn = {}
-    items = load_items(repo)
     ids = opt("--ids") or list(idx)
     skip = set(opt("--skip"))
-    ids = [i for i in ids if i not in skip]
+    ids = [i for i in ids if i not in skip and not (jn.get(i) or {}).get("skip")]
     os.makedirs(out, exist_ok=True)
     B, S, TW, H = 190, 128, 330, 200
     W = 50 + B * 2 + S * 4 + 30 + TW
@@ -55,7 +55,8 @@ def main():
             d.line([(0, y), (W, y)], fill="#ddd")
             d.text((8, y + H // 2 - 10), str(n), fill="black", font=fh)
             it = items.get(pid, {}); rec = idx.get(pid) or {}
-            fs = [os.path.join(gd, "g", f["f"]) for f in rec.get("files", [])]
+            bad = (jn.get(pid) or {}).get("urls", {})
+            fs = [os.path.join(gd, "g", f["f"]) for f in rec.get("files", []) if f.get("url") not in bad]
             im.paste(tile(os.path.join(repo, "web/p", pid + ".jpg"), B - 10), (50, y + 5))
             im.paste(tile(fs[0] if fs else None, B - 10), (50 + B, y + 5))
             for k in range(4):
