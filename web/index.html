@@ -18,6 +18,7 @@
 <script src="se-platform.js"></script>
 <script src="se-delta.js"></script>
 <script src="se-reads.js"></script>
+<script src="se-scx.js"></script>
 <script src="se-nutri.js"></script>
 <style>
 /* Layout: mandi-cart POS — sticky header + tabs, photo-tile grid, haldi-yellow total bar fixed at the bottom, sheets slide up */
@@ -974,7 +975,9 @@ html .ob-g>div{background:var(--surface2)}
 /* 🔍 03-12: खोज चालू हो तो ट्रे की सूची छिपी, पतली पट्टी नीली — नतीजे कभी न ढकें */
 #ctray.qmin .ctl{display:none}#ctray.qmin .cth{background:linear-gradient(90deg,#dbeafe,#eff6ff);color:#1e3a8a}#ctray.qmin .cth span{font-weight:800}
 .ctr{display:grid;grid-template-columns:40px 1fr auto auto 30px;gap:8px;align-items:center;padding:5px 8px;border-bottom:1px solid var(--line,#f1f5f9);min-height:46px}
-.ctr:last-child{border-bottom:0}.ctr.hl{animation:ctrhl 1.6s ease}
+.ctr:last-child{border-bottom:0}.ctr.hl{animation:ctrhl 1.6s ease}.ctr.hl.ctbig{animation:ctrhl 1.6s ease,ctbump .32s cubic-bezier(.3,1.5,.5,1)}.ctr.hl .ctq b{animation:ctqb .3s ease}/* 14-12: स्कैन से जुड़ी पंक्ति ऊपर उछले */
+@keyframes ctbump{0%{transform:translateY(14px) scale(.97);opacity:.6}100%{transform:none;opacity:1}}@keyframes ctqb{40%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.ctr.hl,.ctr.hl.ctbig,.ctr.hl .ctq b{animation:none}}
 @keyframes ctrhl{0%{background:#bbf7d0}100%{background:transparent}}
 .ctr .cti{width:40px;height:40px;border-radius:9px;background:#f1f5f9;display:grid;place-items:center;font-size:20px;overflow:hidden}
 .ctr .cti img{width:100%;height:100%;object-fit:contain;background:#fff}
@@ -2022,8 +2025,10 @@ document.addEventListener("change",e=>{
 
 /* ---------- barcode ---------- */
 function codes(it){return String(it.barcode||"").split(/[,\s]+/).filter(Boolean)}
-function findByCode(c){const V=window.SE&&SE.codeVariants?SE.codeVariants(c):[String(c||"").trim()];if(window.SF&&SF.isDup&&SF.isDup(c))return SF._force||null;for(const v of V){const it=S.items.find(i=>codes(i).includes(v));if(it)return it}const v0=V[0];return S.items.find(i=>i.code&&String(i.code)===v0)}
-function beep(ok){camFlash(ok);try{if(navigator.vibrate)navigator.vibrate(ok?35:[60,40,60])}catch(e){}try{const A=beep.a||(beep.a=new (window.AudioContext||window.webkitAudioContext)());const o=A.createOscillator(),g=A.createGain();o.frequency.value=ok?1250:330;g.gain.value=.08;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+(ok?.09:.25))}catch(e){}}
+/* ⚡ 14-12 (भाग B): findByCode = पहले बारकोड-नक्शा (SCX, O(1), फोन की याद में) — वही पुराना नियम; नक्शा न हो/गड़बड़ हो तो findByCode0 (पुराना सीधा तरीका) */
+function findByCode(c){if(window.SCX&&SCX.find){try{return SCX.find(c)}catch(e){}}return findByCode0(c)}
+function findByCode0(c){const V=window.SE&&SE.codeVariants?SE.codeVariants(c):[String(c||"").trim()];if(window.SF&&SF.isDup&&SF.isDup(c))return SF._force||null;for(const v of V){const it=S.items.find(i=>codes(i).includes(v));if(it)return it}const v0=V[0];return S.items.find(i=>i.code&&String(i.code)===v0)}
+function beep(ok){camFlash(ok);try{if(navigator.vibrate)navigator.vibrate(ok?30:[60,40,60])}catch(e){}try{const A=beep.a||(beep.a=new (window.AudioContext||window.webkitAudioContext)());const o=A.createOscillator(),g=A.createGain();o.frequency.value=ok?1250:330;g.gain.value=ok?.06:.08;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+(ok?.06:.25))/* 14-12: सफल = हल्की छोटी बीप */}catch(e){}}
 async function adjStock(pairs,why){
   /* 📦→🔹 पैकेट वाला सामान (packOf) का स्टॉक उसके पीस वाले सामान में गिना जाता है: 1 पैकेट = perPack पीस */
   pairs=pairs.map(([id,d])=>{const it=item(id);return it&&it.packOf&&+it.perPack>0&&item(it.packOf)?[it.packOf,r2(d*it.perPack)]:[id,d]}).filter(p=>p[1]);
@@ -2065,7 +2070,9 @@ async function handleScan(code){
   if(vw){if(vw.bad){beep(false);toast("लेबल का सामान (कोड "+vw.plu+") लिस्ट में नहीं");return}
     if(S.tab!=="bill"){S.tab="bill";showTab()}if(vw.it.active===false){toast(vw.it.name+" अभी बंद है");return}if(!(priceOf(vw.it)>0)){toast(vw.it.name+" का रेट नहीं डाला गया");return}
     if(vw.kind==="fix"&&vw.it.unit!=="pc"){beep(true);openQty(vw.it);return}quickAdd(vw.it,vw.qty);return}
-  const it=findByCode(code);beep(!!it);
+  const it=findByCode(code);
+  if(!it&&window.SCX&&SCX.wait&&SCX.wait(code,handleScan))return;/* ⏳ 14-12: ऐप अभी खुला, सूची आई नहीं पर बारकोड याद में — "अनजान" नहीं, सूची आते ही जुड़ेगा */
+  beep(!!it);
   if(!it){unknownCode(code);return}
   if(window.SBC)SBC.seen(it,code);/* दुकान वाला लेबल स्कैन हुआ = लेबल लगा है → अपने-आप ✅ */
   if(S.tab==="stock"&&window.SK&&SK.counting()){SK.scanCount(it);return}
@@ -2082,7 +2089,7 @@ async function handleScan(code){
   const ex=S.cart.find(l=>l.id===it.id&&!l.changed&&!l.free);
   if(ex){ex.qty=r2(ex.qty+1);ex.amt=r2(ex.qty*ex.rate);ex.sc=(ex.sc||0)+1}
   else S.cart.push({key:Math.random().toString(36).slice(2),id:it.id,name:billNm(it),realName:it.name,emoji:it.emoji,unit:it.unit,qty:1,rate:p,board:p,cost:(window.SF?SF.costOf(it):(+it.cost||0)),changed:false,free:false,amt:p,sc:1});
-  clearSearch();refreshAfterCart();popItem(it.id);
+  clearSearch();refreshAfterCart();popItem(it.id);try{window.SCX&&SCX.end("bill")}catch(e){}/* 14-12: नाप — पंक्ति बिल में */
   const inCart=S.cart.filter(l=>l.id===it.id).reduce((a,l)=>a+l.qty,0),left=it.track?r2((+(S.pstock[it.id]?.qty)||0)-inCart):null;
   const xn=expNote(it);toast((xn?xn+" — ":"✓ ")+it.name+" · "+rs(p)+(inCart>1?" · कुल "+inCart:"")+(left!=null&&left<0?" · ⚠ स्टॉक में इतना नहीं दिखता":""),xn?3200:0);
 }
@@ -2129,15 +2136,17 @@ function nbHits(q){q=String(q||"").trim().toLowerCase();const own=c=>/^2[01]\d{1
   L.sort((a,b)=>(noCo(b)-noCo(a))||(pr(b)-pr(a)));
   return L.slice(0,8).map(i=>`<button type="button" class="nb-hit" data-nbpick="${esc(i.id)}">${tileHTML(i)}<span><b>${esc(SE.capNm(i.short||i.name))}</b><small>${i.code?"#"+esc(i.code):""}${rkOf(i)?" · 📍"+esc(rkOf(i)):""}${noCo(i)?" · 🏷️ दुकान का लेबल":" · कंपनी बारकोड है"}</small></span><em>🔗 जोड़ें</em></button>`).join("")||`<p class="note" style="margin:4px 0">${q?"नहीं मिला":"नाम लिखकर खोजें"}</p>`}
 function unknownCode(code){
-  const own=S.isOwner,subs=SUBS.kirana;
+  const own=S.isOwner,subs=SUBS.kirana;try{window.SCX&&SCX.uxOpen&&SCX.uxOpen(code)}catch(e){}/* 14-12: मालिक की रिपोर्ट (days/<आज>/meta/scanx) — जोड़ा / नया / छोड़ा */
+  const ux=(act,id)=>{try{window.SCX&&SCX.ux&&SCX.ux(code,act,id)}catch(e){}};
   $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="नया बारकोड"><div class="grab"></div>
-  <div class="sh-head"><div><h3>🆕 यह बारकोड लिस्ट में नहीं</h3><span class="note code" style="font-size:15px">${esc(code)}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+  <div class="sh-head"><div><h3>🆕 यह किस सामान का है?</h3><span class="note code" style="font-size:15px">${esc(code)} · लिस्ट में नहीं</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
   <p class="note" style="margin:-4px 0 10px">${own?"नया सामान बनाएँ या पहले से बने सामान में यह बारकोड जोड़ें।":"सामान जोड़ दें — बिल अभी बन जाएगा, भाव मालिक बाद में देखकर पास करेंगे।"}</p>
   <div class="card2" style="box-shadow:none;border:1.5px solid var(--line)">
     <div class="row2" style="margin:0"><label class="fld">छोटा नाम (अंग्रेज़ी)<input class="inp" id="nbName" placeholder="Parle-G 70g"></label><label class="fld">हिंदी नाम<input class="inp" id="nbHi" placeholder="पारले-जी"></label></div>
     <div class="row2" style="margin:0"><label class="fld">MRP ₹ (पैकेट पर)<input class="inp" id="nbMrp" inputmode="decimal"></label><label class="fld">बिक्री ₹<input class="inp" id="nbSale" inputmode="decimal" placeholder="खाली = MRP"></label></div>
     ${own?`<div class="row2" style="margin:0"><label class="fld">खरीद ₹<input class="inp" id="nbCost" inputmode="decimal"></label><label class="fld">अभी कितने पीस हैं<input class="inp" id="nbQty" inputmode="numeric" placeholder="0"></label></div>`:""}
     <label class="fld">किस में रखें<select class="inp" id="nbSub">${subs.map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></label>
+    ${window.SFT&&SFT.put?`<label class="big ghost nb-ph" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px;cursor:pointer">📷 <span id="nbPhT">फोटो खींचें (चाहें तो)</span><input type="file" accept="image/*" capture="environment" id="nbPh" hidden></label>`:""}
     <button class="big" data-nbsave>✓ सामान जोड़ें${S.scanIn?"":" और बिल में डालें"}</button></div>
   <h4 style="margin:4px 0 6px">🔗 या पहले से बने सामान में यह बारकोड जोड़ें <small class="note">(दुकान का लेबल लगा हो तब भी — दोनों बारकोड चलेंगे)</small></h4>
   <input class="inp" id="nbFind" placeholder="🔍 सामान का नाम / 4 अंक कोड" autocomplete="off" aria-label="किस सामान का बारकोड है">
@@ -2146,30 +2155,33 @@ function unknownCode(code){
   </div></div>`;
   pehchanFill(code);
   $("#sheet").onclick=async e=>{
-    if(e.target.matches("[data-close]")){closeSheet();return}
+    if(e.target.matches("[data-close]")){ux("skip");closeSheet();return}
     if(e.target.closest("[data-nbsave]")){
       const name=$("#nbName").value.trim(),mrp=parseFloat($("#nbMrp").value)||0,sale=parseFloat($("#nbSale").value)||mrp,cost=own?(parseFloat($("#nbCost").value)||0):0,qty=own?(parseFloat($("#nbQty").value)||0):0;
       if(!name||!(sale>0)){toast("नाम और MRP/बिक्री भाव लिखें");return}
       if(mrp>0&&sale>mrp){toast("बिक्री भाव MRP से ज़्यादा नहीं हो सकता");return}
-      if(findByCode(code)){closeSheet();handleScan(code);return}
+      {const fx=findByCode(code);if(fx){ux("link",fx.id);closeSheet();handleScan(code);return}}
       const nbb=e.target.closest("[data-nbsave]");if(nbb.dataset.busy)return;nbb.dataset.busy="1";nbb.disabled=true;/* 23-11: दो बार दबने पर एक ही बारकोड के दो सामान नहीं */
       const id="b"+Date.now().toString(36),sub=$("#nbSub").value;
       const pc=window.PEH_HIT&&PEH_HIT.code===code?PEH_HIT.x:null;
+      const phF=$("#nbPh")&&$("#nbPh").files&&$("#nbPh").files[0];/* 📷 14-12: फोटो चुनी हो तो सामान बनते ही (SFT.put — ≤20 KB, साथी = मालिक की कतार) */
       const it={name,hi:$("#nbHi").value.trim(),emoji:"📦",cat:"kirana",sub,unit:"pc",mrp,sale,cost,code:nextCode("kirana"),brand:pc?pc.brand||"":"",size:pc?pc.size||"":"",secret:pc&&pc.secret?pc.secret:"",hue:210,order:S.items.length+1,active:true,barcode:code,track:true,min:5,alias:"",
         addedBy:S.uid||"",addedByName:biller(),addedTs:Date.now(),pending:!own};
-      try{if(!S.demo)await S.db.collection("items").doc(id).set(it);if(!item(id))S.items.push({id,...it});if(!S.demo&&own)logPrice(id,"sale",0,sale);
+      try{if(!S.demo)await S.db.collection("items").doc(id).set(it);if(!item(id))S.items.push({id,...it});if(!S.demo&&own)logPrice(id,"sale",0,sale);ux("new",id);
+        if(phF&&window.SFT&&SFT.put){const ni=item(id);if(ni)SFT.put(ni,phF).catch(()=>{})}
         if(window.SO&&SO.active()){closeSheet();toast("✓ "+name+" जुड़ गया · कोड "+it.code);SO.addNew(id,qty);return}
         if(qty>0)await adjStock([[id,qty]],"शुरुआती स्टॉक");closeSheet();toast("✓ "+name+" जुड़ गया · कोड "+it.code);if(!S.scanIn)handleScan(code);else if(S.tab==="day")renderDay()}catch(err){delete nbb.dataset.busy;nbb.disabled=false;toast("नहीं जुड़ा — "+(err.code||err.message||""))}return}
     const nbp=e.target.closest("[data-nbpick]");if(nbp){const it=item(nbp.dataset.nbpick);if(!it)return;
       if(codes(it).some(c=>/^\d{8,14}$/.test(c)&&!/^2[01]\d{11}$/.test(c))&&!nbp.dataset.ok){nbp.dataset.ok="1";toast("⚠ "+SE.capNm(it.name)+" पर पहले से कंपनी का बारकोड है — फिर भी जोड़ना है तो दोबारा दबाएँ");return}
       let ok=false;if(window.SBC&&SBC.attach)ok=await SBC.attach(it.id,code);else if(own){const p={barcode:[...codes(it),code].join(",")};await saveItem(it.id,p);Object.assign(it,p);ok=true}
-      if(ok){closeSheet();toast("🔗 "+SE.capNm(it.name)+" — अब दोनों बारकोड से यही सामान");if(!S.scanIn&&findByCode(code))handleScan(code)}return}
+      if(ok){ux("link",it.id);closeSheet();toast("🔗 "+SE.capNm(it.name)+" — अब दोनों बारकोड से यही सामान");if(!S.scanIn&&findByCode(code))handleScan(code)}return}
     if(e.target.closest("[data-nbattach]")){
       const id=$("#nbAttach").value;if(!id){toast("पहले सामान चुनें");return}const it=item(id);
       const p={barcode:[...codes(it),code].join(",")};if(isPc(it.unit))p.track=true;
-      await saveItem(id,p);Object.assign(it,p);closeSheet();toast(it.name+" में बारकोड जुड़ गया");if(!S.scanIn)handleScan(code);return}
+      await saveItem(id,p);Object.assign(it,p);ux("link",id);closeSheet();toast(it.name+" में बारकोड जुड़ गया");if(!S.scanIn)handleScan(code);return}
   };
   const nf=$("#nbFind");if(nf)nf.oninput=()=>{const h=$("#nbHits");if(h)h.innerHTML=nbHits(nf.value)};
+  const np=$("#nbPh");if(np)np.onchange=()=>{const t=$("#nbPhT");if(t)t.textContent=np.files&&np.files[0]?"✓ फोटो ली — बदलें":"फोटो खींचें (चाहें तो)"};
   setTimeout(()=>{const x=$("#nbName");if(x)x.focus()},150);
 }
 async function decodeImage(file){
@@ -2180,8 +2192,9 @@ async function decodeImage(file){
 }
 /* ---- लगातार कैमरा ---- */
 function camFlash(ok){const w=$("#camwin");if(!w||w.hidden)return;w.classList.remove("ok","bad");void w.offsetWidth;w.classList.add(ok?"ok":"bad");clearTimeout(camFlash._t);camFlash._t=setTimeout(()=>w.classList.remove("ok","bad"),450)}
-function camBusy(){return !!($("#sheet").innerHTML.trim()||document.querySelector(".qpop,#lock:not([hidden]),.plock"))}
-function onCamCode(c){if(camBusy())return;handleScan(c)}
+/* 14-12: [data-camscan] वाली शीट (📦 इन्वेंट्री-गिनती, 🏭 माँग-थैला) खुली हो तब भी कैमरा-स्कैन चले — बाकी शीट पर नहीं */
+function camBusy(){const sh=$("#sheet");if(sh.querySelector("[data-camscan]")&&!document.querySelector(".qpop,#lock:not([hidden]),.plock"))return false;return !!(sh.innerHTML.trim()||document.querySelector(".qpop,#lock:not([hidden]),.plock"))}
+function onCamCode(c){if(camBusy()){try{window.SCX&&SCX.drop&&SCX.drop()}catch(e){}return}Promise.resolve(handleScan(c)).catch(()=>{}).then(()=>{try{window.SCX&&SCX.end("x")}catch(e){}})}
 async function camOn(){
   if(SE.cam.on||camOn._busy)return;camOn._busy=1;try{
   const vid=$("#camvid");document.documentElement.classList.add("camon");$("#camwin").hidden=false;camLayout();$("#camlast").textContent="बारकोड लाल लाइन पर रखें · 10-15 cm दूर";
@@ -2198,7 +2211,7 @@ async function camOn(){
 async function camOff(remember){await SE.cam.stop();camUi(false);if(remember)lsSet("se_cam","0")}
 function camUi(on){document.documentElement.classList.toggle("camon",on);setTimeout(qOverlay,0);$("#camwin").hidden=!on;$("#scanBtn").setAttribute("aria-pressed",on?"true":"false");
   const tb=$("#camTorch");tb.hidden=!(on&&SE.cam.canTorch);tb.textContent="🔦";
-  const zb=$("#camZoom");zb.hidden=!(on&&SE.cam.canZoom);zb.textContent=(+SE.cam.zoom||1).toFixed(1).replace(".0","")+"x";if(on)camLayout()}
+  const zb=$("#camZoom");zb.hidden=!(on&&SE.cam.canZoom);zb.textContent=(+SE.cam.zoom||1).toFixed(1).replace(".0","")+"x";if(on)camLayout();try{window.SCX&&SCX.camOn&&SCX.camOn(on)}catch(e){}/* 🔦 14-12: कम रोशनी का इशारा */}
 /* कैमरा-खिड़की हेडर के ठीक नीचे (स्क्रीन के बीच) — हेडर की ऊँचाई नापकर */
 function camLayout(){const h=$("header");if(!h)return;document.documentElement.style.setProperty("--hdh",Math.round(h.getBoundingClientRect().height)+"px")}
 if(window.ResizeObserver)new ResizeObserver(()=>{if(document.documentElement.classList.contains("camon"))camLayout()}).observe($("header"));
@@ -2239,7 +2252,7 @@ document.addEventListener("keydown",e=>{
     if(gun&&window.SE&&SE.scanOk&&!SE.scanOk(SE.normCode(b),"gun")){e.preventDefault();const ae=document.activeElement;if(ae&&ae.tagName==="INPUT"&&ae.value.endsWith(b)){ae.value=ae.value.slice(0,-b.length);if(ae.id==="q")S.q=ae.value}try{beep(false)}catch(x){}toast("⚠ यह सामान का बारकोड नहीं — छोड़ दिया");return}
     if(gun&&(!inPop||/^\d{8,14}$/.test(b)&&!(document.activeElement&&document.activeElement.matches&&document.activeElement.matches("#qIn,#aIn,#rtIn")))){e.preventDefault();e.stopImmediatePropagation();
       const ae=document.activeElement;if(ae&&ae.tagName==="INPUT"&&ae.value.endsWith(b)){ae.value=ae.value.slice(0,-b.length);if(ae.id==="q"){S.q=ae.value}}
-      handleScan(b);return}
+      try{window.SCX&&SCX.begin&&SCX.begin(b,"gun")}catch(x){}Promise.resolve(handleScan(b)).catch(()=>{}).then(()=>{try{window.SCX&&SCX.end("x")}catch(x){}});return}
     if(e.target&&e.target.id==="q"){const v=e.target.value.trim();if(v&&findByCode(v)){e.preventDefault();e.target.value="";S.q="";handleScan(v)}else if(/^\d{6,}$/.test(v)){e.preventDefault();e.target.value="";S.q="";renderBill();handleScan(v)}}
     return}
   if(e.key.length!==1||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -3094,7 +3107,7 @@ boot();
 <script src="se-tob.js"></script>
 <script src="se-audit.js"></script>
 <script src="se-parchi.js"></script>
-<script src="se-dena.js"></script><script src="se-adv.js"></script><script src="se-foto.js"></script><script src="se-inv.js"></script>
+<script src="se-dena.js"></script><script src="se-adv.js"></script><script src="se-foto.js"></script><script src="se-inv.js"></script><script src="se-dem.js"></script>
 <script src="se-saathi.js"></script>
 <script src="se-health.js"></script>
 <script src="se-bkp.js"></script>

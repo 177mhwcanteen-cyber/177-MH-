@@ -26,7 +26,8 @@ SBB.chipLabel=function(t,i){const p=(S.parties||[]).find(x=>x.id===t.partyId);
 SBB.chipsHTML=function(){const many=S.bt.length>1;return S.bt.map((t,i)=>{const cart=i===S.ai?S.cart:(t.cart||[]),tot=cart.reduce((a,l)=>a+n(l.amt),0),cn=cart.length;
   const ago=cn&&many&&window.SA&&SA.ago?SA.ago(t.ts):"";
   return `<div class="btab sbb-ch" role="button" tabindex="0" data-bt="${i}" aria-pressed="${i===S.ai}" aria-label="${E(SBB.chipLabel(t,i))} ${RS(tot)}"><span>${E(SBB.chipLabel(t,i))}</span><small><b>${RS(Math.round(tot))}</b><i>${cn?cn+" सामान":"खाली"}${ago?" · "+E(ago):""}</i></small>${many?`<button type="button" class="bx" data-btx="${i}" aria-label="यह बिल बंद करें">✕</button>`:""}</div>`}).join("")};
-/* 🔍🥬 12-12 (विक्रम जी): 💲 भाव जाँच + 📍 रैक जाँच = एक "🔍 जाँच" बटन (दोनों नाम छोटे, लाल गिनती वहीं; दबाते ही छोटा पॉपअप SBB.jpPop);
+/* 🏭 14-12 (विक्रम जी): पॉपअप में तीसरा खाना "🏭 कंपनी / माँग" (पूरी चौड़ाई) → SDM.open() — se-dem.js, जाँच tests/dem.py
+   🔍🥬 12-12 (विक्रम जी): 💲 भाव जाँच + 📍 रैक जाँच = एक "🔍 जाँच" बटन (दोनों नाम छोटे, लाल गिनती वहीं; दबाते ही छोटा पॉपअप SBB.jpPop);
    खाली जगह पर "🥬 सब्ज़ी-फल" (SBB.sxGo → सब्ज़ी एक्सप्रेस वाला SSX बोर्ड, सीधे बिल में) — मॉकअप docs/बिलिंग-पट्टी-जाँच-और-सब्ज़ी-बटन-मॉकअप-12-12.md */
 SBB.sxOn=function(){const sc=((window.SE_CONFIG||{}).stores||{}).sabji||{};return !!(window.SSX&&sc.pid&&sc.key&&typeof S!=="undefined"&&!(S.settings||{}).sxOff)};
 SBB.bcustHTML=function(){const pc=window.SPC&&SPC.badCount?SPC.badCount():0,hide=SBB.busy(),sx=SBB.sxOn(),sxp=sx&&S.cat==="sabzi"&&!S.flt&&!String(S.q||"").trim();
@@ -38,10 +39,11 @@ SBB.jpPop=function(){const sh=document.getElementById("sheet");if(!sh)return;con
   sh.innerHTML=`<div class="qscrim" data-close></div><div class="qpop sbb-jpop" style="top:${top}px" role="dialog" aria-label="क्या जाँचना है">
     <div class="sbb-jh"><b>🔍 क्या जाँचना है?</b><button type="button" class="x" data-close aria-label="बंद करें">✕</button></div>
     <div class="sbb-jg"><button type="button" class="sbb-jo" data-sbbjo="pc"><span aria-hidden="true">💲</span><b>भाव जाँच</b><small>MRP से ऊपर · छूट · MRP नहीं</small>${pc?`<em aria-label="${pc} गड़बड़">${pc>999?"999+":pc}</em>`:""}</button>
-      <button type="button" class="sbb-jo rk" data-sbbjo="rk"><span aria-hidden="true">📍</span><b>रैक जाँच</b><small>खाना स्कैन करें · गिनती</small></button></div></div>`;
+      <button type="button" class="sbb-jo rk" data-sbbjo="rk"><span aria-hidden="true">📍</span><b>रैक जाँच</b><small>खाना स्कैन करें · गिनती</small></button>
+      <button type="button" class="sbb-jo dm" data-sbbjo="dm"><span aria-hidden="true">🏭</span><b>कंपनी / माँग</b><small>कंपनी-वार स्टॉक · क्या मँगाना · पर्ची</small></button></div></div>`;
   sh.oninput=null;sh.onchange=null;sh.onkeydown=null;
   sh.onclick=e=>{const o=e.target.closest("[data-sbbjo]");const cl=()=>{if(typeof closeSheet==="function")closeSheet();else{sh.innerHTML="";sh.onclick=null}};
-    if(o){const k=o.dataset.sbbjo;cl();if(k==="pc"){if(window.SPC&&SPC.open)SPC.open();else toast("ऐप अपडेट करें")}else{if(window.SRX&&SRX.open)SRX.open(null,{tab:"jch"});else toast("ऐप अपडेट करें")}return}
+    if(o){const k=o.dataset.sbbjo;cl();if(k==="pc"){if(window.SPC&&SPC.open)SPC.open();else toast("ऐप अपडेट करें")}else if(k==="dm"){/* 🏭 14-12: कंपनी-वार माँग (se-dem.js) */try{if(window.SDM&&SDM.open)SDM.open();else toast("ऐप अपडेट करें")}catch(x){}}else{if(window.SRX&&SRX.open)SRX.open(null,{tab:"jch"});else toast("ऐप अपडेट करें")}return}
     if(e.target.closest("[data-close]"))cl()};
   setTimeout(()=>{const f=sh.querySelector("[data-sbbjo]");if(f)try{f.focus({preventScroll:true})}catch(x){}},30)};
 SBB.sxGo=function(){if(typeof S==="undefined")return;const hadQ=!!String(S.q||"").trim();
@@ -283,6 +285,7 @@ html body #btabs.sbb-bar .sbb-sx[aria-pressed="true"]{background:#15803d;border-
 .sbb-jg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sbb-jo{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:96px;padding:10px 6px;border-radius:14px;border:1.5px solid var(--line,#e3e5f0);background:var(--surface,#fff);color:var(--ink);text-align:center;cursor:pointer;font:inherit}
 .sbb-jo span{font-size:26px;line-height:1.1}.sbb-jo b{font-size:15.5px;font-weight:800}.sbb-jo small{font-size:12px;color:var(--muted);line-height:1.25}
+.sbb-jo.dm{grid-column:1/-1;min-height:64px;grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:10px}.sbb-jo.dm span{grid-row:1/3}.sbb-jo.dm b,.sbb-jo.dm small{grid-column:2}
 .sbb-jo:active{transform:scale(.97)}.sbb-jo:focus-visible{outline:3px solid var(--accent,#ff7a1a);outline-offset:2px}
 .sbb-jo em{position:absolute;top:6px;right:6px;min-width:24px;height:22px;padding:0 6px;border-radius:99px;background:#c42f28;color:#fff;font:900 12px/22px inherit;font-style:normal}
 html body #btabs.sbb-bar .sbb-t.sbb-off{opacity:0;width:0;padding:0;border-width:0;margin-left:-6px;pointer-events:none;overflow:hidden}

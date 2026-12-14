@@ -97,7 +97,7 @@ SIV.approve=async function(ts,yes){if(!own())return false;const e=(CN.D.log||[])
   if(yes&&e.d&&typeof adjStock==="function")await adjStock([[e.id,n(e.d)]],"साथी की गिनती "+(e.byName||"")+(e.rk?" "+e.rk:""));
   const k=yes?"ap":"no";return cput({[k]:{[e.ts]:Date.now()}},()=>{CN.D[k]={...(CN.D[k]||{}),[e.ts]:Date.now()}})};
 /* ---------- शीट ---------- */
-const V={open:false,tab:"aud",rk:"",id:"",q:"",list:"",gap:"cost",rack:null,days:14,busy:false};
+const V={open:false,tab:"aud",rk:"",id:"",q:"",list:"",gap:"cost",rack:null,days:14,busy:false,sc:{}};/* sc = 📷 14-12: स्कैन से गिने (सेव से पहले, सिर्फ़ इस फोन की याद) */
 SIV.isOpen=()=>V.open&&!!document.querySelector(".siv-sh");
 const TABS=()=>own()?[["aud","🩺 ऑडिटर"],["aaj","📅 आज"],["rack","🗄️ रैक"],["buy","🛒 मँगाना"],["fast","🚀 तेज़/धीमा"],["xyz","🅧 XYZ"],["gap","🧹 कमी"],["cnt","🔢 गिनती"]]:[["cnt","🔢 गिनती"]];
 const fq=(v,u)=>v==null?"—":R2(v)+(u==="kg"?" कि.":"");
@@ -158,7 +158,8 @@ function cntHTML(){const O=own(),it=V.id?IT(V.id):null,q=V.q.trim().toLowerCase(
   <label class="fld">सामान खोजें / बारकोड<input class="inp" id="sivQ" value="${E(V.q)}" placeholder="नाम / कोड / बारकोड" autocomplete="off"></label>
   ${R.length?`<div class="siv-res">${R.map(i=>btn(`data-sivi="${E(i.id)}"`,E(NM(i))+(i.rack?` <small>📍${E(CANON(i.rack))}</small>`:""))).join("")}</div>`:""}`;
   if(it){const rk=CANON(it.rack);h+=`<div class="siv-card"><b>${E(NM(it))}</b><span class="note">📍 ऐप में: ${E(rk||"जगह नहीं")}${V.rk&&rk&&V.rk!==rk?` · गिन रहे: ${E(V.rk)} ${btn(`data-sivmv="${E(it.id)}"`,"↔ यहाँ भेजें")}`:""}${O?` · ऐप का स्टॉक: <b>${it.track?R2(STK(it.id)):"गिना नहीं जाता"}</b>`:""}</span>
-    <div class="siv-row"><input class="inp" id="sivN" inputmode="decimal" placeholder="${it.unit==="kg"?"कितने किलो मिले":"कितने मिले (पीस)"}" aria-label="कितने मिले"><button type="button" class="big" data-sivsave>✓ सेव</button></div>${window.SMP?SMP.btn(it,"#sivN"):""}</div>`}
+    ${V.sc[it.id]?`<span class="note">📷 स्कैन से गिने: <b>${R2(V.sc[it.id])}</b> · हर स्कैन +1</span>`:""}
+    <div class="siv-row"><input class="inp" id="sivN" inputmode="decimal" value="${V.sc[it.id]!=null?R2(V.sc[it.id]):""}" placeholder="${it.unit==="kg"?"कितने किलो मिले":"कितने मिले (पीस)"}" aria-label="कितने मिले"><button type="button" class="big" data-sivsave>✓ सेव</button></div>${window.SMP?SMP.btn(it,"#sivN"):""}</div>`}
   h+=`<details class="siv-list"${V.list?" open":""}><summary>🗄️ पूरा रैक/खाना एक साथ गिनें</summary><div class="siv-row"><input class="inp" id="sivL" value="${E(V.list)}" placeholder="जैसे 7 या 7-3" style="max-width:120px">${btn("data-sivlg","खोलें")}</div>${listHTML()}</details>`;
   const C=SIV.cntRows(CN.D).filter(c=>O||c.by===(S.uid||""));
   h+=`<h4 class="siv-h">🕘 आज की गिनती (${C.length})</h4>${C.length?`<div class="siv-w"><table class="siv-t"><thead><tr><th>सामान</th><th>मिला</th>${O?"<th>ऐप</th><th>फ़र्क</th><th>₹</th><th></th>":"<th>खाना</th>"}</tr></thead><tbody>${C.slice(0,60).map(c=>`<tr class="${c.d<0&&O?"siv-neg":""}"><th>${E(c.nm)}<small>${E(c.byName||"")}${c.rk?" · "+E(c.rk):""}</small></th><td>${R2(c.cnt)}</td>${O?`<td>${R2(c.app)}</td><td><b>${c.d>0?"+":""}${R2(c.d)}</b></td><td>${c.amt?RS(c.amt):"—"}</td><td>${c.st==="wait"?btn(`data-sivap="${c.ts}"`,"✓ मानें")+btn(`data-sivno="${c.ts}"`,"✕"):c.st==="ok"?"✅":"✕"}</td>`:`<td>${E(c.rk||"—")}</td>`}</tr>`).join("")}</tbody></table></div>`:`<p class="note">आज अभी कोई गिनती नहीं</p>`}`;
@@ -167,22 +168,27 @@ function listHTML(){if(!V.list)return "";const code=CANON(V.list);let L=window.S
   return `<div class="siv-w"><table class="siv-t"><tbody>${L.map(i=>`<tr><th>${E(NM(i))}<small>📍${E(CANON(i.rack))}${own()&&i.track?" · ऐप "+R2(STK(i.id)):""}</small></th><td><input class="inp siv-li" inputmode="decimal" data-sivli="${E(i.id)}" placeholder="गिनती" aria-label="${E(NM(i))} कितने"></td></tr>`).join("")}</tbody></table></div><button type="button" class="big" data-sivlsave>✓ सब सेव (${L.length})</button>`}
 function draw(){const sh=document.getElementById("sheet");if(!sh)return;const T0=TABS();if(!T0.some(t=>t[0]===V.tab))V.tab=T0[0][0];
   const body={aud:audHTML,aaj:aajHTML,rack:rackHTML,buy:buyHTML,fast:fastHTML,xyz:xyzHTML,gap:gapHTML,cnt:cntHTML}[V.tab]();
-  sh.innerHTML=`<div class="scrim" data-close><div class="sheet px siv-sh" role="dialog" aria-label="इन्वेंट्री-केंद्र"><div class="grab"></div>
+  sh.innerHTML=`<div class="scrim" data-close><div class="sheet px siv-sh" role="dialog" aria-label="इन्वेंट्री-केंद्र"${V.tab==="cnt"?" data-camscan":""}><div class="grab"></div>
   <div class="sh-head"><div><h3>📦 इन्वेंट्री-केंद्र</h3><span class="note">${own()?"ऑडिटर · रैक · मँगाना · गिनती":"स्कैन करके गिनती डालें"}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
   ${T0.length>1?`<div class="siv-tabs" role="tablist">${T0.map(([k,t])=>`<button type="button" role="tab" class="chip" data-sivtab="${k}" aria-selected="${V.tab===k}" aria-pressed="${V.tab===k}">${t}</button>`).join("")}</div>`:""}
   <div class="siv-body">${body}</div></div></div>`;V.open=true}
-SIV.open=async function(tab){if(typeof S==="undefined")return;V.open=true;V.tab=tab||(own()?"aud":"cnt");V.rack=null;draw();
+SIV.open=async function(tab){if(typeof S==="undefined")return;V.open=true;V.tab=tab||(own()?"aud":"cnt");V.rack=null;V.sc={};/* 14-12: हर बार नई स्कैन-गिनती */draw();
   const jobs=[SIV.loadCnt(true)];if(own()){jobs.push(SIV.loadBills(V.days));if(window.SNT&&SNT.load)jobs.push(SNT.load())}
   try{await Promise.all(jobs)}catch(e){}if(SIV.isOpen())draw()};
 SIV.close=()=>{V.open=false};
 /* 📷 स्कैन (index.html handleScan → SIV.scan) — सिर्फ़ गिनती टैब खुला हो तब */
 SIV.scan=function(code){if(!SIV.isOpen()||V.tab!=="cnt")return false;const c=String(code||"").trim().toUpperCase();
-  const m=/^R?(\d{1,2}[-–]\d{1,2})$/.exec(c);if(m&&window.SRK){const p=SRK.parse(m[1]);if(p&&p.info){V.rk=p.code;if(typeof beep==="function")beep(true);draw();return true}}
-  let it=typeof findByCode==="function"?findByCode(code):null;if(it&&it.packOf&&IT(it.packOf)){toast("पैकेट का बारकोड — पीस वाले सामान में गिनें");it=IT(it.packOf)}
+  const m=/^R?(\d{1,2}[-–]\d{1,2})$/.exec(c);if(m&&window.SRK){const p=SRK.parse(m[1]);if(p&&p.info){if(V.rk!==p.code)V.sc={};/* 14-12: नया खाना = नई स्कैन-गिनती */V.rk=p.code;if(typeof beep==="function")beep(true);draw();return true}}
+  let it=typeof findByCode==="function"?findByCode(code):null,add=1;if(it&&it.packOf&&IT(it.packOf)){add=n(it.perPack)>0?n(it.perPack):1;toast("📦 पैकेट का बारकोड = "+add+" पीस "+NM(IT(it.packOf)));it=IT(it.packOf)}
   if(typeof beep==="function")beep(!!it);if(!it){toast("यह बारकोड किसी सामान पर नहीं — नाम से खोजें");return true}
-  V.id=it.id;V.q="";draw();setTimeout(()=>{const x=document.getElementById("sivN");if(x)x.focus()},60);return true};
+  /* 📷 14-12 (विक्रम जी, भाग B4): गिनती में हर स्कैन = +1 (कैमरा 1.5 s में वही कोड दोबारा नहीं गिनता) — खाने में संख्या अपने-आप बढ़े,
+     साथी चाहे तो खुद बदल दे; ✓ सेव से ही दर्ज (पहले की तरह)। दूसरा सामान स्कैन करो तो पहले वाले की स्कैन-गिनती याद रहती है। */
+  const x0=document.getElementById("sivN"),typed=V.id===it.id&&x0&&String(x0.value).trim()!==""&&n(x0.value)>=0?n(x0.value):null;
+  V.sc[it.id]=R2((typed!=null?typed:(V.sc[it.id]||0))+add);
+  V.id=it.id;V.q="";draw();const x=document.getElementById("sivN");if(x){x.value=V.sc[it.id];setTimeout(()=>{try{x.focus();x.select()}catch(_){}},60)}
+  if(add===1)toast("✓ "+NM(it)+" · स्कैन से गिने: "+V.sc[it.id]+" — ✓ सेव दबाएँ");return true};
 async function saveOne(){const x=document.getElementById("sivN"),v=x?String(x.value).trim():"";if(v===""||!(n(v)>=0)){toast("कितने मिले — गिनकर लिखें (0 भी चलेगा)");return}
-  if(V.busy)return;V.busy=true;try{const e=await SIV.count(V.id,n(v),V.rk);if(e){toast(own()?(e.d?"✓ स्टॉक "+(e.d>0?"+":"")+e.d+" पक्का":"✓ गिनती बराबर"):"✓ गिनती दर्ज — मालिक देखेंगे");V.id="";draw()}}finally{V.busy=false}}
+  if(V.busy)return;V.busy=true;try{const e=await SIV.count(V.id,n(v),V.rk);if(e){delete V.sc[V.id];toast(own()?(e.d?"✓ स्टॉक "+(e.d>0?"+":"")+e.d+" पक्का":"✓ गिनती बराबर"):"✓ गिनती दर्ज — मालिक देखेंगे");V.id="";draw()}}finally{V.busy=false}}
 async function saveList(){const L=[...document.querySelectorAll("[data-sivli]")].filter(i=>String(i.value).trim()!==""&&n(i.value)>=0);if(!L.length){toast("कम से कम एक गिनती लिखें");return}
   if(V.busy)return;V.busy=true;let k=0;try{for(const i of L){if(await SIV.count(i.dataset.sivli,n(i.value),CANON(V.list)))k++}}finally{V.busy=false}toast("✓ "+k+" सामान की गिनती सेव");draw()}
 document.addEventListener("input",e=>{const t=e.target;if(!t.closest||!t.closest(".siv-sh"))return;
@@ -206,7 +212,7 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.c
   if(g("[data-sivcnt]")){V.tab="cnt";V.id=b.dataset.sivcnt;V.q="";draw();setTimeout(()=>{const x=document.getElementById("sivN");if(x)x.focus()},60);return}
   if(g("[data-sive]")){if(V.tab==="cnt")return;const it=IT(b.dataset.sive);if(it&&own()&&window.SPC&&SPC.editPop){V.open=false;SPC.editPop(it)}return}
   if(g("[data-sivcam]")){try{if(document.documentElement.classList.contains("camon")){if(typeof camOff==="function")await camOff(true)}else if(typeof camOn==="function")await camOn()}catch(x){}draw();return}
-  if(g("[data-sivrk0]")){V.rk="";draw();return}
+  if(g("[data-sivrk0]")){V.rk="";V.sc={};draw();return}
   if(g("[data-sivi]")){V.id=b.dataset.sivi;V.q="";draw();setTimeout(()=>{const x=document.getElementById("sivN");if(x)x.focus()},60);return}
   if(g("[data-sivsave]")){saveOne();return}
   if(g("[data-sivlg]")){const x=document.getElementById("sivL");V.list=x?x.value:V.list;draw();return}

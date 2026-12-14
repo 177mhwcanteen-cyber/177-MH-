@@ -334,7 +334,8 @@ SE.scanOk=function(code,fmt){const c=String(code||"");const f=String(fmt||"").to
   return /^[\x21-\x7e]{4,24}$/.test(c)};/* Code-128 / गन: छपने लायक अक्षर, बिना स्पेस, 24 तक */
 function gtinOk(c){if(!/^\d+$/.test(c)||![8,12,13,14].includes(c.length))return true;let s=0;const d=c.slice(0,-1);
   for(let i=0;i<d.length;i++)s+=(+d[d.length-1-i])*(i%2?1:3);return (10-s%10)%10===+c[c.length-1]}
-SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:900,zoom:1,maxZoom:1,
+/* ⚡ 14-12 (विक्रम जी, भाग B): GAP 900 → 1500 — वही कोड 1.5 s में दोबारा नहीं जुड़ता (सामने रुका रहे तो एक ही बार; हटाकर 1.5 s बाद फिर = +1) */
+SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:1500,zoom:1,maxZoom:1,
   canTorch:false,canZoom:false,
   _cand:{},
   _emit(code,cb,fmt){code=SE.normCode(code);if(!code||code.length<4)return;/* 22-11: पैकेट पर छपा कंपनी का QR (https://…) सामान का कोड नहीं — "किसी सामान में नहीं" न दिखे */if(!SE.scanOk(code,fmt))return;const now=Date.now();
@@ -345,7 +346,7 @@ SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:900,zoom:1,max
     if(/^\d{12,13}$/.test(code))this._l13=now;
     const last=this._seen[code];this._seen[code]=now;if(last&&now-last<this.GAP)return;
     for(const k in this._seen)if(now-this._seen[k]>5000)delete this._seen[k];
-    if(document.hidden)return;cb(code)},
+    if(document.hidden)return;try{window.SCX&&SCX.begin&&SCX.begin(code,"cam")}catch(e){}/* 14-12: नाप (SCX) — कैमरा → सामान → पंक्ति */cb(code)},
   wantZoom(){const z=parseFloat(ls.get("se_zoom"));return z>0?z:1.6},
   async setZoom(z){z=Math.max(1,Math.min(z,this.maxZoom||1));try{
     if(SE.isNative)await N.BarcodeScanner.setZoomRatio({zoomRatio:z});
@@ -393,6 +394,9 @@ SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:900,zoom:1,max
   async stop(){if(!this.on&&!this._stream)return;this.on=false;this.torch=false;clearTimeout(this._t);
     if(SE.isNative){try{await N.BarcodeScanner.stopScan()}catch(e){}for(const h of this._h)try{h.remove()}catch(e){}this._h=[];document.documentElement.classList.remove("camnative")}
     if(this._stream){try{this._stream.getTracks().forEach(t=>t.stop())}catch(e){}this._stream=null}},
+  /* 🔦 14-12: 2.5 s तक कुछ न पढ़ा (धुंधला/कम रोशनी) → वेब पर फोकस एक बार दोबारा (Android ML Kit अपने-आप लगातार फोकस करता है) — कोई रोक नहीं */
+  async refocus(){try{if(SE.isNative||!this._stream)return;const tr=this._stream.getVideoTracks()[0],cap=(tr.getCapabilities&&tr.getCapabilities())||{};const fm=cap.focusMode||[];
+    if(fm.includes("single-shot"))await tr.applyConstraints({advanced:[{focusMode:"single-shot"}]});if(fm.includes("continuous"))await tr.applyConstraints({advanced:[{focusMode:"continuous"}]})}catch(e){}},
   async toggleTorch(){try{if(SE.isNative){await N.BarcodeScanner.toggleTorch();this.torch=!this.torch}
     else if(this._stream){this.torch=!this.torch;await this._stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:this.torch}]})}}catch(e){}return this.torch}
 };
@@ -418,7 +422,7 @@ SE.camZone=function(){const W=window.innerWidth||360;const w=document.getElement
   if(!r||!r.width){const a=w&&w.getBoundingClientRect();if(a&&a.width)return {x0:a.left,y0:a.top,x1:a.right,y1:a.bottom,W};return {x0:0,y0:0,x1:W,y1:(window.innerHeight||640)*.5,W}}
   const mx=r.width*.2,my=r.height*.2;return {x0:r.left-mx,y0:r.top-my,x1:r.right+mx,y1:r.bottom+my,W}};
 /* दूर वाला छोड़ा → चौखटा पल भर पीला (कोई आवाज़ नहीं, कोई रोक नहीं) */
-SE.camFar=function(){const w=document.getElementById("camwin");if(!w)return;SE.cam.farN=(SE.cam.farN||0)+1;w.classList.add("far");clearTimeout(SE.camFar._t);SE.camFar._t=setTimeout(()=>w.classList.remove("far"),500)};
+SE.camFar=function(){try{window.SCX&&SCX.far&&SCX.far()}catch(e){}const w=document.getElementById("camwin");if(!w)return;SE.cam.farN=(SE.cam.farN||0)+1;w.classList.add("far");clearTimeout(SE.camFar._t);SE.camFar._t=setTimeout(()=>w.classList.remove("far"),500)};
 SE.canLiveScan=()=>SE.isNative||!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);/* 24-11: BarcodeDetector न हो तो ZXing */
 /* null = बंद किया, undefined = यह फोन लाइव स्कैन नहीं कर सकता */
 SE.scan=async function(){
