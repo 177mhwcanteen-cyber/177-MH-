@@ -132,6 +132,12 @@ async def main():
         assert await pg.is_visible("#cbar"); await pg.click("#cbar"); await pg.wait_for_timeout(500)
         assert "Your bill" in await pg.inner_text("#ov"); await pg.screenshot(path=f"{SHOTS}/r5-cart.png")
         await ctx.close()
+        # 6b) 📐 चारों टैब, 360 और 412 — पेज आड़ा न खिसके
+        for W in (360, 412):
+            for seg in ("mh", "fast", "sabji", "rasoi"):
+                ctx, pg = await page(SAMPLE, seg=seg); await pg.set_viewport_size({"width": W, "height": 800}); await pg.wait_for_timeout(500)
+                sw = await pg.evaluate("document.documentElement.scrollWidth"); assert sw <= W + 1, (seg, W, sw)
+                await ctx.close()
         # 7) r न हो → rank.json से क्रम
         noR = {**SAMPLE, "items": [{k: v for k, v in i.items() if k not in ("r", "pn", "nw")} for i in SAMPLE["items"]]}
         oil2 = [i for i in noR["items"] if i.get("sb") == "oil" and i.get("k") != 0]

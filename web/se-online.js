@@ -39,15 +39,16 @@ SON.rankCalc=async function(){const T0=typeof today==="function"?today():new Dat
   const t7=S.top7||{};Object.keys(t7).forEach(id=>{if(num(t7[id])>0)sc[id]=(sc[id]||0)+num(t7[id])});
   const pub=SON.list().map(i=>i.id),ok=new Set(pub);/* सिर्फ़ ग्राहक-पेज वाले सामान — तम्बाकू/छिपे कभी नहीं */
   const ids=Object.keys(sc).filter(id=>ok.has(id)&&sc[id]>0).sort((a,b)=>sc[b]-sc[a]||String(a).localeCompare(b)),r={};ids.forEach((id,k)=>r[id]=k+1);
+  const sx={};Object.keys(sc).filter(id=>/^sx-[a-z0-9_-]+$/i.test(id)&&sc[id]>0).sort((a,b)=>sc[b]-sc[a]||String(a).localeCompare(b)).slice(0,80).forEach((id,k)=>sx[id]=k+1);/* 🥬 177 की बिलिंग में बिकी सब्ज़ी का क्रम */
   let seen=null;try{seen=JSON.parse(localStorage.getItem("son_seen")||"null")}catch(e){}const first=!seen||typeof seen!=="object";seen=first?{}:seen;
   const cut=new Date(now-14*864e5).toISOString().slice(0,10),nw=[];pub.forEach(id=>{if(!seen[id])seen[id]=first?"2000-01-01":T0;if(!r[id]&&seen[id]>=cut)nw.push(id)});
   try{localStorage.setItem("son_seen",JSON.stringify(seen))}catch(e){}
-  return {d:T0,v:1,r,nw:nw.slice(0,60)}};
+  return {d:T0,v:1,r,sx,nw:nw.slice(0,60)}};
 SON.rankDaily=async function(force){if(S.demo||!S.db||!S.isOwner||SON._rkb)return;const T0=typeof today==="function"?today():"",c=SON.cfg();
   if(!force&&c.rk&&c.rk.d===T0)return;if(!force&&Date.now()-(+LSx.get("son_rkt")||0)<3600e3)return;SON._rkb=1;LSx.set("son_rkt",String(Date.now()));
   try{const R=await SON.rankCalc();if(R&&Object.keys(R.r).length&&JSON.stringify(R)!==JSON.stringify(c.rk||{}))await SON.save({rk:R})}catch(e){}finally{SON._rkb=0}};
 SON.publish=async function(force){if(S.demo||!S.db||!(S.isOwner||S.uid))return;
-  const {rk:_rk,pin:_pin,...c}=SON.cfg(),L=SON.list(),cfg={...c,phone:String(S.settings.ownerPh||S.settings.shopPh||"").replace(/\D/g,"").slice(-10),upi:typeof upiId==="function"?upiId():""};
+  const {rk:_rk,pin:_pin,...c}=SON.cfg(),L=SON.list(),cfg={...c,...(_rk&&_rk.sx&&Object.keys(_rk.sx).length?{sxr:_rk.sx}:{}),phone:String(S.settings.ownerPh||S.settings.shopPh||"").replace(/\D/g,"").slice(-10),upi:typeof upiId==="function"?upiId():""};
   /* 23-11: पूरी सूची की छाप (पहले सिर्फ़ आख़िरी 4000 अक्षर — शुरू के सामान का भाव/स्टॉक बदले तो 6 घंटे तक ग्राहक-पेज पर पुराना भाव) */
   const h=(s=>{let a=0x811c9dc5,b=5381;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=(Math.imul(b,33)+c)>>>0}return s.length+":"+a.toString(36)+b.toString(36)})(JSON.stringify([cfg,L]));
   if(!force&&LSx.get("son_h")===h&&Date.now()-(+LSx.get("son_t")||0)<6*3600e3)return;
