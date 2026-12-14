@@ -1,10 +1,10 @@
 {
  "b8901786260508": {
-  "n": "0001",
+  "n": "0001,1",
   "name": "EVEREST BLACK PEPPER POWDER 50 G",
   "size": "50g",
   "bc": "8901786260508",
-  "ts": 1797271210,
+  "ts": 1797271854,
   "ok": true,
   "why": "",
   "cands": [
@@ -37,29 +37,58 @@
   "credit": null
  },
  "g-everest-chaat-masala-100g": {
-  "n": "0002",
+  "n": "0002,2",
   "name": "EVEREST CHAAT MASALA 100G",
   "size": "100g",
   "bc": "",
-  "ts": 1797271210,
-  "ok": false,
-  "why": "पेज से: HTTP 403",
-  "cands": [],
+  "ts": 1797271854,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://www.bbassets.com/media/uploads/p/xl/268078_4-everest-chhole-masala.jpg",
+    "source": "BigBasket (पेज से)",
+    "csv": "photo-links-BATCH-01.csv",
+    "n": "0002",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "not_shown",
+    "page_url": "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/",
+    "notes": "no direct image verified; available search result was a different 100 g variant only where pack match not confidently confirmed.",
+    "from_page": "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/",
+    "ok": true,
+    "why": "",
+    "file": "g-everest-chaat-masala-100g-p54f254.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 52.8,
+    "ts": 1797271858
+   }
+  ],
   "pages": [
    {
     "page": "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/",
-    "imgs": [],
-    "why": "HTTP 403"
+    "imgs": [
+     "https://www.bbassets.com/media/uploads/p/xl/268078_4-everest-chhole-masala.jpg"
+    ],
+    "why": ""
    }
   ],
-  "url": "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/"
+  "url": "https://www.bbassets.com/media/uploads/p/xl/268078_4-everest-chhole-masala.jpg",
+  "source": "BigBasket (पेज से)",
+  "file": "g-everest-chaat-masala-100g-p54f254.webp",
+  "w": 600,
+  "h": 600,
+  "kb": 52.8,
+  "kind": "shop",
+  "credit": null
  },
  "b8901786060504": {
-  "n": "0003",
+  "n": "0003,3",
   "name": "EVEREST CHAAT MASALA 50 G",
   "size": "50g",
   "bc": "8901786060504",
-  "ts": 1797271235,
+  "ts": 1797271859,
   "ok": true,
   "why": "",
   "cands": [
@@ -92,11 +121,11 @@
   "credit": null
  },
  "b8901786065004": {
-  "n": "0004",
+  "n": "0004,4",
   "name": "EVEREST CHAAT MASALA 500 G",
   "size": "500g",
   "bc": "8901786065004",
-  "ts": 1797271235,
+  "ts": 1797271859,
   "ok": true,
   "why": "",
   "cands": [
@@ -129,11 +158,11 @@
   "credit": null
  },
  "g-everest-chaat-masala-500g": {
-  "n": "0005",
+  "n": "0005,5",
   "name": "EVEREST CHAAT MASALA 500G",
   "size": "500g",
   "bc": "",
-  "ts": 1797271235,
+  "ts": 1797271859,
   "ok": true,
   "why": "",
   "cands": [
@@ -166,11 +195,11 @@
   "credit": null
  },
  "b8901786091003": {
-  "n": "0006",
+  "n": "0006,6",
   "name": "EVEREST CHHOLE MASALA 100 G",
   "size": "100g",
   "bc": "8901786091003",
-  "ts": 1797271235,
+  "ts": 1797271859,
   "ok": true,
   "why": "",
   "cands": [
@@ -203,47 +232,105 @@
   "credit": null
  },
  "b8901786090501": {
-  "n": "0007",
+  "n": "0007,7",
   "name": "EVEREST CHHOLE MASALA 50 G",
   "size": "50g",
   "bc": "8901786090501",
-  "ts": 1797271235,
-  "ok": false,
-  "why": "पेज से: HTTP 403",
-  "cands": [],
+  "ts": 1797271859,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://www.bbassets.com/media/uploads/p/xl/268078_4-everest-chhole-masala.jpg",
+    "source": "BigBasket (पेज से)",
+    "csv": "photo-links-BATCH-01.csv",
+    "n": "0007",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "not_shown",
+    "page_url": "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/",
+    "notes": "NOT_FOUND — found only 100 g listing; 50 g exact pack image not verified.",
+    "from_page": "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/",
+    "ok": true,
+    "why": "",
+    "file": "b8901786090501-p54f254.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 52.8,
+    "ts": 1797271860
+   }
+  ],
   "pages": [
    {
     "page": "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/",
-    "imgs": [],
-    "why": "HTTP 403"
+    "imgs": [
+     "https://www.bbassets.com/media/uploads/p/xl/268078_4-everest-chhole-masala.jpg"
+    ],
+    "why": ""
    }
   ],
-  "url": "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/"
+  "url": "https://www.bbassets.com/media/uploads/p/xl/268078_4-everest-chhole-masala.jpg",
+  "source": "BigBasket (पेज से)",
+  "file": "b8901786090501-p54f254.webp",
+  "w": 600,
+  "h": 600,
+  "kb": 52.8,
+  "kind": "shop",
+  "credit": null
  },
  "g-everest-chicken-masala-100g": {
-  "n": "0008",
+  "n": "0008,8",
   "name": "EVEREST CHICKEN MASALA 100G",
   "size": "100g",
   "bc": "",
-  "ts": 1797271260,
-  "ok": false,
-  "why": "पेज से: HTTP 403",
-  "cands": [],
+  "ts": 1797271860,
+  "ok": true,
+  "why": "",
+  "cands": [
+   {
+    "url": "https://www.bbassets.com/media/uploads/p/xl/268076_3-everest-chicken-masala.jpg",
+    "source": "BigBasket (पेज से)",
+    "csv": "photo-links-BATCH-01.csv",
+    "n": "0008",
+    "kind": "shop",
+    "bc_match": "not_shown",
+    "size_matched": "not_shown",
+    "page_url": "https://www.bigbasket.com/pd/268076/everest-chicken-masala-50-g-carton/",
+    "notes": "NOT_FOUND — found only 50 g listing; requested 100 g image not verified.",
+    "from_page": "https://www.bigbasket.com/pd/268076/everest-chicken-masala-50-g-carton/",
+    "ok": true,
+    "why": "",
+    "file": "g-everest-chicken-masala-100g-pd2db02.webp",
+    "w": 600,
+    "h": 600,
+    "kb": 54.1,
+    "ts": 1797271863
+   }
+  ],
   "pages": [
    {
     "page": "https://www.bigbasket.com/pd/268076/everest-chicken-masala-50-g-carton/",
-    "imgs": [],
-    "why": "HTTP 403"
+    "imgs": [
+     "https://www.bbassets.com/media/uploads/p/xl/268076_3-everest-chicken-masala.jpg"
+    ],
+    "why": ""
    }
   ],
-  "url": "https://www.bigbasket.com/pd/268076/everest-chicken-masala-50-g-carton/"
+  "url": "https://www.bbassets.com/media/uploads/p/xl/268076_3-everest-chicken-masala.jpg",
+  "source": "BigBasket (पेज से)",
+  "file": "g-everest-chicken-masala-100g-pd2db02.webp",
+  "w": 600,
+  "h": 600,
+  "kb": 54.1,
+  "kind": "shop",
+  "credit": null
  },
  "b8901786160501": {
-  "n": "0009",
+  "n": "0009,9",
   "name": "EVEREST CHICKEN MASALA 50 G",
   "size": "50g",
   "bc": "8901786160501",
-  "ts": 1797271285,
+  "ts": 1797271864,
   "ok": true,
   "why": "",
   "cands": [
@@ -276,31 +363,31 @@
   "credit": null
  },
  "b8901786160129": {
-  "n": "0010",
+  "n": "0010,10",
   "name": "EVEREST CHICKEN MASALA RS 10 PACK",
   "size": "",
   "bc": "8901786160129",
-  "ts": 1797271285,
+  "ts": 1797271864,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8906015340013": {
-  "n": "0011",
+  "n": "0011,11",
   "name": "EVEREST CONTINENTAL SAUCE 950 G",
   "size": "950g",
   "bc": "8906015340013",
-  "ts": 1797271285,
+  "ts": 1797271864,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786240500": {
-  "n": "0012",
+  "n": "0012,12",
   "name": "EVEREST CUMIN (JEERA) POWDER 50 G",
   "size": "50g",
   "bc": "8901786240500",
-  "ts": 1797271285,
+  "ts": 1797271864,
   "ok": true,
   "why": "",
   "cands": [
@@ -333,31 +420,31 @@
   "credit": null
  },
  "b8906015342338": {
-  "n": "0013",
+  "n": "0013,13",
   "name": "EVEREST DARK SOYA SAUCE 200 G",
   "size": "200g",
   "bc": "8906015342338",
-  "ts": 1797271285,
+  "ts": 1797271864,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "g-everest-dry-mango-amchur-100g": {
-  "n": "0014",
+  "n": "0014,14",
   "name": "EVEREST DRY MANGO (AMCHUR) 100G",
   "size": "100g",
   "bc": "",
-  "ts": 1797271285,
+  "ts": 1797271864,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786270507": {
-  "n": "0015",
+  "n": "0015,15",
   "name": "EVEREST DRY MANGO (AMCHUR) POWDER 50 G",
   "size": "50g",
   "bc": "8901786270507",
-  "ts": 1797271285,
+  "ts": 1797271864,
   "ok": true,
   "why": "",
   "cands": [
@@ -390,31 +477,31 @@
   "credit": null
  },
  "b8901786490509": {
-  "n": "0016",
+  "n": "0016,16",
   "name": "EVEREST FISH CURRY MASALA 50 G",
   "size": "50g",
   "bc": "8901786490509",
-  "ts": 1797271285,
+  "ts": 1797271864,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "g-everest-garam-masala-100g": {
-  "n": "0017",
+  "n": "0017,17",
   "name": "EVEREST GARAM MASALA 100G",
   "size": "100g",
   "bc": "",
-  "ts": 1797271285,
+  "ts": 1797271864,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786100507": {
-  "n": "0018",
+  "n": "0018,18",
   "name": "EVEREST GARAM MASALA 50 G",
   "size": "50g",
   "bc": "8901786100507",
-  "ts": 1797271285,
+  "ts": 1797271864,
   "ok": true,
   "why": "",
   "cands": [
@@ -494,41 +581,41 @@
   "credit": null
  },
  "b8901786105007": {
-  "n": "0019",
+  "n": "0019,19",
   "name": "EVEREST GARAM MASALA 500 G",
   "size": "500g",
   "bc": "8901786105007",
-  "ts": 1797271287,
+  "ts": 1797271864,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "g-everest-garam-masala-500g": {
-  "n": "0020",
+  "n": "0020,20",
   "name": "EVEREST GARAM MASALA 500G",
   "size": "500g",
   "bc": "",
-  "ts": 1797271287,
+  "ts": 1797271864,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8906015340075": {
-  "n": "0021",
+  "n": "0021,21",
   "name": "EVEREST GREEN CHILLI SAUCE 650 G",
   "size": "650g",
   "bc": "8906015340075",
-  "ts": 1797271287,
+  "ts": 1797271864,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8906015341522": {
-  "n": "0022",
+  "n": "0022,22",
   "name": "EVEREST HOME STYLE MANGO PICKLE 400G",
   "size": "400g",
   "bc": "8906015341522",
-  "ts": 1797271287,
+  "ts": 1797271864,
   "ok": true,
   "why": "",
   "cands": [
@@ -571,11 +658,11 @@
   "credit": null
  },
  "b8901786410507": {
-  "n": "0023",
+  "n": "0023,23",
   "name": "EVEREST KASHMIRILAL CHILLI POWDER 50 G",
   "size": "50g",
   "bc": "8901786410507",
-  "ts": 1797271290,
+  "ts": 1797271866,
   "ok": true,
   "why": "",
   "cands": [
@@ -608,49 +695,49 @@
   "credit": null
  },
  "b8901786285006": {
-  "n": "0024",
+  "n": "0024,24",
   "name": "EVEREST KASURI METHI 500 G BOX",
   "size": "500g",
   "bc": "8901786285006",
-  "ts": 1797271290,
+  "ts": 1797271866,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "k-ev-kking": {
-  "n": "0025",
+  "n": "0025,25",
   "name": "EVEREST KITCHEN KING MASALA 50 G",
   "size": "50g",
   "bc": "8901786120505",
-  "ts": 1797271290,
+  "ts": 1797271866,
   "ok": false,
-  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
+  "why": "पेज से: TimeoutError",
   "cands": [],
   "pages": [
    {
     "page": "https://www.himanshustore.com/shop/page/15/",
     "imgs": [],
-    "why": "पेज पर फोटो का लिंक नहीं मिला"
+    "why": "TimeoutError"
    }
   ],
   "url": "https://www.himanshustore.com/shop/page/15/"
  },
  "g-everest-kitchen-king-masala-50-g-old-mrp": {
-  "n": "0026",
+  "n": "0026,26",
   "name": "EVEREST KITCHEN KING MASALA 50 G (OLD MRP 48)",
   "size": "50g",
   "bc": "",
-  "ts": 1797271294,
+  "ts": 1797272012,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786151004": {
-  "n": "0027",
+  "n": "0027,27",
   "name": "EVEREST MEAT MASALA 100 G",
   "size": "100g",
   "bc": "8901786151004",
-  "ts": 1797271294,
+  "ts": 1797272012,
   "ok": false,
   "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
   "cands": [],
@@ -664,21 +751,21 @@
   "url": "https://www.himanshustore.com/shop/page/13/"
  },
  "b8901786150120": {
-  "n": "0028",
+  "n": "0028,28",
   "name": "EVEREST MEAT MASALA RS 10 PACK",
   "size": "",
   "bc": "8901786150120",
-  "ts": 1797271298,
+  "ts": 1797272085,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786070503": {
-  "n": "0029",
+  "n": "0029,29",
   "name": "EVEREST PAV BHAJI MASALA 50 G",
   "size": "50g",
   "bc": "8901786070503",
-  "ts": 1797271298,
+  "ts": 1797272085,
   "ok": false,
   "why": "HTTP 404",
   "cands": [
@@ -710,171 +797,171 @@
   "source": "JioMart"
  },
  "b8906015340082": {
-  "n": "0030",
+  "n": "0030,30",
   "name": "EVEREST RED CHILLI 650G",
   "size": "650g",
   "bc": "8906015340082",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8906015342468": {
-  "n": "0031",
+  "n": "0031,31",
   "name": "EVEREST ROOH-E-TASQEEN SYRUP 750 ML",
   "size": "750ml",
   "bc": "8906015342468",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786130504": {
-  "n": "0032",
+  "n": "0032,32",
   "name": "EVEREST SABJI MASALA 50 G",
   "size": "50g",
   "bc": "8901786130504",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786080502": {
-  "n": "0033",
+  "n": "0033,33",
   "name": "EVEREST SAMBHAR MASALA 50 G",
   "size": "50g",
   "bc": "8901786080502",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786141012": {
-  "n": "0034",
+  "n": "0034,34",
   "name": "EVEREST SHAHI BIRYANI MASALA 100 G",
   "size": "100g",
   "bc": "8901786141012",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "k-ev-biryani": {
-  "n": "0035",
+  "n": "0035,35",
   "name": "EVEREST SHAHI BIRYANI MASALA 50 G",
   "size": "50g",
   "bc": "8901786140503",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "g-everest-shahi-paneer-masala-100g": {
-  "n": "0036",
+  "n": "0036,36",
   "name": "EVEREST SHAHI PANEER MASALA 100G",
   "size": "100g",
   "bc": "",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786530502": {
-  "n": "0037",
+  "n": "0037,37",
   "name": "EVEREST SHAHI PANEER MASALA 50 G",
   "size": "50g",
   "bc": "8901786530502",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786531004": {
-  "n": "0038",
+  "n": "0038,38",
   "name": "EVEREST SHAHI PANEER MASALA BOX",
   "size": "",
   "bc": "8901786531004",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786530120": {
-  "n": "0039",
+  "n": "0039,39",
   "name": "EVEREST SHAHI PANEER MASALA RS 10 PACK",
   "size": "",
   "bc": "8901786530120",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8906015342345": {
-  "n": "0040",
+  "n": "0040,40",
   "name": "EVEREST SOYA DRESSING CULINARY SAUCE 750 G",
   "size": "750g",
   "bc": "8906015342345",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786171002": {
-  "n": "0041",
+  "n": "0041,41",
   "name": "EVEREST TANDOORI CHICKEN MASALA 100 G",
   "size": "100g",
   "bc": "8901786171002",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786650071": {
-  "n": "0042",
+  "n": "0042,42",
   "name": "EVEREST TASTEETO PASTA MASALA 7 G",
   "size": "7g",
   "bc": "8901786650071",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786020508": {
-  "n": "0043",
+  "n": "0043,43",
   "name": "EVEREST TEA MASALA 50 G",
   "size": "50g",
   "bc": "8901786020508",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8906015345070": {
-  "n": "0044",
+  "n": "0044,44",
   "name": "EVEREST VINEGAR PLAIN (NON-FRUIT) 700 ML",
   "size": "700ml",
   "bc": "8906015345070",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901786330508": {
-  "n": "0045",
+  "n": "0045,45",
   "name": "EVEREST WHITE PEPPER POWDER 50 G",
   "size": "50g",
   "bc": "8901786330508",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "g-amul-bindaaz-coated-wafer-12-g-jar-75-lo-pc": {
-  "n": "0046,06",
+  "n": "0046,06,46",
   "name": "AMUL BINDAAZ COATED WAFER 12 G 1 PC",
   "size": "12g",
   "bc": "8901262070379",
-  "ts": 1797271300,
+  "ts": 1797272089,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -888,11 +975,11 @@
   "url": "https://sagatrends.com/item/bindaaz-amul-8901262070379"
  },
  "b8901262302630": {
-  "n": "0047,10",
+  "n": "0047,10,47",
   "name": "AMUL CAKE MAGIC AMERICAN NUTS ICE CREAM CAKE 500 ML",
   "size": "500ml",
   "bc": "8901262302630",
-  "ts": 1797271325,
+  "ts": 1797272116,
   "ok": false,
   "why": "पेज से: 14-12 सुधरी सूची: यह Black Forest का पेज है, American Nuts नहीं — मत लो",
   "cands": [],
@@ -906,11 +993,11 @@
   "url": "https://www.swiggy.com/instamart/item/NNXOW10I4O"
  },
  "b8901262302609": {
-  "n": "0048,11",
+  "n": "0048,11,48",
   "name": "AMUL CAKE MAGIC BLACK FOREST ICE CREAM CAKE 500 ML",
   "size": "500ml",
   "bc": "8901262302609",
-  "ts": 1797271325,
+  "ts": 1797272116,
   "ok": false,
   "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
   "cands": [],
@@ -924,11 +1011,11 @@
   "url": "https://www.swiggy.com/instamart/item/NNXOW10I4O"
  },
  "b8901262302616": {
-  "n": "0049,12",
+  "n": "0049,12,49",
   "name": "AMUL CAKE MAGIC GOLDEN FANTASY ICE CREAM CAKE 500 ML",
   "size": "500ML",
   "bc": "8901262302616",
-  "ts": 1797271326,
+  "ts": 1797272116,
   "ok": false,
   "why": "पेज से: 14-12 सुधरी सूची: आम पार्लर-पेज, Golden Fantasy की अपनी फोटो नहीं — मत लो",
   "cands": [],
@@ -942,11 +1029,11 @@
   "url": "https://www.swiggy.com/city/ahmedabad/amul-ice-cream-vastrapur-rest1404110"
  },
  "b8901262301459": {
-  "n": "0050,13",
+  "n": "0050,13,50",
   "name": "AMUL CASSATTA GOLD ICE CREAM",
   "size": "150ml",
   "bc": "8901262301459",
-  "ts": 1797271326,
+  "ts": 1797272116,
   "ok": false,
   "why": "पेज से: HTTP 403",
   "cands": [],
@@ -960,31 +1047,31 @@
   "url": "https://www.bigbasket.com/pd/40344357/amul-cassatta-gold-ice-cream-150-ml/"
  },
  "g-amul-cheese-cubes-40-retail-pack-1-pc-pc": {
-  "n": "0051,14",
+  "n": "0051,14,51",
   "name": "AMUL CHEESE CUBES 40 (RETAIL PACK) 1 PC",
   "size": "1 cube",
   "bc": "2000000404004",
-  "ts": 1797271351,
+  "ts": 1797272141,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262178761": {
-  "n": "0052,15",
+  "n": "0052,15,52",
   "name": "AMUL CHEESE POPPONS 260G",
   "size": "260G+CHUTNEY",
   "bc": "8901262178761",
-  "ts": 1797271351,
+  "ts": 1797272141,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262176224": {
-  "n": "0053,17",
+  "n": "0053,17,53",
   "name": "AMUL CHOCOBAR PROBIOTIC 60 ML",
   "size": "60ml",
   "bc": "8901262176224",
-  "ts": 1797271351,
+  "ts": 1797272141,
   "ok": true,
   "why": "",
   "cands": [
@@ -1027,11 +1114,11 @@
   "credit": null
  },
  "b8901262177436": {
-  "n": "0054,19",
+  "n": "0054,19,54",
   "name": "AMUL CHOCOLATE SUNDAE ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262177436",
-  "ts": 1797271354,
+  "ts": 1797272143,
   "ok": false,
   "why": "पेज से: HTTP 500",
   "cands": [],
@@ -1045,11 +1132,11 @@
   "url": "https://www.orangegroceries.com/product/amul-sundae-chocolate-ice-cream-125-ml"
  },
  "b8901262071581": {
-  "n": "0055,21",
+  "n": "0055,21,55",
   "name": "AMUL CHOCOZOO CHOCOLATE 250G",
   "size": "250g",
   "bc": "8901262071581",
-  "ts": 1797271379,
+  "ts": 1797272169,
   "ok": true,
   "why": "",
   "cands": [
@@ -1092,11 +1179,11 @@
   "credit": null
  },
  "b8901262202381": {
-  "n": "0056,24",
+  "n": "0056,24,56",
   "name": "AMUL DAHI POUCH 700 G",
   "size": "700G",
   "bc": "8901262202381",
-  "ts": 1797271380,
+  "ts": 1797272169,
   "ok": true,
   "why": "",
   "cands": [
@@ -1163,51 +1250,51 @@
   "credit": null
  },
  "b8901262020558": {
-  "n": "0057,26",
+  "n": "0057,26,57",
   "name": "AMUL DICED CHEESE MOZZARELLA & CHEDDAR 200G",
   "size": "200g",
   "bc": "8901262020558",
-  "ts": 1797271387,
+  "ts": 1797272171,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262300537": {
-  "n": "0058,27",
+  "n": "0058,27,58",
   "name": "AMUL DUETZ MANGO GOLD 60 ML",
   "size": "60ml",
   "bc": "8901262300537",
-  "ts": 1797271387,
+  "ts": 1797272171,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262178808": {
-  "n": "0059,28",
+  "n": "0059,28,59",
   "name": "AMUL FRENCH FRIES 425G",
   "size": "425G",
   "bc": "8901262178808",
-  "ts": 1797271387,
+  "ts": 1797272171,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262300155": {
-  "n": "0060,32",
+  "n": "0060,32,60",
   "name": "AMUL FUNDOO MANGO DOLLY 45 ML",
   "size": "45ml",
   "bc": "8901262300155",
-  "ts": 1797271387,
+  "ts": 1797272171,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262260114": {
-  "n": "0061,33",
+  "n": "0061,33,61",
   "name": "AMUL GOLD FULL CREAM MILK 1 LTR",
   "size": "1L",
   "bc": "8901262260114",
-  "ts": 1797271387,
+  "ts": 1797272171,
   "ok": true,
   "why": "",
   "cands": [
@@ -1290,53 +1377,53 @@
   "credit": null
  },
  "b8901262300353": {
-  "n": "0062,35",
+  "n": "0062,35,62",
   "name": "AMUL JUMBO TRICONE CHOCO BROWNIE 100 G",
   "size": "100g",
   "bc": "8901262300353",
-  "ts": 1797271389,
+  "ts": 1797272172,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262151931": {
-  "n": "0063,36",
+  "n": "0063,36,63",
   "name": "AMUL KADAI DOODH BOTTLE",
   "size": "",
   "bc": "8901262151931",
-  "ts": 1797271389,
+  "ts": 1797272172,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262151917": {
-  "n": "0064,37",
+  "n": "0064,37,64",
   "name": "AMUL KADHAI DOODH 200 ML CAN",
   "size": "200ml",
   "bc": "8901262151917",
-  "ts": 1797271389,
+  "ts": 1797272172,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262178747": {
-  "n": "0065,46",
+  "n": "0065,46,65",
   "name": "AMUL MASALA PANEER NUGGETS 260G",
   "size": "260G+CHUTNEY 40G",
   "bc": "8901262178747",
-  "ts": 1797271389,
+  "ts": 1797272172,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262200677": {
-  "n": "0066,47",
+  "n": "0066,47,66",
   "name": "AMUL MASTI DAHI 1 KG POUCH",
   "size": "1kg",
   "bc": "8901262200677",
-  "ts": 1797271389,
-  "ok": true,
-  "why": "",
+  "ts": 1797272172,
+  "ok": false,
+  "why": "14-12 पहले-100 सूची: फोटो 390 g पैक की, हमारा 1 kg — नहीं चलेगी",
   "cands": [
    {
     "url": "https://cdn.grofers.com/cdn-cgi/image/f%3Dauto%2Cfit%3Dscale-down%2Cq%3D70%2Cmetadata%3Dnone%2Cw%3D1080/da/cms-assets/cms/product/e7023096-622d-4e2e-9c2c-a7689262c36f.png?bg_token=color.background.quaternary",
@@ -1348,60 +1435,62 @@
     "size_matched": "yes",
     "page_url": "https://blinkit.com/jnu/prn/amul-masti-curd/prid/99407",
     "notes": "Front pouch image; 390 g listing matches pack_size; barcode not shown.",
-    "ok": true,
-    "why": "",
+    "ok": false,
+    "why": "14-12 पहले-100 सूची: फोटो 390 g पैक की, हमारा 1 kg — नहीं चलेगी",
     "file": "b8901262200677.webp",
     "w": 1000,
     "h": 1000,
     "kb": 33.7,
-    "ts": 1797269640
+    "ts": 1797269640,
+    "manual": 1
+   }
+  ],
+  "pages": [
+   {
+    "page": "https://blinkit.com/jnu/prn/amul-masti-curd/prid/99407",
+    "imgs": [],
+    "why": "HTTP 403"
    }
   ],
   "url": "https://cdn.grofers.com/cdn-cgi/image/f%3Dauto%2Cfit%3Dscale-down%2Cq%3D70%2Cmetadata%3Dnone%2Cw%3D1080/da/cms-assets/cms/product/e7023096-622d-4e2e-9c2c-a7689262c36f.png?bg_token=color.background.quaternary",
-  "source": "Blinkit",
-  "file": "b8901262200677.webp",
-  "w": 1000,
-  "h": 1000,
-  "kb": 33.7,
-  "kind": "shop",
-  "credit": null
+  "source": "Blinkit"
  },
  "b8901262200028": {
-  "n": "0067,48",
+  "n": "0067,48,67",
   "name": "AMUL MASTI DAHI CUP",
   "size": "1 cup",
   "bc": "8901262200028",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262200622": {
-  "n": "0068,49",
+  "n": "0068,49,68",
   "name": "AMUL MASTI DAHI POUCH 390 G",
   "size": "390g",
   "bc": "8901262200622",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262070331": {
-  "n": "0069,50",
+  "n": "0069,50,69",
   "name": "AMUL MILK CHOCOLATE 20 G",
   "size": "20g",
   "bc": "8901262070331",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262070010": {
-  "n": "0070,51",
+  "n": "0070,51,70",
   "name": "AMUL MILK CHOCOLATE 35 G",
   "size": "35g",
   "bc": "8901262070010",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": true,
   "why": "",
   "cands": [
@@ -1434,11 +1523,11 @@
   "credit": null
  },
  "b8901262120029": {
-  "n": "0071,52",
+  "n": "0071,52,71",
   "name": "AMUL MITHAI MATE 400G TIN",
   "size": "400G",
   "bc": "8901262120029",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": true,
   "why": "",
   "cands": [
@@ -1471,101 +1560,101 @@
   "credit": null
  },
  "b8901262176446": {
-  "n": "0072,54",
+  "n": "0072,54,72",
   "name": "AMUL PISTA MALAI KULFI 60 ML",
   "size": "60ml",
   "bc": "8901262176446",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262200004": {
-  "n": "0073,55",
+  "n": "0073,55,73",
   "name": "AMUL PROBIOTIC BUTTERMILK (CHHACH) POUCH",
   "size": "1 pouch",
   "bc": "8901262200004",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262030571": {
-  "n": "0074,57",
+  "n": "0074,57,74",
   "name": "AMUL PURE GHEE 1 L JAR",
   "size": "1L",
   "bc": "8901262030571",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262171090": {
-  "n": "0075,61",
+  "n": "0075,61,75",
   "name": "AMUL RAJBHOG 750 ML (BUY 1 GET 1 — SINGLE PC)",
   "size": "750ml",
   "bc": "8901262171090",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262177139": {
-  "n": "0076,67",
+  "n": "0076,67,76",
   "name": "AMUL TRICONE CHOCO CRUNCH 120 ML",
   "size": "120ml",
   "bc": "8901262177139",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262300568": {
-  "n": "0077,68",
+  "n": "0077,68,77",
   "name": "AMUL TRICONE CHOCOLATE GOLD 120 ML",
   "size": "120ml",
   "bc": "8901262300568",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262070843": {
-  "n": "0078,69",
+  "n": "0078,69,78",
   "name": "AMUL TROPICAL ORANGE CHOCOLATE 150G",
   "size": "150G",
   "bc": "8901262070843",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262300612": {
-  "n": "0079,70",
+  "n": "0079,70,79",
   "name": "AMUL TRU TENDER COCONUT ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262300612",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262173216": {
-  "n": "0080,71",
+  "n": "0080,71,80",
   "name": "AMUL VANILLA ROYALE 750 ML (BUY 1 GET 1 — SINGLE PC)",
   "size": "750ml",
   "bc": "8901262173216",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
  },
  "b8901262072625": {
-  "n": "0081,72",
+  "n": "0081,72,81",
   "name": "AMUL VELVETT MILK CHOCOLATE 35 G",
   "size": "35g",
   "bc": "8901262072625",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -1575,7 +1664,7 @@
   "name": "AMUL ALMOND BAR CHOCOLATE 35G",
   "size": "35G",
   "bc": "8901262070096",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": true,
   "why": "",
   "cands": [
@@ -1612,7 +1701,7 @@
   "name": "AMUL AMERICAN NUTS ICE CREAM 500 ML + 250 ML FREE",
   "size": "750ml",
   "bc": "8901262173605",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": true,
   "why": "",
   "cands": [
@@ -1649,7 +1738,7 @@
   "name": "AMUL AMERICAN NUTS ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262174619",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": true,
   "why": "",
   "cands": [
@@ -1686,7 +1775,7 @@
   "name": "AMUL BADAM SHAKERS CAN",
   "size": "200ML",
   "bc": "8901262151344",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": true,
   "why": "",
   "cands": [
@@ -1723,7 +1812,7 @@
   "name": "AMUL BADSHAHI KULFI 60 ML",
   "size": "60ml",
   "bc": "8901262176545",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": true,
   "why": "",
   "cands": [
@@ -1760,7 +1849,7 @@
   "name": "AMUL BOMBAY KULFI DRY FRUITS 60 ML",
   "size": "60ml",
   "bc": "8901262176767",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": true,
   "why": "",
   "cands": [
@@ -1797,7 +1886,7 @@
   "name": "AMUL BUTTERSCOTCH 750 ML (BUY 1 GET 1 — SINGLE PC)",
   "size": "750ml",
   "bc": "8901262170956",
-  "ts": 1797271389,
+  "ts": 1797272197,
   "ok": true,
   "why": "",
   "cands": [
@@ -1815,7 +1904,7 @@
     "why": "URLError",
     "w": 0,
     "h": 0,
-    "ts": 1797271414,
+    "ts": 1797272221,
     "retry": 1
    },
    {
@@ -1861,7 +1950,7 @@
   "name": "AMUL BUTTERSCOTCH BLISS ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262175821",
-  "ts": 1797271419,
+  "ts": 1797272225,
   "ok": true,
   "why": "",
   "cands": [
@@ -1898,7 +1987,7 @@
   "name": "AMUL CHEESE SLICES 200 G (10 SLICES)",
   "size": "200g",
   "bc": "8901262020015",
-  "ts": 1797271419,
+  "ts": 1797272225,
   "ok": true,
   "why": "",
   "cands": [
@@ -1935,7 +2024,7 @@
   "name": "AMUL CHOCOCHIPS GOLD ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262300506",
-  "ts": 1797271419,
+  "ts": 1797272225,
   "ok": false,
   "why": "HTTP 404",
   "cands": [
@@ -1971,7 +2060,7 @@
   "name": "AMUL CHOCOLATE SYRUP 250 G",
   "size": "250g",
   "bc": "8901262071246",
-  "ts": 1797271421,
+  "ts": 1797272233,
   "ok": true,
   "why": "",
   "cands": [
@@ -2008,7 +2097,7 @@
   "name": "AMUL COW GHEE 200 ML JAR",
   "size": "200ml",
   "bc": "8901262030564",
-  "ts": 1797271421,
+  "ts": 1797272233,
   "ok": true,
   "why": "",
   "cands": [
@@ -2045,7 +2134,7 @@
   "name": "AMUL CREME RICH CARAMEL ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262173964",
-  "ts": 1797271421,
+  "ts": 1797272233,
   "ok": false,
   "why": "HTTP 404",
   "cands": [
@@ -2081,7 +2170,7 @@
   "name": "AMUL DARK CHOCOLATE 55% 35 G",
   "size": "35g",
   "bc": "8901262070454",
-  "ts": 1797271423,
+  "ts": 1797272235,
   "ok": false,
   "why": "HTTP 403",
   "cands": [
@@ -2117,7 +2206,7 @@
   "name": "AMUL FRESH CREAM 1L",
   "size": "1L",
   "bc": "8901262150118",
-  "ts": 1797271448,
+  "ts": 1797272260,
   "ok": false,
   "why": "200px से छोटी (150×150)",
   "cands": [
@@ -2153,7 +2242,7 @@
   "name": "AMUL FRESH CREAM 250ML",
   "size": "250ML",
   "bc": "8901262151863",
-  "ts": 1797271473,
+  "ts": 1797272285,
   "ok": true,
   "why": "",
   "cands": [
@@ -2190,7 +2279,7 @@
   "name": "AMUL FRUIT N NUT FANTASY ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262175838",
-  "ts": 1797271473,
+  "ts": 1797272285,
   "ok": false,
   "why": "HTTP 404",
   "cands": [
@@ -2226,7 +2315,7 @@
   "name": "AMUL GOLD FULL CREAM MILK 500 ML",
   "size": "500ml",
   "bc": "8901262260107",
-  "ts": 1797271475,
+  "ts": 1797272288,
   "ok": false,
   "why": "फोटो नहीं खुली (HTML/टूटी फ़ाइल?)",
   "cands": [
@@ -2283,7 +2372,7 @@
   "name": "AMUL KAJU MALAI KULFI 60 ML",
   "size": "60ml",
   "bc": "8901262300681",
-  "ts": 1797271503,
+  "ts": 1797272319,
   "ok": true,
   "why": "",
   "cands": [
@@ -2320,7 +2409,7 @@
   "name": "AMUL KASHMIRI KULFI KESAR 60 ML",
   "size": "60ml",
   "bc": "8901262176637",
-  "ts": 1797271503,
+  "ts": 1797272319,
   "ok": true,
   "why": "",
   "cands": [
@@ -2357,7 +2446,7 @@
   "name": "AMUL KOOL CAFE 200ML BOTTLE",
   "size": "200ML",
   "bc": "8901262150477",
-  "ts": 1797271503,
+  "ts": 1797272319,
   "ok": true,
   "why": "",
   "cands": [
@@ -2394,7 +2483,7 @@
   "name": "AMUL KOOL ELAICHI FLAVOURED MILK 180ML",
   "size": "180ml",
   "bc": "8901262152228",
-  "ts": 1797271503,
+  "ts": 1797272319,
   "ok": true,
   "why": "",
   "cands": [
@@ -2431,7 +2520,7 @@
   "name": "AMUL KOOL GOLD PREMIUM KESAR FLAVOURED MILK",
   "size": "",
   "bc": "8901262152341",
-  "ts": 1797271503,
+  "ts": 1797272319,
   "ok": true,
   "why": "",
   "cands": [
@@ -2468,7 +2557,7 @@
   "name": "AMUL MALAI PANEER FROZEN 200G",
   "size": "200g",
   "bc": "8901262180115",
-  "ts": 1797271503,
+  "ts": 1797272319,
   "ok": false,
   "why": "URLError",
   "cands": [
@@ -2486,7 +2575,7 @@
     "why": "URLError",
     "w": 0,
     "h": 0,
-    "ts": 1797271529,
+    "ts": 1797272344,
     "retry": 1
    }
   ],
@@ -2505,7 +2594,7 @@
   "name": "AMUL MALAI PANEER FRESH 200 G",
   "size": "200g",
   "bc": "8901262180016",
-  "ts": 1797271555,
+  "ts": 1797272370,
   "ok": true,
   "why": "",
   "cands": [
@@ -2558,7 +2647,7 @@
   "name": "AMUL MANGO LASSI 1 LTR",
   "size": "1L",
   "bc": "8901262151658",
-  "ts": 1797271555,
+  "ts": 1797272370,
   "ok": true,
   "why": "",
   "cands": [
@@ -2595,7 +2684,7 @@
   "name": "AMUL PASTEURISED BUTTER 100 G",
   "size": "100g",
   "bc": "8901262010016",
-  "ts": 1797271555,
+  "ts": 1797272370,
   "ok": true,
   "why": "",
   "cands": [
@@ -2632,7 +2721,7 @@
   "name": "AMUL PROCESSED CHEESE BLOCK 200 G",
   "size": "200g",
   "bc": "8901262020244",
-  "ts": 1797271555,
+  "ts": 1797272370,
   "ok": false,
   "why": "HTTP 404",
   "cands": [
@@ -2668,7 +2757,7 @@
   "name": "AMUL PURE GHEE 500 ML CARTON",
   "size": "500ml",
   "bc": "8901262031059",
-  "ts": 1797271556,
+  "ts": 1797272374,
   "ok": true,
   "why": "",
   "cands": [
@@ -2705,7 +2794,7 @@
   "name": "AMUL PURE GHEE 500ML JAR",
   "size": "500ML",
   "bc": "8901262030465",
-  "ts": 1797271556,
+  "ts": 1797272374,
   "ok": true,
   "why": "",
   "cands": [
@@ -2742,7 +2831,7 @@
   "name": "AMUL RAJASTHANI KULFI KEWDA 60 ML",
   "size": "60ml",
   "bc": "8901262176606",
-  "ts": 1797271556,
+  "ts": 1797272374,
   "ok": true,
   "why": "",
   "cands": [
@@ -2779,7 +2868,7 @@
   "name": "AMUL RAJBHOG ICE CREAM CUP 125 ML",
   "size": "125ml",
   "bc": "8901262175845",
-  "ts": 1797271556,
+  "ts": 1797272374,
   "ok": true,
   "why": "",
   "cands": [
@@ -2842,7 +2931,7 @@
   "name": "AMUL RAJBHOG KULFI 60 ML",
   "size": "60ml",
   "bc": "8901262176521",
-  "ts": 1797271561,
+  "ts": 1797272375,
   "ok": true,
   "why": "",
   "cands": [
@@ -2879,7 +2968,7 @@
   "name": "AMUL STRAWBERRY SHAKERS 200 ML CAN",
   "size": "200ml",
   "bc": "8901262151337",
-  "ts": 1797271561,
+  "ts": 1797272375,
   "ok": false,
   "why": "200px से छोटी (185×400)",
   "cands": [
@@ -2917,7 +3006,7 @@
   "name": "AMUL TRICONE BUTTERSCOTCH 120 ML",
   "size": "120ml",
   "bc": "8901262177122",
-  "ts": 1797271586,
+  "ts": 1797272402,
   "ok": true,
   "why": "",
   "cands": [
@@ -2954,7 +3043,7 @@
   "name": "AMUL TRICONE BUTTERSCOTCH GOLD 120 ML",
   "size": "120ml",
   "bc": "8901262178648",
-  "ts": 1797271586,
+  "ts": 1797272402,
   "ok": true,
   "why": "",
   "cands": [
@@ -3017,7 +3106,7 @@
   "name": "BIKAJI KUCH KUCH 400G",
   "size": "400g",
   "bc": "8905950003519",
-  "ts": 1797271590,
+  "ts": 1797272403,
   "ok": false,
   "why": "200px से छोटी (150×150)",
   "cands": [
@@ -3058,7 +3147,7 @@
   "name": "BIKAJI ALL-IN-ONE KUCH-KUCH ₹10",
   "size": "",
   "bc": "8905950003540",
-  "ts": 1797271617,
+  "ts": 1797272431,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3068,7 +3157,7 @@
   "name": "BIKAJI BAAT CHEET PAPAD MOONG URAD 400 G",
   "size": "400g",
   "bc": "8906005502575",
-  "ts": 1797271617,
+  "ts": 1797272431,
   "ok": true,
   "why": "",
   "cands": [
@@ -3105,7 +3194,7 @@
   "name": "BIKAJI BADAM LACCHA PANCHARATNA",
   "size": "",
   "bc": "8905950004127",
-  "ts": 1797271617,
+  "ts": 1797272431,
   "ok": true,
   "why": "",
   "cands": [
@@ -3142,7 +3231,7 @@
   "name": "BIKAJI BIKANERI BHUJIA 400 G",
   "size": "400g",
   "bc": "8905950003434",
-  "ts": 1797271617,
+  "ts": 1797272431,
   "ok": true,
   "why": "",
   "cands": [
@@ -3179,7 +3268,7 @@
   "name": "BIKAJI BIKANERI BHUJIA ₹10",
   "size": "",
   "bc": "8905950003465",
-  "ts": 1797271617,
+  "ts": 1797272431,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3189,7 +3278,7 @@
   "name": "BIKAJI BOONDI BHJ 400G",
   "size": "400g",
   "bc": "8906005509215",
-  "ts": 1797271617,
+  "ts": 1797272431,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3199,7 +3288,7 @@
   "name": "BIKAJI KURRAM KURRAM MASALA BITE",
   "size": "",
   "bc": "8906005504319",
-  "ts": 1797271617,
+  "ts": 1797272431,
   "ok": true,
   "why": "",
   "cands": [
@@ -3236,7 +3325,7 @@
   "name": "BIKAJI MOONG DAL ₹10",
   "size": "",
   "bc": "8905950003793",
-  "ts": 1797271617,
+  "ts": 1797272431,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3246,7 +3335,7 @@
   "name": "BIKAJI PANEER BHJ 350G",
   "size": "350g",
   "bc": "8905950004271",
-  "ts": 1797271617,
+  "ts": 1797272431,
   "ok": true,
   "why": "",
   "cands": [
@@ -3283,7 +3372,7 @@
   "name": "BIKAJI SADABAHAR SOANPAPDI 450 G",
   "size": "450g",
   "bc": "8906005503084",
-  "ts": 1797271617,
+  "ts": 1797272431,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3293,7 +3382,7 @@
   "name": "BIKAJI SOYA STICKS MASALA MUNCH 200G",
   "size": "200g",
   "bc": "8905950003892",
-  "ts": 1797271617,
+  "ts": 1797272431,
   "ok": false,
   "why": "HTTP 404",
   "cands": [
@@ -3329,7 +3418,7 @@
   "name": "BIKAJI SOYA STICKS MASALA MUNCH ₹10",
   "size": "",
   "bc": "8905950003908",
-  "ts": 1797271619,
+  "ts": 1797272433,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3339,7 +3428,7 @@
   "name": "BIKAJI NAVRATAN MIX 400G",
   "size": "400g",
   "bc": "8905950003632",
-  "ts": 1797271619,
+  "ts": 1797272433,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3349,7 +3438,7 @@
   "name": "BIKAJI TANA-TAN ALOO BHUJIA 400G",
   "size": "400g",
   "bc": "8905950003571",
-  "ts": 1797271619,
+  "ts": 1797272433,
   "ok": false,
   "why": "200px से छोटी (150×150)",
   "cands": [
@@ -3385,7 +3474,7 @@
   "name": "CADBURY 5 STAR 20",
   "size": "",
   "bc": "7622202818462",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3395,7 +3484,7 @@
   "name": "CADBURY 5 STAR 20.2G",
   "size": "",
   "bc": "7622202818400",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3405,7 +3494,7 @@
   "name": "CADBURY 5 STAR 3D 40G",
   "size": "",
   "bc": "7622202330353",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": true,
   "why": "",
   "cands": [
@@ -3442,7 +3531,7 @@
   "name": "CADBURY DAIRY MILK 20",
   "size": "",
   "bc": "7622202818363",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3452,7 +3541,7 @@
   "name": "CADBURY DAIRY MILK CRISPELLO 35G",
   "size": "",
   "bc": "7622202324758",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": true,
   "why": "",
   "cands": [
@@ -3489,7 +3578,7 @@
   "name": "CADBURY DAIRY MILK RS 100",
   "size": "",
   "bc": "7622202346385",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3499,7 +3588,7 @@
   "name": "CADBURY DAIRY MILK SILK HAZELNUT",
   "size": "",
   "bc": "7622202842269",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": true,
   "why": "",
   "cands": [
@@ -3536,7 +3625,7 @@
   "name": "CADBURY DAIRY MILK SILK OREO 60",
   "size": "",
   "bc": "7622202343490",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": false,
   "why": "बारकोड नहीं मिलता (सूची में 95, Silk Oreo) — विक्रम जी 14-12: छोड़ो",
   "cands": []
@@ -3546,7 +3635,7 @@
   "name": "CADBURY DAIRY MILK SILK OREO RS 215",
   "size": "",
   "bc": "7622202326080",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3556,7 +3645,7 @@
   "name": "CADBURY FUSE 43G",
   "size": "",
   "bc": "7622202846816",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": []
@@ -3566,7 +3655,7 @@
   "name": "COCA-COLA MEDIUM BOTTLE",
   "size": "",
   "bc": "8901764012273",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": false,
   "why": "फोटो का लिंक नहीं",
   "cands": [],
@@ -3579,7 +3668,7 @@
   "name": "COCA-COLA ORIGINAL TASTE 2.5L",
   "size": "2.5L",
   "bc": "8901764012501",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": true,
   "why": "",
   "cands": [
@@ -3616,7 +3705,7 @@
   "name": "COCA-COLA ORIGINAL TASTE 250 ML",
   "size": "250ml",
   "bc": "8901764012914",
-  "ts": 1797271644,
+  "ts": 1797272458,
   "ok": true,
   "why": "",
   "cands": [
@@ -3647,5 +3736,291 @@
   "kb": 22.7,
   "kind": "shop",
   "credit": null
+ },
+ "b8904411803026": {
+  "n": "82",
+  "name": "DOMS ACRYLIC COLOURS 12 SHADES 15ML TIN",
+  "size": "",
+  "bc": "8904411803026",
+  "ts": 1797272458,
+  "ok": false,
+  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://domsindia.com/product-category/art/",
+    "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+    "manual": 1
+   }
+  ],
+  "url": "https://domsindia.com/product-category/art/"
+ },
+ "b8906073774270": {
+  "n": "83",
+  "name": "DOMS AQUA COLOUR CAKES 12 SHADES",
+  "size": "",
+  "bc": "8906073774270",
+  "ts": 1797272458,
+  "ok": false,
+  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://domsindia.com/product-category/art/",
+    "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+    "manual": 1
+   }
+  ],
+  "url": "https://domsindia.com/product-category/art/"
+ },
+ "b8906073775147": {
+  "n": "84",
+  "name": "DOMS ART STROKES ART KIT",
+  "size": "",
+  "bc": "8906073775147",
+  "ts": 1797272458,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8908000034457": {
+  "n": "85",
+  "name": "DOMS COLOUR PENCILS 12 SHADES",
+  "size": "",
+  "bc": "8908000034457",
+  "ts": 1797272458,
+  "ok": false,
+  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://domsindia.com/product/doms-colour-pencils/",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   }
+  ],
+  "url": "https://domsindia.com/product/doms-colour-pencils/"
+ },
+ "b8908000034211": {
+  "n": "86",
+  "name": "DOMS DUST FREE ERASER",
+  "size": "",
+  "bc": "8908000034211",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://domsindia.com/product-category/pencils-accessories/",
+    "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+    "manual": 1
+   }
+  ],
+  "url": "https://domsindia.com/product-category/pencils-accessories/"
+ },
+ "b8904411801831": {
+  "n": "87",
+  "name": "DOMS E-RACER ERASER",
+  "size": "1 pc",
+  "bc": "8904411801831",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8908000034266": {
+  "n": "88",
+  "name": "DOMS EXTRA LONG PENCIL SHARPENER",
+  "size": "",
+  "bc": "8908000034266",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8906073771248": {
+  "n": "89",
+  "name": "DOMS EXTRA LONG WAX CRAYONS 12+1",
+  "size": "",
+  "bc": "8906073771248",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://bbag.in/collections/doms",
+    "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+    "manual": 1
+   }
+  ],
+  "url": "https://bbag.in/collections/doms"
+ },
+ "b8904411800636": {
+  "n": "90",
+  "name": "DOMS FUN FIESTA ART KIT",
+  "size": "",
+  "bc": "8904411800636",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8904411801756": {
+  "n": "91",
+  "name": "DOMS GEO TRON MATHEMATICAL DRAWING INSTRUMENTS",
+  "size": "",
+  "bc": "8904411801756",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "g-doms-inxtra-ball-pen-black-pc": {
+  "n": "92",
+  "name": "DOMS INXTRA 0.7 BALL PEN BLACK",
+  "size": "",
+  "bc": "",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://domsindia.com/",
+    "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+    "manual": 1
+   }
+  ],
+  "url": "https://domsindia.com/"
+ },
+ "b8906073787393": {
+  "n": "93",
+  "name": "DOMS LONG WAX CRAYONS 12 SHADES",
+  "size": "",
+  "bc": "8906073787393",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://bbag.in/collections/doms",
+    "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+    "manual": 1
+   }
+  ],
+  "url": "https://bbag.in/collections/doms"
+ },
+ "b8906073784583": {
+  "n": "94",
+  "name": "DOMS MODELLING CLAY 8 SHADES 100G",
+  "size": "",
+  "bc": "8906073784583",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "g-doms-pencil-sharpener-1-pc-pc": {
+  "n": "95",
+  "name": "DOMS PENCIL SHARPENER 1 PC",
+  "size": "1 PC",
+  "bc": "",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://domsindia.com/product-category/pencils-accessories/",
+    "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+    "manual": 1
+   }
+  ],
+  "url": "https://domsindia.com/product-category/pencils-accessories/"
+ },
+ "g-doms-refilo-permanent-marker-pc": {
+  "n": "96",
+  "name": "DOMS REFILO PERMANENT MARKER PEN",
+  "size": "",
+  "bc": "",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://domsindia.com/",
+    "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+    "manual": 1
+   }
+  ],
+  "url": "https://domsindia.com/"
+ },
+ "g-doms-refilo-white-board-marker-box-10-pc-pc": {
+  "n": "97",
+  "name": "DOMS REFILO WHITE BOARD MARKER PEN",
+  "size": "1 pc",
+  "bc": "",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://domsindia.com/product-category/marker-pens/",
+    "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+    "manual": 1
+   }
+  ],
+  "url": "https://domsindia.com/product-category/marker-pens/"
+ },
+ "b8904411802265": {
+  "n": "98",
+  "name": "DOMS SKETCH MAX WATER COLOUR PENS 14 SHADES",
+  "size": "",
+  "bc": "8904411802265",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "फोटो का लिंक नहीं",
+  "cands": []
+ },
+ "b8904411812677": {
+  "n": "99",
+  "name": "DOMS SUPERMAN STATIONERY KIT",
+  "size": "",
+  "bc": "8904411812677",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "पेज से: 14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://domsindia.com/product-category/gifting/",
+    "why": "14-12 पहले-100 सूची: विक्रम जी — सिर्फ़ image_url और 85, 100 के पेज; श्रेणी/दूसरे पेज छोड़ो",
+    "manual": 1
+   }
+  ],
+  "url": "https://domsindia.com/product-category/gifting/"
+ },
+ "b8908000034563": {
+  "n": "100",
+  "name": "DOMS TEMPERA COLOURS 12 SHADES",
+  "size": "",
+  "bc": "8908000034563",
+  "ts": 1797272459,
+  "ok": false,
+  "why": "पेज से: पेज पर फोटो का लिंक नहीं मिला",
+  "cands": [],
+  "pages": [
+   {
+    "page": "https://domsindia.com/product/doms-tempera-colours/",
+    "imgs": [],
+    "why": "पेज पर फोटो का लिंक नहीं मिला"
+   }
+  ],
+  "url": "https://domsindia.com/product/doms-tempera-colours/"
  }
 }
