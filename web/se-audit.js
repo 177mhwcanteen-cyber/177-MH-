@@ -27,6 +27,7 @@ SAU.rows=function(d){if(!own())return [];d=d||S.repDate||S.billsDate;const M={};
   try{if(window.SG&&d===S.billsDate){const st=SG.state();const og=SG.openGap&&SG.openGap();if(og&&Math.abs(og.df)>20){const o=g(og.by);o.gl++;o.why.push("सुबह खोला "+RS(og.open)+", कल रात छोड़ा "+RS(og.keep)+" ("+(og.df<0?RS(-og.df)+" कम":"+"+RS(og.df))+")")}
     st.L.filter(x=>x.kind==="close"||x.kind==="count").forEach(x=>{const df=Math.round(n(x.total)-SG.expAt(x.ts).exp);if(df<-20){const o=g(x.byName);o.gl++;o.why.push((x.kind==="close"?"बंद":"गिनती")+" पर "+RS(-df)+" कम"+(x.note?" — "+x.note:" — कारण नहीं लिखा"))}});
     if(window.SAD&&SAD.late)SAD.late().forEach(x=>{const o=g(x.a.person||x.a.byName);o.gl++;o.adv=1;o.why.push("🔴 🛒 एडवांस "+RS(x.a.total)+" ("+fdate(x.a.date)+") "+x.days+" दिन से बाकी — बचा "+RS(Math.max(0,x.left))+" न लौटा, न खरीद में जुड़ा")});
+    if(SG.handGaps)SG.handGaps(st.L).forEach(x=>{if(Math.abs(x.df)>20){const o=g(x.from);o.gl++;o.lim++;o.why.push("🔴 🔄 "+x.from+" ने "+x.to+" को गल्ला सौंपा "+RS(x.gave)+", "+x.to+" ने गिने "+RS(x.got)+" ("+(x.df<0?RS(-x.df)+" कम":"+"+RS(x.df))+")")}});
     (S.galla||[]).filter(x=>x.kind==="kcnt"&&!x.void&&x.date===d&&n(x.df)<-20).forEach(x=>{const o=g(x.byName);o.gl++;o.why.push("🪙 खुले के डिब्बे की अंधी गिनती में "+RS(-n(x.df))+" कम")});
     st.outs.filter(x=>!x.ok&&!x.note&&!(x.inc&&x.inc.length)).forEach(x=>{const o=g(x.byName);o.gl++;o.why.push("📤 "+RS(n(x.total))+" बिना कारण")})}}catch(e){}
   try{if(window.SDN)SDN.short(d).forEach(p=>{const o=g(p.who);o.maal+=p.n;o.maalAmt+=p.amt;o.why.push("🎒 "+p.why.join(", ")+" ("+RS(p.amt)+")")})}catch(e){}
@@ -87,6 +88,24 @@ SAU.stuckHTML=function(){let X;try{X=SAU.stuck()}catch(e){return ""}if(!X.n)retu
 document.addEventListener("click",async e=>{if(!e.target.closest("[data-saustk]"))return;const b=e.target.closest("[data-saustk]");b.disabled=true;b.textContent="🛟 चढ़ा रहे हैं…";
   try{if(window.OBR)await OBR.owner()}catch(x){}try{if(typeof showTab==="function")showTab()}catch(x){}});
 SAU.count=d=>SAU.rows(d).filter(o=>o.score>=3).length;
+/* 🔔 14-12 (सुझाव 3, विक्रम जी): जोखिम की तुरंत घंटी — मालिक के फोन पर, जैसे ही ऊपर के 🔴 (सीमा पार, अधूरी गल्ला-एंट्री, बड़ी नकद वापसी,
+   भाव पहरा, सेव-गलती…) में कुछ नया जुड़े: ऊपर लाल पट्टी + थरथराहट/घंटी। कोई नई Firestore पढ़ाई नहीं (फोन का डेटा), साथी को कुछ नहीं,
+   बिलिंग कभी नहीं रुकती। "देख लिया" = फोन की याद se_saub_<दिन>। शुद्ध हिस्सा SAU.fresh — जाँच tests/galla.py */
+SAU.reds=function(d){return SAU.rows(d).flatMap(o=>o.why.filter(w=>/^🔴/.test(w)).map(w=>o.nm+": "+w.replace(/^🔴\s*/,"")))};
+SAU.fresh=(all,seen)=>{const S0=new Set(seen||[]);return (all||[]).filter(x=>!S0.has(x))};
+const BL={k:d=>"se_saub_"+d,g(d){try{return JSON.parse(localStorage.getItem(BL.k(d))||"[]")}catch(e){return []}},s(d,v){try{localStorage.setItem(BL.k(d),JSON.stringify(v.slice(-300)))}catch(e){}}};
+let bellBase=false;
+SAU.bell=function(force){if(!own()||typeof S==="undefined"||!S.billsDate)return [];const d=S.billsDate;let all;try{all=SAU.reds(d)}catch(e){return []}
+  const fr=SAU.fresh(all,BL.g(d));let el=document.getElementById("sauBell");
+  if(!fr.length){if(el)el.remove();return []}
+  if(!el){el=document.createElement("div");el.id="sauBell";el.className="sau-bell";el.setAttribute("role","alert");document.body.appendChild(el)}
+  el.innerHTML=`<b>🔔 ${fr.length} नया जोखिम</b><span>${fr.slice(0,2).map(E).join(" · ")}${fr.length>2?" · +"+(fr.length-2):""}</span><div><button type="button" class="chip" data-saubgo>🕵️ देखें</button><button type="button" class="chip" data-saubok>✓ देख लिया</button></div>`;
+  if(bellBase&&!force){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{if(typeof beep==="function")beep(true)}catch(e){}}
+  bellBase=true;return fr};
+document.addEventListener("click",e=>{const go=e.target.closest("[data-saubgo]"),ok=e.target.closest("[data-saubok]");if(!go&&!ok)return;
+  try{const d=S.billsDate;BL.s(d,[...new Set([...BL.g(d),...SAU.reds(d)])])}catch(x){}const el=document.getElementById("sauBell");if(el)el.remove();
+  if(go){try{S.tab="report";S.repDate=S.billsDate;showTab()}catch(x){}}});
+setInterval(()=>{try{if(own()&&!document.hidden)SAU.bell()}catch(e){}},30000);
 SAU.html=function(ctx){if(!own())return "";let R;try{R=SAU.rows()}catch(e){return ""}const GH=SAU.stuckHTML()+SAU.gapHTML();if(!R.length&&!GH)return "";
   const cell=(o,k)=>{const v=o[k];if(!v)return `<td class="sau-0">·</td>`;const red=k==="lim"||k==="canc"||k==="edit"||k==="gl"||k==="maal"||k==="pk"||k==="kp"||k==="cnt"||k==="khd"||(k==="ret"&&o.retCash>0)||(k==="rm"&&v>3)||(k==="ns"&&v>2);
     return `<td class="${red?"sau-r":"sau-y"}">${v}${k==="maal"&&o.maalAmt?`<small>${RS(o.maalAmt)}</small>`:""}${k==="cnt"&&o.cntAmt?`<small>${RS(o.cntAmt)}</small>`:""}${k==="wst"&&o.wstAmt?`<small>${RS(o.wstAmt)}</small>`:""}${k==="pk"&&o.pkAmt?`<small>${RS(o.pkAmt)}</small>`:""}${k==="disc"&&o.discAmt?`<small>${RS(o.discAmt)}</small>`:""}${k==="ret"&&o.retCash?`<small>नकद ${RS(o.retCash)}</small>`:""}</td>`};
@@ -95,7 +114,7 @@ SAU.html=function(ctx){if(!own())return "";let R;try{R=SAU.rows()}catch(e){retur
   ${GH}${R.length?`<div class="sau-w"><table class="sau-t"><thead><tr><th>साथी</th>${SAU.COLS.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>
   ${R.map(o=>`<tr><th>${E(o.nm)}</th>${SAU.COLS.map(c=>cell(o,c[0])).join("")}</tr>${o.why.length?`<tr class="sau-why"><td colspan="${SAU.COLS.length+1}">${o.why.slice(0,6).map(E).join(" · ")}${o.why.length>6?" · +"+(o.why.length-6):""}</td></tr>`:""}`).join("")}
   </tbody></table></div>`:""}</div>`};
-const css=document.createElement("style");css.textContent=`.sau{border:2px solid var(--red,#dc2626)}.sau-w{overflow-x:auto}.sau-t{border-collapse:collapse;width:100%;font-size:13px}.sau-t th,.sau-t td{padding:5px 6px;border-bottom:1px solid var(--line,#e5e7eb);text-align:center;white-space:nowrap}.sau-t tbody th{text-align:left}.sau-t small{display:block;font-size:11px;opacity:.8}.sau-r{color:#fff;background:var(--red,#dc2626);font-weight:800;border-radius:6px}.sau-y{font-weight:700}.sau-0{opacity:.35}.sau-gap{margin:0 0 8px;padding:6px 8px;border-radius:8px;background:rgba(220,38,38,.08);font-size:13px}.sau-gap ul{margin:4px 0 0;padding-left:18px}.sau-gap li{margin:2px 0}.sau-why td{text-align:left;white-space:normal;font-size:12px;color:var(--muted,#6b7280)}`;document.head.appendChild(css);
+const css=document.createElement("style");css.textContent=`.sau{border:2px solid var(--red,#dc2626)}.sau-bell{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:9000;background:var(--chili-bg,var(--warn-bg));color:var(--ink);border:2px solid var(--red,#dc2626);border-radius:14px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:4px;font-size:13px}.sau-bell span{color:var(--ink)}.sau-bell div{display:flex;gap:8px}.sau-bell .chip{min-height:40px}.sau-w{overflow-x:auto}.sau-t{border-collapse:collapse;width:100%;font-size:13px}.sau-t th,.sau-t td{padding:5px 6px;border-bottom:1px solid var(--line,#e5e7eb);text-align:center;white-space:nowrap}.sau-t tbody th{text-align:left}.sau-t small{display:block;font-size:11px;opacity:.8}.sau-r{color:#fff;background:var(--red,#dc2626);font-weight:800;border-radius:6px}.sau-y{font-weight:700}.sau-0{opacity:.35}.sau-gap{margin:0 0 8px;padding:6px 8px;border-radius:8px;background:rgba(220,38,38,.08);font-size:13px}.sau-gap ul{margin:4px 0 0;padding-left:18px}.sau-gap li{margin:2px 0}.sau-why td{text-align:left;white-space:normal;font-size:12px;color:var(--muted,#6b7280)}`;document.head.appendChild(css);
 const hook=()=>{if(!window.SRP||!SRP.alertHTML||SRP.alertHTML._sau)return false;const o=SRP.alertHTML;SRP.alertHTML=function(c){let h="";try{h=SAU.html(c)}catch(e){}return h+o(c)};SRP.alertHTML._sau=1;return true};
 if(!hook()){let t=0;const iv=setInterval(()=>{if(hook()||++t>40)clearInterval(iv)},250)}
 })();

@@ -59,11 +59,12 @@ async def main():
           let x=c(F(28,2),10);o.a=[x.avg,x.dl,x.need,x.st];x=c(F(28,2),9);o.b=[x.need,x.sugg];o.pk=c(F(28,2),9,{pk:12}).sugg;
           o.w=c([...F(21,1),...F(7,3)],100).avg;x=c([...F(27,1),100],100);o.sp=[x.cap,x.clip,x.avg];
           o.lead=[c(F(28,1),6,{lead:4}).need,c(F(28,1),7,{lead:4}).need];x=c(F(28,1),-3);o.neg=[x.st,x.sugg,x.need];o.nt=c(F(28,1),null);o.nt=[o.nt.st,o.nt.need,o.nt.sugg];o.cl2=c([...F(26,0),1,5],100);o.cl2=[o.cl2.cap,o.cl2.clip];
-          x=c(F(30,0),5);o.dead=[x.st,x.need];o.young=c(F(10,0),5).st;x=c(F(28,1),0);o.out=[x.st,x.sugg];return o}""")
+          x=c(F(30,0),5);o.dead=[x.st,x.need];o.young=c(F(10,0),5).st;x=c(F(28,1),0);o.out=[x.st,x.sugg];const ov=(...a)=>SDM.over(...a);o.ov=[ov(10,5,1),ov(40,5,1),ov(40,5,1,{pk:48}),ov(5,0,0,{dead:true}),ov(3,0,0)];o.ov=o.ov.map(v=>v?[v.dead,v.days,/ज़्यादा|बिक नहीं/.test(v.txt)]:null);return o}""")
         print(r)
         assert r["a"]==[2,5,False,"low"] and r["b"]==[True,19] and r["pk"]==24 and r["w"]==1.8, r
         assert r["sp"][0]==3 and r["sp"][1]==1 and abs(r["sp"][2]-39/35)<0.002 and r["lead"]==[True,False], r
         assert r["neg"]==["count",0,False] and r["nt"]==["nt",False,0] and r["cl2"]==[3,1] and r["dead"]==["dead",False] and r["young"]!="dead" and r["out"]==["out",14], r
+        assert r["ov"]==[None,[False,45,True],None,[True,None,True],None], r["ov"]
         print("✓ A2: वज़न, उछाल-काट (2 बिक्री-दिन पर भी), lead+3, पेटी, माइनस = पहले गिनती, गिना नहीं जाता = अलग, मरा माल, ख़त्म")
         # ---- डेटा: 30 दिन के बिल (हर दिन k1001 ×2, k1004 ×1), एक दिन का dsale पहले से ----
         r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const da=k=>{const x=new Date();x.setDate(x.getDate()-k);return today(x)};

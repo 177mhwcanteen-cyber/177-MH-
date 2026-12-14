@@ -77,6 +77,18 @@ SIV.score=function(rows,G,X){const N=Math.max(1,rows.length),trk=rows.filter(r=>
 /* गिनती का लॉग → पंक्तियाँ (मंज़ूर/✕/बाकी) */
 SIV.cntRows=function(D){D=D||{};const ap=D.ap||{},no=D.no||{};return (D.log||[]).map(e=>{const it=IT(e.id),c=it?n(it.cost)||n(it.sale):0;
     return {...e,st:e.own?"ok":ap[e.ts]?"ok":no[e.ts]?"no":"wait",amt:R2(n(e.d)*c)}}).sort((a,b)=>b.ts-a.ts)};
+/* 🔢 14-12 (सुझाव 4): रोज़ 10 बड़े सामान की अंधी गिनती — A-श्रेणी (80% बिक्री) बारी-बारी, हर दिन अलग 10।
+   सूची मालिक का फ़ोन बनाकर invc.top में रखता है (सब फ़ोन वही देखें); न हो तो महँगे गिने-जाने वाले सामान से। */
+SIV.TOPN=10;
+SIV.pool=function(R){return (R||[]).filter(r=>r.abc==="A"&&r.stock!=null&&!r.dead).sort((a,b)=>b.amt-a.amt).slice(0,80).map(r=>r.id)};
+SIV.pick=function(ids,d,k){ids=(ids||[]).filter((x,i,a)=>x&&a.indexOf(x)===i);k=k||SIV.TOPN;if(ids.length<=k)return ids.slice();
+  const day=Math.floor(Date.parse((d||T())+"T00:00:00Z")/864e5),st=((day*k)%ids.length+ids.length)%ids.length,o=[];
+  for(let i=0;i<k;i++)o.push(ids[(st+i)%ids.length]);return o};
+SIV.fallPool=()=>SIV.items().filter(i=>i.track).sort((a,b)=>n(b.sale)-n(a.sale)).slice(0,40).map(i=>i.id);
+SIV.top=function(D){D=D||CN.D;const t=D&&D.top;return t&&t.ids&&t.ids.length?t.ids.filter(IT):SIV.pick(SIV.fallPool(),T())};
+SIV.topDone=function(D){D=D||CN.D;const L=D.log||[];return SIV.top(D).map(id=>({id,c:L.filter(e=>e.id===id).sort((a,b)=>b.ts-a.ts)[0]||null}))};
+SIV.saveTop=async function(R){if(!own()||(CN.D.top&&CN.D.top.ids&&CN.D.top.ids.length))return false;const P=SIV.pool(R),ids=SIV.pick(P.length>=3?P:SIV.fallPool(),T());if(!ids.length)return false;
+  return cput({top:{ids,ts:Date.now(),by:"own"}},()=>{CN.D.top={ids,ts:Date.now(),by:"own"}})};
 /* ---------- डेटा लाना ---------- */
 let B={bills:null,ts:0,days:0},CN={d:"",D:{log:[],ap:{},no:{}},ts:0};
 SIV.loadBills=async function(days,force){days=days||SIV.DAYS;if(!force&&B.bills&&B.days===days&&Date.now()-B.ts<5*60e3)return B.bills;const to=T(),from=dAdd(to,-(days-1));
@@ -84,7 +96,7 @@ SIV.loadBills=async function(days,force){days=days||SIV.DAYS;if(!force&&B.bills&
   B={bills:L,ts:Date.now(),days};return L};
 const cref=()=>{try{return !S.demo&&S.db?S.db.doc("days/"+T()+"/meta/invc"):null}catch(e){return null}};
 SIV.loadCnt=async function(force){const d=T();if(CN.d!==d)CN={d,D:{log:[],ap:{},no:{}},ts:0};if(!force&&Date.now()-CN.ts<30e3)return CN.D;const r=cref();if(!r)return CN.D;
-  try{const g=await r.get();const x=g&&g.exists?g.data():{};CN.D={log:x.log||[],ap:x.ap||{},no:x.no||{}};CN.ts=Date.now()}catch(e){}return CN.D};
+  try{const g=await r.get();const x=g&&g.exists?g.data():{};CN.D={log:x.log||[],ap:x.ap||{},no:x.no||{},top:x.top||null};CN.ts=Date.now()}catch(e){}return CN.D};
 const cput=async(obj,mem)=>{mem();const r=cref();if(!r)return true;try{await r.set(obj,{merge:true});return true}catch(e){toast("गिनती सेव नहीं हुई — नेट देखें, दोबारा दबाएँ");return false}};
 /* गिनती सेव — मालिक = स्टॉक उसी समय पक्का; साथी = दर्ज, मालिक की मंज़ूरी से */
 SIV.count=async function(id,cnt,rk){const it=IT(id);if(!it||!(cnt>=0))return null;const app=it.track?STK(id):0,d=R2(cnt-app),O=own();
@@ -108,7 +120,7 @@ function audHTML(){if(!B.bills)return `<p class="note">⏳ ${V.days} दिन �
   const A0=R.filter(r=>r.abc==="A"&&r.stock!=null&&r.cover!=null&&r.cover<3),dead=R.filter(r=>r.dead),dv=dead.reduce((a,r)=>a+r.val,0);
   const col=S0.n>=80?"var(--green,#16a34a)":S0.n>=60?"#d97706":"var(--red,#dc2626)";
   const todo=[[G.neg.length,`➖ ${G.neg.length} सामान का स्टॉक माइनस — गिनती करें`,"gap","neg"],[A0.length,`🅰️ ${A0.length} तेज़ बिकने वाले 3 दिन में ख़त्म`,"buy"],
-    [wait.length,`🔢 ${wait.length} साथी-गिनती आपकी मंज़ूरी में`,"cnt"],[cnLoss<0?1:0,`📉 आज की गिनती में कमी ${RS(-cnLoss)}`,"cnt"],
+    [wait.length,`🔢 ${wait.length} साथी-गिनती आपकी मंज़ूरी में`,"cnt"],(()=>{const t=SIV.topDone(),k=t.filter(x=>!x.c).length;return [k,`🔟 आज के ${t.length} बड़े सामान में ${k} की गिनती बाकी`,"cnt"]})(),[cnLoss<0?1:0,`📉 आज की गिनती में कमी ${RS(-cnLoss)}`,"cnt"],
     [X.share>=3?1:0,`🅧 बिक्री का ${X.share}% XYZ में (${X.nb} बार) — नाम सामान बनाएँ`,"xyz"],[G.cost.length,`💰 ${G.cost.length} सामान पर खरीद भाव नहीं — मुनाफ़ा अधूरा`,"gap","cost"],
     [dead.length,`🪦 ${dead.length} सामान ${SIV.DEAD>V.days?V.days:SIV.DEAD}+ दिन से नहीं बिका — ${RS(dv)} अटका`,"fast"]].filter(x=>x[0]);
   return `<div class="siv-score"><div class="siv-ring" style="--p:${S0.n};--c:${col}"><b>${S0.n}</b><small>/100</small></div><div><h4>इन्वेंट्री की सेहत</h4>
@@ -155,6 +167,7 @@ function cntHTML(){const O=own(),it=V.id?IT(V.id):null,q=V.q.trim().toLowerCase(
   const camOn=document.documentElement.classList.contains("camon");
   let h=`<p class="note">${O?"आपकी गिनती = स्टॉक उसी समय पक्का।":"गिनकर लिखें — ऐप का स्टॉक नहीं दिखेगा (अंधी गिनती), फ़र्क मालिक देखेंगे।"} खाने का स्टिकर स्कैन = उस खाने में गिनती।</p>
   <div class="siv-row">${btn("data-sivcam",camOn?"📷 कैमरा बंद":"📷 स्कैन करें")}${V.rk?`<span class="chip siv-rk">📍 खाना ${E(V.rk)} ${btn("data-sivrk0","✕","padding:0 6px")}</span>`:""}</div>
+  ${topHTML()}
   <label class="fld">सामान खोजें / बारकोड<input class="inp" id="sivQ" value="${E(V.q)}" placeholder="नाम / कोड / बारकोड" autocomplete="off"></label>
   ${R.length?`<div class="siv-res">${R.map(i=>btn(`data-sivi="${E(i.id)}"`,E(NM(i))+(i.rack?` <small>📍${E(CANON(i.rack))}</small>`:""))).join("")}</div>`:""}`;
   if(it){const rk=CANON(it.rack);h+=`<div class="siv-card"><b>${E(NM(it))}</b><span class="note">📍 ऐप में: ${E(rk||"जगह नहीं")}${V.rk&&rk&&V.rk!==rk?` · गिन रहे: ${E(V.rk)} ${btn(`data-sivmv="${E(it.id)}"`,"↔ यहाँ भेजें")}`:""}${O?` · ऐप का स्टॉक: <b>${it.track?R2(STK(it.id)):"गिना नहीं जाता"}</b>`:""}</span>
@@ -164,6 +177,8 @@ function cntHTML(){const O=own(),it=V.id?IT(V.id):null,q=V.q.trim().toLowerCase(
   const C=SIV.cntRows(CN.D).filter(c=>O||c.by===(S.uid||""));
   h+=`<h4 class="siv-h">🕘 आज की गिनती (${C.length})</h4>${C.length?`<div class="siv-w"><table class="siv-t"><thead><tr><th>सामान</th><th>मिला</th>${O?"<th>ऐप</th><th>फ़र्क</th><th>₹</th><th></th>":"<th>खाना</th>"}</tr></thead><tbody>${C.slice(0,60).map(c=>`<tr class="${c.d<0&&O?"siv-neg":""}"><th>${E(c.nm)}<small>${E(c.byName||"")}${c.rk?" · "+E(c.rk):""}</small></th><td>${R2(c.cnt)}</td>${O?`<td>${R2(c.app)}</td><td><b>${c.d>0?"+":""}${R2(c.d)}</b></td><td>${c.amt?RS(c.amt):"—"}</td><td>${c.st==="wait"?btn(`data-sivap="${c.ts}"`,"✓ मानें")+btn(`data-sivno="${c.ts}"`,"✕"):c.st==="ok"?"✅":"✕"}</td>`:`<td>${E(c.rk||"—")}</td>`}</tr>`).join("")}</tbody></table></div>`:`<p class="note">आज अभी कोई गिनती नहीं</p>`}`;
   return h}
+function topHTML(){const t=SIV.topDone();if(!t.length)return "";const k=t.filter(x=>x.c).length;
+  return `<details class="siv-top"${k<t.length?" open":""}><summary>🔟 आज के ${t.length} बड़े सामान — ${k}/${t.length} गिने</summary><p class="note">रोज़ अलग 10 (सबसे ज़्यादा बिकने वाले) — टैप करें, गिनकर लिखें।</p><div class="siv-res">${t.map(x=>{const i=IT(x.id);return i?btn(`data-sivi="${E(x.id)}"`,(x.c?"✅ ":"⬜ ")+E(NM(i))+(i.rack?` <small>📍${E(CANON(i.rack))}</small>`:"")):""}).join("")}</div></details>`}
 function listHTML(){if(!V.list)return "";const code=CANON(V.list);let L=window.SRK&&SRK.of?SRK.of(code):[];L=L.filter(SIV.real);if(!L.length)return `<p class="note">${E(code)} में कोई सामान नहीं मिला</p>`;
   return `<div class="siv-w"><table class="siv-t"><tbody>${L.map(i=>`<tr><th>${E(NM(i))}<small>📍${E(CANON(i.rack))}${own()&&i.track?" · ऐप "+R2(STK(i.id)):""}</small></th><td><input class="inp siv-li" inputmode="decimal" data-sivli="${E(i.id)}" placeholder="गिनती" aria-label="${E(NM(i))} कितने"></td></tr>`).join("")}</tbody></table></div><button type="button" class="big" data-sivlsave>✓ सब सेव (${L.length})</button>`}
 function draw(){const sh=document.getElementById("sheet");if(!sh)return;const T0=TABS();if(!T0.some(t=>t[0]===V.tab))V.tab=T0[0][0];
@@ -174,7 +189,7 @@ function draw(){const sh=document.getElementById("sheet");if(!sh)return;const T0
   <div class="siv-body">${body}</div></div></div>`;V.open=true}
 SIV.open=async function(tab){if(typeof S==="undefined")return;V.open=true;V.tab=tab||(own()?"aud":"cnt");V.rack=null;V.sc={};/* 14-12: हर बार नई स्कैन-गिनती */draw();
   const jobs=[SIV.loadCnt(true)];if(own()){jobs.push(SIV.loadBills(V.days));if(window.SNT&&SNT.load)jobs.push(SNT.load())}
-  try{await Promise.all(jobs)}catch(e){}if(SIV.isOpen())draw()};
+  try{await Promise.all(jobs)}catch(e){}if(own()&&B.bills){try{await SIV.saveTop(SIV.rows(B.bills,V.days))}catch(e){}}if(SIV.isOpen())draw()};
 SIV.close=()=>{V.open=false};
 /* 📷 स्कैन (index.html handleScan → SIV.scan) — सिर्फ़ गिनती टैब खुला हो तब */
 SIV.scan=function(code){if(!SIV.isOpen()||V.tab!=="cnt")return false;const c=String(code||"").trim().toUpperCase();
@@ -231,7 +246,8 @@ const css=document.createElement("style");css.textContent=`.siv-sh .siv-tabs{dis
 .siv-rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.siv-rc{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px;min-height:80px;border-radius:12px;border:1px solid var(--line,#e5e7eb);background:var(--card,#fff);color:inherit;font:inherit;font-size:13px}.siv-rc b{font-size:16px}
 .siv-rc em{font-style:normal;margin-right:6px}.siv-rc em.r{color:var(--red,#dc2626)}.siv-rc em.y{color:#b45309}.siv-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}.siv-wrap .chip{min-height:38px}
 .siv-card{border:2px solid var(--brand,#1e40af);border-radius:12px;padding:10px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.siv-card .inp{flex:1;min-width:120px;font-size:20px}.siv-res{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.siv-rk{background:var(--soft,#eef2ff)}
-.siv-list{margin:10px 0}.siv-list summary{min-height:40px;line-height:40px;font-weight:700;cursor:pointer}.siv-li{width:100px}.siv-bad{border-color:var(--red,#dc2626)}
+.siv-list{margin:10px 0}
+.siv-top{margin:8px 0;border:2px solid var(--line);border-radius:12px;padding:0 8px}.siv-top summary{min-height:40px;line-height:40px;font-weight:700;cursor:pointer}.siv-list summary{min-height:40px;line-height:40px;font-weight:700;cursor:pointer}.siv-li{width:100px}.siv-bad{border-color:var(--red,#dc2626)}
 html.camon .siv-sh{max-height:56vh}`;document.head.appendChild(css);
 const reg=()=>{if(window.SMN&&SMN.ACTS&&!SMN.ACTS.some(a=>a.k==="siv")){SMN.ACTS.push({k:"siv",i:"📦",t:"इन्वेंट्री-केंद्र",d:"ऑडिटर · रैक-वार स्टॉक · मँगाना · तेज़/धीमा · XYZ · स्कैन-गिनती",g:"roz",run:()=>SIV.open(),need:"SIV",kw:"inventory stock audit ginti count rack mangana reorder xyz dmart स्टॉक गिनती रैक मँगाना ऑडिटर"});return true}return false};
 if(!reg()){let t=0;const iv=setInterval(()=>{if(reg()||++t>40)clearInterval(iv)},250)}

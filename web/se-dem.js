@@ -55,6 +55,12 @@ SDM.calc=function(ser,stock,o){o=o||{};ser=(ser||[]).map(n);const lead=o.lead!=n
   r.need=avg>0&&r.dl<lead+safe;
   if(r.need){const raw=Math.max(1,Math.ceil(cover*avg-st-1e-9));r.sugg=Math.ceil(raw/pk)*pk}
   r.st=st<=0?"out":r.dl<SDM.LOW?"low":"ok";return r};
+/* 🧯 14-12 (सुझाव 6, विक्रम जी): ज़रूरत से ज़्यादा मँगाना — थैले की मात्रा + स्टॉक कितने दिन चलेगा; 4 हफ़्ते (2×COVER) से ऊपर या मरा माल = पीली चेतावनी।
+   रोक कभी नहीं (नियम 16 जैसा) — सिर्फ़ थैले की लाइन पर "⚠ ज़्यादा"। शुद्ध: tests/dem.py */
+SDM.over=function(q,stock,avg,o){o=o||{};q=n(q);const st=Math.max(0,n(stock)),pk=Math.max(1,n(o.pk)||1),lim=(o.cover||SDM.COVER)*2;
+  if(q<=0)return null;if(o.dead||(!(n(avg)>0)&&o.days>=SDM.DEADMIN))return {dead:true,days:null,txt:"⚠ बिक नहीं रहा — मँगाना ठीक?"};
+  if(!(n(avg)>0))return null;const days=Math.round((st+q)/n(avg));
+  return days>lim&&q>pk?{dead:false,days,txt:"⚠ ज़्यादा: ~"+days+" दिन का माल"+(st>0?" (स्टॉक "+R2(st)+" पहले से)":"")}:null};
 SDM.ST={ok:["🟢","है"],low:["🟡","कम"],out:["🔴","ख़त्म"],count:["⚠","पहले गिनती"],nt:["⚪","गिना नहीं जाता"],dead:["🪦","मरा माल"]};
 
 /* ---------- A1: कंपनी ---------- */
@@ -319,6 +325,7 @@ function coHTML(){const rows=SDM.rows(),O=own();const q=V.q.trim().toUpperCase()
     ${O&&g.w7?`<span class="w">${RS(g.w7)} <i class="${tr<0?"dn":"up"}">${tr<0?"▼":"▲"}${Math.abs(tr)}%</i></span>`:""}</button>`}).join("")}</div>
   <p class="note">🟢 है · 🟡 कम (${SDM.LOW} दिन से कम) · 🔴 ख़त्म · ⚠ पहले गिनती · ⚪ गिना नहीं जाता · माँगो जब ${SDM.leadOf("")}+${SDM.SAFE} दिन से कम बचे</p>`}
 function bagHTML(){const G=SDM.bagGroups(),O=own(),camOn=document.documentElement.classList.contains("camon"),q=V.nq.trim().toUpperCase();
+  const RM={};try{SDM.rows().forEach(r=>{RM[r.id]=r})}catch(x){}
   const R=q.length>=2?ITEMS().filter(REAL).filter(i=>(String(i.name||"")+" "+String(i.short||"")+" "+String(i.hi||"")+" "+String(i.code||"")+" "+String(i.bc||"")).toUpperCase().includes(q)).slice(0,6):[];
   let h=`<div class="sdm-row">${btn("data-sdmcam",camOn?"📷 कैमरा बंद":"📷 स्कैन करके जोड़ें")}${btn("data-sdmallg","🧠 सुझाव सब डालो","pri")}</div>
   <label class="fld">कोई भी सामान जोड़ें — नाम / बारकोड<input class="inp" id="sdmNq" value="${E(V.nq)}" placeholder="नाम लिखें — न मिले तो नया जोड़ें" autocomplete="off"></label>
@@ -326,7 +333,7 @@ function bagHTML(){const G=SDM.bagGroups(),O=own(),camOn=document.documentElemen
   ${q.length>=2?`<div class="sdm-new"><span>🆕 “${E(q)}” नया सामान</span><label class="chip sdm-phl">📷 फोटो<input type="file" accept="image/*" capture="environment" id="sdmPh" hidden></label>${V.nph?`<img src="${E(V.nph)}" alt="फोटो">`:""}${btn("data-sdmnew","＋ थैले में","pri")}</div>`:""}`;
   if(!G.length)return h+`<p class="note">🛍 थैला खाली है — कंपनी में "＋ माँग में" दबाएँ या "🧠 सुझाव सब डालो"</p>`;
   h+=G.map((g,gi)=>`<section class="sdm-sup"><div class="sdm-suph"><h4>${g.sup?"🏪 "+E(g.sup):"❓ सप्लायर तय नहीं"} · ${g.n}</h4>${btn(`data-sdmslip="${gi}"`,"🧾 पर्ची बनाओ","pri")}</div>
-    ${g.cos.map(c=>`<h5 class="sdm-h">${E(c.br)}</h5>${c.L.map(e=>`<div class="sdm-li">${e.ph?`<img src="${E(e.ph)}" alt="" class="sdm-lph">`:""}<div class="sdm-ln"><b>${E(e.nm)}</b><small>${E(e.byName||"")}${e.ubName&&e.ubName!==e.byName?" · बदला: "+E(e.ubName):""}${e.sg?" · 🧠":""}${e.new?" · 🆕":""}${e.pk>1?" · पेटी "+e.pk:""}</small>
+    ${g.cos.map(c=>`<h5 class="sdm-h">${E(c.br)}</h5>${c.L.map(e=>`<div class="sdm-li">${e.ph?`<img src="${E(e.ph)}" alt="" class="sdm-lph">`:""}<div class="sdm-ln"><b>${E(e.nm)}</b><small>${E(e.byName||"")}${e.ubName&&e.ubName!==e.byName?" · बदला: "+E(e.ubName):""}${e.sg?" · 🧠":""}${e.new?" · 🆕":""}${e.pk>1?" · पेटी "+e.pk:""}</small>${(()=>{const r=e.id&&RM[e.id];const ov=r&&SDM.over(e.q,r.stock,r.avg,{pk:r.pk,dead:r.st==="dead"});return ov?`<small class="sdm-ov">${E(ov.txt)}</small>`:""})()}
       ${O&&!g.sup&&e.id?`<select class="sdm-sel" data-sdmsup="${E(e.id)}" aria-label="सप्लायर चुनें"><option value="">सप्लायर चुनें…</option>${SDM.SUPS().map(s=>`<option>${E(s)}</option>`).join("")}</select>`:""}</div>
       ${stepHTML(e.k,e.q,e.pk)}<button type="button" class="x sdm-del" data-sdmdel="${E(e.k)}" aria-label="थैले से हटाएँ">✕</button></div>`).join("")}`).join("")}</section>`).join("");
   return h}
@@ -449,7 +456,7 @@ const css=document.createElement("style");css.id="sdm-css";css.textContent=`
 .sdm-sup{margin:10px 0;padding:8px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
 .sdm-suph{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.sdm-suph h4{margin:4px 0;font-size:16px;color:var(--ink)}
 .sdm-li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.sdm-ln{flex:1;min-width:140px;display:flex;flex-direction:column}.sdm-ln small{color:var(--muted);font-size:12px}
-.sdm-lph{width:48px;height:48px;object-fit:cover;border-radius:8px}.sdm-del{min-width:40px;min-height:40px}.sdm-sel{min-height:40px;margin-top:4px;max-width:100%;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.sdm-lph{width:48px;height:48px;object-fit:cover;border-radius:8px}.sdm-del{min-width:40px;min-height:40px}.sdm-ov{display:block;color:var(--warn-ink);font-weight:600}.sdm-sel{min-height:40px;margin-top:4px;max-width:100%;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
 .sdm-pre{white-space:pre-wrap;word-break:break-word;background:var(--surface);color:var(--ink);border:1px dashed var(--line);border-radius:12px;padding:10px;font:13px/1.45 inherit;margin:6px 0}
 .sdm-sld{margin:6px 0;border-bottom:1px solid var(--line)}.sdm-sld summary{min-height:40px;line-height:1.3;padding:10px 0;cursor:pointer;color:var(--ink)}
 .sdm-tg{display:flex;gap:8px;align-items:center;margin:12px 0;font-size:13px;color:var(--muted);min-height:40px}.sdm-tg input{width:22px;height:22px}

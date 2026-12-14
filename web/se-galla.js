@@ -54,6 +54,13 @@ SG.staffStatus=function(){const st=SG.state(),isT=S.billsDate===today();if(!isT)
   if(due)return {k:"due",t:"❌ अभी गिनती बाकी",s:last?"पिछली गिनती "+ftime(last.ts):""};
   const mine=(S.galla||[]).filter(g=>!g.void&&g.by===S.uid&&/^(open|count|close)$/.test(g.kind)).sort((a,b)=>b.ts-a.ts)[0];
   return mine&&last&&mine.ts>=last.ts?{k:"ok",t:"✅ आपकी गिनती दर्ज हो गई",s:ftime(mine.ts)}:{k:"ok",t:"✅ इस बार की गिनती दर्ज हो गई",s:last?ftime(last.ts)+(last.byName?" · "+last.byName:""):""}};
+/* 🔄 सौंपा पर अभी "✅ मिला" नहीं हुआ (आज) — सबको दिखे, रकम किसी को नहीं */
+SG.handPending=function(){try{const st=SG.state();return st.L.filter(g=>g.kind==="count"&&g.hand&&!g.void&&!st.L.some(x=>x.recv&&x.recv.id===g.id))}catch(e){return []}};
+/* 🔄 सौंपने में फ़र्क (शुद्ध, मालिक के लिए): सौंपा कुल vs लेने वाले की गिनती */
+SG.handGaps=function(L){L=L||(SG.state().L);return L.filter(g=>g.recv&&g.recv.id).map(r=>{const h=L.find(x=>x.id===r.recv.id);if(!h)return null;
+  return {from:h.byName||"",to:r.byName||"",gave:num(h.total),got:num(r.total),df:r2(num(r.total)-num(h.total)),ts:r.ts,hand:h,recv:r}}).filter(Boolean)};
+SG.handHTML=function(){const P=SG.handPending();if(!P.length||S.billsDate!==today())return "";
+  return P.map(h=>`<div class="sg-st warn" role="status"><b>🔄 ${esc(h.byName||"साथी")} ने ${ftime(h.ts)} पर गल्ला सौंपा${h.hand&&h.hand.to?" → "+esc(h.hand.to):""}</b><span>लेने वाले: बिना देखे नोट गिनें और ✅ दबाएँ</span><button type="button" class="big" data-sg="recv:${esc(h.id)}">✅ गिनकर मिला</button></div>`).join("")};
 SG.staffStatusHTML=function(){const x=SG.staffStatus();if(!x)return "";return `<div class="sg-st ${x.k}" role="status"><b>${esc(x.t)}</b>${x.s?`<span>${esc(x.s)}</span>`:""}</div>`};
 SG.graphHTML=function(own){const sl=SG.slots();if(!sl.length)return "";const vals=sl.map(x=>x.e?(own?num(x.e.total):1):0);/* 🙈 14-12: साथी के चार्ट में रकम नहीं — सिर्फ़ गिना/छूटा */
   const ex=own?sl.map(x=>x.e?SG.expAt(x.e.ts).exp:null):[];const mx=Math.max(100,...vals,...ex.filter(v=>v!=null));
@@ -156,7 +163,10 @@ SG.sheet=function(kind){
   if(S.billsDate!==today()){toast("गल्ला सिर्फ़ आज की तारीख पर — ऊपर तारीख आज करें");return}
   const st=SG.state();
   if(kind==="open"&&st.open){toast("आज गल्ला पहले ही खुल चुका — अब ‘गिनती’ करें");kind="count"}
-  const [ic,tt]=KIND[kind];const n={};let coins="",amt="",to="",note="",keep="",per="",upi="";
+  /* 🔄 14-12 (सुझाव 10, विक्रम जी): गल्ला सौंपना नोट-वार — "hand" = जाने वाला गिनकर अगले का नाम लिखे; "recv:<id>" = आने वाला ख़ुद (बिना देखे) गिनकर ✅ मिला।
+     दोनों असल में kind "count" ही हैं (होना-चाहिए/ग्राफ़/घंटी पहले जैसे), ऊपर से hand:{to} / recv:{id,from}। रकम साथी को कभी नहीं (भाग 5)। */
+  let HM=null;if(kind==="hand"){HM={hand:1};kind="count"}else if(/^recv:/.test(kind)){const h=st.L.find(x=>x.id===kind.slice(5));HM={recv:h||null};kind="count"}
+  const [ic,tt0]=KIND[kind];const tt=HM?(HM.hand?"गल्ला सौंपें — नोट गिनकर":"गल्ला लें — ख़ुद गिनकर ✅ मिला"):tt0;const n={};let coins="",amt="",to="",note="",keep="",per="",upi="";
   const AM=kind==="out"||kind==="in";const tot=()=>AM?num(amt):r2(NOTES.reduce((a,v)=>a+v*num(n[v]),0)+num(coins));
   const draw=()=>{
     $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px sg-sh" role="dialog" aria-label="${tt}"><div class="grab"></div>
@@ -168,7 +178,7 @@ SG.sheet=function(kind){
       <div class="seg">${OUT_TO.map(x=>`<button class="chip" data-sgto="${esc(x)}" aria-pressed="${x===to}">${esc(x)}</button>`).join("")}</div>
       ${!to?`<p class="note" style="margin:6px 0 0;font-weight:700">👆 पहले चुनें — पैसा किसे दिया / कहाँ गया</p>`:""}${to&&!NOPER(to)?`<label class="fld">${to==="बैंक में जमा"?"किसने बैंक में जमा कराया (नाम)":"कौन ले गया / किसको दिए (नाम)"}<input class="inp" id="sgPer" value="${esc(per)}" placeholder="जैसे रविंद्र जी" list="sgPerL"></label><datalist id="sgPerL">${[...new Set(SG.advAll().filter(g=>g.person).map(g=>g.person).concat(((S.settings||{}).billers||[]).map(b=>b&&b.name||b).filter(x=>typeof x==="string")))].map(n=>`<option value="${esc(n)}">`).join("")}</datalist>`:""}
       <label class="fld">किस लिए${NONOTE(to)?" (चाहें तो)":""}<input class="inp" id="sgNote" value="${esc(note)}" placeholder="${to===ADV?"जैसे: मजीशा से डिस्पोज़ल":to===SELF?"जैसे: घर का काम, एडवांस":"जैसे: शाम को विक्रम जी आए थे"}"></label>`
-    :`<p class="note" style="margin:0 0 8px">${kind==="open"?"सुबह गल्ले में जो नोट हैं, गिनकर लिखें":kind==="close"?"दुकान बंद करते समय पूरे नोट गिनकर लिखें":"अभी गल्ले के नोट गिनकर लिखें"} — कितने-कितने नोट हैं:</p>
+    :`${HM&&HM.hand?`<label class="fld">🔄 गल्ला किसे सौंप रहे हैं (अगले साथी का नाम)<input class="inp" id="sgPer" value="${esc(per)}" placeholder="जैसे मनोहर जी"></label>`:""}${HM&&HM.recv?`<p class="note" style="margin:0 0 6px;font-weight:700">🔄 ${esc(HM.recv.byName||"साथी")} ने ${ftime(HM.recv.ts)} पर गल्ला सौंपा — उनकी गिनती देखे बिना ख़ुद गिनें</p>`:""}<p class="note" style="margin:0 0 8px">${kind==="open"?"सुबह गल्ले में जो नोट हैं, गिनकर लिखें":kind==="close"?"दुकान बंद करते समय पूरे नोट गिनकर लिखें":"अभी गल्ले के नोट गिनकर लिखें"} — कितने-कितने नोट हैं:</p>
     <div class="sg-grid">${NOTES.map(v=>`<label class="sg-row"><span class="sg-n">₹${v}</span><span class="sg-x">×</span><input class="inp" data-sgn="${v}" inputmode="numeric" value="${esc(n[v]||"")}" placeholder="0" aria-label="₹${v} के कितने नोट"><b data-sgr="${v}">${n[v]?rs(v*num(n[v])):""}</b></label>`).join("")}
       <label class="sg-row"><span class="sg-n">🪙 सिक्के</span><span class="sg-x">₹</span><input class="inp" id="sgCoin" inputmode="numeric" value="${esc(coins)}" placeholder="0" aria-label="सिक्कों के कुल रुपये"><b></b></label></div>
     ${kind==="close"?`<label class="fld" style="margin-top:8px">इसमें से कल के लिए गल्ले में छोड़ा ₹ (ज़रूरी, कुछ नहीं तो 0)<input class="inp" id="sgKeep" inputmode="numeric" value="${esc(keep)}" placeholder="जैसे 1000"></label>`:""}
@@ -200,12 +210,13 @@ SG.sheet=function(kind){
     if(kind==="in"&&!(total>0)){toast("कितने रुपये — यह लिखें");return}
     if(kind==="in"&&!String(per).trim())inc.push("कहाँ से आए");
     if(kind==="close"&&String(keep).trim()==="")inc.push("कल के लिए छोड़ा");
+    if(HM&&HM.hand&&!String(per).trim())inc.push("किसे सौंपा");
     if(inc.length){try{if(window.SB&&SB.warnBar)SB.warnBar("अधूरा सेव हो रहा है ("+inc.join(", ")+" खाली) — यह विक्रम जी की रिपोर्ट में लाल दिखेगा")}catch(x){}}
     if(kind==="close"&&String(upi).trim()===""&&!confirm("📱 UPI में आज कितना आया — यह नहीं लिखा। बिना UPI लिखे बंद करें?"))return;
     if(!AM&&!(total>0)&&!confirm("गल्ले में कुछ नहीं है — फिर भी सेव करें?"))return;
     const notes={};NOTES.forEach(v=>{if(num(n[v])>0)notes[v]=num(n[v])});
     const doc={kind,total,ts:Date.now(),date:today(),by:S.uid||"",byName:biller(),
-      ...(kind==="in"?{person:String(per).trim().slice(0,30),note:String(note).trim().slice(0,120)}:kind==="out"?{to:to||"",note:String(note).trim().slice(0,120),...(String(per).trim()&&!NOPER(to)?{person:String(per).trim().slice(0,30)}:{}),...(to===ADV?{adv:true}:{})}:{notes,coins:num(coins),...(String(note).trim()?{note:String(note).trim().slice(0,120)}:{})}),...(kind==="close"&&String(keep).trim()!==""?{keep:num(keep)}:{}),...(inc.length?{inc}:{}),...(!AM&&String(upi).trim()!==""?(kind==="open"?{upiY:num(upi)}:{upi:num(upi)}):{})};
+      ...(kind==="in"?{person:String(per).trim().slice(0,30),note:String(note).trim().slice(0,120)}:kind==="out"?{to:to||"",note:String(note).trim().slice(0,120),...(String(per).trim()&&!NOPER(to)?{person:String(per).trim().slice(0,30)}:{}),...(to===ADV?{adv:true}:{})}:{notes,coins:num(coins),...(String(note).trim()?{note:String(note).trim().slice(0,120)}:{})}),...(kind==="close"&&String(keep).trim()!==""?{keep:num(keep)}:{}),...(inc.length?{inc}:{}),...(HM&&HM.hand?{hand:{to:String(per).trim().slice(0,30)}}:{}),...(HM&&HM.recv?{recv:{id:HM.recv.id,from:HM.recv.byName||""}}:{}),...(!AM&&String(upi).trim()!==""?(kind==="open"?{upiY:num(upi)}:{upi:num(upi)}):{})};
     const id="g"+doc.ts.toString(36)+Math.random().toString(36).slice(2,5);
     const sb=e.target.closest("[data-sgsave]");if(sb.dataset.busy)return;sb.dataset.busy="1";sb.disabled=true;/* 23-11: "पैसा दिया"/गिनती दो बार दबने पर दो एंट्री नहीं (गल्ला कम दिखता था) — 24-11: रोक सिर्फ़ इसी बटन पर */
     try{if(S.demo)S.galla.push({id,...doc});else await S.db.collection("days/"+today()+"/galla").doc(id).set(doc);
@@ -223,12 +234,12 @@ SG.sheet=function(kind){
 SG.dayHTML=function(){
   const st=SG.state(),isT=S.billsDate===today();
   const btns=isT?`<div class="sg-btns">${!st.open?`<button class="big" data-sg="open">🌅 गल्ला खोलें</button>`:`<button class="big" data-sg="count">💵 अभी गिनें</button>`}
-    <button class="big ghost" data-sg="out">📤 पैसा दिया</button><button class="big ghost" data-sg="in">📥 पैसा डाला</button>${window.SAD&&SAD.all().length?`<button class="big ghost" data-sadopen>🛒 एडवांस खाता</button>`:""}${SG.openAdv().length?`<button class="big" data-sgback>🔁 खरीद का हिसाब (${SG.openAdv().length} बाकी)</button>`:""}${st.open&&!st.close?`<button class="big ghost" data-sg="close">🔒 गल्ला बंद</button>`:""}</div>`:"";
+    <button class="big ghost" data-sg="out">📤 पैसा दिया</button><button class="big ghost" data-sg="in">📥 पैसा डाला</button>${window.SAD&&SAD.all().length?`<button class="big ghost" data-sadopen>🛒 एडवांस खाता</button>`:""}${SG.openAdv().length?`<button class="big" data-sgback>🔁 खरीद का हिसाब (${SG.openAdv().length} बाकी)</button>`:""}${st.open&&!st.close?`<button class="big ghost" data-sg="hand">🔄 गल्ला सौंपें</button>`:""}${st.open&&!st.close?`<button class="big ghost" data-sg="close">🔒 गल्ला बंद</button>`:""}</div>`:"";
   const advL=SG.openAdv(),advH=window.SAD&&SAD.stripHTML?SAD.stripHTML():advL.length?`<div class="warn">🛒 हिसाब बाकी: ${advL.map(x=>`${esc(x.person||"साथी")} ${rs(x.total)} (${x.date!==today()?fdate(x.date)+" ":""}${ftime(x.ts)})`).join(" · ")}</div>`:"";
-  const rowsStaff=st.L.filter(g=>KIND[g.kind]&&!(g._s&&g.kind==="back")).map(g=>`<div class="li"><div class="mid"><b>${KIND[g.kind][0]} ${KIND[g.kind][1]}${g.kind==="out"&&g.to?" · "+esc(g.to):""}${g.person?" · "+esc(g.person):""}${KH(g.kind)?" · "+esc(khTxt(g)):""}</b><span>${ftime(g.ts)} · ${esc(g.byName||"")}</span></div><div class="rt">${g.kind==="out"&&g.adv&&g.total?rs(g.total):g.by===S.uid&&/^(open|count|close)$/.test(g.kind)?"✅":""}</div></div>`).join("");
+  const rowsStaff=st.L.filter(g=>KIND[g.kind]&&!(g._s&&g.kind==="back")).map(g=>`<div class="li"><div class="mid"><b>${KIND[g.kind][0]} ${KIND[g.kind][1]}${g.hand?" · 🔄 सौंपा"+(g.hand.to?" → "+esc(g.hand.to):""):g.recv?" · 🔄 "+esc(g.recv.from||"")+" से लिया":""}${g.kind==="out"&&g.to?" · "+esc(g.to):""}${g.person?" · "+esc(g.person):""}${KH(g.kind)?" · "+esc(khTxt(g)):""}</b><span>${ftime(g.ts)} · ${esc(g.byName||"")}</span></div><div class="rt">${g.kind==="out"&&g.adv&&g.total?rs(g.total):g.by===S.uid&&/^(open|count|close)$/.test(g.kind)?"✅":""}</div></div>`).join("");
   const kh=window.SKH?SKH.cardHTML():"";
   /* 🙈 14-12 (विक्रम जी, भाग 5): साथी को गल्ले की कोई रकम नहीं — न होना चाहिए, न पहले की गिनती/जमा/फ़र्क — सिर्फ़ ✅ दर्ज / ❌ बाकी */
-  if(!S.isOwner)return `<div class="card2" data-ds="paisa"><h3>💵 गल्ला</h3>${SG.staffStatusHTML()}
+  if(!S.isOwner)return `<div class="card2" data-ds="paisa"><h3>💵 गल्ला</h3>${SG.staffStatusHTML()}${SG.handHTML()}
     <p class="note" style="margin:0 0 8px">सुबह खोलें, ${SG.hrs()===1?"हर घंटे":"हर "+SG.hrs()+" घंटे में"} एक बार नोट गिनें, रात को बंद करें — बस इतना। गल्ले से कोई पैसा ले जाए तो "📤 पैसा दिया" में नाम और काम लिखें। खुले का डिब्बा गिनती में नहीं गिनें।</p>${advH}${btns}${kh}
     ${isT&&st.open?SG.graphHTML(false):""}${rowsStaff?`<div class="list" style="margin:8px 0 0">${rowsStaff}</div>`:""}</div>`;
   const rows=st.L.map(g=>{if(g.kind==="back")return `<div class="li"><div class="mid"><b>🔁 ${esc(g.person||"")} · खरीद ${rs(g.buy)} + वापस ${rs(g.total)}</b><span>${ftime(g.ts)} · ${esc(g.byName||"")} · दिए थे ${rs(g.given)}${g.note?" · "+esc(g.note):""}</span></div><div class="rt">${Math.abs(g.fark||0)<=1?'<span class="pill green">✓ पूरा</span>':`<span class="pill red">${rs(g.fark)} फ़र्क</span>`}</div></div>`;
@@ -237,10 +248,11 @@ SG.dayHTML=function(){
     if(g.kind==="in")return `<div class="li"><div class="mid"><b>📥 ${rs(g.total)} डाले${g.person?" · "+esc(g.person):""}</b><span>${ftime(g.ts)} · ${esc(g.byName||"")}${g.note?" · "+esc(g.note):""}</span></div><div class="rt"></div></div>`;
     if(g.kind==="open")return `<div class="li"><div class="mid"><b>🌅 गल्ला खोला</b><span>${ftime(g.ts)} · ${esc(g.byName||"")}${notesTxt(g)}${SG.upiOpenRow(g)}</span></div><div class="rt">${rs(g.total)}</div></div>`;
     if(!KIND[g.kind])return "";const x=SG.expAt(g.ts),df=r2(num(g.total)-x.exp);
-    return `<div class="li"><div class="mid"><b>${KIND[g.kind][0]} ${KIND[g.kind][1]} · ${rs(g.total)}</b><span>${ftime(g.ts)} · ${esc(g.byName||"")} · होना चाहिए ${rs(x.exp)}${notesTxt(g)}${SG.upiRow(g)}${g.keep!=null?" · कल के लिए छोड़ा "+rs(g.keep):""}${g.note?" · 💬 "+esc(g.note):df<-20?" · ⚠ कारण नहीं लिखा":""}</span></div><div class="rt">${pill(df)}</div></div>`}).join("");
+    const hx=g.hand?" · 🔄 सौंपा"+(g.hand.to?" → "+esc(g.hand.to):""):g.recv?(()=>{const h=st.L.find(y=>y.id===g.recv.id),d2=h?r2(num(g.total)-num(h.total)):0;return " · 🔄 "+esc(g.recv.from||"")+" से लिया"+(h?(Math.abs(d2)<=5?" ✅ मिला":" ⚠ सौंपे "+rs(h.total)+" से "+(d2<0?rs(-d2)+" कम":"+"+rs(d2))):"")})():"";
+    return `<div class="li"><div class="mid"><b>${KIND[g.kind][0]} ${KIND[g.kind][1]}${hx} · ${rs(g.total)}</b><span>${ftime(g.ts)} · ${esc(g.byName||"")} · होना चाहिए ${rs(x.exp)}${notesTxt(g)}${SG.upiRow(g)}${g.keep!=null?" · कल के लिए छोड़ा "+rs(g.keep):""}${g.note?" · 💬 "+esc(g.note):df<-20?" · ⚠ कारण नहीं लिखा":""}</span></div><div class="rt">${pill(df)}</div></div>`}).join("");
   if(SG.rng!=="t")return `<div class="card2" data-ds="paisa"><h3>💵 गल्ला <small class="note">(सिर्फ़ आपको)</small></h3>${SG.fltHTML()}${SG.rangeHTML()}</div>`;
   const now=SG.expAt(Date.now()),lastC=st.last,gap=lastC?Math.round((Date.now()-lastC.ts)/36e5*10)/10:null;
-  return `<div class="card2" data-ds="paisa"><h3>💵 गल्ला — दिन भर <small class="note">(सिर्फ़ आपको)</small></h3>${SG.fltHTML()}
+  return `<div class="card2" data-ds="paisa"><h3>💵 गल्ला — दिन भर <small class="note">(सिर्फ़ आपको)</small></h3>${SG.fltHTML()}${SG.handHTML()}
     <div class="stkmeta"><span>${st.open?"सुबह खुला ("+ftime(st.open.ts)+")":"सुबह खुला पैसा (सेटिंग से)"}</span><b>${rs(now.base)}</b></div>
     <div class="stkmeta"><span>+ नकद बिक्री</span><b>${rs(now.cash)}</b></div>
     ${now.jama?`<div class="stkmeta"><span>+ उधारी वसूली (नकद)</span><b>${rs(now.jama)}</b></div>`:""}

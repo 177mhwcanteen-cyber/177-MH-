@@ -120,6 +120,24 @@ async def main():
           const db=S.dayBills;S.dayBills=[{no:'X1',date:d,ts:t,byName:'दिनेश जी',lines:[{id:'t-pkp',qty:1,rate:40,amt:40}]}];const r=SAU.pk(d);const row=SAU.rows(d);
           S.isOwner=false;const st=SAU.pk(d).length;S.isOwner=true;S.purchHist=ph;S.dayBills=db;S.items=S.items.filter(x=>x.id!=='t-pkl'&&x.id!=='t-pkp');return {r,st,row:row.map(o=>[o.nm,o.pk])}})()""")
         assert len(pk["r"]) == 2 and "पिछली बार" in pk["r"][0]["why"] and pk["r"][0]["who"] == "मनोहर जी" and pk["r"][1]["who"] == "दिनेश जी" and pk["st"] == 0, pk
+        # 🔔 14-12 जोखिम की तुरंत घंटी (सुझाव 3): नया 🔴 → ऊपर पट्टी; "देख लिया" → हटे; दोबारा वही → नहीं; साथी को कभी नहीं
+        bl = await pg.evaluate("""()=>{const d=S.billsDate;localStorage.removeItem('se_saub_'+d);const db=S.dayBills;
+          S.dayBills=[...(db||[]),{no:'BELL1',date:d,ts:Date.now(),byName:'दिनेश जी',lines:[],discOver:{disc:90,cap:50}}];
+          const f=SAU.fresh(['a','b'],['a']);const n1=SAU.bell(true).length;const has=!!document.getElementById('sauBell');
+          document.querySelector('[data-saubok]').click();const gone=!document.getElementById('sauBell');const n2=SAU.bell(true).length;
+          S.isOwner=false;const st=SAU.bell(true).length;S.isOwner=true;S.dayBills=db;return {f,n1,has,gone,n2,st}}""")
+        assert bl["f"] == ["b"] and bl["n1"] >= 1 and bl["has"] and bl["gone"] and bl["n2"] == 0 and bl["st"] == 0, bl
+        print("✓ 🔔 जोखिम की घंटी: नया 🔴 ऊपर, देख लिया = हटे, साथी को नहीं")
+        # 🔄 14-12 गल्ला सौंपना नोट-वार (सुझाव 10)
+        hd = await pg.evaluate("""async()=>{const d=today(),t=Date.now(),g0=S.galla.length;
+          SG.sheet('hand');await new Promise(r=>setTimeout(r,300));const form=!!document.querySelector('#sheet #sgPer')&&!!document.querySelector('#sheet [data-sgn="500"]');closeSheet();
+          S.galla.push({id:'hA',kind:'count',total:5000,notes:{500:10},ts:t-60000,date:d,byName:'मनोज जी',hand:{to:'मनोहर जी'}});
+          const p1=SG.handPending().map(x=>x.id);S.isOwner=false;S.staff='मनोहर जी';const sh=SG.dayHTML();S.isOwner=true;
+          S.galla.push({id:'hB',kind:'count',total:4800,notes:{500:9,100:3},ts:t-30000,date:d,byName:'मनोहर जी',recv:{id:'hA',from:'मनोज जी'}});
+          const p2=SG.handPending().length,gp=SG.handGaps().map(x=>[x.from,x.to,x.df]);const au=SAU.rows(d).some(o=>o.why.some(w=>w.includes('सौंपा')));const oh=SG.dayHTML();
+          S.galla.splice(g0);return {form,p1,staffBtn:sh.includes('गिनकर मिला'),staffRs:/सौंपा[^<]*₹/.test(sh),p2,gp,au,own:oh.includes('से लिया')}}""")
+        assert hd["form"] and hd["p1"] == ["hA"] and hd["staffBtn"] and not hd["staffRs"] and hd["p2"] == 0 and hd["gp"] == [["मनोज जी", "मनोहर जी", -200]] and hd["au"] and hd["own"], hd
+        print("✓ 🔄 गल्ला सौंपना: नोट-वार, अगला साथी ✅ मिला, फ़र्क मालिक के ऑडिटर में, साथी को रकम नहीं")
         await pg.evaluate("S.tab='day';showTab()"); await pg.wait_for_timeout(500)
         await pg.screenshot(path=f"{SHOTS}/2-galla-day.png", full_page=True)
         dh = await pg.evaluate("SG.dayHTML()"); assert "खुले का डिब्बा" in dh and "data-sgwho" in dh and "data-sgok" in dh

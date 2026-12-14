@@ -90,6 +90,19 @@ async def main():
         assert r["rackItems"] and r["rk73"] in r["rk"] and r["card"], r
         assert r["stock"]==7 and r["log"] and r["log"][-1][:5]==["k1001",7,3,4,1] and r["log"][-1][5]==r["rk73"], r
         await pg.screenshot(path=os.path.join(SHOTS,"inv-owner.png"),full_page=False)
+        # 🔟 14-12 सुझाव 4: रोज़ 10 बड़े सामान की अंधी गिनती (बारी-बारी, मालिक का फ़ोन सूची रखे)
+        r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};const ids=[...Array(25)].map((_,i)=>'z'+i);
+          const a=SIV.pick(ids,'2026-12-14'),b=SIV.pick(ids,'2026-12-15'),c=SIV.pick(ids,'2026-12-14');o.len=[a.length,b.length];o.same=JSON.stringify(a)===JSON.stringify(c);o.diff=a[0]!==b[0];
+          const seen=new Set();for(let k=0;k<3;k++)SIV.pick(ids,'2026-12-'+(14+k)).forEach(x=>seen.add(x));o.cover=seen.size;o.small=SIV.pick(['x','y','x'],'2026-12-14');
+          o.pool=SIV.pool([{id:'p1',abc:'A',stock:5,amt:10},{id:'p2',abc:'A',stock:null,amt:99},{id:'p3',abc:'B',stock:5,amt:50},{id:'p4',abc:'A',stock:3,amt:30,dead:true},{id:'p5',abc:'A',stock:0,amt:40}]);
+          const g0=await S.db.doc('days/'+today()+'/meta/invc').get();o.top=((g0.data()||{}).top||{}).ids||null;
+          o.topIn=o.top?o.top.every(id=>!!item(id)):false;o.card=!!document.querySelector('.siv-sh .siv-top');
+          o.done=SIV.topDone().filter(x=>x.c).map(x=>x.id);return o}""")
+        print("🔟",r)
+        assert r["len"]==[10,10] and r["same"] and r["diff"] and r["cover"]==25 and r["small"]==["x","y"], r
+        assert r["pool"]==["p5","p1"], r
+        assert r["top"] is not None and r["topIn"] and r["card"], r
+        print("✓ 🔟 रोज़ 10 बड़े सामान की गिनती: बारी-बारी, मालिक के फ़ोन से सूची")
         await pg.evaluate("closeSheet()")
         mock=await pg.evaluate("window.__MOCK__");users=await pg.evaluate("window.__USERS__");await pg.context.close()
         # ---- साथी: सिर्फ़ गिनती, अंधी, मालिक की कतार में ----
