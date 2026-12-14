@@ -97,7 +97,7 @@ async def main():
         assert await c.locator("#ov .va [data-veg]").count() == 2, "वेज/नॉन-वेज पूछा"
         await c.screenshot(path=f"{SHOTS}/st2-vegask.png")
         await c.click('#ov [data-veg="nonveg"]'); await c.wait_for_timeout(300)
-        first = await c.evaluate("document.querySelector('#m .sec[id^="c-"]').textContent")
+        first = await c.evaluate("document.querySelector('#m .sec[id^=c-]').textContent")
         assert "Non-Veg" in first, first  # नॉन-वेज वाले को नॉन-वेज पहले
         assert await c.locator("#m .vd.nv").count() > 10 and await c.locator("#m .vd.v").count() > 10
         await c.screenshot(path=f"{SHOTS}/st3-rasoi-nonveg.png")
