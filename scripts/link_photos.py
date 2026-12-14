@@ -13,10 +13,13 @@ web/<id>.<ext> (पहला), web/<id>-2.<ext>… (बाकी); jpg/png/webp 
 फोटो भी उतरती है — जाँच-शीट पर विक्रम जी तय करें)। docs/photo-jaanch.json: {id: {skip:1, why}} = उतारो ही नहीं;
 {id: {urls: {url: कारण}}} = आँख से जाँच में नहीं चली।
 वॉटरमार्क/गलत सामान आँख से दिखता है → Claude docs/photo-jaanch.json में {id: {url, why}} लिखता है, यह स्क्रिप्ट उसे ok:false कर देती है।
+14-12 (विक्रम जी: "page_url से फोटो निकालो"): जिस सामान का सीधा फोटो-लिंक न हो या न चले, उसके page_url (दुकान-पेज) की HTML से
+og:image / twitter:image / JSON-LD image निकालकर पहली 2 उतारता है (`from_page`, फ़ाइल web/<id>-p<लिंक-पहचान>.<ext>);
+docs/photo-jaanch.json में {id: {pages: {page_url: कारण}}} = वह पेज मत खोलो।
 Open Food Facts की फोटो पर credit = "फोटो: Open Food Facts (CC BY-SA)"।
 उपयोग: python3 scripts/link_photos.py <रिपो> <foto-web फ़ोल्डर> [--force]
 """
-import csv, io, json, os, re, sys, time, glob, urllib.request, urllib.error, urllib.parse
+import csv, hashlib, io, json, os, re, sys, time, glob, urllib.request, urllib.error, urllib.parse
 
 UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Mobile Safari/537.36")
@@ -75,10 +78,10 @@ def is_off(url, source):
     return "openfoodfacts" in (url or "").lower() or "open food facts" in (source or "").lower() or "openfoodfacts" in (source or "").lower()
 
 
-def get(url, tries=3):
+def get(url, tries=3, accept="image/avif,image/webp,image/apng,image/*,*/*;q=0.8"):
     """(bytes, कारण) — ब्राउज़र जैसा, 3 बार"""
     host = urllib.parse.urlsplit(url)
-    hdr = {"User-Agent": UA, "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8", "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
+    hdr = {"User-Agent": UA, "Accept": accept, "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
            "Referer": f"{host.scheme}://{host.netloc}/"}
     why = "डाउनलोड नहीं हुई"
     for k in range(tries):
@@ -96,6 +99,33 @@ def get(url, tries=3):
             why = type(e).__name__
         time.sleep(3 + 5 * k)
     return None, why
+
+
+IMG_META = [r'<meta[^>]+(?:property|name)=["\'](?:og:image(?::secure_url|:url)?|twitter:image(?::src)?)["\'][^>]*content=["\']([^"\']+)',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image(?::secure_url|:url)?|twitter:image(?::src)?)["\']',
+            r'<link[^>]+rel=["\']image_src["\'][^>]*href=["\']([^"\']+)']
+
+
+def page_imgs(page):
+    """14-12 (विक्रम जी: "page_url से फोटो निकालो"): दुकान-पेज की HTML → प्रोडक्ट-फोटो के लिंक (og:image, twitter:image,
+    JSON-LD "image", image_src) — क्रम से, बिना दोहराव। (लिंक, कारण)"""
+    data, why = get(page, accept="text/html,application/xhtml+xml,*/*;q=0.8")
+    if not data:
+        return [], why
+    html = data[:3_000_000].decode("utf-8", "ignore")
+    found = []
+    for pat in IMG_META:
+        found += re.findall(pat, html, re.I)
+    for blk in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', html, re.I | re.S):
+        for m in re.findall(r'"image"\s*:\s*(\[[^\]]*\]|"[^"]+")', blk):
+            found += re.findall(r'"(https?:[^"]+)"', m)
+    out = []
+    for u in found:
+        u = u.replace("&amp;", "&").replace("\\/", "/").strip()
+        u = urllib.parse.urljoin(page, u)
+        if re.match(r"https?://", u) and not re.search(r"logo|favicon|placeholder|default[-_]?image|sprite", u, re.I) and u not in out:
+            out.append(u)
+    return out[:6], ("" if out else "पेज पर फोटो का लिंक नहीं मिला")
 
 
 EXT = {"JPEG": "jpg", "PNG": "png", "WEBP": "webp"}
@@ -168,8 +198,11 @@ def main():
                 r["_alias"] = pid; pid = alt
         if not pid:
             continue
-        g = groups.setdefault(pid, {"rows": [], "urls": []})
+        g = groups.setdefault(pid, {"rows": [], "urls": [], "pages": []})
         g["rows"].append(r)
+        pu = r.get("page_url", "")
+        if re.match(r"https?://", pu, re.I) and pu not in [x[0] for x in g["pages"]]:
+            g["pages"].append((pu, r))
         for u in (r.get("image_url", ""), r.get("backup_image_url", ""), r.get("url", "")):
             if re.match(r"https?://", u, re.I) and u not in [x[0] for x in g["urls"]]:
                 g["urls"].append((u, r))
@@ -192,14 +225,34 @@ def main():
             for f in glob.glob(os.path.join(out, "web", pid + "*")): os.remove(f)
         elif j.get("skip"):
             rec["why"] = j.get("why") or "छोड़ा (विक्रम जी)"
-        elif not g["urls"]:
+        elif not g["urls"] and not g["pages"]:
             rec["why"] = "फोटो का लिंक नहीं"
         else:
             oldc = {c.get("url"): c for c in (old_idx.get(pid) or {}).get("cands", [])}
-            for k, (u, r) in enumerate(g["urls"]):
+            todo = [(u, r, 0) for u, r in g["urls"]]
+            k = -1
+            pages_done = False
+            while True:
+                if not todo and not pages_done and g["pages"] and not any(x.get("ok") for x in rec["cands"]):
+                    # 14-12 (विक्रम जी: "page_url से फोटो निकालो"): सीधा फोटो-लिंक न हो/न चले → दुकान-पेज से (हर पेज की पहली 2 फोटो)
+                    pages_done = True
+                    for pu, pr in g["pages"]:
+                        pj = ((jaanch.get(pid) or {}).get("pages") or {}).get(pu)
+                        if pj:
+                            rec.setdefault("pages", []).append({"page": pu, "why": pj, "manual": 1}); continue
+                        imgs, pwhy = page_imgs(pu)
+                        rec.setdefault("pages", []).append({"page": pu, "imgs": imgs, "why": pwhy})
+                        for iu in imgs[:2]:
+                            if iu not in [x.get("url") for x in rec["cands"]] + [x[0] for x in todo]:
+                                todo.append((iu, {**pr, "source": (pr.get("source", "") or "दुकान") + " (पेज से)"}, pu))
+                        time.sleep(0.4)
+                if not todo:
+                    break
+                u, r, frompage = todo.pop(0); k += 1
                 c = {"url": u, "source": r.get("source", ""), "csv": r["_csv"], "n": r.get("number", ""), "kind": kind(u, it),
                      "bc_match": r.get("barcode_matched", ""), "size_matched": r.get("size_matched", ""),
                      "page_url": r.get("page_url", ""), "notes": r.get("notes", "")[:300]}
+                if frompage: c["from_page"] = frompage
                 if is_off(u, c["source"]):
                     c["credit"] = "फोटो: Open Food Facts (CC BY-SA)"; c["license"] = "CC BY-SA 3.0 — Open Food Facts contributors"
                 oc = oldc.get(u)
@@ -209,8 +262,10 @@ def main():
                     data, why = get(u)
                     b, ext, w, h, why2 = to_file(data) if data else (None, "", 0, 0, why)
                     if b:
-                        fn = f"{pid}.{ext}" if k == 0 else f"{pid}-{k + 1}.{ext}"
-                        for f in glob.glob(os.path.join(out, "web", (pid if k == 0 else f"{pid}-{k + 1}") + ".*")): os.remove(f)
+                        stem = (f"{pid}-p{hashlib.sha1(u.encode()).hexdigest()[:6]}" if frompage  # पेज से निकली: लिंक-पहचान से नाम (क्रम बदले तो भी न टकराए)
+                                else pid if k == 0 else f"{pid}-{k + 1}")
+                        fn = f"{stem}.{ext}"
+                        for f in glob.glob(os.path.join(out, "web", stem + ".*")): os.remove(f)
                         open(os.path.join(out, "web", fn), "wb").write(b)
                         c.update(ok=True, why="", file=fn, w=w, h=h, kb=round(len(b) / 1024, 1), ts=int(time.time()))
                     else:
@@ -225,7 +280,10 @@ def main():
             if best:
                 rec.update({kk: best.get(kk) for kk in ("url", "source", "file", "w", "h", "kb", "kind", "credit")}, ok=True, why="")
             else:
-                c0 = rec["cands"][0]; rec.update(url=c0["url"], source=c0["source"], why=c0.get("why", ""))
+                if rec["cands"]:
+                    c0 = rec["cands"][0]; rec.update(url=c0["url"], source=c0["source"], why=c0.get("why", ""))
+                else:
+                    pg = (rec.get("pages") or [{}])[0]; rec.update(url=pg.get("page", ""), why="पेज से: " + (pg.get("why") or "फोटो नहीं मिली"))
         idx[pid] = rec
         if rec.get("ok"): got += 1
         else: bad += 1
