@@ -33,22 +33,58 @@
  },
  "g-everest-kitchen-king-masala-50-g-old-mrp": {
   "name": "EVEREST KITCHEN KING MASALA 50 G (OLD MRP 48)",
-  "files": [],
+  "files": [
+   {
+    "f": "g-everest-kitchen-king-masala-50-g-old-mrp_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/282197_3-everest-kitchen-king-masala-50-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/282197/everest-kitchen-king-masala-50-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.8,
+    "dh": "25256b672d296961",
+    "sha": "b29e26eb",
+    "ts": 1797277417
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/282197/everest-kitchen-king-masala-50-g-carton/": "HTTP 403"
   },
-  "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/282197_1-everest-kitchen-king-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282197_2-everest-kitchen-king-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282197_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282197_2.jpg": "HTTP 404"
+  },
+  "why": ""
  },
  "b8901786151004": {
   "name": "EVEREST MEAT MASALA 100 G",
-  "files": [],
+  "files": [
+   {
+    "f": "b8901786151004_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/268939_3-everest-meat-masala-100-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/268939/everest-meat-masala-100-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.1,
+    "dh": "2721656d69692325",
+    "sha": "18294521",
+    "ts": 1797277470
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/268939/everest-meat-masala-100-g-carton/": "HTTP 403",
    "https://www.himanshustore.com/shop/page/13/": "पेज पर गैलरी-फोटो नहीं मिली"
   },
-  "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/268939_1-everest-meat-masala-100-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268939_2-everest-meat-masala-100-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268939_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268939_2.jpg": "HTTP 404"
+  },
+  "why": ""
  },
  "b8901786150120": {
   "name": "EVEREST MEAT MASALA RS 10 PACK",
@@ -61,15 +97,43 @@
  },
  "b8901786070503": {
   "name": "EVEREST PAV BHAJI MASALA 50 G",
-  "files": [],
+  "files": [
+   {
+    "f": "b8901786070503_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/260793_2-everest-pav-bhaji-masala-50-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/260793/everest-pav-bhaji-masala-50-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.5,
+    "dh": "2929676129696961",
+    "sha": "d344a9cf",
+    "ts": 1797277519
+   },
+   {
+    "f": "b8901786070503_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/260793_3-everest-pav-bhaji-masala-50-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/260793/everest-pav-bhaji-masala-50-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.0,
+    "dh": "1b1f373f2b233317",
+    "sha": "bf4bbe39",
+    "ts": 1797277524
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/260793/everest-pav-bhaji-masala-50-g-carton/": "HTTP 403",
    "https://www.jiomart.com/p/groceries/everest-pav-bhaji-masala-50-g/490000095": "पेज पर गैलरी-फोटो नहीं मिली"
   },
   "rej": {
-   "https://www.jiomart.com/images/product/original/490000095/everest-pav-bhaji-masala-50-g-product-images-o490000095-p490000095-0-202510031830.jpg?im=Resize%3D%28420%2C420%29": "HTTP 404"
+   "https://www.jiomart.com/images/product/original/490000095/everest-pav-bhaji-masala-50-g-product-images-o490000095-p490000095-0-202510031830.jpg?im=Resize%3D%28420%2C420%29": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/260793_1-everest-pav-bhaji-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/260793_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/260793_2.jpg": "दोहरी फोटो"
   },
-  "why": "कोई फोटो नहीं मिली"
+  "why": ""
  },
  "b8906015340082": {
   "name": "EVEREST RED CHILLI 650G",
@@ -133,7 +197,13 @@
   "pages": {
    "https://www.bigbasket.com/pd/282201/everest-sabji-masala-50-g-carton/": "HTTP 403"
   },
-  "rej": {},
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/282201_1-everest-sabji-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_2-everest-sabji-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_3-everest-sabji-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_2.jpg": "HTTP 404"
+  },
   "why": "कोई फोटो नहीं मिली"
  },
  "b8901786080502": {
@@ -142,7 +212,13 @@
   "pages": {
    "https://www.bigbasket.com/pd/278285/everest-masala-sambhar-50-g-carton/": "HTTP 403"
   },
-  "rej": {},
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/278285_1-everest-masala-sambhar-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/278285_2-everest-masala-sambhar-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/278285_3-everest-masala-sambhar-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/278285_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/278285_2.jpg": "HTTP 404"
+  },
   "why": "कोई फोटो नहीं मिली"
  },
  "b8901786141012": {
@@ -160,17 +236,52 @@
   "pages": {
    "https://www.bigbasket.com/pd/268073/everest-masala-shahi-biryani-50-g-carton/": "HTTP 403"
   },
-  "rej": {},
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/268073_1-everest-masala-shahi-biryani-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268073_2-everest-masala-shahi-biryani-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268073_3-everest-masala-shahi-biryani-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268073_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268073_2.jpg": "HTTP 404"
+  },
   "why": "कोई फोटो नहीं मिली"
  },
  "g-everest-shahi-paneer-masala-100g": {
   "name": "EVEREST SHAHI PANEER MASALA 100G",
-  "files": [],
+  "files": [
+   {
+    "f": "g-everest-shahi-paneer-masala-100g_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40059449_2-everest-masala-shahi-paneer-100-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40059449/everest-masala-shahi-paneer-100-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.7,
+    "dh": "6725252567612921",
+    "sha": "e9804094",
+    "ts": 1797277702
+   },
+   {
+    "f": "g-everest-shahi-paneer-masala-100g_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40059449_3-everest-masala-shahi-paneer-100-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40059449/everest-masala-shahi-paneer-100-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.6,
+    "dh": "33130f3307173317",
+    "sha": "4ef0409f",
+    "ts": 1797277706
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/40059449/everest-masala-shahi-paneer-100-g/": "HTTP 403"
   },
-  "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40059449_1-everest-masala-shahi-paneer-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059449_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059449_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
  },
  "b8901786530502": {
   "name": "EVEREST SHAHI PANEER MASALA 50 G",
@@ -178,7 +289,13 @@
   "pages": {
    "https://www.bigbasket.com/pd/30002498/everest-masala-shahi-paneer-50-g-carton/": "HTTP 403"
   },
-  "rej": {},
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30002498_1-everest-masala-shahi-paneer-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_2-everest-masala-shahi-paneer-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_3-everest-masala-shahi-paneer-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_2.jpg": "HTTP 404"
+  },
   "why": "कोई फोटो नहीं मिली"
  },
  "b8901786531004": {
@@ -271,12 +388,30 @@
  },
  "b8901786171002": {
   "name": "EVEREST TANDOORI CHICKEN MASALA 100 G",
-  "files": [],
+  "files": [
+   {
+    "f": "b8901786171002_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/268077_3-everest-masala-tandoori-chicken-100-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/268077/everest-masala-tandoori-chicken-100-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.5,
+    "dh": "25276d6565696965",
+    "sha": "f1b96b25",
+    "ts": 1797277797
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/268077/everest-masala-tandoori-chicken-100-g-carton/": "HTTP 403"
   },
-  "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/268077_1-everest-masala-tandoori-chicken-100-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268077_2-everest-masala-tandoori-chicken-100-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268077_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268077_2.jpg": "HTTP 404"
+  },
+  "why": ""
  },
  "b8901786650071": {
   "name": "EVEREST TASTEETO PASTA MASALA 7 G",
@@ -387,7 +522,13 @@
   "pages": {
    "https://www.bigbasket.com/pd/266581/everest-powder-white-pepper-50-g-carton/": "HTTP 403"
   },
-  "rej": {},
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/266581_1-everest-powder-white-pepper-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266581_2-everest-powder-white-pepper-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266581_3-everest-powder-white-pepper-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266581_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266581_2.jpg": "HTTP 404"
+  },
   "why": "कोई फोटो नहीं मिली"
  },
  "g-amul-bindaaz-coated-wafer-12-g-jar-75-lo-pc": {
@@ -427,46 +568,166 @@
  },
  "b8901262302609": {
   "name": "AMUL CAKE MAGIC BLACK FOREST ICE CREAM CAKE 500 ML",
-  "files": [],
+  "files": [
+   {
+    "f": "b8901262302609_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40371598_1-amul-cake-magic-black-forest-eggless-ice-cream-500-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/40371598/amul-cake-magic-black-forest-eggless-ice-cream-500-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.6,
+    "dh": "4119353d1d0d1d3d",
+    "sha": "79db64ef",
+    "ts": 1797277883
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/40371598/amul-cake-magic-black-forest-eggless-ice-cream-500-ml/": "HTTP 403",
    "https://www.swiggy.com/instamart/item/NNXOW10I4O": "पेज पर गैलरी-फोटो नहीं मिली"
   },
-  "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40371598_2-amul-cake-magic-black-forest-eggless-ice-cream-500-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40371598_3-amul-cake-magic-black-forest-eggless-ice-cream-500-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40371598_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40371598_2.jpg": "HTTP 404"
+  },
+  "why": ""
  },
  "b8901262302616": {
   "name": "AMUL CAKE MAGIC GOLDEN FANTASY ICE CREAM CAKE 500 ML",
-  "files": [],
+  "files": [
+   {
+    "f": "b8901262302616_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40371599_1-amul-cake-magic-golden-fantasy-eggless-ice-cream-500-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/40371599/amul-cake-magic-golden-fantasy-eggless-ice-cream-500-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.7,
+    "dh": "03276b734363673f",
+    "sha": "c92a939b",
+    "ts": 1797277933
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/40371599/amul-cake-magic-golden-fantasy-eggless-ice-cream-500-ml/": "HTTP 403",
    "https://www.swiggy.com/city/ahmedabad/amul-ice-cream-vastrapur-rest1404110": "पेज पर गैलरी-फोटो नहीं मिली"
   },
-  "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40371599_2-amul-cake-magic-golden-fantasy-eggless-ice-cream-500-ml.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40371599_3-amul-cake-magic-golden-fantasy-eggless-ice-cream-500-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40371599_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40371599_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
  },
  "b8901262301459": {
   "name": "AMUL CASSATTA GOLD ICE CREAM",
-  "files": [],
+  "files": [
+   {
+    "f": "b8901262301459_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40344357_1-amul-cassatta-gold-ice-cream-150-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/40344357/amul-cassatta-gold-ice-cream-150-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 21.8,
+    "dh": "00412b4d2b0f0800",
+    "sha": "70bb4f6b",
+    "ts": 1797277983
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/40344357/amul-cassatta-gold-ice-cream-150-ml/": "HTTP 403"
   },
-  "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40344357_2-amul-cassatta-gold-ice-cream-150-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40344357_3-amul-cassatta-gold-ice-cream-150-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40344357_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40344357_2.jpg": "HTTP 404"
+  },
+  "why": ""
  },
  "g-amul-cheese-cubes-40-retail-pack-1-pc-pc": {
   "name": "AMUL CHEESE CUBES 40 (RETAIL PACK) 1 PC",
-  "files": [],
-  "pages": {},
-  "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "files": [
+   {
+    "f": "g-amul-cheese-cubes-40-retail-pack-1-pc-pc_1.jpg",
+    "url": "https://neelamfoodlandmumbai.com/cdn/shop/files/6458AMULCHEESECUBES1PC_1.jpg?v=1752070195",
+    "page": "https://neelamfoodlandmumbai.com/products/amul-cheese-cubes-1-pc",
+    "host": "neelamfoodlandmumbai.com",
+    "w": 1000,
+    "h": 1200,
+    "kb": 38.8,
+    "dh": "27254d593b272d4d",
+    "sha": "2b587b6c",
+    "ts": 1797279576
+   },
+   {
+    "f": "g-amul-cheese-cubes-40-retail-pack-1-pc-pc_2.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0101/2364/0896/files/6458AMULCHEESECUBES1PC_4.jpg?v=1773661048",
+    "page": "https://neelamfoodlandmumbai.com/products/amul-cheese-cubes-1-pc",
+    "host": "neelamfoodlandmumbai.com",
+    "w": 1000,
+    "h": 1200,
+    "kb": 36.2,
+    "dh": "04266b0fab654101",
+    "sha": "54de5f30",
+    "ts": 1797279583
+   },
+   {
+    "f": "g-amul-cheese-cubes-40-retail-pack-1-pc-pc_3.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0101/2364/0896/files/6458AMULCHEESECUBES1PC_2.jpg?v=1773661048",
+    "page": "https://neelamfoodlandmumbai.com/products/amul-cheese-cubes-1-pc",
+    "host": "neelamfoodlandmumbai.com",
+    "w": 1000,
+    "h": 1200,
+    "kb": 39.3,
+    "dh": "1313035353631317",
+    "sha": "f2e6e09f",
+    "ts": 1797279586
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40109320/amul-cheese-cubes-1-kg-carton/": "HTTP 403",
+   "https://neelamfoodlandmumbai.com/products/amul-cheese-cubes-1-pc": "6 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40109320_1-amul-cheese-cubes-1-kg-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40109320_2-amul-cheese-cubes-1-kg-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40109320_3-amul-cheese-cubes-1-kg-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40109320_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40109320_2.jpg": "HTTP 404",
+   "https://neelamfoodlandmumbai.com/#/schema/ImageObject/42656815087889": "फोटो नहीं खुली",
+   "https://cdn.shopify.com/s/files/1/0101/2364/0896/files/6458AMULCHEESECUBES1PC_1.jpg?v=1752070195": "दोहरी फोटो"
+  },
+  "why": ""
  },
  "b8901262178761": {
   "name": "AMUL CHEESE POPPONS 260G",
-  "files": [],
-  "pages": {},
-  "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "files": [
+   {
+    "f": "b8901262178761_1.jpg",
+    "url": "https://www.ducem.ae/image/cache/catalog/2024/Amul/8901262178761-600x315w.jpg.webp",
+    "page": "https://www.ducem.ae/amul-cheese-poppons-300g",
+    "host": "www.ducem.ae",
+    "w": 600,
+    "h": 315,
+    "kb": 20.6,
+    "dh": "000139396d677740",
+    "sha": "b193530a",
+    "ts": 1797279597
+   }
+  ],
+  "pages": {
+   "https://www.jiomart.com/p/groceries/amul-cheese-poppons-300-g/590114826": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://www.ducem.ae/amul-cheese-poppons-300g": "2 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.ducem.ae/image/cache/catalog/2024/Amul/8901262178761-200x200h.jpg.webp": "300px से छोटी (200×200)"
+  },
+  "why": ""
  },
  "b8901262176224": {
   "name": "AMUL CHOCOBAR PROBIOTIC 60 ML",
@@ -645,12 +906,30 @@
  },
  "b8901262020558": {
   "name": "AMUL DICED CHEESE MOZZARELLA & CHEDDAR 200G",
-  "files": [],
+  "files": [
+   {
+    "f": "b8901262020558_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40167237_3-amul-diced-cheese-blend-200-g-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/40167237/amul-diced-cheese-blend-200-g-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.8,
+    "dh": "6c61616765696964",
+    "sha": "a283aa6e",
+    "ts": 1797278039
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/40167237/amul-diced-cheese-blend-200-g-pouch/": "HTTP 403"
   },
-  "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40167237_1-amul-diced-cheese-blend-200-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_2-amul-diced-cheese-blend-200-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_2.jpg": "HTTP 404"
+  },
+  "why": ""
  },
  "b8901262300537": {
   "name": "AMUL DUETZ MANGO GOLD 60 ML",
@@ -663,12 +942,41 @@
  },
  "b8901262178808": {
   "name": "AMUL FRENCH FRIES 425G",
-  "files": [],
+  "files": [
+   {
+    "f": "b8901262178808_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40119524_1-amul-happy-treats-french-fries-425-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40119524/amul-happy-treats-french-fries-425-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.1,
+    "dh": "0b1f1f331b336323",
+    "sha": "3c1a7807",
+    "ts": 1797278079
+   },
+   {
+    "f": "b8901262178808_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40119524_2-amul-happy-treats-french-fries-425-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40119524/amul-happy-treats-french-fries-425-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 31.0,
+    "dh": "2f37330f03232b33",
+    "sha": "61820d6d",
+    "ts": 1797278083
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/40119524/amul-happy-treats-french-fries-425-g/": "HTTP 403"
   },
-  "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40119524_3-amul-happy-treats-french-fries-425-g.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40119524_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40119524_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
  },
  "b8901262300155": {
   "name": "AMUL FUNDOO MANGO DOLLY 45 ML",
@@ -776,15 +1084,39 @@
   "pages": {
    "https://www.bigbasket.com/pd/40128000/amul-kadhai-doodh-200-ml-can/": "HTTP 403"
   },
-  "rej": {},
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40128000_1-amul-kadhai-doodh-200-ml-can.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40128000_2-amul-kadhai-doodh-200-ml-can.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40128000_3-amul-kadhai-doodh-200-ml-can.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40128000_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40128000_2.jpg": "HTTP 404"
+  },
   "why": "कोई फोटो नहीं मिली"
  },
  "b8901262178747": {
   "name": "AMUL MASALA PANEER NUGGETS 260G",
-  "files": [],
-  "pages": {},
-  "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "files": [
+   {
+    "f": "b8901262178747_1.jpg",
+    "url": "https://www.ducem.ae/image/cache/catalog/2024/Amul/8901262178747-600x315w.jpg.webp",
+    "page": "https://www.ducem.ae/amul-masala-paneer-nuggets-300g",
+    "host": "www.ducem.ae",
+    "w": 600,
+    "h": 315,
+    "kb": 32.8,
+    "dh": "002713473f336100",
+    "sha": "ec027a81",
+    "ts": 1797279610
+   }
+  ],
+  "pages": {
+   "https://world.openfoodfacts.org/product/8901262178747/masala-paneer-nuggets-amul": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://www.ducem.ae/amul-masala-paneer-nuggets-300g": "2 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.ducem.ae/image/cache/catalog/2024/Amul/8901262178747-200x200.jpg.webp": "300px से छोटी (200×200)"
+  },
+  "why": ""
  },
  "b8906079510520": {
   "name": "20-20 ANJEER DAILY NEEDS DRY FIG 250 G BOX",
@@ -3160,5 +3492,3122 @@
   },
   "rej": {},
   "why": "कोई फोटो नहीं मिली"
+ },
+ "b8908004942079": {
+  "name": "TAPARIA HALDI POWDER 500G",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/500g-taparia-turmeric-powder-spices-2858948964712.html": "HTTP 429",
+   "https://www.msmemart.com/member/product/296536/171835/500g-taparia-turmeric-powder": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b690225101134": {
+  "name": "INDIA GATE DUBAR BASMATI RICE 1 KG",
+  "files": [
+   {
+    "f": "b690225101134_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/280154_2-india-gate-basmati-rice-dubar-1-kg-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/280154/india-gate-basmati-rice-dubar-1-kg-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.7,
+    "dh": "1f0f07331f1f3b0f",
+    "sha": "b315baa8",
+    "ts": 1797275638
+   },
+   {
+    "f": "b690225101134_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/280154_3-india-gate-basmati-rice-dubar-1-kg-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/280154/india-gate-basmati-rice-dubar-1-kg-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.2,
+    "dh": "696d73131b337355",
+    "sha": "b679760f",
+    "ts": 1797275642
+   },
+   {
+    "f": "b690225101134_3.jpg",
+    "url": "https://d2zibpmra2kiio.cloudfront.net/public/ig-dubar-assets/1kg/pack-front.png",
+    "page": "https://www.indiagatefoods.com/basmati-range/dubar-basmati-rice",
+    "host": "www.indiagatefoods.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.8,
+    "dh": "0f96b2aaae8a172b",
+    "sha": "58316b33",
+    "ts": 1797275652
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/280154/india-gate-basmati-rice-dubar-1-kg-pouch/": "HTTP 403",
+   "https://www.indiagatefoods.com/basmati-range/dubar-basmati-rice": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/280154_1-india-gate-basmati-rice-dubar-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/280154_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/280154_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b690225103138": {
+  "name": "INDIA GATE DUBAR BASMATI RICE 5 KG",
+  "files": [
+   {
+    "f": "b690225103138_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/220612_2-india-gate-basmati-rice-dubar-5-kg-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/220612/india-gate-basmati-rice-dubar-5-kg-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.6,
+    "dh": "0f0f26361e1a1f0f",
+    "sha": "a785faf2",
+    "ts": 1797275692
+   },
+   {
+    "f": "b690225103138_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/220612_3-india-gate-basmati-rice-dubar-5-kg-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/220612/india-gate-basmati-rice-dubar-5-kg-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.5,
+    "dh": "696573535b337333",
+    "sha": "8d5b4ae0",
+    "ts": 1797275696
+   },
+   {
+    "f": "b690225103138_3.jpg",
+    "url": "https://d2zibpmra2kiio.cloudfront.net/public/ig-dubar-assets/1kg/pack-front.png",
+    "page": "https://www.indiagatefoods.com/basmati-range/dubar-basmati-rice",
+    "host": "www.indiagatefoods.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.8,
+    "dh": "0f96b2aaae8a172b",
+    "sha": "58316b33",
+    "ts": 1797275707
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/220612/india-gate-basmati-rice-dubar-5-kg-pouch/": "HTTP 403",
+   "https://www.indiagatefoods.com/basmati-range/dubar-basmati-rice": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/220612_1-india-gate-basmati-rice-dubar-5-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/220612_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/220612_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b690225103626": {
+  "name": "INDIA GATE FEAST ROZZANA BASMATI RICE 1 KG",
+  "files": [
+   {
+    "f": "b690225103626_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/30000590_3-india-gate-basmati-rice-feast-rozzana-1-kg-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/30000590/india-gate-basmati-rice-feast-rozzana-1-kg-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.3,
+    "dh": "330f1f0b0f0f0b2b",
+    "sha": "62f4866d",
+    "ts": 1797275749
+   },
+   {
+    "f": "b690225103626_2.jpg",
+    "url": "https://d2zibpmra2kiio.cloudfront.net/public/products/feast-rozzana/1kg/pack-front.png",
+    "page": "https://www.indiagatefoods.com/basmati-range/feast-rozzana-basmati-rice",
+    "host": "www.indiagatefoods.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 35.8,
+    "dh": "170f333aabab170b",
+    "sha": "12f46dcd",
+    "ts": 1797275761
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/30000590/india-gate-basmati-rice-feast-rozzana-1-kg-pouch/": "HTTP 403",
+   "https://www.indiagatefoods.com/basmati-range/feast-rozzana-basmati-rice": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30000590_1-india-gate-basmati-rice-feast-rozzana-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30000590_2-india-gate-basmati-rice-feast-rozzana-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30000590_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30000590_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "b690225103633": {
+  "name": "INDIA GATE FEAST ROZZANA BASMATI RICE 5 KG",
+  "files": [
+   {
+    "f": "b690225103633_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/283426_3-india-gate-basmati-rice-feast-rozzana-5-kg-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/283426/india-gate-basmati-rice-feast-rozzana-5-kg-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 36.9,
+    "dh": "3b0f0e0b0f0f0b23",
+    "sha": "8d86ffa9",
+    "ts": 1797275801
+   },
+   {
+    "f": "b690225103633_2.jpg",
+    "url": "https://d2zibpmra2kiio.cloudfront.net/public/products/feast-rozzana/1kg/pack-front.png",
+    "page": "https://www.indiagatefoods.com/basmati-range/feast-rozzana-basmati-rice",
+    "host": "www.indiagatefoods.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 35.8,
+    "dh": "170f333aabab170b",
+    "sha": "12f46dcd",
+    "ts": 1797275811
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/283426/india-gate-basmati-rice-feast-rozzana-5-kg-pouch/": "HTTP 403",
+   "https://www.indiagatefoods.com/basmati-range/feast-rozzana-basmati-rice": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/283426_1-india-gate-basmati-rice-feast-rozzana-5-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/283426_2-india-gate-basmati-rice-feast-rozzana-5-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/283426_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/283426_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "b690225104197": {
+  "name": "INDIA GATE MINI MOGRA BASMATI RICE 10 KG",
+  "files": [
+   {
+    "f": "b690225104197_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40076710_2-india-gate-basmati-rice-mini-mograbroken-10-kg.jpg",
+    "page": "https://www.bigbasket.com/pd/40076710/india-gate-basmati-rice-mini-mograbroken-10-kg/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.1,
+    "dh": "1717173b0f0f1e0e",
+    "sha": "ce880dce",
+    "ts": 1797275851
+   },
+   {
+    "f": "b690225104197_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40076710_3-india-gate-basmati-rice-mini-mograbroken-10-kg.jpg",
+    "page": "https://www.bigbasket.com/pd/40076710/india-gate-basmati-rice-mini-mograbroken-10-kg/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.6,
+    "dh": "696173d39b333333",
+    "sha": "b0009487",
+    "ts": 1797275856
+   },
+   {
+    "f": "b690225104197_3.jpg",
+    "url": "https://d2zibpmra2kiio.cloudfront.net/public/products/mini-mogra/5kg/pack-front.png",
+    "page": "https://www.indiagatefoods.com/basmati-range/mini-mogra-basmati-rice",
+    "host": "www.indiagatefoods.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 37.0,
+    "dh": "5713332b2a170e4d",
+    "sha": "64636442",
+    "ts": 1797275867
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40076710/india-gate-basmati-rice-mini-mograbroken-10-kg/": "HTTP 403",
+   "https://www.indiagatefoods.com/basmati-range/mini-mogra-basmati-rice": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40076710_1-india-gate-basmati-rice-mini-mograbroken-10-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40076710_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40076710_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b690225106771": {
+  "name": "INDIA GATE MINI MOGRA BASMATI RICE 5 KG",
+  "files": [
+   {
+    "f": "b690225106771_1.jpg",
+    "url": "https://d2zibpmra2kiio.cloudfront.net/public/products/mini-mogra/5kg/pack-front.png",
+    "page": "https://www.indiagatefoods.com/basmati-range/mini-mogra-basmati-rice",
+    "host": "www.indiagatefoods.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 37.0,
+    "dh": "5713332b2a170e4d",
+    "sha": "64636442",
+    "ts": 1797275917
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40109156/india-gate-basmati-rice-mini-mogra-broken-5-kg/": "HTTP 403",
+   "https://www.indiagatefoods.com/basmati-range/mini-mogra-basmati-rice": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40109156_1-india-gate-basmati-rice-mini-mogra-broken-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40109156_2-india-gate-basmati-rice-mini-mogra-broken-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40109156_3-india-gate-basmati-rice-mini-mogra-broken-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40109156_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40109156_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "b690225106788": {
+  "name": "INDIA GATE MINI MOGRA II BASMATI RICE 5 KG",
+  "files": [
+   {
+    "f": "b690225106788_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40373951_1-india-gate-mini-mogra-ii-basmati-rice-5-kg-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/40373951/india-gate-mini-mogra-ii-basmati-rice-5-kg-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.9,
+    "dh": "133b3b2b2b170f0e",
+    "sha": "48d7d451",
+    "ts": 1797275953
+   },
+   {
+    "f": "b690225106788_2.jpg",
+    "url": "https://d2zibpmra2kiio.cloudfront.net/public/products/mini-mogra-II/5kg/pack-front.png",
+    "page": "https://www.indiagatefoods.com/products/mini-mogra-II-basmati-rice",
+    "host": "www.indiagatefoods.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 36.7,
+    "dh": "5713332b2b170f4d",
+    "sha": "3c381a13",
+    "ts": 1797275972
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40373951/india-gate-mini-mogra-ii-basmati-rice-5-kg-pouch/": "HTTP 403",
+   "https://www.indiagatefoods.com/products/mini-mogra-II-basmati-rice": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40373951_2-india-gate-mini-mogra-ii-basmati-rice-5-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40373951_3-india-gate-mini-mogra-ii-basmati-rice-5-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40373951_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40373951_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "b690225106092": {
+  "name": "INDIA GATE MOGRA BASMATI RICE 5 KG",
+  "files": [
+   {
+    "f": "b690225106092_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40000750_2-india-gate-basmati-rice-mograbroken-5-kg-bag.jpg",
+    "page": "https://www.bigbasket.com/pd/40000750/india-gate-basmati-rice-mograbroken-5-kg-bag/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.7,
+    "dh": "160f372b0b0f160e",
+    "sha": "2251d236",
+    "ts": 1797276006
+   },
+   {
+    "f": "b690225106092_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40000750_3-india-gate-basmati-rice-mograbroken-5-kg-bag.jpg",
+    "page": "https://www.bigbasket.com/pd/40000750/india-gate-basmati-rice-mograbroken-5-kg-bag/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.7,
+    "dh": "696173d39b733333",
+    "sha": "30816d7a",
+    "ts": 1797276011
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40000750/india-gate-basmati-rice-mograbroken-5-kg-bag/": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40000750_1-india-gate-basmati-rice-mograbroken-5-kg-bag.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40000750_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40000750_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b690225106467": {
+  "name": "INDIA GATE SONA MASOORI RICE 5 KG",
+  "files": [
+   {
+    "f": "b690225106467_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40314141_1-india-gate-sona-masoori-rice-5-kg.jpg",
+    "page": "https://www.bigbasket.com/pd/40314141/india-gate-sona-masoori-rice-5-kg/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 36.5,
+    "dh": "1f2f27131b17160e",
+    "sha": "90325acb",
+    "ts": 1797276055
+   },
+   {
+    "f": "b690225106467_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/rice/d/m/s/-original-imagz4swabgefdnq.jpeg?q=70",
+    "page": "https://www.flipkart.com/india-gate-sona-masoori-rice/p/itm2bbd5f458b45b",
+    "host": "www.flipkart.com",
+    "w": 918,
+    "h": 1500,
+    "kb": 38.1,
+    "dh": "1f1b1b1b1b0f0e0e",
+    "sha": "0b350e7a",
+    "ts": 1797276081
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40314141/india-gate-sona-masoori-rice-5-kg/": "HTTP 403",
+   "https://www.flipkart.com/india-gate-sona-masoori-rice/p/itm2bbd5f458b45b": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40314141_2-india-gate-sona-masoori-rice-5-kg.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40314141_3-india-gate-sona-masoori-rice-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40314141_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40314141_2.jpg": "दोहरी फोटो",
+   "https://rukmini1.flixcart.com/image/1500/1500/xif0q/minutes_enrichment_original/-enriched-original-RICGCZKHZCBHEVQD_0.jpg?q=70": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/300/300/xif0q/minutes_enrichment_original/-enriched-original-RICGCZKHZCBHEVQD_0.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b690225101127": {
+  "name": "INDIA GATE TIBAR BASMATI RICE 1 KG",
+  "files": [
+   {
+    "f": "b690225101127_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/243337_2-india-gate-basmati-rice-tibar-1-kg-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/243337/india-gate-basmati-rice-tibar-1-kg-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 34.4,
+    "dh": "0f0f17331f1b3b0f",
+    "sha": "8a44ae44",
+    "ts": 1797276124
+   },
+   {
+    "f": "b690225101127_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/243337_3-india-gate-basmati-rice-tibar-1-kg-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/243337/india-gate-basmati-rice-tibar-1-kg-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.6,
+    "dh": "696d73131b337355",
+    "sha": "6a79d1ef",
+    "ts": 1797276128
+   },
+   {
+    "f": "b690225101127_3.jpg",
+    "url": "https://d2zibpmra2kiio.cloudfront.net/public/products/tibar/1kg/pack-front.png",
+    "page": "https://www.indiagatefoods.com/products/tibar-basmati-rice",
+    "host": "www.indiagatefoods.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 37.6,
+    "dh": "1f17333b2f2b170b",
+    "sha": "b5685507",
+    "ts": 1797276141
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/243337/india-gate-basmati-rice-tibar-1-kg-pouch/": "HTTP 403",
+   "https://www.indiagatefoods.com/products/tibar-basmati-rice": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/243337_1-india-gate-basmati-rice-tibar-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/243337_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/243337_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b690225103121": {
+  "name": "INDIA GATE TIBAR BASMATI RICE 5 KG",
+  "files": [
+   {
+    "f": "b690225103121_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40051748_2-india-gate-basmati-rice-tibar-5-kg.jpg",
+    "page": "https://www.bigbasket.com/pd/40051748/india-gate-basmati-rice-tibar-5-kg/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.1,
+    "dh": "270e26361e1a1f1f",
+    "sha": "7f5348a6",
+    "ts": 1797276181
+   },
+   {
+    "f": "b690225103121_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40051748_3-india-gate-basmati-rice-tibar-5-kg.jpg",
+    "page": "https://www.bigbasket.com/pd/40051748/india-gate-basmati-rice-tibar-5-kg/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.3,
+    "dh": "370f36331f1b1b17",
+    "sha": "456352ae",
+    "ts": 1797276186
+   },
+   {
+    "f": "b690225103121_3.jpg",
+    "url": "https://d2zibpmra2kiio.cloudfront.net/public/products/tibar/1kg/pack-front.png",
+    "page": "https://www.indiagatefoods.com/products/tibar-basmati-rice",
+    "host": "www.indiagatefoods.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 37.6,
+    "dh": "1f17333b2f2b170b",
+    "sha": "b5685507",
+    "ts": 1797276196
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40051748/india-gate-basmati-rice-tibar-5-kg/": "HTTP 403",
+   "https://www.indiagatefoods.com/products/tibar-basmati-rice": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40051748_1-india-gate-basmati-rice-tibar-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40051748_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40051748_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8906020730472": {
+  "name": "SAVOUR DALIA WHEAT PORRIDGE 400 G",
+  "files": [
+   {
+    "f": "b8906020730472_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/602/073/0472/front_en.4.400.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906020730472",
+    "host": "world.openfoodfacts.org",
+    "w": 300,
+    "h": 400,
+    "kb": 34.2,
+    "dh": "0b634b3b29393b1b",
+    "sha": "0f930e9f",
+    "ts": 1797276247
+   }
+  ],
+  "pages": {
+   "https://www.indiamart.com/proddetail/400gm-wheat-organic-daliya-22944932048.html": "HTTP 429",
+   "http://www.savourindia.com/breakfast-cereals/savour-dalia": "रुकावट (captcha/access denied)"
+  },
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/602/073/0472/1.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8906020731905": {
+  "name": "SAVOUR MACARONI 400G",
+  "files": [
+   {
+    "f": "b8906020731905_1.jpg",
+    "url": "https://static.wixstatic.com/media/e1e9e8_b6492af8c5614df9a410ff8acd5a337f~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+    "page": "https://www.agamyastore.com/product-page/savour-macaroni-400g",
+    "host": "www.agamyastore.com",
+    "w": 300,
+    "h": 300,
+    "kb": 15.4,
+    "dh": "030b05070b4f0313",
+    "sha": "fabb6d6b",
+    "ts": 1797276296
+   }
+  ],
+  "pages": {
+   "https://www.agamyastore.com/product-page/savour-macaroni-400g": "2 फोटो-लिंक",
+   "https://www.indiamart.com/proddetail/macaroni-400-g-27457434548.html": "HTTP 429"
+  },
+  "rej": {
+   "https://static.wixstatic.com/media/e1e9e8_b6492af8c5614df9a410ff8acd5a337f~mv2.jpg/v1/fit/w_50,h_50,q_90/file.jpg": "300px से छोटी (50×50)"
+  },
+  "why": ""
+ },
+ "b8906020730014": {
+  "name": "SAVOUR NUTRI SOYA CHUNKS 200 G",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/nutri-soya-chunks-200g-27457431962.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906020730809": {
+  "name": "SAVOUR PASTA SPIRAL 500G",
+  "files": [
+   {
+    "f": "b8906020730809_1.jpg",
+    "url": "http://ikart.in/web/image/product.template/4715/image_1024?unique=b5d469c",
+    "page": "http://ikart.in/shop/r1755-savour-pasta-spiral-500gm-4715?page=38",
+    "host": "ikart.in",
+    "w": 500,
+    "h": 500,
+    "kb": 24.1,
+    "dh": "1e170607170b0b16",
+    "sha": "e5309150",
+    "ts": 1797276369
+   }
+  ],
+  "pages": {
+   "https://www.indiamart.com/proddetail/savour-pasta-spiral-500gm-2852155183555.html": "HTTP 429",
+   "http://ikart.in/shop/r1755-savour-pasta-spiral-500gm-4715?page=38": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906020731943": {
+  "name": "SAVOUR ROASTED SEVIYAN LONG CUT 125 G",
+  "files": [
+   {
+    "f": "b8906020731943_1.jpg",
+    "url": "https://www.roshansupermarket.in/public/media/22062026120107-400x400-IMG-20260622-WA0006.jpg",
+    "page": "https://www.roshansupermarket.in/product/1057/savour-roasted-seviyan-long-125g",
+    "host": "www.roshansupermarket.in",
+    "w": 400,
+    "h": 400,
+    "kb": 36.9,
+    "dh": "65d999d90e8981c0",
+    "sha": "c1e80fea",
+    "ts": 1797276388
+   }
+  ],
+  "pages": {
+   "https://nainji.in/product/seviyan-savour-roasted-long-cut-125gm/": "3 फोटो-लिंक",
+   "https://www.roshansupermarket.in/product/1057/savour-roasted-seviyan-long-125g": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://nainji.in/wp-content/uploads/2025/02/20848690-1739957129671.jpg": "300px से छोटी (679×263)",
+   "https://i0.wp.com/nainji.in/wp-content/uploads/2025/02/20848690-1739957129671.jpg?fit=679%2C263&#038;ssl=1": "300px से छोटी (679×263)",
+   "https://i0.wp.com/nainji.in/wp-content/uploads/2025/02/20848690-1739957141293.jpg?fit=679%2C221&#038;ssl=1": "300px से छोटी (679×221)"
+  },
+  "why": ""
+ },
+ "b8906020732698": {
+  "name": "SAVOUR SPICE VALLEY CLOVES",
+  "files": [],
+  "pages": {
+   "http://www.savourindia.com/indian-spices/savour-spice-valley-clove": "URLError"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906020730106": {
+  "name": "SAVOUR SPICE VALLEY GREEN CARDAMOM RS 10",
+  "files": [
+   {
+    "f": "b8906020730106_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/602/073/0106/front_en.3.400.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906020730106",
+    "host": "world.openfoodfacts.org",
+    "w": 300,
+    "h": 400,
+    "kb": 19.9,
+    "dh": "2b1b23233373332f",
+    "sha": "38b84fe2",
+    "ts": 1797276701
+   }
+  ],
+  "pages": {
+   "https://nainji.in/product/savour-spice-valley-green-cardmom-1-5gm/": "पेज पर गैलरी-फोटो नहीं मिली",
+   "http://www.savourindia.com/indian-spices/savour-spice-valley-green-cardamom": "URLError"
+  },
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/602/073/0106/1.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8906020730786": {
+  "name": "SAVOUR SPICE VALLEY GREEN CARDAMOM ₹20",
+  "files": [
+   {
+    "f": "b8906020730786_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/602/073/0786/front_en.3.400.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906020730786",
+    "host": "world.openfoodfacts.org",
+    "w": 300,
+    "h": 400,
+    "kb": 28.1,
+    "dh": "232b23232317332b",
+    "sha": "a2098ec6",
+    "ts": 1797276875
+   },
+   {
+    "f": "b8906020730786_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/602/073/0786/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906020730786",
+    "host": "world.openfoodfacts.org",
+    "w": 3000,
+    "h": 4000,
+    "kb": 39.0,
+    "dh": "0707030303030323",
+    "sha": "da26d665",
+    "ts": 1797276906
+   }
+  ],
+  "pages": {
+   "http://www.savourindia.com/indian-spices/savour-spice-valley-green-cardamom": "URLError"
+  },
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/602/073/0786/1.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8906020730458": {
+  "name": "SAVOUR WHITE OATS",
+  "files": [],
+  "pages": {
+   "http://www.savourindia.com/breakfast-cereals/savour-white-oats": "URLError",
+   "https://www.indiamart.com/proddetail/white-oats-500g-27457428397.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906010225605": {
+  "name": "ZED BLACK MANTHAN GUGGAL DHOOP 20 STICKS",
+  "files": [
+   {
+    "f": "b8906010225605_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40200312_1-zed-black-dhoop-zipper-manthan-guggal-20-sticks.jpg",
+    "page": "https://www.bigbasket.com/pd/40200312/zed-black-dhoop-zipper-manthan-guggal-20-sticks/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.9,
+    "dh": "3b3b2b333b131717",
+    "sha": "74f9ed5a",
+    "ts": 1797277121
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40200312/zed-black-dhoop-zipper-manthan-guggal-20-sticks/": "HTTP 403",
+   "https://snapto.in/product/zed-black-manthan-guggal-dhoop": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40200312_2-zed-black-dhoop-zipper-manthan-guggal-20-sticks.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40200312_3-zed-black-dhoop-zipper-manthan-guggal-20-sticks.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40200312_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40200312_2.jpg": "HTTP 404",
+   "https://snapto-new.s3.amazonaws.com/__sized__/products/249952_Zed_Black_Manthan_Guggal_Dhoop_1_46297a02-thumbnail-255x255-70.webp": "300px से छोटी (255×255)"
+  },
+  "why": ""
+ },
+ "b8904227335568": {
+  "name": "ZED BLACK PARFUM 4IN1 PREMIUM INCENSE STICKS 80G",
+  "files": [
+   {
+    "f": "b8904227335568_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/incense-stick/b/a/6/nularge-ag-parfum-4-in-1-nularge-3-270-zed-black-original-imahf6d9ryx2fab5.jpeg?q=70",
+    "page": "https://www.flipkart.com/zed-black-nularge-ag-parfum-4-1-nularge-4in1/p/itm999cd45993527",
+    "host": "www.flipkart.com",
+    "w": 1145,
+    "h": 1500,
+    "kb": 37.4,
+    "dh": "572b2b2b2b2b2b6b",
+    "sha": "6598d6b2",
+    "ts": 1797277147
+   },
+   {
+    "f": "b8904227335568_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/incense-stick/9/e/d/-original-imahk4a5y7pkh3zn.jpeg?q=70",
+    "page": "https://www.flipkart.com/zed-black-nularge-ag-parfum-4-1-nularge-4in1/p/itm999cd45993527",
+    "host": "www.flipkart.com",
+    "w": 1122,
+    "h": 1500,
+    "kb": 39.6,
+    "dh": "332b3b3b7b23373f",
+    "sha": "2aabd49f",
+    "ts": 1797277152
+   },
+   {
+    "f": "b8904227335568_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/incense-stick/v/e/4/-original-imahk4a5fhfgzpa9.jpeg?q=70",
+    "page": "https://www.flipkart.com/zed-black-nularge-ag-parfum-4-1-nularge-4in1/p/itm999cd45993527",
+    "host": "www.flipkart.com",
+    "w": 1122,
+    "h": 1500,
+    "kb": 35.7,
+    "dh": "3b3d1717171f3f3f",
+    "sha": "c56d69d9",
+    "ts": 1797277155
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/zed-black-nularge-ag-parfum-4-1-nularge-4in1/p/itm999cd45993527": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8904227326252": {
+  "name": "ZED BLACK SAMARPAN CAMPHOR TABLETS 15G JAR",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/15g-zed-black-samarpan-camphor-2860041559973.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8904227326245": {
+  "name": "ZED BLACK SAMARPAN PURE CAMPHOR TABLETS 30G JAR",
+  "files": [
+   {
+    "f": "b8904227326245_1.jpg",
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/ciw/2026/11/4/b9843251-591d-4fbd-ad32-f73433b08acd_832781_AL1_0e4594b4-6a9c-4afe-8fbe-bf2a577fc61a.1",
+    "page": "https://instamart.in/p/zed-black-samarpan-camphor-tablets-BM8RKHP95Z",
+    "host": "instamart.in",
+    "w": 1632,
+    "h": 1632,
+    "kb": 36.3,
+    "dh": "2b2f2f432f2f6733",
+    "sha": "2a1b1e9c",
+    "ts": 1797277192
+   },
+   {
+    "f": "b8904227326245_2.jpg",
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/ciw/2026/11/4/c94cc7ae-d53d-4765-bed3-d94987477ab4_832781.3_AL2_081040c2-ad7a-4287-ad34-873be746768e.jpg",
+    "page": "https://instamart.in/p/zed-black-samarpan-camphor-tablets-BM8RKHP95Z",
+    "host": "instamart.in",
+    "w": 1920,
+    "h": 1920,
+    "kb": 37.8,
+    "dh": "0f3335272533032b",
+    "sha": "297a13ed",
+    "ts": 1797277195
+   },
+   {
+    "f": "b8904227326245_3.jpg",
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/ciw/2026/11/4/1e86a92e-a6bb-43fd-a7e3-0d369ae541e5_832781.4_BK_27a987ee-0d66-465e-b039-5fb99676a5cf.jpg",
+    "page": "https://instamart.in/p/zed-black-samarpan-camphor-tablets-BM8RKHP95Z",
+    "host": "instamart.in",
+    "w": 1920,
+    "h": 1920,
+    "kb": 37.9,
+    "dh": "0b35353d3d33032b",
+    "sha": "b9f6dcd4",
+    "ts": 1797277198
+   }
+  ],
+  "pages": {
+   "https://instamart.in/p/zed-black-samarpan-camphor-tablets-BM8RKHP95Z": "7 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8905950003540": {
+  "name": "BIKAJI ALL-IN-ONE KUCH-KUCH ₹10",
+  "files": [
+   {
+    "f": "b8905950003540_1.jpg",
+    "url": "https://www.bikaji.com/pub/media/wysiwyg/Ingredient/01_-Bikaji---Kuch-Kuch-Domestic-1kg-Pouch-Oct-2026_NI.png",
+    "page": "https://www.bikaji.com/kuch-kuch-all-in-one.html",
+    "host": "www.bikaji.com",
+    "w": 448,
+    "h": 560,
+    "kb": 39.4,
+    "dh": "0709397b3b29490b",
+    "sha": "6657d5bf",
+    "ts": 1797277209
+   }
+  ],
+  "pages": {
+   "https://www.bikaji.com/kuch-kuch-all-in-one.html": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bikaji.com/pub/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/0/1/01_-kuch-kuch-domestic_1kg_-fop.png": "300px से छोटी (212×265)",
+   "https://www.bikaji.com/pub/media/catalog/product/cache/2765542505660baab28ecd555e27366e/0/2/02_-sub-kuch-domestic_1kg_-fop.png": "300px से छोटी (240×300)"
+  },
+  "why": ""
+ },
+ "b8905950003465": {
+  "name": "BIKAJI BIKANERI BHUJIA ₹10",
+  "files": [],
+  "pages": {
+   "https://www.bikaji.com/bikaneri-bhujia.html": "1 फोटो-लिंक",
+   "https://www.shubhavaluecart.in/product/cmr3b2kqr005pl504m4th6j9l": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bikaji.com/pub/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/i/bikaneri-bhujia-domestic_1kg_fop.png": "300px से छोटी (212×265)",
+   "https://ik.imagekit.io/rsjsqdge7/products/1_LmlgTcFUB.jpeg": "300px से छोटी (213×237)"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906005509215": {
+  "name": "BIKAJI BOONDI BHJ 400G",
+  "files": [
+   {
+    "f": "b8906005509215_1.jpg",
+    "url": "https://rukminim3.flixcart.com/image/480/640/kdlzte80/snack-savourie/k/3/y/800-boondi-bhujia-pouch-bikaji-original-imafuhbnqgezw9zx.jpeg?q=20",
+    "page": "https://www.flipkart.com/bikaji-boondi-bhujia/p/itmc446d347ccacc",
+    "host": "www.flipkart.com",
+    "w": 480,
+    "h": 625,
+    "kb": 36.5,
+    "dh": "3b2b23332b2b2b2b",
+    "sha": "d695bf1a",
+    "ts": 1797277245
+   }
+  ],
+  "pages": {
+   "https://www.bikaji.com/boondi-bhujia.html": "1 फोटो-लिंक",
+   "https://www.flipkart.com/bikaji-boondi-bhujia/p/itmc446d347ccacc": "5 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bikaji.com/pub/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/o/boondi-bhujia-400gm_448-x-560-pix-front.png": "300px से छोटी (212×265)",
+   "https://rukminim3.flixcart.com/image/300/300/kdlzte80/snack-savourie/k/3/y/800-boondi-bhujia-pouch-bikaji-original-imafuhbnqgezw9zx.jpeg": "300px से छोटी (230×300)",
+   "https://rukminim3.flixcart.com/image/1600/1600/kxdl3m80/snack-savourie/l/r/c/400-boondi-bhujia-400g-pack-of-1-pouch-1-bikaji-original-imag9uc43syqwgz4.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/1000/1000/kxdl3m80/snack-savourie/l/r/c/400-boondi-bhujia-400g-pack-of-1-pouch-1-bikaji-original-imag9uc43syqwgz4.jpeg?q=80": "दोहरी फोटो",
+   "https://rukminim3.flixcart.com/image/480/480/kxdl3m80/snack-savourie/l/r/c/400-boondi-bhujia-400g-pack-of-1-pouch-1-bikaji-original-imag9uc43syqwgz4.jpeg?q=20": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8905950003793": {
+  "name": "BIKAJI MOONG DAL ₹10",
+  "files": [],
+  "pages": {
+   "https://www.bikaji.com/moong-dal.html": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bikaji.com/pub/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/0/4/04_-moong-dal-domestic_400g_-fop.png": "300px से छोटी (212×265)"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906005503084": {
+  "name": "BIKAJI SADABAHAR SOANPAPDI 450 G",
+  "files": [
+   {
+    "f": "b8906005503084_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/sweet-mithai/w/k/q/450-sadabahar-soanpapdi-1-soan-papdi-bikaji-original-imahdvcmwgbhbu3y.jpeg?q=70",
+    "page": "https://www.flipkart.com/bikaji-sadabahar-soanpapdi/p/itm0cf78c39dc446",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1255,
+    "kb": 36.7,
+    "dh": "443d0d67231f0d71",
+    "sha": "51123b28",
+    "ts": 1797277277
+   },
+   {
+    "f": "b8906005503084_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/toothpaste/r/x/5/77-fresh-mint-daily-care-77g-1-herbal-sensodyne-original-imahcsxvj9wtqz3h.jpeg?q=70",
+    "page": "https://www.flipkart.com/bikaji-sadabahar-soanpapdi/p/itm0cf78c39dc446",
+    "host": "www.flipkart.com",
+    "w": 1417,
+    "h": 1500,
+    "kb": 26.6,
+    "dh": "f08c8e96968e8cf0",
+    "sha": "ccff0500",
+    "ts": 1797277281
+   },
+   {
+    "f": "b8906005503084_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/sweet-mithai/j/m/c/450-sadabahar-soanpapdi-1-soan-papdi-bikaji-original-imahdvcmbgr6kkau.jpeg?q=70",
+    "page": "https://www.flipkart.com/bikaji-sadabahar-soanpapdi/p/itm0cf78c39dc446",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1255,
+    "kb": 37.0,
+    "dh": "09652524314d4d11",
+    "sha": "f6a11c6a",
+    "ts": 1797277285
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/bikaji-sadabahar-soanpapdi/p/itm0cf78c39dc446": "4 फोटो-लिंक",
+   "https://www.flipkart.com/bikaji-aslee-bikaneri-sadabahar-soan-papdi-450g-pack-1-box/p/itmffjadwhz3fjyf": "4 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8905950003908": {
+  "name": "BIKAJI SOYA STICKS MASALA MUNCH ₹10",
+  "files": [
+   {
+    "f": "b8905950003908_1.jpg",
+    "url": "https://www.bikaji.com/pub/media/wysiwyg/Soya-Sticks_200g-NF-_-NI-Updated.png",
+    "page": "https://www.bikaji.com/soya-sticks-masala-munch.html",
+    "host": "www.bikaji.com",
+    "w": 448,
+    "h": 560,
+    "kb": 36.8,
+    "dh": "0a32161626261606",
+    "sha": "e93384ba",
+    "ts": 1797277297
+   }
+  ],
+  "pages": {
+   "https://www.bikaji.com/soya-sticks-masala-munch.html": "2 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bikaji.com/pub/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/s/o/soya-sticks_200g_fop.png": "300px से छोटी (212×265)"
+  },
+  "why": ""
+ },
+ "b8905950003632": {
+  "name": "BIKAJI NAVRATAN MIX 400G",
+  "files": [
+   {
+    "f": "b8905950003632_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/30011831_3-bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/30011831/bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.9,
+    "dh": "2b3b3b2b330f071b",
+    "sha": "003146a2",
+    "ts": 1797277339
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/30011831/bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch/": "HTTP 403",
+   "https://www.bikaji.com/sub-kuch.html": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30011831_1-bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_2-bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_2.jpg": "HTTP 404",
+   "https://www.bikaji.com/pub/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/0/2/02_-sub-kuch-domestic_1kg_-fop.png": "300px से छोटी (212×265)"
+  },
+  "why": ""
+ },
+ "b8906030065502": {
+  "name": "FRUTIN'S CHILLI FLAKES 40 G",
+  "files": [],
+  "pages": {
+   "https://souqalbuhair.com/product/frutins-premium-chilli-flakes-40g/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906030065496": {
+  "name": "FRUTIN'S OREGANO LEAVES 30 G",
+  "files": [],
+  "pages": {
+   "https://www.vidyasagarfoods.com/product-description.php?prodid=228": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://www.indiamart.com/proddetail/oregano-2851774964573.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906030065519": {
+  "name": "FRUTIN'S PIZZA SPICE MIX 50 G",
+  "files": [],
+  "pages": {
+   "https://souqalbuhair.com/product/frutins-premium-pizza-spice-mix-50g/": "HTTP 403",
+   "https://www.indiamart.com/proddetail/pizza-spice-mix-2851843624997.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906030060606": {
+  "name": "FRUTIN'S VINEGAR 700 ML",
+  "files": [
+   {
+    "f": "b8906030060606_1.jpg",
+    "url": "https://assets.hyperpure.com/data/images/products/7d6ff4111e874f0ef2d61292bcd5ae10.png",
+    "page": "https://www.hyperpure.com/in/frutins-vinegar-synthetic-700-ml-bottle",
+    "host": "www.hyperpure.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 31.9,
+    "dh": "0c0c0c0c0c040c0c",
+    "sha": "3ee6d70b",
+    "ts": 1797278270
+   },
+   {
+    "f": "b8906030060606_2.jpg",
+    "url": "https://assets.hyperpure.com/data/images/products/2a65dc825d6273fc7a821b86f89573be.png",
+    "page": "https://www.hyperpure.com/in/frutins-vinegar-synthetic-700-ml-bottle",
+    "host": "www.hyperpure.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 37.8,
+    "dh": "498fd1d2d2d88241",
+    "sha": "6683da9e",
+    "ts": 1797278273
+   },
+   {
+    "f": "b8906030060606_3.jpg",
+    "url": "https://assets.hyperpure.com/data/images/products/f3f63aedab463c6fe9cb9707eb06037e.png",
+    "page": "https://www.hyperpure.com/in/frutins-vinegar-synthetic-700-ml-bottle",
+    "host": "www.hyperpure.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 36.8,
+    "dh": "0008330303330000",
+    "sha": "ff5846e2",
+    "ts": 1797278277
+   }
+  ],
+  "pages": {
+   "https://www.hyperpure.com/in/frutins-vinegar-synthetic-700-ml-bottle": "4 फोटो-लिंक",
+   "https://www.indiamart.com/proddetail/vinegar-synthetic-2851806841697.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906030060491": {
+  "name": "FRUTINS BABY CORN 400G TIN",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/400gm-frutins-baby-corn-2851540376755.html": "HTTP 429",
+   "https://www.indiamart.com/newmjtraders/sweet-corn.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906030061382": {
+  "name": "FRUTINS GOLD FRUIT COCKTAIL 840G TIN",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/fruit-cocktail-16118423855.html": "HTTP 429",
+   "https://www.indiamart.com/proddetail/fruit-cocktail-2851811190233.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906030061450": {
+  "name": "FRUTINS GOLD PINEAPPLE SLICES 840G TIN",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/840gm-frutin-canned-pineapple-slices-2851774849312.html": "HTTP 429",
+   "https://www.indiamart.com/proddetail/frutins-canned-pineapple-slices-2854915594133.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906030060057": {
+  "name": "FRUTINS RED CHERRIES IN HEAVY SYRUP 830G",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/frutins-red-cherry-with-stem-830g-2854638111912.html": "HTTP 429",
+   "https://www.indiamart.com/proddetail/frutins-red-cherries-2854916329512.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8904389815960": {
+  "name": "SHAPE CARS STATIONERY GIFT SET",
+  "files": [
+   {
+    "f": "b8904389815960_1.jpg",
+    "url": "https://raajkart.com/media/catalog/product/cache/378cf9a83101843e5b8b1271b991c285/s/h/shape_diy_stationery_gift_set_cars_art_no._a390701.jpeg",
+    "page": "https://raajkart.com/shape-diy-coloring-glasses-gift-set-unicorn-magic-art-no-a390301-2.html",
+    "host": "raajkart.com",
+    "w": 667,
+    "h": 1000,
+    "kb": 37.9,
+    "dh": "171f27272b333333",
+    "sha": "d89069aa",
+    "ts": 1797278521
+   }
+  ],
+  "pages": {
+   "https://www.sanglimart.com/product-details/shape-cars-gift-set": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://raajkart.com/shape-diy-coloring-glasses-gift-set-unicorn-magic-art-no-a390301-2.html": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/s/h/shape_diy_stationery_gift_set_cars_art_no._a390701.jpeg": "300px से छोटी (265×265)",
+   "https://raajkart.com/media/catalog/product/cache/60ae974203f5e7a1e352abca2554d4ea/s/h/shape_diy_stationery_gift_set_cars_art_no._a390701.jpeg": "300px से छोटी (50×75)"
+  },
+  "why": ""
+ },
+ "b7622202818400": {
+  "name": "CADBURY 5 STAR 20.2G",
+  "files": [
+   {
+    "f": "b7622202818400_1.jpg",
+    "url": "https://www.sssupermart.com/wp-content/uploads/2025/12/29821834-1764739374521.png",
+    "page": "https://www.sssupermart.com/product/cadbury-5-star-20-2g/",
+    "host": "www.sssupermart.com",
+    "w": 810,
+    "h": 810,
+    "kb": 38.5,
+    "dh": "7179337133337971",
+    "sha": "cc8db407",
+    "ts": 1797278540
+   },
+   {
+    "f": "b7622202818400_2.jpg",
+    "url": "https://www.sssupermart.com/wp-content/uploads/2025/12/29821834-1764739374512.png",
+    "page": "https://www.sssupermart.com/product/cadbury-5-star-20-2g/",
+    "host": "www.sssupermart.com",
+    "w": 509,
+    "h": 509,
+    "kb": 34.8,
+    "dh": "414d434307010101",
+    "sha": "897ab974",
+    "ts": 1797278544
+   },
+   {
+    "f": "b7622202818400_3.jpg",
+    "url": "https://www.sssupermart.com/wp-content/uploads/2025/12/29821834-1764739375340.png",
+    "page": "https://www.sssupermart.com/product/cadbury-5-star-20-2g/",
+    "host": "www.sssupermart.com",
+    "w": 825,
+    "h": 825,
+    "kb": 37.5,
+    "dh": "254949696d6d2703",
+    "sha": "c1983352",
+    "ts": 1797278548
+   }
+  ],
+  "pages": {
+   "https://www.sssupermart.com/product/cadbury-5-star-20-2g/": "7 फोटो-लिंक",
+   "https://getdropin.in/products/cadbury-5-star-chocolate-bar-202-g-1/": "1 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b7622202818363": {
+  "name": "CADBURY DAIRY MILK 20",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/281026/cadbury-dairy-milk-chocolate-24-g-pouch/": "HTTP 403",
+   "https://www.zepto.com/pn/cadbury-dairy-milk-chocolate-bar-pack/pvid/ec75d477-2f83-4015-92bd-57dc0f777076": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/281026_1-cadbury-dairy-milk-chocolate-24-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/281026_2-cadbury-dairy-milk-chocolate-24-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/281026_3-cadbury-dairy-milk-chocolate-24-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/281026_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/281026_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b7622202346385": {
+  "name": "CADBURY DAIRY MILK RS 100",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/281026/cadbury-dairy-milk-chocolate-24-g-pouch/": "HTTP 403",
+   "https://in-hi.openfoodfacts.org/product/7622202346385/cadbury-dairy-milk": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/281026_1-cadbury-dairy-milk-chocolate-24-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/281026_2-cadbury-dairy-milk-chocolate-24-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/281026_3-cadbury-dairy-milk-chocolate-24-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/281026_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/281026_2.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/762/220/234/6385/front_en.10.200.jpg": "300px से छोटी (151×200)"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b7622202343490": {
+  "name": "CADBURY DAIRY MILK SILK OREO 60",
+  "files": [
+   {
+    "f": "b7622202343490_1.jpg",
+    "url": "https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/67b2fbfb838a73307e8e8494/8901233022994_2-640x640.png",
+    "page": "",
+    "host": "www.mystore.in",
+    "w": 640,
+    "h": 640,
+    "kb": 39.5,
+    "dh": "0e0e0e0e0e1e0e0e",
+    "sha": "1cdf8f1e",
+    "ts": 1797278670
+   },
+   {
+    "f": "b7622202343490_2.jpg",
+    "url": "https://images.apollo247.in/pub/media/catalog/product/c/a/cad0357_1.jpg",
+    "page": "",
+    "host": "images.apollo247.in",
+    "w": 1200,
+    "h": 1200,
+    "kb": 36.7,
+    "dh": "060e0e1616160606",
+    "sha": "9816d14b",
+    "ts": 1797278673
+   }
+  ],
+  "pages": {
+   "https://www.mystore.in/en/product/cadbury-dairy-milk-silk-oreo-chocolate-bar-60-g": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://www.apollopharmacy.in/otc/cadb-choc-silk-oreo-60gm": "1 फोटो-लिंक",
+   "https://www.zepto.com/pn/cadbury-dairy-milk-chocolate-bar-pack/pvid/ec75d477-2f83-4015-92bd-57dc0f777076": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b7622202846816": {
+  "name": "CADBURY FUSE 43G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40091019/cadbury-fuse-chocolate-bar-48-g/": "HTTP 403",
+   "https://blinkit.com/prn/cadbury-fuse-peanut-caramel-chocolate-filled-bar/prid/336631": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40091019_1-cadbury-fuse-chocolate-bar-48-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40091019_2-cadbury-fuse-chocolate-bar-48-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40091019_3-cadbury-fuse-chocolate-bar-48-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40091019_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40091019_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8903553648434": {
+  "name": "RAM BANDHU CHILLI PICKLE 200 G JAR",
+  "files": [
+   {
+    "f": "b8903553648434_1.jpg",
+    "url": "https://www.rambandhu.com/wp-content/uploads/2020/04/Chilli-Pickle-FOP.jpg",
+    "page": "https://www.rambandhu.com/product/ram-bandhu-chilli-pickle/",
+    "host": "www.rambandhu.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 36.8,
+    "dh": "496161e361717131",
+    "sha": "96998037",
+    "ts": 1797278762
+   },
+   {
+    "f": "b8903553648434_2.jpg",
+    "url": "https://www.rambandhu.com/wp-content/uploads/2017/11/Chili-Pickle-1kg.jpg",
+    "page": "https://www.rambandhu.com/product/ram-bandhu-chilli-pickle/",
+    "host": "www.rambandhu.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.0,
+    "dh": "5b5b7159e0c0d051",
+    "sha": "201c51ed",
+    "ts": 1797278771
+   },
+   {
+    "f": "b8903553648434_3.jpg",
+    "url": "https://www.rambandhu.com/wp-content/uploads/2017/11/Chilli-Pickle-Ingredients.jpg",
+    "page": "https://www.rambandhu.com/product/ram-bandhu-chilli-pickle/",
+    "host": "www.rambandhu.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 36.7,
+    "dh": "5979797969716141",
+    "sha": "a16bb4f7",
+    "ts": 1797278775
+   }
+  ],
+  "pages": {
+   "https://www.rambandhu.com/product/ram-bandhu-chilli-pickle/": "7 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.rambandhu.com/product/ram-bandhu-chilli-pickle/#primaryimage": "फोटो नहीं खुली",
+   "https://www.rambandhu.com/wp-content/uploads/2017/11/Chili-Pickle-1kg-BOP.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8903553004131": {
+  "name": "RAM BANDHU GINGER GARLIC PASTE 100 G POUCH",
+  "files": [
+   {
+    "f": "b8903553004131_1.jpg",
+    "url": "https://www.rambandhu.com/wp-content/uploads/2017/11/Ginger-Garlic-Paste-200g-FOP-3.jpg",
+    "page": "https://www.rambandhu.com/product/temptin-ginger-garlic-paste/",
+    "host": "www.rambandhu.com",
+    "w": 556,
+    "h": 748,
+    "kb": 35.6,
+    "dh": "0e1f1e1a0f1f0f1e",
+    "sha": "4abe0b9c",
+    "ts": 1797278791
+   },
+   {
+    "f": "b8903553004131_2.jpg",
+    "url": "https://www.rambandhu.com/wp-content/uploads/2017/11/Ginger-Garlic-Paste-200g-BOP-1.jpg",
+    "page": "https://www.rambandhu.com/product/temptin-ginger-garlic-paste/",
+    "host": "www.rambandhu.com",
+    "w": 2083,
+    "h": 2083,
+    "kb": 39.9,
+    "dh": "0f1b1b1b1b1f0f1e",
+    "sha": "6a28972c",
+    "ts": 1797278796
+   },
+   {
+    "f": "b8903553004131_3.jpg",
+    "url": "https://www.rambandhu.com/wp-content/uploads/2017/11/03-159.png",
+    "page": "https://www.rambandhu.com/product/temptin-ginger-garlic-paste/",
+    "host": "www.rambandhu.com",
+    "w": 966,
+    "h": 1072,
+    "kb": 39.3,
+    "dh": "000101054d410100",
+    "sha": "2e028735",
+    "ts": 1797278800
+   }
+  ],
+  "pages": {
+   "https://www.rambandhu.com/product/temptin-ginger-garlic-paste/": "7 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.rambandhu.com/product/temptin-ginger-garlic-paste/#primaryimage": "फोटो नहीं खुली"
+  },
+  "why": ""
+ },
+ "b8903553002847": {
+  "name": "RAM BANDHU HIRVI MIRCHI THECHA GREEN CHILLI GARLIC CHUTNEY 100 G",
+  "files": [
+   {
+    "f": "b8903553002847_1.jpg",
+    "url": "https://www.rambandhu.com/wp-content/uploads/2025/06/1-11.jpg",
+    "page": "https://www.rambandhu.com/product/ram-bandhu-green-chilli-garlic-chutney-thecha/",
+    "host": "www.rambandhu.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 38.2,
+    "dh": "0e0e0e0e0e0e3232",
+    "sha": "dc4f0a44",
+    "ts": 1797278816
+   },
+   {
+    "f": "b8903553002847_2.jpg",
+    "url": "https://www.rambandhu.com/wp-content/uploads/2025/06/2-11.jpg",
+    "page": "https://www.rambandhu.com/product/ram-bandhu-green-chilli-garlic-chutney-thecha/",
+    "host": "www.rambandhu.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.0,
+    "dh": "2a222a2a2a22160e",
+    "sha": "e21a3ff9",
+    "ts": 1797278820
+   },
+   {
+    "f": "b8903553002847_3.jpg",
+    "url": "https://www.rambandhu.com/wp-content/uploads/2025/06/3-11.jpg",
+    "page": "https://www.rambandhu.com/product/ram-bandhu-green-chilli-garlic-chutney-thecha/",
+    "host": "www.rambandhu.com",
+    "w": 2083,
+    "h": 2083,
+    "kb": 39.0,
+    "dh": "003c1f1773451540",
+    "sha": "0ff6dcd1",
+    "ts": 1797278824
+   }
+  ],
+  "pages": {
+   "https://www.rambandhu.com/product/ram-bandhu-green-chilli-garlic-chutney-thecha/": "9 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.rambandhu.com/product/ram-bandhu-green-chilli-garlic-chutney-thecha/#primaryimage": "फोटो नहीं खुली"
+  },
+  "why": ""
+ },
+ "b8903553601439": {
+  "name": "RAM BANDHU MANGO PICKLE 200 G JAR",
+  "files": [
+   {
+    "f": "b8903553601439_1.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/0000000004923394141.jpg.ea2949409e.jpg",
+    "page": "https://www.jiomart.com/product/ram-bandhu-mango-pickle-200-g-mffnaz-7544491",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.6,
+    "dh": "060e0e06172b2b2b",
+    "sha": "133390b8",
+    "ts": 1797278842
+   },
+   {
+    "f": "b8903553601439_2.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/0000000004923394142.jpg.131bfc371a.jpg",
+    "page": "https://www.jiomart.com/product/ram-bandhu-mango-pickle-200-g-mffnaz-7544491",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.2,
+    "dh": "0606220606161717",
+    "sha": "2e396f3b",
+    "ts": 1797278846
+   },
+   {
+    "f": "b8903553601439_3.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/00000000049233941414.jpg.9e64884188.jpg",
+    "page": "https://www.jiomart.com/product/ram-bandhu-mango-pickle-200-g-mffnaz-7544491",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 37.8,
+    "dh": "cc0f8f89c9c98796",
+    "sha": "d85df650",
+    "ts": 1797278851
+   }
+  ],
+  "pages": {
+   "https://www.jiomart.com/product/ram-bandhu-mango-pickle-200-g-mffnaz-7544491": "9 फोटो-लिंक",
+   "https://www.rambandhu.com/product/ram-bandhu-mango-pickle/": "8 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8903553601491": {
+  "name": "RAM BANDHU MANGO PICKLE 500 G JAR",
+  "files": [
+   {
+    "f": "b8903553601491_1.jpg",
+    "url": "https://www.rambandhu.com/wp-content/uploads/2017/11/Mango-Pickle-FOP.jpg",
+    "page": "https://www.rambandhu.com/product/ram-bandhu-mango-pickle/",
+    "host": "www.rambandhu.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 37.9,
+    "dh": "031135636190e1c1",
+    "sha": "a7400a7f",
+    "ts": 1797278870
+   },
+   {
+    "f": "b8903553601491_2.jpg",
+    "url": "https://www.rambandhu.com/wp-content/uploads/2017/11/Mango-Pickle-1kg.jpg",
+    "page": "https://www.rambandhu.com/product/ram-bandhu-mango-pickle/",
+    "host": "www.rambandhu.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 38.1,
+    "dh": "5d797365e1c1d051",
+    "sha": "51530c79",
+    "ts": 1797278877
+   },
+   {
+    "f": "b8903553601491_3.jpg",
+    "url": "https://www.rambandhu.com/wp-content/uploads/2017/11/Mango-Pickle-Ingredients.jpg",
+    "page": "https://www.rambandhu.com/product/ram-bandhu-mango-pickle/",
+    "host": "www.rambandhu.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 38.2,
+    "dh": "7971717171717171",
+    "sha": "41288cf3",
+    "ts": 1797278882
+   }
+  ],
+  "pages": {
+   "https://www.rambandhu.com/product/ram-bandhu-mango-pickle/": "8 फोटो-लिंक",
+   "https://www.zepto.com/pn/ram-bandhu-mango-pickle-pet-jar/pvid/00e9efb0-e4e0-4622-a889-d03da9854217": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://www.rambandhu.com/product/ram-bandhu-mango-pickle/#primaryimage": "फोटो नहीं खुली",
+   "https://www.rambandhu.com/wp-content/uploads/2017/11/Mango-Pickle-1kg-BOP.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8903553645433": {
+  "name": "RAM BANDHU MIXED PICKLE 200 G JAR",
+  "files": [
+   {
+    "f": "b8903553645433_1.jpg",
+    "url": "https://rkbazar.in/cdn/shop/products/58013_1_3f9a8e9a-ec23-4536-a13e-b9048540a959_1000x.jpg?v=1687923457",
+    "page": "https://rkbazar.in/products/ram-bandhu-mixed-pickle-200-g-1-s12",
+    "host": "rkbazar.in",
+    "w": 1000,
+    "h": 1000,
+    "kb": 38.6,
+    "dh": "0e161f1b1f2b2b33",
+    "sha": "80e9cdb1",
+    "ts": 1797278890
+   }
+  ],
+  "pages": {
+   "https://rkbazar.in/products/ram-bandhu-mixed-pickle-200-g-1-s12": "4 फोटो-लिंक"
+  },
+  "rej": {
+   "http://rkbazar.in/cdn/shop/products/58013_1_3f9a8e9a-ec23-4536-a13e-b9048540a959_1200x1200.jpg?v=1687923457": "दोहरी फोटो",
+   "https://rkbazar.in/cdn/shop/products/58013_1_3f9a8e9a-ec23-4536-a13e-b9048540a959_1200x1200.jpg?v=1687923457": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0693/4826/2198/products/58013_1_3f9a8e9a-ec23-4536-a13e-b9048540a959.jpg?v=1687923457": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8903553645495": {
+  "name": "RAM BANDHU MIXED PICKLE 500 G JAR",
+  "files": [
+   {
+    "f": "b8903553645495_1.jpg",
+    "url": "https://rkbazar.in/cdn/shop/products/58013_1_3f9a8e9a-ec23-4536-a13e-b9048540a959_1000x.jpg?v=1687923457",
+    "page": "https://rkbazar.in/products/ram-bandhu-mixed-pickle-200-g-1-s12",
+    "host": "rkbazar.in",
+    "w": 1000,
+    "h": 1000,
+    "kb": 38.6,
+    "dh": "0e161f1b1f2b2b33",
+    "sha": "80e9cdb1",
+    "ts": 1797278907
+   }
+  ],
+  "pages": {
+   "https://rkbazar.in/products/ram-bandhu-mixed-pickle-200-g-1-s12": "4 फोटो-लिंक",
+   "https://blinkit.com/prn/ram-bandhu-mixed-pickle/prid/609196": "छोड़ा — दूसरी जगह से काफ़ी फोटो"
+  },
+  "rej": {
+   "http://rkbazar.in/cdn/shop/products/58013_1_3f9a8e9a-ec23-4536-a13e-b9048540a959_1200x1200.jpg?v=1687923457": "दोहरी फोटो",
+   "https://rkbazar.in/cdn/shop/products/58013_1_3f9a8e9a-ec23-4536-a13e-b9048540a959_1200x1200.jpg?v=1687923457": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0693/4826/2198/products/58013_1_3f9a8e9a-ec23-4536-a13e-b9048540a959.jpg?v=1687923457": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8901207020001": {
+  "name": "DABUR GLUCOPLUS-C JUICY ORANGE 400G",
+  "files": [
+   {
+    "f": "b8901207020001_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/energy-sport-drink-mix/s/h/x/-original-imahkzff9bn8tbtz.jpeg?q=70",
+    "page": "https://www.flipkart.com/dabur-glucoplus-c-instant-energy-glucose-juicy-tasty-orange-powder-400g-jar-sports-drink/p/itme30eca666f462",
+    "host": "www.flipkart.com",
+    "w": 885,
+    "h": 1500,
+    "kb": 37.0,
+    "dh": "0617130733031f1f",
+    "sha": "0e27482b",
+    "ts": 1797278923
+   },
+   {
+    "f": "b8901207020001_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/energy-sport-drink-mix/3/f/g/-original-imahrhzgg8hme42s.jpeg?q=70",
+    "page": "https://www.flipkart.com/dabur-glucoplus-c-instant-energy-glucose-juicy-tasty-orange-powder-400g-jar-sports-drink/p/itme30eca666f462",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 38.7,
+    "dh": "4119683169510101",
+    "sha": "73de6fad",
+    "ts": 1797278927
+   },
+   {
+    "f": "b8901207020001_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/energy-sport-drink-mix/n/i/x/-original-imahkzffcwuckque.jpeg?q=70",
+    "page": "https://www.flipkart.com/dabur-glucoplus-c-instant-energy-glucose-juicy-tasty-orange-powder-400g-jar-sports-drink/p/itme30eca666f462",
+    "host": "www.flipkart.com",
+    "w": 885,
+    "h": 1500,
+    "kb": 38.5,
+    "dh": "061f1f0f1f1f1f0f",
+    "sha": "7c3e3911",
+    "ts": 1797278931
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/dabur-glucoplus-c-instant-energy-glucose-juicy-tasty-orange-powder-400g-jar-sports-drink/p/itme30eca666f462": "4 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-hajmola-mr-aam-pc": {
+  "name": "DABUR HAJMOLA MR AAM 1 PC",
+  "files": [
+   {
+    "f": "g-hajmola-mr-aam-pc_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/candy-mouth-freshener/v/f/z/-enriched-transparent-original-imahnexg5ptefh7g.png?q=70",
+    "page": "https://www.flipkart.com/dabur-hajmola-120-tablets-mr-aam-flavour-tasty-chatpata-ayurvedic-mango/p/itm06d6181702bb3",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 37.9,
+    "dh": "0e0e1f1f0e0e0e0e",
+    "sha": "3a438000",
+    "ts": 1797278965
+   },
+   {
+    "f": "g-hajmola-mr-aam-pc_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/candy-mouth-freshener/q/u/k/-original-imahnexgeyt9vbzu.jpeg?q=70",
+    "page": "https://www.flipkart.com/dabur-hajmola-120-tablets-mr-aam-flavour-tasty-chatpata-ayurvedic-mango/p/itm06d6181702bb3",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1348,
+    "kb": 37.3,
+    "dh": "2b3331716b333333",
+    "sha": "da63716c",
+    "ts": 1797278969
+   },
+   {
+    "f": "g-hajmola-mr-aam-pc_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/candy-mouth-freshener/9/w/4/-original-imahnexg5j6rrths.jpeg?q=70",
+    "page": "https://www.flipkart.com/dabur-hajmola-120-tablets-mr-aam-flavour-tasty-chatpata-ayurvedic-mango/p/itm06d6181702bb3",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.6,
+    "dh": "7533337333156153",
+    "sha": "7e6e1c60",
+    "ts": 1797278973
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/dabur-hajmola-120-tablets-mr-aam-flavour-tasty-chatpata-ayurvedic-mango/p/itm06d6181702bb3": "6 फोटो-लिंक",
+   "https://blinkit.com/prn/dabur-hajmola-tasty-digestive-tablets-mr-aam/prid/567677": "HTTP 403"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901765085351": {
+  "name": "FLAIR CREATIVES AVENGERS STATIONERY KIT-150",
+  "files": [
+   {
+    "f": "b8901765085351_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/pen/n/p/y/8901765085351-flair-original-imahdmzfng2kphsa.jpeg?q=70",
+    "page": "https://www.flipkart.com/flair-marvel-avengers-stationery-set/p/itm282809c88755e",
+    "host": "www.flipkart.com",
+    "w": 1300,
+    "h": 1500,
+    "kb": 39.8,
+    "dh": "074b093939657163",
+    "sha": "b47a7c92",
+    "ts": 1797278982
+   },
+   {
+    "f": "b8901765085351_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/pen/7/q/s/8901765085351-flair-original-imahdmzfuhj4r8zs.jpeg?q=70",
+    "page": "https://www.flipkart.com/flair-marvel-avengers-stationery-set/p/itm282809c88755e",
+    "host": "www.flipkart.com",
+    "w": 1334,
+    "h": 1500,
+    "kb": 35.9,
+    "dh": "0f2b530b67575341",
+    "sha": "fb7c07ef",
+    "ts": 1797278986
+   }
+  ],
+  "pages": {
+   "https://www.flipkart.com/flair-marvel-avengers-stationery-set/p/itm282809c88755e": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://rukminim3.flixcart.com/image/300/300/xif0q/pen/n/p/y/8901765085351-flair-original-imahdmzfng2kphsa.jpeg": "300px से छोटी (260×300)"
+  },
+  "why": ""
+ },
+ "b8901765080493": {
+  "name": "FLAIR GOOD LUCK KIT",
+  "files": [
+   {
+    "f": "b8901765080493_1.jpg",
+    "url": "https://raajkart.com/media/catalog/product/cache/378cf9a83101843e5b8b1271b991c285/f/l/flair_creative_good_lunck_kit_.jpeg",
+    "page": "https://raajkart.com/flair-creative-good-lunck-kit.html",
+    "host": "raajkart.com",
+    "w": 512,
+    "h": 827,
+    "kb": 36.6,
+    "dh": "1b1b1717071b1b1f",
+    "sha": "baec5b03",
+    "ts": 1797279000
+   }
+  ],
+  "pages": {
+   "https://raajkart.com/flair-creative-good-lunck-kit.html": "3 फोटो-लिंक"
+  },
+  "rej": {
+   "https://raajkart.com/media/catalog/product/cache/ecec20e17625488f6eb4d0c26f956fd2/f/l/flair_creative_good_lunck_kit_.jpeg": "300px से छोटी (265×265)",
+   "https://raajkart.com/media/catalog/product/cache/60ae974203f5e7a1e352abca2554d4ea/f/l/flair_creative_good_lunck_kit_.jpeg": "300px से छोटी (50×81)"
+  },
+  "why": ""
+ },
+ "g-flair-mr-grip-ball-pen-blue-pc": {
+  "name": "FLAIR MR. GRIP BALL PEN BLUE",
+  "files": [
+   {
+    "f": "g-flair-mr-grip-ball-pen-blue-pc_1.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0523/9934/1736/files/FLJMG50BL.jpg?v=1721496184",
+    "page": "https://fetchnbuy.in/products/flair-mr-grip-ball-pen-50-pcs-jar-set-blue",
+    "host": "fetchnbuy.in",
+    "w": 1024,
+    "h": 1024,
+    "kb": 14.7,
+    "dh": "080c0c0c0c0c0c0c",
+    "sha": "5713ef2b",
+    "ts": 1797279016
+   },
+   {
+    "f": "g-flair-mr-grip-ball-pen-blue-pc_2.jpg",
+    "url": "https://www.giftsandpens.com/cdn/shop/files/Mr.GripBallPenBluePackof50..png?v=1790662253",
+    "page": "https://www.giftsandpens.com/products/flair-mr-grip-ball-pen-pack-of-50-ink-colour-blue",
+    "host": "www.giftsandpens.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 34.6,
+    "dh": "0a0a0a0a0a0a2a2a",
+    "sha": "860ea993",
+    "ts": 1797279019
+   },
+   {
+    "f": "g-flair-mr-grip-ball-pen-blue-pc_3.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0660/0448/4196/files/Mr.GripBallPenBluePackof50.png?v=1790662253",
+    "page": "https://www.giftsandpens.com/products/flair-mr-grip-ball-pen-pack-of-50-ink-colour-blue",
+    "host": "www.giftsandpens.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 38.9,
+    "dh": "0e061e1e16061717",
+    "sha": "da081b09",
+    "ts": 1797279028
+   }
+  ],
+  "pages": {
+   "https://fetchnbuy.in/products/flair-mr-grip-ball-pen-50-pcs-jar-set-blue": "1 फोटो-लिंक",
+   "https://www.giftsandpens.com/products/flair-mr-grip-ball-pen-pack-of-50-ink-colour-blue": "4 फोटो-लिंक"
+  },
+  "rej": {
+   "http://www.giftsandpens.com/cdn/shop/files/Mr.GripBallPenBluePackof50..png?v=1790662253": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0660/0448/4196/files/Mr.GripBallPenBluePackof50..png?v=1790662253": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-flair-super-glow-highlighter-1-pc-pc": {
+  "name": "FLAIR SUPER GLOW HIGHLIGHTER 1 PC",
+  "files": [
+   {
+    "f": "g-flair-super-glow-highlighter-1-pc-pc_1.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/2mvfac/.j/pg/flair-highlighter-5-colour-2-800x500.jpg.26c01f563c.jpg",
+    "page": "https://www.jiomart.com/product/k-kataria-eshop-flair-fluorescent-highlighter-set-of-5-colors-mjhdt2-67696668",
+    "host": "www.jiomart.com",
+    "w": 1632,
+    "h": 1020,
+    "kb": 37.3,
+    "dh": "533335353737171f",
+    "sha": "d8274ed5",
+    "ts": 1797279066
+   },
+   {
+    "f": "g-flair-super-glow-highlighter-1-pc-pc_2.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/2mvfac/.j/pg/flair-highlighter-5-colour-1000x1000.jpg.283c291f1c.jpg",
+    "page": "https://www.jiomart.com/product/k-kataria-eshop-flair-fluorescent-highlighter-set-of-5-colors-mjhdt2-67696668",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 39.8,
+    "dh": "1b3b2d2d33131be0",
+    "sha": "a89f3f62",
+    "ts": 1797279071
+   }
+  ],
+  "pages": {
+   "https://www.jiomart.com/product/k-kataria-eshop-flair-fluorescent-highlighter-set-of-5-colors-mjhdt2-67696668": "2 फोटो-लिंक",
+   "https://www.indiamart.com/proddetail/flair-super-glow-highlighter-2859266792788.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906007285025": {
+  "name": "FORTUNE BESAN 1KG",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/30005415/fortune-chana-besan-made-from-100-chana-dal-100-taste-1-kg-pouch/": "HTTP 403",
+   "https://www.fortunefoods.com/fortune-chana-besan/": "2 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30005415_1-fortune-chana-besan-made-from-100-chana-dal-100-taste-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30005415_2-fortune-chana-besan-made-from-100-chana-dal-100-taste-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30005415_3-fortune-chana-besan-made-from-100-chana-dal-100-taste-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30005415_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30005415_2.jpg": "HTTP 404",
+   "https://www.fortunefoods.com/wp-content/uploads/2022/12/Besan.png": "300px से छोटी (225×265)",
+   "https://www.fortunefoods.com/sites/default/files/Besan-1kg-FOP_0.png": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906007285018": {
+  "name": "FORTUNE BESAN 500G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/30005415/fortune-chana-besan-made-from-100-chana-dal-100-taste-1-kg-pouch/": "HTTP 403",
+   "https://www.fortunefoods.com/fortune-chana-besan/": "2 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30005415_1-fortune-chana-besan-made-from-100-chana-dal-100-taste-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30005415_2-fortune-chana-besan-made-from-100-chana-dal-100-taste-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30005415_3-fortune-chana-besan-made-from-100-chana-dal-100-taste-1-kg-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30005415_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30005415_2.jpg": "HTTP 404",
+   "https://www.fortunefoods.com/wp-content/uploads/2022/12/Besan.png": "300px से छोटी (225×265)",
+   "https://www.fortunefoods.com/sites/default/files/Besan-1kg-FOP_0.png": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906007288095": {
+  "name": "FORTUNE KACHI GHANI MUSTARD OIL 1 L",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/276756/fortune-fortune-premium-kachi-ghani-pure-mustard-oil-1l-pet-bottle/?nc=pb&t_pos_item=1": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/276756_1-fortune-fortune-premium-kachi-ghani-pure-mustard-oil-1l-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/276756_2-fortune-fortune-premium-kachi-ghani-pure-mustard-oil-1l-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/276756_3-fortune-fortune-premium-kachi-ghani-pure-mustard-oil-1l-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/276756_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/276756_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906007280105": {
+  "name": "FORTUNE SOYA HEALTH REFINED SOYABEAN OIL 15 KG TIN",
+  "files": [
+   {
+    "f": "b8906007280105_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/600/728/0105/front_en.3.400.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906007280105",
+    "host": "world.openfoodfacts.org",
+    "w": 300,
+    "h": 400,
+    "kb": 26.4,
+    "dh": "2303130313130b03",
+    "sha": "8f66e9a3",
+    "ts": 1797279268
+   }
+  ],
+  "pages": {
+   "https://blinkit.com/prn/fortune-soya-health-refined-soyabean-oil/prid/52": "HTTP 403"
+  },
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/600/728/0105/1.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8906007280044": {
+  "name": "FORTUNE SOYA HEALTH REFINED SOYABEAN OIL 800 G",
+  "files": [
+   {
+    "f": "b8906007280044_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/edible-oil/c/3/z/-original-imahtngnngdtahnw.jpeg?q=70",
+    "page": "https://www.flipkart.com/fortune-soya-health-refined-soyabean-oil-pouch/p/itm02c0a242f0642",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.2,
+    "dh": "7d7171696468ffff",
+    "sha": "a9dc327c",
+    "ts": 1797279356
+   },
+   {
+    "f": "b8906007280044_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/edible-oil/l/u/q/-original-imahtngz2qwqfx8g.jpeg?q=70",
+    "page": "https://www.flipkart.com/fortune-soya-health-refined-soyabean-oil-pouch/p/itm02c0a242f0642",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 35.3,
+    "dh": "4d6179796462cfff",
+    "sha": "f3afafe8",
+    "ts": 1797279361
+   },
+   {
+    "f": "b8906007280044_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/edible-oil/j/1/i/-original-imahtngnhvy5sxvp.jpeg?q=70",
+    "page": "https://www.flipkart.com/fortune-soya-health-refined-soyabean-oil-pouch/p/itm02c0a242f0642",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.4,
+    "dh": "7b67ccc8287affff",
+    "sha": "cccf7958",
+    "ts": 1797279366
+   }
+  ],
+  "pages": {
+   "https://www.indiamart.com/proddetail/800g-fortune-refined-soyabean-oil-bottle-2859118938191.html": "HTTP 429",
+   "https://www.flipkart.com/fortune-soya-health-refined-soyabean-oil-pouch/p/itm02c0a242f0642": "6 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8906060950649": {
+  "name": "PELICAN DOODH ELAICHI CANDY PACKET",
+  "files": [
+   {
+    "f": "b8906060950649_1.jpg",
+    "url": "https://www.thumbsfrog.com/1039580/product/doodh-elaichi-1673353171.JPG",
+    "page": "https://www.pelicanconfpvtltd.com/products/doodh-elaichi.html",
+    "host": "www.pelicanconfpvtltd.com",
+    "w": 800,
+    "h": 800,
+    "kb": 39.9,
+    "dh": "454f0e0f31717171",
+    "sha": "7a84250e",
+    "ts": 1797279402
+   }
+  ],
+  "pages": {
+   "https://www.pelicanconfpvtltd.com/products/doodh-elaichi.html": "1 फोटो-लिंक",
+   "https://www.indiamart.com/pelican-confectioners-pvt-ltd/rusk-toast.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8909081010644": {
+  "name": "AASHIRVAAD SHUDH CHAKKI ATTA 5KG",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40127506/aashirvaad-shudh-chakki-atta-5-kg/": "HTTP 403",
+   "https://svsmartmart.in/product/3616": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40127506_1-aashirvaad-shudh-chakki-atta-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_2-aashirvaad-shudh-chakki-atta-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_3-aashirvaad-shudh-chakki-atta-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901393018752": {
+  "name": "ALPENLIEBE CARAMEL STICK",
+  "files": [
+   {
+    "f": "b8901393018752_1.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0523/9934/1736/products/1641457328418copy.jpg?v=1643781619",
+    "page": "https://fetchnbuy.in/products/alpenliebe-rich-milky-caramel-toffee-28gm",
+    "host": "fetchnbuy.in",
+    "w": 2448,
+    "h": 2448,
+    "kb": 24.9,
+    "dh": "0000000033335100",
+    "sha": "3aab13ee",
+    "ts": 1797279503
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40094206/alpenliebe-gold-caramel-candy-stick-36-g/": "HTTP 403",
+   "https://fetchnbuy.in/products/alpenliebe-rich-milky-caramel-toffee-28gm": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40094206_1-alpenliebe-gold-caramel-candy-stick-36-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40094206_2-alpenliebe-gold-caramel-candy-stick-36-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40094206_3-alpenliebe-gold-caramel-candy-stick-36-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40094206_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40094206_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "b8901393018769": {
+  "name": "ALPENLIEBE CREAM STRAWBERRY STICK",
+  "files": [],
+  "pages": {
+   "https://fetchnbuy.in/products/alpenliebe-gold-cream-strawberry-flavor-28gm": "1 फोटो-लिंक",
+   "https://daarulkitab.com/shop/uncategorized/alpenliebe-cream-strawberry-flavour-24-8g/": "HTTP 404"
+  },
+  "rej": {
+   "https://cdn.shopify.com/s/files/1/0523/9934/1736/products/31skrgcw69L._PIbundle-15_TopRight_0_0_AA320SH20.jpg?v=1641457267": "300px से छोटी (320×121)"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8904000925832": {
+  "name": "ANCHOR TOOTHBRUSH",
+  "files": [
+   {
+    "f": "b8904000925832_1.jpg",
+    "url": "https://cdn01.pharmeasy.in/dam/products_otc/D83108/anchor-clean-amp-care-tooth-brush-1-2-1632780412.jpg",
+    "page": "https://pharmeasy.in/health-care/products/anchor-clean-amp-care-tooth-brush-1-3026484",
+    "host": "pharmeasy.in",
+    "w": 1500,
+    "h": 1500,
+    "kb": 31.2,
+    "dh": "0c0c0c0c0c0c0c0c",
+    "sha": "32b6206c",
+    "ts": 1797279626
+   }
+  ],
+  "pages": {
+   "https://pharmeasy.in/health-care/products/anchor-clean-amp-care-tooth-brush-1-3026484": "1 फोटो-लिंक",
+   "https://sastasundar.com/order-otc/anchor-bi-level-hard-toothbrush-rhcsyz7": "7 फोटो-लिंक"
+  },
+  "rej": {
+   "https://asset.sastasundar.com/incom/images/product/thumb/Anchor-BI-Level-Hard-Toothbrush-1662014368-10104219-1.jpg": "300px से छोटी (170×170)",
+   "https://asset.sastasundar.com/incom/images/product/thumb/Anchor-BI-Level-Hard-Toothbrush-1662014370-10104219-2.jpg": "300px से छोटी (170×170)",
+   "https://asset.sastasundar.com/incom/images/product/thumb/Anchor-BI-Level-Hard-Toothbrush-1662014372-10104219-3.jpg": "300px से छोटी (170×170)",
+   "https://asset.sastasundar.com/incom/images/product/thumb/Anchor-BI-Level-Hard-Toothbrush-1662014374-10104219-4.jpg": "300px से छोटी (170×170)",
+   "https://asset.sastasundar.com/incom/images/product/thumb/Anchor-BI-Level-Hard-Toothbrush-1662014375-10104219-5.jpg": "300px से छोटी (170×170)",
+   "https://asset.sastasundar.com/incom/images/product/thumb/Anchor-BI-Level-Hard-Toothbrush-1662014377-10104219-6.jpg": "300px से छोटी (170×170)",
+   "https://asset.sastasundar.com/incom/images/product/thumb/Anchor-BI-Level-Hard-Toothbrush-1663156112-10104219-7.jpg": "300px से छोटी (170×170)"
+  },
+  "why": ""
+ },
+ "g-apsara-non-dust-eraser-1-pc-pc": {
+  "name": "APSARA NON DUST ERASER 1 PC",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/apsara-non-dust-erasers-2857377798191.html": "HTTP 429",
+   "https://blinkit.com/prn/apsara-non-dust-eraser-white/prid/485925": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-apsara-platinum-extra-dark-pencils-1-pc-pc": {
+  "name": "APSARA PLATINUM EXTRA DARK PENCIL 1 PC",
+  "files": [
+   {
+    "f": "g-apsara-platinum-extra-dark-pencils-1-pc-pc_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40010702_1-apsara-platinum-extra-dark-pencils-10-pcs.jpg",
+    "page": "https://www.bigbasket.com/pd/40010702/apsara-platinum-extra-dark-pencils-10-pcs/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 13.5,
+    "dh": "000002061e800000",
+    "sha": "dd263a94",
+    "ts": 1797279764
+   },
+   {
+    "f": "g-apsara-platinum-extra-dark-pencils-1-pc-pc_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40010702_2-apsara-platinum-extra-dark-pencils-10-pcs.jpg",
+    "page": "https://www.bigbasket.com/pd/40010702/apsara-platinum-extra-dark-pencils-10-pcs/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 18.3,
+    "dh": "0000007363000000",
+    "sha": "b8e5ab14",
+    "ts": 1797279769
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40010702/apsara-platinum-extra-dark-pencils-10-pcs/": "HTTP 403",
+   "https://www.indiamart.com/proddetail/apsara-platinum-pencil-23434404473.html": "HTTP 429"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40010702_3-apsara-platinum-extra-dark-pencils-10-pcs.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40010702_1.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40010702_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b4987176177490": {
+  "name": "ARIEL MATIC 1 KG",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40097082/ariel-matic-detergent-washing-powder-top-load-1-kg/": "HTTP 403",
+   "https://www.tmdbasket.com/index.php?route=product/product&product_id=4031": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40097082_1-ariel-matic-detergent-washing-powder-top-load-1-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40097082_2-ariel-matic-detergent-washing-powder-top-load-1-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40097082_3-ariel-matic-detergent-washing-powder-top-load-1-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40097082_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40097082_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8906005502322": {
+  "name": "BIKAJI CLASSIC SALTED CHIPS ₹10",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/bikaji-classic-salted-yellow-chips-mrp-10-2857587674391.html": "HTTP 429",
+   "https://world.openfoodfacts.org/product/8906005502322/bikaji-potato-chips-classic-salted-40gm": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8905950004011": {
+  "name": "BIKAJI PEANUTS CLASSIC SALTED ₹10",
+  "files": [],
+  "pages": {
+   "https://www.bikaji.com/classic-salted-peanuts.html": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bikaji.com/pub/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/0/3/03_-front-classic-salted-peanuts-domestic_200g--size-w-448-pxl-x-h-560-pxl.png": "300px से छोटी (212×265)"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901414000896": {
+  "name": "BIKANO KAJU MIXTURE",
+  "files": [
+   {
+    "f": "b8901414000896_1.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/0000000004900067631.jpg.1174bf9da3.jpg",
+    "page": "https://www.jiomart.com/product/bikano-kaju-mixture-200-g-mffnc9-7546965",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 36.1,
+    "dh": "1b3b3f333b372b3b",
+    "sha": "a6941ba3",
+    "ts": 1797279931
+   },
+   {
+    "f": "b8901414000896_2.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/0000000004900067632.jpg.f8a0b30a50.jpg",
+    "page": "https://www.jiomart.com/product/bikano-kaju-mixture-200-g-mffnc9-7546965",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 36.8,
+    "dh": "3b3b3b3b333b3b3f",
+    "sha": "0bf80a51",
+    "ts": 1797279936
+   },
+   {
+    "f": "b8901414000896_3.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/00000000049000676314.jpg.b7e90bc3bb.jpg",
+    "page": "https://www.jiomart.com/product/bikano-kaju-mixture-200-g-mffnc9-7546965",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 37.6,
+    "dh": "0545232501613511",
+    "sha": "774ca13c",
+    "ts": 1797279940
+   }
+  ],
+  "pages": {
+   "https://www.jiomart.com/product/bikano-kaju-mixture-200-g-mffnc9-7546965": "7 फोटो-लिंक",
+   "https://www.tmdbasket.com/index.php?route=product/product&product_id=1385": "HTTP 403"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901414000285": {
+  "name": "BIKANO KHATTA MEETHA 400 G + 100 G EXTRA",
+  "files": [
+   {
+    "f": "b8901414000285_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/141/400/0285/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901414000285",
+    "host": "world.openfoodfacts.org",
+    "w": 1706,
+    "h": 3264,
+    "kb": 37.3,
+    "dh": "0606060606060616",
+    "sha": "e4ba5064",
+    "ts": 1797280019
+   },
+   {
+    "f": "b8901414000285_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/141/400/0285/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901414000285",
+    "host": "world.openfoodfacts.org",
+    "w": 1067,
+    "h": 4608,
+    "kb": 35.3,
+    "dh": "0c0c0c0c0c0c0c0c",
+    "sha": "c3a0e57c",
+    "ts": 1797280035
+   },
+   {
+    "f": "b8901414000285_3.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/141/400/0285/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901414000285",
+    "host": "world.openfoodfacts.org",
+    "w": 3855,
+    "h": 2078,
+    "kb": 36.9,
+    "dh": "00d1d3f2eeebc100",
+    "sha": "75c8c33e",
+    "ts": 1797280048
+   }
+  ],
+  "pages": {
+   "https://www.tmdbasket.com/index.php?route=product/product&product_id=1384": "HTTP 403",
+   "https://souqalbuhair.com/product/bikano-khatta-meetha-400g/": "HTTP 403"
+  },
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/141/400/0285/front_en.3.400.jpg": "300px से छोटी (209×400)"
+  },
+  "why": ""
+ },
+ "b8901414015517": {
+  "name": "BIKANO SHAHI MIXTURE",
+  "files": [
+   {
+    "f": "b8901414015517_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/141/401/5517/front_en.4.400.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901414015517",
+    "host": "world.openfoodfacts.org",
+    "w": 300,
+    "h": 400,
+    "kb": 35.1,
+    "dh": "2b232b232b231b2b",
+    "sha": "999d69aa",
+    "ts": 1797280090
+   },
+   {
+    "f": "b8901414015517_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/141/401/5517/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901414015517",
+    "host": "world.openfoodfacts.org",
+    "w": 1275,
+    "h": 1700,
+    "kb": 37.1,
+    "dh": "373737373f333b3f",
+    "sha": "de440387",
+    "ts": 1797280098
+   }
+  ],
+  "pages": {
+   "https://tmdbasket.tmdsuite.com/bikano-shahi-mixture-400g-100g-4043": "HTTP 404",
+   "https://souqalbuhair.com/product/bikano-shahi-mixture-namkeen-400g/": "HTTP 403"
+  },
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/141/401/5517/1.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8906017290040": {
+  "name": "BISLERI PACKAGED DRINKING WATER 1L",
+  "files": [
+   {
+    "f": "b8906017290040_1.jpg",
+    "url": "https://image.aapkabazar.co/product/1604/1701778343221.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/1604/pd/bisleri-drinking-water-1-ltr",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 15.5,
+    "dh": "0c0c140c0c0c0c0c",
+    "sha": "41733fbd",
+    "ts": 1797280151
+   },
+   {
+    "f": "b8906017290040_2.jpg",
+    "url": "https://image.aapkabazar.co/product/1604/1756363062491.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/1604/pd/bisleri-drinking-water-1-ltr",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 29.2,
+    "dh": "3131313333333333",
+    "sha": "f7620c23",
+    "ts": 1797280156
+   },
+   {
+    "f": "b8906017290040_3.jpg",
+    "url": "https://image.aapkabazar.co/product/1604/1756305238422.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/1604/pd/bisleri-drinking-water-1-ltr",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 37.5,
+    "dh": "1717370f4d4d4d0d",
+    "sha": "f0b53f63",
+    "ts": 1797280159
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/265875/bisleri-mineral-water-1-l-bottle/": "HTTP 403",
+   "https://aapkabazar.co/1604/pd/bisleri-drinking-water-1-ltr": "8 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/265875_1-bisleri-mineral-water-1-l-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265875_2-bisleri-mineral-water-1-l-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265875_3-bisleri-mineral-water-1-l-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265875_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265875_2.jpg": "HTTP 404",
+   "https://image.aapkabazar.co/product/1604/1701778347973.png?type=webp&width=600": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8906017290033": {
+  "name": "BISLERI PACKAGED DRINKING WATER 500ML",
+  "files": [
+   {
+    "f": "b8906017290033_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/265876_2-bisleri-mineral-water-500-ml-bottle.jpg",
+    "page": "https://www.bigbasket.com/pd/265876/bisleri-mineral-water-500-ml-bottle/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 28.7,
+    "dh": "3131333333313333",
+    "sha": "ac1ff15f",
+    "ts": 1797280198
+   },
+   {
+    "f": "b8906017290033_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/265876_3-bisleri-mineral-water-500-ml-bottle.jpg",
+    "page": "https://www.bigbasket.com/pd/265876/bisleri-mineral-water-500-ml-bottle/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 15.0,
+    "dh": "0c0c0c0c0c0c0c0c",
+    "sha": "78e71519",
+    "ts": 1797280202
+   },
+   {
+    "f": "b8906017290033_3.jpg",
+    "url": "https://image.aapkabazar.co/product/4872/1696587212209.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/4872/pd/bisleri-drinking-water-500-ml",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 16.8,
+    "dh": "1414140c0c160c0c",
+    "sha": "436a16c9",
+    "ts": 1797280212
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/265876/bisleri-mineral-water-500-ml-bottle/": "HTTP 403",
+   "https://aapkabazar.co/4872/pd/bisleri-drinking-water-500-ml": "8 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/265876_1-bisleri-mineral-water-500-ml-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265876_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265876_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8901248101103": {
+  "name": "BOROPLUS AYURVEDIC ANTISEPTIC CREAM 19 ML",
+  "files": [
+   {
+    "f": "b8901248101103_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/315438_3-boroplus-cream-antiseptic-19-ml-tube.jpg",
+    "page": "https://www.bigbasket.com/pd/315438/boroplus-cream-antiseptic-19-ml-tube/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 20.4,
+    "dh": "0c0e0e060e0c0c0e",
+    "sha": "818fe207",
+    "ts": 1797280255
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/315438/boroplus-cream-antiseptic-19-ml-tube/": "HTTP 403",
+   "https://nainji.in/product/boro-plus-antiseptic-cream-19ml/": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/315438_1-boroplus-cream-antiseptic-19-ml-tube.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_2-boroplus-cream-antiseptic-19-ml-tube.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "b7622202818462": {
+  "name": "CADBURY 5 STAR 20",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40017792/cadbury-5-star-chocolate-bar-40-g/": "HTTP 403",
+   "https://tmdbasket.tmdsuite.com/cadbury-5star-softer-bar-chocolate-35-2g-10310": "HTTP 404"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40017792_1-cadbury-5-star-chocolate-bar-40-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40017792_2-cadbury-5-star-chocolate-bar-40-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40017792_3-cadbury-5-star-chocolate-bar-40-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40017792_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40017792_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b7622202326080": {
+  "name": "CADBURY DAIRY MILK SILK OREO RS 215",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40097872/cadbury-dairy-milk-silk-oreo-130-g/": "HTTP 403",
+   "https://www.bi-mart.in/product/cadbury-silk-oreo-124-g/": "4 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40097872_1-cadbury-dairy-milk-silk-oreo-130-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40097872_2-cadbury-dairy-milk-silk-oreo-130-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40097872_3-cadbury-dairy-milk-silk-oreo-130-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40097872_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40097872_2.jpg": "HTTP 404",
+   "https://www.bi-mart.in/wp-content/uploads/2026/10/36599326-1790059888057.webp": "300px से छोटी (169×169)",
+   "https://www.bi-mart.in/wp-content/uploads/2026/10/36599356-1789737289229.webp": "300px से छोटी (169×169)",
+   "https://www.bi-mart.in/wp-content/uploads/2026/10/36599381-1789746800373.webp": "300px से छोटी (169×169)",
+   "https://www.bi-mart.in/wp-content/uploads/2026/10/36599429-1787301679936.webp": "300px से छोटी (100×100)"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "g-camlin-bold-e-whiteboard-marker-pc": {
+  "name": "CAMLIN BOLD-E WHITEBOARD MARKER",
+  "files": [
+   {
+    "f": "g-camlin-bold-e-whiteboard-marker-pc_1.jpg",
+    "url": "https://itsybitsy.in/cdn/shop/files/CAAR73015_1_1024x1024.jpg?v=1749729467",
+    "page": "https://itsybitsy.in/products/camlin-bold-e-whiteboard-marker-black-7221016-camlin",
+    "host": "itsybitsy.in",
+    "w": 1000,
+    "h": 1000,
+    "kb": 17.5,
+    "dh": "080c0c0c0c0c0c0c",
+    "sha": "103da28a",
+    "ts": 1797280395
+   },
+   {
+    "f": "g-camlin-bold-e-whiteboard-marker-pc_2.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0075/9270/6115/files/CAAR73015_4.jpg?v=1749729467",
+    "page": "https://itsybitsy.in/products/camlin-bold-e-whiteboard-marker-black-7221016-camlin",
+    "host": "itsybitsy.in",
+    "w": 3176,
+    "h": 3175,
+    "kb": 30.0,
+    "dh": "010103060c183060",
+    "sha": "0b4fb1b3",
+    "ts": 1797280407
+   },
+   {
+    "f": "g-camlin-bold-e-whiteboard-marker-pc_3.jpg",
+    "url": "https://cdn.shopify.com/s/files/1/0075/9270/6115/files/CAAR73015_3.jpg?v=1749729467",
+    "page": "https://itsybitsy.in/products/camlin-bold-e-whiteboard-marker-black-7221016-camlin",
+    "host": "itsybitsy.in",
+    "w": 1000,
+    "h": 1000,
+    "kb": 38.6,
+    "dh": "4b09191911332141",
+    "sha": "bc94d39d",
+    "ts": 1797280412
+   }
+  ],
+  "pages": {
+   "https://itsybitsy.in/products/camlin-bold-e-whiteboard-marker-black-7221016-camlin": "7 फोटो-लिंक",
+   "https://www.kokuyocamlin.com/camlin/markers-and-pens/whiteboard-markers/bold-e-whiteboard-markers": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "http://itsybitsy.in/cdn/shop/files/CAAR73015_1.jpg?v=1749729467": "दोहरी फोटो",
+   "https://itsybitsy.in/cdn/shop/files/CAAR73015_1.jpg?v=1749729467": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0075/9270/6115/files/CAAR73015_1.jpg?v=1749729467": "दोहरी फोटो",
+   "https://cdn.shopify.com/s/files/1/0075/9270/6115/files/CAAR73015_2.jpg?v=1749729467": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8901425009772": {
+  "name": "CAMLIN CARBON PAPER 100 SHEETS",
+  "files": [
+   {
+    "f": "b8901425009772_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40072713_2-camlin-carbon-paper-1-pc-210-x-330-mm.jpg",
+    "page": "https://www.bigbasket.com/pd/40072713/camlin-carbon-paper-1-pc-210-x-330-mm/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 28.5,
+    "dh": "23070b1b3327373b",
+    "sha": "d3d666a6",
+    "ts": 1797280474
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40072713/camlin-carbon-paper-1-pc-210-x-330-mm/": "HTTP 403",
+   "https://www.indiamart.com/proddetail/camlin-carbon-paper-2856828022033.html": "HTTP 429"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40072713_1-camlin-carbon-paper-1-pc-210-x-330-mm.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40072713_3-camlin-carbon-paper-1-pc-210-x-330-mm.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40072713_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40072713_2.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-camlin-fine-tip-permanent-marker-pc": {
+  "name": "CAMLIN FINE TIP PERMANENT MARKER GREEN",
+  "files": [
+   {
+    "f": "g-camlin-fine-tip-permanent-marker-pc_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/marker-highlighter/o/y/h/fine-tip-permanent-marker-permanent-marker-camlin-original-imahsf4ybxkvfmnr.jpeg?q=70",
+    "page": "https://www.flipkart.com/camlin-fine-tip-permanent-marker/p/itm1ab7b93e61855",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1170,
+    "kb": 25.4,
+    "dh": "0060301c86230900",
+    "sha": "ced87ed9",
+    "ts": 1797280524
+   },
+   {
+    "f": "g-camlin-fine-tip-permanent-marker-pc_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/marker-highlighter/0/r/z/fine-tip-permanent-marker-permanent-marker-camlin-original-imahsf4yqtekpdkc.jpeg?q=70",
+    "page": "https://www.flipkart.com/camlin-fine-tip-permanent-marker/p/itm1ab7b93e61855",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 433,
+    "kb": 20.4,
+    "dh": "00000101732b0000",
+    "sha": "7613a0b8",
+    "ts": 1797280526
+   },
+   {
+    "f": "g-camlin-fine-tip-permanent-marker-pc_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/marker-highlighter/o/b/j/fine-tip-permanent-marker-permanent-marker-camlin-original-imahsf4ydc6nz5e7.jpeg?q=70",
+    "page": "https://www.flipkart.com/camlin-fine-tip-permanent-marker/p/itm1ab7b93e61855",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 489,
+    "kb": 39.8,
+    "dh": "0000491931090000",
+    "sha": "aa9ea8a2",
+    "ts": 1797280530
+   }
+  ],
+  "pages": {
+   "https://www.indiamart.com/proddetail/camlin-fine-tip-permanent-marker-pen-2858858933873.html": "HTTP 429",
+   "https://www.flipkart.com/camlin-fine-tip-permanent-marker/p/itm1ab7b93e61855": "5 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-camlin-fine-tip-permanent-marker-black-pc": {
+  "name": "CAMLIN FINE TIP PERMANENT MARKER BLACK",
+  "files": [
+   {
+    "f": "g-camlin-fine-tip-permanent-marker-black-pc_1.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/marker-highlighter/o/y/h/fine-tip-permanent-marker-permanent-marker-camlin-original-imahsf4ybxkvfmnr.jpeg?q=70",
+    "page": "https://www.flipkart.com/camlin-fine-tip-permanent-marker/p/itm1ab7b93e61855",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 1170,
+    "kb": 25.4,
+    "dh": "0060301c86230900",
+    "sha": "ced87ed9",
+    "ts": 1797280563
+   },
+   {
+    "f": "g-camlin-fine-tip-permanent-marker-black-pc_2.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/marker-highlighter/0/r/z/fine-tip-permanent-marker-permanent-marker-camlin-original-imahsf4yqtekpdkc.jpeg?q=70",
+    "page": "https://www.flipkart.com/camlin-fine-tip-permanent-marker/p/itm1ab7b93e61855",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 433,
+    "kb": 20.4,
+    "dh": "00000101732b0000",
+    "sha": "7613a0b8",
+    "ts": 1797280565
+   },
+   {
+    "f": "g-camlin-fine-tip-permanent-marker-black-pc_3.jpg",
+    "url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/marker-highlighter/o/b/j/fine-tip-permanent-marker-permanent-marker-camlin-original-imahsf4ydc6nz5e7.jpeg?q=70",
+    "page": "https://www.flipkart.com/camlin-fine-tip-permanent-marker/p/itm1ab7b93e61855",
+    "host": "www.flipkart.com",
+    "w": 1500,
+    "h": 489,
+    "kb": 39.8,
+    "dh": "0000491931090000",
+    "sha": "aa9ea8a2",
+    "ts": 1797280567
+   }
+  ],
+  "pages": {
+   "https://www.indiamart.com/proddetail/camlin-fine-tip-permanent-marker-pen-2858858933873.html": "HTTP 429",
+   "https://www.flipkart.com/camlin-fine-tip-permanent-marker/p/itm1ab7b93e61855": "5 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901425044957": {
+  "name": "CAMLIN RUBBER STAMP INK 25 ML",
+  "files": [
+   {
+    "f": "b8901425044957_1.jpg",
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/rubber_stamp_black_ink_25_ml_44868-.webp",
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9182.html",
+    "host": "www.rapiddeliveryservices.in",
+    "w": 700,
+    "h": 875,
+    "kb": 27.7,
+    "dh": "2323232323232312",
+    "sha": "5b61d112",
+    "ts": 1797280601
+   },
+   {
+    "f": "b8901425044957_2.jpg",
+    "url": "https://www.rapiddeliveryservices.in/uploads/webp/rubber_stamp_black_ink_25_ml_55414.webp",
+    "page": "https://www.rapiddeliveryservices.in/buy-rds-products-online-9182.html",
+    "host": "www.rapiddeliveryservices.in",
+    "w": 700,
+    "h": 875,
+    "kb": 31.4,
+    "dh": "111193113113130b",
+    "sha": "ce88b2ef",
+    "ts": 1797280605
+   }
+  ],
+  "pages": {
+   "https://www.rapiddeliveryservices.in/buy-rds-products-online-9182.html": "2 फोटो-लिंक",
+   "https://www.indiamart.com/proddetail/camlin-rubber-stamp-ink-21744147355.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-chitra-rajma-500-g-packed": {
+  "name": "CHITRA RAJMA 500 G (PACKED)",
+  "files": [
+   {
+    "f": "g-chitra-rajma-500-g-packed_1.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/0000000004907863101.jpg.11c33fac1b.jpg",
+    "page": "https://www.jiomart.com/product/rajdhani-chitra-rajma-500-g-mffn25-7525361",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 37.5,
+    "dh": "0f0f070b0707170b",
+    "sha": "3ca7af3b",
+    "ts": 1797280660
+   },
+   {
+    "f": "g-chitra-rajma-500-g-packed_2.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/0000000004907863102.jpg.1cb8e13ff2.jpg",
+    "page": "https://www.jiomart.com/product/rajdhani-chitra-rajma-500-g-mffn25-7525361",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 35.7,
+    "dh": "2b2f1f0f0b1f330b",
+    "sha": "a60f8e0c",
+    "ts": 1797280664
+   },
+   {
+    "f": "g-chitra-rajma-500-g-packed_3.jpg",
+    "url": "https://cdn1.jiomartjcp.com/v2/catalog-cloud/jiomar/original/images/othe/egurhk/.j/pg/00000000049078631014.jpg.b255301005.jpg",
+    "page": "https://www.jiomart.com/product/rajdhani-chitra-rajma-500-g-mffn25-7525361",
+    "host": "www.jiomart.com",
+    "w": 1000,
+    "h": 1000,
+    "kb": 38.8,
+    "dh": "00002b6128310000",
+    "sha": "fe336253",
+    "ts": 1797280668
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40085072/bb-popular-rajma-whitechitra-500-g/": "HTTP 403",
+   "https://www.jiomart.com/product/rajdhani-chitra-rajma-500-g-mffn25-7525361": "7 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40085072_1-bb-popular-rajma-whitechitra-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40085072_2-bb-popular-rajma-whitechitra-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40085072_3-bb-popular-rajma-whitechitra-500-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40085072_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40085072_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "b8908014425616": {
+  "name": "CHOCOTOWN CLASSIC WHITE COMPOUND BAR 500G",
+  "files": [],
+  "pages": {
+   "https://www.indiamart.com/proddetail/chocotown-premium-white-choco-compound-slab-500gm-2856785216730.html": "HTTP 429",
+   "https://www.indiamart.com/proddetail/chocotown-premium-white-choco-compound-slab-500gm-2855218250588.html": "HTTP 429"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8909106065932": {
+  "name": "CLINIC PLUS SHAMPOO 80 ML",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/266628/clinic-plus-strong-long-health-shampoo-80-ml/": "HTTP 403",
+   "https://www.sanglimart.com/product-details/clinic-plus-shampoo-80-ml": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/266628_1-clinic-plus-strong-long-health-shampoo-80-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266628_2-clinic-plus-strong-long-health-shampoo-80-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266628_3-clinic-plus-strong-long-health-shampoo-80-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266628_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266628_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8909106046351": {
+  "name": "CLINIC PLUS STRONG & LONG SHAMPOO SACHET ₹1",
+  "files": [
+   {
+    "f": "b8909106046351_1.jpg",
+    "url": "https://dukaan.b-cdn.net/700x700/webp/media/2044e6a1-454c-4418-9441-c1ffb93a14a9.jpg",
+    "page": "https://mydukaan.io/ezygrocerypatna/products/clinic-plus-health-shampoo-strong-long-6ml-8edbfbac46",
+    "host": "mydukaan.io",
+    "w": 561,
+    "h": 700,
+    "kb": 33.1,
+    "dh": "0f0f1f07030f0333",
+    "sha": "a5280d47",
+    "ts": 1797280786
+   }
+  ],
+  "pages": {
+   "https://www.sanglimart.com/product-details/clinic-plus-shampoo-6-ml": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://mydukaan.io/ezygrocerypatna/products/clinic-plus-health-shampoo-strong-long-6ml-8edbfbac46": "2 फोटो-लिंक"
+  },
+  "rej": {
+   "https://dms.mydukaan.io/original/jpeg/media/2044e6a1-454c-4418-9441-c1ffb93a14a9.jpg": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "g-coca-cola-medium": {
+  "name": "COCA-COLA MEDIUM BOTTLE",
+  "files": [
+   {
+    "f": "g-coca-cola-medium_1.jpg",
+    "url": "https://image.aapkabazar.co/product/6836/1671632784943.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/6836/pd/coca-cola-carbonated-water-750-ml",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 18.6,
+    "dh": "0c0c0c0c0c0c0c0c",
+    "sha": "915eec49",
+    "ts": 1797280843
+   },
+   {
+    "f": "g-coca-cola-medium_2.jpg",
+    "url": "https://image.aapkabazar.co/product/6836/1671632794022.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/6836/pd/coca-cola-carbonated-water-750-ml",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 37.1,
+    "dh": "00696143330f2300",
+    "sha": "6eff8e7a",
+    "ts": 1797280848
+   },
+   {
+    "f": "g-coca-cola-medium_3.jpg",
+    "url": "https://image.aapkabazar.co/product/6836/1671632798150.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/6836/pd/coca-cola-carbonated-water-750-ml",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 37.1,
+    "dh": "00041b2b13860000",
+    "sha": "d0284973",
+    "ts": 1797280851
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/251023/coca-cola-soft-drink-original-taste-750-ml-pet-bottle/": "HTTP 403",
+   "https://aapkabazar.co/6836/pd/coca-cola-carbonated-water-750-ml": "7 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/251023_1-coca-cola-soft-drink-original-taste-750-ml-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251023_2-coca-cola-soft-drink-original-taste-750-ml-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251023_3-coca-cola-soft-drink-original-taste-750-ml-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251023_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251023_2.jpg": "HTTP 404",
+   "https://image.aapkabazar.co/product/6836/1671632789769.png?type=webp&width=600": "दोहरी फोटो"
+  },
+  "why": ""
+ },
+ "b8850006958308": {
+  "name": "COLGATE STRONG TEETH TOOTHPASTE 44G",
+  "files": [
+   {
+    "f": "b8850006958308_1.jpg",
+    "url": "https://budgetbazaar.online/wp-content/uploads/2024/07/Colgate-Strong-Teeth-36Gm.jpg",
+    "page": "https://budgetbazaar.online/product/colgate-strong-teeth-40gm/",
+    "host": "budgetbazaar.online",
+    "w": 1000,
+    "h": 1000,
+    "kb": 34.6,
+    "dh": "000011312b530000",
+    "sha": "52ffa9fb",
+    "ts": 1797280863
+   },
+   {
+    "f": "b8850006958308_2.jpg",
+    "url": "https://budgetbazaar.online/wp-content/uploads/2024/07/Colgate-Strong-Teeth-300Gm-300x300.jpg",
+    "page": "https://budgetbazaar.online/product/colgate-strong-teeth-40gm/",
+    "host": "budgetbazaar.online",
+    "w": 300,
+    "h": 300,
+    "kb": 9.6,
+    "dh": "000061713d230000",
+    "sha": "a9199f9c",
+    "ts": 1797280873
+   }
+  ],
+  "pages": {
+   "https://budgetbazaar.online/product/colgate-strong-teeth-40gm/": "4 फोटो-लिंक",
+   "https://fast24delivery.com/product/680": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://budgetbazaar.online/wp-content/uploads/2024/07/Colgate-Strong-Teeth-36Gm-500x500.jpg": "दोहरी फोटो",
+   "https://budgetbazaar.online/wp-content/uploads/2024/07/Colgate-Strong-Teeth-36Gm-150x150.jpg": "300px से छोटी (150×150)"
+  },
+  "why": ""
+ },
+ "g-colgate-super-flexi-toothbrush": {
+  "name": "COLGATE SUPER FLEXI TOOTHBRUSH SOFT",
+  "files": [
+   {
+    "f": "g-colgate-super-flexi-toothbrush_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40019141_3-colgate-toothbrush-super-flexi-soft-1-pc-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/40019141/colgate-toothbrush-super-flexi-soft-1-pc-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 14.3,
+    "dh": "0c0c0c0c0c0c0c0c",
+    "sha": "e781a3d2",
+    "ts": 1797280913
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40019141/colgate-toothbrush-super-flexi-soft-1-pc-pouch/": "HTTP 403",
+   "https://www.zepto.com/pn/colgate-super-flexi-charcoal-toothbrush/pvid/88378307-d598-4160-99e7-f766efff0cba": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40019141_1-colgate-toothbrush-super-flexi-soft-1-pc-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40019141_2-colgate-toothbrush-super-flexi-soft-1-pc-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40019141_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40019141_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "g-comfort-citronella-incense-box-12-pouch--pc": {
+  "name": "COMFORT CITRONELLA INCENSE POUCH (10 STICKS)",
+  "files": [
+   {
+    "f": "g-comfort-citronella-incense-box-12-pouch--pc_1.jpg",
+    "url": "https://tiimg.tistatic.com/fp/1/005/538/comfort-citronella-incense-stick-862.jpg",
+    "page": "https://www.tradeindia.com/products/comfort-citronella-incense-stick-5538862.html",
+    "host": "www.tradeindia.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.2,
+    "dh": "3333333333391939",
+    "sha": "0d92e265",
+    "ts": 1797280954
+   },
+   {
+    "f": "g-comfort-citronella-incense-box-12-pouch--pc_2.jpg",
+    "url": "https://tiimg.tistatic.com/fp/1/005/538/just-relax-citronella-incense-stick-858.jpg",
+    "page": "https://www.tradeindia.com/products/comfort-citronella-incense-stick-5538862.html",
+    "host": "www.tradeindia.com",
+    "w": 500,
+    "h": 500,
+    "kb": 11.5,
+    "dh": "0000004445000000",
+    "sha": "004fe25d",
+    "ts": 1797280958
+   },
+   {
+    "f": "g-comfort-citronella-incense-box-12-pouch--pc_3.jpg",
+    "url": "https://tiimg.tistatic.com/fp/1/005/538/high-performance-citronella-incense-sticks-835.jpg",
+    "page": "https://www.tradeindia.com/products/comfort-citronella-incense-stick-5538862.html",
+    "host": "www.tradeindia.com",
+    "w": 500,
+    "h": 500,
+    "kb": 23.1,
+    "dh": "0000515151410000",
+    "sha": "631771ff",
+    "ts": 1797280961
+   }
+  ],
+  "pages": {
+   "https://www.indiamart.com/proddetail/comfort-citronella-mosquito-repellent-stick-22488482912.html": "HTTP 429",
+   "https://www.tradeindia.com/products/comfort-citronella-incense-stick-5538862.html": "10 फोटो-लिंक"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "b8901207025365": {
+  "name": "DABUR HONEY",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/240124/dabur-100-pure-honey-worlds-no1-honey-brand-with-no-sugar-adulteration-250-g/": "HTTP 403",
+   "https://kiranamarket.com/dabur-honey-100-pure-worlds-no-1-honey-brand-with-no-sugar-adulteration-250g-get-20-extra/": "HTTP 404"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/240124_1-dabur-100-pure-honey-worlds-no1-honey-brand-with-no-sugar-adulteration-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/240124_2-dabur-100-pure-honey-worlds-no1-honey-brand-with-no-sugar-adulteration-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/240124_3-dabur-100-pure-honey-worlds-no1-honey-brand-with-no-sugar-adulteration-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/240124_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/240124_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901207027253": {
+  "name": "DABUR RED PASTE 100G",
+  "files": [
+   {
+    "f": "b8901207027253_1.jpg",
+    "url": "https://image.aapkabazar.co/product/3736/1763997003696.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/3736/pd/dabur-red-tooth-paste-100-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 32.7,
+    "dh": "0000342523270000",
+    "sha": "ccdea25f",
+    "ts": 1797281063
+   },
+   {
+    "f": "b8901207027253_2.jpg",
+    "url": "https://image.aapkabazar.co/product/3736/1763997037041.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/3736/pd/dabur-red-tooth-paste-100-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 24.7,
+    "dh": "000045db496d0000",
+    "sha": "63dad1b1",
+    "ts": 1797281066
+   },
+   {
+    "f": "b8901207027253_3.jpg",
+    "url": "https://image.aapkabazar.co/product/3736/1763997682998.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/3736/pd/dabur-red-tooth-paste-100-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 38.2,
+    "dh": "336d69693d5d5d67",
+    "sha": "021dde3a",
+    "ts": 1797281069
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/100012572/dabur-red-indias-no1-ayurvedic-fluroide-free-paste-100-g/": "HTTP 403",
+   "https://aapkabazar.co/3736/pd/dabur-red-tooth-paste-100-gm": "9 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/100012572_1-dabur-red-indias-no1-ayurvedic-fluroide-free-paste-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100012572_2-dabur-red-indias-no1-ayurvedic-fluroide-free-paste-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100012572_3-dabur-red-indias-no1-ayurvedic-fluroide-free-paste-100-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100012572_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100012572_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "b8901207056659": {
+  "name": "DABUR RED PASTE 45G",
+  "files": [
+   {
+    "f": "b8901207056659_1.jpg",
+    "url": "https://c.zofoss.com/p/430/c/4-Red-Herbal-1gt.webp",
+    "page": "https://zofoss.com/p/430/",
+    "host": "zofoss.com",
+    "w": 1063,
+    "h": 1063,
+    "kb": 38.9,
+    "dh": "000934256b2f0000",
+    "sha": "9211985b",
+    "ts": 1797281120
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/40050791/dabur-red-indias-no1-ayurvedic-fluroide-free-paste-42-g/": "HTTP 403",
+   "https://zofoss.com/p/430/": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40050791_1-dabur-red-indias-no1-ayurvedic-fluroide-free-paste-42-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050791_2-dabur-red-indias-no1-ayurvedic-fluroide-free-paste-42-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050791_3-dabur-red-indias-no1-ayurvedic-fluroide-free-paste-42-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050791_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050791_2.jpg": "HTTP 404"
+  },
+  "why": ""
+ },
+ "b89008720": {
+  "name": "DABUR SARSON AMLA KESH TEL 62ML",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/40050800/dabur-amla-amla-hair-oil-sarson-80-ml/": "HTTP 403",
+   "https://www.tmdbasket.com/index.php?route=product/product&product_id=2866": "HTTP 403"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40050800_1-dabur-amla-amla-hair-oil-sarson-80-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050800_2-dabur-amla-amla-hair-oil-sarson-80-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050800_3-dabur-amla-amla-hair-oil-sarson-80-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050800_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050800_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901207043482": {
+  "name": "DABUR ODONIL GEL POCKET WILD FOREST 10 G 1 PC",
+  "files": [
+   {
+    "f": "b8901207043482_1.jpg",
+    "url": "https://budgetbazaar.online/wp-content/uploads/2024/07/ODONIL-GEL-POCKET-WILD-FOREST-10GM-POUCH.jpg",
+    "page": "https://budgetbazaar.online/product/odonil-gel-pocket-wild-forest-10gm-pouch/",
+    "host": "budgetbazaar.online",
+    "w": 846,
+    "h": 1000,
+    "kb": 38.5,
+    "dh": "073b3b1b3b333333",
+    "sha": "dac78b04",
+    "ts": 1797281205
+   },
+   {
+    "f": "b8901207043482_2.jpg",
+    "url": "https://static.wixstatic.com/media/a962c7_97ba666d06f1464388ad2d390091b905~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
+    "page": "https://www.vasudevcommodity.in/product-page/odonil-gel-pocket-wild-forest-10g",
+    "host": "www.vasudevcommodity.in",
+    "w": 375,
+    "h": 500,
+    "kb": 19.1,
+    "dh": "691b135b5b636373",
+    "sha": "bf01c041",
+    "ts": 1797281214
+   }
+  ],
+  "pages": {
+   "https://budgetbazaar.online/product/odonil-gel-pocket-wild-forest-10gm-pouch/": "3 फोटो-लिंक",
+   "https://www.vasudevcommodity.in/product-page/odonil-gel-pocket-wild-forest-10g": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://budgetbazaar.online/wp-content/uploads/2024/07/ODONIL-GEL-POCKET-WILD-FOREST-10GM-POUCH-500x591.jpg": "दोहरी फोटो",
+   "https://budgetbazaar.online/wp-content/uploads/2024/07/ODONIL-GEL-POCKET-WILD-FOREST-10GM-POUCH-150x177.jpg": "300px से छोटी (150×177)"
+  },
+  "why": ""
+ },
+ "b8901396350200": {
+  "name": "DETTOL ANTISEPTIC LIQUID 125 ML",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/253537/dettol-antiseptic-disinfectant-liquid-125-ml/": "HTTP 403",
+   "https://budgetbazaar.online/product/dettol-antiseptic-liquid-125ml/": "पेज पर गैलरी-फोटो नहीं मिली"
+  },
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/253537_1-dettol-antiseptic-disinfectant-liquid-125-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/253537_2-dettol-antiseptic-disinfectant-liquid-125-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/253537_3-dettol-antiseptic-disinfectant-liquid-125-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/253537_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/253537_2.jpg": "HTTP 404"
+  },
+  "why": "कोई फोटो नहीं मिली"
+ },
+ "b8901396354604": {
+  "name": "DETTOL ANTISEPTIC LIQUID 550 ML",
+  "files": [
+   {
+    "f": "b8901396354604_1.jpg",
+    "url": "https://image.aapkabazar.co/product/135/1764045030912.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/135/pd/dettol-antiseptic-liquid-550-ml",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 28.9,
+    "dh": "0e1e1a1a0e1e0e08",
+    "sha": "160194ec",
+    "ts": 1797281276
+   },
+   {
+    "f": "b8901396354604_2.jpg",
+    "url": "https://image.aapkabazar.co/product/135/1764045044276.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/135/pd/dettol-antiseptic-liquid-550-ml",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 39.4,
+    "dh": "4d6ccccc4d4d6161",
+    "sha": "5a962165",
+    "ts": 1797281282
+   },
+   {
+    "f": "b8901396354604_3.jpg",
+    "url": "https://image.aapkabazar.co/product/135/1764045047258.png?type=webp&width=600",
+    "page": "https://aapkabazar.co/135/pd/dettol-antiseptic-liquid-550-ml",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 39.9,
+    "dh": "0f0f0343435b1a07",
+    "sha": "3d33e8bf",
+    "ts": 1797281285
+   }
+  ],
+  "pages": {
+   "https://aapkabazar.co/135/pd/dettol-antiseptic-liquid-550-ml": "12 फोटो-लिंक",
+   "https://zofoss.com/p/488/": "1 फोटो-लिंक"
+  },
+  "rej": {
+   "https://image.aapkabazar.co/product/135/1764045041906.png?type=webp&width=600": "दोहरी फोटो"
+  },
+  "why": ""
  }
 }
