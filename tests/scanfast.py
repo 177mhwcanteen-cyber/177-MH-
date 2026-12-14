@@ -45,7 +45,7 @@ async def main():
         print("नकली सामान:", len(rows), "· कुल", await pg.evaluate("S.items.length"))
 
         # 🌐 बिना नेट: अब से कोई fetch/XHR नहीं होना चाहिए
-        await pg.evaluate("window.__net=0;const _f=window.fetch;window.fetch=function(){window.__net++;return _f.apply(this,arguments)};const _o=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(){window.__net++;return _o.apply(this,arguments)}")
+        await pg.evaluate("window.__net=0;const _f=window.fetch;window.fetch=function(){window.__net++;return _f.apply(this,arguments)};const _o=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(){window.__net++;return _o.apply(this,arguments)};0")
         await ctx.set_offline(True)
 
         # ⚡ 1000 सामान: हर रूप से लुकअप — p95 < 50 ms, नतीजा पुराने जैसा
