@@ -1,0 +1,33 @@
+{
+ "b8901786260508": {
+  "name": "EVEREST BLACK PEPPER POWDER 50 G",
+  "files": [
+   {
+    "f": "b8901786260508_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/xl/268068_4-everest-powder-black-pepper.jpg",
+    "page": "",
+    "host": "www.bbassets.com",
+    "w": 600,
+    "h": 600,
+    "kb": 38.6,
+    "dh": "2f2f6d296d692d21",
+    "sha": "ed659473",
+    "ts": 1797272730
+   }
+  ],
+  "pages": {
+   "https://www.bigbasket.com/pd/268068/everest-powder-black-pepper-50-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": ""
+ },
+ "g-everest-chaat-masala-100g": {
+  "name": "EVEREST CHAAT MASALA 100G",
+  "files": [],
+  "pages": {
+   "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/": "HTTP 403"
+  },
+  "rej": {},
+  "why": "कोई फोटो नहीं मिली"
+ }
+}
