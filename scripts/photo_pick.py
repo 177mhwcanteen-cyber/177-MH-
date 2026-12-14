@@ -66,7 +66,10 @@ def tile(W, d, path, x, y, s, label):
     d.rectangle([x, y, x + s, y + s], outline=(200, 200, 200))
     if path and os.path.exists(path):
         try:
-            im = Image.open(path).convert("RGB"); im.thumbnail((s - 8, s - 8))
+            im = Image.open(path)
+            if im.mode in ("P", "LA", "RGBA", "PA"):
+                im = im.convert("RGBA"); bg = Image.new("RGB", im.size, (255, 255, 255)); bg.paste(im, mask=im.split()[3]); im = bg
+            im = im.convert("RGB"); im.thumbnail((s - 8, s - 8))
             W.paste(im, (x + (s - im.width) // 2, y + (s - im.height) // 2))
             return
         except Exception:
@@ -164,11 +167,18 @@ def ready(iid, c, off_dir, web_dir):
 def propose(ch_p, off_dir, web_dir, outp):
     ch = jload(ch_p); items = LP.load_items(R); S, TX = 260, 470
     ids = [i for i in ch if i in items and not LP.is_tob(items[i])]
-    W = Image.new("RGB", (60 + 2 * S + TX, 48 + len(ids) * (S + 10)), "white"); d = ImageDraw.Draw(W)
+    pages = [ids[k:k + 10] for k in range(0, len(ids), 10)]
+    for pn, pg in enumerate(pages):
+        po = outp if len(pages) == 1 else outp.replace(".jpg", f"-{pn + 1}.jpg")
+        _propose_page(pg, ids, ch, items, off_dir, web_dir, po, S, TX)
+
+
+def _propose_page(pg, ids, ch, items, off_dir, web_dir, outp, S, TX):
+    W = Image.new("RGB", (60 + 2 * S + TX, 48 + len(pg) * (S + 10)), "white"); d = ImageDraw.Draw(W)
     d.text((70, 10), "पुरानी (अभी ऐप में)", fill="black", font=FB); d.text((70 + S, 10), "नई (लगेगी)", fill=(0, 110, 0), font=FB)
-    for j, iid in enumerate(ids):
+    for j, iid in enumerate(pg):
         y = 48 + j * (S + 10); it = items[iid]
-        d.text((10, y + S // 2 - 10), str(j + 1), fill="black", font=FB)
+        d.text((10, y + S // 2 - 10), str(ids.index(iid) + 1), fill="black", font=FB)
         tile(W, d, os.path.join(R, "web/p", iid + ".jpg"), 60, y, S, "फोटो नहीं")
         tile(W, d, ready(iid, ch[iid], off_dir, web_dir), 60 + S, y, S, "?")
         ly = y + 10
@@ -176,7 +186,7 @@ def propose(ch_p, off_dir, web_dir, outp):
         for li, line in enumerate([it.get("name", ""), f"साइज़: {it.get('size') or '-'}", f"बारकोड: {it.get('barcode') or '-'}", f"स्रोत: {src}", ch[iid].get("why", "")]):
             for wl in textwrap.wrap(line, 38)[:3]:
                 d.text((70 + 2 * S, ly), wl, fill="black" if li == 0 else (70, 70, 70), font=FB if li == 0 else FS); ly += 23
-    W.save(outp, quality=82); print("📸", outp, len(ids))
+    W.save(outp, quality=82); print("📸", outp, len(pg))
 
 
 def apply(ch_p, off_dir, web_dir, pid, only=None):
