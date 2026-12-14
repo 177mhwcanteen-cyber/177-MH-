@@ -48,6 +48,10 @@ def main():
     gd = a[1]
     ch = json.load(open(os.path.join(repo, "docs/gallery-chunav.json"), encoding="utf-8"))
     items = load_items(repo)
+    try:
+        jn = json.load(open(os.path.join(repo, "docs/gallery-jaanch.json"), encoding="utf-8"))
+    except Exception:
+        jn = {}
     g = os.path.join(repo, "web/order/g"); os.makedirs(g, exist_ok=True)
     ip = os.path.join(g, "index.json")
     idx = json.load(open(ip, encoding="utf-8")) if os.path.exists(ip) else {}
@@ -57,6 +61,8 @@ def main():
         it = items.get(pid)
         if it and is_tob(it):
             print("⛔ तम्बाकू, छोड़ा:", pid); continue
+        if (jn.get(pid) or {}).get("skip"):
+            print("✋ जाँच में छोड़ा:", pid); continue
         src = [e.get("aage"), e.get("peeche")]
         src = [s for s in src if s][:MAX_PHOTOS]
         for k, s in enumerate(src, 1):

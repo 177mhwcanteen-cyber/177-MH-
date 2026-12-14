@@ -15,6 +15,7 @@ Per product only 1-2 photos: the **front** (app + online) and the **back** (onli
 - `photo-links-BATCH-02-GEMINI.csv`: Gemini BATCH-02 (G0051-G0100). G0079, G0081, G0085: page weight differs from ours (company changed it), use only after checking the photo. IndiaMART pages (G0094-G0100): only photos of that exact product.
 - `photo-links-BATCH-03-GEMINI.csv`: Gemini BATCH-03 (G0101-G0150). G0124, G0127, G0129, G0134, G0141, G0145, G0148: page size differs from our pack, photos online only; app main photo only if the pack design is exactly the same. G0150: foreign shop, check by eye.
 - `photo-links-BATCH-04-GEMINI.csv`: Gemini BATCH-04 (G0151-G0200). G0170, G0171, G0182, G0190, G0191, G0192, G0200: page size may differ from our pack, change the app main photo only after checking by eye.
+- `photo-links-B01-GEMINI.csv`: Gemini B01 (40 big-brand products, 40 pages). G0046, G0048, G0146, G0212, G0213, G0354, G0186: size differs, check by eye.
 - `177_MH_FIRST_100_PHOTO_LINKS.csv`: ChatGPT की 626-सूची के पहले 100; पंक्तियाँ `docs/photo-links.csv` में भी।
 
 Scripts `scripts/link_photos.py` (main photo candidates → branch foto-web) and `scripts/gallery_photos.py`
