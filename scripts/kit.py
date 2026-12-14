@@ -32,7 +32,7 @@ def main():
     ph = json.load(open(os.path.join(R, "web", "pehchan.json"), encoding="utf8"))
     r02 = [{"id": x["id"], "brand": x.get("brand", ""), "name": x.get("name", ""), "hi": x.get("hi", ""), "size": x.get("size", ""),
             "barcodes": " ".join(b["code"] for b in x.get("barcodes", []) if b.get("code")), "mrp": x.get("mrp", ""),
-            "purana_sale": x.get("lastSale", ""), "purana_kharid": x.get("lastPur", ""), "unit": x.get("unit", "")} for x in ph.get("items", [])]
+            "purana_sale": x.get("lastSale", ""), "unit": x.get("unit", "")} for x in ph.get("items", [])]
     # 03 ऐप में पहले से (migrate + खेपें)
     mg = json.load(open(os.path.join(R, "web", "migrate.json"), encoding="utf8"))
     it = mg.get("items") or {}

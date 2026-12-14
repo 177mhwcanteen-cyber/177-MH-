@@ -218,6 +218,9 @@ SPC.khAll=function(){if(!own())return Promise.resolve(null);if(SPC._kaP)return S
     if(!j||j.t!=="vbe-kh"||j.org!==kOrg()||!window.SBK||!SBK.openChunk)return null;
     try{const J=await SBK.openChunk(j);SPC.khErr="";return J&&typeof J==="object"?J:null}catch(e){SPC.khErr=String((e&&e.message)||e);return null}})
     .catch(()=>{SPC._kaP=null;return null});return SPC._kaP};
+/* 🗂️ पुरानी पहचान-सूची का ख़रीद भाव (lastPur) अब ताले में "lp" — सिर्फ़ मालिक; SPC.lp(x) = वादा, SPC.lpNow(x) = अभी याद में हो तो */
+SPC._lp=null;SPC.lp=function(x){if(!own()||!x)return Promise.resolve(0);return SPC.khAll().then(J=>{SPC._lp=(J&&J.lp)||{};return +(SPC._lp[x.id]||x.lastPur||0)}).catch(()=>+(x.lastPur||0))};
+SPC.lpNow=x=>own()&&x?+((SPC._lp||{})[x.id]||x.lastPur||0):0;
 SPC.khPlain=f=>fetch(kURL(f),{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
 SPC.khLoad=function(){if(SPC.kh)return Promise.resolve(SPC.kh);if(SPC._khP)return SPC._khP;
   SPC._khP=SPC.khAll().then(J=>J&&J.bhav&&J.bhav._org===kOrg()&&J.bhav.items?J.bhav:SPC.khPlain("bhav.json"))

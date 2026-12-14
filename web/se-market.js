@@ -71,7 +71,7 @@ SM.scan=function(code){if(!SM.active())return false;code=String(code||"").trim()
 async function addByCode(code,ai){
   const it=findByCode(code);const ln={lid:nextLid(),bar:code,itemId:"",name:"",qty:1,rate:"",mrp:"",f:"",m:"",ts:Date.now()};
   if(it){ln.itemId=it.id;ln.name=it.name;ln.mrp=+it.mrp||"";const c=lastCost(it);if(c){ln.rate=c;ln.last=c}}
-  else{const m=await pehchan(),x=m.get(code);if(x){ln.name=x.bill;if(x.mrp)ln.mrp=+x.mrp;if(x.lastPur&&S.isOwner){ln.last=+x.lastPur;ln.rate=+x.lastPur}ln.peh=1}}
+  else{const m=await pehchan(),x=m.get(code);if(x){ln.name=x.bill;if(x.mrp)ln.mrp=+x.mrp;const lp=S.isOwner?(window.SPC&&SPC.lp?await SPC.lp(x):+x.lastPur||0):0;if(lp>0){ln.last=lp;ln.rate=lp}ln.peh=1}}
   if(D.lines.length>=MAXL){toast("एक खरीद में "+MAXL+" सामान तक");return}
   D.lines.unshift(ln);FLASH=ln.lid;save();draw();beep(true);
   toast(it?"✓ "+it.name+(ln.rate?" · पिछला भाव "+rs(ln.rate):" · भाव लिखें"):ln.name?"🗂️ "+ln.name+" (पुरानी सूची) · भाव लिखें":"🆕 नया बारकोड — नाम और भाव लिखें");

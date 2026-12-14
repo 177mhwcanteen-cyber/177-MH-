@@ -32,6 +32,8 @@ def cli():
     bill = {"sup": "RAMESH SALES", "no": "A1", "date": "2026-12-10", "total": 480, "pay": "नकद",
             "lines": [{"nm": "CADBURY 10", "qty": 2, "u": "box", "rate": 240, "pp": 24, "iid": "g-cad", "bc": "8901233000000"}]}
     json.dump(bill, open(os.path.join(B, "bills", "a1.json"), "w"), ensure_ascii=False)
+    json.dump({"version": 1, "items": [{"id": "p1", "bill": "PARLE G", "lastPur": 8.5, "barcodes": [{"code": "111"}]}, {"id": "p2", "bill": "X", "lastPur": "", "barcodes": []}]},
+              open(os.path.join(APP, "web", "pehchan.json"), "w"), ensure_ascii=False)
     env = {**os.environ, "KH_APP": APP, "KH_PUB": KID + ":" + PUB}
     r = subprocess.run(["python3", os.path.join(R, "scripts/kharid_lock.py"), HS], env=env, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
@@ -40,6 +42,8 @@ def cli():
     raw = json.dumps(lk) + open(os.path.join(kd, "bhav.json")).read() + open(os.path.join(kd, "sup.json")).read()
     assert lk["t"] == "vbe-kh" and lk["org"] == "mh177" and lk["k"][0]["kid"] == KID, lk
     assert "RAMESH" not in raw and "240" not in raw.replace(lk["ct"], "") and "g-cad" not in raw, "खुले में भाव/सप्लायर"
+    assert "lastPur" not in open(os.path.join(APP, "web", "pehchan.json")).read(), "पहचान-सूची में ख़रीद भाव बचा"
+    assert json.load(open(os.path.join(HS, "kharid-bahi", "app", "pehchan-kharid.json"))) == {"p1": 8.5}
     st = json.load(open(os.path.join(kd, "bhav.json")))
     assert st.get("locked") == 1 and not st["items"], st
     assert os.path.exists(os.path.join(HS, "kharid-bahi", "रजिस्टर", "खरीद-रजिस्टर.xlsx")), "रजिस्टर निजी रिपो में नहीं बना"
@@ -82,14 +86,14 @@ async def main():
         await pg.goto("http://127.0.0.1:8799/index.html"); await pg.wait_for_timeout(1500)
         await pg.evaluate("S.isOwner=true;S.demo=false;S.db=firebase.firestore();S.uid='own';S.staff='विक्रम जी'")
         R1 = """async()=>{SPC.kh=null;SPC._khP=null;SPC._kaP=null;SDM.supReset();SBK._pk=null;const k=await SPC.khLoad();const s=await SDM.supLoad();
-          return {k:(k.items['g-cad']||{}).c||0,s:(s.items['g-cad']||{}).s||'',err:SPC.khErr}}"""
+          const lp=await SPC.lp({id:'p1'});return {k:(k.items['g-cad']||{}).c||0,s:(s.items['g-cad']||{}).s||'',lp,err:SPC.khErr}}"""
         o = await pg.evaluate(R1)
         print("मालिक:", o)
-        assert o["k"] == 240 and o["s"] == "RAMESH SALES", ("मालिक को ताले वाली बही नहीं खुली", o)
+        assert o["k"] == 240 and o["s"] == "RAMESH SALES" and o["lp"] == 8.5, ("मालिक को ताले वाली बही नहीं खुली", o)
         await pg.evaluate("S.isOwner=false;S.uid='u2'")
         s = await pg.evaluate(R1)
         print("साथी:", s)
-        assert s["k"] == 0 and s["s"] == "", ("साथी को भाव/सप्लायर मिला", s)
+        assert s["k"] == 0 and s["s"] == "" and s["lp"] == 0, ("साथी को भाव/सप्लायर मिला", s)
         # दूसरी संस्था का ताला / पुरानी चाबी: कुछ नहीं, बिना गलती
         await pg.evaluate("S.isOwner=true;S.uid='own'")
         LK["v"] = json.dumps({**lk, "org": "bhairav"})

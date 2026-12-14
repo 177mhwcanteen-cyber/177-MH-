@@ -68,12 +68,24 @@ def main(a):
     sp = json.load(open(os.path.join(out, "sup.json"), encoding="utf8"))
     if bh.get("_org") != o or sp.get("_org") != o:
         sys.exit("⛔ संस्था-पहरा: बही का _org अलग")
+    # 🗂️ पुरानी पहचान-सूची (web/pehchan.json, Vyapar) का "lastPur" (ख़रीद भाव) भी सार्वजनिक था → निजी app/pehchan-kharid.json + ताले में "lp"
+    lpf, php = os.path.join(out, "pehchan-kharid.json"), os.path.join(APP, "web", "pehchan.json")
+    lp = json.load(open(lpf, encoding="utf8")) if os.path.exists(lpf) else {}
+    if os.path.exists(php):
+        ph = json.load(open(php, encoding="utf8")); n0 = len(lp)
+        for x in ph.get("items", []):
+            if "lastPur" not in x: continue
+            if x.get("lastPur") not in (None, "", 0): lp.setdefault(str(x.get("id")), x["lastPur"])
+            x.pop("lastPur", None); n0 = -1
+        json.dump(lp, open(lpf, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        if n0 < 0:
+            json.dump(ph, open(php, "w", encoding="utf8"), ensure_ascii=False)
     kid, pk = owner_pub()
     os.makedirs(KD, exist_ok=True)
-    json.dump(lock({"bhav": bh, "sup": sp}, kid, pk, o), open(os.path.join(KD, "kh.vbe.json"), "w", encoding="utf8"), separators=(",", ":"))
+    json.dump(lock({"bhav": bh, "sup": sp, "lp": lp}, kid, pk, o), open(os.path.join(KD, "kh.vbe.json"), "w", encoding="utf8"), separators=(",", ":"))
     for f in ("bhav.json", "sup.json"):
         json.dump({"_org": o, "v": 2, "locked": 1, "items": {}}, open(os.path.join(KD, f), "w", encoding="utf8"), separators=(",", ":"))
-    print(f"🔒 kh.vbe.json बना (मालिक-चाबी {kid}) · {bh.get('bills', 0)} बिल · ऐप के {len(bh.get('items', {}))} भाव + {len(sp.get('items', {}))} सप्लायर — खुले में कुछ नहीं")
+    print(f"🔒 kh.vbe.json बना (मालिक-चाबी {kid}) · {bh.get('bills', 0)} बिल · ऐप के {len(bh.get('items', {}))} भाव + {len(sp.get('items', {}))} सप्लायर + पहचान-सूची के {len(lp)} पुराने भाव — खुले में कुछ नहीं")
 
 
 if __name__ == "__main__":
