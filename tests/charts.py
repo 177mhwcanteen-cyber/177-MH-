@@ -54,7 +54,7 @@ async def main():
             tabs[k]=opt?opt.series.map(s=>s.type).join(','):null;ylen[k]=opt?[].concat(opt.yAxis||[]).length:0;mean[k]=(document.getElementById('schInfo')||{}).innerText||''}
           out.tabs=tabs;out.ylen=ylen;out.mean=mean;
           /* 🎨 किट */
-          const P=SCK.PAL;out.pal=[P.light.s,P.dark.s,P.light.other,P.dark.other];
+          const PL=SCK.PAL;out.pal=[PL.light.s,PL.dark.s,PL.light.other,PL.dark.other];
           const ck=th=>{document.documentElement.dataset.theme=th;return getComputedStyle(document.documentElement).getPropertyValue('--ck-1').trim().toLowerCase()};
           out.ck=[ck('light'),ck('dark')];out.tokDark=SCK.tok().money;document.documentElement.dataset.theme='light';out.tokLight=SCK.tok().money;
           const bo=SCK.base({xAxis:{type:'category',axisLabel:{fontSize:9}},yAxis:{type:'value'},series:[{name:'नकद',type:'line',data:[1,2]},{name:'UPI',type:'bar',data:[1]},{type:'bar',itemStyle:{color:'#dc2626'},data:[1]}]});

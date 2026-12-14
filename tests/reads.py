@@ -54,13 +54,16 @@ async def main():
         r3=await pg.evaluate("(async()=>{beat._t=Date.now()-200000;await beat();return (Object.values(__MOCK__.presence||{})[0]||{}).ts})()")
         assert r3>r1["ts"], ("2.5 मिनट बाद भी नहीं लिखा",r1["ts"],r3)
         # 4️⃣ सब फ़ोन मिलाकर + हिस्सा-वार
-        await pg.evaluate("S.presence=[{name:'दिनेश जी न्यू',ts:Date.now(),rd:{d:SRD.qday(),r:12000,w:900,top:[['days/*/bills',7000],['photos',3000]],tw:[['presence/*',400]],ts:Date.now()}},{name:'पुराना',ts:Date.now(),rd:{d:'2020-01-01',r:99999,w:1,top:[],tw:[]}}]")
+        await pg.evaluate("S.presence=[{name:'दिनेश जी न्यू',ts:Date.now(),rd:{d:SRD.qday(),r:12000,w:900,top:[['days/*/bills',7000],['photos',3000]],tw:[['presence/*',400]],ts:Date.now()}},{name:'पुराना',ts:Date.now()-3*864e5,rd:{d:'2020-01-01',r:99999,w:1,top:[],tw:[]}}]")
         t=await pg.evaluate("SRD.total()");print("कुल:",t["r"],t["n"]);assert t["r"]>=12000 and t["r"]<99999 and t["n"]==2, t
         await pg.evaluate("SDL.open()");await pg.wait_for_timeout(300)
         h=await pg.evaluate("document.querySelector('#sheet').innerText")
         assert "आज की पढ़ाई" in h and "दिन के बिल" in h and "दिनेश जी न्यू" in h and "50,000" in h, h[:600]
         await pg.screenshot(path=os.path.join(SHOTS,"reads-sheet.png"))
         await pg.evaluate("closeSheet()")
+        # 4b पुराने ऐप वाला फ़ोन (आज चला, आज की गिनती नहीं) → नाम लाल + अंदाज़ा जुड़े
+        sl=await pg.evaluate("(()=>{S.presence.push({name:'पुराना ऐप',ts:Date.now()});const L=SRD.silent().map(x=>x.name),se=SRD.total().se;S.presence.pop();return [L,se]})()")
+        assert sl[0]==['पुराना ऐप'] and sl[1]>=3000, sl
         # 5️⃣ आधी सीमा → पीली पट्टी (एक बार), बिलिंग नहीं रुकती
         assert await pg.evaluate("SRD.check()")==0
         await pg.evaluate("S.presence[0].rd.r=30000")
