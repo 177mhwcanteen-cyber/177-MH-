@@ -114,7 +114,20 @@ SON.watch=function(){if(S.demo||!S.db||SON._un)return;
     all.filter(o=>o.src==="signup"&&o.status==="new").forEach(o=>{SON.seenAcct(o);S.db.collection("orders").doc(o.id).update({status:"acct",seenTs:Date.now()}).catch(()=>{})});
     SX.orders=all.filter(o=>o.src!=="signup").sort((a,b)=>num(b.ts)-num(a.ts));SX.orderPill();SON.rsSync();SON.rkSync();if(!SON._rkT)SON._rkT=setInterval(()=>{if(!document.hidden)SON.rkSync()},20000);
     if($("#sheet .son-sheet"))SON.sheet()},()=>{});
-    SON._ua=S.db.collection("orders").where("src","==","signup").onSnapshot(s=>{SON.accts=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>num(b.ts)-num(a.ts)).slice(0,200)},()=>{})}catch(e){}};
+    if(SON.acctNew())SON.acctLoad();
+    else SON._ua=S.db.collection("orders").where("src","==","signup").onSnapshot(s=>{SON.accts=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>num(b.ts)-num(a.ts)).slice(0,200)},()=>{})}catch(e){}};
+/* 🔥 15-12 (विक्रम जी की हाँ, शर्त: रात 11 के बाद, गड़बड़ हो तो पुराना तरीका): "👤 ऑनलाइन खाते" की सूची के लिए हर फ़ोन हर बार खुलते ही
+   सारे साइन-अप doc पढ़ता था (हर doc = 1 पढ़ाई, लगातार सुनना)। अब: मालिक का फ़ोन 6 घंटे में एक बार पढ़कर फ़ोन में रखे; साथी के फ़ोन तभी पढ़ें
+   जब ऑनलाइन-ऑर्डर की शीट खुले (एक बार)। नए साइन-अप ऑर्डर-पेज से अब बनते ही नहीं (15-12)। बिलिंग/ऑर्डर-घंटी से इसका कोई लेना-देना नहीं।
+   पुराना तरीका: settings/main.sonAcctOld = true (या 15-12 रात 11 से पहले) */
+SON.acctNew=function(){try{if((S.settings||{}).sonAcctOld)return false}catch(e){}return Date.now()>=Date.parse("2026-12-15T23:00:00+05:30")};
+SON.acctLoad=async function(force){if(S.demo||!S.db||SON._acctBusy)return;const K="son_acct",own=!!S.isOwner;
+  try{if(own){const c=JSON.parse(localStorage.getItem(K)||"null");if(c&&Array.isArray(c.a)&&!SON.accts.length)SON.accts=c.a;if(!force&&c&&Date.now()-(+c.ts||0)<6*36e5)return}
+    else if(!force)return;/* साथी: शीट खुलने पर ही (force) */
+    if(!own){if(SON._acctAt)return;SON._acctAt=Date.now()}SON._acctBusy=1;
+    const s=await S.db.collection("orders").where("src","==","signup").get();SON.accts=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>num(b.ts)-num(a.ts)).slice(0,200);SON._acctAt=Date.now();
+    if(own)try{localStorage.setItem(K,JSON.stringify({ts:Date.now(),a:SON.accts}))}catch(e){}}catch(e){}finally{SON._acctBusy=0}
+  if(own&&!SON._acctT)SON._acctT=setInterval(()=>{if(!document.hidden)SON.acctLoad()},60*60e3)};
 /* 🔁 रसोई-नकल: रसोई ऐप में ऑर्डर उठ गया (status "new" नहीं रहा) या 3 घंटे पुराना → 177 की नकल "rs" (सूची से हटे, घंटी चुप) */
 SON._rsAt={};SON.rsSync=async function(){if(S.demo||!S.db)return;const rc=((window.SE_CONFIG||{}).stores||{}).rasoi||{};
   for(const o of (SX.orders||[]).filter(o=>o.status==="new"&&SON.isRS(o))){const id=SON.parse(o).rs;if(Date.now()-(SON._rsAt[o.id]||0)<30000)continue;SON._rsAt[o.id]=Date.now();
@@ -145,7 +158,7 @@ SON.step=async function(id,st,extra){extra=extra||{};const o=(SX.orders||[]).fin
   toast(({acc:"✓ ऑर्डर स्वीकार — ग्राहक को दिख रहा",pack:"📦 पैक हो रहा",out:"🛵 रास्ते में",done:"✅ ऑर्डर पूरा",cancel:"✕ रद्द"})[st]||"✓");return true};
 if(window.SX)SX.orderSet=(id,status,extra)=>SON.step(id,status,extra);
 const ago=ts=>{const m=Math.floor((Date.now()-num(ts))/60000);return m<1?"अभी":m<60?m+" मि पहले":Math.floor(m/60)+" घं पहले"};
-SON.sheet=function(){if(window.SRG)SRG.silence();const L=SX.orders||[];const link=SON.link();
+SON.sheet=function(){if(window.SRG)SRG.silence();if(!S.isOwner&&SON.acctNew()&&!SON._acctAt)SON.acctLoad(true).then(()=>{if(document.querySelector("#sheet .son-sheet"))SON.sheet()});const L=SX.orders||[];const link=SON.link();
   const card=o=>{const p=SON.parse(o),st=o.status||"new",[ic,tx]=ST[st]||["",st],old=st==="new"&&Date.now()-num(o.ts)>3*60000;
     const items=(window.SRK?SRK.sortItems(o.items||[]):(o.items||[])).map(x=>{const r=window.SRK?SRK.norm((item(x.id)||{}).rack):"",ff=(item(x.id)||{}).cat==="fast";/* 🍕 12-12: फास्ट फूड = डोसा पॉइंट पर बनाना */return `${r?`<i class="son-rk">📍${esc(r)}</i> `:""}${ff?"🍕 ":""}${esc(SE.capNm(x.n))} <b>${fq(num(x.q),x.u||"pc")}</b>`}).join(" · ");/* 📍 रैक के क्रम में — एक चक्कर में पूरा ऑर्डर */
     const est=p.total||(o.items||[]).reduce((a,x)=>a+num(x.q)*num(x.s),0);const eta=o.etaTs?new Date(o.etaTs).toLocaleTimeString("hi-IN",{hour:"numeric",minute:"2-digit"}):"";

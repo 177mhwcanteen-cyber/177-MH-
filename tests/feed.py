@@ -29,8 +29,8 @@ def fsv(v):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        async def page(feed=None, fs_ok=False, local=True, sxfeed=None, cache=None, seg="mh", wait=".t"):
-            hits = {"fs": 0, "sxfs": 0}
+        async def page(feed=None, fs_ok=False, local=True, sxfeed=None, cache=None, seg="mh", wait=".t", clock=False):
+            hits = {"fs": 0, "sxfs": 0, "ok": fs_ok}
             ctx = await b.new_context(viewport={"width": 360, "height": 780}, service_workers="block", device_scale_factor=2)
             init = f"localStorage.setItem('mh_seg',{json.dumps(json.dumps(seg))});localStorage.setItem('mh_acc',JSON.stringify({{nm:'Test',ph:'9876543210',ts:1}}));"
             if cache: init += f"localStorage.setItem('mh_rates',{json.dumps(json.dumps(cache))});localStorage.setItem('mh_rat','{cache['at']}');"
@@ -39,7 +39,7 @@ async def main():
                 u = route.request.url
                 if "/projects/sabji-express-9a8f0/" in u: hits["sxfs"] += 1; return await route.fulfill(status=429, json={"error": {}})
                 if "/pub/rates" in u: hits["fs"] += 1
-                if "/pub/rates" in u and fs_ok: return await route.fulfill(json={"fields": {k: fsv(v) for k, v in SAMPLE.items()}})
+                if "/pub/rates" in u and hits["ok"]: return await route.fulfill(json={"fields": {k: fsv(v) for k, v in SAMPLE.items()}})
                 return await route.fulfill(status=429, json={"error": {"code": 429}})
             async def raw(route):
                 u = route.request.url
@@ -51,6 +51,7 @@ async def main():
             await ctx.route("**/config.js", lambda r: r.fulfill(body=CFG, content_type="application/javascript"))
             if not local: await ctx.route("**/order/rates.json", lambda r: r.fulfill(status=404, body=""))
             pg = await ctx.new_page()
+            if clock: await pg.clock.install()
             pg.on("pageerror", lambda e: errs.append(str(e)))
             await pg.goto("http://127.0.0.1:8796/order/"); await pg.wait_for_selector(wait, timeout=15000); await pg.wait_for_timeout(700)
             return ctx, pg, hits
@@ -61,11 +62,15 @@ async def main():
         assert "Prices as of" not in await pg.inner_text("#closed")
         assert await pg.locator("#m .t").count() > 5
         await ctx.close()
-        # B) पुरानी सूची + 429 → पुरानी सूची + समय
-        ctx, pg, h = await page(feed={**SAMPLE, "at": NOW - 3 * 3600e3})
+        # B) पुरानी सूची + 429 → पुरानी सूची + समय (पतली लाइन) · फिर Firebase खुले → 5 मिनट में पट्टी अपने-आप हटे
+        ctx, pg, h = await page(feed={**SAMPLE, "at": NOW - 3 * 3600e3}, clock=True)
         assert h["fs"] >= 1, h
         t = await pg.inner_text("#closed"); assert "Prices as of" in t and "बजे के" in t, t
-        await pg.screenshot(path=f"{SHOTS}/feed-b-purani-suchi.png"); await ctx.close()
+        assert (await pg.eval_on_selector(".ratl", "e=>e.getBoundingClientRect().height")) <= 22, "भाव-पट्टी पतली लाइन"
+        await pg.screenshot(path=f"{SHOTS}/feed-b-purani-suchi.png")
+        h["ok"] = True; await pg.clock.fast_forward("05:05"); await pg.wait_for_timeout(800)
+        assert "Prices as of" not in await pg.inner_text("#closed"), "Firebase खुलते ही समय-पट्टी हटे"
+        await ctx.close()
         # C) सब बंद → Menu is refreshing, फ़ास्ट फ़ूड टैब रहे
         ctx, pg, h = await page(feed=None, local=False, wait=".lerr")
         tx = await pg.inner_text("#m"); assert "Menu is refreshing" in tx and "WhatsApp" in tx, tx

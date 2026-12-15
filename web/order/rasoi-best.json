@@ -1,0 +1,8 @@
+{
+ "v": 1,
+ "d": "2026-12-15",
+ "note": "Marwar Rasoi bestseller order (sales 10-11-2026 to 08-12-2026, full bills) - ranks only, no counts. Change monthly.",
+ "veg": ["rs-kadai-paneer", "rs-mushroom-matar", "rs-paneer-butter-masala", "rs-matar-paneer", "rs-sev-tamatar", "rs-mushroom-masala", "rs-jeera-rice", "rs-manchurian-gravy", "rs-manchurian-dry", "rs-mushroom-paneer", "rs-shahi-paneer"],
+ "nonveg": ["rs-fish-curry", "rs-kadai-chicken", "rs-chicken-biryani", "rs-butter-chicken", "rs-masala-chicken", "rs-hyderabadi-chicken-biryani", "rs-chicken-curry", "rs-chicken-handi", "rs-chicken-dum-biryani"],
+ "roti": ["rs-butter-tandoori-roti", "rs-plain-tandoori-roti", "rs-butter-naan", "rs-lachha-paratha", "rs-garlic-naan"]
+}

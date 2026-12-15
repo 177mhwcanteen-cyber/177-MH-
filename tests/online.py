@@ -6,6 +6,8 @@ import asyncio, json, os, sys, threading, http.server, functools
 from playwright.async_api import async_playwright
 
 WWW, SHOTS = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
+if os.environ.get("GITHUB_ACTIONS") and os.path.isdir("out"): SHOTS = os.path.abspath(os.path.join("out", "online"))  # GitHub पर स्क्रीनशॉट नतीजे में
+os.makedirs(SHOTS, exist_ok=True)
 os.makedirs(SHOTS, exist_ok=True)
 H = os.path.dirname(os.path.abspath(__file__))
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8770), functools.partial(http.server.SimpleHTTPRequestHandler, directory=WWW))
@@ -84,6 +86,13 @@ async def main():
         assert "स्वरूप जी" in r2["who"] and "स्वरूप जी" in r2["ring"] and r2["acc"] == 1, r2
         r1 = [r for r in D["rows"] if r["id"] == "r1"][0]
         assert r1["who"] == "दिनेश जी न्यू" and r1["acc"] == 2 and "स्वरूप" not in r1["ring"], r1
+        # 🔥 15-12: "👤 ऑनलाइन खाते" — लगातार सुनने की जगह मालिक का फ़ोन 6 घंटे में एक बार (फ़ोन में रखे); पुराना तरीका settings.sonAcctOld से
+        A1 = await pg.evaluate("""async()=>{const db0=S.db,dm=S.demo;let gets=0;S.demo=false;
+          S.db={collection:()=>({where:()=>({get:async()=>{gets++;return {docs:[{id:'Su1',data:()=>({name:'X',phone:'9000000001',src:'signup',status:'acct',ts:Date.now()})}]}}})})};
+          try{SON.accts=[];SON._acctAt=0;localStorage.removeItem('son_acct');await SON.acctLoad(true);const n1=SON.accts.length,g1=gets;await SON.acctLoad();
+            const o=(S.settings||{}).sonAcctOld;S.settings=S.settings||{};S.settings.sonAcctOld=true;const off=SON.acctNew();S.settings.sonAcctOld=o;
+            return {n1,g1,g2:gets,cached:!!localStorage.getItem('son_acct'),off}}finally{S.db=db0;S.demo=dm;clearInterval(SON._acctT);SON._acctT=0}}""")
+        assert A1["n1"] == 1 and A1["g1"] == 1 and A1["g2"] == 1 and A1["cached"] and A1["off"] is False, A1
         await pg.evaluate("closeSheet()"); await pg.evaluate("SON.report(7)"); await pg.wait_for_timeout(300)
         rt = await pg.text_content("#sheet")
         assert "ऑनलाइन ऑर्डर का हिसाब" in rt and "घंटी" in rt and "रमेश जी" in rt, rt[:300]
@@ -131,19 +140,10 @@ async def main():
         await c.route("https://firestore.googleapis.com/**", fs)
         await c.add_init_script("if(!localStorage.getItem('mh_seg'))localStorage.setItem('mh_seg','\"mh\"')")  # 🛍️ यह टेस्ट सिर्फ़ 177 MH दुकान का (तीन दुकानें: tests/stores.py)
         await c.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={firebase:{projectId:'mh177-canteen',apiKey:'k'},updateUrl:'https://177mhwcanteen-cyber.github.io/177-MH-/'};", content_type="application/javascript"))
-        await c.goto("http://127.0.0.1:8770/order/"); await c.wait_for_selector("#wgo")
-        # 👋 खाता: नाम + मोबाइल बिना सामान/भाव नहीं (धुंधला), भरोसे की लाइन
-        assert await c.evaluate("document.body.classList.contains('locked')")
-        assert "confirm your items and reach your door" in await c.text_content(".safe")
-        assert "never share" not in await c.text_content(".wel")
-        await c.screenshot(path=f"{SHOTS}/o0-welcome.png")
-        await c.fill("#wnm", "Ramesh"); await c.fill("#wph", "12345"); await c.click("#wgo"); await c.wait_for_timeout(150)
-        assert not signups, "गलत नंबर पर खाता नहीं"
-        await c.fill("#wph", "98765 43210"); await c.click("#wgo"); await c.wait_for_timeout(300)
-        assert len(signups) == 1 and signups[0]["phone"]["stringValue"] == "9876543210" and signups[0]["status"]["stringValue"] == "new"
-        assert set(signups[0]) <= {"name", "phone", "addr", "note", "items", "ts", "status", "src"}
-        assert not await c.evaluate("document.body.classList.contains('locked')")
-        await c.wait_for_selector(".t")
+        await c.goto("http://127.0.0.1:8770/order/"); await c.wait_for_selector(".t")
+        # 🚪 15-12 (विक्रम जी): पहले देखो, बाद में नाम — Welcome शीट पेज नहीं रोकती, नाम-मोबाइल सिर्फ़ "Place order" पर; नकली "New account" ऑर्डर नहीं
+        assert not await c.evaluate("document.body.classList.contains('locked')") and await c.locator("#wgo").count() == 0, "पहले देखो"
+        await c.screenshot(path=f"{SHOTS}/o0-pehle-dekho.png")
         tiles = await c.locator(".t").count(); assert tiles > 3, tiles
         assert "GOLD FLAKE" not in (await c.text_content("#m")).upper() and "CLASSIC" not in (await c.text_content("#m")).upper()
         assert await c.locator(".t.out").count() == 0, "सिर्फ़ स्टॉक वाले चालू — ख़त्म वाला न दिखे"
@@ -163,9 +163,14 @@ async def main():
         assert "FREE" in await c.text_content(".sheet") and "Delivery fee" in await c.text_content(".sheet") and "Minimum order" not in await c.text_content(".sheet"), "12-12 शाम: हमेशा फ़्री डिलीवरी, कोई न्यूनतम नहीं (cfg में fee 20 हो तब भी)"
         assert "Pay after delivery" in await c.text_content(".sheet"), "खाकर भुगतान का विकल्प"
         await c.screenshot(path=f"{SHOTS}/o5-cart.png", full_page=False)
+        assert await c.locator("#cnm").count() == 1 and await c.locator("#cph").count() == 1, "नाम-मोबाइल कार्ट में"
         await c.click("#place"); await c.wait_for_timeout(150)
+        assert not posted, "बिना नाम ऑर्डर नहीं"
+        await c.fill("#cnm", "Ramesh"); await c.fill("#cph", "12345"); await c.click("#place"); await c.wait_for_timeout(150)
+        assert not posted and not signups, "गलत नंबर पर ऑर्डर नहीं"
+        await c.fill("#cph", "98765 43210"); await c.click("#place"); await c.wait_for_timeout(150)
         assert not posted, "बिना पता/लोकेशन ऑर्डर नहीं जाना चाहिए"
-        assert "9876543210" in await c.text_content(".acc")
+        assert await c.evaluate("JSON.parse(localStorage.getItem('mh_acc')).ph") == "9876543210"
         await c.fill("#qt", "12/B"); await c.fill("#un", "177 MH"); await c.fill("#ad", "JCO Lines"); await c.fill("#alt", "9829011111")
         await c.click('[data-pay="u"]')
         await c.click("#place"); await c.wait_for_selector(".trk")
@@ -187,7 +192,7 @@ async def main():
         assert not await c.locator("#cbar").is_hidden()
         # ✏️ नंबर बदला → दुकान को दोनों नंबर
         await c.click("#me"); await c.click("#ov [data-chacc2]"); await c.fill("#wph", "9000012345"); await c.click("#wgo"); await c.wait_for_timeout(300)
-        assert len(signups) == 2 and "old:9876543210" in signups[1]["note"]["stringValue"] and signups[1]["phone"]["stringValue"] == "9000012345", signups[-1]
+        assert not signups and await c.evaluate("JSON.parse(localStorage.getItem('mh_acc')).ph") == "9000012345", "नंबर बदला — नकली ऑर्डर नहीं"
         # 🟢 चालू ऑर्डर: पॉप-अप नहीं, ऊपर पट्टी · 👤 ऊपर खाते का बटन
         await c.reload(); await c.wait_for_timeout(1800)
         assert not await c.locator("#ov .sheet").count(), "पुराना ऑर्डर अपने-आप न खुले"
@@ -206,9 +211,13 @@ async def main():
         await c.reload(); await c.wait_for_timeout(1500)
         assert not await c.evaluate("document.body.classList.contains('locked')") and not await c.locator("#wgo").count()
         assert "Old" in await c.text_content("#me")
-        # नया ग्राहक: welcome बंद नहीं होता, ऊपर "Sign in" से भी खुलता
-        await c.evaluate("localStorage.clear()"); await c.reload(); await c.wait_for_selector("#wgo")
-        assert "Sign in" in await c.text_content("#me")
+        # नया ग्राहक: Welcome अपने-आप नहीं; ऊपर "Sign in" से खुले, ✕ से बंद; शीर्षक इसी दुकान का
+        await c.evaluate("localStorage.clear()"); await c.reload(); await c.wait_for_selector(".t")
+        assert await c.locator("#wgo").count() == 0 and "Sign in" in await c.text_content("#me")
+        await c.click("#me"); await c.wait_for_selector("#wgo"); h2 = await c.text_content("#ov h2")
+        assert "Marwar Rasoi" not in h2, h2
+        await c.click("#ov .x"); await c.wait_for_timeout(150); assert await c.locator("#wgo").count() == 0
+        assert not signups, "कोई नकली साइन-अप ऑर्डर नहीं"
         print("account/live/points ok")
         # पुराना लिंक नए पेज पर
         o = await ctx.new_page(); await o.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={};", content_type="application/javascript"))
