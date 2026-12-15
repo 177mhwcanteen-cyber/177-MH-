@@ -47,6 +47,10 @@ async def main():
         await pg.evaluate("document.querySelectorAll('.pinlock,#sgNag,.sgnag').forEach(x=>x.remove())")
         L=await pg.evaluate("[STZ.items('dr').map(i=>i.id),STZ.items('gd').map(i=>i.id),STZ.per(item('t-vimal')),S.dayBills.length]")
         print("सूची",L);assert L[0]==["t-gfpm","t-vimal"] and L[1]==["t-gfpm","t-vimal","g-kesar"] and L[2]==22 and L[3]==3, L
+        # 15-12 (विक्रम जी): तम्बाकू सिर्फ़ पक्के निशान से — VIMAL स्क्रबर/मोमबत्ती तम्बाकू नहीं; असली VIMAL पान मसाला हमेशा तम्बाकू
+        V=await pg.evaluate("""[isTob(item('g-vscrub')),isTob({name:'VIMAL SURYA STAND CANDLES 4 PC'}),isTob(item('t-vimal')),isTob(item('t-vimal-pk')),isTob(item('g-kesar')),
+          noPub(item('t-vimal')),noPub(item('g-vscrub')),noPub({name:'VIMAL PAN MASALA NEW'}),isTob({name:'VIMAL PAN MASALA NEW'}),tobRisk({name:'GUTKHA X'})]""")
+        print("VIMAL",V);assert V==[False,False,True,True,False,True,False,True,False,True], V
         # ── (a) साथी: अंधी गिनती ──
         await pg.evaluate("S.isOwner=false;S.staff='रोहित';S.tab='day';showTab()");await pg.wait_for_timeout(400)
         card=await pg.inner_text("#tzCard");print("साथी कार्ड:",card.replace("\n"," | "))

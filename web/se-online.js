@@ -27,7 +27,7 @@ SON.inStock=it=>{const q=id=>+(S.pstock&&S.pstock[id]&&S.pstock[id].qty)||0;
    📌/⬇ मालिक का हाथ: settings.online.pin {id: 1 ऊपर | -1 नीचे} → pn। तम्बाकू सूची में है ही नहीं। */
 SON.top7Rank=function(){const t=S.top7||{},r={};Object.keys(t).filter(id=>+t[id]>0).sort((a,b)=>t[b]-t[a]||String(a).localeCompare(b)).forEach((id,k)=>r[id]=k+1);return r};
 SON.list=function(){const top=S.top7||{},oc=SON.cfg(),RK=(oc.rk&&oc.rk.r&&Object.keys(oc.rk.r).length)?oc.rk.r:SON.top7Rank(),PIN=oc.pin||{},NW=new Set((oc.rk&&oc.rk.nw)||[]);
-  return S.items.filter(i=>i.active!==false&&!i.virtual&&!i.pending&&!i.noOnline&&num(i.sale)>0&&i.id!=="xyz"&&!/^xyz\b/i.test(String(i.name||i.short||"").trim())/* 12-12 शाम (विक्रम जी): XYZ वाला कोई भी सामान ग्राहक-पेज पर नहीं */&&!(typeof isTob==="function"&&isTob(i))&&!i.secret&&i.sub!=="tob")
+  return S.items.filter(i=>i.active!==false&&!i.virtual&&!i.pending&&!i.noOnline&&num(i.sale)>0&&i.id!=="xyz"&&!/^xyz\b/i.test(String(i.name||i.short||"").trim())/* 12-12 शाम (विक्रम जी): XYZ वाला कोई भी सामान ग्राहक-पेज पर नहीं */&&!(typeof noPub==="function"?noPub(i):(typeof isTob==="function"&&isTob(i)))&&!i.secret&&i.sub!=="tob")
     .map(i=>{const ps=SE.photoSrc(i);const o={id:i.id,n:SE.capNm(i.short||i.name),u:i.unit||"pc",s:num(i.sale),c:i.cat||"",k:SON.inStock(i)};
       if(num(i.mrp)>num(i.sale))o.m=num(i.mrp);if(i.hi)o.hi=String(i.hi).slice(0,40);const en=window.SN&&SN.en?SN.en(i):"";if(en)o.e=en;if(i.sub)o.sb=i.sub;
       if(ps&&!/^data:/.test(ps))o.p=ps;if(i.emoji)o.em=i.emoji;if(num(i.hue))o.h=num(i.hue);if(i.size)o.sz=String(i.size).slice(0,16);const rk=+RK[i.id]||0;if(rk>0){o.r=rk;o.t=Math.max(1,3000-rk)/* पुराने खुले पेज के लिए — सिर्फ़ क्रम, गिनती नहीं */}if(+PIN[i.id])o.pn=+PIN[i.id]>0?1:-1;if(!rk&&NW.has(i.id))o.nw=1;return o})};
@@ -66,7 +66,7 @@ SON.publishPhotos=async function(force){if(S.demo||!S.db||!S.isOwner||SON._pp)re
 /* 🗂️ भैरव के लिए पहचान-सूची (विक्रम जी 17-11-2026): बारकोड वाला हर सामान — नाम, श्रेणी, MRP, बिक्री भाव, फोटो-लिंक।
    pub/pk_<k> (300-300) + pub/pkx {n,v,count}। खरीद भाव/स्टॉक/रैक/सप्लायर नहीं; 🔒 तम्बाकू कभी नहीं (pub/* सार्वजनिक है)।
    भैरव की GitHub मशीन (भैरव रिपो का pehchan.yml) यही पढ़कर भैरव के ऐप-अपडेट में डालती है। */
-SON.pehList=function(){const tob=i=>(typeof isTob==="function"&&isTob(i))||!!i.secret||i.sub==="tob";
+SON.pehList=function(){const tob=i=>(typeof noPub==="function"?noPub(i):(typeof isTob==="function"&&isTob(i)))||!!i.secret||i.sub==="tob";
   return S.items.filter(i=>i.active!==false&&!i.virtual&&!i.pending&&!tob(i)&&String(i.barcode||"").replace(/\D/g,"").length>=6)
     .map(i=>{const o={id:i.id,b:String(i.barcode),n:SE.capNm(i.name)};const ps=SE.photoSrc(i);
       [["short","sh"],["hi","hi"],["brand","br"],["size","sz"],["cat","c"],["sub","sb"],["unit","u"],["emoji","em"]].forEach(([k,j])=>{if(i[k])o[j]=String(i[k]).slice(0,60)});
@@ -308,6 +308,7 @@ SON.settingsHTML=function(){if(!S.isOwner&&!S.demo)return "";const c=SON.cfg(),L
   const sw=(k,t)=>`<button type="button" class="chip" data-sonon="${k}" aria-pressed="${!!c[k]}">${c[k]?"✅":"⬜"} ${t}</button>`;
   return `<div class="card2 son-set" id="sonSet"><h3>🛵 ऑनलाइन दुकान (घर बैठे ऑर्डर)</h3>
   <div class="son-k"><div><span>ग्राहक को दिख रहे</span><b>${c.stockOnly?L.length-out:L.length}</b></div><div><span>स्टॉक ख़त्म</span><b>${out}</b></div><div><span>🔒 तम्बाकू (कभी नहीं)</span><b>${tob}</b></div></div>
+  ${(()=>{const R=S.items.filter(i=>i.active!==false&&typeof tobRisk==="function"&&tobRisk(i));return R.length?`<div class="son-a son-tobw" style="color:var(--chili);font-weight:800">⚠ नाम तम्बाकू जैसा पर निशान नहीं — ग्राहक से रोके: ${R.map(i=>esc(i.name||i.id)).join(", ")} · सामान खोलकर "तम्बाकू" निशान लगाएँ</div>`:""})()}
   <div class="seg son-sw">${sw("on","ऑनलाइन ऑर्डर चालू")}${sw("stockOnly","सिर्फ़ स्टॉक वाले सामान दिखाएँ")}${sw("del","🛵 घर पहुँचाना")}${sw("pick","🏪 दुकान से लेना")}</div>
   <div class="son-f">${[["eta","पहुँचने का समय (मि)"]].map(([k,t])=>`<label class="fld">${t}<input class="inp" inputmode="numeric" data-sonf="${k}" value="${num(c[k])||""}" placeholder="0"></label>`).join("")}
     <label class="fld">दुकान खुलती<input class="inp" type="time" data-sonf="open" value="${esc(c.open)}"></label><label class="fld">बंद होती<input class="inp" type="time" data-sonf="close" value="${esc(c.close)}"></label></div>

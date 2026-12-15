@@ -11,7 +11,7 @@ web/p को कभी नहीं छूता — Claude हर फोटो 
 import io, json, os, re, sys, time, glob, urllib.request, urllib.error
 
 # ⛔ 14-12 (विक्रम जी): तम्बाकू/सिगरेट/गुटखा की फोटो कभी नहीं — sub tob / secret / नाम से
-TOB = re.compile(r"CIGAR|BIDI|BEEDI|GUTKA|GUTKHA|TOBAC|KHAINI|ZARDA|PAN ?MASALA|VIMAL|RAJNIGANDHA|TULSI ?MIX|NEVLA|COOL ?LIP|तम्बाकू|गुटखा|बीड़ी|सिगरेट|पान मसाला", re.I)
+TOB = re.compile(r"CIGAR|BIDI|BEEDI|GUTKA|GUTKHA|TOBAC|KHAINI|ZARDA|PAN ?MASALA|RAJNIGANDHA|TULSI ?MIX|NEVLA|COOL ?LIP|तम्बाकू|गुटखा|बीड़ी|सिगरेट|पान मसाला", re.I)
 
 
 def is_tob(i):
