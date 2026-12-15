@@ -57,7 +57,7 @@ async def main():
         assert "zxqvw" in await pg.evaluate("localStorage.getItem('mh_miss')")
         await pg.screenshot(path=f"{SHOTS}/k3-nahi-mila.png")
         await q("", 300); await pg.evaluate("document.activeElement.blur()"); await pg.click("#q"); await pg.wait_for_timeout(300)
-        t = await pg.inner_text("#qp"); assert "Recent" in t and "Popular" in t and "milk" in t, t
+        t = await pg.inner_text("#qp"); assert "Recent" in t and "Popular" in t and "bhindi" in t, t
         await pg.screenshot(path=f"{SHOTS}/k4-recent-popular.png")
         await pg.click('#qp [data-qw]'); await pg.wait_for_timeout(400); assert await pg.input_value("#q")
         # 🍛 वेज मोड: नॉन-वेज खोज पर छिपा, बताए
