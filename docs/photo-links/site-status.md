@@ -10,20 +10,21 @@ Rule: per product only 1-2 photos (front, back); product, size and pack design m
 
 | Site | Status | Pages tried | Photos taken | Problems |
 |---|---|---|---|---|
-| flipkart.com | ✅ works | 76 | 148 | HTTP 429 ×4 |
+| flipkart.com | ✅ works | 83 | 160 | HTTP 429 ×5 |
 | aapkabazar.co | ✅ works | 47 | 135 |  |
 | bigbasket.com | ✅ works | 157 | 101 | HTTP 403 ×152 |
 | 2020dryfruits.com | ✅ works | 12 | 49 |  |
 | world.openfoodfacts.org | ✅ works | 6 | 46 | page opened, no product photo found (JS-only page) ×2 |
 | rambandhu.com | ✅ works | 10 | 27 |  |
-| jiomart.com | ✅ works | 10 | 23 | page opened, no product photo found (JS-only page) ×3 |
+| jiomart.com | ✅ works | 11 | 23 | page opened, no product photo found (JS-only page) ×4 |
 | topperskit.com | ✅ works | 10 | 20 |  |
 | rapiddeliveryservices.in | ✅ works | 15 | 15 |  |
 | budgetbazaar.online | ✅ works | 12 | 10 | page opened, no product photo found (JS-only page) ×6 |
 | indiagatefoods.com | ✅ works | 9 | 9 |  |
+| zofoss.com | ✅ works | 7 | 9 |  |
 | jalani.in | ✅ works | 4 | 9 |  |
+| indiamart.com | ✅ works | 145 | 8 | HTTP 429 ×136 |
 | vijohnkart.com | ✅ works | 3 | 8 |  |
-| zofoss.com | ✅ works | 5 | 7 |  |
 | tradeindia.com | ✅ works | 3 | 7 |  |
 | fetchnbuy.in | ✅ works | 9 | 6 |  |
 | knowhowartcraft.com | ✅ works | 1 | 5 |  |
@@ -34,6 +35,7 @@ Rule: per product only 1-2 photos (front, back); product, size and pack design m
 | shubhavaluecart.in | ✅ works | 6 | 3 | HTTP 404 ×2 |
 | kiranamarket.com | ✅ works | 5 | 3 | HTTP 404 ×1 |
 | mydukaan.io | ✅ works | 3 | 3 |  |
+| tconfood.com | ✅ works | 3 | 3 |  |
 | harmalstore.com | ✅ works | 1 | 3 |  |
 | neelamfoodlandmumbai.com | ✅ works | 1 | 3 |  |
 | instamart.in | ✅ works | 1 | 3 |  |
@@ -58,7 +60,6 @@ Rule: per product only 1-2 photos (front, back); product, size and pack design m
 | rkbazar.in | ✅ works | 2 | 2 |  |
 | vasudevcommodity.in | ✅ works | 2 | 2 |  |
 | shapestationery.com | ✅ works | 2 | 2 |  |
-| tconfood.com | ✅ works | 2 | 2 |  |
 | greenvale.in | ✅ works | 2 | 2 |  |
 | shraddhabites.com | ✅ works | 2 | 2 |  |
 | kundantraders.co.in | ✅ works | 1 | 2 |  |
@@ -115,10 +116,10 @@ Rule: per product only 1-2 photos (front, back); product, size and pack design m
 | marudharmewa.com | ✅ works | 1 | 1 |  |
 | parkashcandle.net | ✅ works | 1 | 1 |  |
 | kanpurgrocers.odoo.com | ✅ works | 1 | 1 |  |
+| zedblack.in | ✅ works | 1 | 1 |  |
 | bbassets.com | ✅ works | 0 | 1 |  |
 | cdn.grofers.com | ✅ works | 0 | 1 |  |
 | images.apollo247.in | ✅ works | 0 | 1 |  |
-| indiamart.com | ⛔ blocks automated download | 132 | 0 | HTTP 429 ×132 |
 | blinkit.com | ⛔ blocks automated download | 22 | 0 | HTTP 403 ×22 |
 | domsindia.com | ⚠️ opens, but photos not usable | 14 | 0 | HTTP 404 ×1 |
 | in-hi.openfoodfacts.org | ⚠️ opens, but photos not usable | 12 | 0 |  |
@@ -181,3 +182,4 @@ Rule: per product only 1-2 photos (front, back); product, size and pack design m
 | atozgarhwa.in | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
 | momsgenie.com | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
 | m.indiamart.com | ⛔ blocks automated download | 1 | 0 | HTTP 429 ×1 |
+| kishorimart.com | ⚠️ opens, no photos found | 1 | 0 | page opened, no product photo found (JS-only page) ×1 |
