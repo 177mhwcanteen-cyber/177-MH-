@@ -1,0 +1,153 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-02",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 2026-12-15: perplexity-faisla-15-12.json की जाँची हुई कंपनी फोटो अब मुख्य — upd ph; पुरानी web/order/g/<id>_old.jpg में",
+ "items": [
+  {
+   "id": "b8906079510001",
+   "name": "20-20 CALIFORNIA ALMONDS GLUTEN FREE SNACK 250 G (BLUE POUCH)",
+   "short": "20-20 CALIFORNIA ALMONDS",
+   "upd": {
+    "ph": {
+     "from": [
+      "b42cb2a8",
+      "133758ae"
+     ],
+     "to": "6f9b3f85"
+    }
+   }
+  },
+  {
+   "id": "b8906020730786",
+   "name": "SAVOUR SPICE VALLEY GREEN CARDAMOM ₹20",
+   "short": "SAVOUR SPICE VALLEY GREE",
+   "upd": {
+    "ph": {
+     "from": [
+      "b5edcc33",
+      "552c94b0"
+     ],
+     "to": "fcc47e9b"
+    }
+   }
+  },
+  {
+   "id": "b8906020730458",
+   "name": "SAVOUR WHITE OATS",
+   "short": "SAVOUR WHITE OATS",
+   "upd": {
+    "ph": {
+     "from": [
+      "cac948ae",
+      "c961d53c"
+     ],
+     "to": "e789ab50"
+    }
+   }
+  },
+  {
+   "id": "b7622202346385",
+   "name": "CADBURY DAIRY MILK RS 100",
+   "short": "CADBURY DAIRY MILK RS 10",
+   "upd": {
+    "ph": {
+     "from": "94cc17f7",
+     "to": "f4709007"
+    }
+   }
+  },
+  {
+   "id": "g-flair-super-glow-highlighter-1-pc-pc",
+   "name": "FLAIR SUPER GLOW HIGHLIGHTER 1 PC",
+   "short": "FLAIR SUPER GLOW HIGHLIG",
+   "upd": {
+    "ph": {
+     "from": "72112d81",
+     "to": "6253e445"
+    }
+   }
+  },
+  {
+   "id": "g-camlin-fine-tip-permanent-marker-pc",
+   "name": "CAMLIN FINE TIP PERMANENT MARKER GREEN",
+   "short": "CAMLIN FINE TIP PERMANEN",
+   "upd": {
+    "ph": {
+     "from": [
+      "53900ae2",
+      "5088276b"
+     ],
+     "to": "2f3dd39c"
+    }
+   }
+  },
+  {
+   "id": "g-doms-x-tra-super-dark-pencils-1-pc-pc",
+   "name": "DOMS X-TRA SUPER DARK PENCILS 1 PC",
+   "short": "DOMS X-TRA SUPER DARK PE",
+   "upd": {
+    "ph": {
+     "from": [
+      "8f645d60",
+      "27e83baa"
+     ],
+     "to": "0481a389"
+    }
+   }
+  },
+  {
+   "id": "b4987176286215",
+   "name": "GILLETTE DISPOSABLE RAZOR 2 BLADE",
+   "short": "GILLETTE DISPOSABLE RAZO",
+   "upd": {
+    "ph": {
+     "from": [
+      "bcd7be14",
+      "677a74be"
+     ],
+     "to": "8cb10969"
+    }
+   }
+  },
+  {
+   "id": "b8901491100342",
+   "name": "LAYS TOMATO TANGO 52.9G",
+   "short": "LAYS TOMATO TANGO 52.9G",
+   "upd": {
+    "ph": {
+     "from": [
+      "20aabec3",
+      "cc7e42c8"
+     ],
+     "to": "a0ba9958"
+    }
+   }
+  },
+  {
+   "id": "b8904389805855",
+   "name": "SHAPE WHITE GLUE 100G",
+   "short": "SHAPE WHITE GLUE 100G",
+   "upd": {
+    "ph": {
+     "from": "4e7f04ab",
+     "to": "c14b7838"
+    }
+   }
+  },
+  {
+   "id": "b8904389805848",
+   "name": "SHAPE WHITE GLUE 45G",
+   "short": "SHAPE WHITE GLUE 45G",
+   "upd": {
+    "ph": {
+     "from": "60fce5dc",
+     "to": "377dc007"
+    }
+   }
+  }
+ ]
+}

@@ -375,7 +375,8 @@
   "aage": "b8906020730786_1.jpg",
   "peeche": "b8906020730786_2.jpg",
   "batch": "BATCH-03",
-  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)"
+  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)",
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv"
  },
  "b8906010225605": {
   "aage": "b8906010225605_1.jpg",
@@ -385,7 +386,8 @@
  "b8904227335568": {
   "aage": "b8904227335568_1.jpg",
   "batch": "BATCH-03",
-  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)"
+  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)",
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv"
  },
  "b8904227326245": {
   "aage": "b8904227326245_2.jpg",
@@ -468,17 +470,20 @@
  "b8901765080493": {
   "aage": "b8901765080493_1.jpg",
   "batch": "BATCH-04",
-  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)"
+  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)",
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv"
  },
  "g-flair-mr-grip-ball-pen-blue-pc": {
   "aage": "g-flair-mr-grip-ball-pen-blue-pc_1.jpg",
   "batch": "BATCH-04",
-  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)"
+  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)",
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv"
  },
  "g-flair-super-glow-highlighter-1-pc-pc": {
   "aage": "g-flair-super-glow-highlighter-1-pc-pc_1.jpg",
   "batch": "BATCH-04",
-  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)"
+  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)",
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv"
  },
  "b8906007280105": {
   "aage": "b8906007280105_1.jpg",
@@ -644,7 +649,8 @@
  "g-doms-x-tra-super-dark-pencils-1-pc-pc": {
   "aage": "g-doms-x-tra-super-dark-pencils-1-pc-pc_1.jpg",
   "batch": "BATCH-01",
-  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)"
+  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)",
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv"
  },
  "b8909106072633": {
   "aage": "b8909106072633_1.jpg",
@@ -734,7 +740,8 @@
  "b4987176286215": {
   "aage": "b4987176286215_1.jpg",
   "batch": "SET-02",
-  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)"
+  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)",
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv"
  },
  "b4987176280596": {
   "aage": "b4987176280596_1.jpg",
@@ -1656,5 +1663,55 @@
   "aage": "b8908012540687_1.jpg",
   "batch": "RETRY-01",
   "haan": "15-12 विक्रम जी: लगाओ (RETRY-01 जाँच-शीट)"
+ },
+ "b8906079510001": {
+  "name": "20-20 CALIFORNIA ALMONDS GLUTEN FREE SNACK 250 G (BLUE POUCH)",
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY01-GEMINI.csv (Claude ने जाँची)"
+ },
+ "b8906020730458": {
+  "name": "SAVOUR WHITE OATS",
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY01-GEMINI.csv (Claude ने जाँची)"
+ },
+ "b7622202346385": {
+  "name": "CADBURY DAIRY MILK RS 100",
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY02-GEMINI.csv (Claude ने जाँची)"
+ },
+ "g-camlin-fine-tip-permanent-marker-pc": {
+  "name": "CAMLIN FINE TIP PERMANENT MARKER GREEN",
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY02-GEMINI.csv (Claude ने जाँची)"
+ },
+ "b8901491100342": {
+  "name": "LAYS TOMATO TANGO 52.9G",
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY02-GEMINI.csv (Claude ने जाँची)"
+ },
+ "b8904389805855": {
+  "name": "SHAPE WHITE GLUE 100G",
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY02-GEMINI.csv (Claude ने जाँची)"
+ },
+ "b8904389805848": {
+  "name": "SHAPE WHITE GLUE 45G",
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY02-GEMINI.csv (Claude ने जाँची)"
+ },
+ "b8901491981682": {
+  "name": "LAYS WAVY CREAM & ONION 44.8G",
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY02-GEMINI.csv (Claude ने जाँची)"
+ },
+ "b8908013486403": {
+  "name": "GAYATRI KER SANGARI PICKLE 500 G JAR",
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY02-GEMINI.csv (Claude ने जाँची)"
+ },
+ "b8909106080379": {
+  "name": "LIFEBUOY GERM GUARD PRO SOAP ₹10",
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY02-GEMINI.csv (Claude ने जाँची)"
  }
 }

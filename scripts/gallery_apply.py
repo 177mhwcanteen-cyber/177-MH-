@@ -70,7 +70,9 @@ def main():
     idx = json.load(open(ip, encoding="utf-8")) if os.path.exists(ip) else {}
     for pid, e in ch.items():
         if pid.startswith("_") or not e.get("haan"):
-            continue  # सिर्फ़ विक्रम जी की हाँ वाले (haan भरा) — बाकी जाँच-शीट के लिए चुने हुए
+            continue
+        if e.get("csv"):
+            continue  # 15-12: CSV (Perplexity) वाली फोटो scripts/csv_foto_apply.py ने लगाई — यहाँ दोबारा नहीं  # सिर्फ़ विक्रम जी की हाँ वाले (haan भरा) — बाकी जाँच-शीट के लिए चुने हुए
         it = items.get(pid)
         if it and is_tob(it):
             print("⛔ तम्बाकू, छोड़ा:", pid); continue
