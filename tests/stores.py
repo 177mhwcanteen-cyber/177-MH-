@@ -123,10 +123,10 @@ async def main():
         await c.screenshot(path=f"{SHOTS}/st3-rasoi-nonveg.png")
         await c.click('#vegbar [data-veg="veg"]'); await c.wait_for_timeout(300)
         await c.click('#m [data-p="rs-shahi-paneer"]'); await c.wait_for_timeout(200)
-        g = await c.inner_text("#rsg"); assert "रोटी" in g and "Butter Tandoori Roti" in g and "Butter Naan" in g, g  # 🫓 15-12: करी डालते ही रोटी का सुझाव
+        g = await c.inner_text("#rsg"); assert "साथ में" in g and "Butter Tandoori Roti" in g, g  # 🍽️ 15-12: करी डालते ही "साथ में अक्सर लिया जाता है"
         await c.screenshot(path=f"{SHOTS}/st4b-roti-sujhav.png")
         await c.click('#m [data-p="rs-butter-naan"]'); await c.click('#m [data-p="rs-butter-naan"]'); await c.wait_for_timeout(150)
-        assert await c.locator("#rsg").is_hidden(), "रोटी आ गई तो सुझाव नहीं"
+        assert await c.locator("#rsg .vd.nv").count() == 0, "वेज में नॉन-वेज सुझाव नहीं"
         # 4) 🛒 किराना
         await c.click('#stores [data-st="mh"]'); await c.wait_for_timeout(300)
         assert "KOOL" in await c.inner_text("#m") and "TOMATO" not in await c.inner_text("#m")
