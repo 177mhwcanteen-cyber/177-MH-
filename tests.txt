@@ -1,8 +1,7 @@
-PASS feed
-PASS gallery
+PASS dbc
+PASS delta
 PASS khoj
-PASS online
-PASS ordershot
-PASS photo
-PASS rank
-PASS stores
+FAIL online —     at UtilityScript.evaluate (<anonymous>:384:18)     at UtilityScript.<anonymous> (<anonymous>:1:47) 
+PASS orail
+PASS reads
+PASS ring

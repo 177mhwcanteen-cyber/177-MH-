@@ -1,52 +1,37 @@
-layout exit 0
-a11y exit 0
-8
-==> out/a11y.log <==
-360 {}
-1280 {}
-✅ मोबाइल+लैपटॉप कसाव टेस्ट पास
+6
+FAIL online —     at UtilityScript.evaluate (<anonymous>:384:18)     at UtilityScript.<anonymous> (<anonymous>:1:47) 
+==> out/t-dbc.log <==
+✅ निशान से पुरानी याद अमान्य, बाद की मान्य
+✅ 36 घंटे का नियम
+✅ पूरा टेस्ट पास
 
-==> out/layout.log <==
-# डिज़ाइन-जाँच — 0 बातें
-
-✅ डिज़ाइन-जाँच पूरी (बिना गड़बड़)
-
-==> out/t-feed.log <==
-127.0.0.1 - - [15/Dec/2026 13:05:43] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 13:05:43] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-✅ मेन्यू कभी बंद न हो — पूरी जाँच पास
-
-==> out/t-gallery.log <==
-✅ गैलरी नियम ठीक (हर सामान 1-2 फोटो, ≤40 KB) 
-✅ गैलरी टेस्ट पास
+==> out/t-delta.log <==
+याद खाली: पूरा (याद खाली)
+साथी: [1797320396046, 1797320390841, False]
+✅ कोटा-बचाव टेस्ट पास
 
 ==> out/t-khoj.log <==
-127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-tandoori-chicken-plate.jpg?v=1113 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-tandoori-chicken-half.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:10:08] "GET /order/rasoi/s/rs-tandoori-chicken-plate.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:10:08] "GET /order/rasoi/s/rs-tandoori-chicken-half.jpg?v=1113 HTTP/1.1" 200 -
 ✅ खोज की पूरी जाँच पास
 
 ==> out/t-online.log <==
-account/live/points ok
-customer page ok
-✅ ऑनलाइन दुकान टेस्ट पास
+    at eval (eval at evaluate (:377:30), <anonymous>:1:22)
+    at UtilityScript.evaluate (<anonymous>:384:18)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
 
-==> out/t-ordershot.log <==
-rasoi 412 sw 412 items 53 title Marwar Rasoi blank []
-rasoi 412 sw 412 items 79 title Marwar Rasoi blank []
-✅ चारों टैब 360/412 — पेज आड़ा नहीं, ख़ाली डिब्बा नहीं
+==> out/t-orail.log <==
+127.0.0.1 - - [15/Dec/2026 13:10:20] "GET /lib/leaflet.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:10:20] "GET /lib/leaflet.js HTTP/1.1" 200 -
+✅ ऑनलाइन ऑर्डर पट्टी + पर्ची टेस्ट पास
 
-==> out/t-photo.log <==
-{'n0': 0, 'kept': 1, 'same': True, 'newer': True, 'back': True, 'isFirst': True, 'kept2': 2, 'dup': True, 'cnt': True, 'dup2': False, 'btn': True, 'rows': 2}
-✓ पुरानी फोटो बचती है + 🪞 एक फोटो कई सामान
-✅ फोटो टेस्ट पास
+==> out/t-reads.log <==
+गिनती: 3 6 {'settings/zz': 2, 'pstock/*': 4}
+कुल: 12003 2
+✅ पढ़ाई-मीटर टेस्ट पास
 
-==> out/t-rank.log <==
-127.0.0.1 - - [15/Dec/2026 13:07:33] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
-✅ rank.json ठीक — 365 सामान, सिर्फ़ क्रम
-✅ बिक्री-क्रम, खोज, नाम-पहचान, बैनर, छाँटना — पूरा पास
-
-==> out/t-stores.log <==
-127.0.0.1 - - [15/Dec/2026 13:08:01] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 13:08:01] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-✅ तीन-दुकान ऑर्डर-पेज टेस्ट पास
-c39a01c3fedcfbcb5023c5b84470fb9165da2722 Tue Dec 15 07:38:12 UTC 2026
+==> out/t-ring.log <==
+127.0.0.1 - - [15/Dec/2026 13:10:50] "GET /fonts/baloo-2-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:10:50] "GET /fonts/baloo-2-latin-700-normal.woff2 HTTP/1.1" 200 -
+✅ ऑर्डर-घंटी टेस्ट पास
+bc9793d27e7ae6820eea7d4ee2900d7f3f2647ba Tue Dec 15 07:41:00 UTC 2026
