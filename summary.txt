@@ -13,8 +13,8 @@ FAIL khoj —        - waiting 500ms
 ✅ डिज़ाइन-जाँच पूरी (बिना गड़बड़)
 
 ==> out/t-feed.log <==
-127.0.0.1 - - [15/Dec/2026 12:52:47] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:52:47] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:59:04] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:59:04] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
 ✅ मेन्यू कभी बंद न हो — पूरी जाँच पास
 
 ==> out/t-gallery.log <==
@@ -42,12 +42,12 @@ rasoi 412 sw 412 items 79 title Marwar Rasoi blank []
 ✅ फोटो टेस्ट पास
 
 ==> out/t-rank.log <==
-127.0.0.1 - - [15/Dec/2026 12:55:00] "GET /img/w/ms-rasmalai.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:01:23] "GET /img/w/ms-rasmalai.jpg HTTP/1.1" 200 -
 ✅ rank.json ठीक — 365 सामान, सिर्फ़ क्रम
 ✅ बिक्री-क्रम, खोज, नाम-पहचान, बैनर, छाँटना — पूरा पास
 
 ==> out/t-stores.log <==
-127.0.0.1 - - [15/Dec/2026 12:55:27] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:55:27] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:01:51] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:01:51] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
 ✅ तीन-दुकान ऑर्डर-पेज टेस्ट पास
-584aebbeebb0a3bdc680dbef27c253ae731b6c52 Tue Dec 15 07:25:36 UTC 2026
+100d5f9c5201d75fa562a0d6ef23d8a6e16280c3 Tue Dec 15 07:31:59 UTC 2026
