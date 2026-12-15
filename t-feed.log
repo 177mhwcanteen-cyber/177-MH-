@@ -1,156 +1,134 @@
 ✅ order_feed जाँच पास
-127.0.0.1 - - [15/Dec/2026 18:40:46] "GET /order/ HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:46] "GET /fonts/fonts.css HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:46] "GET /icon.png HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:46] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:46] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:46] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:47] "GET /order/rank.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:47] "GET /order/syn.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:47] "GET /order/rasoi.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:47] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:47] "GET /order/rasoi-best.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:47] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:47] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:47] "GET /migrate.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:47] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:47] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:47] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /order/ HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /fonts/fonts.css HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /icon.png HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /order/syn.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /order/rank.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /order/rasoi.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /order/rasoi-best.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /migrate.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:48] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /order/ HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /fonts/fonts.css HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /icon.png HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /order/rank.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /order/rasoi.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /order/rasoi-best.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /order/syn.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /migrate.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:50] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /order/ HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /fonts/fonts.css HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /icon.png HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /order/rank.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /order/rasoi.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /order/syn.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /order/rasoi-best.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /migrate.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:51] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /order/ HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /fonts/fonts.css HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /icon.png HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /order/rank.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /order/syn.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /order/rasoi.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /order/rasoi-best.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:52] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /order/ HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /fonts/fonts.css HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /icon.png HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /order/rank.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /order/syn.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /order/rasoi.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /order/rasoi-best.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:53] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /order/ HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /fonts/fonts.css HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /icon.png HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /order/rank.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /order/syn.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /order/rasoi.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /order/rasoi-best.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /migrate.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /img/w/ff-momos.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /img/w/ff-dabeli.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /img/w/ff-dosa-masala.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /img/w/ff-momos-fried.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /img/w/ff-dosa-plain.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /img/w/ff-dosa-paneer.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /img/w/ff-chowmein.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /img/w/ff-pav-bhaji.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /img/w/ff-pizza-paneer.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /img/w/ff-dhokla.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /img/w/ff-patties.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:40:55] "GET /img/w/ff-samosa.jpg HTTP/1.1" 200 -
-Traceback (most recent call last):
-  File "/home/runner/work/177-MH-/177-MH-/tests/feed.py", line 132, in <module>
-    asyncio.run(main())
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 195, in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 118, in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/home/runner/work/177-MH-/177-MH-/tests/feed.py", line 122, in main
-    assert "Extra spicy" in await pg.evaluate("spTxt(L.filter(i=>Q[i.id]>0))")
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 16939, in evaluate
-    await self._impl_obj.evaluate(
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py", line 895, in evaluate
-    return await self._main_frame.evaluate(expression=expression, arg=arg)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py", line 380, in evaluate
-    result = await self._channel.evaluateExpression(
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
-    return mapper(await awaitable)
-                  ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
-    raise e from None
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
-    result = await zone.run_async(lambda: awaitable)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
-    return await func()
-           ^^^^^^^^^^^^
-playwright._impl._errors.Error: Page.evaluate: ReferenceError: spTxt is not defined
-    at eval (eval at evaluate (:377:30), <anonymous>:1:1)
-    at eval (<anonymous>)
-    at UtilityScript.evaluate (<anonymous>:377:30)
-    at UtilityScript.<anonymous> (<anonymous>:1:47)
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /order/ HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /fonts/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /order/rank.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /order/syn.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /order/rasoi.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /order/rasoi-best.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /migrate.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:08] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /order/ HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /fonts/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /order/rank.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /order/syn.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /order/rasoi.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /order/rasoi-best.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /migrate.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:09] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /order/ HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /fonts/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /order/rank.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /order/rasoi.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /order/syn.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /order/rasoi-best.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /migrate.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:11] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:12] "GET /order/ HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:12] "GET /fonts/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:12] "GET /icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /order/syn.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /order/rank.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /order/rasoi.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /order/rasoi-best.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /migrate.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /order/ HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /fonts/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /order/rank.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /order/syn.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /order/rasoi.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:13] "GET /order/rasoi-best.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /order/ HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /fonts/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /order/rank.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /order/syn.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /order/rasoi.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /order/rasoi-best.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:14] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /order/ HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /fonts/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /order/syn.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /order/rank.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /order/rasoi.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /order/rasoi-best.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:16] "GET /migrate.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:17] "GET /img/w/ff-dabeli.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:17] "GET /img/w/ff-dosa-masala.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:17] "GET /img/w/ff-dosa-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:17] "GET /img/w/ff-momos-fried.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:17] "GET /img/w/ff-momos.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:17] "GET /img/w/ff-dosa-plain.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:17] "GET /img/w/ff-pav-bhaji.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:17] "GET /img/w/ff-pizza-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:17] "GET /img/w/ff-dhokla.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:17] "GET /img/w/ff-patties.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:17] "GET /img/w/ff-samosa.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /order/ HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /fonts/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /order/rank.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /order/rasoi-saath.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /order/rasoi.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /order/syn.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /order/rasoi-best.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /migrate.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:45:19] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+✅ मेन्यू कभी बंद न हो — पूरी जाँच पास
