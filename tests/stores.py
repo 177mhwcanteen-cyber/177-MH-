@@ -92,19 +92,22 @@ async def main():
         await c.fill("#q", ""); await c.wait_for_timeout(300)
         await c.click('#stores [data-st="sabji"]'); await c.wait_for_timeout(300)
         await c.click('#m [data-p="sx-tamatar"]'); await c.wait_for_timeout(150)
-        # 3) 🍛 रसोई: पहली बार वेज/नॉन-वेज पूछे
+        # 3) 🍛 रसोई (15-12 विक्रम जी): कुछ नहीं पूछता, डिफ़ॉल्ट 🟢 वेज — पहले वेज, फिर अलग हिस्से में नॉन-वेज; पहली स्क्रीन पर चिकन नहीं
         await c.click('#stores [data-st="rasoi"]'); await c.wait_for_timeout(400)
-        assert await c.locator("#ov .va [data-veg]").count() == 2, "वेज/नॉन-वेज पूछा"
-        await c.screenshot(path=f"{SHOTS}/st2-vegask.png")
-        await c.click('#ov [data-veg="nonveg"]'); await c.wait_for_timeout(300)
+        assert await c.locator("#ov .va [data-veg]").count() == 0, "अब पूछना नहीं"
+        assert await c.locator('#vegbar [data-veg="veg"][aria-pressed="true"]').count() == 1, "डिफ़ॉल्ट वेज"
+        first = await c.evaluate("document.querySelector('#m .sec[id^=c-]').textContent")
+        assert "Non-Veg" not in first, first
+        strip = await c.evaluate("[...document.querySelectorAll('#mq .t')].slice(0,4).map(t=>!!t.querySelector('.vd.v'))")
+        assert strip and all(strip), strip  # घूमती पट्टी में पहले वेज
+        assert await c.locator("#m .vd.nv").count() > 10 and await c.locator("#m .vd.v").count() >= 30, "वेज मोड में भी नॉन-वेज नीचे अलग हिस्से में"
+        await c.screenshot(path=f"{SHOTS}/st4-rasoi-veg.png")
+        await c.click('#vegbar [data-veg="nonveg"]'); await c.wait_for_timeout(300)
         first = await c.evaluate("document.querySelector('#m .sec[id^=c-]').textContent")
         assert "Non-Veg" in first, first  # नॉन-वेज वाले को नॉन-वेज पहले
         assert await c.locator("#m .vd.nv").count() > 10 and await c.locator("#m .vd.v").count() > 10
         await c.screenshot(path=f"{SHOTS}/st3-rasoi-nonveg.png")
         await c.click('#vegbar [data-veg="veg"]'); await c.wait_for_timeout(300)
-        assert await c.locator("#m .vd.nv").count() == 0 and await c.locator("#m .vd.v").count() >= 30, "वेज = सिर्फ़ वेज"
-        assert "Biryani" not in (await c.inner_text("#cats")) or "Rice" in (await c.inner_text("#cats"))
-        await c.screenshot(path=f"{SHOTS}/st4-rasoi-veg.png")
         await c.click('#m [data-p="rs-shahi-paneer"]'); await c.click('#m [data-p="rs-butter-naan"]'); await c.click('#m [data-p="rs-butter-naan"]'); await c.wait_for_timeout(150)
         # 4) 🛒 किराना
         await c.click('#stores [data-st="mh"]'); await c.wait_for_timeout(300)

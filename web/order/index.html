@@ -157,7 +157,7 @@ body[data-seg=rasoi] .brand h1{color:#ffe9b0}
 .bns span:first-child{flex:1;min-width:0;display:grid;gap:3px}.bns b{font:800 18px/1.15 "Baloo 2",sans-serif}.bns small{font-size:13px;opacity:.92;font-weight:600}
 .bns.b0{background:linear-gradient(135deg,#ea580c,#c2410c)}.bns.b1{background:linear-gradient(135deg,#4338ca,#6d28d9)}.bns.b2{background:linear-gradient(135deg,#0f766e,#15803d)}.bns.b3{background:linear-gradient(135deg,#be123c,#9f1239)}
 .bnp{flex:none;display:flex}.bnp i{width:58px;height:58px;border-radius:12px;background:#fff center/contain no-repeat;margin-left:-14px;box-shadow:0 2px 8px rgba(0,0,0,.25);border:2px solid #fff;display:grid;place-items:center;font-size:24px;font-style:normal}
-.bnp i:first-child{margin-left:0}.bnp i:not(.in){background-image:none!important}.bnp i.in{background-image:var(--b)}
+.bnp i:first-child{margin-left:0}.bnp i{position:relative}.bnp i:not(.in){background-image:none!important}.bnp i.in{background-image:var(--b)}
 .bnd{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none}.bnd i{width:6px;height:6px;border-radius:9px;background:#fff8}.bnd i.on{background:#fff;width:16px}
 /* ↕ छाँटना */
 .srt{display:flex;gap:6px;overflow-x:auto;padding:4px 10px 6px;scrollbar-width:none}.srt::-webkit-scrollbar{display:none}
@@ -178,6 +178,14 @@ body[data-seg=sabji] .eta b,body[data-seg=rasoi] .eta b,body[data-seg=sabji] .et
 /* 📱 छोटे फोन: दुकान का नाम पूरा दिखे — ⚡ समय छोटा, "Free delivery" नीचे की कार्ट-पट्टी में है ही */
 @media(max-width:400px){.brand h1{font-size:15.5px}.eta span{display:none}.eta b{font-size:13px}.me{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brand{gap:6px}}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;-webkit-overflow-scrolling:touch}.gal img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;scroll-snap-align:center}.gdot{text-align:center;margin:6px 0 0}.t .ph[style*="--b:"]{cursor:zoom-in}
+
+/* 🔴 भारत का नॉन-वेज निशान: वर्गाकार डिब्बे में लाल गोल (विक्रम जी 15-12) */
+.vd.nv{border-color:#c62828}.vd.nv::after{background:#c62828;clip-path:none;border-radius:50%;inset:2.3px}.vd.nv.big::after{inset:5px}
+/* 🖼️ 15-12: हर फोटो पूरी, बीच में (आड़ी/खड़ी/चौकोर जैसी है), बची जगह में उसी फोटो की हल्की धुंधली भराई — कभी काली/सफ़ेद पट्टी नहीं */
+.t .ph.in,.cl i.in,.bnp i.in{background-image:none!important;overflow:hidden;isolation:isolate}
+.t .ph.in::before,.cl i.in::before,.bnp i.in::before{content:"";position:absolute;inset:-14%;background:var(--b) center/cover no-repeat;filter:blur(14px) saturate(1.1);opacity:.55;z-index:-1;pointer-events:none}
+.t .ph.in::after,.cl i.in::after,.bnp i.in::after{content:"";position:absolute;inset:5%;background:var(--b) center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.14))}
+.t .ph.in.sq::after,.cl i.in.sq::after{inset:2%}.cl i{position:relative}.t.pk .ph.in::before{opacity:.25}
 </style></head><body>
 <div class="top"><div class="brand"><img src="../icon.png" alt="" id="logo"><span class="lgo" id="lgo" hidden></span><div><h1 id="ttl">177 Wet Canteen</h1><small id="sub">Barmer</small></div><div class="eta" id="eta"></div><a class="wab" id="waf" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.600-1.700A13 13 0 1 0 16 3z"/><text x="16" y="21.5" text-anchor="middle" font-size="15" fill="#25d366" font-weight="700">✆</text></svg></a><button class="me" id="me" type="button" aria-label="My account">👤</button></div>
 <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search — milk, Parle, samosa…" autocomplete="off" aria-label="Search items"></label></div>
@@ -214,7 +222,7 @@ const STS={mh:{n:"177 Wet Canteen",ic:"🛒",t:"Grocery",d:"Grocery · Dry fruit
   rasoi:{n:"Marwar Rasoi",ic:"🍛",t:"Restaurant",d:"Veg & Non-veg · Tandoor · Biryani",bg:"linear-gradient(135deg,#fecaca,#dc2626)"}};
 /* 🏷️ हर टैब की अपनी पहचान (नाम, छोटा लोगो, रंग — रंग CSS में body[data-seg]) */
 const BRAND=k=>k==="sabji"?{n:STS.sabji.n,ic:"🥬",s:"Fresh vegetables & fruits · daily mandi rates"}:k==="rasoi"?{n:STS.rasoi.n,ic:"🍛",s:STS.rasoi.d}:k==="fast"?{n:STS.mh.n,s:"🍕 Fast food · made fresh in the canteen"}:k==="mh"?{n:STS.mh.n,s:"🛒 Grocery · Jalipa Cantt, Barmer"}:{n:STS.mh.n,s:"Grocery · Fast food · Vegetables · Restaurant"};
-let SEG=LS.get("mh_seg",""),VEG=LS.get("mh_veg","");
+let SEG=LS.get("mh_seg",""),VEG=LS.get("mh_veg","")||"veg";/* 🟢 15-12 (विक्रम जी): डिफ़ॉल्ट वेज, पूछना नहीं; पसंद फ़ोन में याद */
 /* सीधा लिंक: …/order/?s=sabji या ?s=rasoi → वही दुकान खुले (QR/पर्चे के लिए) */try{const qs0=new URLSearchParams(location.search).get("s");if(["mh","fast","sabji","rasoi"].includes(qs0)){SEG=qs0;LS.set("mh_seg",qs0)}}catch(e){}
 const XCATS=[["all","All","🥬"],["sabzi","Vegetables","🥕"],["patta","Leafy greens","🌿"],["fal","Fruits","🍎"],["packed","Packed","📦"]];
 /* 🗂️ ऑनलाइन श्रेणियाँ (Blinkit/Zepto जैसी) — docs/ऑनलाइन-दुकान-डिज़ाइन-प्रॉम्प्ट.txt; पहला मेल जीतता है */
@@ -258,7 +266,7 @@ const TX={mh:[{s:"Grocery & Kitchen",h:"किराना और रसोई",
   ["ctand","Tandoori Chicken","🍢",i=>i.c==="nonveg"&&has(i,/TANDOORI|TIKKA/)],["cchin","Chilli Chicken","🌶️",i=>i.c==="nonveg"&&has(i,/CHILLI/)],
   ["ccurry","Chicken Curries","🍗",i=>i.c==="nonveg"],["biryani","Chicken Biryani","🍛",i=>i.c==="biryani"],["fish","Fish","🐟",i=>i.c==="fish"]]},
  {s:"Breads, Rice & More",h:"रोटी, चावल और साथ में",c:[["bread","Naan & Roti","🫓",i=>i.c==="bread"],["rice","Rice & Pulao","🍚",i=>i.c==="rice"],["extra","Salad, Dahi & Water","🥗",i=>i.c==="extra"]]}]};
-const secs=st=>{const A=TX[st]||TX.mh;return st!=="rasoi"?A:VEG==="veg"?A.filter(x=>!x.nv):[...A.filter(x=>x.nv),...A.filter(x=>!x.nv)]};
+const secs=st=>{const A=TX[st]||TX.mh;return st!=="rasoi"?A:VEG==="nonveg"?[...A.filter(x=>x.nv),...A.filter(x=>!x.nv)]:[...A.filter(x=>x.v),...A.filter(x=>!x.v&&!x.nv),...A.filter(x=>x.nv)]};
 function ocat(i){if(i._oc)return i._oc;for(const S of TX[stOf(i)]||TX.mh)for(const c of S.c)if(c[3](i))return i._oc=c[0];return i._oc="more"}
 const cinfo=k=>{for(const st in TX)for(const S of TX[st])for(const c of S.c)if(c[0]===k)return [c,S];return [["more","More","🛍️"],{s:""}]};
 const stOn=k=>{if(k==="sabji"&&!SC.pid)return false;/* 🚫 भैरव: सब्ज़ी की दुकान नहीं (07-12) */const o=(CF.stores||{})[k];return k==="mh"?CF.on!==false:k==="fast"?CF.on!==false&&!(o&&o.on===false)&&L.some(i=>stOf(i)==="fast"):!(o&&o.on===false)};
@@ -346,8 +354,8 @@ function catsOf(st){return [["all","All",st==="sabji"?"🥬":st==="rasoi"?"🍽�
 function waPh(){return String((window.SE_CONFIG||{}).wa||CF.phone||(R&&R.phone)||"").replace(/\D/g,"").slice(-10)}
 function waBtn(){const w=$("#waf"),ph=waPh();if(!w)return;w.hidden=!ph;if(ph)w.href="https://wa.me/91"+ph+"?text="+encodeURIComponent("Hello "+((STS[SEG||"mh"]||{}).n||"")+", I want to order / ask about ")}
 function heads(){waBtn();const sw=$("#stores");if(sw)sw.innerHTML=SEG?Object.entries(STS).filter(([k])=>stOn(k)).map(([k,v])=>{const n=L.filter(i=>stOf(i)===k&&Q[i.id]>0).length;return `<button type="button" data-st="${k}" aria-pressed="${SEG===k}">${v.ic} ${v.t}${n?`<i>${n}</i>`:""}</button>`}).join(""):"";
-  const vg=$("#vegbar");if(vg){vg.hidden=SEG!=="rasoi";vg.innerHTML=SEG==="rasoi"?`<button type="button" data-veg="veg" aria-pressed="${VEG==="veg"}"><i class="vd v"></i> Veg only</button><button type="button" data-veg="nonveg" aria-pressed="${VEG!=="veg"}"><i class="vd nv"></i> Non-veg + Veg</button>${rasoiOpen()?"":`<span class="vgc">🌙 Kitchen opens ${esc(((RJ&&RJ.shop&&RJ.shop.hours)||[]).map(h=>h[0]+"–"+h[1]).join(" & "))}</span>`}<a class="vgm" href="marwar-rasoi-menu.pdf" download="Marwar-Rasoi-Menu.pdf" target="_blank" rel="noopener">📖 Menu</a>`:""}
-  const C2=catsOf(SEG||"mh"),have=new Set(L.filter(i=>stOf(i)===(SEG||"mh")&&(SEG!=="rasoi"||VEG!=="veg"||i.veg)).map(ocat));if(!C2.some(c=>c[0]===cat))cat="all";
+  const vg=$("#vegbar");if(vg){vg.hidden=SEG!=="rasoi";vg.innerHTML=SEG==="rasoi"?`<button type="button" data-veg="veg" aria-pressed="${VEG==="veg"}"><i class="vd v"></i> Veg</button><button type="button" data-veg="nonveg" aria-pressed="${VEG==="nonveg"}"><i class="vd nv"></i> Non-veg</button>${rasoiOpen()?"":`<span class="vgc">🌙 Kitchen opens ${esc(((RJ&&RJ.shop&&RJ.shop.hours)||[]).map(h=>h[0]+"–"+h[1]).join(" & "))}</span>`}<a class="vgm" href="marwar-rasoi-menu.pdf" download="Marwar-Rasoi-Menu.pdf" target="_blank" rel="noopener">📖 Menu</a>`:""}
+  const C2=catsOf(SEG||"mh"),have=new Set(L.filter(i=>stOf(i)===(SEG||"mh")).map(ocat));if(!C2.some(c=>c[0]===cat))cat="all";
   $("#cats").hidden=!SEG;$("#cats").innerHTML=C2.filter(c=>c[0]==="all"||have.has(c[0])).map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${cat===c[0]}">${c[2]} ${c[1]}</button>`).join("");
   /* 📐 दुकान का नाम ऊपर की पीली पट्टी में ही (अलग बैनर नहीं — जगह बचे) */
   {const k=SEG||"mh",sh=(RJ&&RJ.shop)||{},tt=$("#ttl"),sb=$("#sub"),bn=BRAND(SEG);
@@ -379,7 +387,19 @@ function chooser(){const A=Object.entries(STS).filter(([k])=>stOn(k));
 const PHC={};
 function phLoad(e){const m=/--b:url\('([^']+)'\)/.exec(e.getAttribute("style")||"");if(!m){e.classList.add("in");return}const u=m[1];
   const ok=r=>{e.classList.add("in",r<.9?"pt":r>1.3?"ls":"sq")},bad=()=>{e.classList.add("nb");if(!e.textContent.trim())e.textContent=e.dataset.em||"🛍️"};
-  if(PHC[u]!=null){PHC[u]<0?bad():ok(PHC[u]);return}const im=new Image();im.onload=()=>{PHC[u]=im.naturalWidth/Math.max(1,im.naturalHeight);ok(PHC[u])};im.onerror=()=>{PHC[u]=-1;bad()};im.src=u}
+  const use=c=>{if(c.u&&c.u!==u)e.style.setProperty("--b","url('"+c.u+"')");ok(c.r)};
+  if(PHC[u]!=null){PHC[u]<0?bad():use(PHC[u]);return}const im=new Image();im.onload=()=>{PHC[u]=lbCrop(im)||{r:im.naturalWidth/Math.max(1,im.naturalHeight)};use(PHC[u])};im.onerror=()=>{PHC[u]=-1;bad()};im.src=u}
+/* ✂️ 15-12 (विक्रम जी): फोटो में पहले से बनी काली/सफ़ेद पट्टियाँ (letterbox) दिखाते समय काटो — एक-रंग किनारे; असली सामान बड़ा दिखे।
+   सिर्फ़ इसी साइट की फोटो (दूसरी साइट की फोटो पर canvas पढ़ना मना है — तब जैसी है वैसी) */
+function lbCrop(im){try{const w=im.naturalWidth,h=im.naturalHeight;if(w<48||h<48)return null;const k=Math.min(1,120/Math.max(w,h)),cw=Math.max(8,Math.round(w*k)),ch=Math.max(8,Math.round(h*k));
+  const c=document.createElement("canvas");c.width=cw;c.height=ch;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,cw,ch);const d=x.getImageData(0,0,cw,ch).data;
+  const P=(i,j)=>(j*cw+i)*4,nr=(a,b)=>Math.abs(d[a]-d[b])+Math.abs(d[a+1]-d[b+1])+Math.abs(d[a+2]-d[b+2])<40;
+  const row=j=>{let n=0;const r=P(0,j);for(let i=0;i<cw;i++)if(!nr(P(i,j),r))n++;return n<=cw*.04},col=i=>{let n=0;const r=P(i,0);for(let j=0;j<ch;j++)if(!nr(P(i,j),r))n++;return n<=ch*.04};
+  let t=0,b=ch-1,l=0,rr=cw-1;while(t<ch*.42&&row(t))t++;while(b>ch*.58&&row(b))b--;while(l<cw*.42&&col(l))l++;while(rr>cw*.58&&col(rr))rr--;
+  const g=Math.round(Math.min(ch,cw)*.02);t=Math.max(0,t-g);b=Math.min(ch-1,b+g);l=Math.max(0,l-g);rr=Math.min(cw-1,rr+g);
+  if(t<ch*.05&&ch-1-b<ch*.05&&l<cw*.05&&cw-1-rr<cw*.05)return null;
+  const sx=l/k,sy=t/k,sw=(rr-l+1)/k,sh=(b-t+1)/k,o=Math.min(1,420/Math.max(sw,sh)),c2=document.createElement("canvas");c2.width=Math.round(sw*o);c2.height=Math.round(sh*o);
+  c2.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,c2.width,c2.height);return {r:sw/Math.max(1,sh),u:c2.toDataURL("image/jpeg",.86)}}catch(e){return null}}
 const LZ="IntersectionObserver"in window?new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){LZ.unobserve(e.target);phLoad(e.target)}}),{rootMargin:"300px"}):null;
 function lz(root){(root||document).querySelectorAll('[style*="--b:"]:not(.in):not(.nb)').forEach(e=>LZ?LZ.observe(e):phLoad(e))}
 new MutationObserver(()=>{clearTimeout(lz.t);lz.t=setTimeout(lz,30)}).observe(document.body,{childList:true,subtree:true});
@@ -414,8 +434,12 @@ const SRT=[["pop","🔥 Popular"],["lo","₹ Low to high"],["hi","₹ High to lo
 const sortBy=(F,m)=>F.sort(m==="lo"?(a,b)=>(a.k===0)-(b.k===0)||a.s-b.s:m==="hi"?(a,b)=>(a.k===0)-(b.k===0)||b.s-a.s:m==="new"?(a,b)=>(a.k===0)-(b.k===0)||(b.nw?1:0)-(a.nw?1:0)||popK(a)-popK(b):POP);
 const srtBar=()=>`<div class="srt" role="group" aria-label="Sort">${SRT.map(([k,t])=>`<button type="button" data-srt="${k}" aria-pressed="${SORT===k}">${t}</button>`).join("")}</div>`;
 function strips(F,part){const ids=new Set(F.map(i=>i.id)),by=id=>F.find(i=>i.id===id),row=(t,G,id)=>G.length>=2?`<div class="sec"${id?` id="${id}"`:""}>${t}</div><div class="hs">${G.slice(0,12).map(card).join("")}</div>`:"";
-  if(part==="best"){const best=F.filter(i=>i.k!==0&&(rkOf(i)>0||i.pn===1)&&i.pn!==-1).sort(POP).slice(0,16);
-    return best.length>=2?`<div class="sec" id="s-best">${SEG==="fast"||SEG==="rasoi"?"🔥 Most ordered <small>सबसे ज़्यादा मँगाए</small>":"🔥 Bestsellers <small>सबसे ज़्यादा बिकने वाले</small>"}</div><div class="hs mq" id="mq">${best.map(card).join("")}</div>`:""}
+  if(part==="best"){let best=F.filter(i=>i.k!==0&&(rkOf(i)>0||i.pn===1)&&i.pn!==-1).sort(POP),pick=false;
+    /* 🍛/🥬 बिक्री का क्रम न हो (रसोई की बिक्री इस पेज तक नहीं आती) → झूठा "बेस्टसेलर" नहीं: हर श्रेणी की पहली डिश, "Try these" */
+    if(best.length<4&&(SEG==="rasoi"||SEG==="sabji")){const seen=new Set();best=[];secs(SEG).forEach(S2=>S2.c.forEach(c=>{F.filter(i=>i.k!==0&&ocat(i)===c[0]).slice(0,2).forEach(i=>{if(!seen.has(i.id)){seen.add(i.id);best.push(i)}})}));pick=true}
+    if(SEG==="rasoi"){const V=best.filter(i=>i.veg),N=best.filter(i=>!i.veg);best=VEG==="nonveg"?[...N,...V]:[...V.slice(0,4),...N,...V.slice(4)]}/* वेज: पहले 4 वेज, फिर नॉन-वेज · नॉन-वेज: पहले नॉन-वेज */
+    best=best.slice(0,24);const t=pick?(SEG==="rasoi"?"🍛 Try these <small>ज़रूर चखें</small>":"🥬 Daily essentials <small>रोज़ की सब्ज़ी</small>"):SEG==="fast"||SEG==="rasoi"?"🔥 Most ordered <small>सबसे ज़्यादा मँगाए</small>":"🔥 Bestsellers <small>सबसे ज़्यादा बिकने वाले</small>";
+    return best.length>=2?`<div class="sec" id="s-best">${t}</div><div class="hs mq" id="mq">${best.map(card).join("")}</div>`:""}
   if(part==="top"){const again=[...new Set(LS.get("mh_orders",[]).flatMap(o=>(o.items||[]).map(x=>x[0])))].filter(id=>ids.has(id)).map(by).filter(i=>i.k!==0).sort(POP);
     const best=F.filter(i=>i.k!==0&&(rkOf(i)>0||i.pn===1)&&i.pn!==-1).sort(POP).slice(0,12);
     return row("🔁 Order again <small>फिर से मँगाएँ</small>",again,"s-again")}
@@ -437,7 +461,7 @@ let mqA=0;function mqRun(){cancelAnimationFrame(mqA);const m=$("#mq");if(!m||(wi
   const stop=()=>{hold=Date.now()+864e5},go=()=>{hold=Date.now()+3000;x=m.scrollLeft};
   ["touchstart","pointerdown","wheel"].forEach(e=>m.addEventListener(e,stop,{passive:true}));["touchend","touchcancel","pointerup","mouseleave"].forEach(e=>m.addEventListener(e,go,{passive:true}));
   const step=t=>{if(!document.body.contains(m))return;const dt=lt?Math.min(64,t-lt):16;lt=t;
-    if(Date.now()>hold&&!document.hidden&&m.scrollWidth>m.clientWidth+4){x+=dt*0.035;if(x>=m.scrollWidth-m.clientWidth-1){x=0;hold=Date.now()+1500}m.scrollLeft=x}else x=m.scrollLeft;mqA=requestAnimationFrame(step)};
+    if(Date.now()>hold&&!document.hidden&&m.scrollWidth>m.clientWidth+4){x+=dt*0.05;if(x>=m.scrollWidth-m.clientWidth-1){x=0;hold=Date.now()+1500}m.scrollLeft=x}else x=m.scrollLeft;mqA=requestAnimationFrame(step)};
   hold=Date.now()+2500;mqA=requestAnimationFrame(step)}
 /* 🫥 ख़ाली डिब्बा कभी न दिखे: जिस हिस्से/पट्टी में एक भी सामान नहीं, वह छिपे */
 function noEmpty(){document.querySelectorAll("#m .sec,#m .tsh").forEach(h=>{const n=h.nextElementSibling;if(n&&(n.classList.contains("g")||n.classList.contains("hs")||n.classList.contains("tg"))&&!n.querySelector(".t,.ct,.more")){h.hidden=true;n.hidden=true}})}
@@ -446,8 +470,8 @@ let bnT=0,bnTouch=0;function bnRun(){clearInterval(bnT);const b=$("#bnr .bnt");i
   if(n<2||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;bnT=setInterval(()=>{if(!document.body.contains(b)){clearInterval(bnT);return}if(Date.now()-bnTouch<6000||document.hidden)return;b.scrollTo({left:((at()+1)%n)*b.clientWidth,behavior:"smooth"})},4500)}
 function draw(){if(!R&&!LX.length&&!LR.length)return;if(!SEG){$("#m").innerHTML=chooser();bar();return}const s=qs.toLowerCase();
   const TK0=s?qToks(qs):null,TK=TK0&&TK0.length?TK0:null,MS={},srt=s||cat!=="all"?SORT:"pop";
-  let F=L.filter(i=>stOf(i)===SEG&&(cat==="all"||ocat(i)===cat)&&(SEG!=="rasoi"||VEG!=="veg"||i.veg)&&(!TK||(MS[i.id]=mScore(i,TK))>0));
-  sortBy(F,srt);if(SEG==="rasoi"&&VEG!=="veg"&&srt==="pop")F.sort((a,b)=>(a.k===0)-(b.k===0)||(a.veg?1:0)-(b.veg?1:0));
+  let F=L.filter(i=>stOf(i)===SEG&&(cat==="all"||ocat(i)===cat)&&(!TK||(MS[i.id]=mScore(i,TK))>0));
+  sortBy(F,srt);if(SEG==="rasoi"&&srt==="pop")F.sort((a,b)=>(a.k===0)-(b.k===0)||(VEG==="nonveg"?(a.veg?1:0)-(b.veg?1:0):(b.veg?1:0)-(a.veg?1:0)));/* 🟢 वेज: पहले वेज · 🔴 नॉन-वेज: पहले नॉन-वेज (दोनों में सब दिखे) */
   if(TK&&(srt==="pop"||srt==="new"))F.sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]);/* खोज: पहले नाम का पक्का मेल, उन्हीं में बिक्री-क्रम (sort स्थिर है) */
   if(!F.length&&!s&&!L.some(i=>stOf(i)===SEG)){$("#m").innerHTML=`<div class="empty">⏳ Loading ${esc(STS[SEG].n)} menu…</div>`;bar();return}
   let html="";if(!F.length){/* 🔎 12-12: इस दुकान में न मिले तो बाकी दुकानों में भी ढूँढो (Blinkit जैसा) */
@@ -472,7 +496,7 @@ function bar(){const n=cnt(),b=$("#cbar");LS.set("mh_cart",Q);b.hidden=!n;if(!n)
 function bump(id,dir){const i=L.find(x=>x.id===id);if(!i||i.k===0)return;const s=stepOf(i.u);let q=Math.round(((Q[id]||0)+dir*s)*100)/100;
   if(q<0)q=0;if(q>99)q=99;if(q)Q[id]=q;else delete Q[id];try{if(dir>0&&navigator.vibrate)navigator.vibrate(12)}catch(e){}}
 document.addEventListener("click",e=>{const sb=e.target.closest("[data-st]"),vb=e.target.closest("[data-veg]");
-  if(sb&&!e.target.closest("#ov")){SEG=sb.dataset.st;LS.set("mh_seg",SEG);cat="all";qs="";const q=$("#q");if(q)q.value="";heads();draw();scrollTo({top:0,behavior:"smooth"});if(SEG==="rasoi"&&!VEG)vegAsk();return}
+  if(sb&&!e.target.closest("#ov")){SEG=sb.dataset.st;LS.set("mh_seg",SEG);cat="all";qs="";const q=$("#q");if(q)q.value="";heads();draw();scrollTo({top:0,behavior:"smooth"});return}
   if(vb){VEG=vb.dataset.veg;LS.set("mh_veg",VEG);close();heads();draw();return}
   const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");
   const w=e.target.closest("[data-w]");if(w&&CF.on!==false){Q[w.dataset.wi]=+w.dataset.w;LS.set("mh_cart",Q);draw();return}
