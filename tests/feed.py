@@ -102,6 +102,11 @@ async def main():
         await pg.click("#cbar"); await pg.wait_for_timeout(500)
         w = await pg.eval_on_selector_all("[data-when]", "a=>a.map(x=>x.dataset.when)")
         assert "Tomorrow 7-9 AM" in w, w
+        # 15-12 काम 10: वज़न वाले भाव "≈ ₹8" (₹7.5 नहीं) · नोट के झटपट बटन
+        ct = await pg.inner_text("#ov")
+        assert "≈ ₹8" in ct and "₹7.5" not in ct, "₹7.5 → ≈ ₹8"
+        await pg.click('[data-ntc="🔔 Ring the bell"]'); await pg.click('[data-ntc="📞 Call on arrival"]'); await pg.click('[data-ntc="🔔 Ring the bell"]')
+        assert await pg.input_value("#nt") == "Ring the bell · Call on arrival", await pg.input_value("#nt")
         await pg.screenshot(path=f"{SHOTS}/feed-f-cart.png"); await ctx.close()
         # G) 15-12 काम 9: Half/Full एक कार्ड, ⏱ 15 min, मेला वाले फ़ास्ट फ़ूड में (दोहरे छिपे), तीखापन नोट में
         MELA = [{"id": "m-msl-dosa", "n": "MASALA DOSA", "s": 100, "c": "mela", "u": "pc", "k": 1}, {"id": "m-chk-kadhai", "n": "CHICKEN KADHAI", "s": 220, "c": "mela", "u": "pc", "k": 1}]
