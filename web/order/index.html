@@ -405,7 +405,7 @@ let hnT=0,hnK=0;function hnRun(){clearInterval(hnT);const q=$("#q");if(!q)return
 function qpH(){const R0=LS.get("mh_rq",[]),P=hintW(SEG||"mh").slice(0,8);if(!R0.length&&!P.length)return "";
   return (R0.length?`<div class="qpr"><small>🕘 Recent</small>${R0.map(w=>`<button type="button" data-qw="${esc(w)}">${esc(w)}</button>`).join("")}</div>`:"")+(P.length?`<div class="qpr"><small>🔥 Popular</small>${P.map(w=>`<button type="button" data-qw="${esc(w)}">${esc(w)}</button>`).join("")}</div>`:"")}
 (function(){const q=$("#q"),lb=q&&q.closest(".srch");if(!q||!lb)return;const pn=document.createElement("div");pn.id="qp";pn.hidden=true;lb.after(pn);
-  const show=()=>{const h=!q.value&&qpH();pn.innerHTML=h||"";pn.hidden=!h};q.addEventListener("focus",show);q.addEventListener("input",show);q.addEventListener("blur",()=>setTimeout(()=>{pn.hidden=true},180));
+  let bt=0;const show=()=>{clearTimeout(bt);const h=!q.value&&qpH();pn.innerHTML=h||"";pn.hidden=!h};q.addEventListener("focus",show);q.addEventListener("input",show);q.addEventListener("blur",()=>{clearTimeout(bt);bt=setTimeout(()=>{pn.hidden=true},180)});
   pn.addEventListener("mousedown",e=>e.preventDefault());pn.addEventListener("click",e=>{const b=e.target.closest("[data-qw]");if(!b)return;q.value=b.dataset.qw;qs=q.value;pn.hidden=true;q.blur();draw()});
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;/* 🎤 बोलकर खोज — सिर्फ़ जहाँ ब्राउज़र दे (hi-IN: हिंदी + Hinglish) */
   const mb=document.createElement("button");mb.type="button";mb.className="mic";mb.setAttribute("aria-label","Search by voice · बोलकर खोजें");mb.textContent="🎤";lb.appendChild(mb);
