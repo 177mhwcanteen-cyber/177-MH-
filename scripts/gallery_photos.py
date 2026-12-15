@@ -329,7 +329,8 @@ def csv_mode(repo, out, name):
         have = [f for f in rec.get("files", []) if os.path.exists(os.path.join(gdir, f["f"]))]
         hashes = [int(f["dh"], 16) for f in have if f.get("dh")]
         back = re.findall(r"BACK=(https?://\S+)", notes)
-        offs = [u for u in re.findall(r"https?://\S+", notes) if "openfoodfacts" in u and u not in back]
+        # notes के बाकी लिंक (दूसरा openfoodfacts / "backup image <लिंक>") = बैकअप — पहला न चले तभी
+        offs = [u.rstrip(").,;") for u in re.findall(r"https?://\S+", notes) if u not in back]
         page = r.get("page_url", "")
         got = []
         for kind, urls in (("front", [img, r.get("backup_image_url", "")] + offs), ("back", back[:1])):
