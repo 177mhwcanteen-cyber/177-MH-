@@ -1,1 +1,8 @@
+PASS feed
+PASS khoj
+PASS online
+PASS ordershot
 PASS prevpeek
+PASS rank
+PASS saath
+PASS stores
