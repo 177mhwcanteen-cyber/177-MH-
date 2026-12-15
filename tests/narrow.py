@@ -38,7 +38,7 @@ async def main():
         print("फोटो लगीं",n)
         await pg.evaluate("S.tab='bill';showTab();renderBill()");await pg.wait_for_timeout(900)
         out=[]
-        for W,fs in [(360,1),(360,1.3),(320,1),(320,1.3),(393,1.15)]:
+        for W,fs in [(360,1),(360,1.3),(320,1),(320,1.3),(393,1.15),(360,1.6),(390,2.0),(360,2.0)]:
             await pg.set_viewport_size({"width":W,"height":800});await pg.wait_for_timeout(200)
             await pg.evaluate("S.tab='bill';showTab();renderBill()");await pg.wait_for_timeout(700)
             if fs!=1:
@@ -47,7 +47,7 @@ async def main():
             m=await pg.evaluate("""()=>{const vw=document.documentElement.clientWidth,g=document.getElementById('grid').getBoundingClientRect();
               const cards=[...document.querySelectorAll('#grid .card')].slice(0,9).map(c=>Math.round(c.getBoundingClientRect().right));
               const wide=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>vw+1&&getComputedStyle(e).position!=='fixed'}).slice(0,12).map(e=>(e.id?'#'+e.id:'')+'.'+String(e.className||'').split(' ').slice(0,2).join('.')+':'+Math.round(e.getBoundingClientRect().right)+'/'+Math.round(e.getBoundingClientRect().width));
-              return {vw,sw:document.documentElement.scrollWidth,bw:document.body.scrollWidth,gl:Math.round(g.left),gr:Math.round(g.right),cols:getComputedStyle(document.getElementById('grid')).gridTemplateColumns,cards,wide}}""")
+              return {vw,sw:document.documentElement.scrollWidth,bw:document.body.scrollWidth,gl:Math.round(g.left),gr:Math.round(g.right),cols:getComputedStyle(document.getElementById('grid')).gridTemplateColumns,pb:(()=>{const e=document.getElementById('p-bill'),r=e.getBoundingClientRect();return Math.round(r.left)+'-'+Math.round(r.right)+' '+getComputedStyle(e).gridTemplateColumns})(),md:(()=>{const e=document.getElementById('modes');if(!e)return null;const r=e.getBoundingClientRect();return Math.round(r.width)+' '+getComputedStyle(e).display})(),cards,wide}}""")
             print(W,fs,json.dumps(m,ensure_ascii=False));out.append((W,fs,m))
             await pg.screenshot(path=os.path.join(SHOTS,f"narrow-{W}-{fs}.png"))
             await pg.reload();await pg.wait_for_timeout(1500)
