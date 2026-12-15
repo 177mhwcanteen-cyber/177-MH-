@@ -477,8 +477,10 @@ const alts=t=>{const n=nz(t);if(!n)return [];return SYNM.get(n)||(n.length>=3?[.
 const wordsOf=i=>i._w||(i._w=(i.n+" "+(i.hi||"")+" "+(i.e||"")+" "+(i.sz||"")).split(/[\s,()\/+\-.&]+/).map(nz).filter(Boolean));
 const catW=i=>i._cw||(i._cw=(cinfo(ocat(i))[0][1]+" "+(i.sb||"")+" "+(i.c||"")).split(/[\s,&]+/).map(nz).filter(Boolean));
 /* अंक: 4.5 पक्का शब्द + सही श्रेणी · 4 पक्का शब्द · 3 शुरुआत · 2 बीच में · 1.5 ग़लत वर्तनी (1-2 अक्षर) · 1 सिर्फ़ श्रेणी */
+let FZON=false;/* ग़लत वर्तनी वाला मेल सिर्फ़ तब, जब किसी भी दुकान में सही मेल न मिले (नहीं तो "bhindi" पर "boondi" आ जाता) */
+const fzSet=TK=>{FZON=false;if(TK&&!L.some(i=>vegOk(i)&&mScore(i,TK)>0))FZON=true};
 function mScore(i,toks){let sc=9;const W=wordsOf(i);for(const T of toks){let b=0;for(const a of T){if(!a)continue;if(W.some(w=>w===a))b=Math.max(b,4);else if(W.some(w=>w.startsWith(a)))b=Math.max(b,3);else if(a.length>=3&&W.some(w=>w.includes(a)))b=Math.max(b,2);else if(catW(i).some(w=>w.startsWith(a)))b=Math.max(b,1)}
-    if(b>=3&&QCAT[T[0]]===ocat(i))b+=.5;if(!b&&T.some(a=>fz(a,W)))b=1.5;if(!b)return 0;sc=Math.min(sc,b)}return sc}
+    if(b>=3&&QCAT[T[0]]===ocat(i))b+=.5;if(!b&&FZON&&T.some(a=>fz(a,W)))b=1.5;if(!b)return 0;sc=Math.min(sc,b)}return sc}
 const qToks=q=>String(q||"").trim().split(/\s+/).filter(Boolean).map(alts).filter(a=>a.length);
 /* ↕ छाँटना: 🔥 लोकप्रिय (डिफ़ॉल्ट) · ₹ सस्ता पहले · ₹ महँगा पहले · 🆕 नया */
 let SORT=LS.get("mh_sort","pop");if(!["pop","lo","hi","new"].includes(SORT))SORT="pop";
@@ -521,7 +523,7 @@ let bnT=0,bnTouch=0;function bnRun(){clearInterval(bnT);const b=$("#bnr .bnt");i
   const at=()=>Math.round(b.scrollLeft/Math.max(1,b.clientWidth));b.onscroll=()=>{const k=at();dots.forEach((d,j)=>d.classList.toggle("on",j===k))};b.ontouchstart=()=>bnTouch=Date.now();
   if(n<2||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;bnT=setInterval(()=>{if(!document.body.contains(b)){clearInterval(bnT);return}if(Date.now()-bnTouch<6000||document.hidden)return;b.scrollTo({left:((at()+1)%n)*b.clientWidth,behavior:"smooth"})},4500)}
 function draw(){if(!R&&!LX.length&&!LR.length){if(LERR)$("#m").innerHTML=lerrH();return}if(!SEG){$("#m").innerHTML=chooser();bar();return}const s=qs.toLowerCase();
-  const TK0=s?qToks(qs):null,TK=TK0&&TK0.length?TK0:null,MS={},srt=s||cat!=="all"?SORT:"pop";
+  const TK0=s?qToks(qs):null,TK=TK0&&TK0.length?TK0:null,MS={},srt=s||cat!=="all"?SORT:"pop";fzSet(TK);
   let F=L.filter(i=>stOf(i)===SEG&&vegOk(i)&&(cat==="all"||ocat(i)===cat)&&(!TK||(MS[i.id]=mScore(i,TK))>0));
   const NVH=SEG==="rasoi"&&VEG==="veg"&&TK?L.filter(i=>stOf(i)==="rasoi"&&!i.veg&&mScore(i,TK)>0).length:0;/* खोज में छिपे नॉन-वेज */
   sortBy(F,srt);if(SEG==="rasoi"&&srt==="pop")F.sort((a,b)=>(a.k===0)-(b.k===0)||(VEG==="nonveg"?(a.veg?1:0)-(b.veg?1:0):(b.veg?1:0)-(a.veg?1:0)));/* 🟢 वेज: पहले वेज · 🔴 नॉन-वेज: पहले नॉन-वेज (दोनों में सब दिखे) */
