@@ -1,0 +1,276 @@
+127.0.0.1 - - [15/Dec/2026 12:21:32] "GET /order/ HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:32] "GET /fonts/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:32] "GET /icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:32] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:32] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:32] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:32] "GET /order/rank.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:32] "GET /order/rasoi.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:32] "GET /order/hero.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:32] "GET /order/rates.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:32] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:34] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:34] "GET /img/w/ff-dosa-masala.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:34] "GET /img/w/ff-dhokla.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:34] "GET /img/w/ff-momos.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:34] "GET /img/w/ff-dosa-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:34] "GET /img/w/ff-dosa-plain.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:34] "GET /img/w/ff-chowmein.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:34] "GET /img/w/ff-pav-bhaji.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:34] "GET /img/w/ff-pizza-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:34] "GET /img/w/ff-dabeli.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:21:34] "GET /img/w/ff-patties.jpg HTTP/1.1" 200 -
+Traceback (most recent call last):
+  File "/home/runner/work/177-MH-/177-MH-/tests/stores.py", line 256, in <module>
+    asyncio.run(main())
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/177-MH-/177-MH-/tests/stores.py", line 86, in main
+    t = await c.inner_text("#m"); assert "MASALA DOSA" in t and "KOOL" not in t and "TOMATO" not in t, t
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 🔥 Most ordered
+सबसे ज़्यादा मँगाए
+🥟
+❤️
+🔥 Most ordered
+MARWARI KACHORI
+मारवाड़ी कचौरी
+1 pc
+₹25
+ADD
+❤️
+🔥 Most ordered
+MASALA DOSA
+मसाला डोसा
+1 pc
+₹100
+ADD
+❤️
+🔥 Most ordered
+KHAMAN DHOKLA (2PC)
+गुजराती खमण ढोकला प्लेट (2 पीस)
+2 pcs
+₹30
+ADD
+❤️
+🔥 Most ordered
+MOMOS PLATE (8PC)
+मोमोज़ प्लेट 8 पीस
+8 pcs
+₹50
+ADD
+❤️
+🔥 Most ordered
+VEG PATTIES
+वेज पैटीज़
+1 pc
+₹25
+ADD
+❤️
+🔥 Most ordered
+CHOWMEIN
+चाउमीन
+1 plate
+₹70
+ADD
+❤️
+🔥 Most ordered
+PAV BHAJI
+पाव भाजी प्लेट
+1 plate
+₹70
+ADD
+❤️
+🔥 Most ordered
+CHOWMEIN HALF
+चाउमीन हाफ प्लेट
+1 plate
+₹40
+ADD
+❤️
+🔥 Most ordered
+PANEER DOSA
+पनीर डोसा
+1 pc
+₹140
+ADD
+❤️
+🔥 Most ordered
+PANEER TANDOORI PIZZA
+पनीर तंदूरी पिज़्ज़ा
+1 pc
+₹170
+ADD
+❤️
+🔥 Most ordered
+PLAIN BUTTER DOSA
+प्लेन बटर डोसा
+1 pc
+₹80
+ADD
+❤️
+🔥 Most ordered
+ONION CAPSICUM PIZZA
+ओनियन कैप्सिकम पिज़्ज़ा
+1 pc
+₹150
+ADD
+❤️
+ONION DOSA
+प्याज़ डोसा
+1 pc
+₹90
+ADD
+❤️
+MIX DOSA (ALOO/PANEER)
+पनीर/आलू/मिक्स डोसा
+1 pc
+₹120
+ADD
+❤️
+EXTRA PAV
+एक्स्ट्रा पाव
+1 pc
+₹20
+ADD
+❤️
+MARGHERITA PIZZA
+मार्गरीटा पिज़्ज़ा
+1 pc
+₹140
+ADD
+❤️
+MOMOS HALF (4PC)
+मोमोज़ हाफ प्लेट
+4 pcs
+₹30
+ADD
+❤️
+MASALA CHEESE DOSA
+मसाला चीज़ डोसा
+1 pc
+₹130
+ADD
+🔥 Most ordered here
+सबसे ज़्यादा बिकने वाले — ऊपर रखे हैं
+🍕 Made fresh when you order
+Dosa · Pizza · Momos · Chowmein
+Made fresh in 177 canteen 177 कैंटीन में ताज़ा बना
+🥞
++2 more
+Dosa
+🫓
+Uttapam
+🍜
+🥟
++1 more
+Chowmein & Momos
+Pav Bhaji
+Pizza
+Burger & Sandwich
+🟨
+🥟
+Hot Snacks
+🥞 Dosa
+6 items
+❤️
+🔥 Most ordered
+MASALA DOSA
+मसाला डोसा
+1 pc
+₹100
+ADD
+❤️
+🔥 Most ordered
+PANEER DOSA
+पनीर डोसा
+1 pc
+₹140
+ADD
+❤️
+🔥 Most ordered
+PLAIN BUTTER DOSA
+प्लेन बटर डोसा
+1 pc
+₹80
+ADD
+❤️
+ONION DOSA
+प्याज़ डोसा
+1 pc
+₹90
+ADD
+❤️
+MIX DOSA (ALOO/PANEER)
+पनीर/आलू/मिक्स डोसा
+1 pc
+₹120
+ADD
+❤️
+MASALA CHEESE DOSA
+मसाला चीज़ डोसा
+1 pc
+₹130
+ADD
+🫓 Uttapam
+3 items
+❤️
+ONION UTTAPAM
+प्याज़ उत्तपम
+1 pc
+₹120
+ADD
+❤️
+ONION TOMATO UTTAPAM
+प्याज़ टमाटर उत्तपम
+1 pc
+₹130
+ADD
+❤️
+ONION TOM CAPSICUM UTTAP
+प्याज़ टमाटर शिमला मिर्च उत्तपम
+1 pc
+₹140
+ADD
+🍜 Chowmein & Momos
+5 items
+❤️
+🔥 Most ordered
+MOMOS PLATE (8PC)
+मोमोज़ प्लेट 8 पीस
+8 pcs
+₹50
+ADD
+❤️
+🔥 Most ordered
+CHOWMEIN
+चाउमीन
+1 plate
+₹70
+ADD
+❤️
+🔥 Most ordered
+CHOWMEIN HALF
+चाउमीन हाफ प्लेट
+1 plate
+₹40
+ADD
+❤️
+MOMOS HALF (4PC)
+मोमोज़ हाफ प्लेट
+4 pcs
+₹30
+ADD
+❤️
+FRIED MOMOS
+फ्राई मोमोज़
+1 plate
+₹80
+ADD
