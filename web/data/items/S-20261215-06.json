@@ -1,0 +1,514 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-06",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 2026-12-15: deep229-faisla-15-12.json की जाँची हुई कंपनी फोटो अब मुख्य — upd ph; पुरानी web/order/g/<id>_old.jpg में",
+ "items": [
+  {
+   "id": "b8906079510452",
+   "name": "20-20 HEALTHY RAISINS ABJOSH CLASSIC 250 G BOX",
+   "short": "20-20 HEALTHY RAISINS AB",
+   "upd": {
+    "ph": {
+     "from": [
+      "27551c9f",
+      "9f3e034b"
+     ],
+     "to": "b5c74cf2"
+    }
+   }
+  },
+  {
+   "id": "b8906020730014",
+   "name": "SAVOUR NUTRI SOYA CHUNKS 200 G",
+   "short": "SAVOUR NUTRI SOYA CHUNKS",
+   "upd": {
+    "ph": {
+     "from": "6b180d41",
+     "to": "8f2cf7a3"
+    }
+   }
+  },
+  {
+   "id": "b8905950003540",
+   "name": "BIKAJI ALL-IN-ONE KUCH-KUCH ₹10",
+   "short": "BIKAJI ALL-IN-ONE KUCH-K",
+   "upd": {
+    "ph": {
+     "from": [
+      "ff1f163d",
+      "7418371f"
+     ],
+     "to": "990de9c9"
+    }
+   }
+  },
+  {
+   "id": "b8906030060491",
+   "name": "FRUTINS BABY CORN 400G TIN",
+   "short": "FRUTINS BABY CORN 400G T",
+   "upd": {
+    "ph": {
+     "from": [
+      "61fdb383",
+      "ad78af77"
+     ],
+     "to": "85bff8fd"
+    }
+   }
+  },
+  {
+   "id": "b8906030061382",
+   "name": "FRUTINS GOLD FRUIT COCKTAIL 840G TIN",
+   "short": "FRUTINS GOLD FRUIT COCKT",
+   "upd": {
+    "ph": {
+     "from": [
+      "fd403cb5",
+      "66f163b3"
+     ],
+     "to": "b1fa9a9f"
+    }
+   }
+  },
+  {
+   "id": "b8906030061450",
+   "name": "FRUTINS GOLD PINEAPPLE SLICES 840G TIN",
+   "short": "FRUTINS GOLD PINEAPPLE S",
+   "upd": {
+    "ph": {
+     "from": [
+      "e75e0259",
+      "5ed9d0a2"
+     ],
+     "to": "863ef1b4"
+    }
+   }
+  },
+  {
+   "id": "b8906030060057",
+   "name": "FRUTINS RED CHERRIES IN HEAVY SYRUP 830G",
+   "short": "FRUTINS RED CHERRIES IN ",
+   "upd": {
+    "ph": {
+     "from": [
+      "c3f05a88",
+      "105ff52e"
+     ],
+     "to": "728c85b0"
+    }
+   }
+  },
+  {
+   "id": "b8906007285025",
+   "name": "FORTUNE BESAN 1KG",
+   "short": "FORTUNE BESAN 1KG",
+   "upd": {
+    "ph": {
+     "from": "ce32c15f",
+     "to": "da10a290"
+    }
+   }
+  },
+  {
+   "id": "b8906007288095",
+   "name": "FORTUNE KACHI GHANI MUSTARD OIL 1 L",
+   "short": "FORTUNE KACHI GHANI MUST",
+   "upd": {
+    "ph": {
+     "from": [
+      "f5f43703",
+      "d32ad2f3"
+     ],
+     "to": "854a43a5"
+    }
+   }
+  },
+  {
+   "id": "b8907885001899",
+   "name": "BUSH CHOCOLATE BROWN FOOD COLOUR 100G",
+   "short": "BUSH CHOCOLATE BROWN FOO",
+   "upd": {
+    "ph": {
+     "from": [
+      "f6a82c33",
+      "04ba1a0f"
+     ],
+     "to": "449c0da5"
+    }
+   }
+  },
+  {
+   "id": "b8907885001332",
+   "name": "BUSH KESARI FOOD COLOUR 100G",
+   "short": "BUSH KESARI FOOD COLOUR ",
+   "upd": {
+    "ph": {
+     "from": [
+      "1e485883",
+      "d069e0f5"
+     ],
+     "to": "4f7b5e22"
+    }
+   }
+  },
+  {
+   "id": "b8907885002131",
+   "name": "BUSH ORANGE RED FOOD COLOUR 100G",
+   "short": "BUSH ORANGE RED FOOD COL",
+   "upd": {
+    "ph": {
+     "from": [
+      "564b8616",
+      "99bb9be6"
+     ],
+     "to": "ef54d5fa"
+    }
+   }
+  },
+  {
+   "id": "b8901571011063",
+   "name": "ENO FRUIT SALT ORANGE 100G",
+   "short": "ENO FRUIT SALT ORANGE 10",
+   "upd": {
+    "ph": {
+     "from": [
+      "a6803a38",
+      "b0a2dfce"
+     ],
+     "to": "1ddcf11d"
+    }
+   }
+  },
+  {
+   "id": "b8908013486052",
+   "name": "GAYATRI MARWARI TADKA RED CHILLI GARLIC CHUTNEY 100 G",
+   "short": "GAYATRI MARWARI TADKA RE",
+   "upd": {
+    "ph": {
+     "from": [
+      "03b47eb6",
+      "3dffbecc"
+     ],
+     "to": "92e475a1"
+    }
+   }
+  },
+  {
+   "id": "b8906003511388",
+   "name": "JALANI JALJIRA 20 G",
+   "short": "JALANI JALJIRA 20 G",
+   "upd": {
+    "ph": {
+     "from": [
+      "2afbd695",
+      "b376bc35"
+     ],
+     "to": "c7576fb6"
+    }
+   }
+  },
+  {
+   "id": "b8901396350200",
+   "name": "DETTOL ANTISEPTIC LIQUID 125 ML",
+   "short": "DETTOL ANTISEPTIC LIQUID",
+   "upd": {
+    "ph": {
+     "from": [
+      "fa36132e",
+      "8bbdce88"
+     ],
+     "to": "c9454948"
+    }
+   }
+  },
+  {
+   "id": "b8906002000494",
+   "name": "DR. OETKER FUNFOODS VEG MAYONNAISE ORIGINAL 250 G",
+   "short": "DR. OETKER FUNFOODS VEG ",
+   "upd": {
+    "ph": {
+     "from": [
+      "f455f42c",
+      "0f851a76"
+     ],
+     "to": "500cb461"
+    }
+   }
+  },
+  {
+   "id": "b8906032372912",
+   "name": "NIEU THOUSAND ISLAND DRESSING 1 KG POUCH",
+   "short": "NIEU THOUSAND ISLAND DRE",
+   "upd": {
+    "ph": {
+     "from": [
+      "b7058c0d",
+      "6d77b55b"
+     ],
+     "to": "d792f617"
+    }
+   }
+  },
+  {
+   "id": "g-5-star-sugar-bura-1-kg",
+   "name": "5 STAR SUGAR BURA 1 KG",
+   "short": "5 STAR SUGAR BURA 1 KG",
+   "upd": {
+    "ph": {
+     "from": [
+      "07023228",
+      "291e54ec"
+     ],
+     "to": "b664457c"
+    }
+   }
+  },
+  {
+   "id": "b4987176177490",
+   "name": "ARIEL MATIC 1 KG",
+   "short": "ARIEL MATIC 1 KG",
+   "upd": {
+    "ph": {
+     "from": [
+      "dd8487ab",
+      "0cc8c75e"
+     ],
+     "to": "4fb5e88b"
+    }
+   }
+  },
+  {
+   "id": "b8908014425616",
+   "name": "CHOCOTOWN CLASSIC WHITE COMPOUND BAR 500G",
+   "short": "CHOCOTOWN CLASSIC WHITE ",
+   "upd": {
+    "ph": {
+     "from": [
+      "ff1ea6ea",
+      "e157e683"
+     ],
+     "to": "11ff6bf7"
+    }
+   }
+  },
+  {
+   "id": "g-gandhi-saunf-fennel-seeds-1-kg",
+   "name": "GANDHI SAUNF (FENNEL SEEDS) 1 KG",
+   "short": "GANDHI SAUNF (FENNEL SEE",
+   "upd": {
+    "ph": {
+     "from": [
+      "83bc0cd6",
+      "1ad6aaee"
+     ],
+     "to": "76e1072e"
+    }
+   }
+  },
+  {
+   "id": "b8901764082405",
+   "name": "KINLEY PACKAGED DRINKING WATER 1L",
+   "short": "KINLEY PACKAGED DRINKING",
+   "upd": {
+    "ph": {
+     "from": [
+      "83fc64fa",
+      "7b190676"
+     ],
+     "to": "7c63675c"
+    }
+   }
+  },
+  {
+   "id": "b8909106059993",
+   "name": "LUX SOAP SMOOTH & RADIANT",
+   "short": "LUX SOAP SMOOTH & RADIAN",
+   "upd": {
+    "ph": {
+     "from": [
+      "8c6e913a",
+      "8f453e0b"
+     ],
+     "to": "f4507bdc"
+    }
+   }
+  },
+  {
+   "id": "g-miracle-garbage-bags-large-61x81-cm-15-b",
+   "name": "MIRACLE GARBAGE BAGS LARGE 61X81 CM 15 BAGS",
+   "short": "MIRACLE GARBAGE BAGS LAR",
+   "upd": {
+    "ph": {
+     "from": [
+      "79b2cf3e",
+      "b4a6921e"
+     ],
+     "to": "f5ddb3a5"
+    }
+   }
+  },
+  {
+   "id": "g-miracle-garbage-bags-medium-48x54-cm-30-",
+   "name": "MIRACLE GARBAGE BAGS MEDIUM 48X54 CM 30 BAGS",
+   "short": "MIRACLE GARBAGE BAGS MED",
+   "upd": {
+    "ph": {
+     "from": [
+      "fb020433",
+      "f4942f4a"
+     ],
+     "to": "7a3a5b2f"
+    }
+   }
+  },
+  {
+   "id": "g-murena-gajak-450-g-pouch-shrinath",
+   "name": "MURENA GAJAK 450 G (SHRINATH)",
+   "short": "MURENA GAJAK 450 G (SHRI",
+   "upd": {
+    "ph": {
+     "from": [
+      "d554e755",
+      "686ccf00"
+     ],
+     "to": "a7e8940a"
+    }
+   }
+  },
+  {
+   "id": "b8908002421385",
+   "name": "NAVYA MAYONNAISE REGULAR 1 KG POUCH",
+   "short": "NAVYA MAYONNAISE REGULAR",
+   "upd": {
+    "ph": {
+     "from": [
+      "12429046",
+      "fccf7dd7"
+     ],
+     "to": "43fb13d7"
+    }
+   }
+  },
+  {
+   "id": "b8902188811053",
+   "name": "RAMDEV HING SUPER (COMPOUNDED ASAFOETIDA) 50 G",
+   "short": "RAMDEV HING SUPER (COMPO",
+   "upd": {
+    "ph": {
+     "from": [
+      "ec4badbc",
+      "9cd269ee"
+     ],
+     "to": "c80d5f65"
+    }
+   }
+  },
+  {
+   "id": "b8901888010407",
+   "name": "REAL FRUIT POWER MIXED FRUIT 1L",
+   "short": "REAL FRUIT POWER MIXED F",
+   "upd": {
+    "ph": {
+     "from": "53ccf1db",
+     "to": "457a5aa0"
+    }
+   }
+  },
+  {
+   "id": "g-royal-funny-soft-tissue-35",
+   "name": "ROYAL FUNNY SOFT TISSUE 30X30 CM",
+   "short": "ROYAL FUNNY SOFT TISSUE ",
+   "upd": {
+    "ph": {
+     "from": [
+      "9a620fce",
+      "c508d979"
+     ],
+     "to": "e4cbe54c"
+    }
+   }
+  },
+  {
+   "id": "b8908002879148",
+   "name": "ROYAL RATAN SACHAMOTI SABUDANA 500G",
+   "short": "ROYAL RATAN SACHAMOTI SA",
+   "upd": {
+    "ph": {
+     "from": "c72023eb",
+     "to": "dc579f1c"
+    }
+   }
+  },
+  {
+   "id": "b0794712251859",
+   "name": "SHRI MAHALAXMI MURENA GAJAK 450 G",
+   "short": "SHRI MAHALAXMI MURENA GA",
+   "upd": {
+    "ph": {
+     "from": "0048f935",
+     "to": "b8b52662"
+    }
+   }
+  },
+  {
+   "id": "b8908001744171",
+   "name": "SONU CHHACH MASALA 100 G",
+   "short": "SONU CHHACH MASALA 100 G",
+   "upd": {
+    "ph": {
+     "from": [
+      "7b0d9195",
+      "2e90359f"
+     ],
+     "to": "b0b7146e"
+    }
+   }
+  },
+  {
+   "id": "b8904043922027",
+   "name": "TATA I-SHAKTI A1 COOKING SODA 100 G",
+   "short": "TATA I-SHAKTI A1 COOKING",
+   "upd": {
+    "ph": {
+     "from": [
+      "e6406a27",
+      "67a770ba"
+     ],
+     "to": "ab3751a8"
+    }
+   }
+  },
+  {
+   "id": "b8908007922054",
+   "name": "TOWER CITRIC ACID (TATRI) 250 G",
+   "short": "TOWER CITRIC ACID (TATRI",
+   "upd": {
+    "ph": {
+     "from": [
+      "d70105b5",
+      "7a9f04e4"
+     ],
+     "to": "f46e411c"
+    }
+   }
+  },
+  {
+   "id": "b8939131255152",
+   "name": "XTRIO TOILET CLEANER 1 L",
+   "short": "XTRIO TOILET CLEANER 1 L",
+   "upd": {
+    "ph": {
+     "from": [
+      "e5e219f9",
+      "2c00ecc4"
+     ],
+     "to": "20fedb63"
+    }
+   }
+  }
+ ]
+}
