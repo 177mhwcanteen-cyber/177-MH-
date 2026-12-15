@@ -373,6 +373,7 @@ def csv_mode(repo, out, name):
 if __name__ == "__main__":
     if "--csv" in sys.argv:
         a = sys.argv
-        csv_mode(a[1], a[2], a[a.index("--csv") + 1])
+        for c in a[a.index("--csv") + 1].split(","):  # कई CSV कॉमा से
+            csv_mode(a[1], a[2], c)
     else:
         main()
