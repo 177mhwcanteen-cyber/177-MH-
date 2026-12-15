@@ -1,1 +1,5 @@
-PASS livepeek
+PASS feed
+PASS online
+PASS ordershot
+PASS rank
+PASS stores
