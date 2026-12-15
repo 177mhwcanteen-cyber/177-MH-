@@ -303,7 +303,7 @@ def main():
 
 
 def csv_mode(repo, out, name):
-    """📎 15-12 (विक्रम जी, Perplexity-01/02): सिर्फ़ इस एक CSV के लिंक — notes की शुरुआत OK-MAIN / GALLERY-ONLY वाली पंक्तियाँ।
+    """📎 15-12 (विक्रम जी, Perplexity-01/02): सिर्फ़ इस एक CSV के लिंक — notes की शुरुआत OK-MAIN / GALLERY-ONLY / CHECK-VS-OLD (P05, पुरानी फोटो से मिलान) वाली पंक्तियाँ।
     HOLD या खाली image_url = कुछ नहीं। आगे की फोटो: image_url (न चले तो notes का दूसरा openfoodfacts लिंक, फिर पेज)।
     notes में BACK=<लिंक> = पीछे की फोटो। हर सामान पर ज़्यादा से ज़्यादा 2 नई फोटो (आगे + पीछे), पहले वाली फोटो वैसी ही रहती हैं।
     index.json में हर नई फ़ाइल पर kind (front/back), csv, tag (OK-MAIN/GALLERY-ONLY) — लगाना विक्रम जी की हाँ के बाद।"""
@@ -317,7 +317,7 @@ def csv_mode(repo, out, name):
     for n, r in enumerate(rows, 1):
         pid, notes, img = r.get("product_id", ""), r.get("notes", ""), r.get("image_url", "")
         tag = notes.split("|")[0].strip().split(" ")[0].upper()
-        if tag not in ("OK-MAIN", "GALLERY-ONLY") or not re.match(r"https?://", img):
+        if tag not in ("OK-MAIN", "GALLERY-ONLY", "CHECK-VS-OLD") or not re.match(r"https?://", img):
             continue
         it = items.get(pid)
         if not it:
