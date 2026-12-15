@@ -1,45 +1,70 @@
 #!/usr/bin/env python3
-"""📸 web/img की खाने की फोटो साफ़ (14-12-2026, विक्रम जी: "मिठाई/पनीर की फोटो के पीछे धुंधली-काली परत हटाओ — साफ़ हल्का पीछा, फोटो बीच में पूरी").
-पुरानी फोटो चौकोर बनाने के लिए ऊपर-नीचे धुंधली खिंची पट्टी से भरी थीं। यह स्क्रिप्ट हर फोटो की साफ़ (धारदार) पट्टी ढूँढकर
-हल्की ज़मीन (#f7f7f4) वाले चौकोर में बीच में रखती है → web/img/w/<नाम>.jpg (≤20 KB)। असली web/img वैसी ही रहती है (बिलिंग-ऐप वही देखता है)।
-उपयोग: python3 scripts/img_clean.py   (नई फोटो जुड़े तो दोबारा चलाओ)"""
+"""📸 web/img की खाने की फोटो → ऑर्डर पेज के लिए web/img/w/<नाम>.jpg
+14-12-2026: धुंधली-काली परत हटाकर साफ़ पट्टी हल्की ज़मीन पर बीच में रखी (300px)।
+15-12-2026 (विक्रम जी, Perplexity जाँच): "ऊपर-नीचे क्रीम पट्टियाँ नहीं — पूरा चौकोर (1:1), कोई पट्टी नहीं"; "480×480, 40 KB सीमा का पूरा इस्तेमाल"।
+अब: हर फोटो की साफ़ (धारदार) पट्टी कड़े किनारों से ढूँढी जाती है, फिर उसी में से खाने के बीच का पूरा चौकोर काटकर 480×480 (≤40 KB) बनता है —
+कोई पट्टी/भराई नहीं। जिन फोटो में धुंधली पट्टी नहीं, वे सीधे 480 चौकोर। असली web/img वैसी ही रहती है (बिलिंग-ऐप वही देखता है)।
+ध्यान: असली फोटो 220px की ही हैं, इसलिए बड़ी करने पर थोड़ी नरम दिखेंगी — दुकान में नई फोटो खिंचें तो web/img में रखकर यह स्क्रिप्ट दोबारा चलाओ।
+उपयोग: python3 scripts/img_clean.py"""
 import os, glob
-from PIL import Image, ImageFilter, ImageStat
+from PIL import Image, ImageFilter, ImageStat, ImageChops
 
-SRC, OUT, S, BG = "web/img", "web/img/w", 300, (247, 247, 244)
+SRC, OUT, S, KB = "web/img", "web/img/w", 480, 40
+
+
+def rowdiff(im):
+    """हर पंक्ति का ऊपर वाली पंक्ति से औसत अंतर — चिपकाई गई साफ़ पट्टी के किनारे पर यह बहुत ऊँचा होता है।"""
+    g = im.convert("L"); w, h = g.size
+    return [0.0] + [ImageStat.Stat(ImageChops.difference(g.crop((0, y, w, y + 1)), g.crop((0, y - 1, w, y)))).mean[0] for y in range(1, h)]
+
+
+def blurry(im, t, b):
+    e = im.convert("L").filter(ImageFilter.FIND_EDGES); w = im.size[0]
+    return ImageStat.Stat(e.crop((0, t, w, b))).mean[0] if b > t else 0
 
 
 def band(im):
-    g = im.convert("L").filter(ImageFilter.FIND_EDGES); w, h = g.size
-    e = [ImageStat.Stat(g.crop((0, y, w, y + 1))).mean[0] for y in range(h)]
-    q = h // 5; top, bot, mid = sum(e[:q]) / q, sum(e[-q:]) / q, sum(e[2 * q:3 * q]) / q
-    if not (top < 6 and bot < 6 and top < mid * 0.3 and bot < mid * 0.3):
-        return (0, h)  # धुंधली पट्टी वाली नहीं — फोटो जैसी है वैसी
-    sm = [sum(e[max(0, y - 3):y + 4]) / len(e[max(0, y - 3):y + 4]) for y in range(h)]
-    mx = max(sm) or 1; on = [v > max(2.2 * max(top, bot), mx * 0.2) for v in sm]
-    best, cur = (0, h), None
-    for y, o in enumerate(on + [False]):
-        if o and cur is None: cur = y
-        if not o and cur is not None:
-            if y - cur > best[1] - best[0] or best == (0, h): best = (cur, y)
-            cur = None
-    t, b = best
-    return (h // 4, h * 3 // 4) if b - t > h * 0.9 or b - t < h * 0.2 else (t + 4, b - 4)  # पट्टी न मिले तो बीच का आधा
+    """धुंधली ऊपर-नीचे भराई वाली फोटो की साफ़ पट्टी (t, b); न मिले तो (0, h)।"""
+    w, h = im.size; d = rowdiff(im)
+    t = max(range(int(h * .15), int(h * .5)), key=lambda y: d[y])
+    b = max(range(int(h * .5), int(h * .85)), key=lambda y: d[y])
+    if d[t] < 12 or d[b] < 12 or b - t < h * .25:
+        return (0, h)
+    mid, top, bot = blurry(im, t, b), blurry(im, 0, t), blurry(im, b, h)
+    if not (top < mid * .5 and bot < mid * .5):
+        return (0, h)
+    return (t + 2, b - 2)
+
+
+def center_x(part):
+    """खाने का बीच (किनारों की ताक़त के हिसाब से) — चौकोर उसी पर टिके।"""
+    e = part.convert("L").filter(ImageFilter.FIND_EDGES); w, h = e.size
+    col = [ImageStat.Stat(e.crop((x, 0, x + 1, h))).mean[0] for x in range(w)]
+    s = sum(col) or 1
+    return sum(x * v for x, v in enumerate(col)) / s
+
+
+def square(im):
+    w, h = im.size; t, b = band(im); part = im.crop((0, t, w, b)); pw, ph = part.size
+    if pw > ph:
+        cx = center_x(part); x0 = int(min(max(cx - ph / 2, 0), pw - ph)); part = part.crop((x0, 0, x0 + ph, ph))
+    elif ph > pw:
+        y0 = (ph - pw) // 2; part = part.crop((0, y0, pw, y0 + pw))
+    out = part.resize((S, S), Image.LANCZOS)
+    if part.size[0] < S * .7:  # बहुत बड़ा करना पड़ा तो हल्की धार
+        out = out.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+    return out, (t, b)
 
 
 def save(im, path):
-    for q in (86, 80, 74, 68, 62, 56):
+    for q in (88, 84, 80, 76, 72, 68, 62, 56):
         im.save(path, "JPEG", quality=q, optimize=True, progressive=True)
-        if os.path.getsize(path) <= 20 * 1024: return
+        if os.path.getsize(path) <= KB * 1024: return q
 
 
-os.makedirs(OUT, exist_ok=True); n = c = 0
-for f in sorted(glob.glob(os.path.join(SRC, "*.jpg"))):
-    im = Image.open(f).convert("RGB"); w, h = im.size; t, b = band(im); n += 1
-    if (t, b) == (0, h):
-        import shutil; shutil.copyfile(f, os.path.join(OUT, os.path.basename(f))); continue
-    part = im.crop((0, t, w, b)) if (t, b) != (0, h) else im
-    pw, ph = part.size; k = min(S / pw, S / ph); part = part.resize((max(1, round(pw * k)), max(1, round(ph * k))), Image.LANCZOS)
-    can = Image.new("RGB", (S, S), BG); can.paste(part, ((S - part.size[0]) // 2, (S - part.size[1]) // 2))
-    save(can, os.path.join(OUT, os.path.basename(f))); c += (t, b) != (0, h)
-print(f"✓ {n} फोटो → {OUT} ({c} में धुंधली पट्टी हटी)")
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True); n = c = 0
+    for f in sorted(glob.glob(os.path.join(SRC, "*.jpg"))):
+        im = Image.open(f).convert("RGB"); out, tb = square(im); n += 1; c += tb != (0, im.size[1])
+        save(out, os.path.join(OUT, os.path.basename(f)))
+    print(f"✓ {n} फोटो → {OUT} ({S}×{S}, ≤{KB} KB; {c} में धुंधली पट्टी हटाकर चौकोर काटा)")

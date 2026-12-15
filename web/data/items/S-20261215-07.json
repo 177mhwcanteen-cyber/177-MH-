@@ -1,0 +1,192 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-07",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "फोटो ठीक 2026-12-15 (Perplexity जाँच): फ़ास्ट फ़ूड/सफ़ेद पेड़ा की ग्रे पट्टी हटी (चौकोर), लौंग का पैकेट सीधा, Snickers 22g आगे वाली फोटो, 5 फोटो के ख़ाली किनारे कटे — upd ph; पुरानी फोटो git इतिहास में",
+ "items": [
+  {
+   "id": "b8901262260107",
+   "name": "AMUL GOLD FULL CREAM MILK 500 ML",
+   "short": "AMUL GOLD FULL CREAM MIL",
+   "upd": {
+    "ph": {
+     "from": "f7eb1023",
+     "to": "4ba1d3a4"
+    }
+   }
+  },
+  {
+   "id": "b8902433030598",
+   "name": "SNICKERS 11.5 G BAR 1 PC",
+   "short": "SNICKERS 11.5 G BAR 1 PC",
+   "upd": {
+    "ph": {
+     "from": "8c885452",
+     "to": "b86472cb"
+    }
+   }
+  },
+  {
+   "id": "b8904132968059",
+   "name": "GLIMMER JASMINE BLOOM SOAP",
+   "short": "GLIMMER JASMINE BLOOM SO",
+   "upd": {
+    "ph": {
+     "from": "8d6734e7",
+     "to": "24944aa4"
+    }
+   }
+  },
+  {
+   "id": "b8906020732698",
+   "name": "SAVOUR SPICE VALLEY CLOVES",
+   "short": "SAVOUR SPICE VALLEY CLOV",
+   "upd": {
+    "ph": {
+     "from": [
+      "51293dbc",
+      "cdd368fb"
+     ],
+     "to": "f17fd981"
+    }
+   }
+  },
+  {
+   "id": "ff-burger",
+   "name": "BURGER",
+   "short": "BURGER",
+   "upd": {
+    "ph": {
+     "from": [
+      "f70141f3",
+      "4156c0d2"
+     ],
+     "to": "54798f54"
+    }
+   }
+  },
+  {
+   "id": "ff-dosa-cheese",
+   "name": "MASALA CHEESE DOSA",
+   "short": "MASALA CHEESE DOSA",
+   "upd": {
+    "ph": {
+     "from": [
+      "1284e0e6",
+      "c5dc6799"
+     ],
+     "to": "f76e9faa"
+    }
+   }
+  },
+  {
+   "id": "ff-dosa-onion",
+   "name": "ONION DOSA",
+   "short": "ONION DOSA",
+   "upd": {
+    "ph": {
+     "from": [
+      "9abe30dc",
+      "52c0157c"
+     ],
+     "to": "6caaf16c"
+    }
+   }
+  },
+  {
+   "id": "ff-uttapam-onion",
+   "name": "ONION UTTAPAM",
+   "short": "ONION UTTAPAM",
+   "upd": {
+    "ph": {
+     "from": [
+      "fc67da72",
+      "b0f1f436"
+     ],
+     "to": "d168482a"
+    }
+   }
+  },
+  {
+   "id": "ff-uttapam-ot",
+   "name": "ONION TOMATO UTTAPAM",
+   "short": "ONION TOMATO UTTAPAM",
+   "upd": {
+    "ph": {
+     "from": [
+      "45559f5c",
+      "f2434d78"
+     ],
+     "to": "71e6bf71"
+    }
+   }
+  },
+  {
+   "id": "ff-uttapam-otc",
+   "name": "ONION TOMATO CAPSICUM UTTAPAM",
+   "short": "ONION TOMATO CAPSICUM UT",
+   "upd": {
+    "ph": {
+     "from": [
+      "a8bb5fd0",
+      "37ddaf81"
+     ],
+     "to": "a9d27029"
+    }
+   }
+  },
+  {
+   "id": "g-kala-chana-black-chickpeas-500-g-loose-p",
+   "name": "KALA CHANA (BLACK CHICKPEAS) 500 G LOOSE PACK",
+   "short": "KALA CHANA (BLACK CHICKP",
+   "upd": {
+    "ph": {
+     "from": "2b3b8b7a",
+     "to": "386b2f6d"
+    }
+   }
+  },
+  {
+   "id": "g-snickers-22-g-bar-box-32-loose-1-pc-pc",
+   "name": "SNICKERS 22 G BAR 1 PC",
+   "short": "SNICKERS 22 G BAR 1 PC",
+   "upd": {
+    "ph": {
+     "from": [
+      "89a39492",
+      "91a7112f"
+     ],
+     "to": "cfa69c72"
+    }
+   }
+  },
+  {
+   "id": "g-urad-dal-dhuli-500-g-packed",
+   "name": "URAD DAL DHULI 500 G (PACKED)",
+   "short": "URAD DAL DHULI 500 G (PA",
+   "upd": {
+    "ph": {
+     "from": "bb30d635",
+     "to": "7b2d8469"
+    }
+   }
+  },
+  {
+   "id": "ms-white-peda",
+   "name": "WHITE PEDA",
+   "short": "WHITE PEDA",
+   "upd": {
+    "ph": {
+     "from": [
+      "544f0700",
+      "19a47a92"
+     ],
+     "to": "6b77bca8"
+    }
+   }
+  }
+ ]
+}
