@@ -1,0 +1,22 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-11",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 17:31: छुआरा आधा किलो का भाव ₹180 (₹120 से)",
+ "items": [
+  {
+   "id": "g-chhuara-dry-dates-kharek-500-g-loose-pac",
+   "name": "CHHUARA DRY DATES (KHAREK) 500 G LOOSE PACK",
+   "short": "CHHUARA 500G",
+   "upd": {
+    "sale": {
+     "from": 120,
+     "to": 180
+    }
+   }
+  }
+ ]
+}

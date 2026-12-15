@@ -1,0 +1,39 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-14",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 17:34: नाम professional, साइज़ नाम में नहीं (वज़न लेबल/बारकोड पर अपने-आप)",
+ "items": [
+  {
+   "id": "g-chhuara-dry-dates-kharek-500-g-loose-pac",
+   "name": "CHHUARA 500 G",
+   "short": "CHHUARA 500 G",
+   "upd": {
+    "name": {
+     "from": [
+      "CHHUARA DRY DATES (KHAREK) 500 G LOOSE PACK",
+      "CHHUARA 500 G"
+     ],
+     "to": "CHHUARA DRY DATES"
+    },
+    "short": {
+     "from": [
+      "CHHUARA 500G",
+      "CHHUARA 500 G"
+     ],
+     "to": "CHHUARA DRY DATES"
+    },
+    "hi": {
+     "from": [
+      "छुआरा (सूखा खजूर/खारक) 500 ग्राम",
+      "छुआरा 500 ग्राम"
+     ],
+     "to": "छुआरा (खारक)"
+    }
+   }
+  }
+ ]
+}

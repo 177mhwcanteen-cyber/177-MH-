@@ -18,6 +18,13 @@ for k, v in SA["items"].items():
     assert k in RM, k
     for x in v.get("saath", []): assert x in RM, (k, x)
     if RM[k].get("veg"): assert all(RM[x].get("veg") for x in v.get("saath", [])), ("वेज के साथ नॉन-वेज", k)
+# 15-12 (विक्रम जी): Mix Veg Raita ₹40 (वेज), Chicken Fried Rice ₹220 (नॉन-वेज, Chinese), Dahi के साथ Raita
+assert RM["rs-plain-naan"]["s"] == 35 and RM["rs-dahi"]["s"] == 35 and RM["rs-chicken-biryani"]["s"] == 219  # 15-12 विक्रम जी: बिल वाला भाव
+assert RM["rs-mix-veg-raita"]["s"] == 40 and RM["rs-mix-veg-raita"]["veg"] is True
+assert RM["rs-chicken-fried-rice"]["s"] == 220 and RM["rs-chicken-fried-rice"]["veg"] is False and RM["rs-chicken-dum-biryani"]["s"] == 239
+for k, v in SA["items"].items():
+    L = v.get("saath", [])
+    if "rs-dahi" in L: assert "rs-mix-veg-raita" in L, ("Dahi के साथ Raita", k)
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8794), functools.partial(http.server.SimpleHTTPRequestHandler, directory=WWW))
 srv.RequestHandlerClass.log_message = lambda *a: None
 threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -49,6 +56,7 @@ async def main():
         pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
         await pg.goto("http://127.0.0.1:8794/order/"); await pg.wait_for_selector("#m .t", timeout=15000); await pg.wait_for_timeout(900)
+        assert "Kitchen opens" not in await pg.inner_text("#vegbar"), "खुलने का समय एक ही जगह"
         cart = lambda: pg.evaluate("JSON.parse(localStorage.getItem('mh_cart')||'{}')")
         # वेज: Kadai Paneer
         await pg.click('#m [data-p="rs-kadai-paneer"]'); await pg.wait_for_timeout(400)
@@ -83,6 +91,9 @@ async def main():
         await pg.click('#m [data-p="rs-fish-curry"]'); await pg.wait_for_timeout(400)
         g = await pg.inner_text("#rsg"); assert "Butter Tandoori Roti" in g, g
         await pg.screenshot(path=f"{SHOTS}/s4-nonveg-patti.png")
+        await pg.mouse.wheel(0, 900); await pg.wait_for_timeout(700)
+        assert await pg.locator("#rsg").is_hidden(), "स्क्रॉल करते ही पट्टी हटे — टाइलें न ढके"
+        assert "CHICKEN FRIED RICE" in (await pg.inner_text("#m")).upper()
         await b.close()
     assert not errs, errs
     print("✅ साथ में यह भी लें — पूरी जाँच पास")

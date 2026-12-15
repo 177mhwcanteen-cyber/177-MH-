@@ -16,7 +16,9 @@ SFF.MENU=[
   {k:"uttapam",t:"उत्तपम",e:"🫓",ids:[["ff-uttapam-onion"],["ff-uttapam-ot"],["ff-uttapam-otc"]]},
   {k:"chinese",t:"चाइनीज़ · पाव भाजी",e:"🍜",ids:[["ff-chowmein"],["ff-momos"],["ff-momos-fried"],["ff-pav-bhaji"],["ff-extra-pav"]]},
   {k:"pizza",t:"पिज़्ज़ा",e:"🍕",ids:[["ff-pizza-paneer"],["ff-pizza-onion"],["ff-pizza-marg"]]},
-  {k:"snacks",t:"स्नैक्स",e:"🥪",ids:[["ff-sandwich"],["ff-burger",/\bburger\b|बर्गर/i]]}];
+  {k:"snacks",t:"स्नैक्स",e:"🥪",ids:[["ff-aloo-tikki"],["ff-sandwich"],["ff-burger",/\bburger\b|बर्गर/i]]},
+  /* 🧃 15-12 (विक्रम जी, नया मेन्यू-बोर्ड): जूस का अलग हिस्सा — गिलास ~250 ml, खेप S-20261215-15 */
+  {k:"juice",t:"जूस",e:"🧃",ids:[["ff-juice-abc"],["ff-juice-carrot"],["ff-juice-orange"],["ff-juice-mausambi"],["ff-juice-mixfruit"],["ff-juice-mixveg"],["ff-juice-banana-shake"]]}];
 /* मेन्यू से बाहर (बिलिंग-ग्रिड से छिपे, खोज में मिलते हैं) */
 SFF.OFF=["ff-dabeli"];
 const HALF=new Set(SFF.LIST.map(f=>f.half).filter(Boolean));

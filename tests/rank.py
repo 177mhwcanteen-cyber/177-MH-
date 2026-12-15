@@ -84,7 +84,7 @@ async def main():
             pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "404" not in m.text and "Failed to load" not in m.text else None)
             await pg.goto("http://127.0.0.1:8797/order/"); await pg.wait_for_selector(".t", timeout=15000); await pg.wait_for_timeout(500)
             return ctx, pg
-        names = lambda pg: pg.eval_on_selector_all("#m .g .t .nm", "e=>e.map(x=>x.textContent.trim())")
+        names = lambda pg: pg.eval_on_selector_all("#m .g .t .nm", "e=>e.map(x=>x.textContent.trim().toUpperCase())")  # 15-12: Title Case में दिखते हैं
 
         # 1) होम: नाम-पहचान, बैनर, बेस्टसेलर पट्टी
         ctx, pg = await page(SAMPLE)
@@ -92,7 +92,7 @@ async def main():
         assert await pg.evaluate("document.body.dataset.seg") == "mh"
         assert await pg.locator("#bnr .bns").count() >= 1, "बैनर नहीं"
         assert await pg.locator("#s-best").count() == 1, "🔥 Bestsellers पट्टी नहीं"
-        best = await pg.eval_on_selector_all("#s-best + .hs .t .nm", "e=>e.map(x=>x.textContent.trim())")
+        best = await pg.eval_on_selector_all("#s-best + .hs .t .nm", "e=>e.map(x=>x.textContent.trim().toUpperCase())")
         mh_in = sorted([i for i in SAMPLE["items"] if i.get("c") not in ("fast",) and i.get("k") != 0 and (i.get("r") or i.get("pn") == 1) and i.get("pn") != -1],
                        key=lambda i: (-1e6 + i.get("r", 0)) if i.get("pn") == 1 else i["r"])
         assert best[0] == mh_in[0]["n"], (best[:3], mh_in[0]["n"])

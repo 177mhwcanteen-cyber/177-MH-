@@ -101,7 +101,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 12px 8px}
 .sgt{display:flex;flex-direction:column;min-width:0;max-width:130px}.sgt b{font-size:13px;line-height:1.2;font-weight:800;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.sgt span{color:var(--mut);font-size:12.5px;font-weight:700}
 .sga{flex:none;min-height:44px;min-width:64px;border:1.5px solid var(--g);background:var(--card);color:var(--g);border-radius:10px;font-weight:800;font-size:14px;padding:0 10px}.sgs{flex:none}.sgs button{min-width:40px;min-height:40px}
 .sgc.mini{padding:4px 4px 4px 10px}.sgc.mini .sgt{max-width:150px}
-body.sgon #m{padding-bottom:150px}
+body.sgon #m{padding-bottom:150px}.sgnote{font-size:12px;color:var(--mut);padding:2px 12px 0}
 .adr2 .sgc{flex:0 0 auto}.fgt{position:fixed;bottom:0;left:0;right:0;margin:0;max-width:720px;margin-inline:auto;padding-bottom:calc(12px + env(safe-area-inset-bottom))!important;background:var(--card);border-top:2px solid var(--g);border-radius:16px 16px 0 0;padding:12px;box-shadow:0 -8px 24px rgba(0,0,0,.18);z-index:30}.fgt h3{margin:0 0 8px;font-size:16px}.fgt h3 small{font-weight:600;color:var(--mut)}.fgt .place{margin-top:10px;width:100%;position:static}
 .agn{display:flex;align-items:center;gap:10px;margin:8px 12px 2px;padding:10px 10px 10px 12px;border-radius:14px;background:var(--card);box-shadow:var(--sh)}.agn>span{font-size:22px}.agn div{flex:1;min-width:0;display:flex;flex-direction:column}.agn small{color:var(--mut);font-weight:700;font-size:12px}.agn b{font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agn button{flex:none;min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;font-weight:800;padding:0 14px}
 .flb{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:8px 2px 3px}
@@ -167,7 +167,7 @@ body.sgon #m{padding-bottom:150px}
 .stp{height:34px;min-width:68px;border-radius:9px}.stp button{height:34px;width:26px}
 @media (prefers-color-scheme:dark){.add{background:var(--card)}.t .ph{background-color:#222b24}.bst{background:#3b1220;color:#fda4af}}
 .top{background:linear-gradient(180deg,#f8cb46,#f6c637);padding-bottom:8px}.srch{height:42px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.wab{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:99px;background:#25d366;box-shadow:0 1px 4px rgba(0,0,0,.15)}.wab[hidden]{display:none}.wab svg{width:21px;height:21px;fill:#fff}
+.cab{background:#fff!important;font-size:17px;text-decoration:none;margin-right:4px}.wab{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:99px;background:#25d366;box-shadow:0 1px 4px rgba(0,0,0,.15)}.wab[hidden]{display:none}.wab svg{width:21px;height:21px;fill:#fff}
 .vgm{margin-left:auto;border:1.5px solid #e2b55a;background:linear-gradient(#8a2018,#5a120e);color:#ffe9b0;border-radius:99px;padding:4px 11px;font-weight:800;font-size:12.5px;text-decoration:none;white-space:nowrap}
 
 /* 🏷️ 14-12: हर टैब की अपनी पहचान — 177 Wet Canteen पीला (जैसा था), Sabji Express हरा, Marwar Rasoi मैरून; खोज का खाना सफ़ेद ही */
@@ -210,8 +210,25 @@ body[data-seg=sabji] .eta b,body[data-seg=rasoi] .eta b,body[data-seg=sabji] .et
 .t .ph.in::before,.cl i.in::before,.bnp i.in::before{content:"";position:absolute;inset:-14%;background:var(--b) center/cover no-repeat;filter:blur(14px) saturate(1.1);opacity:.55;z-index:-1;pointer-events:none}
 .t .ph.in::after,.cl i.in::after,.bnp i.in::after{content:"";position:absolute;inset:5%;background:var(--b) center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.14))}
 .t .ph.in.sq::after,.cl i.in.sq::after{inset:2%}.cl i{position:relative}.t.pk .ph.in::before{opacity:.25}
+
+/* 👆 15-12 काम 5 (विक्रम जी + Perplexity): फ़ोन पर 2 कॉलम कार्ड, नाम 14.5px Title Case, हिंदी 13.5px, हर दबाने वाली चीज़ 40–48px */
+@media(max-width:619px){html body .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}html body .hs .t{flex:0 0 44%;max-width:190px}}
+html body .t .nm{font-size:14.5px;line-height:1.25;text-transform:none;min-height:36px}html body .t .hi{font-size:13.5px;line-height:1.25}html body .t .un{font-size:12.5px}
+html body .add{height:44px;min-width:76px;font-size:14.5px;border-radius:11px}html body .stp{height:44px;min-width:96px;border-radius:11px}html body .stp button{width:36px;height:44px;font-size:20px}html body .stp span{font-size:14px}
+html body .wq{gap:5px}html body .wq button{min-height:40px;font-size:13px;border-radius:10px}html body .t .un>.fav{width:40px;height:40px;margin:-8px -8px -8px 0;font-size:15px}
+html body .pp b{font-size:17px}html body .t .b{padding:8px 9px 9px}
+@media (prefers-color-scheme:dark){html body .t .ph{background-color:#f3f1ea}}/* 🖼️ काम 6: डार्क मोड में भी फोटो हल्के डिब्बे में */
+
+/* 🏠 काम 7: होम */
+.hero2{position:relative}.hero2 .hcap{position:absolute;left:10px;right:10px;bottom:20px;display:flex;flex-direction:column;gap:2px;color:#fff;text-shadow:0 1px 4px #000a}.hero2 .hcap b{font-size:16px;line-height:1.2}.hero2 .hcap span{font-size:13px;font-weight:700}
+.hero2:after{content:"";position:absolute;left:0;right:0;bottom:10px;height:55%;border-radius:0 0 16px 16px;background:linear-gradient(transparent,#0009);pointer-events:none}.hero2 .hcap{z-index:1}
+.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 4px}.st1{border:0;border-radius:16px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#111;box-shadow:0 4px 12px #0002;padding:4px;min-height:76px}.st1 span{font-size:28px}.st1 b{font-size:12.5px;line-height:1.1;text-align:center}
+.deal{display:flex;gap:10px;align-items:center;margin:6px 12px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#fff7e0,#ffe2b3);color:#5a3200}.deal>span{font-size:26px}.deal div{display:flex;flex-direction:column}.deal small{font-weight:700;font-size:12px}.deal b{font-size:15px}
+.trust2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 12px 16px;padding:10px;border-radius:14px;background:var(--card);box-shadow:var(--sh);font-size:13px;font-weight:700}.trust2>*{padding:6px 10px;border-radius:99px;background:var(--gbg);color:var(--g2);text-decoration:none}
+@media(max-width:400px){html body .eta{display:none}html body .wab{width:34px;height:34px}html body .cab{font-size:15px;margin-right:2px}}/* 📞 आने पर छोटे फ़ोन में दुकान का नाम पूरा रहे (समय पट्टी/कार्ट में है) */
+html body .hs{align-items:flex-start}/* पट्टी के कार्ड अपनी ऊँचाई के — भाव के ऊपर ख़ाली जगह नहीं */
 </style></head><body>
-<div class="top"><div class="brand"><img src="../icon.png" alt="" id="logo"><span class="lgo" id="lgo" hidden></span><div><h1 id="ttl">177 Wet Canteen</h1><small id="sub">Barmer</small></div><div class="eta" id="eta"></div><a class="wab" id="waf" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.600-1.700A13 13 0 1 0 16 3z"/><text x="16" y="21.5" text-anchor="middle" font-size="15" fill="#25d366" font-weight="700">✆</text></svg></a><button class="me" id="me" type="button" aria-label="My account">👤</button></div>
+<div class="top"><div class="brand"><img src="../icon.png" alt="" id="logo"><span class="lgo" id="lgo" hidden></span><div><h1 id="ttl">177 Wet Canteen</h1><small id="sub">Barmer</small></div><div class="eta" id="eta"></div><a class="wab cab" id="caf" aria-label="Call the shop" hidden>📞</a><a class="wab" id="waf" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.600-1.700A13 13 0 1 0 16 3z"/><text x="16" y="21.5" text-anchor="middle" font-size="15" fill="#25d366" font-weight="700">✆</text></svg></a><button class="me" id="me" type="button" aria-label="My account">👤</button></div>
 <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search your product…" autocomplete="off" aria-label="Search items"></label></div>
 <nav class="stores" id="stores" aria-label="Shops"></nav>
 <div id="livebar"></div><div id="closed"></div>
@@ -273,7 +290,7 @@ const TX={mh:[{s:"Grocery & Kitchen",h:"किराना और रसोई",
   ["fdosa","Dosa","🥞",i=>/^ff-dosa/.test(i.id)||has(i,/DOSA/)],["futt","Uttapam","🫓",i=>/^ff-uttapam/.test(i.id)||has(i,/UTTAPAM/)],
   ["fchin","Chowmein & Momos","🍜",i=>/^ff-(chowmein|momos)/.test(i.id)||has(i,/CHOWMEIN|MOMO|NOODLE|MANCHURIAN/)],
   ["fpav","Pav Bhaji","🍛",i=>/^ff-(pav|extra-pav)/.test(i.id)||has(i,/PAV BHAJI|\bPAV\b/)],["fpizza","Pizza","🍕",i=>/^ff-pizza/.test(i.id)||has(i,/PIZZA/)],
-  ["fburg","Burger & Sandwich","🍔",i=>/^ff-(burger|sandwich|dabeli)/.test(i.id)||has(i,/BURGER|SANDWICH|DABELI/)],["fsnack","Hot Snacks","🥟",i=>i.c==="fast"]]}],
+  ["fburg","Burger & Sandwich","🍔",i=>/^ff-(burger|sandwich|dabeli)/.test(i.id)||has(i,/BURGER|SANDWICH|DABELI/)],["fjuice","Fresh Juice & Shakes","🧃",i=>/^ff-juice/.test(i.id)||i.sb==="juice"],["fsnack","Hot Snacks","🥟",i=>i.c==="fast"]]}],
  sabji:[{s:"Fresh Vegetables",h:"ताज़ी सब्ज़ियाँ",c:[
   ["basic","Onion, Potato & Tomato","🧅",ID("pyaj aloo tamatar lalaloo lahsun adrak")],["leafy","Leafy Greens & Herbs","🌿",i=>i.c==="patta"],
   ["gourd","Gourds & Cucumber","🥒",ID("lauki toroi karela gilki kaddu kheera parwal kundru tinda")],["beans","Beans, Peas & Okra","🫛",ID("matar beans gwarfali semfali bhindi sahjan")],
@@ -287,7 +304,7 @@ const TX={mh:[{s:"Grocery & Kitchen",h:"किराना और रसोई",
   ["vtikka","Tandoori Starters","🔥",i=>i.veg&&i.c==="veg"&&has(i,/TIKKA/)],["vchin","Chinese","🥢",i=>i.veg&&i.c==="veg"&&has(i,/MANCHURIAN|CHILLI/)],
   ["veg2","More Veg","🥘",i=>i.c==="veg"]]},
  {s:"Non-Veg",h:"मांसाहारी",nv:1,c:[
-  ["ctand","Tandoori Chicken","🍢",i=>i.c==="nonveg"&&has(i,/TANDOORI|TIKKA/)],["cchin","Chilli Chicken","🌶️",i=>i.c==="nonveg"&&has(i,/CHILLI/)],
+  ["ctand","Tandoori Chicken","🍢",i=>i.c==="nonveg"&&has(i,/TANDOORI|TIKKA/)],["cchin","Chinese · Chilli Chicken","🌶️",i=>i.c==="nonveg"&&has(i,/CHILLI|FRIED RICE|NOODLE|MANCHURIAN/)],
   ["ccurry","Chicken Curries","🍗",i=>i.c==="nonveg"],["biryani","Chicken Biryani","🍛",i=>i.c==="biryani"],["fish","Fish","🐟",i=>i.c==="fish"]]},
  {s:"Breads, Rice & More",h:"रोटी, चावल और साथ में",c:[["bread","Naan & Roti","🫓",i=>i.c==="bread"],["rice","Rice & Pulao","🍚",i=>i.c==="rice"],["extra","Salad, Dahi & Water","🥗",i=>i.c==="extra"]]}]};
 const secs=st=>{const A=TX[st]||TX.mh;return st!=="rasoi"?A:VEG==="nonveg"?[...A.filter(x=>x.nv),...A.filter(x=>!x.nv)]:[...A.filter(x=>x.v),...A.filter(x=>!x.v&&!x.nv),...A.filter(x=>x.nv)]};
@@ -397,9 +414,9 @@ function prep(){CF=R.cfg||{};LM=(R.items||[]).filter(i=>i&&i.id&&+i.s>0&&!(CF.st
 /* ऊपर की पट्टी: दुकान बदलें + उस दुकान की श्रेणियाँ + (रेस्टोरेंट में) वेज/नॉन-वेज */
 function catsOf(st){return [["all","All",st==="sabji"?"🥬":st==="rasoi"?"🍽️":st==="fast"?"🍕":"🛍️"],...secs(st).flatMap(S=>S.c.map(c=>[c[0],c[1],c[2]])),["more","More","🛍️"]]}
 function waPh(){return String((window.SE_CONFIG||{}).wa||CF.phone||(R&&R.phone)||"").replace(/\D/g,"").slice(-10)}
-function waBtn(){const w=$("#waf"),ph=waPh();if(!w)return;w.hidden=!ph;if(ph)w.href="https://wa.me/91"+ph+"?text="+encodeURIComponent("Hello "+((STS[SEG||"mh"]||{}).n||"")+", I want to order / ask about ")}
+function waBtn(){const w=$("#waf"),ph=waPh();{const c=$("#caf"),cp=String(SEG==="rasoi"?((RJ&&RJ.shop&&RJ.shop.phones)||[])[0]||"":CF.phone||(R&&R.phone)||"").replace(/\D/g,"").slice(-10);if(c){c.hidden=cp.length!==10;if(cp.length===10)c.href="tel:+91"+cp}}if(!w)return;w.hidden=!ph;if(ph)w.href="https://wa.me/91"+ph+"?text="+encodeURIComponent("Hello "+((STS[SEG||"mh"]||{}).n||"")+", I want to order / ask about ")}
 function heads(){waBtn();const sw=$("#stores");if(sw)sw.innerHTML=SEG?Object.entries(STS).filter(([k])=>stOn(k)).map(([k,v])=>{const n=L.filter(i=>stOf(i)===k&&Q[i.id]>0).length;return `<button type="button" data-st="${k}" aria-pressed="${SEG===k}">${v.ic} ${v.t}${n?`<i>${n}</i>`:""}</button>`}).join(""):"";
-  const vg=$("#vegbar");if(vg){vg.hidden=SEG!=="rasoi";vg.innerHTML=SEG==="rasoi"?`<button type="button" data-veg="veg" aria-pressed="${VEG==="veg"}"><i class="vd v big"></i><span>Veg only<small>सिर्फ़ वेज</small></span></button><button type="button" data-veg="nonveg" aria-pressed="${VEG==="nonveg"}"><i class="vd nv big"></i><span>Non-veg + Veg<small>नॉन-वेज भी</small></span></button><a class="vgm vgi" href="marwar-rasoi-menu.pdf" download="Marwar-Rasoi-Menu.pdf" target="_blank" rel="noopener" aria-label="Menu PDF" title="Menu PDF">📖</a>${rasoiOpen()?"":`<div class="vgr"><span class="vgc">🌙 Kitchen opens ${esc(((RJ&&RJ.shop&&RJ.shop.hours)||[]).map(h=>h[0]+"–"+h[1]).join(" & "))}</span></div>`}`:""}
+  const vg=$("#vegbar");if(vg){vg.hidden=SEG!=="rasoi";vg.innerHTML=SEG==="rasoi"?`<button type="button" data-veg="veg" aria-pressed="${VEG==="veg"}"><i class="vd v big"></i><span>Veg only<small>सिर्फ़ वेज</small></span></button><button type="button" data-veg="nonveg" aria-pressed="${VEG==="nonveg"}"><i class="vd nv big"></i><span>Non-veg + Veg<small>नॉन-वेज भी</small></span></button><a class="vgm vgi" href="marwar-rasoi-menu.pdf" download="Marwar-Rasoi-Menu.pdf" target="_blank" rel="noopener" aria-label="Menu PDF" title="Menu PDF">📖</a>`:""}/* 15-12 (विक्रम जी): खुलने का समय एक ही जगह — नीचे वाली पीली पट्टी (rsState) */
   const C2=catsOf(SEG||"mh"),have=new Set(L.filter(i=>stOf(i)===(SEG||"mh")&&vegOk(i)).map(ocat));if(!C2.some(c=>c[0]===cat))cat="all";
   $("#cats").hidden=!SEG;$("#cats").innerHTML=C2.filter(c=>c[0]==="all"||have.has(c[0])).map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${cat===c[0]}">${c[2]} ${c[1]}</button>`).join("");
   /* 📐 दुकान का नाम ऊपर की पीली पट्टी में ही (अलग बैनर नहीं — जगह बचे) */
@@ -431,16 +448,29 @@ const SZ=i=>{const t=String(i.n||""),k=new RegExp("(\\d+)\\s*[X×]\\s*(\\d+(?:\\
 function card(i){const q=Q[i.id]||0,off=i.m>i.s?Math.round((i.m-i.s)/i.m*100):0,out=i.k===0,pk=stOf(i)==="mh"&&i.c!=="mithai"&&i.c!=="fast";
   /* 🛍️ 12-12 शाम (विक्रम जी: Blinkit/Zomato जैसा): फोटो → छूट का फीता फोटो पर → नाम → हिंदी → साइज़ → नीचे भाव + ADD एक सीध में */
   const btn=out?`<span class="nostock">Sold out</span>`:q?`<div class="stp"><button type="button" data-m="${esc(i.id)}" aria-label="Less">−</button><span>${["pl","pc","plate"].includes(i.u)?q:fq(q,i.u)}</span><button type="button" data-p="${esc(i.id)}" aria-label="More">+</button></div>`:`<button type="button" class="add" data-p="${esc(i.id)}" ${CF.on===false?"disabled":""}>ADD</button>`;
-  return `<div class="t${out?" out":""}${pk?" pk":""}"><div class="ph" style="${bg(i)}"${photo(i)?` data-em="${esc(i.em||(cinfo(ocat(i))[0][2])||EM[i.c]||"🛍️")}"`:""}>${photo(i)?"":(i.em||(cinfo(ocat(i))[0][2])||EM[i.c]||"🛍️")}</div>${off>=3?`<span class="off">${off}%<small>OFF</small></span>`:""}
-  <div class="b">${isTop(i)?`<span class="bst">🔥 ${stOf(i)==="fast"?"Most ordered":"Bestseller"}</span>`:i.nw?`<span class="bst nw">🆕 New</span>`:""}<div class="nm">${vegDot(i)}${esc(i.n)}</div>${i.hi?`<div class="hi">${esc(i.hi)}</div>`:""}<div class="un"><span>${i.u==="kg"?"per kg":esc(i.sz||SZ(i)||"1 "+(U[i.u]||i.u))}</span><button type="button" class="fav${FAV().includes(i.id)?" on":""}" data-fav="${esc(i.id)}" aria-label="Favourite">❤️</button></div>${i.u==="kg"&&!out&&stOf(i)==="sabji"?`<div class="wq">${[[.25,"250g"],[.5,"500g"],[1,"1kg"]].map(([w,l])=>`<button type="button" data-w="${w}" data-wi="${esc(i.id)}" class="${q===w?"on":""}">${l}</button>`).join("")}</div>`:""}
+  return `<div class="t${out?" out":""}${pk?" pk":""}"><div class="ph" role="img" aria-label="${esc(TC(i.n))}" style="${bg(i)}"${photo(i)?` data-em="${esc(i.em||(cinfo(ocat(i))[0][2])||EM[i.c]||"🛍️")}"`:""}>${photo(i)?"":(i.em||(cinfo(ocat(i))[0][2])||EM[i.c]||"🛍️")}</div>${off>=3?`<span class="off">${off}%<small>OFF</small></span>`:""}
+  <div class="b">${isTop(i)?`<span class="bst">🔥 ${stOf(i)==="fast"?"Most ordered":"Bestseller"}</span>`:i.nw?`<span class="bst nw">🆕 New</span>`:""}<div class="nm">${vegDot(i)}${esc(TC(i.n))}</div>${i.hi?`<div class="hi">${esc(i.hi)}</div>`:""}<div class="un"><span>${i.u==="kg"?"per kg":esc(i.sz||SZ(i)||"1 "+(U[i.u]||i.u))}</span><button type="button" class="fav${FAV().includes(i.id)?" on":""}" data-fav="${esc(i.id)}" aria-label="Favourite">❤️</button></div>${i.u==="kg"&&!out&&stOf(i)==="sabji"?`<div class="wq">${[[.25,"250g"],[.5,"500g"],[1,"1kg"]].map(([w,l])=>`<button type="button" data-w="${w}" data-wi="${esc(i.id)}" class="${q===w?"on":""}">${l}</button>`).join("")}</div>`:""}
   <div class="pr"><div class="pp"><b>${rs(i.s)}</b>${off?`<s>${rs(i.m)}</s>`:""}</div>${btn}</div></div></div>`}
 /* 🧩 श्रेणी-टाइलें: हर हिस्से में 2×2 फोटो + "+N more" (Blinkit जैसा) */
 function tiles(F){return secs(SEG).map(S=>{const cs=S.c.map(c=>[c,F.filter(i=>ocat(i)===c[0])]).filter(x=>x[1].length);if(!cs.length)return "";
   const n=cs.length,c3=n>=3&&(3-n%3)%3<(4-n%4)%4;/* 📐 14-12: 5 कार्ड = 3+2 (4+1 में बीच में ख़ाली जगह दिखती थी) */
   return `<div class="tsh">${esc(S.s)} <small>${esc(S.h)}</small></div><div class="tg${c3?" c3":""}">${cs.map(([c,G])=>{const P=[...G].sort((a,b)=>(photo(b)?1:0)-(photo(a)?1:0)||POP(a,b)).slice(0,4);
     return `<button type="button" class="ct" data-c="${c[0]}"><span class="cl${P.length<4?" one":""}">${(P.length<4?P.slice(0,1):P).map(i=>`<i style="${bg(i)}"${photo(i)?` data-em="${esc(i.em||c[2])}"`:""}>${photo(i)?"":(i.em||c[2])}</i>`).join("")}${G.length>4?`<em>+${G.length-4} more</em>`:""}</span><b>${esc(c[1])}</b></button>`}).join("")}</div>`}).join("")}
-function chooser(){const A=Object.entries(STS).filter(([k])=>stOn(k));
-  return `<div class="ch"><img class="hero" src="hero.jpg" alt="177 Wet Canteen, Sabji Express and Marwar Rasoi — grocery, vegetables and food" width="560" height="315"><h2>What would you like to order?</h2><p class="hint">One order · grocery, vegetables & fast food come together from 177 Canteen · Marwar Rasoi food comes separately</p>${A.map(([k,v])=>{const n=L.filter(i=>stOf(i)===k).length;return `<button type="button" class="chc" data-st="${k}" style="background:${v.bg}"><span class="chi">${v.ic}</span><span class="cht"><b>${v.t}</b><small>${esc(v.n)}</small><em>${esc(v.d)}</em></span><span class="chn">${n?n+" items ›":"›"}</span></button>`}).join("")}</div>`}
+/* 🏠 15-12 काम 7 (विक्रम जी + Perplexity D2): हीरो (दुकान का सच्चा ऑफ़र हो तो वही) · 4 दुकान-टाइल एक पंक्ति · 🔁 फिर से मँगाएँ (इसी फ़ोन की याद)
+   · 🎁 Deal of the day (सिर्फ़ मालिक का cfg.offer) · 🔥 Bestsellers (हर दुकान से) · 🏷️ असली छूट (MRP से कम) · भरोसे की पट्टी */
+function chooser(){const A=Object.entries(STS).filter(([k])=>stOn(k)),ok=i=>i&&i.k!==0&&vegOk(i);
+  const again=[...new Set(LS.get("mh_orders",[]).flatMap(o=>(o.items||[]).map(x=>x[0])))].map(id=>L.find(i=>i.id===id)).filter(ok).slice(0,12);
+  const best=[];["mh","fast","rasoi","sabji"].forEach(st=>{if(!stOn(st))return;L.filter(i=>stOf(i)===st&&ok(i)&&rkOf(i)>0&&!(st==="mh"&&ocat(i)==="mithai")).sort(POP).slice(0,6).forEach(i=>best.push(i))});
+  const off=L.filter(i=>ok(i)&&+i.m>+i.s&&(i.m-i.s)/i.m>=.05).sort((a,b)=>(b.m-b.s)/b.m-(a.m-a.s)/a.m).slice(0,20);
+  const row=(t,G,id)=>G.length>=2?`<div class="sec"${id?` id="${id}"`:""}>${t}</div><div class="hs mq">${G.map(card).join("")}</div>`:"";
+  const ph=String(CF.phone||(R&&R.phone)||"").replace(/\D/g,"").slice(-10),hrs=CF.open&&CF.close?esc(CF.open)+"–"+esc(CF.close):"";
+  return `<div class="ch"><div class="hero2"><img class="hero" src="hero.jpg" alt="177 Wet Canteen, Sabji Express and Marwar Rasoi — grocery, vegetables and food" width="560" height="315"><div class="hcap">${CF.offer?`<b>🎁 ${esc(String(CF.offer).slice(0,70))}</b>`:`<b>Grocery · Fast food · Vegetables · Restaurant</b>`}<span>🛵 Free delivery in Jalipa Cantt · ⚡ ${+CF.eta||30} min</span></div></div>
+  <div class="st4">${A.map(([k,v])=>`<button type="button" class="st1" data-st="${k}" style="background:${v.bg}"><span>${v.ic}</span><b>${v.t}</b></button>`).join("")}</div></div>
+  ${row("🔁 Order again <small>फिर से मँगाएँ</small>",again,"h-again")}
+  ${CF.offer?`<div class="deal"><span>🎁</span><div><small>Deal of the day · आज का ऑफ़र</small><b>${esc(String(CF.offer).slice(0,90))}</b></div></div>`:""}
+  ${row("🔥 Bestsellers <small>सबसे ज़्यादा बिकने वाले</small>",best,"h-best")}
+  ${row("🏷️ Offers <small>MRP से कम में</small>",off,"h-off")}
+  <div class="trust2"><span>🛵 Free delivery</span><span>⚡ ${+CF.eta||30} min</span>${hrs?`<span>🕖 ${hrs}</span>`:""}${ph?`<a href="tel:+91${ph}">📞 ${ph}</a>`:""}</div>`}
 /* 🖼️ फोटो तभी आए जब स्क्रीन पर आने वाली हो (सस्ते फोन/धीमे नेट पर तेज़) */
 /* 🖼️ 02-12 (विक्रम जी, ऐप जैसा): फोटो पहले चुपचाप लोड — आ गई तो दिखे (खड़ी/चौकोर = पूरा खाना भरे, लेटी = पूरी दिखे);
    न आए (टूटा लिंक) तो इमोजी; फोटो के ऊपर कभी इमोजी नहीं */
@@ -531,18 +561,17 @@ function banner(F){const P=G=>G.filter(i=>photo(i)).slice(0,3).map(i=>`<i style=
   if(!S2.length)return "";
   return `<div class="bnr" id="bnr" aria-roledescription="carousel"><div class="bnt">${S2.map((x,k)=>`<button type="button" class="bns b${k%4}"${x[3]?` data-go="${x[3]}"`:""}><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="bnp">${x[2]}</span></button>`).join("")}</div>${S2.length>1?`<div class="bnd">${S2.map((x,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div>`:""}</div>`}
 /* 🔁 बेस्टसेलर पट्टी धीरे-धीरे अपने-आप खिसके (बड़ी वेबसाइटों जैसी); उँगली लगते ही रुके, छोड़ने के 3 सेकंड बाद फिर; आख़िर पर शुरू से */
-let mqA=0;function mqRun(){cancelAnimationFrame(mqA);const m=$("#mq");if(!m||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;let hold=0,x=m.scrollLeft,lt=0;
-  const stop=()=>{hold=Date.now()+864e5},go=()=>{hold=Date.now()+3000;x=m.scrollLeft};
-  ["touchstart","pointerdown","wheel"].forEach(e=>m.addEventListener(e,stop,{passive:true}));["touchend","touchcancel","pointerup","mouseleave"].forEach(e=>m.addEventListener(e,go,{passive:true}));
-  const step=t=>{if(!document.body.contains(m))return;const dt=lt?Math.min(64,t-lt):16;lt=t;
-    if(Date.now()>hold&&!document.hidden&&m.scrollWidth>m.clientWidth+4){x+=dt*0.05;if(x>=m.scrollWidth-m.clientWidth-1){x=0;hold=Date.now()+1500}m.scrollLeft=x}else x=m.scrollLeft;mqA=requestAnimationFrame(step)};
-  hold=Date.now()+2500;mqA=requestAnimationFrame(step)}
+let mqT=0;function mqRun(){clearInterval(mqT);if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  /* 15-12 (विक्रम जी): दाएँ से बाएँ, हर 4–5 सेकंड एक कार्ड; छूते ही रुके (10 सेकंड); स्क्रीन पर न हो तो नहीं */
+  const M=[...document.querySelectorAll("#m .hs.mq")];if(!M.length)return;M.forEach(m=>{if(m._mq)return;m._mq=1;m._hold=0;["touchstart","pointerdown","wheel"].forEach(e=>m.addEventListener(e,()=>{m._hold=Date.now()+10000},{passive:true}))});
+  mqT=setInterval(()=>{if(document.hidden)return;M.forEach(m=>{if(!document.body.contains(m)||Date.now()<m._hold||m.scrollWidth<=m.clientWidth+4)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    const c=m.firstElementChild;const w=c?c.getBoundingClientRect().width+7:m.clientWidth/2;if(m.scrollLeft+m.clientWidth>=m.scrollWidth-4)m.scrollTo({left:0,behavior:"smooth"});else m.scrollBy({left:w,behavior:"smooth"})})},4500)}
 /* 🫥 ख़ाली डिब्बा कभी न दिखे: जिस हिस्से/पट्टी में एक भी सामान नहीं, वह छिपे */
 function noEmpty(){document.querySelectorAll("#m .sec,#m .tsh").forEach(h=>{const n=h.nextElementSibling;if(n&&(n.classList.contains("g")||n.classList.contains("hs")||n.classList.contains("tg"))&&!n.querySelector(".t,.ct,.more")){h.hidden=true;n.hidden=true}})}
 let bnT=0,bnTouch=0;function bnRun(){clearInterval(bnT);const b=$("#bnr .bnt");if(!b)return;const dots=[...document.querySelectorAll("#bnr .bnd i")],n=b.children.length;
   const at=()=>Math.round(b.scrollLeft/Math.max(1,b.clientWidth));b.onscroll=()=>{const k=at();dots.forEach((d,j)=>d.classList.toggle("on",j===k))};b.ontouchstart=()=>bnTouch=Date.now();
   if(n<2||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;bnT=setInterval(()=>{if(!document.body.contains(b)){clearInterval(bnT);return}if(Date.now()-bnTouch<6000||document.hidden)return;b.scrollTo({left:((at()+1)%n)*b.clientWidth,behavior:"smooth"})},4500)}
-function draw(){if(!R&&!LX.length&&!LR.length){if(LERR)$("#m").innerHTML=lerrH();return}if(!SEG){$("#m").innerHTML=chooser();bar();return}const s=qs.toLowerCase();
+function draw(){if(!R&&!LX.length&&!LR.length){if(LERR)$("#m").innerHTML=lerrH();return}if(!SEG){$("#m").innerHTML=chooser();bar();mqRun();return}const s=qs.toLowerCase();
   const TK0=s?qToks(qs):null,TK=TK0&&TK0.length?TK0:null,MS={},srt=s||cat!=="all"?SORT:"pop";fzSet(TK);
   let F=L.filter(i=>stOf(i)===SEG&&vegOk(i)&&(cat==="all"||ocat(i)===cat)&&(!TK||(MS[i.id]=mScore(i,TK))>0));
   const NVH=SEG==="rasoi"&&VEG==="veg"&&TK?L.filter(i=>stOf(i)==="rasoi"&&!i.veg&&mScore(i,TK)>0).length:0;/* खोज में छिपे नॉन-वेज */
@@ -580,7 +609,8 @@ const vegOk=i=>!(i&&stOf(i)==="rasoi"&&VEG==="veg"&&!i.veg);
 /* 🍽️ 15-12 (विक्रम जी): "साथ में अक्सर लिया जाता है" — रसोई के असली बिलों से (web/order/rasoi-saath.json: items[id].saath, items[id].roti, nvAlso, popular)।
    डिश जोड़ते ही नीचे पट्टी: रोटी उतनी जितनी 1 प्लेट के साथ आम (प्लेट 2 तो दुगनी) + 2–4 साथ वाले सामान + एक कोल्ड ड्रिंक (177 की, बिल अलग)।
    🟢 वेज चुना हो या कार्ट में सिर्फ़ वेज → कोई नॉन-वेज सुझाव नहीं। जो कार्ट में है वह नहीं। ग्राहक का इतिहास सिर्फ़ इसी फ़ोन में (localStorage)। */
-let RSA=null,SGL="",FGS=0;fetch("rasoi-saath.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){RSA=j;if(SEG==="rasoi")bar()}}).catch(()=>{});
+let RSA=null,SGL="",FGS=0,SGV=0,SGY=0;/* SGV: पट्टी दिखे — डिश जोड़ते ही; स्क्रॉल करते ही छिपे ताकि नीचे की टाइलें न ढके (कार्ट में सुझाव रहते हैं) */
+addEventListener("scroll",()=>{if(SGV&&Math.abs(scrollY-SGY)>80&&Date.now()-sgTouch>1500){SGV=0;bar()}},{passive:true});fetch("rasoi-saath.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){RSA=j;if(SEG==="rasoi")bar()}}).catch(()=>{});
 const rsI=id=>L.find(x=>x.id===id&&x.k!==0);
 const cartRs=()=>L.filter(i=>stOf(i)==="rasoi"&&Q[i.id]>0);
 const vegOnly=()=>VEG!=="nonveg"||(cartRs().length&&cartRs().every(i=>i.veg));
@@ -616,9 +646,10 @@ function forgotH(F){return `<div class="fgt" role="dialog" aria-label="Anything 
 function againH(){const o=LS.get("mh_orders",[]).find(x=>x&&x.shop==="rasoi"&&(x.items||[]).length);if(!o)return "";const I=(o.items||[]).map(([id,q])=>[rsI(id),q]).filter(x=>x[0]);if(!I.length)return "";
   const t=I.slice(0,3).map(([i,q])=>(i.c==="bread"&&q>1?q+" ":"")+nmS(i)).join(" + ")+(I.length>3?" +"+(I.length-3):"");
   return `<div class="agn"><span>🔁</span><div><small>पिछली बार · Last time</small><b>${esc(t)}</b></div><button type="button" data-ag1="${esc(o.id)}">फिर से</button></div>`}
+const TC=t=>String(t||"").toLowerCase().replace(/(^|[\s(\/+&-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());/* 15-12 काम 5: नाम Title Case (पढ़ने में आसान) — ऑर्डर/खोज में असली नाम */
 const nmS=i=>String(i.n||"").toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/\s*\(.*\)$/,"").slice(0,22);
 function bar(){const n=cnt(),b=$("#cbar");LS.set("mh_cart",Q);b.hidden=!n;
-  {let g=$("#rsg");if(!g){g=document.createElement("div");g.id="rsg";g.className="rsg";g.setAttribute("role","group");g.setAttribute("aria-label","Add roti");b.before(g)}const h=n&&SEG==="rasoi"&&!$("#ov .sheet")?rsgH():"";if(g.innerHTML!==h){g.innerHTML=h;if(h)sgRun()}g.hidden=!h;document.body.classList.toggle("sgon",!!h)}
+  {let g=$("#rsg");if(!g){g=document.createElement("div");g.id="rsg";g.className="rsg";g.setAttribute("role","group");g.setAttribute("aria-label","Add roti");b.before(g)}const h=n&&SEG==="rasoi"&&SGV&&!$("#ov .sheet")?rsgH():"";if(g.innerHTML!==h){g.innerHTML=h;if(h)sgRun()}g.hidden=!h;document.body.classList.toggle("sgon",!!h)}
   if(!n)return;const t=tot();$("#cbN").textContent=n+(n>1?" items · ":" item · ")+rs(t);
   const f=mode()==="d"?"🛵 Free delivery · no minimum":"🏪 Pickup from shop";$("#cbS").textContent=f}
 function bump(id,dir){const i=L.find(x=>x.id===id);if(!i||i.k===0)return;const s=stepOf(i.u);let q=Math.round(((Q[id]||0)+dir*s)*100)/100;
@@ -628,7 +659,7 @@ document.addEventListener("click",e=>{const sb=e.target.closest("[data-st]"),vb=
   if(vb){VEG=vb.dataset.veg;LS.set("mh_veg",VEG);T3=null;close();heads();draw();return}
   const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");
   const w=e.target.closest("[data-w]");if(w&&CF.on!==false){Q[w.dataset.wi]=+w.dataset.w;LS.set("mh_cart",Q);draw();return}
-  if(p||m){const id=(p||m).dataset[p?"p":"m"];bump(id,p?1:-1);if(p&&/^rs-/.test(id)&&!(e.target.closest("#rsg"))){const i=L.find(x=>x.id===id);if(i&&i.c!=="bread"&&i.c!=="extra"){SGL=id;try{sessionStorage.removeItem("rsgx")}catch(y){}}}if(e.target.closest("#ov"))cart();else draw();return}
+  if(p||m){const id=(p||m).dataset[p?"p":"m"];bump(id,p?1:-1);if(p&&/^rs-/.test(id)&&!(e.target.closest("#rsg"))){const i=L.find(x=>x.id===id);if(i&&i.c!=="bread"&&i.c!=="extra"){SGL=id;try{sessionStorage.removeItem("rsgx")}catch(y){}}if(i){SGV=1;SGY=scrollY}}if(e.target.closest("#ov"))cart();else draw();return}
   const ss=e.target.closest("[data-sst]");if(ss){SEG=ss.dataset.sst;LS.set("mh_seg",SEG);cat="all";heads();draw();scrollTo({top:0,behavior:"smooth"});return}
   {const x=e.target.closest("[data-rsgx]");if(x){try{sessionStorage.setItem("rsgx",x.dataset.rsgx)}catch(y){}bar();return}}
   {const pn=e.target.closest("[data-pn]");if(pn&&CF.on!==false){const id=pn.dataset.pn;Q[id]=(Q[id]||0)+(+pn.dataset.n||1);LS.set("mh_cart",Q);try{navigator.vibrate&&navigator.vibrate(12)}catch(y){}if(e.target.closest("#ov"))cart();else draw();return}}

@@ -1,0 +1,28 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-10",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई: छुआरा अब 500 ग्राम का पैकेट, बिक्री ₹120 (विक्रम जी 17:28). पुराना 400 ग्राम (₹99) वैसा ही रहा. फोटो 400 ग्राम वाले खुले पैकेट की (बिना ब्रांड, वही पैकेट).",
+ "items": [
+  {
+   "id": "g-chhuara-dry-dates-kharek-500-g-loose-pac",
+   "name": "CHHUARA DRY DATES (KHAREK) 500 G LOOSE PACK",
+   "short": "CHHUARA 500G",
+   "hi": "छुआरा (सूखा खजूर/खारक) 500 ग्राम",
+   "size": "500g",
+   "alias": "chhuara chuara chuhara kharek yellow dry dates छुआरा छुहारा",
+   "cat": "kirana",
+   "sub": "dryfruit",
+   "unit": "pc",
+   "mrp": 0,
+   "sale": 120,
+   "perPack": 0,
+   "rack": "9-7",
+   "ph": "7c441d90",
+   "tag": 1
+  }
+ ]
+}

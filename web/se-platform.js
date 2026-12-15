@@ -335,7 +335,7 @@ SE.scanOk=function(code,fmt){const c=String(code||"");const f=String(fmt||"").to
 function gtinOk(c){if(!/^\d+$/.test(c)||![8,12,13,14].includes(c.length))return true;let s=0;const d=c.slice(0,-1);
   for(let i=0;i<d.length;i++)s+=(+d[d.length-1-i])*(i%2?1:3);return (10-s%10)%10===+c[c.length-1]}
 /* ⚡ 14-12 (विक्रम जी, भाग B): GAP 900 → 1500 — वही कोड 1.5 s में दोबारा नहीं जुड़ता (सामने रुका रहे तो एक ही बार; हटाकर 1.5 s बाद फिर = +1) */
-SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:1500,zoom:1,maxZoom:1,
+SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:1500,XGAP:800,_lastE:null,zoom:1,maxZoom:1,
   canTorch:false,canZoom:false,
   _cand:{},
   _emit(code,cb,fmt){code=SE.normCode(code);if(!code||code.length<4)return;/* 22-11: पैकेट पर छपा कंपनी का QR (https://…) सामान का कोड नहीं — "किसी सामान में नहीं" न दिखे */if(!SE.scanOk(code,fmt))return;const now=Date.now();
@@ -345,6 +345,11 @@ SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:1500,zoom:1,ma
       if(/^\d{8}$/.test(code)&&this._l13&&now-this._l13<900)return}
     if(/^\d{12,13}$/.test(code))this._l13=now;
     const last=this._seen[code];this._seen[code]=now;if(last&&now-last<this.GAP)return;
+    /* 🔁 15-12 (विक्रम जी: "एक आइटम स्कैन करता हूँ तो 2 आइटम जुड़ जाते हैं"): एक ही पैकेट पर दो बारकोड (कंपनी का + दुकान का स्टिकर/टैग)
+       कैमरे में साथ दिखें तो अगले फ़्रेम में दूसरा भी पढ़ा जाता था। अब पिछले पढ़े कोड के 0.8 s के अंदर कोई दूसरा कोड नहीं —
+       और जब तक वह दिखता रहे (_seen ताज़ा होता रहता है) तब तक भी नहीं। अगला सामान बदलने में इससे ज़्यादा समय लगता ही है। */
+    if(this._lastE&&this._lastE.c!==code&&now-this._lastE.t<this.XGAP)return;
+    this._lastE={c:code,t:now};
     for(const k in this._seen)if(now-this._seen[k]>5000)delete this._seen[k];
     if(document.hidden)return;try{window.SCX&&SCX.begin&&SCX.begin(code,"cam")}catch(e){}/* 14-12: नाप (SCX) — कैमरा → सामान → पंक्ति */cb(code)},
   wantZoom(){const z=parseFloat(ls.get("se_zoom"));return z>0?z:1.6},
@@ -354,7 +359,7 @@ SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:1500,zoom:1,ma
     this.zoom=z;ls.set("se_zoom",String(z))}catch(e){}return this.zoom},
   async cycleZoom(){const steps=[1,1.6,2.2,3].filter(x=>x<=this.maxZoom+0.01);if(!steps.length)return this.zoom;const i=steps.findIndex(x=>Math.abs(x-this.zoom)<0.05);return this.setZoom(steps[(i+1)%steps.length])},
   async start(cb,video,roi){
-    if(this.on)return true;this._seen={};
+    if(this.on)return true;this._seen={};this._lastE=null;
     if(SE.isNative){const B=N.BarcodeScanner,F=N.BarcodeFormat;
       const pm=await B.checkPermissions().catch(()=>({}));if(pm.camera!=="granted"){const r=await B.requestPermissions().catch(()=>({}));if(r.camera!=="granted")throw {msg:"कैमरे की अनुमति नहीं मिली — फोन की सेटिंग में 177 वेट कैंटीन को कैमरा दें"}}
       this._h.push(await B.addListener("barcodesScanned",ev=>{const L=((ev&&ev.barcodes)||[]).filter(b=>b&&b.rawValue);if(!L.length)return;const L2=L.filter(x=>!/^(https?:|www\.)/i.test(String(x.rawValue)));if(!L2.length)return;const z=SE.camZone(),dp=window.devicePixelRatio||1;/* 12-12: ML Kit के कोने असली पिक्सल में — CSS पिक्सल में बदलो; खिड़की से बाहर/बहुत छोटा (दूर पड़ा) बारकोड छोड़ो */const L3=L2.map(x=>SE.boxCss(x,dp)).filter(x=>SE.scanNear(x,z));if(!L3.length){SE.camFar();return}const b=L3.length>1?SE.pickCenter(L3,(z.x0+z.x1)/2,(z.y0+z.y1)/2):L3[0];this._emit(String(b.rawValue),cb,b.format)}));

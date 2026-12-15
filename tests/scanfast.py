@@ -92,6 +92,19 @@ async def main():
         # पूरा रास्ता (स्कैन → बिल में पंक्ति, render समेत) धीमे CI पर भी — 800 ms; शुद्ध लुकअप का कड़ा < 50 ms ऊपर अलग
         assert st["n"] >= 2 and st["avg"] < 800 and st["p95"] < 800, st
 
+        # 🔁 15-12 (विक्रम जी: "एक स्कैन पर 2 आइटम"): एक पैकेट पर दो बारकोड / गन + कैमरा साथ = एक ही जुड़े; गन से वही कोड दो बार = असली 2
+        r = await pg.evaluate("""async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const q=id=>S.cart.filter(l=>l.id===id).reduce((a,l)=>a+l.qty,0);
+          S.cart=[];S._scLast=null;const [A,B]=String(item('fk20').barcode).split(',');SE.cam._seen={};SE.cam._lastE=null;
+          SE.cam._emit(A,onCamCode,'ean_13');await sl(150);SE.cam._emit(B,onCamCode,'ean_13');await sl(300);const a=q('fk20');
+          await sl(2700);S._scLast=null;S._scSrc='gun';await handleScan(A);S._scSrc='cam';await handleScan(A);const b=q('fk20');
+          await sl(1700);S._scLast=null;S._scSrc='gun';await handleScan(A);S._scSrc='gun';await handleScan(A);const c=q('fk20');
+          const c1=String(item('fk21').barcode).split(',')[0],c2=String(item('fk22').barcode).split(',')[0];SE.cam._lastE=null;
+          SE.cam._emit(c1,onCamCode,'ean_13');await sl(100);SE.cam._emit(c2,onCamCode,'ean_13');await sl(300);const d=[q('fk21'),q('fk22')];
+          await sl(900);SE.cam._seen={};SE.cam._emit(c2,onCamCode,'ean_13');await sl(300);const e=q('fk22');return {a,b,c,d,e,dup:S._scDup||0}}""")
+        print("दोहरा स्कैन:", r)
+        assert r["a"] == 1 and r["b"] == 2 and r["c"] == 4 and r["d"] == [1, 0] and r["e"] == 1, r
+        await pg.evaluate("S.cart=[];renderCart&&renderCart()")
+
         # 🛡️ फालतू QR / लिखाई कभी बिल में नहीं
         n0 = await pg.evaluate("S.cart.length")
         await pg.evaluate("for(const x of ['upi://pay?pa=a@b&am=10','https://example.com/p','WIFI:S:x;T:WPA;P:y;;','hello world 123'])SE.cam._emit(x,onCamCode,'qr_code')"); await pg.wait_for_timeout(300)
