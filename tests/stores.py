@@ -53,6 +53,11 @@ async def main():
                 posted.append(body["fields"]); posted_urls.append(u)
                 return await route.fulfill(json={"name": "projects/x/databases/(default)/documents/orders/O" + str(len(posted)), "fields": body["fields"]})
             if "/projects/marwar-rasoi-24d56/" in u and "/cname" in u: cname.append(u); return await route.fulfill(json={"name": "x"})
+            if "/projects/marwar-rasoi-24d56/" in u and ":batchGet" in u:  # 15-12 काम 11: पसंद अब batchGet से (न हो तो भी 200)
+                import hashlib
+                dn = (json.loads(route.request.post_data or "{}").get("documents") or [""])[0]
+                if dn.endswith("/cfav/" + hashlib.sha256(b"mrf|9876543210").hexdigest()): return await route.fulfill(json=[{"found": {"name": dn, "fields": {k: fsv(v) for k, v in {"rt": 4.9, "fav": [{"n": "Shahi Paneer", "i": "rs-shahi-paneer"}]}.items()}}}])
+                return await route.fulfill(json=[{"missing": dn}])
             if "/projects/marwar-rasoi-24d56/" in u and "/cfav/" in u:
                 import hashlib
                 if u.split("/cfav/")[1].split("?")[0] == hashlib.sha256(b"mrf|9876543210").hexdigest(): return await route.fulfill(json={"fields": {k: fsv(v) for k, v in {"rt": 4.9, "fav": [{"n": "Shahi Paneer", "i": "rs-shahi-paneer"}]}.items()}})
