@@ -210,7 +210,7 @@ SX.pubRates=async function(force){if(S.demo||!S.db||!S.isOwner)return;const k="s
 /* ======================= 8) रोज़ का भाव-पोस्टर ======================= */
 const loadImg=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 SX.poster=async function(){toast("🖼️ भाव-पोस्टर बन रहा है…");try{await document.fonts.load('800 40px "Baloo 2"');await document.fonts.load('700 28px "Mukta"')}catch(e){}
-  const L=S.items.filter(i=>i.active!==false&&!i.virtual&&!i.pending&&num(i.sale)>0&&i.id!=="xyz"&&!i.track&&!i.secret&&i.sub!=="tob"&&!(typeof isTob==="function"&&isTob(i))/* 🔒 23-11: ग्राहकों वाले पोस्टर पर तम्बाकू कभी नहीं */).sort((a,b)=>(+a.order||0)-(+b.order||0)).slice(0,24);
+  const L=S.items.filter(i=>i.active!==false&&!i.virtual&&!i.pending&&num(i.sale)>0&&i.id!=="xyz"&&!i.track&&!i.secret&&i.sub!=="tob"&&!(typeof noPub==="function"?noPub(i):(typeof isTob==="function"&&isTob(i)))/* 🔒 23-11: ग्राहकों वाले पोस्टर पर तम्बाकू कभी नहीं */).sort((a,b)=>(+a.order||0)-(+b.order||0)).slice(0,24);
   const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
   let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0d1a33");g.addColorStop(1,"#1b3566");x.fillStyle=g;x.fillRect(0,0,W,H);
   x.fillStyle="#fff";x.font='800 64px "Baloo 2",sans-serif';x.textAlign="center";x.fillText("🛒 177 वेट कैंटीन",W/2,92);

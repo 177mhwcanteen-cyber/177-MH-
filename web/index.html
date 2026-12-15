@@ -2120,7 +2120,12 @@ function autoShort(n){let s=String(n||"").replace(/\s+/g," ").trim()
 function shortNm(it){return it?SE.capNm(it.short?String(it.short).slice(0,30):autoShort(it.name)):""}/* 🔠 बिल/लेबल पर हमेशा CAPITAL */
 /* 🔒 स्थायी नियम: सिगरेट/बीड़ी/गुटखा/तम्बाकू/पान मसाला — ऐप में असली नाम, छपे बिल/शेयर/PDF पर सिर्फ़ "Misc Item कोड" */
 const TOBRX=/cigar|sigret|सिगरेट|bidi|beedi|\bbiri\b|बीड़ी|बीडी|gutk|गुटखा|tambak|tobac|तम्बाकू|तंबाकू|zarda|ज़र्दा|जर्दा|khaini|खैनी|pan ?masala|पान ?मसाला|vimal|विमल|rajnigandha|रजनीगंधा|tansen|siggnature|gold ?flake|marlboro|navy cut|nevla|hookah|हुक्का/i;
-function isTob(it){return !!it&&(it.sub==="tob"||!!it.secret||TOBRX.test([it.name,it.hi,it.alias].join(" ")))}
+/* 15-12-2026 (विक्रम जी): तम्बाकू सिर्फ़ पक्के निशान से — sub "tob" या secret। नाम-मिलान से नहीं ("VIMAL" मोमबत्ती/स्क्रबर तम्बाकू नहीं)। */
+function isTob(it){return !!it&&(it.sub==="tob"||!!it.secret)}
+/* बिना निशान पर नाम तम्बाकू जैसा (पान मसाला/गुटखा/बीड़ी…; अकेला VIMAL नहीं) → तम्बाकू नहीं गिनते, पर ग्राहक को कभी नहीं दिखता, मालिक को "निशान लगाएँ" चेतावनी */
+const TOBWARN=new RegExp(TOBRX.source.replace("|vimal|विमल",""),"i");
+function tobRisk(it){return !!it&&!isTob(it)&&TOBWARN.test([it.name,it.hi,it.alias].join(" "))}
+function noPub(it){return isTob(it)||tobRisk(it)}
 function billNm(it){return !it?"":it.secret?"Misc Item "+it.secret:isTob(it)?"Misc Item #"+(it.code||String(it.id).slice(-4)):shortNm(it)}
 function niSubFill(){const c=$("#ni-cat"),u=$("#ni-sub");if(!c||!u)return;u.innerHTML=`<option value="">— उप-श्रेणी —</option>`+(SUBS[c.value]||[]).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}
 function appNm(l){if(!l)return "";const r=l.realName,n=l.name,cap=x=>{try{return window.SE&&SE.capNm?SE.capNm(x):String(x||"")}catch(e){return String(x||"")}};

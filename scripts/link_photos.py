@@ -25,7 +25,7 @@ UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like 
       "Chrome/131.0.0.0 Mobile Safari/537.36")
 MIN_SIDE = 200
 MAX_BYTES = 15 * 1024 * 1024
-TOB = re.compile(r"CIGAR|BIDI|BEEDI|GUTKA|GUTKHA|TOBAC|KHAINI|ZARDA|PAN ?MASALA|VIMAL|RAJNIGANDHA|TULSI ?MIX|NEVLA|COOL ?LIP|तम्बाकू|गुटखा|बीड़ी|सिगरेट|पान मसाला", re.I)
+TOB = re.compile(r"CIGAR|BIDI|BEEDI|GUTKA|GUTKHA|TOBAC|KHAINI|ZARDA|PAN ?MASALA|RAJNIGANDHA|TULSI ?MIX|NEVLA|COOL ?LIP|तम्बाकू|गुटखा|बीड़ी|सिगरेट|पान मसाला", re.I)
 # ⛔ 08-12 नियम: दूसरी दुकानों/प्लेटफ़ॉर्म की खिंची फोटो कभी नहीं
 SHOPS = re.compile(r"(^|\.)(blinkit|grofers|zepto|zeptonow|amazon|amzn|media-amazon|ssl-images-amazon|bigbasket|bbassets|flipkart|flixcart|"
                    r"rukminim\d*|jiomart|swiggy|instamart|dmart|meesho|myntra|nykaa|snapdeal|indiamart|dunzo|bbdaily|1mg|netmeds|pharmeasy)\.", re.I)

@@ -65,7 +65,7 @@ SPH.save=async function(id,blob){const url=await SPH.compress(blob);SPH.keepOld(
 SE.savePhoto=function(id,blob){return SPH.save(id,blob)};
 
 /* ---------- 📋 10/15/20 सामान का प्रॉम्प्ट ---------- */
-const pub=i=>i.active!==false&&!i.virtual&&!(typeof isTob==="function"&&isTob(i));
+const pub=i=>i.active!==false&&!i.virtual&&!(typeof noPub==="function"?noPub(i):(typeof isTob==="function"&&isTob(i)));
 /* 02-12: फोटो है या नहीं = दिखने वाली फोटो (SE.photoSrc: GitHub खेप p/*, ऐप की फोटो, img/) — सिर्फ़ it.photo देखने से खेप वाली फोटो "नहीं" गिनी जाती थीं */
 SPH.has=i=>!!(i&&window.SE&&SE.photoSrc&&SE.photoSrc(i));
 SPH.missing=()=>S.items.filter(i=>pub(i)&&!SPH.has(i));
