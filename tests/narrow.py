@@ -38,24 +38,23 @@ async def main():
         print("फोटो लगीं",n)
         await pg.evaluate("S.tab='bill';showTab();renderBill()");await pg.wait_for_timeout(900)
         out=[]
-        for W,fs in [(360,1),(360,1.3),(320,1),(320,1.3),(393,1.15),(360,1.6),(390,2.0),(360,2.0),(360,2.6),(390,2.4)]:
+        for W,fs in [(360,1),(360,1.3),(320,1),(320,1.3),(393,1.15),(360,1.6),(390,2.0),(360,2.0),(360,2.6),(390,2.4),(390,"wide")]:
             await pg.set_viewport_size({"width":W,"height":800});await pg.wait_for_timeout(200)
             await pg.evaluate("S.tab='bill';showTab();renderBill()");await pg.wait_for_timeout(700)
-            if fs!=1:
-                await pg.evaluate("""f=>{const L=[...document.querySelectorAll('body *')].map(e=>[e,parseFloat(getComputedStyle(e).fontSize)]);L.forEach(([e,s])=>{if(s)e.style.setProperty('font-size',(s*f)+'px','important')})}""",fs)
+            if fs=="wide":
+                await pg.evaluate("""()=>{const m=document.getElementById('modes');m.hidden=false;const s=document.createElement('span');s.className='nwtest';s.style.cssText='flex:none;display:inline-block;width:430px;height:20px';m.appendChild(s)}""");await pg.wait_for_timeout(300)
+            elif fs!=1:
+                await pg.evaluate("""f=>{const L=[...document.querySelectorAll('body *')].map(e=>[e,parseFloat(getComputedStyle(e).fontSize)]);L.forEach(([e,s])=>{if(s){e.dataset.nfs=e.style.getPropertyValue('font-size')+'|'+e.style.getPropertyPriority('font-size');e.style.setProperty('font-size',(s*f)+'px','important')}})}""",fs)
                 await pg.wait_for_timeout(300)
             m=await pg.evaluate("""()=>{const vw=document.documentElement.clientWidth,g=document.getElementById('grid').getBoundingClientRect();
               const cards=[...document.querySelectorAll('#grid .card')].slice(0,9).map(c=>Math.round(c.getBoundingClientRect().right));
-              const wide=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>vw+1&&getComputedStyle(e).position!=='fixed'}).slice(0,12).map(e=>(e.id?'#'+e.id:'')+'.'+String(e.className||'').split(' ').slice(0,2).join('.')+':'+Math.round(e.getBoundingClientRect().right)+'/'+Math.round(e.getBoundingClientRect().width));
+              const clipd=e=>{for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){const o=getComputedStyle(a).overflowX;if(o!=='visible')return true}return false};
+              const wide=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>vw+1&&getComputedStyle(e).position!=='fixed'&&!clipd(e)}).slice(0,12).map(e=>(e.id?'#'+e.id:'')+'.'+String(e.className||'').split(' ').slice(0,2).join('.')+':'+Math.round(e.getBoundingClientRect().right)+'/'+Math.round(e.getBoundingClientRect().width));
               return {vw,sw:document.documentElement.scrollWidth,bw:document.body.scrollWidth,gl:Math.round(g.left),gr:Math.round(g.right),cols:getComputedStyle(document.getElementById('grid')).gridTemplateColumns,pb:(()=>{const e=document.getElementById('p-bill'),r=e.getBoundingClientRect();return Math.round(r.left)+'-'+Math.round(r.right)+' '+getComputedStyle(e).gridTemplateColumns})(),md:(()=>{const e=document.getElementById('modes');if(!e)return null;const r=e.getBoundingClientRect();return Math.round(r.width)+' '+getComputedStyle(e).display})(),cards,wide}}""")
             print(W,fs,json.dumps(m,ensure_ascii=False));out.append((W,fs,m))
             await pg.screenshot(path=os.path.join(SHOTS,f"narrow-{W}-{fs}.png"))
-            await pg.reload();await pg.wait_for_timeout(1500)
-            try:
-                await pg.wait_for_selector("#lock:not([hidden])",timeout=3000);await pg.click('[data-lg="to-owner"]');await pg.fill("#lgEmail","sabziexpress3600@gmail.com");await pg.fill("#lgPass","secret123");await pg.click('[data-lg="owner-go"]');await pg.wait_for_selector("#lock",state="hidden")
-            except Exception: pass
-            await pg.wait_for_timeout(900);await pg.evaluate("document.querySelectorAll('.pinlock,#sgNag,.sgnag,.toast').forEach(x=>x.remove())")
-        bad=[(W,fs,m["gr"],m["vw"],max(m["cards"] or [0])) for W,fs,m in out if m["gr"]>m["vw"]+1 or int(m["pb"].split()[0].split("-")[1])>m["vw"]+1 or max(m["cards"] or [0])>m["vw"]+1 or m["sw"]>m["vw"]+1]
+            await pg.evaluate("""()=>{document.querySelectorAll('[data-nfs]').forEach(e=>{const [v,pr]=e.dataset.nfs.split('|');if(v)e.style.setProperty('font-size',v,pr);else e.style.removeProperty('font-size');delete e.dataset.nfs});document.querySelectorAll('.nwtest').forEach(x=>x.remove())}""");await pg.wait_for_timeout(200)
+        bad=[(W,fs,m["gr"],m["vw"],max(m["cards"] or [0])) for W,fs,m in out if m["gr"]>m["vw"]+1 or int(m["pb"].split()[0].split("-")[1])>m["vw"]+1 or max(m["cards"] or [0])>m["vw"]+1 or m["sw"]>m["vw"]+1 or m["wide"]]
         print("बाहर निकले:",bad)
         await b.close()
     assert not errs, errs[:3]
