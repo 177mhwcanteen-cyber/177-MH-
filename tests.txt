@@ -1,9 +1,10 @@
 PASS feed
+PASS gallery
 PASS khoj
-FAIL menupdf —            ^^^^^^^^^^^^^^^^^ AssertionError: print_designs फ़ेल 
 PASS online
 PASS ordershot
+PASS photo
 PASS prevpeek
 PASS rank
 PASS saath
-FAIL stores —            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError: पेमेंट का स्क्रीनशॉट WhatsApp पर 
+PASS stores
