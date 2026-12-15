@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>177 MH Order Site ��� Expert Review</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">177 MH Order Site ��� Expert Review</h1>
+</header>
+<h1
+id="mh-wet-canteen-online-ordering-site-expert-review-and-world-class-plan">177
+MH Wet Canteen – Online Ordering Site: Expert Review and World-Class
+Plan</h1>
+<p>Site reviewed: https://177mhwcanteen-cyber.github.io/177-MH-/order/
+Review date: 15 December 2026, 11:00–11:45 AM IST Test setup: real
+Chromium browser, 360 × 740 screen (typical cheap Android, e.g. Redmi
+9A), Android user-agent, Asia/Kolkata time zone. I went through the home
+screen, all 4 shops, every category bar, 54 search words, product photo
+zoom, the Veg/Non-veg chooser, add-to-cart, weight selector, and the
+full cart/checkout page. I stopped before “Place order”, and I blocked
+every write to your database, so no test orders or fake sign-ups reached
+your shop. I also downloaded and measured all 299 product photos that
+appeared on screen.</p>
+<hr />
+<h2 id="summary">Summary</h2>
+<p>Your site is already well ahead of most small-shop sites in India. It
+has veg marks, a Veg/Non-veg chooser, a 250 g / 500 g / 1 kg selector,
+Hindi + English names, sorting, UPI or cash on delivery, quarter/unit
+address fields, favourites, points, “Order again” in My orders, photo
+zoom, dark mode and reduced-motion support. The main work now is fixing
+reliability, photos and search, not adding more features.</p>
+<p>The 5 biggest problems found:</p>
+<ol type="1">
+<li><strong>Grocery and Fast food menus stopped loading during the
+test.</strong> At about 11:30 AM IST your 177 canteen Firebase database
+started answering every request with “429 – Quota exceeded”. After that,
+Grocery showed “⏳ Loading 177 Wet Canteen menu…” with no end, and the
+Fast food shop disappeared from both the home screen and the shop bar.
+On the free Spark plan, Firestore gives 50,000 document reads per day,
+and the limit resets around midnight Pacific time (<a
+href="https://firebase.google.com/docs/firestore/pricing">Firebase
+pricing</a>). That is about 1:30 PM IST in winter, so the outage can
+last through the lunch rush.</li>
+<li><strong>New visitors hit a sign-up wall.</strong> A “Welcome” sheet
+asks for name and mobile number and has no close button, so nobody can
+look at prices first. On the 177 Wet Canteen site the heading also says
+“Welcome to Marwar Rasoi”.</li>
+<li><strong>The top Grocery photos look cut off.</strong> The first row
+on the Grocery tab is your sweets (Gajar halwa, Jalebi, Malai paneer,
+Kaju katli, Rasmalai, Gulab jamun, Milk cake, Pastry, Cake). All 9 are
+300 × 300 files with the real photo squeezed into a thin strip in the
+middle and cream bars baked in above and below.</li>
+<li><strong>Search breaks its own promise.</strong> The search box hint
+says “milk, Parle, ice cream…”, but “parle” returns 0 results. Common
+spellings also fail: “paner”, “chiken”, “biriyani”, “parleg” and
+“bhindi” give 0 results, and “maggi” shows Zoopy noodles and “Cake
+Magic”.</li>
+<li><strong>Buttons are too small for thumbs.</strong> The quantity − /
++ buttons are 20 × 34 px and the weight chips are 28 × 23 px. Google
+recommends touch targets of at least 48 × 48 dp (<a
+href="https://developer.android.com/guide/topics/ui/accessibility/apps">Android
+Developers</a>), and WCAG 2.2 sets 24 × 24 px as the minimum (<a
+href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum">W3C</a>).</li>
+</ol>
+<p>An evidence sheet of the worst photos is attached separately
+(photo-problems-evidence.png).</p>
+<hr />
+<h2 id="part-a-every-problem-found">Part A – Every problem found</h2>
+<p>Priority key: <strong>High</strong> = losing orders today.
+<strong>Medium</strong> = hurts trust or conversion.
+<strong>Low</strong> = polish.</p>
+<h3 id="a1.-reliability-speed-and-errors">A1. Reliability, speed and
+errors</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Section</th>
+<th>Problem (what I saw)</th>
+<th>Why it hurts sales</th>
+<th>How to fix</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Grocery + Fast food (whole shop)</td>
+<td>Firestore <code>pub/rates</code> and <code>pub/phx</code> returned
+<strong>HTTP 429 “Quota exceeded”</strong> from about 11:30 AM IST.
+Grocery stayed on “⏳ Loading…” for good, Fast food vanished from the
+home screen and shop bar, and the “⚡ 30 min” chip and item counts
+disappeared.</td>
+<td>The shop that sells the most is closed online for hours every day,
+with no message to the customer.</td>
+<td>(a) Publish the menu and prices as a <strong>static JSON file on
+GitHub Pages</strong> (your app already does this for
+<code>rasoi.json</code> and <code>rank.json</code>). Pages files don’t
+use Firebase reads. (b) Save the last good menu in the phone
+(localStorage) and show it with “Prices as of 10:15 AM” if the live
+fetch fails. (c) Check Firebase console → Usage to find what uses 50,000
+reads a day. It is usually staff/owner apps with live listeners on large
+collections, not customers. (d) Consider the pay-as-you-go Blaze plan
+with a small budget alert as a safety net.</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Home screen</td>
+<td>When data fails, the page still looks “normal” but shows fewer
+shops. There is no error or retry message.</td>
+<td>Customers think Fast food was shut down.</td>
+<td>Always show all 4 shop cards. If one fails, show “Menu is updating –
+tap to retry / order on WhatsApp”.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Whole site</td>
+<td>No service worker, so nothing works offline and every visit
+downloads the menu again. The manifest has only a 512 px icon, but
+Chrome’s install criteria need both 192 px and 512 px icons (<a
+href="https://web.dev/articles/install-criteria">web.dev</a>).</td>
+<td>Slow repeat visits on weak 4G in Barmer, and no reliable “Add to
+Home screen”.</td>
+<td>Add a small service worker (cache the page, fonts, icons and last
+menu) and a 192 px icon.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Page code</td>
+<td>The whole app is one 133 KB HTML file.
+<code>&lt;html lang="en"&gt;</code> is set even though half the text is
+Hindi. HTML cache is only 10 minutes.</td>
+<td>Every visit re-parses all the code, and screen readers and Google
+read Hindi as English.</td>
+<td>Split the JS into a separate cached file. Mark Hindi text with
+<code>lang="hi"</code>.</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Console</td>
+<td>404 errors from the Marwar Rasoi <code>cfav/…</code> lookup for new
+numbers, plus the 429 errors above.</td>
+<td>Harmless for customers, but it hides real errors.</td>
+<td>Treat 404 as “no favourites yet” without logging an error.</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Database safety</td>
+<td>Anyone with the public key can POST into <code>orders</code>, and
+each new sign-up is saved into the orders list as a fake “New account”
+order.</td>
+<td>Spam or prank orders, extra writes, and a messy order screen for
+staff.</td>
+<td>Save sign-ups to a separate <code>customers</code> collection. Add
+Firestore rules that check field types and sizes, and turn on Firebase
+App Check.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Restaurant</td>
+<td>The “📖 Menu” button opens a <strong>1.6 MB PDF</strong>.</td>
+<td>That is about 40 product photos’ worth of data on a slow phone.</td>
+<td>Remove it (the menu is already on the page) or compress it under 300
+KB.</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a2.-sign-up-navigation-and-layout">A2. Sign-up, navigation and
+layout</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Section</th>
+<th>Problem</th>
+<th>Why it hurts sales</th>
+<th>How to fix</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>First visit</td>
+<td>The Welcome sheet locks the page until name + mobile are entered.
+There is no ✕ and no “browse first”.</td>
+<td>Many first-time visitors leave instead of typing a number for a shop
+they haven’t seen.</td>
+<td>Let people browse freely. Ask for name, mobile and quarter only at
+“Place order” (and pre-fill next time).</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Welcome sheet</td>
+<td>The heading says “👋 Welcome to Marwar Rasoi” on the 177 Wet Canteen
+page.</td>
+<td>Confusing brand and looks like a wrong site.</td>
+<td>Change it to “Welcome to 177 Wet Canteen”.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Product grid (all shops)</td>
+<td>3 columns on a 360 px screen: cards are 109 px wide with 95 px
+photos. Names are 12.5 px in ALL CAPS, and Hindi names are 11.5 px and
+get cut off (“सर्दी स्पेशल गाजर …”).</td>
+<td>Hard to read on cheap screens, especially for older family members.
+Hindi needs bigger text than English.</td>
+<td>Use <strong>2 columns</strong> for product cards (3 columns only for
+category tiles). Names at 14–15 px in Title Case, Hindi at 13–14 px, and
+allow 2 lines.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Product card / cart</td>
+<td>The − / + buttons are 20 × 34 px, weight chips 28 × 23 px and the ♥
+is 28 × 28 px.</td>
+<td>Mis-taps add the wrong quantity, which causes frustration and
+abandoned carts.</td>
+<td>Make every tappable item at least 40–48 px tall and wide. Use one
+wide “− 1 +” stepper.</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Grocery tab – top</td>
+<td>“Bestsellers” in Grocery shows sweets first (halwa, jalebi, paneer).
+The orange “Most bought by your neighbours” banner right below repeats
+the same 3 items.</td>
+<td>Grocery shoppers don’t see groceries until the third screen, and the
+repeat wastes the most valuable space.</td>
+<td>Put grocery staples (milk, atta, oil, Maggi, biscuits) first and
+move mithai to its own row. Replace the duplicate banner with one real
+offer or “Order again”.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Restaurant – first view</td>
+<td>Until the customer answers “What do you eat?”, the page defaults to
+“Non-veg + Veg”. Behind the sheet you already see <strong>Tandoori
+Chicken</strong> tiles, and the category bar starts with Tandoori
+Chicken.</td>
+<td>Vegetarian families see chicken first. That is a known sensitivity,
+and Zomato built a whole “Pure Veg Mode” for it (<a
+href="https://www.business-standard.com/companies/news/zomato-launches-pure-veg-mode-to-woo-vegetarian-customers-all-details-124031900825_1.html">Business
+Standard</a>).</td>
+<td>Default to <strong>Veg</strong> until the customer picks otherwise,
+and remember the choice.</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Restaurant – after choosing Veg</td>
+<td>The first product cards are Coca-Cola, Thums Up and Fanta (“Add with
+your meal”), shown before any dish.</td>
+<td>The restaurant looks like a cold-drink shop, and dishes start 2
+scrolls down.</td>
+<td>Move “Add with your meal” to the cart page (cross-sell) and start
+with “Bestseller dishes”.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Home screen</td>
+<td>The first screen has only a hero photo (no text or offer) and 4 big
+shop cards. There are no bestsellers, offers, “Order again” or
+deal.</td>
+<td>You get no impulse buys, and returning customers have to hunt
+again.</td>
+<td>See Part B1.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Header</td>
+<td>The subtitle is cut off (“🛒 Grocery · Jalipa Ca…”). The WhatsApp
+icon has no label, and no phone number or timings are visible.</td>
+<td>Customers don’t know they can call, or when you’re open.</td>
+<td>Use a short subtitle (“Jalipa Cantt · Free delivery”). Add a visible
+“📞 Call / WhatsApp” with the hours.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Vegetables</td>
+<td>“Today’s mandi rates” shows no date or time. Some items have only
+Hindi names (चीकू, बथुआ), and the English name is missing.</td>
+<td>No proof the rates are fresh. South-Indian customers can’t read
+Hindi-only names.</td>
+<td>Show “Rates updated today 7:10 AM”. Always show both English and
+Hindi names.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Vegetables vs Grocery</td>
+<td>“Fresh Fruits” appears in both shops.</td>
+<td>Customers wonder which one is fresher or cheaper.</td>
+<td>Keep fruits in one shop only, or label them “from Sabji
+Express”.</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Grocery list</td>
+<td>Restaurant-type items (Chicken Kadhai, Paneer Kadhai, Manchurian,
+Tandoori Butter Roti) show up in Grocery search with no photo.</td>
+<td>Confusing, and they look like errors.</td>
+<td>Move them to the restaurant/fast-food menu or give them a category
+and photo.</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a3.-photos">A3. Photos</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Section</th>
+<th>Problem</th>
+<th>Why it hurts sales</th>
+<th>How to fix</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>Grocery – Bestsellers / Mithai</td>
+<td>All 9 sweets photos are 300 × 300 with the real photo as a
+<strong>thin strip</strong> and cream bars baked in above and below.
+They look half-visible, and they are the first images on the Grocery
+tab.</td>
+<td>First impression: “cheap / broken”.</td>
+<td>Re-crop the original photos to a full square (or re-shoot). Never
+bake bars into the file.</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>21</td>
+<td>Fast food (Onion dosa, Uttapam ×3, Masala cheese dosa, Burger) and
+White peda</td>
+<td>The files are 400 × 316 with a <strong>grey bar baked in</strong> at
+the bottom.</td>
+<td>Looks unfinished.</td>
+<td>Re-export as a 1:1 square.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Grocery – Motichoor laddu</td>
+<td>Only 220 px, with a dark blurred fill above and below.</td>
+<td>Blurry and dark next to bright neighbours.</td>
+<td>Re-shoot.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Grocery – Snickers 22 g</td>
+<td>The photo shows the <strong>back of the box</strong>, held in a
+hand.</td>
+<td>Customers can’t tell what it is, and it looks careless.</td>
+<td>Use the front of the pack.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Masala &amp; Spices – Savour Cloves</td>
+<td>The pack is <strong>upside down</strong>, and you can even see it in
+the Masala category tile.</td>
+<td>Looks careless.</td>
+<td>Rotate 180°.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Many packed items</td>
+<td>82 of 299 photos are portrait shop-shelf shots (300 × 400) with
+hands, clutter and other packs behind. They sit next to clean
+white-background brand photos.</td>
+<td>The grid looks messy and uneven, and the product looks
+second-hand.</td>
+<td>Re-shoot in a light box on white (Part C), or use brand-supplied
+images.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Many packed items</td>
+<td>56 photos have more than 40% empty margin (for example Nestle Munch
+₹5 has about 80% empty white, and 5 Star, Sprite, Coca-Cola are
+similar).</td>
+<td>The product looks tiny at 95 px. Amazon India requires the product
+to fill at least 85% of a main image (<a
+href="https://sellercentral.amazon.in/help/hub/reference/external/G9D4LHG7VDLCMHTY?locale=en-IN">Amazon
+Seller Central</a>).</td>
+<td>Auto-crop the white margins so the product fills 80–90% of the
+square.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Restaurant (all 60 dishes)</td>
+<td>Every dish photo is only <strong>200 × 200 px (~8 KB)</strong>. It
+is shown at about 100–170 px on 2× screens, so it looks soft. 107 of 299
+photos have a shorter side under 300 px. The average photo is only 16
+KB, so you are using less than half of your 40 KB limit.</td>
+<td>Food sells on appetite, and blurry food doesn’t sell.</td>
+<td>Export dishes at 480 × 480, quality 70–75, about 25–35 KB.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Restaurant</td>
+<td>All dishes use the same copper bowl, dark wood and studio lighting,
+which looks like AI or stock images rather than your kitchen.</td>
+<td>Customers expect the dish to look like the photo, and a mismatch
+causes complaints. Zomato reportedly doesn’t accept AI-generated dish
+images (<a
+href="https://foodphoto.ai/delivery-photo-specs/zomato/">FoodPhoto.ai
+summary</a>).</td>
+<td>Replace them with real photos of your own dishes, or at minimum add
+“Representative image”.</td>
+<td>Medium-High</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Product photos (technical)</td>
+<td>Photos are CSS background images with no <code>alt</code> text, so
+<code>loading="lazy"</code>, <code>srcset</code> and Google Images can’t
+be used.</td>
+<td>No accessibility, no image SEO, and harder to optimise.</td>
+<td>Switch to
+<code>&lt;img loading="lazy" width height alt="Amul Butter 100 g"&gt;</code>
+inside a square box with <code>object-fit: contain</code>.</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Card photo</td>
+<td>The ♥ button sits on top of the photo’s top-right corner.</td>
+<td>It covers the product, often the brand name.</td>
+<td>Move it next to the name, or make it smaller and
+semi-transparent.</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a4.-search">A4. Search</h3>
+<p>I tested 54 words from the Grocery tab.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Examples</th>
+<th>Fix</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31</td>
+<td>The search hint promises products you don’t list</td>
+<td>“parle”, “parle g”, “parleg” → <strong>0 results</strong></td>
+<td>Stock Parle-G or change the hint to items you have (milk, Amul,
+paneer, atta).</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td>32</td>
+<td>No typo tolerance for common mistakes</td>
+<td>“paner”, “chiken”, “biriyani”, “icecream” → 0 or wrong results
+(“dossa” does work)</td>
+<td>Add a small fuzzy-search library (Fuse.js is about 6.8–8.6 KB
+gzipped, with no other dependencies (<a
+href="https://www.fusejs.io/">Fuse.js</a>)) plus a list of common
+misspellings. Baymard recommends mapping common misspellings to the
+right results (<a
+href="https://baymard.com/blog/findability-vs-discoverability-ux">Baymard</a>).</td>
+<td>High</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Hinglish words missing</td>
+<td>“bhindi” → 0, although “Lady Finger (Okra)” is listed. “tamatar” →
+Lays Tomato and tomato soup only.</td>
+<td>Add a Hinglish synonym list for each item (bhindi, bhindī, okra,
+lady finger, भिंडी).</td>
+<td>High</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Search only looks in the current shop</td>
+<td>In Grocery, “tamatar” shows chips, not fresh tomatoes. “pizza” shows
+pizza spice, not your pizzas. Other shops are only shown when there are
+0 matches.</td>
+<td>Always show a “Also in Vegetables / Fast food” row under the
+results.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Poor ranking</td>
+<td>“milk” → Alwar Milk Cake first. “maggi” → Zoopy noodles, Cake Magic.
+“cheeni” → cocoa powder first.</td>
+<td>Rank exact name match first, then brand, then category, then partial
+matches.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Nothing appears when tapping the box</td>
+<td>No recent, popular or “trending” searches</td>
+<td>Show your top 8 searches as chips, plus the customer’s last 5.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Zero-result items</td>
+<td>“notebook”, “diaper”, “sanitary pad” → 0</td>
+<td>Add synonyms (copy, register, pampers, whisper/stayfree) if you
+stock them. If not, show a “Request this item on WhatsApp” button. These
+tell you what to stock next.</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table>
+<p>What works well: Hindi script search works (दूध, पनीर, आटा), “doodh”,
+“aata”, “sabun”, “namak” and “cheeni” work, and there are sort options
+(Popular, Low → High, High → Low, New).</p>
+<h3 id="a5.-trust">A5. Trust</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Fix</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>38</td>
+<td>The header promises “⚡ 30 min”, but the Sabji cart says “Sent as
+soon as our delivery partner is free”.</td>
+<td>Give one honest promise for each shop (“Veg: 30–45 min”,
+“Restaurant: 30–40 min after cooking”).</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Delivery slots are only “Now” and “Evening 6–8”. There is no morning
+slot for vegetables or milk.</td>
+<td>Add “Tomorrow 7–9 AM” (see B6).</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Cart placeholders are cut off: “Number to call for delivery (if
+differen…”, “Quarter No. (e.g. 12…”.</td>
+<td>Use shorter placeholders (“Quarter no.”, “Unit”) with a small label
+above.</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Prices like <strong>₹7.5</strong> show paise.</td>
+<td>Round to whole rupees (₹8), or show “≈ ₹8 (billed on actual
+weight)”.</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>42</td>
+<td>There is no shop address/map, licence number, hygiene note, refund
+or “wrong item” policy, and no real reviews.</td>
+<td>Add a short “About us / Our promise” strip (see B11).</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>43</td>
+<td>The “Shop is closed now” banner uses the phone’s clock.</td>
+<td>Fine for India, but also show the next opening time (“Opens 7:00 AM
+– order now for morning delivery”).</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<h3 id="already-good-keep-these">Already good (keep these)</h3>
+<p>Veg marks on every dish, a Veg/Non-veg chooser that remembers the
+choice, 250 g / 500 g / 1 kg weight chips, “billed on actual weight”
+honesty note, MRP strike-through with % OFF (for example 20-20 Cashew
+₹325 vs ₹599), two clear deliveries explained in the cart, UPI or
+pay-after-delivery, quarter/unit/address fields saved on the phone,
+order notes, favourites, points, “Order again” in My orders, photo zoom
+with swipe, dark mode, reduced-motion support and self-hosted fonts.</p>
+<hr />
+<h2 id="part-b-how-to-make-it-world-class">Part B – How to make it
+world-class</h2>
+<p>Throughout this part, “fit for you” means it works on free GitHub
+Pages, cheap phones and a small shop.</p>
+<h3 id="b1.-home-screen-first-screen">B1. Home screen (first
+screen)</h3>
+<p>What the big apps do: Blinkit’s homepage puts a search bar with
+example queries at the top, shows a live delivery time, uses
+picture-rich category tiles, and has “Order Again” in the bottom bar (<a
+href="https://assets.nextleap.app/submissions/ProductTeardown-Blinkit-5ad65415-f8b7-4d55-a8de-f5c17f375085.pdf">NextLeap
+Blinkit teardown</a>; <a
+href="https://www.linkedin.com/posts/rohitverma141_productdesign-uxinnovation-productmanagement-activity-7241301368815153152-3LR7">LinkedIn
+– Rohit V.</a>). Quick-commerce apps run festival storefronts and
+home-screen banners that change by region (<a
+href="https://www.financialexpress.com/business/news-q-comm-bets-on-small-events-in-stretched-festival-season-4341617">Financial
+Express</a>).</p>
+<p>Recommended order (top to bottom): 1. Sticky header: logo, “Jalipa
+Cantt · Free delivery · 30 min”, 📞 Call and WhatsApp buttons. 2. Search
+bar with rotating hints (B2). 3. <strong>One</strong> hero banner, 16:7,
+about 25 KB, with text on it (“Winter special: Gajar Halwa ₹440/kg”).
+Change it weekly or for festivals. 4. <strong>Shop switcher</strong>: 4
+square tiles in one row (Grocery · Fast food · Sabji · Restaurant), each
+with a real photo. 5. <strong>Order again</strong> (returning customers
+only): the last 6 items with + buttons. 6. <strong>Deal of the
+day</strong>: one card with a countdown to 11 PM. 7.
+<strong>Bestsellers</strong> row (mixed across shops), then
+<strong>Offers</strong> row. 8. Grocery category tiles (4 × 2), then
+“See all”. 9. Trust strip (B11).</p>
+<p>Carousel rules: - Baymard’s testing found users usually scroll past a
+carousel before it completes a rotation. It recommends autorotation on
+desktop but <strong>not on mobile</strong>, and 5–7 seconds per slide
+where rotation is used (<a
+href="https://baymard.com/research-articles/homepage-carousel">Baymard</a>).
+- WCAG requires a way to pause anything that moves automatically for
+more than 5 seconds (<a
+href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html">W3C</a>).
+- So, if you want right-to-left auto-scroll: move one card every 4–5
+seconds (not a continuous ticker), stop on touch and stay stopped for 10
+seconds, stop when off-screen, and never auto-scroll if
+<code>prefers-reduced-motion</code> is on (you already detect this). -
+Card size: 140–150 px wide, so about 2.3 cards are visible and the
+customer can see there is more to swipe. - Build it with CSS
+<code>scroll-snap</code> plus about 20 lines of JS, with no library.</p>
+<h3 id="b2.-search-bar">B2. Search bar</h3>
+<ul>
+<li><strong>Rotating hint</strong>: “Search ‘milk’…” → “Search
+‘paneer’…” → “Search ‘atta’…” → “Search ‘jalebi’…”, changing every 2.5–3
+seconds. Blinkit’s search placeholder cycles through keywords like
+‘rice’, ‘cookies’, ‘sweets’ (<a
+href="https://60fps.design/shots/blinkit-christmas-section-animation">60fps.design</a>).
+Only rotate words you actually stock, and change them by time of day
+(morning: milk, bread; evening: momos, pizza).</li>
+<li><strong>On tap</strong>: show “Recent” (last 5, stored on the phone)
+and “Popular” chips (from your <code>rank.json</code>).</li>
+<li><strong>Autocomplete</strong> after 1–2 letters, with a photo, name
+and price. Baymard rates autocomplete suggestions as essential (<a
+href="https://baymard.com/guidelines/359-autocomplete-query-suggestions">Baymard
+guideline #359</a>).</li>
+<li><strong>Typo tolerance</strong>: Fuse.js (threshold about 0.35),
+plus a synonym file <code>syn.json</code>:
+<code>{"bhindi":["okra","lady finger","भिंडी"], "maggi":["maggie","magi","noodles"], "dahi":["curd","yogurt"], "copy":["notebook","register"]}</code>.</li>
+<li><strong>Hindi to English</strong>: you already store a Hindi name.
+Also store a Hinglish key (e.g. “tamatar, tamatar, tometo”).</li>
+<li><strong>Voice search</strong> 🎤: the browser’s SpeechRecognition
+API works in Chrome on Android but not in all browsers, and it may send
+audio to a server (<a
+href="https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition">MDN</a>).
+Show the mic only when the browser supports it, and set language to
+<code>hi-IN</code> (it understands both Hindi and Hinglish).</li>
+<li><strong>Cross-shop results</strong>: group them as “Grocery (4) ·
+Sabji (1) · Fast food (2)”.</li>
+</ul>
+<h3 id="b3.-product-cards">B3. Product cards</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Element</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grid</td>
+<td>2 columns on phones (about 165 px cards). 3 columns only for
+category tiles.</td>
+</tr>
+<tr>
+<td>Photo box</td>
+<td>Always <strong>1:1 square</strong>, white (#fff) background for
+packed goods and light cream for food.</td>
+</tr>
+<tr>
+<td>Landscape or portrait photos</td>
+<td>Use <code>object-fit: contain</code> inside the square with a
+<strong>blurred, enlarged copy of the same photo</strong> behind it (CSS
+<code>filter: blur(12px)</code> on a second layer, or bake it in when
+exporting). Nothing is cut and there are no ugly bars. Better still,
+crop to square when exporting.</td>
+</tr>
+<tr>
+<td>Badges</td>
+<td>Top-left, maximum 1 badge: “🔥 Bestseller”, “NEW”, or “25% OFF”.
+Never more than 1 per card.</td>
+</tr>
+<tr>
+<td>Price</td>
+<td><strong>₹34</strong> big and bold, with <del>₹40</del> MRP struck
+through next to it only if it’s really higher. Show the % OFF badge only
+when it’s 5% or more.</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>“1 kg” / “500 g” / “250 ml” in grey under the name, always in the
+same place.</td>
+</tr>
+<tr>
+<td>Add button</td>
+<td>“ADD” (40 px tall). After tapping, it becomes a full-width “− 1 +”
+stepper, with both buttons 40 × 40 px or larger.</td>
+</tr>
+<tr>
+<td>Veg mark</td>
+<td>FSSAI symbol for food items (B7).</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>Title Case, 2 lines maximum, then the Hindi name on 1 line.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b4.-grocery-tab">B4. Grocery tab</h3>
+<ul>
+<li><strong>Category structure</strong> (about 12 top-level categories
+with sub-categories): Dairy, Bread &amp; Eggs · Atta, Rice &amp; Dal ·
+Oil, Ghee &amp; Masala · Snacks &amp; Namkeen · Biscuits &amp;
+Chocolates · Cold drinks &amp; Juices · Ice cream · Mithai &amp; Bakery
+· Tea, Coffee &amp; Breakfast · Personal care · Cleaning &amp; Home ·
+Pooja, Stationery &amp; Gifts. You have 26 chips now, which is too many
+to scan.</li>
+<li><strong>Inside a category</strong>: a left vertical sub-category
+rail (the Blinkit/Zepto pattern), with filter chips for brand and price
+and sort (you already have sort).</li>
+<li><strong>Combos</strong>: “Chai combo” (Tea 250 g + Sugar 1 kg +
+Parle-G), “Poha breakfast”, “Rajma-chawal kit”. BigBasket runs a
+dedicated combo range (<a
+href="https://www.bigbasket.com/pb/bb-combo/">BigBasket bb
+Combo</a>).</li>
+<li><strong>Frequently bought together</strong>: Instamart product pages
+show a “Frequently bought together” row (<a
+href="https://instamart.in/p/sunfeast-fantastik-wafer-rolls-mini-treats-home-pack-ACS159OFBR">Instamart</a>).
+You can make this from your own order history: export pairs once a week
+into <code>pairs.json</code>, then show 3 items under the cart.</li>
+<li><strong>Out of stock</strong>: grey out and show “Notify me on
+WhatsApp” instead of hiding the item.</li>
+</ul>
+<h3 id="b5.-fast-food-tab">B5. Fast food tab</h3>
+<ul>
+<li>Sections: Dosa · Uttapam · Chowmein &amp; Momos · Pav Bhaji · Pizza
+· Burger &amp; Sandwich · Hot snacks. Yours are already good.</li>
+<li><strong>Half / Full and size choices</strong> in a small bottom
+sheet. On Swiggy, items like “Chicken Biryani [Half]” are marked
+“customizable”, and full portions show weights such as “full [425 g]”
+(<a
+href="https://www.swiggy.com/city/kharagpur/ashrafi-biryani-inda-branch-inda-and-malancha-rest1194896">Swiggy
+– Ashrafi Biryani</a>; <a
+href="https://www.swiggy.com/city/ahmedabad/shanti-vastral-bapunagar-rest128800">Swiggy
+– Shanti</a>). Use this to merge “Chowmein” and “Chowmein Half” and
+“Momos 8 pc / 4 pc” into one card each.</li>
+<li><strong>Add-ons</strong>: extra cheese, extra pav, cold drink.</li>
+<li><strong>Preparation time</strong> on each card: “⏱ 15 min”. Zepto
+Cafe says its snacks arrive “prepared and dispatched within minutes” (<a
+href="https://www.zepto.com/category/snacks">Zepto</a>).</li>
+<li>Real photos on a steel plate are fine. Just shoot them square (Part
+C).</li>
+</ul>
+<h3 id="b6.-vegetables-sabji-express">B6. Vegetables (Sabji
+Express)</h3>
+<ul>
+<li><strong>Daily rate board</strong> at the top: “🟢 Today’s rates ·
+updated 7:10 AM · 15 Dec”. Show “▼ ₹5 cheaper than yesterday” or “▲”
+arrows on items whose price changed.</li>
+<li><strong>Weight chips</strong>: 250 g / 500 g / 1 kg (you have
+these). Show the <strong>price per chip</strong> (“250 g ₹8”) instead of
+only ₹/kg. Instamart sells vegetables as “250 g”, “100 g × 2”, “1 kg ×
+3” and bunches (<a
+href="https://instamart.in/sc/fresh-vegetables/fresh-vegetables-6822eeeded32000001e25aa2/st">Instamart
+vegetables</a>).</li>
+<li>Leafy greens sold <strong>per bunch</strong> (dhaniya, pudina,
+palak), not per kg. “Coriander ₹150/kg” scares people even if 100 g is
+₹15.</li>
+<li><strong>Freshness message</strong>: “Bought from Barmer mandi this
+morning · not happy? We replace it free”.</li>
+<li><strong>Morning slots</strong>: BigBasket runs 2-hour slots from 6–8
+AM onwards (<a
+href="https://www.bigbasket.com/fp/web/delivery-slot/">BigBasket
+delivery slots</a>). For you, 3 slots are enough: “Tomorrow 7–9 AM”,
+“Today 11–1”, “Today 5–7 PM”. Accept slot orders until 10 PM the night
+before.</li>
+</ul>
+<h3 id="b7.-restaurant-marwar-rasoi">B7. Restaurant (Marwar Rasoi)</h3>
+<ul>
+<li><strong>Veg mark</strong>: FSSAI defines vegetarian as a green
+filled circle inside a green-outlined square, and non-vegetarian as a
+<strong>brown filled triangle</strong> inside a brown-outlined square
+(<a
+href="https://fssai.gov.in/upload/uploadfiles/files/Comp_Labelling.pdf">FSSAI
+Labelling and Display Regulations 2020</a>). Use the triangle, not a red
+dot (it’s the current standard).</li>
+<li><strong>Veg / Non-veg behaviour</strong> (what you asked for):
+<ul>
+<li>Default is <strong>Veg</strong> until the customer chooses. Show the
+chooser as two big buttons at the top, not as a blocking sheet.</li>
+<li>Veg customers see only veg (non-veg is hidden completely, not just
+placed lower), similar to Zomato’s Veg Mode, which shows only veg
+restaurants and dishes (<a
+href="https://www.newsbytesapp.com/news/science/how-to-activate-veg-only-mode-on-zomato/story">NewsBytes</a>).</li>
+<li>Non-veg customers see Non-veg bestsellers first, then Chicken, Fish,
+then the Veg sections.</li>
+<li>Remember the choice on the phone, and always show a toggle “🟢 Veg
+only ⇄ 🟤 Non-veg + veg”.</li>
+</ul></li>
+<li><strong>“Bestseller dishes” carousel</strong> right under the toggle
+(6 dishes, from your <code>rank.json</code>).</li>
+<li><strong>Thalis / combos</strong>: “Marwari Veg Thali” (dal, sabzi, 4
+roti, rice, salad), “Paneer combo”, “Chicken curry + 4 roti”, “Biryani +
+raita + Coke”. Combos lift average order value and are easy for
+families. Zomato restaurant menus commonly have a “Combo Meal” section
+(<a
+href="https://www.zomato.com/ncr/chicago-pizza-1-nehru-place-new-delhi/order">Zomato
+– Chicago Pizza</a>).</li>
+<li><strong>Half / Full</strong> for curries and biryani, and
+<strong>spice level</strong> (Mild / Medium / Marwari Spicy 🌶️🌶️🌶️) in
+the dish sheet. Swiggy lets customers add special cooking instructions
+(<a
+href="https://www.newsbytesapp.com/news/science/customize-your-swiggy-order-with-chef-instructions-like-a-pro/story">NewsBytes</a>).</li>
+<li><strong>Photos</strong>: real, square, top or 45° angle (Part
+C).</li>
+<li><strong>Kitchen status</strong>: “🟢 Kitchen open · ready in ~25
+min”, or “Opens 11:30 – pre-order now” (you have this, and it’s
+good).</li>
+</ul>
+<h3 id="b8.-cart-and-checkout">B8. Cart and checkout</h3>
+<p>Your cart is already strong. To make it world-class: - <strong>One
+screen</strong>: Items → Address (pre-filled) → Slot → Pay →
+<strong>Place order</strong>. Ask for name and phone here (not at
+entry), with auto-fill. - <strong>Address</strong>: a dropdown of
+<strong>Unit / Area</strong> (177 MH, Officers’ Mess, specific lines)
+plus a Quarter no. field plus landmark. Remember up to 3 addresses
+(“Home”, “Office”). - <strong>Slots</strong>: “Now (30 min)” · “Today
+5–7 PM” · “Tomorrow 7–9 AM”. - <strong>Order note</strong>: chips like
+“Ring bell”, “Call on arrival”, “Less spicy”, “No onion”. -
+<strong>WhatsApp confirmation</strong>: after placing, open a pre-filled
+WhatsApp message with order no., items and total (you already use wa.me
+links). For automatic messages later, WhatsApp requires the customer’s
+opt-in before a business messages them (<a
+href="https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in">Meta
+for Developers</a>). - <strong>Tracking</strong>: 4 steps the shop taps
+in its app: ✅ Received → 👨‍🍳 Preparing/Packing → 🛵 Out for delivery →
+📦 Delivered. These are the same stages Swiggy shows (Preparing → Picked
+up → Out for delivery) (<a
+href="https://github.com/Lalith-Adithya-k/AdithyaTechWorks/wiki/Swiggy-Mobile-App-User-Manual">Swiggy
+app manual</a>). Store the status in the order document and poll every
+30 seconds only while the page is open (this saves reads). -
+<strong>Minimum-friction rule</strong>: no OTP, no password, and no
+account needed to order.</p>
+<h3
+id="b9.-graphics-and-animation-all-light-enough-for-cheap-phones">B9.
+Graphics and animation (all light enough for cheap phones)</h3>
+<ul>
+<li><strong>Add-to-cart</strong>: a small “+1” bubble flies to the cart
+bar (CSS <code>transform</code> only, 300 ms), and the cart bar bounces
+once. No libraries.</li>
+<li><strong>Skeleton loading</strong>: grey card shapes for at most 1–2
+seconds instead of “⏳ Loading…” text.</li>
+<li><strong>Carousels</strong>: CSS <code>scroll-snap</code>, so there
+is no JS jank.</li>
+<li><strong>Respect <code>prefers-reduced-motion</code></strong> (<a
+href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion">MDN</a>).
+You already detect it, so keep that.</li>
+<li><strong>Colours</strong>: keep your yellow header and green buttons
+(they’re familiar from Blinkit). One accent per shop: Grocery yellow,
+Fast food orange, Sabji green, Rasoi maroon (you already do this on the
+home cards). Keep everything else white or light grey.</li>
+<li><strong>Fonts</strong>: you use Mukta + Baloo 2, which are good
+Hindi + English fonts. Only load the weights you use (400, 700), and add
+the Devanagari subset. Noto Sans Devanagari is a free fallback (<a
+href="https://fonts.google.com/specimen/Noto+Sans+Devanagari">Google
+Fonts</a>).</li>
+<li><strong>Icons</strong>: emoji are fine and weigh nothing. Use them
+consistently, one per category.</li>
+<li><strong>Dark mode</strong>: you already follow the phone setting.
+Make sure white-background product photos get a light rounded box in
+dark mode so they don’t glare.</li>
+</ul>
+<h3 id="b10.-loyalty-and-repeat-orders">B10. Loyalty and repeat
+orders</h3>
+<ul>
+<li><strong>“Order again”</strong> on the home screen for returning
+customers. It is the biggest repeat-order driver in quick commerce, and
+Blinkit puts it in the bottom bar (<a
+href="https://assets.nextleap.app/submissions/ProductTeardown-Blinkit-5ad65415-f8b7-4d55-a8de-f5c17f375085.pdf">NextLeap</a>).</li>
+<li><strong>Points</strong>: you have them. Make the rule simple and
+visible (“₹100 = 1 point · 50 points = ₹50 off”) and show the points in
+the cart.</li>
+<li><strong>Referral</strong>: “Share with a neighbour” opens a WhatsApp
+share of the site link with <code>?ref=9xxxxxxxxx</code>. Both people
+get ₹30 off on the first order. Track it by phone number only.</li>
+<li><strong>Festival offers</strong>: Diwali mithai boxes, Holi gujiya,
+Raksha Bandhan gift packs, Army Day / unit-function bulk orders (snacks
+for 50 people).</li>
+<li><strong>Reminders without spam</strong>: at most 1 WhatsApp
+broadcast a week, only to people who ticked “Send me offers on
+WhatsApp”. Use a WhatsApp Business <strong>broadcast list</strong>,
+which only reaches people who saved your number.</li>
+</ul>
+<h3 id="b11.-trust">B11. Trust</h3>
+<ul>
+<li><strong>Trust strip</strong> on home and cart: “🛵 Free delivery
+inside Jalipa Cantt · ⏱ 30 min · 📞 Call [your number] · 🕖 7 AM–11 PM ·
+✅ Wrong or damaged item? Free replacement”.</li>
+<li><strong>Hygiene/fresh</strong>: “Veg from Barmer mandi every
+morning”, “Sweets made in our kitchen today”, and an FSSAI licence
+number if you have one.</li>
+<li><strong>Honest reviews</strong>: only let customers who actually
+received an order rate it (you already have a rating flow after orders).
+Show the average and count (“⭐ 4.6 from 212 orders”) and the 3 latest
+written reviews, including a critical one if it exists. Never write
+reviews yourself.</li>
+<li><strong>Google reviews</strong>: link to your Google Business
+Profile reviews (B12).</li>
+</ul>
+<h3 id="b12.-speed-and-seo">B12. Speed and SEO</h3>
+<ul>
+<li><strong>Images</strong>: 480 × 480 for dishes and 400 × 400 for
+packs, in <strong>WebP at quality 70–75 (about 15–30 KB)</strong>.
+WebP/AVIF usually compress better than JPEG (<a
+href="https://web.dev/learn/performance/image-performance">web.dev</a>).
+Keep a JPEG fallback only if you see very old phones.</li>
+<li><strong>Lazy loading</strong>: use
+<code>&lt;img loading="lazy"&gt;</code> for everything below the first
+screen (<a
+href="https://web.dev/articles/browser-level-image-lazy-loading">web.dev</a>),
+and eager-load only the hero image and the first 4 cards.</li>
+<li><strong>PWA</strong>: add a 192 px icon and a service worker that
+caches the app, fonts and last menu, and show your own “📲 Add to Home
+screen” button after a customer’s 2nd order.</li>
+<li><strong>Google Business Profile</strong>: free, and shows you on
+Google Search and Maps with photos, hours, products and reviews (<a
+href="https://business.google.com/in/business-profile/">Google Business
+Profile</a>). Create one each for “177 MH Wet Canteen”, “Marwar Rasoi”
+and “Sabji Express”. If customers can’t walk into the cantonment, set up
+as a <strong>service-area business</strong> and hide the address, as
+Google requires for businesses without a storefront for customers (<a
+href="https://support.google.com/business/answer/10514137">Google
+Help</a>). Put your order link in the “Order online” or website
+field.</li>
+</ul>
+<hr />
+<h2 id="part-c-product-photos-getting-them-legally">Part C – Product
+photos: getting them legally</h2>
+<h3 id="c1.-branded-packaged-products">C1. Branded packaged
+products</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>How</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Your distributor / brand sales rep</strong> (Amul, HUL, ITC,
+Nestlé, Parle, Britannia, Coca-Cola)</td>
+<td>WhatsApp or email: “We are a retailer (177 MH Wet Canteen). Please
+share product images or the retailer catalogue for listing your products
+on our order page.” Distributors usually have a product image pack for
+retailers.</td>
+<td>Save the reply as proof of permission.</td>
+</tr>
+<tr>
+<td><strong>Official brand websites / press kits</strong></td>
+<td>Many brands have “Media / Press” pages.</td>
+<td>Using them is generally tolerated for retailers selling genuine
+stock, but it’s not automatic. Ask when possible and never edit
+logos.</td>
+</tr>
+<tr>
+<td><strong>Open Food Facts</strong></td>
+<td>You already credit it in your footer. Product images are licensed CC
+BY-SA, but they may contain graphics covered by copyright or trademark
+(<a href="https://world.openfoodfacts.org/data">Open Food
+Facts</a>).</td>
+<td>Keep the visible credit “Photos: Open Food Facts (CC BY-SA)”. If you
+edit an image, share the edit under the same licence.</td>
+</tr>
+<tr>
+<td><strong>Your own phone</strong></td>
+<td>A 2-minute light-box shoot (C2) gives the most consistent look.</td>
+<td>Allowed. You are photographing goods you sell.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What you must NOT do:</strong> - Don’t download photos from
+<strong>Blinkit, Zepto, Instamart, BigBasket, Amazon or
+Flipkart</strong>. Those images are owned by the platform or brand and
+covered by their terms of use. - Don’t take Google Images results
+“because they’re on the internet”. - Don’t remove watermarks. - Don’t
+use stock photos as the photo of a specific branded pack. - Pexels says
+depicted trademarks, logos and brands may still be protected (<a
+href="https://help.pexels.com/hc/en-us/articles/360042295214-Can-I-use-the-photos-and-videos-for-a-commercial-project">Pexels
+help</a>).</p>
+<h3 id="c2.-your-own-sweets-dishes-fast-food-and-vegetables">C2. Your
+own sweets, dishes, fast food and vegetables</h3>
+<p><strong>DIY photo box (₹300–500):</strong> - A big cardboard box with
+3 sides cut into windows, covered with white butter paper or a thin
+white cloth. - An A3 white chart paper curved from the back wall to the
+floor (no corner line). - Two cheap white LED bulbs or tube lights on
+the left and right, outside the paper. - Or simply use a window with
+indirect daylight (no direct sun) and a white chart paper as a
+reflector.</p>
+<p><strong>Shooting rules:</strong> - Packs: straight on at eye level,
+front label facing the camera, filling 80–90% of the frame. Wipe the
+pack first, and no hands. - Sweets: 45° angle on a steel or white plate,
+5–6 pieces arranged, one piece cut to show the inside. - Curries/dal:
+shoot from the top in a dark katori or the actual serving box you
+deliver in, with a few garnish leaves. - Dosa/pizza/thali: from the top
+(flat-lay). - Vegetables: a heap of fresh pieces on a white or light
+wooden board, sprinkled with water drops, and 1 cut piece. - Phone
+settings: clean the lens, turn the flash off, tap to focus, lower
+exposure a little, and shoot in <strong>square (1:1)</strong> mode. -
+Shoot your <strong>real portions in real boxes</strong>. It sets honest
+expectations.</p>
+<p><strong>Free editing tools:</strong> - <strong>Snapseed</strong>
+(Google, free on Android): brightness, white balance, sharpen,
+straighten, crop to 1:1 (<a
+href="https://play.google.com/store/apps/details?id=com.niksoftware.snapseed&amp;hl=en_IN">Google
+Play</a>). - <strong>Background removal</strong>: note that remove.bg’s
+standalone site <strong>closed on 1 December 2026</strong> and moved
+into Canva as a paid feature. Clipdrop gives 20 free HD removals per 24
+hours (<a
+href="https://www.saastrials.com/guides/free-ai-background-removers">SaaSTrials,
+Dec 2026</a>; <a
+href="https://clipdrop.co/remove-background">Clipdrop</a>). Do 20
+products a day and the catalogue is done in about a month. -
+<strong>Squoosh</strong> (free, in the browser): convert to WebP and
+check the file size.</p>
+<p><strong>Free stock for generic items only</strong> (plain onion,
+tomato, generic jalebi): - <strong>Unsplash</strong>: free for
+commercial use with no permission needed, but you can’t compile its
+images into a competing image service (<a
+href="https://unsplash.com/license">Unsplash License</a>). -
+<strong>Pexels</strong>: free for commercial use, attribution not
+required. Don’t use the photos as part of your trademark or business
+name (<a href="https://www.pexels.com/license/">Pexels License</a>). -
+Always add “Representative image” for stock photos of food you cook.
+Prefer your own photos for sweets and dishes.</p>
+<h3 id="c3.-ideal-photo-spec-for-your-site">C3. Ideal photo spec for
+your site</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Packed goods</th>
+<th>Sweets / dishes / fast food</th>
+<th>Vegetables</th>
+<th>Hero banner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shape</td>
+<td>1:1</td>
+<td>1:1</td>
+<td>1:1</td>
+<td>16:7</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>400 × 400</td>
+<td>480 × 480</td>
+<td>400 × 400</td>
+<td>1080 × 470</td>
+</tr>
+<tr>
+<td>Background</td>
+<td>Pure white #FFFFFF, product 80–90% of frame</td>
+<td>Light neutral (cream/steel/wood), no clutter</td>
+<td>White or light wood</td>
+<td>Photo + 1 line of text</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>WebP q≈75 (JPEG q≈78 fallback)</td>
+<td>WebP q≈72</td>
+<td>WebP q≈72</td>
+<td>WebP q≈70</td>
+</tr>
+<tr>
+<td>File size</td>
+<td>12–25 KB</td>
+<td>20–35 KB</td>
+<td>15–30 KB</td>
+<td>≤ 40 KB</td>
+</tr>
+<tr>
+<td>Never</td>
+<td>Bars baked in, hands, back of pack, upside-down</td>
+<td>AI-looking images without a “representative” label</td>
+<td>Wilted or stock-perfect fakes</td>
+<td>Text below 18 px</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-d-prioritised-action-plan">Part D – Prioritised action
+plan</h2>
+<h3 id="d1.-top-15-changes-in-order-of-impact-on-orders">D1. Top 15
+changes, in order of impact on orders</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>What to do</th>
+<th>How hard</th>
+<th>Expected benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Stop the daily menu outage</strong>: serve Grocery and Fast
+food prices as a static JSON on GitHub Pages, keep a last-known menu on
+the phone, show a retry/WhatsApp message on failure, and find what uses
+50,000 reads a day.</td>
+<td>Medium</td>
+<td>Biggest of all. The main shop is visible all day, including the
+lunch rush.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Remove the sign-up wall</strong>: browse first, ask for
+name/phone at checkout, and fix “Welcome to Marwar Rasoi”.</td>
+<td>Easy</td>
+<td>More first-time visitors look at prices and order.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Fix the 9 sweets photos plus Snickers (back), Cloves (upside
+down), the 6 grey-bar fast-food photos and the laddu.</strong></td>
+<td>Easy</td>
+<td>The first screen of Grocery looks professional.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Restaurant defaults to Veg</strong>, non-veg hidden for veg
+users, cold drinks moved to the cart, Bestseller dishes carousel at the
+top.</td>
+<td>Easy</td>
+<td>Vegetarian families feel safe ordering, and dishes are seen
+first.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Search fixes</strong>: correct the hint (remove “Parle” or
+stock it), add Fuse.js and a synonym list (bhindi, paner, chiken,
+maggi…), and show results from all shops.</td>
+<td>Medium</td>
+<td>Fewer “not found” moments, so more orders.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Bigger touch targets and a 2-column grid</strong>, Title
+Case names, Hindi at 13–14 px.</td>
+<td>Easy</td>
+<td>Fewer mis-taps, easier reading for all ages.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Home screen</strong>: Order again, Bestsellers, one offer
+banner, trust strip.</td>
+<td>Medium</td>
+<td>More repeat and impulse orders.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Re-export all photos at 400–480 px using the 40 KB
+budget</strong> (WebP), and auto-crop white margins.</td>
+<td>Medium</td>
+<td>Sharper food photos and bigger products in each square.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Thalis/combos plus Half/Full plus spice level</strong> in
+the Restaurant and Fast food menus.</td>
+<td>Medium</td>
+<td>Higher average order value and fewer phone calls asking “half
+milega?”.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Sabji</strong>: “rates updated 7:10 AM” stamp, price per
+chip, greens per bunch, and a “Tomorrow 7–9 AM” slot.</td>
+<td>Easy</td>
+<td>Proof of freshness, and morning pre-orders.</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Order tracking (4 steps)</strong> plus a WhatsApp
+confirmation message.</td>
+<td>Medium</td>
+<td>Fewer “where is my order?” calls, and more trust.</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Trust strip and real verified reviews</strong> (“⭐ 4.6 from
+212 orders”).</td>
+<td>Easy</td>
+<td>Higher conversion from new families.</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Google Business Profile</strong> for all 3 brands, with the
+order link and real photos.</td>
+<td>Easy</td>
+<td>New customers find you on Google Maps and Search.</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>PWA</strong>: service worker, 192 px icon, “Add to Home
+screen” prompt after the 2nd order.</td>
+<td>Medium</td>
+<td>An app-like icon on the phone, and faster repeat visits.</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Re-shoot your own sweets, dishes and the messy shelf
+photos</strong> in a light box, about 20 a day.</td>
+<td>Medium (time)</td>
+<td>A consistent, premium-looking catalogue that you own.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d2.-ideal-mobile-home-screen-360-px">D2. Ideal mobile home
+screen (360 px)</h3>
+<pre><code>┌──────────────────────────────────────┐
+│ [logo] 177 Wet Canteen     📞  💬    │  ← sticky yellow header
+│ Jalipa Cantt · 🛵 Free · ⚡ 30 min    │
+│ ┌──────────────────────────────────┐ │
+│ │ 🔍 Search &quot;paneer&quot;…          🎤  │ │  ← hint rotates every 3 s
+│ └──────────────────────────────────┘ │
+├──────────────────────────────────────┤
+│ ┌──────────────────────────────────┐ │
+│ │  WINTER SPECIAL                  │ │  ← 1 hero, 16:7, ≤40 KB
+│ │  Gajar Halwa ₹440/kg  [Order ›]  │ │
+│ └──────────────────────────────────┘ │
+│ ┌──────┐┌──────┐┌──────┐┌──────┐     │
+│ │ 🛒   ││ 🍕   ││ 🥬   ││ 🍛   │     │  ← 4 shop tiles, real photos
+│ │Grocry││Fast  ││Sabji ││Rasoi │     │
+│ └──────┘└──────┘└──────┘└──────┘     │
+│ 🔁 Order again                 See ›  │  ← returning customers only
+│ [Amul Milk +] [Bread +] [Eggs +] →    │
+│ ⏰ Deal of the day · ends 10:59 PM    │
+│ ┌──────────────────────────────────┐ │
+│ │[img] Kaju Katli 250 g ₹199 ~₹220~│ │
+│ │                        [ ADD ]   │ │
+│ └──────────────────────────────────┘ │
+│ 🔥 Bestsellers                 See ›  │  ← swipe; moves 1 card / 5 s,
+│ [img][img][img] →                     │    stops on touch
+│ 🏷 Offers                      See ›  │
+│ [img][img][img] →                     │
+│ Shop by category                      │
+│ [Dairy][Atta][Oil][Snacks]            │  ← 4×2 picture tiles
+│ [Biscuit][Drinks][Mithai][Home]       │
+│ ✅ Free delivery · 📞 [your number]   │  ← trust strip
+│ 🕖 7 AM–11 PM · Wrong item? Replaced  │
+├──────────────────────────────────────┤
+│ 🛒 3 items · ₹245     View cart ›     │  ← sticky cart bar
+└──────────────────────────────────────┘</code></pre>
+<h3 id="d3.-ideal-restaurant-tab-marwar-rasoi">D3. Ideal Restaurant tab
+(Marwar Rasoi)</h3>
+<pre><code>┌──────────────────────────────────────┐
+│ [logo] Marwar Rasoi        📞  💬    │
+│ 🟢 Kitchen open · ready in ~25 min   │
+│ 🔍 Search &quot;paneer&quot;, &quot;biryani&quot;…       │
+├──────────────────────────────────────┤
+│ ┌─────────────────┬────────────────┐ │
+│ │ (🟢) VEG ONLY ✓ │ (🟤) NON-VEG   │ │  ← default VEG, remembered
+│ └─────────────────┴────────────────┘ │
+│ [Thali][Paneer][Dal][Tandoor][Roti]→  │  ← chips (veg list only)
+│ ⭐ Bestseller dishes                  │
+│ ┌────────┐┌────────┐┌────────┐ →      │
+│ │ [photo]││ [photo]││ [photo]│        │  ← real photos, 1:1
+│ │🟢Paneer││🟢Dal   ││🟢Veg   │        │
+│ │ Butter ││ Tadka  ││ Thali  │        │
+│ │ ₹190   ││ ₹150   ││ ₹180   │        │
+│ │ [ADD]  ││ [ADD]  ││ [ADD]  │        │
+│ └────────┘└────────┘└────────┘        │
+│ 🍱 Thalis &amp; Combos                    │
+│ ┌──────────────────────────────────┐ │
+│ │[photo] 🟢 Marwari Veg Thali  ₹180│ │
+│ │ Dal·Sabzi·4 Roti·Rice·Salad      │ │
+│ │ ⏱ 25 min        [ ADD ▸ options ]│ │
+│ └──────────────────────────────────┘ │
+│ 🧀 Paneer Specials                    │
+│ ┌──────────────────────────────────┐ │
+│ │[photo] 🟢 Shahi Paneer           │ │
+│ │ Half ₹120 · Full ₹210            │ │  ← tap ADD → sheet:
+│ │ 🌶 Mild / Medium / Spicy  [ADD]  │ │    Half/Full + spice + note
+│ └──────────────────────────────────┘ │
+│ … Dal &amp; Sabzi · Roti · Rice …        │
+├──────────────────────────────────────┤
+│ 🛒 2 items · ₹390   View cart ›       │
+│ (cart suggests: Coke ₹20 · Raita ₹40)│  ← drinks moved here
+└──────────────────────────────────────┘
+
+NON-VEG selected → order becomes:
+⭐ Non-veg bestsellers → 🍗 Tandoori → 🍛 Chicken curries →
+🍚 Biryani → 🐟 Fish → then 🟢 Veg sections → Roti &amp; Rice
+(each dish keeps its 🟢 / 🟤 FSSAI mark)</code></pre>
+<hr />
+<h2 id="notes-and-limitations">Notes and limitations</h2>
+<ul>
+<li>The database quota error was seen live on 15 Dec 2026 from about
+11:30 AM IST. My tests made only a few dozen database reads, which is
+far too few to cause it. Please check Firebase console → Firestore →
+Usage to see the daily pattern and confirm what uses most reads.</li>
+<li>Grocery said 636 items, but only about 205 product cards appeared on
+screen in sections, so the photo audit covers the 299 distinct photos
+that rendered, not every product.</li>
+<li>I didn’t place a real order, so I didn’t test what happens after
+“Place order” (the WhatsApp hand-off, the UPI QR screen and
+tracking).</li>
+<li>Competitor features change often. The links above were checked on 15
+Dec 2026.</li>
+</ul>
+<p>DONE.</p>
+</body>
+</html>

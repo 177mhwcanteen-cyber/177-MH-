@@ -1,0 +1,16 @@
+﻿#,What to do,How hard,Expected benefit
+1,"Stop the daily menu outage: serve Grocery and Fast food prices as a static JSON on GitHub Pages, keep a last-known menu on the phone, show a retry/WhatsApp message on failure, and find what uses 50,000 reads a day.",Medium,"Biggest of all. The main shop is visible all day, including the lunch rush."
+2,"Remove the sign-up wall: browse first, ask for name/phone at checkout, and fix ""Welcome to Marwar Rasoi"".",Easy,More first-time visitors look at prices and order.
+3,"Fix the 9 sweets photos plus Snickers (back), Cloves (upside down), the 6 grey-bar fast-food photos and the laddu.",Easy,The first screen of Grocery looks professional.
+4,"Restaurant defaults to Veg, non-veg hidden for veg users, cold drinks moved to the cart, Bestseller dishes carousel at the top.",Easy,"Vegetarian families feel safe ordering, and dishes are seen first."
+5,"Search fixes: correct the hint (remove ""Parle"" or stock it), add Fuse.js and a synonym list (bhindi, paner, chiken, maggi…), and show results from all shops.",Medium,"Fewer ""not found"" moments, so more orders."
+6,"Bigger touch targets and a 2-column grid, Title Case names, Hindi at 13–14 px.",Easy,"Fewer mis-taps, easier reading for all ages."
+7,"Home screen: Order again, Bestsellers, one offer banner, trust strip.",Medium,More repeat and impulse orders.
+8,"Re-export all photos at 400–480 px using the 40 KB budget (WebP), and auto-crop white margins.",Medium,Sharper food photos and bigger products in each square.
+9,Thalis/combos plus Half/Full plus spice level in the Restaurant and Fast food menus.,Medium,"Higher average order value and fewer phone calls asking ""half milega?""."
+10,"Sabji: ""rates updated 7:10 AM"" stamp, price per chip, greens per bunch, and a ""Tomorrow 7–9 AM"" slot.",Easy,"Proof of freshness, and morning pre-orders."
+11,Order tracking (4 steps) plus a WhatsApp confirmation message.,Medium,"Fewer ""where is my order?"" calls, and more trust."
+12,"Trust strip and real verified reviews (""⭐ 4.6 from 212 orders"").",Easy,Higher conversion from new families.
+13,"Google Business Profile for all 3 brands, with the order link and real photos.",Easy,New customers find you on Google Maps and Search.
+14,"PWA: service worker, 192 px icon, ""Add to Home screen"" prompt after the 2nd order.",Medium,"An app-like icon on the phone, and faster repeat visits."
+15,"Re-shoot your own sweets, dishes and the messy shelf photos in a light box, about 20 a day.",Medium (time),"A consistent, premium-looking catalogue that you own."

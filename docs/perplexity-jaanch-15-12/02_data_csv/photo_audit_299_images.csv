@@ -1,0 +1,300 @@
+﻿Shop,Product,Image file,Format,Width px,Height px,Aspect,Size KB,Empty margin ratio,Background,Notes
+Grocery,GAJAR HALWA,ms-gajar-halwa.jpg,JPEG,300,300,1.0,11.7,0.53,white,ph in sq
+Grocery,CRISPY JALEBI,ms-jalebi.jpg,JPEG,300,300,1.0,10.8,0.53,white,ph in sq
+Grocery,MALAI PANEER,ms-paneer.jpg,JPEG,300,300,1.0,9.4,0.53,white,ph in sq
+Grocery,MOONGFALI DANA 500G,g-moongfali-dana-raw-peanuts-500-g-loose-p.jpg?v=5b3c02c2r4,JPEG,400,397,1.01,18.5,0.1,white,ph in sq
+Grocery,SHAHI KAJU KATLI,ms-kaju-katli.jpg,JPEG,300,300,1.0,10.0,0.55,white,ph
+Grocery,COCA COLA 250ML,b8901764012914.jpg?v=df646e0er4,JPEG,400,400,1.0,9.4,0.7,white,ph
+Grocery,SNICKERS 11.5G,b8902433030598.jpg?v=8c885452r4,JPEG,400,400,1.0,12.0,0.65,white,ph
+Grocery,KESAR RASMALAI,ms-rasmalai.jpg,JPEG,300,300,1.0,9.6,0.53,white,ph
+Grocery,SNICKERS 22G 1 PC,g-snickers-22-g-bar-box-32-loose-1-pc-pc.jpg?v=91a7112fr4,JPEG,400,300,1.33,19.9,0.0,,ph
+Grocery,GULAB JAMUN,ms-gulab-jamun.jpg,JPEG,300,300,1.0,7.5,0.69,white,ph
+Grocery,KALA CHANA 500G,g-kala-chana-black-chickpeas-500-g-loose-p.jpg?v=2b3b8b7ar4,JPEG,400,397,1.01,18.7,0.29,white,ph
+Grocery,ALWAR MILK CAKE,ms-milk-cake.jpg,JPEG,300,300,1.0,10.9,0.55,white,ph
+Grocery,DG MOTICHOOR LADDU,ms-motichoor.jpg,JPEG,220,220,1.0,8.3,0.0,,ph
+Grocery,PRIYAGOLD BTRBITE 65G,b8901652140026.jpg?v=2bd4f050r4,JPEG,300,400,0.75,19.3,0.0,,ph
+Grocery,20-20 CASHEW CHOICE 250G,b8906079510261.jpg?v=452e22c6r4,JPEG,300,400,0.75,19.4,0.0,,ph
+Grocery,CREAM PASTRY,ms-pastry.jpg,JPEG,300,300,1.0,8.2,0.65,white,ph
+Grocery,CAKE 1 POUND (½KG),ms-cake-half.jpg,JPEG,300,300,1.0,6.9,0.69,white,ph
+Grocery,SPECIAL GOND PAK HALWA,ms-gond-pak-halwa.jpg?v=1ea4ff0br4,JPEG,400,225,1.78,18.4,0.0,,ph
+Grocery,WHITE PEDA,ms-white-peda.jpg?v=19a47a92r4,JPEG,400,316,1.27,18.0,0.0,,ph
+Grocery,FROZEN MATAR LOOSE 1KG,g-atulya-frozen-green-peas-loose-kg.jpg?v=1f7d6445r4,JPEG,255,340,0.75,19.9,0.0,,ph in pt
+Grocery,AMUL KADAI DOODH,b8901262151931.jpg?v=68b01552r4,JPEG,225,400,0.56,10.3,0.0,,ph in pt
+Grocery,AMUL BUTTER 100G,b8901262010016.jpg?v=e65a79a0r4,JPEG,400,293,1.37,19.7,0.0,,ph in ls
+Grocery,AMUL KOOL CAFE 200ML BTL,b8901262150477.jpg?v=b16181e5r4,JPEG,400,400,1.0,14.3,0.68,white,ph in sq
+Grocery,AMUL KOOL ELAICHI 180ML,b8901262152228.jpg?v=9165f6e5r4,JPEG,400,400,1.0,13.0,0.69,white,ph
+Grocery,AMUL KOOL GOLD KESAR,b8901262152341.jpg?v=8be94726r4,JPEG,400,400,1.0,11.0,0.68,white,ph
+Grocery,AMUL BADAM SHAKERS CAN,b8901262151344.jpg?v=7ccead5br4,JPEG,400,400,1.0,17.5,0.63,white,ph
+Grocery,AMUL FRESH CREAM 250ML,b8901262151863.jpg?v=038a7ff4r4,JPEG,400,400,1.0,13.1,0.62,white,ph
+Grocery,AMUL MITHAI MATE 400G,b8901262120029.jpg?v=66c7012ar4,JPEG,400,400,1.0,17.8,0.43,white,ph
+Grocery,AMUL CHEESE BLOCK 200G,b8901262020244.jpg?v=ba88773er4,JPEG,300,400,0.75,19.1,0.0,,ph
+Grocery,AMUL FRESH CREAM 1L,b8901262150118.jpg?v=443334d9r4,JPEG,225,400,0.56,11.1,0.0,,ph
+Grocery,AMUL MASTI DAHI POUCH,b8901262200622.jpg?v=e0ea2ff4r4,JPEG,400,400,1.0,18.4,0.16,white,ph
+Grocery,TATA SALT 1KG,b8904043901015.jpg?v=ccd11bcfr4,JPEG,400,400,1.0,19.7,0.2,white,ph in sq
+Grocery,MISHRI DANA 200G,g-mishri-dana-sugar-crystal-200-g-loose-pa.jpg?v=5444e476r4,JPEG,300,400,0.75,18.2,0.0,,ph in pt
+Grocery,TRUE STORY GUD PWD 500G,b8906014888868.jpg?v=f512f0b5r4,JPEG,400,400,1.0,18.0,0.31,white,ph in sq
+Grocery,ALPINE BLACK SALT 1KG,b0731788449599.jpg?v=cef51793r4,JPEG,400,400,1.0,19.1,0.35,white,ph in sq
+Grocery,MISHRI DALI 200G,g-mishri-dali-rock-sugar-crystal-200-g.jpg?v=a604920ar4,JPEG,400,366,1.09,19.5,0.0,,ph in sq
+Grocery,TAPARIA BESAN 500G,g-taparia-classic-besan-500g.jpg?v=6277187er4,JPEG,300,400,0.75,19.1,0.0,,ph in pt
+Grocery,TAPARIA ATTA 5KG,b8908004942529.jpg?v=3c64c143r4,JPEG,300,400,0.75,20.0,0.0,,ph in pt
+Grocery,SABUT MOONG 500G,g-sabut-moong-whole-green-gram-500-g-loose.jpg?v=e19ab0c6r4,JPEG,400,397,1.01,18.8,0.14,white,ph in sq
+Grocery,CHANA DAL 500G,g-chana-dal-500-g-packed.jpg?v=bdd453abr4,JPEG,400,397,1.01,19.3,0.44,white,ph in sq
+Grocery,AMUL COW GHEE 200ML,b8901262030564.jpg?v=1568136br4,JPEG,400,400,1.0,15.7,0.49,white,ph in sq
+Grocery,TILONI TIL OIL 500ML,b8906013663923.jpg?v=ffbd95e2r4,JPEG,400,398,1.01,11.6,0.67,white,ph in sq
+Grocery,VIBHOR KACHI GHANI 800G,b8906061250168.jpg?v=2f76eb7fr4,JPEG,400,398,1.01,10.4,0.72,white,ph in sq
+Grocery,AMUL GHEE 1L,b8901262030571.jpg?v=e6e82ef5r4,JPEG,300,400,0.75,19.7,0.0,,ph in pt
+Grocery,AMUL GHEE 500ML,b8901262031059.jpg?v=f3053065r4,JPEG,400,398,1.01,19.4,0.44,white,ph in sq
+Grocery,TAPARIA HALDI 200G,b8908004942048.jpg?v=f8995b4dr4,JPEG,300,400,0.75,19.5,0.0,,ph in pt
+Grocery,EVEREST CHAAT MSL 50G,b8901786060504.jpg?v=f0263664r4,JPEG,400,400,1.0,19.8,0.44,white,ph in sq
+Grocery,SAVOUR CLOVES 10,b8906020732698.jpg?v=cdd368fbr4,JPEG,225,400,0.56,19.8,0.0,,ph in pt
+Grocery,EVEREST PASTA MSL 7G,b8901786650071.jpg?v=6769f0e8r4,JPEG,400,400,1.0,20.0,0.41,white,ph in sq
+Grocery,METHI DANA 200G,g-methi-dana-fenugreek-200-g.jpg?v=4aa167e6r4,JPEG,300,400,0.75,19.0,0.0,,ph in pt
+Grocery,RAI 200G,g-rai-black-mustard-seed-200-g-pack.jpg?v=9b5a5e5ar4,JPEG,255,340,0.75,19.3,0.0,,ph in pt
+Grocery,20-20 WALNUT KERNEL 250G,b8906079510872.jpg?v=91f6ae7fr4,JPEG,400,400,1.0,16.7,0.49,white,ph in sq
+Grocery,GOLDEN DATES 500G,g-2020-golden-dates-500-g.jpg?v=e1b1c26dr4,JPEG,300,400,0.75,19.1,0.0,,ph in pt
+Grocery,KISHMISH REGULAR 250G,g-2020-raisins-regular-250-g.jpg?v=98406021r4,JPEG,400,400,1.0,18.2,0.1,white,ph in sq
+Grocery,20-20 CHIA SEED 200G,b8906079510834.jpg?v=37b9a839r4,JPEG,400,400,1.0,12.8,0.66,white,ph in sq
+Grocery,20-20 ALMOND 250G BLUE,b8906079510001.jpg?v=133758aer4,JPEG,400,400,1.0,17.7,0.21,white,ph in sq
+Grocery,SAVOUR SEVIYAN 125G,b8906020731943.jpg?v=771cb111r4,JPEG,300,400,0.75,19.5,0.0,,ph in pt
+Grocery,SAVOUR MACARONI 400G,b8906020731905.jpg?v=52784651r4,JPEG,319,319,1.0,14.2,0.21,white,ph in sq
+Grocery,TAPARIA VERMICELLI 500G,g-taparia-vermicelli-500g.jpg?v=3c76f4d0r4,JPEG,300,400,0.75,19.4,0.0,,ph in pt
+Grocery,YUMMINO VERMICELLI 1KG,g-yummino-vermicelli-1kg.jpg?v=4b38d66dr4,JPEG,300,400,0.75,19.4,0.0,,ph in pt
+Grocery,SAVOUR PASTA SPIRAL 500G,b8906020730809.jpg?v=aea75600r4,JPEG,400,400,1.0,17.2,0.48,white,ph in sq
+Grocery,RUHI SOYA CHUNKS 500G,g-ruhi-soya-chunks-500g.jpg?v=e39f5885r4,JPEG,300,400,0.75,20.0,0.0,,ph in pt
+Grocery,INDIA GATE DUBAR 1KG,b690225101134.jpg?v=b98ea460r4,JPEG,300,400,0.75,20.0,0.0,,ph in pt
+Grocery,TRUESTORY BRWN SUGR 500G,b8906014888882.jpg?v=d0a17f74r4,JPEG,300,400,0.75,19.5,0.0,,ph in pt
+Grocery,INDIA GATE TIBAR 5KG,b690225103121.jpg?v=18b66869r4,JPEG,225,400,0.56,18.6,0.0,,ph in pt
+Grocery,5 STAR BURA 1KG,g-5-star-sugar-bura-1-kg.jpg?v=291e54ecr4,JPEG,300,400,0.75,19.7,0.0,,ph in pt
+Grocery,URAD SABUT KALI 500G,g-urad-sabut-kali-500-g-packed.jpg?v=67c59539r4,JPEG,300,400,0.75,19.5,0.0,,ph in pt
+Grocery,EVEREST VINEGAR 700ML,b8906015345070.jpg?v=e865cd51r4,JPEG,400,400,1.0,7.1,0.72,white,ph in sq
+Grocery,FRUTINS VINEGAR 700ML,b8906030060606.jpg?v=6d22ee66r4,JPEG,400,400,1.0,9.4,0.76,white,ph in sq
+Grocery,EVEREST RED CHILLI 650G,b8906015340082.jpg?v=7e4b3b00r4,JPEG,300,400,0.75,19.4,0.0,,ph in pt
+Grocery,EVEREST GRN CHILLI 650G,b8906015340075.jpg?v=efe8f830r4,JPEG,300,400,0.75,19.8,0.0,,ph in pt
+Grocery,GAYATRI KER SANGRI 500G,b8908013486403.jpg?v=e1b40914r4,JPEG,300,400,0.75,19.4,0.0,,ph in pt
+Grocery,GAYATRI TADKA CHUTNEY100,b8908013486052.jpg?v=3dffbeccr4,JPEG,300,400,0.75,19.9,0.0,,ph in pt
+Grocery,JUICY KIWI BOX (3 PC),g-star-kiwi-premium-fresh-kiwi-box-of-3.jpg?v=6e34db79r4,JPEG,300,400,0.75,19.7,0.0,,ph in pt
+Grocery,KURKURE SOLID MASTI 61G,b8901491366229.jpg?v=b1df14acr4,JPEG,400,400,1.0,19.0,0.38,white,ph in sq
+Grocery,ALOO CHIPS 200G LOOSE,g-aloo-chips-loose-pack-80.jpg?v=bb526c96r4,JPEG,300,400,0.75,19.1,0.0,,ph in pt
+Grocery,MEENAKSHI APPALAM 90G,g-sri-meenakshi-appalam-urad-papad-size-4-.jpg?v=7e877232r4,JPEG,300,400,0.75,19.9,0.0,,ph in pt
+Grocery,BANANA CHIPS 200G,g-banana-chips-long-cut-masala-200-g-loose.jpg?v=2f46fc2ar4,JPEG,300,400,0.75,19.3,0.0,,ph in pt
+Grocery,CHAKLI LOOSE PACK,g-chakli-loose-pack-140.jpg?v=c8330ebbr4,JPEG,300,400,0.75,19.6,0.0,,ph in pt
+Grocery,BC BOONDI 150G,b0820294212916.jpg?v=1f790d21r4,JPEG,225,400,0.56,19.4,0.0,,ph in pt
+Grocery,PRIYAGOLD MARIE LITE 10,b8901652140903.jpg?v=195b0fe1r4,JPEG,300,400,0.75,19.3,0.0,,ph
+Grocery,PRIYAGOLD BTR DELITE 70G,b8901652142143.jpg?v=d4e1183ar4,JPEG,300,400,0.75,19.7,0.0,,ph
+Grocery,CAKKIES FRUIT CAKE 55G,b8906160933146.jpg?v=c8ef632cr4,JPEG,300,400,0.75,19.3,0.0,,ph in pt
+Grocery,SANJIVANI RUSK 350G,b8908009247636.jpg?v=17cb9b80r4,JPEG,300,400,0.75,19.7,0.0,,ph in pt
+Grocery,PRIYAGOLD CHOCO GOLD,b8906029790262.jpg?v=bbe97607r4,JPEG,300,400,0.75,19.6,0.0,,ph in pt
+Grocery,PISTA CHIKKI 400G,g-pista-chikki-400-g-box.jpg?v=e5df19d1r4,JPEG,300,400,0.75,19.8,0.0,,ph in pt
+Grocery,GUR SING CHIKKI 250G,g-gur-sing-chikki-250-g-box.jpg?v=f380957fr4,JPEG,225,400,0.56,19.6,0.0,,ph in pt
+Grocery,PUNJABI CHIKKI BADI 1PC,g-punjabi-chikki-barmer-premium-pc.jpg?v=eef98274r4,JPEG,225,400,0.56,19.9,0.0,,ph in pt
+Grocery,AMUL MILK CHOCO 35G,b8901262070010.jpg?v=fbeed799r4,JPEG,195,400,0.49,19.7,0.0,,ph in pt
+Grocery,NESCAFE SUNRISE 10,b89081211.jpg?v=1449ef5fr4,JPEG,400,400,1.0,18.0,0.34,white,ph in sq
+Grocery,SUGANDH ELAICHI CHAI 10,b8906000013045.jpg?v=5bd438c6r4,JPEG,300,400,0.75,19.9,0.0,,ph in pt
+Grocery,555 TOOFAN CHAI 250G,g-555-toofan-chai.jpg?v=a70d24f5r4,JPEG,300,400,0.75,19.7,0.0,,ph in pt
+Grocery,NESCAFE CLASSIC JAR,b89009758.jpg?v=7a755c79r4,JPEG,400,400,1.0,18.1,0.34,white,ph in sq
+Grocery,DABUR GLUCOPLUS-C 400G,b8901207020001.jpg?v=d899d69br4,JPEG,400,400,1.0,16.5,0.45,white,ph in sq
+Grocery,THUMS UP 250ML,b8901764042911.jpg?v=2cc850cfr4,JPEG,400,400,1.0,9.1,0.71,white,ph in sq
+Grocery,FANTA 250ML,b8901764022913.jpg?v=1837383fr4,JPEG,400,400,1.0,8.4,0.69,white,ph in sq
+Grocery,KINLEY SODA 750ML,b8901764072277.jpg?v=4e143b70r4,JPEG,300,400,0.75,19.2,0.0,,ph in pt
+Grocery,AMUL KOOL CAFE 200ML,b8901262151306.jpg?v=d1798564r4,JPEG,400,400,1.0,19.2,0.54,white,ph in sq
+Grocery,SPRITE 750ML,b8901764032271.jpg?v=c5239847r4,JPEG,400,400,1.0,10.0,0.74,white,ph in sq
+Grocery,AMUL FRUIT N NUT 125ML,b8901262175838.jpg?v=af4e2b5fr4,JPEG,300,400,0.75,19.9,0.0,,ph in pt
+Grocery,AMUL TRICONE CHOCO GOLD,b8901262300568.jpg?v=dc7436f3r4,JPEG,400,400,1.0,14.5,0.55,white,ph in sq
+Grocery,AMUL CHOCO SUNDAE 125ML,b8901262177436.jpg?v=62ab9252r4,JPEG,400,400,1.0,18.5,0.14,white,ph in sq
+Grocery,AMUL BADSHAHI KULFI 60ML,b8901262176545.jpg?v=b07de592r4,JPEG,166,400,0.41,18.5,0.16,black,ph in pt
+Grocery,AMUL AMERICAN NUTS 125ML,b8901262174619.jpg?v=bc9c99c8r4,JPEG,400,400,1.0,17.7,0.27,white,ph in sq
+Grocery,AMUL RAJASTHANI KULFI,b8901262176606.jpg?v=b22356f5r4,JPEG,400,400,1.0,9.2,0.74,white,ph in sq
+Grocery,BLUE CHIP LIP BALM 7ML,b8904263802604.jpg?v=1af9fc23r4,JPEG,300,400,0.75,19.1,0.0,,ph in pt
+Grocery,VASELINE DEEP MOIST 80ML,b8909106095731.jpg?v=8ff2606cr4,JPEG,400,400,1.0,10.5,0.64,white,ph in sq
+Grocery,BOROPLUS CREAM 19ML,b8901248101103.jpg?v=7587b39br4,JPEG,225,400,0.56,14.9,0.0,,ph in pt
+Grocery,DETTOL LIQUID 125ML,b8901396350200.jpg?v=8bbdce88r4,JPEG,225,400,0.56,14.9,0.0,,ph in pt
+Grocery,ENO LEMON SIXER 6X5G,b8901571010790.jpg?v=7b2c032cr4,JPEG,400,400,1.0,20.0,0.41,white,ph in sq
+Grocery,TOPAZ PLATINUM BOX 50,b8901106102266.jpg?v=dd90c7ear4,JPEG,300,400,0.75,19.3,0.0,,ph in pt
+Grocery,GODREJ RICH CREME BLACK,b8901023031359.jpg?v=b9eef0c8r4,JPEG,300,400,0.75,19.9,0.0,,ph in pt
+Grocery,PARACHUTE OIL SMALL,b89002940.jpg?v=495d8ebcr4,JPEG,400,400,1.0,9.4,0.71,white,ph in sq
+Grocery,DABUR SARSON AMLA 62ML,b89008720.jpg?v=9ed69401r4,JPEG,300,400,0.75,19.1,0.0,,ph in pt
+Grocery,MAYURI HENNA BLACK 25G,b8904242800126.jpg?v=7979b3acr4,JPEG,400,400,1.0,18.8,0.23,white,ph in sq
+Grocery,CROWN LITE HAIR OIL 70ML,g-crown-lite-non-greasy-hair-oil-70ml.jpg?v=1e43eb0ar4,JPEG,300,400,0.75,17.5,0.0,,ph in pt
+Grocery,NIHAR AMLA BADAM 62ML,b8901088705639.jpg?v=0b0912dar4,JPEG,300,400,0.75,18.4,0.0,,ph in pt
+Grocery,SURF EXCEL EASY WASH ₹10,b8909106103856.jpg?v=ff8c140cr4,JPEG,400,400,1.0,19.1,0.29,white,ph in sq
+Grocery,HATRIC DETERGENT CAKE ₹1,b8908012540687.jpg?v=9fe7e3b7r4,JPEG,400,300,1.33,17.0,0.0,,ph in ls
+Grocery,TIDE DOUBLE POWER,b4987176373267.jpg?v=94dc20c7r4,JPEG,225,400,0.56,20.0,0.0,,ph in pt
+Grocery,HAMAM NEEM TULSI SOAP,b8909106059191.jpg?v=efcb8e8br4,JPEG,400,225,1.78,18.5,0.0,,ph in ls
+Grocery,LIZOL LAVENDER 975ML,b8901396117209.jpg?v=b9d8d41er4,JPEG,400,400,1.0,12.2,0.62,white,ph in sq
+Grocery,VIM BAR 275G,b8909106092488.jpg?v=493652ear4,JPEG,300,400,0.75,19.2,0.0,,ph in pt
+Grocery,PAPER TEA CUP 24PC,g-paper-cup-small-pack-20.jpg?v=88e72cebr4,JPEG,300,400,0.75,19.6,0.0,,ph in pt
+Grocery,MACHIS BOX,g-mushroom-safety-matches-10-box.jpg?v=0746aefar4,JPEG,225,400,0.56,17.5,0.0,,ph in pt
+Grocery,ROYAL TISSUE 30X30,g-royal-funny-soft-tissue-35.jpg?v=c508d979r4,JPEG,300,400,0.75,19.6,0.0,,ph in pt
+Grocery,DISPOSABLE GLASS 50PC,g-disposable-plastic-glass-pack-50.jpg?v=1dae5a92r4,JPEG,300,400,0.75,17.5,0.0,,ph in pt
+Grocery,DISPOSABLE THALI 20PC,g-disposable-compartment-plate-pack-80.jpg?v=be0ecfd8r4,JPEG,300,400,0.75,14.2,0.0,,ph in pt
+Grocery,ALU-FRESHH FOIL 1KG,b8906186240174.jpg?v=d6421fc6r4,JPEG,400,400,1.0,14.5,0.51,white,ph in sq
+Grocery,ZED BLACK VAYU 12 STK,b8904227332215.jpg?v=a71d2e72r4,JPEG,400,400,1.0,19.0,0.38,white,ph in sq
+Grocery,PARKASH CANDLE YLW 2PC,g-parkash-twisted-candle-pastel-yellow-pac.jpg?v=a7aa9f24r4,JPEG,300,400,0.75,19.2,0.0,,ph in pt
+Grocery,ZED BLACK GUGGAL DHP 20,b8906010225605.jpg?v=27c12e29r4,JPEG,300,400,0.75,19.7,0.0,,ph in pt
+Grocery,ZED BLACK VAYU BOX 12PK,b8904227332222.jpg?v=a71d2e72r4,JPEG,400,400,1.0,19.0,0.38,white,ph in sq
+Grocery,ZED BLK CHANDAN BOX 6PK,b8904227303369.jpg?v=b5bad197r4,JPEG,300,400,0.75,19.2,0.0,,ph in pt
+Grocery,ZED BLACK SANDAL DHOOP 9,b8904227349589.jpg?v=78139836r4,JPEG,300,400,0.75,18.9,0.0,,ph in pt
+Grocery,PENTONIC GEL PEN BL 1 PC,g-pentonic-0-6-gel-pen-blue-1-pc-pc.jpg?v=869ffee5r4,JPEG,400,400,1.0,7.6,0.1,white,ph
+Grocery,FEVIKWIK 450MG,b8901860010005.jpg?v=6851909fr4,JPEG,300,400,0.75,19.8,0.0,,ph
+Grocery,SUPREME REGISTER 180P,g-supreme-register-180-pages.jpg?v=af760868r4,JPEG,300,400,0.75,11.0,0.0,,ph
+Grocery,DOMS XTRA PENCIL 1 PC,g-doms-x-tra-super-dark-pencils-1-pc-pc.jpg?v=27e83baar4,JPEG,400,400,1.0,7.0,0.12,white,ph in sq
+Grocery,FLAIR AVENGERS KIT 150,b8901765085351.jpg?v=9690c6c2r4,JPEG,400,400,1.0,19.9,0.19,white,ph in sq
+Grocery,FLAIR MICKEY KIT 150,b8901765085405.jpg?v=b6da655er4,JPEG,300,400,0.75,19.7,0.0,,ph in pt
+Grocery,KARISHMA GIFT SET 5PC,g-karishma-glassware-black-currant-gift-se.jpg?v=0fb6aea7r4,JPEG,340,255,1.33,19.9,0.0,,ph in ls
+Grocery,BIRTHDAY NO CANDLE 1PC,g-birthday-number-candle-box-7-pc-1-pc-pc.jpg?v=9fb9a50cr4,JPEG,300,400,0.75,17.5,0.0,,ph in pt
+Grocery,BIRTHDAY CANDLE BOX 7,g-birthday-number-candle-box-7-pc.jpg?v=9fb9a50cr4,JPEG,300,400,0.75,17.5,0.0,,ph in pt
+Grocery,NAINY BIRTHDAY CANDLES,g-nainy-birthday-candles-box.jpg?v=ae71c8a1r4,JPEG,277,400,0.69,19.6,0.0,,ph in pt
+Grocery,PRIYAGOLD FRUIT CAKE 150,b8901652141511.jpg?v=8180970cr4,JPEG,400,400,1.0,15.1,0.58,white,ph in sq
+Grocery,LOTUS ON&ON 16.5G,g-lotus-on-on-16-5-g-pc.jpg?v=dba4cb16r4,JPEG,225,400,0.56,19.3,0.0,,ph in pt
+Grocery,MOONG DAL YELLOW 500G,g-yellow-moong-dal-500-g-loose.jpg?v=922b4780r4,JPEG,225,400,0.56,19.7,0.0,,ph in pt
+Grocery,PRIYAGOLD PUFF 80G,b8901652140583.jpg?v=74510c56r4,JPEG,400,400,1.0,17.5,0.35,white,ph in sq
+Grocery,CHOCOTOWN DARK BAR 500G,b8908014425593.jpg?v=90cba066r4,JPEG,400,400,1.0,16.1,0.48,white,ph in sq
+Grocery,CADBURY FUSE 43G,b7622202846816.jpg?v=9f3a15f9r4,JPEG,400,400,1.0,13.2,0.69,white,ph
+Grocery,PANEER DOSA,m-pnr-dosa.jpg,JPEG,240,240,1.0,21.0,0.0,,ph in sq
+Grocery,MASALA DOSA,m-msl-dosa.jpg,JPEG,240,240,1.0,17.1,0.0,,ph in sq
+Grocery,PAV BHAJI,m-pavbhaji.jpg,JPEG,240,240,1.0,20.1,0.0,,ph in sq
+Grocery,CHOWMEIN,m-chowmein.jpg,JPEG,240,240,1.0,19.2,0.0,,ph in sq
+Grocery,BURGER,ff-burger.jpg?v=4156c0d2r4,JPEG,400,316,1.27,19.8,0.01,white,ph in sq
+Grocery,CLINIC PLUS SACHET ₹1,b8909106046351.jpg?v=0df8293br4,JPEG,400,400,1.0,17.6,0.42,white,ph in sq
+Grocery,CHOCOTOWN WHITE BAR 500G,b8908014425616.jpg?v=e157e683r4,JPEG,196,340,0.58,14.8,0.0,,ph in pt
+Grocery,IG MINI MOGRA II 10KG,b690225104203.jpg?v=ae7709efr4,JPEG,400,400,1.0,19.2,0.46,white,ph in sq
+Grocery,CADBURY DAIRY MILK 20,b7622202818363.jpg?v=1d9cf9fdr4,JPEG,400,400,1.0,16.1,0.57,white,ph in sq
+Grocery,CADBURY 5 STAR 20.2G,b7622202818400.jpg?v=352abf55r4,JPEG,225,400,0.56,13.4,0.0,,ph in pt
+Grocery,CADBURY 5 STAR 20,b7622202818462.jpg?v=cfad661fr4,JPEG,400,400,1.0,13.5,0.61,white,ph in sq
+Grocery,CADBURY 5 STAR 3D 40G,b7622202330353.jpg?v=99d61461r4,JPEG,400,400,1.0,11.8,0.78,white,ph in sq
+Grocery,CADBURY DAIRY MILK SILK,b7622202343490.jpg?v=fad62a04r4,JPEG,400,400,1.0,15.7,0.61,white,ph in sq
+Grocery,CADBURY CRISPELLO 35G,b7622202324758.jpg?v=4a260cber4,JPEG,400,400,1.0,19.7,0.48,white,ph in sq
+Grocery,NESTLE MUNCH KING SIZE,b8901058022179.jpg?v=664e6f28r4,JPEG,225,400,0.56,10.4,0.0,,ph in pt
+Grocery,NESTLE MUNCH 5,b8901058032512.jpg?v=78adc5f8r4,JPEG,400,400,1.0,8.4,0.83,white,ph in sq
+Grocery,KITKAT SHARE SNAP 57G,b8901058905113.jpg?v=f24b8728r4,JPEG,225,400,0.56,12.0,0.0,,ph in pt
+Grocery,NESTLE KITKAT 20,b8901058033045.jpg?v=dbaf6dfcr4,JPEG,225,400,0.56,12.5,0.0,,ph in pt
+Grocery,CADBURY DAIRY MILK 100,b7622202346385.jpg?v=94cc17f7r4,JPEG,400,400,1.0,14.2,0.61,white,ph in sq
+Grocery,CADBURY SILK HAZELNUT,b7622202842269.jpg?v=19f97720r4,JPEG,400,400,1.0,13.4,0.64,white,ph in sq
+Grocery,CADBURY SILK OREO 215,b7622202326080.jpg?v=136f2ffar4,JPEG,225,400,0.56,13.3,0.0,,ph in pt
+Fast food,MARWARI KACHORI,9k=,JPEG,112,112,1.0,3.8,0.11,white,ph in sq
+Fast food,MASALA DOSA,ff-dosa-masala.jpg,JPEG,240,240,1.0,17.1,0.0,,ph in sq
+Fast food,KHAMAN DHOKLA (2PC),ff-dhokla.jpg,JPEG,240,240,1.0,15.3,0.0,,ph in sq
+Fast food,MOMOS PLATE (8PC),ff-momos.jpg,JPEG,240,240,1.0,16.7,0.0,,ph in sq
+Fast food,VEG PATTIES,ff-patties.jpg,JPEG,240,240,1.0,15.8,0.0,,ph
+Fast food,CHOWMEIN,ff-chowmein.jpg,JPEG,240,240,1.0,19.2,0.0,,ph
+Fast food,PAV BHAJI,ff-pav-bhaji.jpg,JPEG,240,240,1.0,20.1,0.0,,ph
+Fast food,CHOWMEIN HALF,ff-chowmein-h.jpg?v=80d92e10r4,JPEG,240,240,1.0,19.6,0.0,,ph
+Fast food,PANEER DOSA,ff-dosa-paneer.jpg,JPEG,240,240,1.0,21.0,0.0,,ph
+Fast food,PANEER TANDOORI PIZZA,ff-pizza-paneer.jpg,JPEG,240,240,1.0,21.0,0.01,,ph
+Fast food,PLAIN BUTTER DOSA,ff-dosa-plain.jpg,JPEG,240,240,1.0,16.3,0.0,,ph
+Fast food,ONION CAPSICUM PIZZA,ff-pizza-onion.jpg,JPEG,240,240,1.0,20.1,0.0,,ph
+Fast food,ONION DOSA,ff-dosa-onion.jpg?v=52c0157cr4,JPEG,400,316,1.27,19.8,0.22,,ph
+Fast food,MIX DOSA (ALOO/PANEER),ff-dosa-mix.jpg,JPEG,240,240,1.0,18.8,0.0,,ph
+Fast food,EXTRA PAV,ff-extra-pav.jpg,JPEG,240,240,1.0,15.0,0.0,,ph
+Fast food,MARGHERITA PIZZA,ff-pizza-marg.jpg,JPEG,240,240,1.0,19.1,0.0,,ph
+Fast food,MASALA CHEESE DOSA,ff-dosa-cheese.jpg?v=c5dc6799r4,JPEG,400,316,1.27,19.7,0.22,,ph in sq
+Fast food,ONION UTTAPAM,ff-uttapam-onion.jpg?v=b0f1f436r4,JPEG,400,316,1.27,20.0,0.22,white,ph in sq
+Fast food,ONION TOMATO UTTAPAM,ff-uttapam-ot.jpg?v=f2434d78r4,JPEG,400,316,1.27,19.7,0.16,,ph in sq
+Fast food,ONION TOM CAPSICUM UTTAP,ff-uttapam-otc.jpg?v=37ddaf81r4,JPEG,400,316,1.27,19.8,0.15,white,ph in sq
+Fast food,MOMOS HALF (4PC),ff-momos-h.jpg?v=69ea9b5dr4,JPEG,240,240,1.0,16.9,0.0,,ph in sq
+Fast food,FRIED MOMOS,ff-momos-fried.jpg,JPEG,240,240,1.0,18.6,0.0,,ph in sq
+Fast food,DABELI,ff-dabeli.jpg,JPEG,240,240,1.0,19.6,0.0,,ph in sq
+Fast food,SANDWICH,ff-sandwich.jpg,JPEG,240,240,1.0,19.1,0.0,,ph in sq
+Fast food,KHAMAN DHOKLA TRAY 30PC,ff-dhokla-tray.jpg?v=4074e970r4,JPEG,300,400,0.75,18.9,0.0,,ph in pt
+Vegetables,BANANA,kela.jpg,JPEG,400,400,1.0,19.1,0.03,white,ph in sq
+Vegetables,TOMATO,tamatar.jpg,JPEG,400,400,1.0,19.4,0.02,white,ph in sq
+Vegetables,ONION,pyaj.jpg,JPEG,400,400,1.0,20.2,0.01,white,ph in sq
+Vegetables,CUCUMBER,kheera.jpg,JPEG,400,400,1.0,22.4,0.02,white,ph in sq
+Vegetables,POTATO,aloo.jpg,JPEG,400,400,1.0,19.7,0.0,white,ph
+Vegetables,KIWI,kiwi.jpg,JPEG,400,400,1.0,23.6,0.02,white,ph
+Vegetables,GINGER,adrak.jpg,JPEG,400,400,1.0,24.7,0.02,white,ph
+Vegetables,GARLIC,lahsun.jpg,JPEG,400,400,1.0,19.0,0.01,white,ph
+Vegetables,GREEN CHILLI,harimirch.jpg,JPEG,400,400,1.0,26.9,0.01,white,ph
+Vegetables,MUSHROOM (PACK),mushroom.jpg,JPEG,400,400,1.0,12.2,0.5,white,ph
+Vegetables,चीकू,cheeku.jpg,JPEG,400,400,1.0,18.6,0.0,,ph
+Vegetables,POMEGRANATE,anar.jpg,JPEG,400,400,1.0,26.1,0.03,white,ph
+Vegetables,PAPAYA,papita.jpg,JPEG,400,400,1.0,24.8,0.02,white,ph
+Vegetables,GUAVA,amrood.jpg,JPEG,400,400,1.0,22.9,0.02,white,ph
+Vegetables,GREEN PEAS,matar.jpg,JPEG,400,400,1.0,25.5,0.03,white,ph
+Vegetables,APPLE,seb.jpg,JPEG,400,400,1.0,22.6,0.03,white,ph
+Vegetables,RED POTATO,lalaloo.jpg,JPEG,400,400,1.0,20.4,0.0,,ph in sq
+Vegetables,CORIANDER,dhaniya.jpg,JPEG,400,400,1.0,31.4,0.02,white,ph in sq
+Vegetables,SPINACH,palak.jpg,JPEG,400,400,1.0,27.6,0.03,white,ph in sq
+Vegetables,बथुआ,bathua.jpg,JPEG,400,400,1.0,18.3,0.0,,ph in sq
+Vegetables,MINT,podina.jpg,JPEG,400,400,1.0,31.1,0.03,white,ph in sq
+Vegetables,FENUGREEK LEAVES,methi.jpg,JPEG,400,400,1.0,27.6,0.38,white,ph in sq
+Vegetables,CURRY LEAVES,karipatta.jpg,JPEG,400,400,1.0,29.5,0.02,white,ph in sq
+Vegetables,BOTTLE GOURD,lauki.jpg,JPEG,400,400,1.0,16.7,0.02,white,ph in sq
+Vegetables,PUMPKIN,kaddu.jpg,JPEG,400,400,1.0,21.4,0.03,white,ph in sq
+Vegetables,BITTER GOURD,karela.jpg,JPEG,400,400,1.0,29.8,0.03,white,ph in sq
+Vegetables,RIDGE GOURD,toroi.jpg,JPEG,400,400,1.0,24.3,0.02,white,ph in sq
+Vegetables,SPONGE GOURD,gilki.jpg,JPEG,400,400,1.0,22.3,0.03,white,ph in sq
+Vegetables,LADY FINGER (OKRA),bhindi.jpg,JPEG,400,400,1.0,24.4,0.02,white,ph in sq
+Vegetables,FRENCH BEANS,beans.jpg,JPEG,400,400,1.0,25.9,0.03,white,ph in sq
+Vegetables,FLAT BEANS,semfali.jpg,JPEG,400,400,1.0,21.4,0.0,,ph in sq
+Vegetables,DRUMSTICK,sahjan.jpg,JPEG,400,400,1.0,24.8,0.02,white,ph in sq
+Vegetables,CLUSTER BEANS,gwarfali.jpg,JPEG,400,400,1.0,22.8,0.38,white,ph in sq
+Vegetables,LEMON,nimbu.jpg,JPEG,400,400,1.0,19.1,0.01,white,ph in sq
+Vegetables,CAPSICUM,shimla.jpg,JPEG,400,400,1.0,18.9,0.03,white,ph in sq
+Vegetables,BIG CHILLI,motimirch.jpg,JPEG,400,400,1.0,18.7,0.04,white,ph in sq
+Vegetables,BIG CHILLI,motamirch.jpg,JPEG,400,400,1.0,19.3,0.32,white,ph in sq
+Vegetables,CAULIFLOWER,phoolgobhi.jpg,JPEG,400,400,1.0,27.2,0.01,white,ph in sq
+Vegetables,CABBAGE,pattagobhi.jpg,JPEG,400,400,1.0,19.1,0.02,white,ph in sq
+Vegetables,BRINJAL,baingan.jpg,JPEG,400,400,1.0,20.1,0.01,white,ph in sq
+Vegetables,BHARTA BRINJAL,bhartabaingan.jpg,JPEG,400,400,1.0,21.8,0.32,white,ph in sq
+Vegetables,BEETROOT,chukandar.jpg,JPEG,400,400,1.0,24.9,0.03,white,ph in sq
+Vegetables,CARROT,gajar.jpg,JPEG,400,400,1.0,21.3,0.01,white,ph in sq
+Vegetables,RADISH,mooli.jpg,JPEG,400,400,1.0,25.0,0.03,white,ph in sq
+Vegetables,SWEET CORN,makka.jpg,JPEG,400,400,1.0,27.9,0.03,white,ph in sq
+Vegetables,AMLA,amla.jpg,JPEG,400,400,1.0,15.9,0.03,white,ph in sq
+Restaurant,AMUL MANGO LASSI 1L,b8901262151658.jpg?v=4c5bd834r4,JPEG,400,400,1.0,16.1,0.58,white,ph
+Restaurant,TANDOORI CHICKEN (PLATE),rs-tandoori-chicken-plate.jpg?v=1113,JPEG,200,200,1.0,7.8,0.0,,ph
+Restaurant,TANDOORI CHICKEN (HALF),rs-tandoori-chicken-half.jpg?v=1113,JPEG,200,200,1.0,8.2,0.0,,ph
+Restaurant,TANDOORI CHICKEN (FULL),rs-tandoori-chicken-full.jpg?v=1113,JPEG,200,200,1.0,7.8,0.0,,ph
+Restaurant,CHICKEN TIKKA,rs-chicken-tikka.jpg?v=1113,JPEG,200,200,1.0,7.8,0.0,,ph
+Restaurant,CHICKEN HARIYALI TIKKA,rs-chicken-hariyali-tikka.jpg?v=1113,JPEG,200,200,1.0,7.8,0.0,,ph
+Restaurant,CHILLI CHICKEN DRY,rs-chilli-chicken-dry.jpg?v=1113,JPEG,200,200,1.0,8.4,0.0,,ph
+Restaurant,CHICKEN CHILLI GRAVY,rs-chicken-chilli-gravy.jpg?v=1113,JPEG,200,200,1.0,8.2,0.0,,ph
+Restaurant,KADAI CHICKEN,rs-kadai-chicken.jpg?v=1113,JPEG,200,200,1.0,8.2,0.0,,ph
+Restaurant,CHICKEN CURRY,rs-chicken-curry.jpg?v=1113,JPEG,200,200,1.0,8.1,0.0,,ph
+Restaurant,CHICKEN HANDI,rs-chicken-handi.jpg?v=1113,JPEG,200,200,1.0,7.8,0.0,,ph
+Restaurant,MASALA CHICKEN,rs-masala-chicken.jpg?v=1113,JPEG,200,200,1.0,7.9,0.0,,ph
+Restaurant,GARLIC CHICKEN,rs-garlic-chicken.jpg?v=1113,JPEG,200,200,1.0,8.3,0.0,,ph
+Restaurant,BUTTER CHICKEN,rs-butter-chicken.jpg?v=1113,JPEG,200,200,1.0,8.0,0.0,,ph
+Restaurant,CHICKEN BIRYANI,rs-chicken-biryani.jpg?v=1113,JPEG,200,200,1.0,8.6,0.0,,ph
+Restaurant,HYDERABADI CHICKEN BIRYANI,rs-hyderabadi-chicken-biryani.jpg?v=1113,JPEG,200,200,1.0,9.4,0.0,,ph
+Restaurant,CHICKEN DUM BIRYANI,rs-chicken-dum-biryani.jpg?v=1113,JPEG,200,200,1.0,8.7,0.0,,ph
+Restaurant,FISH CURRY,rs-fish-curry.jpg?v=1113,JPEG,200,200,1.0,7.7,0.0,,ph
+Restaurant,FISH MASALA,rs-fish-masala.jpg?v=1113,JPEG,200,200,1.0,7.8,0.0,,ph
+Restaurant,DAL TADKA,rs-dal-tadka.jpg?v=1113,JPEG,200,200,1.0,8.2,0.0,,ph
+Restaurant,DAL FRY,rs-dal-fry.jpg?v=1113,JPEG,200,200,1.0,7.8,0.0,,ph
+Restaurant,MIX VEG,rs-mix-veg.jpg?v=1113,JPEG,200,200,1.0,7.8,0.0,,ph
+Restaurant,SEV TAMATAR,rs-sev-tamatar.jpg?v=1113,JPEG,200,200,1.0,9.3,0.0,,ph
+Restaurant,MATAR PANEER,rs-matar-paneer.jpg?v=1113,JPEG,200,200,1.0,7.8,0.0,,ph
+Restaurant,SHAHI PANEER,rs-shahi-paneer.jpg?v=1113,JPEG,200,200,1.0,7.7,0.0,,ph
+Restaurant,PANEER BUTTER MASALA,rs-paneer-butter-masala.jpg?v=1113,JPEG,200,200,1.0,8.2,0.0,,ph
+Restaurant,PANEER LABABDAR,rs-paneer-lababdar.jpg?v=1113,JPEG,200,200,1.0,8.1,0.0,,ph
+Restaurant,PANEER BHURJI,rs-paneer-bhurji.jpg?v=1113,JPEG,200,200,1.0,9.2,0.0,,ph
+Restaurant,PANEER HANDI,rs-paneer-handi.jpg?v=1113,JPEG,200,200,1.0,8.0,0.0,,ph
+Restaurant,MUSHROOM MASALA,rs-mushroom-masala.jpg?v=1113,JPEG,200,200,1.0,8.2,0.0,,ph
+Restaurant,MUSHROOM PANEER,rs-mushroom-paneer.jpg?v=1113,JPEG,200,200,1.0,7.8,0.0,,ph
+Restaurant,MUSHROOM MATAR,rs-mushroom-matar.jpg?v=1113,JPEG,200,200,1.0,8.2,0.0,,ph
+Restaurant,MUSHROOM KAJU MASALA,rs-mushroom-kaju-masala.jpg?v=1113,JPEG,200,200,1.0,8.0,0.0,,ph
+Restaurant,KAJU MASALA,rs-kaju-masala.jpg?v=1113,JPEG,200,200,1.0,7.7,0.0,,ph
+Restaurant,KAJU PANEER MASALA,rs-kaju-paneer-masala.jpg?v=1113,JPEG,200,200,1.0,7.9,0.0,,ph
+Restaurant,PANEER TIKKA,rs-paneer-tikka.jpg?v=1113,JPEG,200,200,1.0,8.2,0.0,,ph
+Restaurant,PANEER MALAI TIKKA,rs-paneer-malai-tikka.jpg?v=1113,JPEG,200,200,1.0,8.3,0.0,,ph
+Restaurant,PANEER HARIYALI TIKKA,rs-paneer-hariyali-tikka.jpg?v=1113,JPEG,200,200,1.0,8.2,0.0,,ph
+Restaurant,MANCHURIAN GRAVY,rs-manchurian-gravy.jpg?v=1113,JPEG,200,200,1.0,8.5,0.0,,ph
+Restaurant,MANCHURIAN DRY,rs-manchurian-dry.jpg?v=1113,JPEG,200,200,1.0,8.8,0.0,,ph
+Restaurant,CHILLI PANEER GRAVY,rs-chilli-paneer-gravy.jpg?v=1113,JPEG,200,200,1.0,8.3,0.0,,ph
+Restaurant,CHILLI PANEER DRY,rs-chilli-paneer-dry.jpg?v=1113,JPEG,200,200,1.0,8.8,0.0,,ph
+Restaurant,PLAIN TANDOORI ROTI,rs-plain-tandoori-roti.jpg?v=1113,JPEG,200,200,1.0,8.3,0.0,,ph
+Restaurant,BUTTER TANDOORI ROTI,rs-butter-tandoori-roti.jpg?v=1113,JPEG,200,200,1.0,8.8,0.0,,ph
+Restaurant,PLAIN NAAN,rs-plain-naan.jpg?v=1113,JPEG,200,200,1.0,7.9,0.0,,ph
+Restaurant,BUTTER NAAN,rs-butter-naan.jpg?v=1113,JPEG,200,200,1.0,8.5,0.0,,ph
+Restaurant,GARLIC NAAN,rs-garlic-naan.jpg?v=1113,JPEG,200,200,1.0,9.3,0.0,,ph
+Restaurant,LACHHA PARATHA,rs-lachha-paratha.jpg?v=1113,JPEG,200,200,1.0,8.7,0.0,,ph
+Restaurant,JEERA RICE,rs-jeera-rice.jpg?v=1113,JPEG,200,200,1.0,8.5,0.0,,ph
+Restaurant,FRIED RICE,rs-fried-rice.jpg?v=1113,JPEG,200,200,1.0,8.5,0.0,,ph
+Restaurant,VEG PULAO,rs-veg-pulao.jpg?v=1113,JPEG,200,200,1.0,8.8,0.0,,ph
+Restaurant,PLAIN RICE,rs-plain-rice.jpg?v=1113,JPEG,200,200,1.0,7.8,0.0,,ph
+Restaurant,VEG BIRYANI,rs-veg-biryani.jpg?v=1113,JPEG,200,200,1.0,9.0,0.0,,ph
+Restaurant,GREEN SALAD,rs-green-salad.jpg?v=1113,JPEG,200,200,1.0,8.1,0.0,,ph
+Restaurant,DAHI,rs-dahi.jpg?v=1113,JPEG,200,200,1.0,8.1,0.0,,ph
+Restaurant,WATER BOTTLE,rs-water-bottle.jpg?v=1113,JPEG,200,200,1.0,7.5,0.0,,ph

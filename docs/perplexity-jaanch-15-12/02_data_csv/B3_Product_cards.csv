@@ -1,0 +1,10 @@
+﻿Element,Recommendation
+Grid,2 columns on phones (about 165 px cards). 3 columns only for category tiles.
+Photo box,"Always 1:1 square, white (#fff) background for packed goods and light cream for food."
+Landscape or portrait photos,"Use object-fit: contain inside the square with a blurred, enlarged copy of the same photo behind it (CSS filter: blur(12px) on a second layer, or bake it in when exporting). Nothing is cut and there are no ugly bars. Better still, crop to square when exporting."
+Badges,"Top-left, maximum 1 badge: ""🔥 Bestseller"", ""NEW"", or ""25% OFF"". Never more than 1 per card."
+Price,"₹34 big and bold, with ~~₹40~~ MRP struck through next to it only if it's really higher. Show the % OFF badge only when it's 5% or more."
+Size,"""1 kg"" / ""500 g"" / ""250 ml"" in grey under the name, always in the same place."
+Add button,"""ADD"" (40 px tall). After tapping, it becomes a full-width ""− 1 +"" stepper, with both buttons 40 × 40 px or larger."
+Veg mark,FSSAI symbol for food items (B7).
+Name,"Title Case, 2 lines maximum, then the Hindi name on 1 line."
