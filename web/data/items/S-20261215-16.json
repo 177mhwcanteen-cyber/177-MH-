@@ -1,0 +1,168 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-16",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "✏️ नए मेन्यू-बोर्ड का नाम + पुराना नाम दोनों (विक्रम जी 15-12: 'दोनों ही नाम रखना ताकि कोई कन्फ्यूज़न ना हो'): CRISPY DOSA (ONION DOSA), CLASSIC/SPECIAL/MIX VEG UTTAPAM (पुराना नाम कोष्ठक में), VEG DELIGHT PIZZA (ONION CAPSICUM PIZZA) — वही सामान, वही भाव, दोनों नाम से खोज; पुराने बिल नहीं बदलते",
+ "items": [
+  {
+   "id": "ff-dosa-onion",
+   "name": "CRISPY DOSA (ONION DOSA)",
+   "short": "CRISPY DOSA (ONION DOSA)",
+   "upd": {
+    "name": {
+     "from": [
+      "ONION DOSA"
+     ],
+     "to": "CRISPY DOSA (ONION DOSA)"
+    },
+    "short": {
+     "from": [
+      "ONION DOSA"
+     ],
+     "to": "CRISPY DOSA (ONION DOSA)"
+    },
+    "hi": {
+     "from": [
+      "प्याज़ डोसा"
+     ],
+     "to": "क्रिस्पी डोसा (प्याज़ डोसा)"
+    },
+    "alias": {
+     "from": [
+      "onion dosa pyaz dosa प्याज डोसा"
+     ],
+     "to": "crispy dosa crispi क्रिस्पी डोसा onion dosa pyaz dosa प्याज डोसा"
+    }
+   }
+  },
+  {
+   "id": "ff-uttapam-onion",
+   "name": "CLASSIC UTTAPAM (ONION UTTAPAM)",
+   "short": "CLASSIC (ONION) UTTAPAM",
+   "upd": {
+    "name": {
+     "from": [
+      "ONION UTTAPAM"
+     ],
+     "to": "CLASSIC UTTAPAM (ONION UTTAPAM)"
+    },
+    "short": {
+     "from": [
+      "ONION UTTAPAM"
+     ],
+     "to": "CLASSIC (ONION) UTTAPAM"
+    },
+    "hi": {
+     "from": [
+      "प्याज़ उत्तपम"
+     ],
+     "to": "क्लासिक उत्तपम (प्याज़ उत्तपम)"
+    },
+    "alias": {
+     "from": [
+      "onion uttapam utapam uthappam प्याज उत्तपम"
+     ],
+     "to": "classic uttapam क्लासिक उत्तपम onion uttapam utapam uthappam प्याज उत्तपम"
+    }
+   }
+  },
+  {
+   "id": "ff-uttapam-ot",
+   "name": "SPECIAL UTTAPAM (ONION TOMATO UTTAPAM)",
+   "short": "SPECIAL UTPM (ONION TOM)",
+   "upd": {
+    "name": {
+     "from": [
+      "ONION TOMATO UTTAPAM"
+     ],
+     "to": "SPECIAL UTTAPAM (ONION TOMATO UTTAPAM)"
+    },
+    "short": {
+     "from": [
+      "ONION TOMATO UTTAPAM"
+     ],
+     "to": "SPECIAL UTPM (ONION TOM)"
+    },
+    "hi": {
+     "from": [
+      "प्याज़ टमाटर उत्तपम"
+     ],
+     "to": "स्पेशल उत्तपम (प्याज़ टमाटर उत्तपम)"
+    },
+    "alias": {
+     "from": [
+      "onion tomato uttapam utapam टमाटर उत्तपम"
+     ],
+     "to": "special uttapam स्पेशल उत्तपम onion tomato uttapam utapam टमाटर उत्तपम"
+    }
+   }
+  },
+  {
+   "id": "ff-uttapam-otc",
+   "name": "MIX VEG UTTAPAM (ONION TOMATO CAPSICUM UTTAPAM)",
+   "short": "MIX VEG UTPM (ONION CAP)",
+   "upd": {
+    "name": {
+     "from": [
+      "ONION TOMATO CAPSICUM UTTAPAM"
+     ],
+     "to": "MIX VEG UTTAPAM (ONION TOMATO CAPSICUM UTTAPAM)"
+    },
+    "short": {
+     "from": [
+      "ONION TOM CAPSICUM UTTAP"
+     ],
+     "to": "MIX VEG UTPM (ONION CAP)"
+    },
+    "hi": {
+     "from": [
+      "प्याज़ टमाटर शिमला मिर्च उत्तपम"
+     ],
+     "to": "मिक्स वेज उत्तपम (प्याज़ टमाटर शिमला मिर्च उत्तपम)"
+    },
+    "alias": {
+     "from": [
+      "onion tomato capsicum uttapam utapam शिमला मिर्च उत्तपम"
+     ],
+     "to": "mix veg uttapam मिक्स वेज उत्तपम onion tomato capsicum uttapam utapam शिमला मिर्च उत्तपम"
+    }
+   }
+  },
+  {
+   "id": "ff-pizza-onion",
+   "name": "VEG DELIGHT PIZZA (ONION CAPSICUM PIZZA)",
+   "short": "VEG DELIGHT (ONION CAP)",
+   "upd": {
+    "name": {
+     "from": [
+      "ONION CAPSICUM PIZZA",
+      "Onion Capsicum Pizza"
+     ],
+     "to": "VEG DELIGHT PIZZA (ONION CAPSICUM PIZZA)"
+    },
+    "short": {
+     "from": [
+      "ONION CAPSICUM PIZZA",
+      "Onion Capsicum Pizza"
+     ],
+     "to": "VEG DELIGHT (ONION CAP)"
+    },
+    "hi": {
+     "from": [
+      "ओनियन कैप्सिकम पिज़्ज़ा"
+     ],
+     "to": "वेज डिलाइट पिज़्ज़ा (ओनियन कैप्सिकम पिज़्ज़ा)"
+    },
+    "alias": {
+     "from": [
+      "pizza ओनियन कैप्सिकम पिज़्ज़ा"
+     ],
+     "to": "veg delight pizza वेज डिलाइट पिज़्ज़ा onion capsicum pizza ओनियन कैप्सिकम पिज़्ज़ा"
+    }
+   }
+  }
+ ]
+}
