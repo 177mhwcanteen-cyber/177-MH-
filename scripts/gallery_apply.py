@@ -4,6 +4,8 @@
 docs/gallery-chunav.json {id: {aage, peeche?}} (foto-gallery शाखा के फ़ाइल-नाम, विक्रम जी की हाँ के बाद ही) →
 web/order/g/<id>_1.jpg (आगे), <id>_2.jpg (पीछे) + web/order/g/index.json {id: गिनती}।
 web/p (ऐप की मुख्य फोटो) को यह कभी नहीं छूता। तम्बाकू कभी नहीं। हर फोटो ≤40 KB।
+15-12 (विक्रम जी): आगे वाली फोटो ऐप की मुख्य बनी (scripts/mukhya_foto.py) → पुरानी ऐप फोटो <id>_old.jpg (गैलरी में आख़िरी);
+web/order/g/meta.json {"old": [_old वाले], "pehle": [अपवाद — ऑर्डर पेज पर पहले ऐप वाली मुख्य फोटो]}।
 उपयोग: python3 scripts/gallery_apply.py <रिपो> <foto-gallery फ़ोल्डर> [--check]"""
 import json, os, shutil, sys
 
@@ -18,11 +20,22 @@ def check(repo):
     g = os.path.join(repo, "web/order/g"); bad = []
     idx = json.load(open(os.path.join(g, "index.json"), encoding="utf-8"))
     items = load_items(repo)
+    mp = os.path.join(g, "meta.json")
+    meta = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}
+    olds = set(meta.get("old", []))
+    for pid in olds | set(meta.get("pehle", [])):
+        if pid not in idx:
+            bad.append(f"meta.json: {pid} गैलरी में नहीं")
+    for pid in olds:
+        if not os.path.exists(os.path.join(g, f"{pid}_old.jpg")):
+            bad.append(f"{pid}_old.jpg नहीं है")
     for f in os.listdir(g):
-        if f == "index.json":
+        if f in ("index.json", "meta.json"):
             continue
         pid, _, n = f.rpartition("_")
-        if n not in ("1.jpg", "2.jpg"):
+        if n == "old.jpg" and pid in olds:
+            pass  # 15-12: पुरानी ऐप फोटो, गैलरी में आख़िरी
+        elif n not in ("1.jpg", "2.jpg"):
             bad.append(f"{f}: सिर्फ़ _1 (आगे) और _2 (पीछे) चलते हैं")
         if os.path.getsize(os.path.join(g, f)) > MAX_KB * 1024:
             bad.append(f"{f}: {MAX_KB} KB से बड़ी")
