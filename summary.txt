@@ -1,7 +1,6 @@
 layout exit 0
 a11y exit 0
-8
-FAIL ordershot —            ^^^^^^^^ AssertionError: ['mh@360: दुकान का नाम कटा', 'fast@360: दुकान का नाम कटा', 'sabji@360: दुकान का नाम कटा', 'rasoi-veg@360: दुकान का नाम कटा', 'rasoi-nv@360: दुकान का नाम कटा'] 
+2
 ==> out/a11y.log <==
 360 {}
 1280 {}
@@ -12,47 +11,13 @@ FAIL ordershot —            ^^^^^^^^ AssertionError: ['mh@360: दुकान
 
 ✅ डिज़ाइन-जाँच पूरी (बिना गड़बड़)
 
-==> out/t-feed.log <==
-127.0.0.1 - - [15/Dec/2026 18:03:42] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:03:42] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-✅ मेन्यू कभी बंद न हो — पूरी जाँच पास
-
-==> out/t-gallery.log <==
-✅ गैलरी नियम ठीक (हर सामान 1-2 फोटो, ≤40 KB) 
-✅ गैलरी टेस्ट पास
-
-==> out/t-khoj.log <==
-127.0.0.1 - - [15/Dec/2026 18:03:55] "GET /order/rasoi/s/rs-hyderabadi-chicken-biryani.jpg?v=1113 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:03:55] "GET /order/rasoi/s/rs-chicken-curry.jpg?v=1113 HTTP/1.1" 200 -
-✅ खोज की पूरी जाँच पास
-
-==> out/t-online.log <==
-account/live/points ok
-customer page ok
-✅ ऑनलाइन दुकान टेस्ट पास
-
 ==> out/t-ordershot.log <==
-    assert not fail, fail
-           ^^^^^^^^
-AssertionError: ['mh@360: दुकान का नाम कटा', 'fast@360: दुकान का नाम कटा', 'sabji@360: दुकान का नाम कटा', 'rasoi-veg@360: दुकान का नाम कटा', 'rasoi-nv@360: दुकान का नाम कटा']
-
-==> out/t-photo.log <==
-{'n0': 0, 'kept': 1, 'same': True, 'newer': True, 'back': True, 'isFirst': True, 'kept2': 2, 'dup': True, 'cnt': True, 'dup2': False, 'btn': True, 'rows': 2}
-✓ पुरानी फोटो बचती है + 🪞 एक फोटो कई सामान
-✅ फोटो टेस्ट पास
-
-==> out/t-rank.log <==
-127.0.0.1 - - [15/Dec/2026 18:05:27] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
-✅ rank.json ठीक — 365 सामान, सिर्फ़ क्रम
-✅ बिक्री-क्रम, खोज, नाम-पहचान, बैनर, छाँटना — पूरा पास
-
-==> out/t-saath.log <==
-127.0.0.1 - - [15/Dec/2026 18:05:37] "GET /order/rasoi/s/rs-dahi.jpg?v=1113 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:05:37] "GET /order/rasoi/s/rs-water-bottle.jpg?v=1113 HTTP/1.1" 200 -
-✅ साथ में यह भी लें — पूरी जाँच पास
+rasoi 412 sw 412 items 49 title Marwar Rasoi blank []
+rasoi 412 sw 412 items 77 title Marwar Rasoi blank ['Tandoori Starters', 'Chinese', '+2 moreNaan & Roti']
+✅ चारों टैब 360/412 — पेज आड़ा नहीं, ख़ाली डिब्बा नहीं
 
 ==> out/t-stores.log <==
-127.0.0.1 - - [15/Dec/2026 18:06:04] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:06:04] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:11:00] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:11:00] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
 ✅ तीन-दुकान ऑर्डर-पेज टेस्ट पास
-30e6ddad639ebb26424ed5ca810ed9f590c61d95 Tue Dec 15 12:36:14 UTC 2026
+31226a01440db452626dc1575b07abd7c048b90a Tue Dec 15 12:41:12 UTC 2026

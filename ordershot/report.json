@@ -2,7 +2,7 @@
  {
   "seg": "mh",
   "W": 360,
-  "cut": true,
+  "cut": false,
   "sw": 360,
   "bad": [],
   "empty": [],
@@ -30,7 +30,7 @@
  {
   "seg": "fast",
   "W": 360,
-  "cut": true,
+  "cut": false,
   "sw": 360,
   "bad": [],
   "empty": [],
@@ -47,7 +47,7 @@
  {
   "seg": "sabji",
   "W": 360,
-  "cut": true,
+  "cut": false,
   "sw": 360,
   "bad": [],
   "empty": [],
@@ -64,7 +64,7 @@
  {
   "seg": "rasoi",
   "W": 360,
-  "cut": true,
+  "cut": false,
   "sw": 360,
   "bad": [],
   "empty": [],
@@ -79,7 +79,7 @@
  {
   "seg": "rasoi",
   "W": 360,
-  "cut": true,
+  "cut": false,
   "sw": 360,
   "bad": [],
   "empty": [],
@@ -103,18 +103,7 @@
   "sw": 412,
   "bad": [],
   "empty": [],
-  "blank": [
-   "+19 moreCold Drinks & Juices",
-   "+29 moreIce Creams",
-   "+33 moreMithai & Bakery",
-   "+23 moreBath & Body",
-   "+5 moreHair Care",
-   "+13 moreCleaning & Laundry",
-   "+34 moreHome Needs",
-   "+10 morePooja Needs",
-   "+72 moreStationery",
-   "Gifts & Party"
-  ],
+  "blank": [],
   "clash": false,
   "bnw": 392,
   "slides": [
