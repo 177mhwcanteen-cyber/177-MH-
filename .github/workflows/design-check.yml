@@ -17,8 +17,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: design-check
-  cancel-in-progress: true
+  group: design-check-t
+  cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -71,7 +71,7 @@ jobs:
         run: |
           git config user.name "design-bot"; git config user.email "design-bot@users.noreply.github.com"
           cp -r out /tmp/out
-          git checkout --orphan design-jaanch && git rm -rq --cached . && git clean -fdxq -e node_modules
-          rm -rf node_modules www dist; cp -r /tmp/out/. .
+          if git fetch -q origin design-jaanch-t; then git checkout -qf -B design-jaanch-t FETCH_HEAD; else git checkout -q --orphan design-jaanch-t; fi
+          git rm -rq --cached . ; git clean -fdxq; rm -rf ./*; cp -r /tmp/out/. .
           echo "${{ github.sha }} $(date -u)" >> summary.txt
-          git add -A && git commit -qm "डिज़ाइन-जाँच का नतीजा [skip ci]" && git push -f origin design-jaanch
+          git add -A && git commit -qm "थ्रेड-जाँच का नतीजा [skip ci]" && git push origin design-jaanch-t
