@@ -1026,8 +1026,8 @@ html .ob-g>div{background:var(--surface2)}
 .tile.imgok>.em,.tile.imgok>.tbr{display:none!important}
 .qov-e{grid-column:1/-1;margin:6px;font-size:13px;color:#64748b}.qov-m{margin:0;padding:4px 12px 8px;font-size:12px;color:#64748b}
 /* 📏 15-12 (विक्रम जी का स्क्रीनशॉट: तीसरा कॉलम फ़ोन से बाहर कटा) — बड़े फ़ॉन्ट पर ⭐VIP·📒उधार·🏢संस्था पट्टी फ़ोन से चौड़ी हो जाती थी
-   और उसी के साथ पूरा बिलिंग-हिस्सा (ग्रिड भी) चौड़ा हो जाता था। अब पट्टी जगह जितनी ही रहती है (ज़्यादा हो तो आड़ी खिसके), ग्रिड हमेशा फ़ोन के अंदर। */
-html body section#p-bill:not([hidden]){grid-template-columns:minmax(0,max-content) minmax(0,1fr)!important;max-width:100%}
+   और श्रेणी-पट्टी को फ़ोन से बाहर धकेल देती थी (पेज आड़ा खिसकने लगता)। अब वह ज़्यादा से ज़्यादा 62% जगह लेती है (ज़्यादा हो तो आड़ी खिसके), ग्रिड हमेशा फ़ोन के अंदर। */
+html body section#p-bill:not([hidden]){grid-template-columns:fit-content(62%) minmax(0,1fr)!important;max-width:100%}
 html body section#p-bill>#modes.modes:not([hidden]){min-width:0!important;max-width:100%!important;overflow-x:auto;scrollbar-width:none}
 html body section#p-bill>#modes.modes::-webkit-scrollbar{display:none}
 html body section#p-bill>#grid.grid{max-width:100%;min-width:0}
