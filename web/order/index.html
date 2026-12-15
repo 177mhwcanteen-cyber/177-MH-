@@ -101,7 +101,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 12px 8px}
 .sgt{display:flex;flex-direction:column;min-width:0;max-width:130px}.sgt b{font-size:13px;line-height:1.2;font-weight:800;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.sgt span{color:var(--mut);font-size:12.5px;font-weight:700}
 .sga{flex:none;min-height:44px;min-width:64px;border:1.5px solid var(--g);background:var(--card);color:var(--g);border-radius:10px;font-weight:800;font-size:14px;padding:0 10px}.sgs{flex:none}.sgs button{min-width:40px;min-height:40px}
 .sgc.mini{padding:4px 4px 4px 10px}.sgc.mini .sgt{max-width:150px}
-body.sgon #m{padding-bottom:150px}
+body.sgon #m{padding-bottom:150px}.sgnote{font-size:12px;color:var(--mut);padding:2px 12px 0}
 .adr2 .sgc{flex:0 0 auto}.fgt{position:fixed;bottom:0;left:0;right:0;margin:0;max-width:720px;margin-inline:auto;padding-bottom:calc(12px + env(safe-area-inset-bottom))!important;background:var(--card);border-top:2px solid var(--g);border-radius:16px 16px 0 0;padding:12px;box-shadow:0 -8px 24px rgba(0,0,0,.18);z-index:30}.fgt h3{margin:0 0 8px;font-size:16px}.fgt h3 small{font-weight:600;color:var(--mut)}.fgt .place{margin-top:10px;width:100%;position:static}
 .agn{display:flex;align-items:center;gap:10px;margin:8px 12px 2px;padding:10px 10px 10px 12px;border-radius:14px;background:var(--card);box-shadow:var(--sh)}.agn>span{font-size:22px}.agn div{flex:1;min-width:0;display:flex;flex-direction:column}.agn small{color:var(--mut);font-weight:700;font-size:12px}.agn b{font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agn button{flex:none;min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;font-weight:800;padding:0 14px}
 .flb{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:8px 2px 3px}
@@ -287,7 +287,7 @@ const TX={mh:[{s:"Grocery & Kitchen",h:"किराना और रसोई",
   ["vtikka","Tandoori Starters","🔥",i=>i.veg&&i.c==="veg"&&has(i,/TIKKA/)],["vchin","Chinese","🥢",i=>i.veg&&i.c==="veg"&&has(i,/MANCHURIAN|CHILLI/)],
   ["veg2","More Veg","🥘",i=>i.c==="veg"]]},
  {s:"Non-Veg",h:"मांसाहारी",nv:1,c:[
-  ["ctand","Tandoori Chicken","🍢",i=>i.c==="nonveg"&&has(i,/TANDOORI|TIKKA/)],["cchin","Chilli Chicken","🌶️",i=>i.c==="nonveg"&&has(i,/CHILLI/)],
+  ["ctand","Tandoori Chicken","🍢",i=>i.c==="nonveg"&&has(i,/TANDOORI|TIKKA/)],["cchin","Chinese · Chilli Chicken","🌶️",i=>i.c==="nonveg"&&has(i,/CHILLI|FRIED RICE|NOODLE|MANCHURIAN/)],
   ["ccurry","Chicken Curries","🍗",i=>i.c==="nonveg"],["biryani","Chicken Biryani","🍛",i=>i.c==="biryani"],["fish","Fish","🐟",i=>i.c==="fish"]]},
  {s:"Breads, Rice & More",h:"रोटी, चावल और साथ में",c:[["bread","Naan & Roti","🫓",i=>i.c==="bread"],["rice","Rice & Pulao","🍚",i=>i.c==="rice"],["extra","Salad, Dahi & Water","🥗",i=>i.c==="extra"]]}]};
 const secs=st=>{const A=TX[st]||TX.mh;return st!=="rasoi"?A:VEG==="nonveg"?[...A.filter(x=>x.nv),...A.filter(x=>!x.nv)]:[...A.filter(x=>x.v),...A.filter(x=>!x.v&&!x.nv),...A.filter(x=>x.nv)]};
@@ -399,7 +399,7 @@ function catsOf(st){return [["all","All",st==="sabji"?"🥬":st==="rasoi"?"🍽�
 function waPh(){return String((window.SE_CONFIG||{}).wa||CF.phone||(R&&R.phone)||"").replace(/\D/g,"").slice(-10)}
 function waBtn(){const w=$("#waf"),ph=waPh();if(!w)return;w.hidden=!ph;if(ph)w.href="https://wa.me/91"+ph+"?text="+encodeURIComponent("Hello "+((STS[SEG||"mh"]||{}).n||"")+", I want to order / ask about ")}
 function heads(){waBtn();const sw=$("#stores");if(sw)sw.innerHTML=SEG?Object.entries(STS).filter(([k])=>stOn(k)).map(([k,v])=>{const n=L.filter(i=>stOf(i)===k&&Q[i.id]>0).length;return `<button type="button" data-st="${k}" aria-pressed="${SEG===k}">${v.ic} ${v.t}${n?`<i>${n}</i>`:""}</button>`}).join(""):"";
-  const vg=$("#vegbar");if(vg){vg.hidden=SEG!=="rasoi";vg.innerHTML=SEG==="rasoi"?`<button type="button" data-veg="veg" aria-pressed="${VEG==="veg"}"><i class="vd v big"></i><span>Veg only<small>सिर्फ़ वेज</small></span></button><button type="button" data-veg="nonveg" aria-pressed="${VEG==="nonveg"}"><i class="vd nv big"></i><span>Non-veg + Veg<small>नॉन-वेज भी</small></span></button><a class="vgm vgi" href="marwar-rasoi-menu.pdf" download="Marwar-Rasoi-Menu.pdf" target="_blank" rel="noopener" aria-label="Menu PDF" title="Menu PDF">📖</a>${rasoiOpen()?"":`<div class="vgr"><span class="vgc">🌙 Kitchen opens ${esc(((RJ&&RJ.shop&&RJ.shop.hours)||[]).map(h=>h[0]+"–"+h[1]).join(" & "))}</span></div>`}`:""}
+  const vg=$("#vegbar");if(vg){vg.hidden=SEG!=="rasoi";vg.innerHTML=SEG==="rasoi"?`<button type="button" data-veg="veg" aria-pressed="${VEG==="veg"}"><i class="vd v big"></i><span>Veg only<small>सिर्फ़ वेज</small></span></button><button type="button" data-veg="nonveg" aria-pressed="${VEG==="nonveg"}"><i class="vd nv big"></i><span>Non-veg + Veg<small>नॉन-वेज भी</small></span></button><a class="vgm vgi" href="marwar-rasoi-menu.pdf" download="Marwar-Rasoi-Menu.pdf" target="_blank" rel="noopener" aria-label="Menu PDF" title="Menu PDF">📖</a>`:""}/* 15-12 (विक्रम जी): खुलने का समय एक ही जगह — नीचे वाली पीली पट्टी (rsState) */
   const C2=catsOf(SEG||"mh"),have=new Set(L.filter(i=>stOf(i)===(SEG||"mh")&&vegOk(i)).map(ocat));if(!C2.some(c=>c[0]===cat))cat="all";
   $("#cats").hidden=!SEG;$("#cats").innerHTML=C2.filter(c=>c[0]==="all"||have.has(c[0])).map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${cat===c[0]}">${c[2]} ${c[1]}</button>`).join("");
   /* 📐 दुकान का नाम ऊपर की पीली पट्टी में ही (अलग बैनर नहीं — जगह बचे) */
@@ -580,7 +580,8 @@ const vegOk=i=>!(i&&stOf(i)==="rasoi"&&VEG==="veg"&&!i.veg);
 /* 🍽️ 15-12 (विक्रम जी): "साथ में अक्सर लिया जाता है" — रसोई के असली बिलों से (web/order/rasoi-saath.json: items[id].saath, items[id].roti, nvAlso, popular)।
    डिश जोड़ते ही नीचे पट्टी: रोटी उतनी जितनी 1 प्लेट के साथ आम (प्लेट 2 तो दुगनी) + 2–4 साथ वाले सामान + एक कोल्ड ड्रिंक (177 की, बिल अलग)।
    🟢 वेज चुना हो या कार्ट में सिर्फ़ वेज → कोई नॉन-वेज सुझाव नहीं। जो कार्ट में है वह नहीं। ग्राहक का इतिहास सिर्फ़ इसी फ़ोन में (localStorage)। */
-let RSA=null,SGL="",FGS=0;fetch("rasoi-saath.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){RSA=j;if(SEG==="rasoi")bar()}}).catch(()=>{});
+let RSA=null,SGL="",FGS=0,SGV=0,SGY=0;/* SGV: पट्टी दिखे — डिश जोड़ते ही; स्क्रॉल करते ही छिपे ताकि नीचे की टाइलें न ढके (कार्ट में सुझाव रहते हैं) */
+addEventListener("scroll",()=>{if(SGV&&Math.abs(scrollY-SGY)>80&&Date.now()-sgTouch>1500){SGV=0;bar()}},{passive:true});fetch("rasoi-saath.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){RSA=j;if(SEG==="rasoi")bar()}}).catch(()=>{});
 const rsI=id=>L.find(x=>x.id===id&&x.k!==0);
 const cartRs=()=>L.filter(i=>stOf(i)==="rasoi"&&Q[i.id]>0);
 const vegOnly=()=>VEG!=="nonveg"||(cartRs().length&&cartRs().every(i=>i.veg));
@@ -618,7 +619,7 @@ function againH(){const o=LS.get("mh_orders",[]).find(x=>x&&x.shop==="rasoi"&&(x
   return `<div class="agn"><span>🔁</span><div><small>पिछली बार · Last time</small><b>${esc(t)}</b></div><button type="button" data-ag1="${esc(o.id)}">फिर से</button></div>`}
 const nmS=i=>String(i.n||"").toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/\s*\(.*\)$/,"").slice(0,22);
 function bar(){const n=cnt(),b=$("#cbar");LS.set("mh_cart",Q);b.hidden=!n;
-  {let g=$("#rsg");if(!g){g=document.createElement("div");g.id="rsg";g.className="rsg";g.setAttribute("role","group");g.setAttribute("aria-label","Add roti");b.before(g)}const h=n&&SEG==="rasoi"&&!$("#ov .sheet")?rsgH():"";if(g.innerHTML!==h){g.innerHTML=h;if(h)sgRun()}g.hidden=!h;document.body.classList.toggle("sgon",!!h)}
+  {let g=$("#rsg");if(!g){g=document.createElement("div");g.id="rsg";g.className="rsg";g.setAttribute("role","group");g.setAttribute("aria-label","Add roti");b.before(g)}const h=n&&SEG==="rasoi"&&SGV&&!$("#ov .sheet")?rsgH():"";if(g.innerHTML!==h){g.innerHTML=h;if(h)sgRun()}g.hidden=!h;document.body.classList.toggle("sgon",!!h)}
   if(!n)return;const t=tot();$("#cbN").textContent=n+(n>1?" items · ":" item · ")+rs(t);
   const f=mode()==="d"?"🛵 Free delivery · no minimum":"🏪 Pickup from shop";$("#cbS").textContent=f}
 function bump(id,dir){const i=L.find(x=>x.id===id);if(!i||i.k===0)return;const s=stepOf(i.u);let q=Math.round(((Q[id]||0)+dir*s)*100)/100;
@@ -628,7 +629,7 @@ document.addEventListener("click",e=>{const sb=e.target.closest("[data-st]"),vb=
   if(vb){VEG=vb.dataset.veg;LS.set("mh_veg",VEG);T3=null;close();heads();draw();return}
   const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");
   const w=e.target.closest("[data-w]");if(w&&CF.on!==false){Q[w.dataset.wi]=+w.dataset.w;LS.set("mh_cart",Q);draw();return}
-  if(p||m){const id=(p||m).dataset[p?"p":"m"];bump(id,p?1:-1);if(p&&/^rs-/.test(id)&&!(e.target.closest("#rsg"))){const i=L.find(x=>x.id===id);if(i&&i.c!=="bread"&&i.c!=="extra"){SGL=id;try{sessionStorage.removeItem("rsgx")}catch(y){}}}if(e.target.closest("#ov"))cart();else draw();return}
+  if(p||m){const id=(p||m).dataset[p?"p":"m"];bump(id,p?1:-1);if(p&&/^rs-/.test(id)&&!(e.target.closest("#rsg"))){const i=L.find(x=>x.id===id);if(i&&i.c!=="bread"&&i.c!=="extra"){SGL=id;try{sessionStorage.removeItem("rsgx")}catch(y){}}if(i){SGV=1;SGY=scrollY}}if(e.target.closest("#ov"))cart();else draw();return}
   const ss=e.target.closest("[data-sst]");if(ss){SEG=ss.dataset.sst;LS.set("mh_seg",SEG);cat="all";heads();draw();scrollTo({top:0,behavior:"smooth"});return}
   {const x=e.target.closest("[data-rsgx]");if(x){try{sessionStorage.setItem("rsgx",x.dataset.rsgx)}catch(y){}bar();return}}
   {const pn=e.target.closest("[data-pn]");if(pn&&CF.on!==false){const id=pn.dataset.pn;Q[id]=(Q[id]||0)+(+pn.dataset.n||1);LS.set("mh_cart",Q);try{navigator.vibrate&&navigator.vibrate(12)}catch(y){}if(e.target.closest("#ov"))cart();else draw();return}}

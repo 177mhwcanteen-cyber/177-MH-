@@ -489,6 +489,16 @@
    "p": "order/rasoi/rs-chicken-hariyali-tikka.jpg?v=1113"
   },
   {
+   "id": "rs-chicken-fried-rice",
+   "n": "CHICKEN FRIED RICE",
+   "hi": "चिकन फ्राइड राइस",
+   "s": 220,
+   "u": "pl",
+   "c": "nonveg",
+   "veg": false,
+   "em": "🍚"
+  },
+  {
    "id": "rs-plain-tandoori-roti",
    "n": "PLAIN TANDOORI ROTI",
    "hi": "तंदूरी रोटी",
@@ -679,6 +689,16 @@
    "p": "order/rasoi/rs-dahi.jpg?v=1113"
   },
   {
+   "id": "rs-mix-veg-raita",
+   "n": "MIX VEG RAITA",
+   "hi": "मिक्स वेज रायता",
+   "s": 40,
+   "u": "pc",
+   "c": "extra",
+   "veg": true,
+   "em": "🥣"
+  },
+  {
    "id": "rs-water-bottle",
    "p": "order/rasoi/rs-water-bottle.jpg?v=1113",
    "n": "WATER BOTTLE",
@@ -689,5 +709,5 @@
    "em": "💧"
   }
  ],
- "updated": "2026-11-11"
+ "updated": "2026-12-15"
 }
