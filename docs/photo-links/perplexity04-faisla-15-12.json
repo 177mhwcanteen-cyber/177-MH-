@@ -1,0 +1,127 @@
+{
+ "b8906073774270": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0002 साफ़ डिब्बा"
+ },
+ "b8906073775147": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0003 वही किट"
+ },
+ "b8908000034457": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "gallery",
+  "why": "G0004 GALLERY-ONLY"
+ },
+ "b8904411801831": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "gallery",
+  "why": "G0006 OK-MAIN था, पर रंग अलग (नीला-पीला) और मेज़ पर, इसलिए सिर्फ़ गैलरी"
+ },
+ "b8908000034266": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0007 साफ़"
+ },
+ "g-doms-inxtra-ball-pen-black-pc": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "gallery",
+  "why": "G0011 GALLERY-ONLY"
+ },
+ "g-doms-refilo-permanent-marker-pc": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0015 एक मार्कर, साफ़"
+ },
+ "b8904411812677": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0018 वही किट"
+ },
+ "b8906079510162": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0032 वही सफ़ेद पाउच"
+ },
+ "b8906079510407": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0033 वही हरा पाउच"
+ },
+ "b8901262151306": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0047 साफ़ कैन (यही फोटो पहले उतर चुकी थी)"
+ },
+ "b8901262200677": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main+back",
+  "why": "G0049 साफ़ पाउच + पीछे की"
+ },
+ "b8901262200028": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "gallery",
+  "why": "G0050 GALLERY-ONLY"
+ },
+ "b8901262176446": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0053 वही कुल्फ़ी"
+ },
+ "b8901262030571": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "gallery",
+  "why": "G0055 GALLERY-ONLY (डिब्बा, जार नहीं)"
+ },
+ "b8901262177139": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0057 साफ़ कोन (यही फोटो पहले उतर चुकी थी)"
+ },
+ "b8901262300568": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0058 साफ़ कोन"
+ },
+ "b8901262300612": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0060 साफ़ कप"
+ },
+ "g-everest-chaat-masala-100g": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0063 साफ़ डिब्बा"
+ },
+ "b8901786090501": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main+back",
+  "why": "G0064 साफ़ डिब्बा + पीछे की"
+ },
+ "g-everest-chicken-masala-100g": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0065 साफ़ डिब्बा"
+ },
+ "b8906015342338": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "main",
+  "why": "G0068 साफ़ बोतल"
+ },
+ "b38678984326": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "hold",
+  "why": "G0031 लिंक नहीं मिला"
+ },
+ "b8906079510322": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "hold",
+  "why": "G0034 लिंक नहीं मिला"
+ },
+ "b8906079510452": {
+  "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
+  "kya": "hold",
+  "why": "G0037 लिंक नहीं मिला"
+ }
+}

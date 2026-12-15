@@ -1,0 +1,225 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-03",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 2026-12-15: perplexity04-faisla-15-12.json की जाँची हुई कंपनी फोटो अब मुख्य — upd ph; पुरानी web/order/g/<id>_old.jpg में",
+ "items": [
+  {
+   "id": "b8906073774270",
+   "name": "DOMS AQUA COLOUR CAKES 12 SHADES",
+   "short": "DOMS AQUA COLOUR CAKES 1",
+   "upd": {
+    "ph": {
+     "from": "4402f7b4",
+     "to": "efb82ecc"
+    }
+   }
+  },
+  {
+   "id": "b8906073775147",
+   "name": "DOMS ART STROKES ART KIT",
+   "short": "DOMS ART STROKES ART KIT",
+   "upd": {
+    "ph": {
+     "from": "a6d7dc88",
+     "to": "6bdbab65"
+    }
+   }
+  },
+  {
+   "id": "b8908000034266",
+   "name": "DOMS EXTRA LONG PENCIL SHARPENER",
+   "short": "DOMS EXTRA LONG PENCIL S",
+   "upd": {
+    "ph": {
+     "from": "93b72a5e",
+     "to": "54dbda8f"
+    }
+   }
+  },
+  {
+   "id": "g-doms-refilo-permanent-marker-pc",
+   "name": "DOMS REFILO PERMANENT MARKER PEN",
+   "short": "DOMS REFILO PERMANENT MA",
+   "upd": {
+    "ph": {
+     "from": "1887c639",
+     "to": "e96d668e"
+    }
+   }
+  },
+  {
+   "id": "b8904411812677",
+   "name": "DOMS SUPERMAN STATIONERY KIT",
+   "short": "DOMS SUPERMAN STATIONERY",
+   "upd": {
+    "ph": {
+     "from": "489d8f30",
+     "to": "059518da"
+    }
+   }
+  },
+  {
+   "id": "b8906079510162",
+   "name": "20-20 DIVINE ROASTED & SALTED PISTACHIOS",
+   "short": "20-20 DIVINE ROASTED & S",
+   "upd": {
+    "ph": {
+     "from": [
+      "4b641fe3",
+      "51954933"
+     ],
+     "to": "9c79d953"
+    }
+   }
+  },
+  {
+   "id": "b8906079510407",
+   "name": "20-20 DIVINE ROASTED & SALTED PISTACHIOS CALIFORNIA JUMBO 250 G",
+   "short": "20-20 DIVINE ROASTED & S",
+   "upd": {
+    "ph": {
+     "from": [
+      "afff8384",
+      "7d55ac50"
+     ],
+     "to": "aa4d36da"
+    }
+   }
+  },
+  {
+   "id": "b8901262151306",
+   "name": "AMUL KOOL CAFE CLASSIC 200 ML CAN",
+   "short": "AMUL KOOL CAFE CLASSIC 2",
+   "upd": {
+    "ph": {
+     "from": [
+      "b7023b5a",
+      "d1798564"
+     ],
+     "to": "34ec05d0"
+    }
+   }
+  },
+  {
+   "id": "b8901262200677",
+   "name": "AMUL MASTI DAHI 1 KG POUCH",
+   "short": "AMUL MASTI DAHI 1 KG POU",
+   "upd": {
+    "ph": {
+     "from": [
+      "11caf8dd",
+      "6ca1b364"
+     ],
+     "to": "6cd32e54"
+    }
+   }
+  },
+  {
+   "id": "b8901262176446",
+   "name": "AMUL PISTA MALAI KULFI 60 ML",
+   "short": "AMUL PISTA MALAI KULFI 6",
+   "upd": {
+    "ph": {
+     "from": [
+      "ca3457bf",
+      "697597d1"
+     ],
+     "to": "fc91d426"
+    }
+   }
+  },
+  {
+   "id": "b8901262177139",
+   "name": "AMUL TRICONE CHOCO CRUNCH 120 ML",
+   "short": "AMUL TRICONE CHOCO CRUNC",
+   "upd": {
+    "ph": {
+     "from": [
+      "b734b319",
+      "a92cd147"
+     ],
+     "to": "0e0b0baf"
+    }
+   }
+  },
+  {
+   "id": "b8901262300568",
+   "name": "AMUL TRICONE CHOCOLATE GOLD 120 ML",
+   "short": "AMUL TRICONE CHOCOLATE G",
+   "upd": {
+    "ph": {
+     "from": [
+      "b3b45d75",
+      "dc7436f3"
+     ],
+     "to": "8b2edcea"
+    }
+   }
+  },
+  {
+   "id": "b8901262300612",
+   "name": "AMUL TRU TENDER COCONUT ICE CREAM CUP 125 ML",
+   "short": "AMUL TRU TENDER COCONUT ",
+   "upd": {
+    "ph": {
+     "from": [
+      "3c6d28d4",
+      "9b4b9ab1"
+     ],
+     "to": "b1378591"
+    }
+   }
+  },
+  {
+   "id": "g-everest-chaat-masala-100g",
+   "name": "EVEREST CHAAT MASALA 100G",
+   "short": "EVEREST CHAAT MASALA 100",
+   "upd": {
+    "ph": {
+     "from": "990efe3e",
+     "to": "a1258093"
+    }
+   }
+  },
+  {
+   "id": "b8901786090501",
+   "name": "EVEREST CHHOLE MASALA 50 G",
+   "short": "EVEREST CHHOLE MASALA 50",
+   "upd": {
+    "ph": {
+     "from": "3e711410",
+     "to": "64185833"
+    }
+   }
+  },
+  {
+   "id": "g-everest-chicken-masala-100g",
+   "name": "EVEREST CHICKEN MASALA 100G",
+   "short": "EVEREST CHICKEN MASALA 1",
+   "upd": {
+    "ph": {
+     "from": "bc331240",
+     "to": "6134a4f4"
+    }
+   }
+  },
+  {
+   "id": "b8906015342338",
+   "name": "EVEREST DARK SOYA SAUCE 200 G",
+   "short": "EVEREST DARK SOYA SAUCE ",
+   "upd": {
+    "ph": {
+     "from": [
+      "452c58bf",
+      "f3a7de53"
+     ],
+     "to": "1d321fd3"
+    }
+   }
+  }
+ ]
+}
