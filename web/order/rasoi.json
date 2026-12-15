@@ -523,7 +523,7 @@
   {
    "id": "rs-plain-naan",
    "n": "PLAIN NAAN",
-   "s": 40,
+   "s": 35,
    "u": "pc",
    "c": "bread",
    "veg": true,
@@ -681,7 +681,7 @@
    "id": "rs-dahi",
    "n": "DAHI",
    "hi": "दही",
-   "s": 40,
+   "s": 35,
    "u": "pc",
    "c": "extra",
    "veg": true,

@@ -19,6 +19,7 @@ for k, v in SA["items"].items():
     for x in v.get("saath", []): assert x in RM, (k, x)
     if RM[k].get("veg"): assert all(RM[x].get("veg") for x in v.get("saath", [])), ("वेज के साथ नॉन-वेज", k)
 # 15-12 (विक्रम जी): Mix Veg Raita ₹40 (वेज), Chicken Fried Rice ₹220 (नॉन-वेज, Chinese), Dahi के साथ Raita
+assert RM["rs-plain-naan"]["s"] == 35 and RM["rs-dahi"]["s"] == 35 and RM["rs-chicken-biryani"]["s"] == 219  # 15-12 विक्रम जी: बिल वाला भाव
 assert RM["rs-mix-veg-raita"]["s"] == 40 and RM["rs-mix-veg-raita"]["veg"] is True
 assert RM["rs-chicken-fried-rice"]["s"] == 220 and RM["rs-chicken-fried-rice"]["veg"] is False and RM["rs-chicken-dum-biryani"]["s"] == 239
 for k, v in SA["items"].items():
