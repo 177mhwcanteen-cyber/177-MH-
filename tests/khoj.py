@@ -6,6 +6,8 @@ import asyncio, json, os, sys, threading, http.server, functools
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H)
 from playwright.async_api import async_playwright
 WWW, SHOTS = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(SHOTS, exist_ok=True)
+if os.environ.get("GITHUB_ACTIONS") and os.path.isdir("out"): SHOTS = os.path.abspath(os.path.join("out", "khoj"))  # GitHub पर स्क्रीनशॉट नतीजे में
+os.makedirs(SHOTS, exist_ok=True)
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8795), functools.partial(http.server.SimpleHTTPRequestHandler, directory=WWW))
 srv.RequestHandlerClass.log_message = lambda *a: None
 threading.Thread(target=srv.serve_forever, daemon=True).start()
