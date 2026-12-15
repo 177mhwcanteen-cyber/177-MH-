@@ -307,10 +307,13 @@ const vis=i=>{const H=CF.hide||{};return !((H.i||[]).includes(i.id)||(H.c||[]).i
 function build(){mkLR();L=[...LM,...LX,...LR].filter(vis);BST=null;Object.keys(Q).forEach(id=>{const i=L.find(x=>x.id===id);if(!i&&(LM.length&&LX.length&&LR.length))delete Q[id]});heads();draw()}
 /* 🖼️ 14-12 रात (विक्रम जी): सामान की फोटो पर टैप → उसकी आगे + पीछे की फोटो (order/g/<id>_1.jpg आगे, _2.jpg पीछे, हर एक ≤40 KB), खिसकाकर देखें। 📜 पक्का नियम (विक्रम जी 15-12): हर सामान की ज़्यादा से ज़्यादा 2 फोटो — GitHub की सीमा न टूटे।
    सूची g/index.json ({id: फोटो-गिनती}) पहले टैप पर ही आती है और फोटो loading=lazy — पेज हल्का रहे; ऐप की बिलिंग इन्हें कभी नहीं खोलती */
-let GI=null;const gIdx=async()=>{if(GI)return GI;try{const r=await fetch("g/index.json",{cache:"no-cache"});GI=r.ok?await r.json():{}}catch(e){GI={}}return GI};
-async function gal(id){const i=L.find(x=>x.id===id);if(!i)return;const G=await gIdx(),n=Math.min(+G[id]||0,2);
-  const S=n?Array.from({length:n},(_,k)=>"g/"+encodeURIComponent(id)+"_"+(k+1)+".jpg"):photo(i)?[photo(i)]:[];if(!S.length)return;
-  sheet(esc(i.n),`<div class="gal">${S.map((s,k)=>`<img src="${esc(s)}" alt="${esc(i.n)} — ${k?"back":"front"}" loading="lazy" decoding="async">`).join("")}</div>${S.length>1?`<p class="hint gdot">⇆ Swipe · Front / Back</p>`:""}<p class="hint gdot">${esc(i.sz||SZ(i)||"")} · <b>${rs(i.s)}</b></p>`)}
+/* 📸 15-12 (विक्रम जी): आगे वाली फोटो अब ऐप की मुख्य भी; पुरानी ऐप फोटो g/<id>_old.jpg गैलरी में आख़िरी (g/meta.json "old");
+   अपवाद (meta "pehle") पर पहले ऐप वाली मुख्य फोटो, फिर नई */
+let GI=null,GM=null;const gIdx=async()=>{if(GI)return GI;try{const[r,m]=await Promise.all([fetch("g/index.json",{cache:"no-cache"}),fetch("g/meta.json",{cache:"no-cache"}).catch(()=>null)]);GI=r.ok?await r.json():{};GM=m&&m.ok?await m.json():{}}catch(e){GI={};GM=GM||{}}return GI};
+async function gal(id){const i=L.find(x=>x.id===id);if(!i)return;const G=await gIdx(),n=Math.min(+G[id]||0,2),M=GM||{},has=(k)=>Array.isArray(M[k])&&M[k].includes(id);
+  let S=n?Array.from({length:n},(_,k)=>"g/"+encodeURIComponent(id)+"_"+(k+1)+".jpg"):photo(i)?[photo(i)]:[];if(!S.length)return;
+  if(n&&has("pehle")&&photo(i))S=[photo(i),...S];if(n&&has("old"))S=[...S,"g/"+encodeURIComponent(id)+"_old.jpg"];
+  sheet(esc(i.n),`<div class="gal">${S.map((s,k)=>`<img src="${esc(s)}" alt="${esc(i.n)} — photo ${k+1}" loading="lazy" decoding="async">`).join("")}</div>${S.length>1?`<p class="hint gdot">⇆ Swipe · ${S.length} photos</p>`:""}<p class="hint gdot">${esc(i.sz||SZ(i)||"")} · <b>${rs(i.s)}</b></p>`)}
 document.addEventListener("click",e=>{const ph=e.target.closest(".t .ph");if(!ph||e.target.closest("#ov"))return;const f=ph.closest(".t")&&ph.closest(".t").querySelector("[data-fav]");if(f)gal(f.dataset.fav)});
 const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
 /* रसोई की फोटो: टाइल छोटी है → 200px वाली हल्की नकल (order/rasoi/s/, scripts/rasoi_thumbs.py) — पेज जल्दी खुले */
