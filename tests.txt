@@ -1,1 +1,8 @@
+PASS feed
+PASS gallery
 FAIL khoj —        - waiting 500ms  
+PASS online
+PASS ordershot
+PASS photo
+PASS rank
+PASS stores
