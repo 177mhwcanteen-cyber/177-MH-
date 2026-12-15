@@ -1,0 +1,55 @@
+/* 🎨 बिलिंग-प्रीमियम-रूप — मॉकअप v1 (15-12-2026). सिर्फ़ html.prem पर लगता है; हटाओ तो पुराना रूप।
+   सीख ऑर्डर-पेज (web/order) से: कार्ड 16px गोल + दो-परत हल्की छाया, फोटो कार्ड के अंदर 6px हटकर 12px गोल,
+   पीछे उसी फोटो की धुंधली भराई (blur 14px, .55), आगे पूरी फोटो contain + हल्की drop-shadow, नाम 2 लाइन CAPITAL,
+   भाव मोटा 15px + कटा MRP नीचे, "+ Add" सफ़ेद पिल हरी किनारी, ऑफ़र = टाँगा हुआ बिल्ला (केसरिया, नीचे दाँतेदार)। */
+
+/* ── 1. बिलिंग ग्रिड की टाइल ── */
+html.prem body #grid .card{border-radius:16px!important;border:1px solid var(--line)!important;background:var(--surface)!important;
+  box-shadow:0 1px 2px rgba(16,24,20,.06),0 4px 14px rgba(16,24,20,.07)!important;overflow:hidden}
+html.prem[data-theme="dark"] body #grid .card{box-shadow:none!important}
+html.prem body #grid .card .tile{margin:6px 6px 0!important;border-radius:12px!important;overflow:hidden!important;width:auto!important;
+  background:color-mix(in srgb,var(--ink) 4%,var(--surface))!important}
+html.prem body #grid .card .tile .phbg{inset:-14%!important;filter:blur(14px) saturate(1.1)!important;opacity:.55!important}
+html.prem body #grid .card .tile.hasimg:not(.food) img{inset:5%!important;width:90%!important;height:90%!important;padding:0!important;object-fit:contain!important;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.14))!important}
+html.prem body #grid .card .tile.food img{object-fit:cover!important}
+html.prem body #grid .card .nm{font-size:12.5px!important;line-height:1.22!important;font-weight:700!important;letter-spacing:.1px}
+html.prem body #grid .card .pr .pv b,html.prem body #grid .card .pr>b{font-size:15px!important;font-weight:900!important;font-variant-numeric:tabular-nums}
+html.prem body #grid .card .pr s{font-size:11px!important;color:var(--muted)!important}
+html.prem body #grid .card .addb{background:var(--surface)!important;color:var(--leaf)!important;border:1.5px solid var(--leaf)!important;border-radius:10px!important;
+  min-height:38px!important;font-weight:900!important;letter-spacing:.3px;box-shadow:0 1px 3px color-mix(in srgb,var(--leaf) 25%,transparent)!important}
+html.prem body #grid .card .cstep{border-radius:10px!important;min-height:38px!important;box-shadow:0 2px 6px color-mix(in srgb,var(--leaf) 30%,transparent)}
+/* ऑफ़र: फोटो के ऊपर-बाएँ टाँगा हुआ बिल्ला (केसरिया = पैसा), नीचे दाँतेदार किनारी */
+html.prem body #grid .card .tile .offr{left:8px!important;top:0!important;bottom:auto!important;flex-direction:column;align-items:center;gap:0!important;
+  padding:4px 4px 5px!important;border-radius:0 0 7px 7px!important;background:var(--accent)!important;color:var(--haldi-ink,#2a1d00)!important;
+  font:900 10.5px/1.05 var(--f-body)!important;box-shadow:0 2px 5px rgba(0,0,0,.18)!important;overflow:visible!important;text-align:center;max-width:44px!important;white-space:normal!important}
+html.prem body #grid .card .tile .offr s{display:none!important}
+html.prem body #grid .card .tile .offr::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;
+  background:radial-gradient(circle at 4px -1px,transparent 3.5px,var(--accent) 4px) 0 0/8px 5px repeat-x}
+html.prem body #grid .card .stk,html.prem body #grid .card .rkb{border-radius:99px!important}
+/* खोज-पॉपअप की छोटी टाइलें भी वैसी ही, पर कसी */
+html.prem.spl-q body #grid .card{border-radius:13px!important}
+html.prem.spl-q body #grid .card .tile{margin:4px 4px 0!important;border-radius:10px!important}
+
+/* ── 2. स्कैन-ट्रे और बिल-शीट की पंक्तियों की फोटो: गोल 10px, धुंधली भराई जैसा हल्का पीछा ── */
+html.prem body #ctray .cti,html.prem body #ctray .ctr img,html.prem body .sheet .bl-ph,html.prem body .sheet .ln .tile{border-radius:10px!important;
+  background:color-mix(in srgb,var(--ink) 5%,var(--surface))!important;box-shadow:inset 0 0 0 1px var(--line)}
+html.prem body #ctray{border-radius:18px 18px 0 0!important}
+
+/* ── 3. ⚡ फास्ट फूड / 🥡 डिस्पोज़ल / 🍬 मिठाई शीट की टाइलें ── */
+html.prem body .ff-sh .ff-t,html.prem body .dp-sh .ff-t{border-radius:16px!important;border:1px solid var(--line)!important;
+  box-shadow:0 1px 2px rgba(16,24,20,.06),0 4px 14px rgba(16,24,20,.07)!important}
+html.prem[data-theme="dark"] body .ff-sh .ff-t,html.prem[data-theme="dark"] body .dp-sh .ff-t{box-shadow:none!important}
+html.prem body .ff-sh .ff-ph{margin:6px 6px 0!important;border-radius:12px!important;overflow:hidden!important}
+html.prem body .ff-sh .ff-ph img{object-fit:cover!important}
+html.prem body .ff-sh .ff-pr{font-size:15px!important;font-weight:900!important}
+html.prem body .ff-sh .ff-add{border-radius:10px!important;min-height:38px!important}
+html.prem body .mt-b{border-radius:16px!important;border:1px solid var(--line)!important;background:var(--surface)!important;
+  box-shadow:0 1px 2px rgba(16,24,20,.06),0 4px 14px rgba(16,24,20,.07)!important}
+html.prem body .mt-b img{border-radius:12px!important;margin:6px 6px 0!important;width:calc(100% - 12px)!important}
+
+/* ── 4. 🪶 हल्का मोड / सस्ता फोन: न छाया, न धुंध, न drop-shadow ── */
+html.prem.se-lite body #grid .card,html.prem.se-lite body .ff-t,html.prem.se-lite body .mt-b{box-shadow:none!important}
+html.prem.se-lite body #grid .card .tile .phbg{filter:none!important;opacity:.12!important}
+html.prem.se-lite body #grid .card .tile img{filter:none!important}
+@media (prefers-reduced-motion:reduce){html.prem body #grid .card{transition:none!important}}
