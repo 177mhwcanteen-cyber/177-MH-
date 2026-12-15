@@ -73,3 +73,12 @@
 == 7. हालत ==
  15-12 शाम: मॉकअप v3 की फोटो (शाखा claude/billing-premium-roop, जाँच design-check tests=premroop) विक्रम जी को भेजीं — उनकी "हाँ" का इंतज़ार।
  हाँ के बाद: premroop.css → se-polish.js में "15-12 प्रीमियम रूप" हिस्सा (html.prem), सेटिंग का बटन, सारे टेस्ट + perf पहले/बाद, रात 11 बजे के बाद push।
+ 15-12 शाम (12:23Z): विक्रम जी — "हाँ, यही बनाओ"। बना:
+  • web/se-polish.js: "15-12 🎨 बिलिंग-प्रीमियम-रूप" CSS हिस्सा (सब नियम html.prem पर, कार्ड पर :not(.tob); अँधेरी = data-theme dark + सिस्टम dark
+    में छाया नहीं; 🪶 se-lite में न छाया न धुंध; बिल में जुड़ी टाइल .in = हरा घेरा बना रहे) + SPL.prem()/SPL.setPrem(on) (localStorage se_prem;
+    डिफ़ॉल्ट चालू, "0" = पुराना रूप)।
+  • web/index.html: ग्रिड-कार्ड पर `tob` क्लास (isTob)।
+  • web/se-health.js: 📱 फोन की सेहत में चौड़ा बटन "🎨 पुराना रूप" (data-shl="prem"), SHL.KEEP में se_prem (कैश साफ़ करने पर चुनाव बचे)।
+  • टेस्ट: tests/premroop.py (पहले-बाद जोड़ी-तस्वीर, ऐप का SPL.setPrem), tests/perfab.py (एक मशीन पर पुराना बनाम नया, perf.py 2-2 बार)।
+ जाँच (design-check, शाखा): e2e look layout a11y polish bbar fast qpad scanfast perf kabhi slow health menu premroop — सब पास।
+ गति (perfab औसत, पुराना → नया): स्कैन 207 → 214 ms, टाइप 160 → 152, चेकआउट 417 → 414 = बराबर।
