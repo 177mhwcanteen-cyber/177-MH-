@@ -51,7 +51,7 @@ def rank(u):
 
 
 def pause():
-    time.sleep(2 + random.random())
+    time.sleep(5 + random.random())  # 15-12 विक्रम जी: हर साइट पर 5 सेकंड रुककर
 
 
 def bb_cdn(page):
@@ -205,6 +205,9 @@ def main():
                 L["page"].append(pu)
     pids = [p for p in order if links[p]["img"] or links[p]["page"]]
     pids = only or pids[offset:offset + limit]
+    again = "--again" in a  # 15-12: जो पहले रुके (HTTP 429/403, समय ख़त्म) उन्हें दोबारा आज़माओ
+    for p in pids:
+        links.setdefault(p, {"img": [], "page": []})
     print(f"🖼️ {len(pids)} सामान (कुल लिंक वाले {len([p for p in order if links[p]['img'] or links[p]['page']])})")
     for n, pid in enumerate(pids, 1):
         it = items.get(pid, {})
@@ -220,6 +223,8 @@ def main():
         if j.get("skip"):
             rec["why"] = j.get("why") or "छोड़ा"; idx[pid] = rec; continue
         bad = j.get("urls", {})
+        if again:
+            rec["rej"] = {u: w for u, w in rec.get("rej", {}).items() if not re.match(r"HTTP|URLError|timed out|Remote|Connection", w)}
         have = [f for f in rec["files"] if os.path.exists(os.path.join(gdir, f["f"]))]
         rec["files"] = have
         done_urls = {f["url"] for f in have} | set(rec.get("rej", {}))
@@ -268,6 +273,24 @@ def main():
             hashes.append(dh)
             have.append({"f": fn, "url": u, "page": pg, "host": host(pg or u), "w": w, "h": h, "kb": round(len(jpg) / 1024, 1),
                          "dh": format(dh, "016x"), "sha": hashlib.sha1(jpg).hexdigest()[:8], "ts": int(time.time())})
+        if not have and not any("openfoodfacts" in (pg or "") for _, _, pg in cands):  # 15-12: बाकी सब रुका तो Open Food Facts
+            bc = str(it.get("bc") or it.get("barcode") or (pid[1:] if re.fullmatch(r"b\d{8,14}", pid) else ""))
+            if bc:
+                pause()
+                for u in off_imgs(bc):
+                    if len(have) >= PER or u in done_urls or u in bad:
+                        continue
+                    done_urls.add(u); pause()
+                    data, why = get(u)
+                    jpg, w, h, dh, why2 = ready(data) if data else (None, 0, 0, 0, why)
+                    if not jpg:
+                        rec["rej"][u] = why2; continue
+                    k = 1
+                    while os.path.exists(os.path.join(gdir, f"{pid}_{k}.jpg")):
+                        k += 1
+                    fn = f"{pid}_{k}.jpg"; open(os.path.join(gdir, fn), "wb").write(jpg); hashes.append(dh)
+                    have.append({"f": fn, "url": u, "page": f"https://world.openfoodfacts.org/product/{bc}", "host": "world.openfoodfacts.org", "w": w, "h": h,
+                                 "kb": round(len(jpg) / 1024, 1), "dh": format(dh, "016x"), "sha": hashlib.sha1(jpg).hexdigest()[:8], "ts": int(time.time())})
         rec["files"] = have
         rec["why"] = "" if have else "कोई फोटो नहीं मिली"
         idx[pid] = rec
