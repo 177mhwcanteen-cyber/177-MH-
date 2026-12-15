@@ -123,10 +123,10 @@ async def main():
         await c.screenshot(path=f"{SHOTS}/st3-rasoi-nonveg.png")
         await c.click('#vegbar [data-veg="veg"]'); await c.wait_for_timeout(300)
         await c.click('#m [data-p="rs-shahi-paneer"]'); await c.wait_for_timeout(200)
-        g = await c.inner_text("#rsg"); assert "रोटी" in g and "Butter Tandoori Roti" in g and "Butter Naan" in g, g  # 🫓 15-12: करी डालते ही रोटी का सुझाव
+        g = await c.inner_text("#rsg"); assert "साथ में" in g and "Butter Tandoori Roti" in g, g  # 🍽️ 15-12: करी डालते ही "साथ में अक्सर लिया जाता है"
         await c.screenshot(path=f"{SHOTS}/st4b-roti-sujhav.png")
         await c.click('#m [data-p="rs-butter-naan"]'); await c.click('#m [data-p="rs-butter-naan"]'); await c.wait_for_timeout(150)
-        assert await c.locator("#rsg").is_hidden(), "रोटी आ गई तो सुझाव नहीं"
+        assert await c.locator("#rsg .vd.nv").count() == 0, "वेज में नॉन-वेज सुझाव नहीं"
         # 4) 🛒 किराना
         await c.click('#stores [data-st="mh"]'); await c.wait_for_timeout(300)
         assert "KOOL" in await c.inner_text("#m") and "TOMATO" not in await c.inner_text("#m")
@@ -141,7 +141,9 @@ async def main():
         await c.click("#place"); await c.wait_for_timeout(300); assert len(posted) == 0, "पता बिल्कुल खाली → ऑर्डर नहीं (कोई भी एक भरना काफ़ी)"
         await c.fill("#qt", "12/B")
         await c.fill("#un", "177 MH")
-        await c.click("#place"); await c.wait_for_timeout(1500)
+        await c.click("#place"); await c.wait_for_timeout(500)
+        if await c.locator("#fgno").count(): await c.click("#fgno")  # 🤔 15-12: रसोई का सामान है → एक बार "कुछ भूल तो नहीं गए?"
+        await c.wait_for_timeout(1500)
         assert len(posted) == 3, posted  # 177 (किराना + सब्ज़ी एक ही ऑर्डर, 12-12 रात) + रसोई + रसोई की नकल (177 में, घंटी के लिए)
         t = await c.inner_text("#ov"); assert "Pay now" in t and "min. 30 min" in t and await c.locator("#ov a.upi[href^='upi://pay?pa=']").count() == 1, "ऑर्डर के बाद: एक ही UPI (177) — एक ऑर्डर एक बिल"
         hs = await c.evaluate("[...document.querySelectorAll('#ov a.upi')].map(a=>decodeURIComponent(a.href))")
