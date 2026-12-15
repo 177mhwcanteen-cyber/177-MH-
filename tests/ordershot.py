@@ -21,6 +21,19 @@ JS = r"""()=>{const W=innerWidth,sc=e=>!!e.closest('.hs,.cats,.stores,.srt,.bnt,
  const bn=document.querySelector('#bnr .bnt'),slides=bn?[...bn.children].map(s=>Math.round(s.getBoundingClientRect().width)):[];
  const t1=document.querySelector('#ttl');return {cut:t1.scrollWidth>t1.clientWidth+1,sw:document.documentElement.scrollWidth,W,bad:bad.slice(0,10),empty,blank:blank.slice(0,10),clash:eta.width>0&&h1.right>eta.left+1,bnw:bn?Math.round(bn.clientWidth):0,slides,title:document.querySelector('#ttl').textContent,seg:document.body.dataset.seg,items:document.querySelectorAll('#m .t').length}}"""
 
+RATES = json.load(open(os.path.join(WWW, "order", "rates.json"), encoding="utf-8")) if os.path.exists(os.path.join(WWW, "order", "rates.json")) else None
+def fsv(v):
+    if isinstance(v, bool): return {"booleanValue": v}
+    if isinstance(v, int): return {"integerValue": str(v)}
+    if isinstance(v, float): return {"doubleValue": v}
+    if isinstance(v, str): return {"stringValue": v}
+    if isinstance(v, list): return {"arrayValue": {"values": [fsv(x) for x in v]}}
+    if isinstance(v, dict): return {"mapValue": {"fields": {k: fsv(x) for k, x in v.items()}}}
+    return {"nullValue": None}
+async def fs177(route):
+    if RATES and "/pub/rates" in route.request.url: return await route.fulfill(json={"fields": {k: fsv(v) for k, v in RATES.items() if k != "snap"}})
+    return await route.fulfill(status=404, json={"error": {}})
+
 async def main():
     rep, fail = [], []
     async with async_playwright() as p:
@@ -30,6 +43,7 @@ async def main():
             for name, seg, veg in (("mh", "mh", "veg"), ("fast", "fast", "veg"), ("sabji", "sabji", "veg"), ("rasoi-veg", "rasoi", "veg"), ("rasoi-nv", "rasoi", "nonveg")):
                 ctx = await b.new_context(viewport={"width": W, "height": 800}, device_scale_factor=2, service_workers="block")
                 await ctx.add_init_script(f"localStorage.setItem('mh_seg','\"{seg}\"');localStorage.setItem('mh_veg','\"{veg}\"');localStorage.setItem('mh_acc',JSON.stringify({{nm:'Test',ph:'9000000000',ts:1}}))")
+                await ctx.route("https://firestore.googleapis.com/v1/projects/mh177-canteen/**", fs177)  # 🔥 177 का Firebase नहीं पढ़ते (सीमा बचे) — स्थिर rates.json
                 pg = await ctx.new_page(); errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)))
                 await pg.goto("http://127.0.0.1:8798/order/")
