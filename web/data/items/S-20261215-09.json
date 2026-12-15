@@ -1,0 +1,26 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-09",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "मीनाक्षी 8739 (14-12) + 8614 (09-12): ख़रीद भाव (GST सहित, 1 पीस) — सिर्फ़ खाली cost भरे",
+ "items": [
+  {
+   "id": "b8901262151863",
+   "name": "AMUL FRESH CREAM 250ML",
+   "short": "AMUL FRESH CREAM 250ML"
+  },
+  {
+   "id": "b8901262070805",
+   "name": "AMUL BINDAAZ JAR 75",
+   "short": "AMUL BINDAAZ JAR 75"
+  },
+  {
+   "id": "g-amul-bindaaz-coated-wafer-12-g-jar-75-lo-pc",
+   "name": "AMUL BINDAAZ COATED WAFER 12 G 1 PC",
+   "short": "AMUL BINDAAZ WAFER 1 PC"
+  }
+ ]
+}
