@@ -141,7 +141,9 @@ async def main():
         await c.click("#place"); await c.wait_for_timeout(300); assert len(posted) == 0, "पता बिल्कुल खाली → ऑर्डर नहीं (कोई भी एक भरना काफ़ी)"
         await c.fill("#qt", "12/B")
         await c.fill("#un", "177 MH")
-        await c.click("#place"); await c.wait_for_timeout(1500)
+        await c.click("#place"); await c.wait_for_timeout(500)
+        if await c.locator("#fgno").count(): await c.click("#fgno")  # 🤔 15-12: रसोई का सामान है → एक बार "कुछ भूल तो नहीं गए?"
+        await c.wait_for_timeout(1500)
         assert len(posted) == 3, posted  # 177 (किराना + सब्ज़ी एक ही ऑर्डर, 12-12 रात) + रसोई + रसोई की नकल (177 में, घंटी के लिए)
         t = await c.inner_text("#ov"); assert "Pay now" in t and "min. 30 min" in t and await c.locator("#ov a.upi[href^='upi://pay?pa=']").count() == 1, "ऑर्डर के बाद: एक ही UPI (177) — एक ऑर्डर एक बिल"
         hs = await c.evaluate("[...document.querySelectorAll('#ov a.upi')].map(a=>decodeURIComponent(a.href))")

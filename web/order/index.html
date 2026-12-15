@@ -683,7 +683,7 @@ function cart(){const I=L.filter(i=>Q[i.id]>0);if(!I.length){close();draw();retu
     if(t.closest("#loc")){keep();if(!navigator.geolocation){toast("Location not available on this phone");return}t.textContent="📍 Finding location…";
       navigator.geolocation.getCurrentPosition(p=>{me.ll=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5);LS.set("mh_me",me);t.textContent="📍 Location added ✓";toast("📍 Location added")},()=>{t.textContent="📍 Could not get location — please type address"},{enableHighAccuracy:true,timeout:12000})}
     if(t.closest("#fgno")){const f=$("#ov .fgt");if(f)f.remove();place();return}
-    if(t.closest("#place")){if(!FGS){const F=forgotList();if(F.length){FGS=1;keep();const sh=$("#ov .sheet");if(sh&&!$("#ov .fgt"))sh.insertAdjacentHTML("beforeend",forgotH(F));return}}place()}});
+    if(t.closest("#place"))place()});
 }
 async function place(){let A=ACC();
   if(!A.ph){/* 🚪 15-12: नाम-मोबाइल पहली बार यहीं (Place order पर) — अगली बार भरा मिलेगा */const nm0=($("#cnm")?$("#cnm").value:"").trim(),ph0=($("#cph")?$("#cph").value:"").replace(/\D/g,"").slice(-10);
@@ -696,6 +696,8 @@ async function place(){let A=ACC();
   if(mode()==="d"&&!qt&&!un&&!ar){toast("Please write your Quarter, Unit or Address — any one");if($("#qt"))$("#qt").focus();return}
   me.qt=qt;me.un=un;me.ad=ar;delete me.ll;LS.set("mh_me",me);ADED=false;
   if(alt&&alt.length!==10){toast("Call number must be 10 digits");$("#alt").focus();return}
+  /* 🤔 15-12: सब भरा है — भेजने से ठीक पहले एक बार "कुछ भूल तो नहीं गए?" (रसोई का सामान हो तो) */
+  if(!FGS){const F=forgotList();if(F.length){FGS=1;const sh=$("#ov .sheet");if(sh&&!$("#ov .fgt"))sh.insertAdjacentHTML("beforeend",forgotH(F));return}}
   /* 🧾 हर दुकान का अलग ऑर्डर (अलग बिल) — एक ही ग्राहक के ऑर्डर "🧺" से जुड़े; डिलीवरी शुल्क एक बार (पहले ऑर्डर पर) */
   const all=L.filter(i=>Q[i.id]>0),GS=Object.keys(STS).filter(k=>all.some(i=>oSt(i)===k)),sub=tot(),fe=PART?0:fee(sub),dc=PART?0:disc(sub);
   /* 23-11: एक दुकान के 40 से ज़्यादा सामान → 40-40 के अलग ऑर्डर (पहले बाकी चुपचाप हट जाते थे) */
