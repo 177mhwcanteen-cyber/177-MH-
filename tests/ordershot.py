@@ -25,10 +25,11 @@ async def main():
     rep, fail = [], []
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for W in (360, 412):
-            for seg in ("mh", "fast", "sabji", "rasoi"):
+        WS = [int(x) for x in os.environ.get("OSW", "360,412").split(",")]
+        for W in WS:
+            for name, seg, veg in (("mh", "mh", "veg"), ("fast", "fast", "veg"), ("sabji", "sabji", "veg"), ("rasoi-veg", "rasoi", "veg"), ("rasoi-nv", "rasoi", "nonveg")):
                 ctx = await b.new_context(viewport={"width": W, "height": 800}, device_scale_factor=2, service_workers="block")
-                await ctx.add_init_script(f"localStorage.setItem('mh_seg','\"{seg}\"');localStorage.setItem('mh_veg','\"nonveg\"');localStorage.setItem('mh_acc',JSON.stringify({{nm:'Test',ph:'9000000000',ts:1}}))")
+                await ctx.add_init_script(f"localStorage.setItem('mh_seg','\"{seg}\"');localStorage.setItem('mh_veg','\"{veg}\"');localStorage.setItem('mh_acc',JSON.stringify({{nm:'Test',ph:'9000000000',ts:1}}))")
                 pg = await ctx.new_page(); errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)))
                 await pg.goto("http://127.0.0.1:8798/order/")
@@ -36,7 +37,7 @@ async def main():
                 except Exception: fail.append(f"{seg}@{W}: सामान नहीं आया")
                 for y in range(0, 9000, 500): await pg.evaluate(f"scrollTo(0,{y})"); await pg.wait_for_timeout(60)
                 await pg.evaluate("scrollTo(0,0)"); await pg.wait_for_timeout(1200)
-                r = await pg.evaluate(JS); r["errs"] = errs; rep.append({"seg": seg, "W": W, **r})
+                r = await pg.evaluate(JS); r["errs"] = errs; rep.append({"seg": name, "W": W, **r}); seg = name
                 await pg.screenshot(path=f"{OUT}/{seg}-{W}-1.jpg", type="jpeg", quality=70)
                 await pg.evaluate("scrollTo(0,innerHeight*0.9)"); await pg.wait_for_timeout(700)
                 await pg.screenshot(path=f"{OUT}/{seg}-{W}-2.jpg", type="jpeg", quality=70)

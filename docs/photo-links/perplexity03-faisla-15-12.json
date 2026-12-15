@@ -1,0 +1,54 @@
+{
+ "_note": "Perplexity-03 (15-12, विक्रम जी): हर फोटो Claude ने आँख से देखी। gallery = सिर्फ़ ऑनलाइन दूसरे नंबर पर; ruko/hold = कुछ नहीं। फोटो शाखा foto-csv-49452363061 पर। लगाना: scripts/csv_foto_apply.py",
+ "_run": "foto-csv-49452363061",
+ "b8901088705639": {
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv",
+  "kya": "gallery",
+  "why": "Nihar ₹20 वही बोतल"
+ },
+ "b8906033571802": {
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv",
+  "kya": "gallery",
+  "why": "Tapi जेली बॉल वही जार"
+ },
+ "g-tapi-imali-ball-toffee-jar-125-loose-1-p-pc": {
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv",
+  "kya": "gallery",
+  "why": "Tapi इमली बॉल (डिब्बा + 1 टॉफ़ी)"
+ },
+ "g-silver-dona-pack-40": {
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv",
+  "kya": "gallery",
+  "why": "चाँदी वाले दोने, वैसे ही"
+ },
+ "b8909106092488": {
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv",
+  "kya": "ruko",
+  "why": "Vim बार का रैपर दुकान वाले पैकेट से अलग दिखता है"
+ },
+ "b8906026344284": {
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv",
+  "kya": "ruko",
+  "why": "यही फोटो पहले से मुख्य लगी है (बैकअप जार की फोटो, पैकेट नहीं)"
+ },
+ "b8939998072206": {
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv",
+  "kya": "ruko",
+  "why": "यही फोटो पहले से ऑनलाइन लगी है (हरा पैकेट, दुकान वाला नीला)"
+ },
+ "g-oddy-inkjet-glossy-paper-a4-130-gsm-1-pc-pc": {
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv",
+  "kya": "ruko",
+  "why": "दुकान का लोगो आया, सामान की फोटो नहीं"
+ },
+ "b8906138860108": {
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv",
+  "kya": "hold",
+  "why": "HOLD (आपकी फ़ाइल में): SRK ब्रांड पक्का नहीं"
+ },
+ "b8906000013045": {
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv",
+  "kya": "hold",
+  "why": "HOLD (आपकी फ़ाइल में): 1 kg पाउच, ₹10 वाला नहीं"
+ }
+}

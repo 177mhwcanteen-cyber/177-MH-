@@ -1,0 +1,204 @@
+{
+ "_note": "Perplexity-01/02 (15-12, विक्रम जी): हर फोटो Claude ने आँख से देखी। main = ऐप की मुख्य + ऑनलाइन पहली (पुरानी _old/दूसरे नंबर पर); gallery = सिर्फ़ ऑनलाइन दूसरे नंबर पर; ruko/hold = कुछ नहीं। फोटो शाखा foto-csv-49450551119 पर। लगाना: scripts/csv_foto_apply.py",
+ "_run": "foto-csv-49450551119",
+ "b8906079510001": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "main",
+  "why": "20-20 बादाम: वही पैकेट, साफ़"
+ },
+ "b8906020730786": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "main",
+  "why": "Savour इलायची: वही पैकेट, साफ़"
+ },
+ "b8906020730458": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "main",
+  "why": "Savour ओट्स: वही डिब्बा, साफ़"
+ },
+ "b7622202346385": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "main+back",
+  "why": "Dairy Milk ₹100 फैमिली पैक: वही, पीछे की फोटो भी"
+ },
+ "g-flair-super-glow-highlighter-1-pc-pc": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "main",
+  "why": "1 हाइलाइटर साफ़"
+ },
+ "g-camlin-fine-tip-permanent-marker-pc": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "main",
+  "why": "1 मार्कर साफ़"
+ },
+ "g-doms-x-tra-super-dark-pencils-1-pc-pc": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "main",
+  "why": "1 पेंसिल साफ़"
+ },
+ "b4987176286215": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "main",
+  "why": "Gillette Presto 1 रेज़र कार्ड"
+ },
+ "b8901491100342": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "main",
+  "why": "Lays टोमैटो टैंगो वही पैकेट (पीछे वाली हाथ में धुंधली, नहीं लगाई)"
+ },
+ "b8904389805855": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "main",
+  "why": "Shape ग्लू 100g वही बोतल"
+ },
+ "b8904389805848": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "main",
+  "why": "Shape ग्लू 45g वही बोतल"
+ },
+ "b8904227335568": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "gallery",
+  "why": "Zed Black Parfum 1 डिब्बा"
+ },
+ "b8901765080493": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "gallery",
+  "why": "Flair गुड लक किट (5 रंग)"
+ },
+ "g-flair-mr-grip-ball-pen-blue-pc": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "gallery",
+  "why": "Mr. Grip नीले पेन"
+ },
+ "b8901491981682": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "gallery",
+  "why": "Lays वेवी वही पैकेट (40g)"
+ },
+ "b8908013486403": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "gallery",
+  "why": "Gayatri केर सांगरी वही जार"
+ },
+ "b8909106080379": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "gallery",
+  "why": "Lifebuoy वही साबुन (4 का पैक दिखता है)"
+ },
+ "b8901262178761": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "ruko",
+  "why": "नई फोटो डिब्बे की, दुकान में थैली वाला पैकेट"
+ },
+ "b8901262178747": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "ruko",
+  "why": "नई फोटो डिब्बे की, दुकान में थैली वाला पैकेट"
+ },
+ "b8905950003540": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "ruko",
+  "why": "Bikaji का नया डिज़ाइन, दुकान वाला पैकेट अलग"
+ },
+ "b8905950003793": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "ruko",
+  "why": "Bikaji का नया डिज़ाइन, दुकान वाला पैकेट अलग"
+ },
+ "b8905950003908": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "ruko",
+  "why": "Bikaji का नया डिज़ाइन, दुकान वाला पैकेट अलग"
+ },
+ "b8905950004011": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "ruko",
+  "why": "Bikaji का नया डिज़ाइन (पीला), दुकान वाला बैंगनी"
+ },
+ "g-camlin-fine-tip-permanent-marker-black-pc": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "ruko",
+  "why": "अभी वाली फोटो पहले से वैसी ही साफ़"
+ },
+ "g-doms-pencil-sharpener-1-pc-pc": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "ruko",
+  "why": "6 शार्पनर का पैक, आप 1 पीस बेचते हैं"
+ },
+ "b8901652140026": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "ruko",
+  "why": "बड़ा ऑफ़र-पैक, डिज़ाइन भी अलग"
+ },
+ "g-hajmola-mr-aam-pc": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "ruko",
+  "why": "बोतल का डिज़ाइन अलग (आम वाला कार्टून)"
+ },
+ "b8906060950649": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "ruko",
+  "why": "यही फोटो पहले से ऑनलाइन लगी है"
+ },
+ "b8904456102085": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "ruko",
+  "why": "विज्ञापन वाली फोटो (आदमी दाढ़ी बना रहा)"
+ },
+ "b8904227352411": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "ruko",
+  "why": "विज्ञापन जैसी फोटो, अभी वाली ज़्यादा साफ़"
+ },
+ "b8904227345727": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "ruko",
+  "why": "विज्ञापन जैसी फोटो, 80g जार"
+ },
+ "g-paper-cup-flower-print-pack-80": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "ruko",
+  "why": "कप का डिज़ाइन पक्का नहीं मिलता"
+ },
+ "g-gayatri-lahsun-achar-garlic-pickle-300-g": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "ruko",
+  "why": "जार अलग (हरा ढक्कन, अंग्रेज़ी लेबल)"
+ },
+ "b8904389815809": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "ruko",
+  "why": "फोटो बहुत छोटी (206 px), धुंधली दिखेगी"
+ },
+ "b7622202343490": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "ruko",
+  "why": "फोटो बहुत छोटी (300×233 px)"
+ },
+ "b89008720": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "ruko",
+  "why": "फोटो बहुत छोटी (228×640 px)"
+ },
+ "b8906168999892": {
+  "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
+  "kya": "ruko",
+  "why": "फोटो बहुत छोटी (132×316 px), पेज पर बड़ी नहीं"
+ },
+ "g-20-20-roasted-makhana-black-pepper-70-g-": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "ruko",
+  "why": "यही फोटो पहले से लगी है"
+ },
+ "b8980800494327": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "hold",
+  "why": "HOLD (आपकी फ़ाइल में): Taparia कंपनी पक्की नहीं"
+ },
+ "b8906020732698": {
+  "csv": "photo-links-PERPLEXITY01-GEMINI.csv",
+  "kya": "hold",
+  "why": "HOLD (आपकी फ़ाइल में): पैकेट Natural Cloves"
+ }
+}

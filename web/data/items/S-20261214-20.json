@@ -1,0 +1,44 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261214-20",
+ "date": "2026-12-14",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 14-12: ChatGPT से साफ़ की गई 3 फोटो (177-photo-50 बैच 1: 01 अमूल गोल्ड, 03 अमूल छाछ, 04 स्निकर्स 11.5g) — upd ph",
+ "items": [
+  {
+   "id": "b8901262260107",
+   "name": "AMUL GOLD FULL CREAM MILK 500 ML",
+   "short": "AMUL GOLD FULL CREAM MIL",
+   "upd": {
+    "ph": {
+     "from": "4c50f0a7",
+     "to": "f7eb1023"
+    }
+   }
+  },
+  {
+   "id": "b8901262200004",
+   "name": "AMUL PROBIOTIC BUTTERMILK (CHHACH) POUCH",
+   "short": "AMUL PROBIOTIC BUTTERMIL",
+   "upd": {
+    "ph": {
+     "from": "8e6de2b9",
+     "to": "66196683"
+    }
+   }
+  },
+  {
+   "id": "b8902433030598",
+   "name": "SNICKERS 11.5 G BAR 1 PC",
+   "short": "SNICKERS 11.5 G BAR 1 PC",
+   "upd": {
+    "ph": {
+     "from": "729eb13c",
+     "to": "8c885452"
+    }
+   }
+  }
+ ]
+}

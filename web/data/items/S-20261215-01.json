@@ -1,0 +1,2617 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-01",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 2026-12-15: ऑनलाइन गैलरी की कंपनी वाली आगे की फोटो अब मुख्य (विक्रम जी की हाँ के बाद) — upd ph; पुरानी web/order/g/<id>_old.jpg में",
+ "items": [
+  {
+   "id": "b0648564085189",
+   "name": "GAJVAR ORIGINAL KIMIA DATES (IRAN) 500 G BOX",
+   "short": "GAJVAR ORIGINAL KIMIA DA",
+   "upd": {
+    "ph": {
+     "from": [
+      "73194b87",
+      "e6bd0163"
+     ],
+     "to": "7e56c9bc"
+    }
+   }
+  },
+  {
+   "id": "b0648564085219",
+   "name": "GAJVAR KING'S PREMIUM DATES WITH SEED (KHAJOOR) 500 G",
+   "short": "GAJVAR KING'S PREMIUM DA",
+   "upd": {
+    "ph": {
+     "from": [
+      "c20f73bf",
+      "2a1be72c"
+     ],
+     "to": "e0b27f09"
+    }
+   }
+  },
+  {
+   "id": "b0731788449537",
+   "name": "ALPINE ROCK SALT (SENDHA NAMAK) 200 G",
+   "short": "ALPINE ROCK SALT (SENDHA",
+   "upd": {
+    "ph": {
+     "from": [
+      "5e7f65d0",
+      "e6819024"
+     ],
+     "to": "88a3eed5"
+    }
+   }
+  },
+  {
+   "id": "b0731788449544",
+   "name": "ALPINE BLACK SALT POWDER 200 G",
+   "short": "ALPINE BLACK SALT POWDER",
+   "upd": {
+    "ph": {
+     "from": [
+      "301a9502",
+      "00e09156"
+     ],
+     "to": "b643e637"
+    }
+   }
+  },
+  {
+   "id": "b0731788449599",
+   "name": "ALPINE BLACK SALT POWDER 1KG",
+   "short": "ALPINE BLACK SALT POWDER",
+   "upd": {
+    "ph": {
+     "from": [
+      "713750f6",
+      "46590524"
+     ],
+     "to": "cef51793"
+    }
+   }
+  },
+  {
+   "id": "b0820294212572",
+   "name": "BC KAJU CORNFLAKES MIXTURE 400 G",
+   "short": "BC KAJU CORNFLAKES MIXTU",
+   "upd": {
+    "ph": {
+     "from": [
+      "28222317",
+      "f3e30e85"
+     ],
+     "to": "b9b8338e"
+    }
+   }
+  },
+  {
+   "id": "b0820294212862",
+   "name": "BC KHATTA MEETHA NAMKEEN 400G",
+   "short": "BC KHATTA MEETHA NAMKEEN",
+   "upd": {
+    "ph": {
+     "from": [
+      "0a9cd74d",
+      "2de9384f"
+     ],
+     "to": "ad62ea77"
+    }
+   }
+  },
+  {
+   "id": "b38612261457",
+   "name": "20-20 FLAX SEED 200 G JAR",
+   "short": "20-20 FLAX SEED 200 G JA",
+   "upd": {
+    "ph": {
+     "from": [
+      "8c184a5a",
+      "dc6dc14f"
+     ],
+     "to": "15ed0cec"
+    }
+   }
+  },
+  {
+   "id": "b5999884034469",
+   "name": "HELL ENERGY DRINK CLASSIC 250 ML CAN",
+   "short": "HELL ENERGY DRINK CLASSI",
+   "upd": {
+    "ph": {
+     "from": [
+      "fce42f15",
+      "7eec43c1"
+     ],
+     "to": "6dfe5b92"
+    }
+   }
+  },
+  {
+   "id": "b690225103626",
+   "name": "INDIA GATE FEAST ROZZANA BASMATI RICE 1 KG",
+   "short": "INDIA GATE FEAST ROZZANA",
+   "upd": {
+    "ph": {
+     "from": [
+      "aa7a93e4",
+      "0d185089"
+     ],
+     "to": "19988be9"
+    }
+   }
+  },
+  {
+   "id": "b690225103633",
+   "name": "INDIA GATE FEAST ROZZANA BASMATI RICE 5 KG",
+   "short": "INDIA GATE FEAST ROZZANA",
+   "upd": {
+    "ph": {
+     "from": "54bf8741",
+     "to": "19988be9"
+    }
+   }
+  },
+  {
+   "id": "b690225104203",
+   "name": "INDIA GATE MINI MOGRA II BASMATI RICE 10 KG",
+   "short": "INDIA GATE MINI MOGRA II",
+   "upd": {
+    "ph": {
+     "from": "541124bf",
+     "to": "ae7709ef"
+    }
+   }
+  },
+  {
+   "id": "b690225106771",
+   "name": "INDIA GATE MINI MOGRA BASMATI RICE 5 KG",
+   "short": "INDIA GATE MINI MOGRA BA",
+   "upd": {
+    "ph": {
+     "from": "7ae8fadd",
+     "to": "466776f1"
+    }
+   }
+  },
+  {
+   "id": "b690225106788",
+   "name": "INDIA GATE MINI MOGRA II BASMATI RICE 5 KG",
+   "short": "INDIA GATE MINI MOGRA II",
+   "upd": {
+    "ph": {
+     "from": "cf80be88",
+     "to": "fcd0d17f"
+    }
+   }
+  },
+  {
+   "id": "b7622202343490",
+   "name": "CADBURY DAIRY MILK SILK OREO 60",
+   "short": "CADBURY DAIRY MILK SILK ",
+   "upd": {
+    "ph": {
+     "from": "458624a7",
+     "to": "fad62a04"
+    }
+   }
+  },
+  {
+   "id": "b8850006958308",
+   "name": "COLGATE STRONG TEETH TOOTHPASTE 44G",
+   "short": "COLGATE STRONG TEETH TOO",
+   "upd": {
+    "ph": {
+     "from": [
+      "35cb1038",
+      "2d87fb43"
+     ],
+     "to": "cfcf93fe"
+    }
+   }
+  },
+  {
+   "id": "b8900019951367",
+   "name": "RAJBHOG MAKHANA 250G",
+   "short": "RAJBHOG MAKHANA 250G",
+   "upd": {
+    "ph": {
+     "from": [
+      "80635a13",
+      "874e62f7"
+     ],
+     "to": "db2c0590"
+    }
+   }
+  },
+  {
+   "id": "b89002940",
+   "name": "PARACHUTE COCONUT OIL SMALL",
+   "short": "PARACHUTE COCONUT OIL SM",
+   "upd": {
+    "ph": {
+     "from": [
+      "8836a886",
+      "52389083"
+     ],
+     "to": "495d8ebc"
+    }
+   }
+  },
+  {
+   "id": "b89009758",
+   "name": "NESCAFE CLASSIC INSTANT COFFEE JAR",
+   "short": "NESCAFE CLASSIC INSTANT ",
+   "upd": {
+    "ph": {
+     "from": [
+      "0e3f043e",
+      "717edc2a"
+     ],
+     "to": "7a755c79"
+    }
+   }
+  },
+  {
+   "id": "b8901023026706",
+   "name": "GOOD KNIGHT FLASH LIQUID VAPORISER COMBO",
+   "short": "GOOD KNIGHT FLASH LIQUID",
+   "upd": {
+    "ph": {
+     "from": [
+      "f5a8e705",
+      "dcfb8ec5"
+     ],
+     "to": "29bd171d"
+    }
+   }
+  },
+  {
+   "id": "b8901058032512",
+   "name": "NESTLE MUNCH RS 5",
+   "short": "NESTLE MUNCH RS 5",
+   "upd": {
+    "ph": {
+     "from": "7b98c321",
+     "to": "78adc5f8"
+    }
+   }
+  },
+  {
+   "id": "b8901106101214",
+   "name": "TOPAZ PLATINUM BLADES TUCK 10 BLADES",
+   "short": "TOPAZ PLATINUM BLADES TU",
+   "upd": {
+    "ph": {
+     "from": [
+      "de4bdf57",
+      "6479ad98"
+     ],
+     "to": "92a46ded"
+    }
+   }
+  },
+  {
+   "id": "b8901207020001",
+   "name": "DABUR GLUCOPLUS-C JUICY ORANGE 400G",
+   "short": "DABUR GLUCOPLUS-C JUICY ",
+   "upd": {
+    "ph": {
+     "from": [
+      "276842e1",
+      "e52b1606"
+     ],
+     "to": "d899d69b"
+    }
+   }
+  },
+  {
+   "id": "b8901207027253",
+   "name": "DABUR RED PASTE 100G",
+   "short": "DABUR RED PASTE 100G",
+   "upd": {
+    "ph": {
+     "from": "09fbdb2c",
+     "to": "1db57104"
+    }
+   }
+  },
+  {
+   "id": "b8901207032103",
+   "name": "REAL FRUIT POWER GUAVA 180ML",
+   "short": "REAL FRUIT POWER GUAVA 1",
+   "upd": {
+    "ph": {
+     "from": "fe06998a",
+     "to": "91f065a7"
+    }
+   }
+  },
+  {
+   "id": "b8901207043482",
+   "name": "DABUR ODONIL GEL POCKET WILD FOREST 10 G 1 PC",
+   "short": "DABUR ODONIL GEL POCKET ",
+   "upd": {
+    "ph": {
+     "from": [
+      "0a867455",
+      "9e76c206"
+     ],
+     "to": "22d9267d"
+    }
+   }
+  },
+  {
+   "id": "b8901207056659",
+   "name": "DABUR RED PASTE 45G",
+   "short": "DABUR RED PASTE 45G",
+   "upd": {
+    "ph": {
+     "from": "5b44a9aa",
+     "to": "18a7959f"
+    }
+   }
+  },
+  {
+   "id": "b8901238310133",
+   "name": "KANGARO HP-45 STAPLER",
+   "short": "KANGARO HP-45 STAPLER",
+   "upd": {
+    "ph": {
+     "from": [
+      "0b2afb10",
+      "3ece557f"
+     ],
+     "to": "2aca8781"
+    }
+   }
+  },
+  {
+   "id": "b8901242150107",
+   "name": "BAMBINO SOUPER TOMATO SOUP",
+   "short": "BAMBINO SOUPER TOMATO SO",
+   "upd": {
+    "ph": {
+     "from": [
+      "46ea9879",
+      "acc3974e"
+     ],
+     "to": "13203c40"
+    }
+   }
+  },
+  {
+   "id": "b8901262020558",
+   "name": "AMUL DICED CHEESE MOZZARELLA & CHEDDAR 200G",
+   "short": "AMUL DICED CHEESE MOZZAR",
+   "upd": {
+    "ph": {
+     "from": [
+      "6750d658",
+      "de42f8d0"
+     ],
+     "to": "ce2168cc"
+    }
+   }
+  },
+  {
+   "id": "b8901262070331",
+   "name": "AMUL MILK CHOCOLATE 20 G",
+   "short": "AMUL MILK CHOCOLATE 20 G",
+   "upd": {
+    "ph": {
+     "from": [
+      "0bf6adb1",
+      "916dbf3e"
+     ],
+     "to": "02a3f413"
+    }
+   }
+  },
+  {
+   "id": "b8901262070843",
+   "name": "AMUL TROPICAL ORANGE CHOCOLATE 150G",
+   "short": "AMUL TROPICAL ORANGE CHO",
+   "upd": {
+    "ph": {
+     "from": "e9a4257d",
+     "to": "7b7e1b4c"
+    }
+   }
+  },
+  {
+   "id": "b8901262071581",
+   "name": "AMUL CHOCOZOO CHOCOLATE 250G",
+   "short": "AMUL CHOCOZOO CHOCOLATE ",
+   "upd": {
+    "ph": {
+     "from": "55a4284a",
+     "to": "4ffa837f"
+    }
+   }
+  },
+  {
+   "id": "b8901262072625",
+   "name": "AMUL VELVETT MILK CHOCOLATE 35 G",
+   "short": "AMUL VELVETT MILK CHOCOL",
+   "upd": {
+    "ph": {
+     "from": [
+      "56503e25",
+      "d59f3404"
+     ],
+     "to": "b8437d6e"
+    }
+   }
+  },
+  {
+   "id": "b8901262171090",
+   "name": "AMUL RAJBHOG 750 ML (BUY 1 GET 1 — SINGLE PC)",
+   "short": "AMUL RAJBHOG 750 ML (BUY",
+   "upd": {
+    "ph": {
+     "from": [
+      "419f4801",
+      "df75992b"
+     ],
+     "to": "dea7eb3f"
+    }
+   }
+  },
+  {
+   "id": "b8901262173216",
+   "name": "AMUL VANILLA ROYALE 750 ML (BUY 1 GET 1 — SINGLE PC)",
+   "short": "AMUL VANILLA ROYALE 750 ",
+   "upd": {
+    "ph": {
+     "from": [
+      "4483869a",
+      "9f215a1b"
+     ],
+     "to": "ade75631"
+    }
+   }
+  },
+  {
+   "id": "b8901262176224",
+   "name": "AMUL CHOCOBAR PROBIOTIC 60 ML",
+   "short": "AMUL CHOCOBAR PROBIOTIC ",
+   "upd": {
+    "ph": {
+     "from": "d790ecc1",
+     "to": "9e165778"
+    }
+   }
+  },
+  {
+   "id": "b8901262178747",
+   "name": "AMUL MASALA PANEER NUGGETS 260G",
+   "short": "AMUL MASALA PANEER NUGGE",
+   "upd": {
+    "ph": {
+     "from": "e275fc59",
+     "to": "a64f61f4"
+    }
+   }
+  },
+  {
+   "id": "b8901262178808",
+   "name": "AMUL FRENCH FRIES 425G",
+   "short": "AMUL FRENCH FRIES 425G",
+   "upd": {
+    "ph": {
+     "from": "04c60ed8",
+     "to": "1157033c"
+    }
+   }
+  },
+  {
+   "id": "b8901262200004",
+   "name": "AMUL PROBIOTIC BUTTERMILK (CHHACH) POUCH",
+   "short": "AMUL PROBIOTIC BUTTERMIL",
+   "upd": {
+    "ph": {
+     "from": "66196683",
+     "to": "f43e59dd"
+    }
+   }
+  },
+  {
+   "id": "b8901262200622",
+   "name": "AMUL MASTI DAHI POUCH 390 G",
+   "short": "AMUL MASTI DAHI POUCH 39",
+   "upd": {
+    "ph": {
+     "from": [
+      "1211c6d1",
+      "44929287"
+     ],
+     "to": "e0ea2ff4"
+    }
+   }
+  },
+  {
+   "id": "b8901262202381",
+   "name": "AMUL DAHI POUCH 700 G",
+   "short": "AMUL DAHI POUCH 700 G",
+   "upd": {
+    "ph": {
+     "from": "2fe2c545",
+     "to": "77c08791"
+    }
+   }
+  },
+  {
+   "id": "b8901262260114",
+   "name": "AMUL GOLD FULL CREAM MILK 1 LTR",
+   "short": "AMUL GOLD FULL CREAM MIL",
+   "upd": {
+    "ph": {
+     "from": "66cc32f1",
+     "to": "2482ff78"
+    }
+   }
+  },
+  {
+   "id": "b8901262301459",
+   "name": "AMUL CASSATTA GOLD ICE CREAM",
+   "short": "AMUL CASSATTA GOLD ICE C",
+   "upd": {
+    "ph": {
+     "from": [
+      "250669c4",
+      "d71907b2"
+     ],
+     "to": "debc3c05"
+    }
+   }
+  },
+  {
+   "id": "b8901262302609",
+   "name": "AMUL CAKE MAGIC BLACK FOREST ICE CREAM CAKE 500 ML",
+   "short": "AMUL CAKE MAGIC BLACK FO",
+   "upd": {
+    "ph": {
+     "from": [
+      "9fdc3ad7",
+      "48a5f117"
+     ],
+     "to": "8fde43d4"
+    }
+   }
+  },
+  {
+   "id": "b8901262302616",
+   "name": "AMUL CAKE MAGIC GOLDEN FANTASY ICE CREAM CAKE 500 ML",
+   "short": "AMUL CAKE MAGIC GOLDEN F",
+   "upd": {
+    "ph": {
+     "from": "99d3b026",
+     "to": "085e574e"
+    }
+   }
+  },
+  {
+   "id": "b8901262302630",
+   "name": "AMUL CAKE MAGIC AMERICAN NUTS ICE CREAM CAKE 500 ML",
+   "short": "AMUL CAKE MAGIC AMERICAN",
+   "upd": {
+    "ph": {
+     "from": [
+      "09fd18e7",
+      "27a22e34"
+     ],
+     "to": "8b571ada"
+    }
+   }
+  },
+  {
+   "id": "b8901393018752",
+   "name": "ALPENLIEBE CARAMEL STICK",
+   "short": "ALPENLIEBE CARAMEL STICK",
+   "upd": {
+    "ph": {
+     "from": "5791a82e",
+     "to": "278bddb8"
+    }
+   }
+  },
+  {
+   "id": "b8901396113003",
+   "name": "LIZOL FLORAL FLOOR CLEANER 500 ML",
+   "short": "LIZOL FLORAL FLOOR CLEAN",
+   "upd": {
+    "ph": {
+     "from": [
+      "5aaeb7ba",
+      "9657b3e6"
+     ],
+     "to": "217034d4"
+    }
+   }
+  },
+  {
+   "id": "b8901396117209",
+   "name": "LIZOL LAVENDER FLOOR CLEANER 975 ML",
+   "short": "LIZOL LAVENDER FLOOR CLE",
+   "upd": {
+    "ph": {
+     "from": [
+      "fc3ff244",
+      "46f0e05f"
+     ],
+     "to": "b9d8d41e"
+    }
+   }
+  },
+  {
+   "id": "b8901396354604",
+   "name": "DETTOL ANTISEPTIC LIQUID 550 ML",
+   "short": "DETTOL ANTISEPTIC LIQUID",
+   "upd": {
+    "ph": {
+     "from": [
+      "feba4216",
+      "6cf2474d"
+     ],
+     "to": "7e906ac3"
+    }
+   }
+  },
+  {
+   "id": "b8901396381808",
+   "name": "DETTOL ORIGINAL HAND SANITIZER",
+   "short": "DETTOL ORIGINAL HAND SAN",
+   "upd": {
+    "ph": {
+     "from": [
+      "dbb5b418",
+      "bd0bb07e"
+     ],
+     "to": "ad54e781"
+    }
+   }
+  },
+  {
+   "id": "b8901396476146",
+   "name": "COLIN GLASS CLEANER",
+   "short": "COLIN GLASS CLEANER",
+   "upd": {
+    "ph": {
+     "from": [
+      "0cb05c2f",
+      "193f40a7"
+     ],
+     "to": "5f0f8da2"
+    }
+   }
+  },
+  {
+   "id": "b8901414000896",
+   "name": "BIKANO KAJU MIXTURE",
+   "short": "BIKANO KAJU MIXTURE",
+   "upd": {
+    "ph": {
+     "from": [
+      "23b95a61",
+      "56709a32"
+     ],
+     "to": "4f2e5ebe"
+    }
+   }
+  },
+  {
+   "id": "b8901425044957",
+   "name": "CAMLIN RUBBER STAMP INK 25 ML",
+   "short": "CAMLIN RUBBER STAMP INK ",
+   "upd": {
+    "ph": {
+     "from": [
+      "64669fc0",
+      "47bdae19"
+     ],
+     "to": "acec1490"
+    }
+   }
+  },
+  {
+   "id": "b8901491366229",
+   "name": "KURKURE SOLID MASTI 61G",
+   "short": "KURKURE SOLID MASTI 61G",
+   "upd": {
+    "ph": {
+     "from": [
+      "e0134526",
+      "8dc3a536"
+     ],
+     "to": "b1df14ac"
+    }
+   }
+  },
+  {
+   "id": "b8901491435109",
+   "name": "UNCLE CHIPPS SPICY 53G",
+   "short": "UNCLE CHIPPS SPICY 53G",
+   "upd": {
+    "ph": {
+     "from": [
+      "0487e130",
+      "4c09a18a"
+     ],
+     "to": "758a09f6"
+    }
+   }
+  },
+  {
+   "id": "b8901571010790",
+   "name": "ENO FRUIT SALT LEMON SIXER PACK (6 X 5 G)",
+   "short": "ENO FRUIT SALT LEMON SIX",
+   "upd": {
+    "ph": {
+     "from": [
+      "85410ebe",
+      "37ec066a"
+     ],
+     "to": "7b2c032c"
+    }
+   }
+  },
+  {
+   "id": "b8901571011032",
+   "name": "ENO FRUIT SALT LEMON BOTTLE",
+   "short": "ENO FRUIT SALT LEMON BOT",
+   "upd": {
+    "ph": {
+     "from": [
+      "aad98790",
+      "1429c6fd"
+     ],
+     "to": "c2e3200f"
+    }
+   }
+  },
+  {
+   "id": "b8901571013333",
+   "name": "ENO 3 IN 1 SIXER PACK",
+   "short": "ENO 3 IN 1 SIXER PACK",
+   "upd": {
+    "ph": {
+     "from": [
+      "c32472f6",
+      "47137dda"
+     ],
+     "to": "3cf7253e"
+    }
+   }
+  },
+  {
+   "id": "b8901652140156",
+   "name": "PRIYAGOLD COCONUT CRUNCH GOLD COOKIES 65G",
+   "short": "PRIYAGOLD COCONUT CRUNCH",
+   "upd": {
+    "ph": {
+     "from": [
+      "54a41f77",
+      "15243308"
+     ],
+     "to": "5a5c5582"
+    }
+   }
+  },
+  {
+   "id": "b8901652140583",
+   "name": "PRIYAGOLD PUFF CHOCO VANILLA 80 G",
+   "short": "PRIYAGOLD PUFF CHOCO VAN",
+   "upd": {
+    "ph": {
+     "from": [
+      "4c06ac64",
+      "dbd1faea"
+     ],
+     "to": "74510c56"
+    }
+   }
+  },
+  {
+   "id": "b8901689702860",
+   "name": "MALA'S TOMATO KETCHUP 900 G POUCH",
+   "short": "MALA'S TOMATO KETCHUP 90",
+   "upd": {
+    "ph": {
+     "from": [
+      "26e2bb5a",
+      "b66a833a"
+     ],
+     "to": "74697f02"
+    }
+   }
+  },
+  {
+   "id": "b8901764022401",
+   "name": "FANTA ORANGE 2L",
+   "short": "FANTA ORANGE 2L",
+   "upd": {
+    "ph": {
+     "from": [
+      "eca97bc3",
+      "0b511f85"
+     ],
+     "to": "a09415ca"
+    }
+   }
+  },
+  {
+   "id": "b8901764022913",
+   "name": "FANTA ORANGE 250 ML",
+   "short": "FANTA ORANGE 250 ML",
+   "upd": {
+    "ph": {
+     "from": [
+      "ddc9917f",
+      "fd068cf9"
+     ],
+     "to": "1837383f"
+    }
+   }
+  },
+  {
+   "id": "b8901764032271",
+   "name": "SPRITE LEMON-LIME 750ML",
+   "short": "SPRITE LEMON-LIME 750ML",
+   "upd": {
+    "ph": {
+     "from": [
+      "8834abbf",
+      "0c7a06f6"
+     ],
+     "to": "c5239847"
+    }
+   }
+  },
+  {
+   "id": "b8901764032301",
+   "name": "SPRITE ₹50 BOTTLE",
+   "short": "SPRITE ₹50 BOTTLE",
+   "upd": {
+    "ph": {
+     "from": [
+      "42833464",
+      "ecc2d9d8"
+     ],
+     "to": "e1c42269"
+    }
+   }
+  },
+  {
+   "id": "b8901764032400",
+   "name": "SPRITE 2L",
+   "short": "SPRITE 2L",
+   "upd": {
+    "ph": {
+     "from": [
+      "cb57fab1",
+      "26a55dcb"
+     ],
+     "to": "ee560978"
+    }
+   }
+  },
+  {
+   "id": "b8901764032912",
+   "name": "SPRITE LEMON-LIME 250 ML",
+   "short": "SPRITE LEMON-LIME 250 ML",
+   "upd": {
+    "ph": {
+     "from": [
+      "21022751",
+      "6d402655"
+     ],
+     "to": "f00f8f93"
+    }
+   }
+  },
+  {
+   "id": "b8901764042270",
+   "name": "THUMS UP 750ML",
+   "short": "THUMS UP 750ML",
+   "upd": {
+    "ph": {
+     "from": [
+      "104e336b",
+      "97b4abd9"
+     ],
+     "to": "fdddb62e"
+    }
+   }
+  },
+  {
+   "id": "b8901764042508",
+   "name": "THUMS UP 2L",
+   "short": "THUMS UP 2L",
+   "upd": {
+    "ph": {
+     "from": [
+      "75f2e42d",
+      "d0845c60"
+     ],
+     "to": "bf8ad562"
+    }
+   }
+  },
+  {
+   "id": "b8901764042911",
+   "name": "THUMS UP 250 ML",
+   "short": "THUMS UP 250 ML",
+   "upd": {
+    "ph": {
+     "from": [
+      "dc3b8af4",
+      "40ddae72"
+     ],
+     "to": "2cc850cf"
+    }
+   }
+  },
+  {
+   "id": "b8901764052910",
+   "name": "LIMCA LIME & LEMON 250 ML",
+   "short": "LIMCA LIME & LEMON 250 M",
+   "upd": {
+    "ph": {
+     "from": [
+      "cd0a30d7",
+      "a4e10394"
+     ],
+     "to": "7dbaaae8"
+    }
+   }
+  },
+  {
+   "id": "b8901765080493",
+   "name": "FLAIR GOOD LUCK KIT",
+   "short": "FLAIR GOOD LUCK KIT",
+   "upd": {
+    "ph": {
+     "from": "fbb4152d",
+     "to": "b5a703dc"
+    }
+   }
+  },
+  {
+   "id": "b8901765085351",
+   "name": "FLAIR CREATIVES AVENGERS STATIONERY KIT-150",
+   "short": "FLAIR CREATIVES AVENGERS",
+   "upd": {
+    "ph": {
+     "from": "082ee0cc",
+     "to": "9690c6c2"
+    }
+   }
+  },
+  {
+   "id": "b8901786020508",
+   "name": "EVEREST TEA MASALA 50 G",
+   "short": "EVEREST TEA MASALA 50 G",
+   "upd": {
+    "ph": {
+     "from": [
+      "4b990bbe",
+      "f33704c2"
+     ],
+     "to": "a3affc3e"
+    }
+   }
+  },
+  {
+   "id": "b8901786070503",
+   "name": "EVEREST PAV BHAJI MASALA 50 G",
+   "short": "EVEREST PAV BHAJI MASALA",
+   "upd": {
+    "ph": {
+     "from": "b1a8ab24",
+     "to": "4fa186de"
+    }
+   }
+  },
+  {
+   "id": "b8901786105007",
+   "name": "EVEREST GARAM MASALA 500 G",
+   "short": "EVEREST GARAM MASALA 500",
+   "upd": {
+    "ph": {
+     "from": [
+      "10910598",
+      "61a87a8d"
+     ],
+     "to": "06c59006"
+    }
+   }
+  },
+  {
+   "id": "b8901786151004",
+   "name": "EVEREST MEAT MASALA 100 G",
+   "short": "EVEREST MEAT MASALA 100 ",
+   "upd": {
+    "ph": {
+     "from": [
+      "8d81cc78",
+      "8e65cb4c"
+     ],
+     "to": "ff003787"
+    }
+   }
+  },
+  {
+   "id": "b8901786160129",
+   "name": "EVEREST CHICKEN MASALA RS 10 PACK",
+   "short": "EVEREST CHICKEN MASALA R",
+   "upd": {
+    "ph": {
+     "from": "f465aac2",
+     "to": "f8f38d9d"
+    }
+   }
+  },
+  {
+   "id": "b8901786171002",
+   "name": "EVEREST TANDOORI CHICKEN MASALA 100 G",
+   "short": "EVEREST TANDOORI CHICKEN",
+   "upd": {
+    "ph": {
+     "from": [
+      "61cbbc55",
+      "29f04345"
+     ],
+     "to": "317c89d3"
+    }
+   }
+  },
+  {
+   "id": "b8901786260508",
+   "name": "EVEREST BLACK PEPPER POWDER 50 G",
+   "short": "EVEREST BLACK PEPPER POW",
+   "upd": {
+    "ph": {
+     "from": "7271dbb3",
+     "to": "87414b91"
+    }
+   }
+  },
+  {
+   "id": "b8901786531004",
+   "name": "EVEREST SHAHI PANEER MASALA BOX",
+   "short": "EVEREST SHAHI PANEER MAS",
+   "upd": {
+    "ph": {
+     "from": "705cedf0",
+     "to": "9e0f4cd9"
+    }
+   }
+  },
+  {
+   "id": "b8901786650071",
+   "name": "EVEREST TASTEETO PASTA MASALA 7 G",
+   "short": "EVEREST TASTEETO PASTA M",
+   "upd": {
+    "ph": {
+     "from": [
+      "666452d8",
+      "7c6e9f9b"
+     ],
+     "to": "6769f0e8"
+    }
+   }
+  },
+  {
+   "id": "b8901808000020",
+   "name": "WEIKFIELD BAKING POWDER 100 G",
+   "short": "WEIKFIELD BAKING POWDER ",
+   "upd": {
+    "ph": {
+     "from": "db29d68b",
+     "to": "a0343029"
+    }
+   }
+  },
+  {
+   "id": "b8901808000785",
+   "name": "WEIKFIELD COCOA POWDER UNSWEETENED 50 G",
+   "short": "WEIKFIELD COCOA POWDER U",
+   "upd": {
+    "ph": {
+     "from": "8fd134e6",
+     "to": "1898356f"
+    }
+   }
+  },
+  {
+   "id": "b8901808004165",
+   "name": "WEIKFIELD TOMATO KETCHUP 1 KG BOTTLE",
+   "short": "WEIKFIELD TOMATO KETCHUP",
+   "upd": {
+    "ph": {
+     "from": [
+      "503b003f",
+      "e286dba5"
+     ],
+     "to": "60204e3b"
+    }
+   }
+  },
+  {
+   "id": "b8901860010661",
+   "name": "FEVIBOND SYNTHETIC RUBBER ADHESIVE TUBE",
+   "short": "FEVIBOND SYNTHETIC RUBBE",
+   "upd": {
+    "ph": {
+     "from": [
+      "909f8743",
+      "cd940d2d"
+     ],
+     "to": "8d35b1c1"
+    }
+   }
+  },
+  {
+   "id": "b8901860020516",
+   "name": "PIDILITE M-SEAL PHATAPHAT EPOXY ₹10",
+   "short": "PIDILITE M-SEAL PHATAPHA",
+   "upd": {
+    "ph": {
+     "from": [
+      "f679b8cf",
+      "6fe4e654"
+     ],
+     "to": "cef1aa8a"
+    }
+   }
+  },
+  {
+   "id": "b8902191040617",
+   "name": "OMEGA PIN-O-CLIP ELEGANT",
+   "short": "OMEGA PIN-O-CLIP ELEGANT",
+   "upd": {
+    "ph": {
+     "from": [
+      "c29af80e",
+      "ec3d9c8a"
+     ],
+     "to": "0f7cc04f"
+    }
+   }
+  },
+  {
+   "id": "b8902442216310",
+   "name": "YOUVA CLEAR EXAM BOARD 24X36 CM",
+   "short": "YOUVA CLEAR EXAM BOARD 2",
+   "upd": {
+    "ph": {
+     "from": [
+      "1a46dbf9",
+      "dd4c98d0"
+     ],
+     "to": "a66fc055"
+    }
+   }
+  },
+  {
+   "id": "b8903553002847",
+   "name": "RAM BANDHU HIRVI MIRCHI THECHA GREEN CHILLI GARLIC CHUTNEY 100 G",
+   "short": "RAM BANDHU HIRVI MIRCHI ",
+   "upd": {
+    "ph": {
+     "from": [
+      "c5f67589",
+      "a24411e2"
+     ],
+     "to": "7c0d1952"
+    }
+   }
+  },
+  {
+   "id": "b8903553831379",
+   "name": "TEMPTIN IMLI SAUCE 80 G POUCH",
+   "short": "TEMPTIN IMLI SAUCE 80 G ",
+   "upd": {
+    "ph": {
+     "from": [
+      "3f9fe5bf",
+      "780517d7"
+     ],
+     "to": "fdb898db"
+    }
+   }
+  },
+  {
+   "id": "b8903553851377",
+   "name": "TEMPTIN TOMATO KETCHUP POUCH 80 G",
+   "short": "TEMPTIN TOMATO KETCHUP P",
+   "upd": {
+    "ph": {
+     "from": [
+      "a56f9cb5",
+      "0394c133"
+     ],
+     "to": "85185cdd"
+    }
+   }
+  },
+  {
+   "id": "b8904000925832",
+   "name": "ANCHOR TOOTHBRUSH",
+   "short": "ANCHOR TOOTHBRUSH",
+   "upd": {
+    "ph": {
+     "from": [
+      "b4696b80",
+      "03bf2986"
+     ],
+     "to": "ccf8fa47"
+    }
+   }
+  },
+  {
+   "id": "b8904043901015",
+   "name": "TATA SALT 1KG",
+   "short": "TATA SALT 1KG",
+   "upd": {
+    "ph": {
+     "from": "6a8a0e02",
+     "to": "ccd11bcf"
+    }
+   }
+  },
+  {
+   "id": "b8904058700375",
+   "name": "LAXMANREKHAA COCKROACH CHALK 15 G",
+   "short": "LAXMANREKHAA COCKROACH C",
+   "upd": {
+    "ph": {
+     "from": [
+      "c6ab9e28",
+      "a7e3d137"
+     ],
+     "to": "2f9d990e"
+    }
+   }
+  },
+  {
+   "id": "b8904132968059",
+   "name": "GLIMMER JASMINE BLOOM SOAP",
+   "short": "GLIMMER JASMINE BLOOM SO",
+   "upd": {
+    "ph": {
+     "from": [
+      "d3aa1fed",
+      "3161c667"
+     ],
+     "to": "8d6734e7"
+    }
+   }
+  },
+  {
+   "id": "b8904227332215",
+   "name": "ZED BLACK VAYU 3IN1 AGARBATTI 12 STICKS",
+   "short": "ZED BLACK VAYU 3IN1 AGAR",
+   "upd": {
+    "ph": {
+     "from": [
+      "0925b255",
+      "17242ef8"
+     ],
+     "to": "a71d2e72"
+    }
+   }
+  },
+  {
+   "id": "b8904227332222",
+   "name": "ZED BLACK VAYU 3IN1 AGARBATTI WHOLESALE BOX (12 PACKS)",
+   "short": "ZED BLACK VAYU 3IN1 AGAR",
+   "upd": {
+    "ph": {
+     "from": [
+      "9f78a3db",
+      "69c517b3"
+     ],
+     "to": "a71d2e72"
+    }
+   }
+  },
+  {
+   "id": "b8904227352411",
+   "name": "ZED BLACK FLOWER BLISS 3IN1 AGARBATTI 120G",
+   "short": "ZED BLACK FLOWER BLISS 3",
+   "upd": {
+    "ph": {
+     "from": [
+      "f127e63a",
+      "d4b44d16"
+     ],
+     "to": "e3ab0c3c"
+    }
+   }
+  },
+  {
+   "id": "b8904242800126",
+   "name": "MAYURI HENNA NATURAL BLACK 25 G",
+   "short": "MAYURI HENNA NATURAL BLA",
+   "upd": {
+    "ph": {
+     "from": [
+      "8ab127ba",
+      "a660b918"
+     ],
+     "to": "7979b3ac"
+    }
+   }
+  },
+  {
+   "id": "b8904389812129",
+   "name": "SHAPE PANDA STATIONERY GIFT SET",
+   "short": "SHAPE PANDA STATIONERY G",
+   "upd": {
+    "ph": {
+     "from": [
+      "5f8c03ea",
+      "32208030"
+     ],
+     "to": "322ff0f8"
+    }
+   }
+  },
+  {
+   "id": "b8904389815946",
+   "name": "SHAPE SUPERHERO STATIONERY GIFT SET",
+   "short": "SHAPE SUPERHERO STATIONE",
+   "upd": {
+    "ph": {
+     "from": [
+      "64447621",
+      "c3e71948"
+     ],
+     "to": "6b3ef978"
+    }
+   }
+  },
+  {
+   "id": "b8904389815960",
+   "name": "SHAPE CARS STATIONERY GIFT SET",
+   "short": "SHAPE CARS STATIONERY GI",
+   "upd": {
+    "ph": {
+     "from": [
+      "d0986c76",
+      "5bacf0c5"
+     ],
+     "to": "8f4b6673"
+    }
+   }
+  },
+  {
+   "id": "b8904389824788",
+   "name": "SHAPE LITTLE EXPLORER 4 IN 1 PUZZLE SET",
+   "short": "SHAPE LITTLE EXPLORER 4 ",
+   "upd": {
+    "ph": {
+     "from": "1871c52b",
+     "to": "456cdb4f"
+    }
+   }
+  },
+  {
+   "id": "b8904411800636",
+   "name": "DOMS FUN FIESTA ART KIT",
+   "short": "DOMS FUN FIESTA ART KIT",
+   "upd": {
+    "ph": {
+     "from": "81c1aab9",
+     "to": "a87740a2"
+    }
+   }
+  },
+  {
+   "id": "b8904411801657",
+   "name": "DOMS WATER COLOUR WONDER KIT",
+   "short": "DOMS WATER COLOUR WONDER",
+   "upd": {
+    "ph": {
+     "from": "606c0cb3",
+     "to": "6aabe3fd"
+    }
+   }
+  },
+  {
+   "id": "b8904411801756",
+   "name": "DOMS GEO TRON MATHEMATICAL DRAWING INSTRUMENTS",
+   "short": "DOMS GEO TRON MATHEMATIC",
+   "upd": {
+    "ph": {
+     "from": "b07d153f",
+     "to": "96fd1e5d"
+    }
+   }
+  },
+  {
+   "id": "b8904411802265",
+   "name": "DOMS SKETCH MAX WATER COLOUR PENS 14 SHADES",
+   "short": "DOMS SKETCH MAX WATER CO",
+   "upd": {
+    "ph": {
+     "from": "9a3b77e3",
+     "to": "add4e839"
+    }
+   }
+  },
+  {
+   "id": "b8904411803026",
+   "name": "DOMS ACRYLIC COLOURS 12 SHADES 15ML TIN",
+   "short": "DOMS ACRYLIC COLOURS 12 ",
+   "upd": {
+    "ph": {
+     "from": "5883a0f3",
+     "to": "100ec373"
+    }
+   }
+  },
+  {
+   "id": "b8904411804740",
+   "name": "DOMS UNICORN STATIONERY KIT",
+   "short": "DOMS UNICORN STATIONERY ",
+   "upd": {
+    "ph": {
+     "from": [
+      "e6a01ffd",
+      "4ab8e3ed"
+     ],
+     "to": "c287b292"
+    }
+   }
+  },
+  {
+   "id": "b8904411813216",
+   "name": "DOMS WONDER WOMAN STATIONERY KIT",
+   "short": "DOMS WONDER WOMAN STATIO",
+   "upd": {
+    "ph": {
+     "from": "5e32163a",
+     "to": "84558b47"
+    }
+   }
+  },
+  {
+   "id": "b8904456102085",
+   "name": "VI-JOHN ORIGINAL SHAVING CREAM LIME & LEMON 30 G",
+   "short": "VI-JOHN ORIGINAL SHAVING",
+   "upd": {
+    "ph": {
+     "from": [
+      "a227d6c2",
+      "1be87917"
+     ],
+     "to": "870e259b"
+    }
+   }
+  },
+  {
+   "id": "b8904481800048",
+   "name": "KALARAM SORTEX BHAGAR (KODO MILLET) 500 G",
+   "short": "KALARAM SORTEX BHAGAR (K",
+   "upd": {
+    "ph": {
+     "from": [
+      "be2bf5b0",
+      "fb7494e5"
+     ],
+     "to": "a7410aef"
+    }
+   }
+  },
+  {
+   "id": "b8906002001118",
+   "name": "DR. OETKER FUNFOODS PASTA & PIZZA RED SAUCE 315 G",
+   "short": "DR. OETKER FUNFOODS PAST",
+   "upd": {
+    "ph": {
+     "from": [
+      "e4515b4d",
+      "199d396f"
+     ],
+     "to": "3fa4fdaa"
+    }
+   }
+  },
+  {
+   "id": "b8906002006243",
+   "name": "DR. OETKER FUNFOODS PEANUT BUTTER CRUNCHY 450 G",
+   "short": "DR. OETKER FUNFOODS PEAN",
+   "upd": {
+    "ph": {
+     "from": [
+      "498a8c6a",
+      "a87a1b5d"
+     ],
+     "to": "d0536cdf"
+    }
+   }
+  },
+  {
+   "id": "b8906002008551",
+   "name": "DR. OETKER FUNFOODS PASTA & PIZZA RED SAUCE 100 G",
+   "short": "DR. OETKER FUNFOODS PAST",
+   "upd": {
+    "ph": {
+     "from": [
+      "01202ef7",
+      "11db4dee"
+     ],
+     "to": "44183eb6"
+    }
+   }
+  },
+  {
+   "id": "b8906003510077",
+   "name": "JALANI JALJIRA 100 G",
+   "short": "JALANI JALJIRA 100 G",
+   "upd": {
+    "ph": {
+     "from": "31732028",
+     "to": "b714cb19"
+    }
+   }
+  },
+  {
+   "id": "b8906003511470",
+   "name": "JALANI PANI PURI MASALA ₹10",
+   "short": "JALANI PANI PURI MASALA ",
+   "upd": {
+    "ph": {
+     "from": [
+      "23d3f55d",
+      "d33e1172"
+     ],
+     "to": "6612ca29"
+    }
+   }
+  },
+  {
+   "id": "b8906003511869",
+   "name": "JALANI NIMBU PANI 30 G",
+   "short": "JALANI NIMBU PANI 30 G",
+   "upd": {
+    "ph": {
+     "from": [
+      "8218b096",
+      "5c9a7f54"
+     ],
+     "to": "8c757e1e"
+    }
+   }
+  },
+  {
+   "id": "b8906003514136",
+   "name": "JALANI GOLGAPPA MAGIC",
+   "short": "JALANI GOLGAPPA MAGIC",
+   "upd": {
+    "ph": {
+     "from": [
+      "83ae41ba",
+      "7ba877d8"
+     ],
+     "to": "70ddeed1"
+    }
+   }
+  },
+  {
+   "id": "b8906005503084",
+   "name": "BIKAJI SADABAHAR SOANPAPDI 450 G",
+   "short": "BIKAJI SADABAHAR SOANPAP",
+   "upd": {
+    "ph": {
+     "from": "6921d7c5",
+     "to": "bb9b4ca8"
+    }
+   }
+  },
+  {
+   "id": "b8906005509215",
+   "name": "BIKAJI BOONDI BHJ 400G",
+   "short": "BIKAJI BOONDI BHJ 400G",
+   "upd": {
+    "ph": {
+     "from": [
+      "b368e3ec",
+      "3efb7502"
+     ],
+     "to": "7c351cc2"
+    }
+   }
+  },
+  {
+   "id": "b8906012760708",
+   "name": "HATHI BLACK SALT POWDER 100 G",
+   "short": "HATHI BLACK SALT POWDER ",
+   "upd": {
+    "ph": {
+     "from": [
+      "d7dfe4c4",
+      "6e5f88a0"
+     ],
+     "to": "92799a81"
+    }
+   }
+  },
+  {
+   "id": "b8906014888868",
+   "name": "TRUE STORY ORGANIC JAGGERY POWDER 500 G",
+   "short": "TRUE STORY ORGANIC JAGGE",
+   "upd": {
+    "ph": {
+     "from": "783129bf",
+     "to": "f512f0b5"
+    }
+   }
+  },
+  {
+   "id": "b8906015340013",
+   "name": "EVEREST CONTINENTAL SAUCE 950 G",
+   "short": "EVEREST CONTINENTAL SAUC",
+   "upd": {
+    "ph": {
+     "from": [
+      "6d31ddb2",
+      "b2e629c0"
+     ],
+     "to": "b6df4131"
+    }
+   }
+  },
+  {
+   "id": "b8906015341522",
+   "name": "EVEREST HOME STYLE MANGO PICKLE 400G",
+   "short": "EVEREST HOME STYLE MANGO",
+   "upd": {
+    "ph": {
+     "from": "8220a471",
+     "to": "6a8f8545"
+    }
+   }
+  },
+  {
+   "id": "b8906017290033",
+   "name": "BISLERI PACKAGED DRINKING WATER 500ML",
+   "short": "BISLERI PACKAGED DRINKIN",
+   "upd": {
+    "ph": {
+     "from": [
+      "27f1cd39",
+      "27e35e05"
+     ],
+     "to": "bf129c38"
+    }
+   }
+  },
+  {
+   "id": "b8906017290040",
+   "name": "BISLERI PACKAGED DRINKING WATER 1L",
+   "short": "BISLERI PACKAGED DRINKIN",
+   "upd": {
+    "ph": {
+     "from": [
+      "b9962a55",
+      "2d7f6dd4"
+     ],
+     "to": "2704f0f6"
+    }
+   }
+  },
+  {
+   "id": "b8906020730809",
+   "name": "SAVOUR PASTA SPIRAL 500G",
+   "short": "SAVOUR PASTA SPIRAL 500G",
+   "upd": {
+    "ph": {
+     "from": [
+      "eda72944",
+      "c3d34149"
+     ],
+     "to": "aea75600"
+    }
+   }
+  },
+  {
+   "id": "b8906020731905",
+   "name": "SAVOUR MACARONI 400G",
+   "short": "SAVOUR MACARONI 400G",
+   "upd": {
+    "ph": {
+     "from": [
+      "6b79e946",
+      "7f8640b5"
+     ],
+     "to": "52784651"
+    }
+   }
+  },
+  {
+   "id": "b8906026344284",
+   "name": "NATURESMITH CHILLI FLAKES 10G",
+   "short": "NATURESMITH CHILLI FLAKE",
+   "upd": {
+    "ph": {
+     "from": [
+      "1f5a01cb",
+      "2326d031"
+     ],
+     "to": "1594d71b"
+    }
+   }
+  },
+  {
+   "id": "b8906030060606",
+   "name": "FRUTIN'S VINEGAR 700 ML",
+   "short": "FRUTIN'S VINEGAR 700 ML",
+   "upd": {
+    "ph": {
+     "from": [
+      "f10b90ec",
+      "5716fcde"
+     ],
+     "to": "6d22ee66"
+    }
+   }
+  },
+  {
+   "id": "b8906032372868",
+   "name": "NIEU EGGLESS MAYONNAISE 1 KG POUCH",
+   "short": "NIEU EGGLESS MAYONNAISE ",
+   "upd": {
+    "ph": {
+     "from": [
+      "bcbef5ef",
+      "c3af0555"
+     ],
+     "to": "ad58b741"
+    }
+   }
+  },
+  {
+   "id": "b8906033571802",
+   "name": "TAPI JELLY BALL MIX FRUIT CANDY JAR (125 PC)",
+   "short": "TAPI JELLY BALL MIX FRUI",
+   "upd": {
+    "ph": {
+     "from": "a4d91431",
+     "to": "cd073520"
+    }
+   }
+  },
+  {
+   "id": "b8906044235724",
+   "name": "ODDY SNAPSHOT INKJET ID PAPER A4 180 GSM 50 SHEETS",
+   "short": "ODDY SNAPSHOT INKJET ID ",
+   "upd": {
+    "ph": {
+     "from": [
+      "28040a36",
+      "bac644a3"
+     ],
+     "to": "c70da180"
+    }
+   }
+  },
+  {
+   "id": "b8906060950762",
+   "name": "PELICAN MILK SHAKE CHEWS PACKET",
+   "short": "PELICAN MILK SHAKE CHEWS",
+   "upd": {
+    "ph": {
+     "from": [
+      "a8d27484",
+      "398e11c0"
+     ],
+     "to": "e850df53"
+    }
+   }
+  },
+  {
+   "id": "b8906073771248",
+   "name": "DOMS EXTRA LONG WAX CRAYONS 12+1",
+   "short": "DOMS EXTRA LONG WAX CRAY",
+   "upd": {
+    "ph": {
+     "from": "b668b11c",
+     "to": "5f9ba401"
+    }
+   }
+  },
+  {
+   "id": "b8906073779022",
+   "name": "DOMS WOW KIT",
+   "short": "DOMS WOW KIT",
+   "upd": {
+    "ph": {
+     "from": "12afde95",
+     "to": "a99ba530"
+    }
+   }
+  },
+  {
+   "id": "b8906073784583",
+   "name": "DOMS MODELLING CLAY 8 SHADES 100G",
+   "short": "DOMS MODELLING CLAY 8 SH",
+   "upd": {
+    "ph": {
+     "from": "8a89d49b",
+     "to": "bef3d6b9"
+    }
+   }
+  },
+  {
+   "id": "b8906073787393",
+   "name": "DOMS LONG WAX CRAYONS 12 SHADES",
+   "short": "DOMS LONG WAX CRAYONS 12",
+   "upd": {
+    "ph": {
+     "from": "9418135d",
+     "to": "a48a7902"
+    }
+   }
+  },
+  {
+   "id": "b8906073788000",
+   "name": "DOMS WAX CRAYONS 10 SHADES",
+   "short": "DOMS WAX CRAYONS 10 SHAD",
+   "upd": {
+    "ph": {
+     "from": "5c0968d8",
+     "to": "a9d5ba33"
+    }
+   }
+  },
+  {
+   "id": "b8906079510247",
+   "name": "20-20 KISHMISH 250G",
+   "short": "20-20 KISHMISH 250G",
+   "upd": {
+    "ph": {
+     "from": [
+      "61d41bd6",
+      "eed0280a"
+     ],
+     "to": "4f85ee4e"
+    }
+   }
+  },
+  {
+   "id": "b8906079510520",
+   "name": "20-20 ANJEER DAILY NEEDS DRY FIG 250 G BOX",
+   "short": "20-20 ANJEER DAILY NEEDS",
+   "upd": {
+    "ph": {
+     "from": [
+      "6823e9a3",
+      "d5b138b9"
+     ],
+     "to": "4bcf00d6"
+    }
+   }
+  },
+  {
+   "id": "b8906079510803",
+   "name": "20-20 PUMPKIN SEED 200 G JAR",
+   "short": "20-20 PUMPKIN SEED 200 G",
+   "upd": {
+    "ph": {
+     "from": [
+      "17ad5b86",
+      "f5dd8b26"
+     ],
+     "to": "6a0cda83"
+    }
+   }
+  },
+  {
+   "id": "b8906079510834",
+   "name": "20-20 CHIA SEED 200 G JAR",
+   "short": "20-20 CHIA SEED 200 G JA",
+   "upd": {
+    "ph": {
+     "from": [
+      "767a246a",
+      "bf377d4a"
+     ],
+     "to": "37b9a839"
+    }
+   }
+  },
+  {
+   "id": "b8906079510841",
+   "name": "20-20 SUNFLOWER SEED 200 G JAR",
+   "short": "20-20 SUNFLOWER SEED 200",
+   "upd": {
+    "ph": {
+     "from": [
+      "6582707c",
+      "2a817ff2"
+     ],
+     "to": "36590268"
+    }
+   }
+  },
+  {
+   "id": "b8906079510872",
+   "name": "20-20 BRAIN NUT WALNUT KERNELS 250 G BOX",
+   "short": "20-20 BRAIN NUT WALNUT K",
+   "upd": {
+    "ph": {
+     "from": [
+      "89207df4",
+      "9968249f"
+     ],
+     "to": "91f6ae7f"
+    }
+   }
+  },
+  {
+   "id": "b8906135520012",
+   "name": "DR. SMITH BUTTON MUSHROOM 800 G TIN",
+   "short": "DR. SMITH BUTTON MUSHROO",
+   "upd": {
+    "ph": {
+     "from": [
+      "28717b2d",
+      "b55a1ad9"
+     ],
+     "to": "abc3dae1"
+    }
+   }
+  },
+  {
+   "id": "b8906135520227",
+   "name": "DR. SMITH PANKO BREAD CRUMBS 1 KG",
+   "short": "DR. SMITH PANKO BREAD CR",
+   "upd": {
+    "ph": {
+     "from": "141ee7bb",
+     "to": "da8f37c6"
+    }
+   }
+  },
+  {
+   "id": "b8906162710080",
+   "name": "KHARI SING 200 G (ROAVEN)",
+   "short": "KHARI SING 200 G (ROAVEN",
+   "upd": {
+    "ph": {
+     "from": [
+      "1c14314f",
+      "2a076b21"
+     ],
+     "to": "ba3bc53a"
+    }
+   }
+  },
+  {
+   "id": "b8906176680690",
+   "name": "T.CON TANTASY CENTER FILL HONEY (BOX)",
+   "short": "T.CON TANTASY CENTER FIL",
+   "upd": {
+    "ph": {
+     "from": [
+      "575b20a6",
+      "b993dd35"
+     ],
+     "to": "3f58a399"
+    }
+   }
+  },
+  {
+   "id": "b8906186240174",
+   "name": "ALU-FRESHH ALUMINIUM FOIL 1 KG",
+   "short": "ALU-FRESHH ALUMINIUM FOI",
+   "upd": {
+    "ph": {
+     "from": [
+      "0aff0934",
+      "c860ec0f"
+     ],
+     "to": "d6421fc6"
+    }
+   }
+  },
+  {
+   "id": "b8907885002025",
+   "name": "BUSH APPLE GREEN FOOD COLOUR 100G",
+   "short": "BUSH APPLE GREEN FOOD CO",
+   "upd": {
+    "ph": {
+     "from": [
+      "f8806736",
+      "bdc7d511"
+     ],
+     "to": "5357a159"
+    }
+   }
+  },
+  {
+   "id": "b8908000034211",
+   "name": "DOMS DUST FREE ERASER",
+   "short": "DOMS DUST FREE ERASER",
+   "upd": {
+    "ph": {
+     "from": "849ab229",
+     "to": "35771ee1"
+    }
+   }
+  },
+  {
+   "id": "b8908000034563",
+   "name": "DOMS TEMPERA COLOURS 12 SHADES",
+   "short": "DOMS TEMPERA COLOURS 12 ",
+   "upd": {
+    "ph": {
+     "from": "cf2020e3",
+     "to": "772fe931"
+    }
+   }
+  },
+  {
+   "id": "b8908002846041",
+   "name": "GOODRICH PIZZA TOPPING 1KG",
+   "short": "GOODRICH PIZZA TOPPING 1",
+   "upd": {
+    "ph": {
+     "from": "4b028241",
+     "to": "4bcc4253"
+    }
+   }
+  },
+  {
+   "id": "b8908010843889",
+   "name": "QUENTELLA (T.CON) CHOCO BOX 20 PCS",
+   "short": "QUENTELLA (T.CON) CHOCO ",
+   "upd": {
+    "ph": {
+     "from": [
+      "0c461332",
+      "42ba9ba8"
+     ],
+     "to": "e5daa95a"
+    }
+   }
+  },
+  {
+   "id": "b8908011263297",
+   "name": "NUT MASTER CASHEW NUTS W320 250 G",
+   "short": "NUT MASTER CASHEW NUTS W",
+   "upd": {
+    "ph": {
+     "from": [
+      "1bc4c60d",
+      "fa411f6f"
+     ],
+     "to": "3f07f90d"
+    }
+   }
+  },
+  {
+   "id": "b8908012440055",
+   "name": "PCI TRUBBLE GUM RAT TRAP ECO",
+   "short": "PCI TRUBBLE GUM RAT TRAP",
+   "upd": {
+    "ph": {
+     "from": [
+      "908d900b",
+      "af0fc333"
+     ],
+     "to": "c4a0ac34"
+    }
+   }
+  },
+  {
+   "id": "b8908013486021",
+   "name": "GAYATRI ATHANA MIRCHI ACHAR (GREEN) 200 G POUCH",
+   "short": "GAYATRI ATHANA MIRCHI AC",
+   "upd": {
+    "ph": {
+     "from": [
+      "becb9418",
+      "fbd98981"
+     ],
+     "to": "7e9758d9"
+    }
+   }
+  },
+  {
+   "id": "b8908014425593",
+   "name": "CHOCOTOWN CLASSIC DARK COMPOUND BAR 500G",
+   "short": "CHOCOTOWN CLASSIC DARK C",
+   "upd": {
+    "ph": {
+     "from": [
+      "9b1d953e",
+      "6bb79972"
+     ],
+     "to": "90cba066"
+    }
+   }
+  },
+  {
+   "id": "b89081211",
+   "name": "NESCAFE SUNRISE INSTANT COFFEE RS 10",
+   "short": "NESCAFE SUNRISE INSTANT ",
+   "upd": {
+    "ph": {
+     "from": [
+      "690eeb09",
+      "ebd57d6f"
+     ],
+     "to": "1449ef5f"
+    }
+   }
+  },
+  {
+   "id": "b8909081000249",
+   "name": "SUNFEAST DARK FANTASY SANDWICH CREME",
+   "short": "SUNFEAST DARK FANTASY SA",
+   "upd": {
+    "ph": {
+     "from": [
+      "db9fb188",
+      "7449a90b"
+     ],
+     "to": "00b89a38"
+    }
+   }
+  },
+  {
+   "id": "b8909106036758",
+   "name": "LIFEBUOY GERM EXPERT SOAP ₹30",
+   "short": "LIFEBUOY GERM EXPERT SOA",
+   "upd": {
+    "ph": {
+     "from": [
+      "ed1c7d67",
+      "540e4e50"
+     ],
+     "to": "73b1a558"
+    }
+   }
+  },
+  {
+   "id": "b8909106046351",
+   "name": "CLINIC PLUS STRONG & LONG SHAMPOO SACHET ₹1",
+   "short": "CLINIC PLUS STRONG & LON",
+   "upd": {
+    "ph": {
+     "from": [
+      "5257a5d8",
+      "f6c51ef5"
+     ],
+     "to": "0df8293b"
+    }
+   }
+  },
+  {
+   "id": "b8909106057647",
+   "name": "PONDS DREAMFLOWER TALC 80 G",
+   "short": "PONDS DREAMFLOWER TALC 8",
+   "upd": {
+    "ph": {
+     "from": [
+      "82d45f64",
+      "2036b1ce"
+     ],
+     "to": "4d112f70"
+    }
+   }
+  },
+  {
+   "id": "b8909106072633",
+   "name": "DOVE HAIR FALL RESCUE SHAMPOO 6 ML",
+   "short": "DOVE HAIR FALL RESCUE SH",
+   "upd": {
+    "ph": {
+     "from": [
+      "326e01ec",
+      "afa6fca7"
+     ],
+     "to": "20d1c7ba"
+    }
+   }
+  },
+  {
+   "id": "b8909106095731",
+   "name": "VASELINE DEEP MOISTURE BODY LOTION 80 ML",
+   "short": "VASELINE DEEP MOISTURE B",
+   "upd": {
+    "ph": {
+     "from": [
+      "45c215b6",
+      "081e3520"
+     ],
+     "to": "8ff2606c"
+    }
+   }
+  },
+  {
+   "id": "b8909106103856",
+   "name": "SURF EXCEL EASY WASH ₹10 POUCH",
+   "short": "SURF EXCEL EASY WASH ₹10",
+   "upd": {
+    "ph": {
+     "from": "cd85f126",
+     "to": "ff8c140c"
+    }
+   }
+  },
+  {
+   "id": "b90162602",
+   "name": "RED BULL ENERGY DRINK 250 ML CAN",
+   "short": "RED BULL ENERGY DRINK 25",
+   "upd": {
+    "ph": {
+     "from": [
+      "1e789419",
+      "91d41583"
+     ],
+     "to": "ded883f1"
+    }
+   }
+  },
+  {
+   "id": "g-20-20-roasted-makhana-mint-masala-70-g-j",
+   "name": "20-20 ROASTED MAKHANA MINT MASALA 70 G JAR",
+   "short": "20-20 ROASTED MAKHANA MI",
+   "upd": {
+    "ph": {
+     "from": [
+      "e9e568f7",
+      "8498b8c8"
+     ],
+     "to": "46d0429d"
+    }
+   }
+  },
+  {
+   "id": "g-20-20-roasted-makhana-peri-peri-70-g-jar",
+   "name": "20-20 ROASTED MAKHANA PERI PERI 70 G JAR",
+   "short": "20-20 ROASTED MAKHANA PE",
+   "upd": {
+    "ph": {
+     "from": [
+      "881a0701",
+      "a9d23aee"
+     ],
+     "to": "a90c541d"
+    }
+   }
+  },
+  {
+   "id": "g-2020-raisins-regular-250-g",
+   "name": "20-20 HEALTHY RAISINS KISHMISH REGULAR 250 G",
+   "short": "20-20 HEALTHY RAISINS KI",
+   "upd": {
+    "ph": {
+     "from": [
+      "27f4d3fe",
+      "34978ad3"
+     ],
+     "to": "98406021"
+    }
+   }
+  },
+  {
+   "id": "g-apsara-platinum-extra-dark-pencils-1-pc-pc",
+   "name": "APSARA PLATINUM EXTRA DARK PENCIL 1 PC",
+   "short": "APSARA PLATINUM EXTRA DA",
+   "upd": {
+    "ph": {
+     "from": [
+      "d8605984",
+      "11955dd1"
+     ],
+     "to": "88ef1b81"
+    }
+   }
+  },
+  {
+   "id": "g-camlin-bold-e-whiteboard-marker-pc",
+   "name": "CAMLIN BOLD-E WHITEBOARD MARKER",
+   "short": "CAMLIN BOLD-E WHITEBOARD",
+   "upd": {
+    "ph": {
+     "from": "dd0051a5",
+     "to": "3efe6254"
+    }
+   }
+  },
+  {
+   "id": "g-camlin-fine-tip-permanent-marker-black-pc",
+   "name": "CAMLIN FINE TIP PERMANENT MARKER BLACK",
+   "short": "CAMLIN FINE TIP PERMANEN",
+   "upd": {
+    "ph": {
+     "from": [
+      "53900ae2",
+      "5088276b"
+     ],
+     "to": "8f4ba44f"
+    }
+   }
+  },
+  {
+   "id": "g-cello-perma-mark-marker-box-10-pc-1-pc-pc",
+   "name": "CELLO PERMA MARK PERMANENT MARKER",
+   "short": "CELLO PERMA MARK PERMANE",
+   "upd": {
+    "ph": {
+     "from": [
+      "c05c7f4d",
+      "e3a8a573"
+     ],
+     "to": "b5fa432b"
+    }
+   }
+  },
+  {
+   "id": "g-coca-cola-medium",
+   "name": "COCA-COLA MEDIUM BOTTLE",
+   "short": "COCA-COLA MEDIUM BOTTLE",
+   "upd": {
+    "ph": {
+     "from": [
+      "d5c3888e",
+      "acbd344a"
+     ],
+     "to": "afecce8b"
+    }
+   }
+  },
+  {
+   "id": "g-doms-refilo-white-board-marker-box-10-pc-pc",
+   "name": "DOMS REFILO WHITE BOARD MARKER PEN",
+   "short": "DOMS REFILO WHITE BOARD ",
+   "upd": {
+    "ph": {
+     "from": [
+      "4110c374",
+      "0c328112"
+     ],
+     "to": "57e83726"
+    }
+   }
+  },
+  {
+   "id": "g-everest-garam-masala-500g",
+   "name": "EVEREST GARAM MASALA 500G",
+   "short": "EVEREST GARAM MASALA 500",
+   "upd": {
+    "ph": {
+     "from": "401a7a8d",
+     "to": "06c59006"
+    }
+   }
+  },
+  {
+   "id": "g-everest-kitchen-king-masala-50-g-old-mrp",
+   "name": "EVEREST KITCHEN KING MASALA 50 G (OLD MRP 48)",
+   "short": "EVEREST KITCHEN KING MAS",
+   "upd": {
+    "ph": {
+     "from": "20a12825",
+     "to": "39e94ae7"
+    }
+   }
+  },
+  {
+   "id": "g-everest-shahi-paneer-masala-100g",
+   "name": "EVEREST SHAHI PANEER MASALA 100G",
+   "short": "EVEREST SHAHI PANEER MAS",
+   "upd": {
+    "ph": {
+     "from": "090aaf57",
+     "to": "3110d709"
+    }
+   }
+  },
+  {
+   "id": "g-flair-super-glow-highlighter-1-pc-pc",
+   "name": "FLAIR SUPER GLOW HIGHLIGHTER 1 PC",
+   "short": "FLAIR SUPER GLOW HIGHLIG",
+   "upd": {
+    "ph": {
+     "from": [
+      "0b11f44f",
+      "a5a5a40b"
+     ],
+     "to": "72112d81"
+    }
+   }
+  },
+  {
+   "id": "g-gandhi-ready-pickle-mix-masala",
+   "name": "GANDHI READY PICKLE MIX MASALA",
+   "short": "GANDHI READY PICKLE MIX ",
+   "upd": {
+    "ph": {
+     "from": [
+      "2fba1a28",
+      "06e12926"
+     ],
+     "to": "c6f56f3d"
+    }
+   }
+  },
+  {
+   "id": "g-hajmola-mr-aam-pc",
+   "name": "DABUR HAJMOLA MR AAM 1 PC",
+   "short": "DABUR HAJMOLA MR AAM 1 P",
+   "upd": {
+    "ph": {
+     "from": "b7ec8b88",
+     "to": "3f8d954c"
+    }
+   }
+  },
+  {
+   "id": "g-hing-jeera-chana-500-g-shraddha",
+   "name": "HING JEERA CHANA 500 G (SHRADDHA BITES)",
+   "short": "HING JEERA CHANA 500 G (",
+   "upd": {
+    "ph": {
+     "from": [
+      "9bc3d1e7",
+      "52cd2c8c"
+     ],
+     "to": "6c52c3ea"
+    }
+   }
+  },
+  {
+   "id": "g-kangaro-no-10-stapler-box-10-pc-1-pc-pc",
+   "name": "KANGARO NO.10 STAPLER",
+   "short": "KANGARO NO.10 STAPLER",
+   "upd": {
+    "ph": {
+     "from": [
+      "6daa5604",
+      "5af63b7d"
+     ],
+     "to": "8ec8ff51"
+    }
+   }
+  },
+  {
+   "id": "g-kansuee-double-sided-foam-tape-pc",
+   "name": "KANSUEE DOUBLE SIDED FOAM TAPE",
+   "short": "KANSUEE DOUBLE SIDED FOA",
+   "upd": {
+    "ph": {
+     "from": "51340c1d",
+     "to": "0b364bc2"
+    }
+   }
+  },
+  {
+   "id": "g-manoj-stainless-steel-5-compartment-plat",
+   "name": "MANOJ STAINLESS STEEL 5 COMPARTMENT PLATE",
+   "short": "MANOJ STAINLESS STEEL 5 ",
+   "upd": {
+    "ph": {
+     "from": "4cbb3dc3",
+     "to": "8f2f4588"
+    }
+   }
+  },
+  {
+   "id": "g-nataraj-hidey-pencil-pc",
+   "name": "NATARAJ HIDEY CAMOUFLAGE PENCIL",
+   "short": "NATARAJ HIDEY CAMOUFLAGE",
+   "upd": {
+    "ph": {
+     "from": "4918c2c0",
+     "to": "bac55b72"
+    }
+   }
+  },
+  {
+   "id": "g-oddy-inkjet-glossy-paper-a4-130-gsm-1-pc-pc",
+   "name": "ODDY INKJET GLOSSY PAPER A4 130 GSM 1 PC",
+   "short": "ODDY INKJET GLOSSY PAPER",
+   "upd": {
+    "ph": {
+     "from": [
+      "e359abc4",
+      "018b13ba"
+     ],
+     "to": "bb4317dd"
+    }
+   }
+  },
+  {
+   "id": "g-pentonic-0-6-gel-pen-blue-1-pc-pc",
+   "name": "PENTONIC 0.6 GEL PEN BLUE 1 PC",
+   "short": "PENTONIC 0.6 GEL PEN BLU",
+   "upd": {
+    "ph": {
+     "from": [
+      "e9726a1c",
+      "c3ebbde0"
+     ],
+     "to": "869ffee5"
+    }
+   }
+  },
+  {
+   "id": "g-shape-highlighter-pc",
+   "name": "SHAPE MARK HIGHLIGHTER",
+   "short": "SHAPE MARK HIGHLIGHTER",
+   "upd": {
+    "ph": {
+     "from": "1a7f8281",
+     "to": "fbd65432"
+    }
+   }
+  },
+  {
+   "id": "g-super-nandi-desiccated-coconut-powder",
+   "name": "SUPER NANDI DESICCATED COCONUT POWDER",
+   "short": "SUPER NANDI DESICCATED C",
+   "upd": {
+    "ph": {
+     "from": [
+      "1d0a4b2e",
+      "5b5a3250"
+     ],
+     "to": "f41650d1"
+    }
+   }
+  },
+  {
+   "id": "g-tapi-imali-ball-toffee-jar-125-loose-1-p-pc",
+   "name": "TAPI IMALI BALL TOFFEE 1 PC",
+   "short": "TAPI IMALI BALL TOFFEE 1",
+   "upd": {
+    "ph": {
+     "from": [
+      "41069e3d",
+      "3c609e5e"
+     ],
+     "to": "6afae361"
+    }
+   }
+  },
+  {
+   "id": "g-weikfield-baking-soda",
+   "name": "WEIKFIELD BAKING SODA",
+   "short": "WEIKFIELD BAKING SODA",
+   "upd": {
+    "ph": {
+     "from": "887d6158",
+     "to": "a0fb4d1e"
+    }
+   }
+  },
+  {
+   "id": "g-wheel-brand-vanilla-wb-food-essence-20-m",
+   "name": "WHEEL BRAND VANILLA WB FOOD ESSENCE 20 ML",
+   "short": "WHEEL BRAND VANILLA WB F",
+   "upd": {
+    "ph": {
+     "from": [
+      "910d8b43",
+      "0e3b513f"
+     ],
+     "to": "0cfe4a08"
+    }
+   }
+  }
+ ]
+}

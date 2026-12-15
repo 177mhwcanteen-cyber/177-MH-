@@ -1,0 +1,49 @@
+# 📎 एक/कई CSV (Perplexity वगैरह) की फोटो अलग दौर में (15-12, विक्रम जी) — बड़ा gallery दौर चलता रहे तब भी।
+# foto-gallery की मौजूदा फोटो देखकर (दोहरी न उतरे), नई फोटो हर दौर की अपनी नई शाखा foto-csv-<run_id> पर: g/<id>_N.jpg + g/index.json।
+# web/p या web/order/g को कभी नहीं छूता — लगाना Claude करता है, जाँच के बाद। ⛔ तम्बाकू कभी नहीं।
+name: gallery-csv
+on:
+  workflow_dispatch:
+    inputs:
+      csv: { description: "CSV नाम (कॉमा से), docs/photo-links/ में", required: true, default: "" }
+permissions:
+  contents: write
+concurrency: { group: gallery-csv, cancel-in-progress: false }
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - name: foto-gallery की मौजूदा फोटो (सिर्फ़ पढ़ने को)
+        run: |
+          mkdir -p /tmp/fc/g
+          if git fetch -q origin foto-gallery; then git archive FETCH_HEAD g | tar -x -C /tmp/fc; fi
+          ls /tmp/fc/g | wc -l
+      - run: pip install pillow
+      - name: फोटो लाओ
+        timeout-minutes: 140
+        continue-on-error: true
+        env: { CSV: "${{ github.event.inputs.csv }}" }
+        run: python3 scripts/gallery_photos.py . /tmp/fc --csv "$CSV"
+      - name: सहेजो (नई शाखा foto-csv-<run_id>)
+        if: always()
+        run: |
+          mkdir -p /tmp/out/g
+          python3 - <<'PY'
+          import json, os, shutil
+          idx = json.load(open("/tmp/fc/g/index.json"))
+          keep = {}
+          for pid, r in idx.items():
+              new = [f for f in r.get("files", []) if f.get("csv")]
+              if new or r.get("csvrej"):
+                  keep[pid] = {"name": r.get("name", ""), "files": new, "rej": r.get("csvrej", {})}
+                  for f in new:
+                      shutil.copy(os.path.join("/tmp/fc/g", f["f"]), "/tmp/out/g/")
+          json.dump(keep, open("/tmp/out/g/index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(len(keep), "सामान")
+          PY
+          cd /tmp/out
+          git init -q -b foto-csv-${{ github.run_id }}; git config user.name "gallery bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "📎 CSV फोटो $(date -u +%F) ${{ github.event.inputs.csv }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" foto-csv-${{ github.run_id }}

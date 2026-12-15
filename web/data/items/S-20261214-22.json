@@ -1,0 +1,106 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261214-22",
+ "date": "2026-12-14",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 2026-12-14: OFF/कंपनी/दुकान की साफ़ सामने वाली पैकेट-फोटो (विक्रम जी की हाँ के बाद) — upd ph; पुरानी foto-web/old में",
+ "items": [
+  {
+   "id": "b8901786100507",
+   "name": "EVEREST GARAM MASALA 50 G",
+   "short": "EVEREST GARAM MASALA 50 ",
+   "upd": {
+    "ph": {
+     "from": "a60ca9cd",
+     "to": "42f982e7"
+    }
+   }
+  },
+  {
+   "id": "b8906015341522",
+   "name": "EVEREST HOME STYLE MANGO PICKLE 400G",
+   "short": "EVEREST HOME STYLE MANGO",
+   "upd": {
+    "ph": {
+     "from": [
+      "0d7d154e",
+      "d916229f"
+     ],
+     "to": "8220a471"
+    }
+   }
+  },
+  {
+   "id": "b8901262176224",
+   "name": "AMUL CHOCOBAR PROBIOTIC 60 ML",
+   "short": "AMUL CHOCOBAR PROBIOTIC ",
+   "upd": {
+    "ph": {
+     "from": [
+      "5c713039",
+      "44be9748"
+     ],
+     "to": "d790ecc1"
+    }
+   }
+  },
+  {
+   "id": "b8901262202381",
+   "name": "AMUL DAHI POUCH 700 G",
+   "short": "AMUL DAHI POUCH 700 G",
+   "upd": {
+    "ph": {
+     "from": [
+      "0501eb67",
+      "0ff168a0"
+     ],
+     "to": "2fe2c545"
+    }
+   }
+  },
+  {
+   "id": "b8901262260114",
+   "name": "AMUL GOLD FULL CREAM MILK 1 LTR",
+   "short": "AMUL GOLD FULL CREAM MIL",
+   "upd": {
+    "ph": {
+     "from": [
+      "0458a2ab",
+      "e49ddd20"
+     ],
+     "to": "66cc32f1"
+    }
+   }
+  },
+  {
+   "id": "b8901262178648",
+   "name": "AMUL TRICONE BUTTERSCOTCH GOLD 120 ML",
+   "short": "AMUL TRICONE BUTTERSCOTC",
+   "upd": {
+    "ph": {
+     "from": [
+      "e9716996",
+      "7f6e685c"
+     ],
+     "to": "2c1c4639"
+    }
+   }
+  },
+  {
+   "id": "b8901262071581",
+   "name": "AMUL CHOCOZOO CHOCOLATE 250G",
+   "short": "AMUL CHOCOZOO CHOCOLATE ",
+   "upd": {
+    "ph": {
+     "from": [
+      "cf53d53e",
+      "ff605d57"
+     ],
+     "to": "55a4284a"
+    }
+   }
+  }
+ ]
+}
