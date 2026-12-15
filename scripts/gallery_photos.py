@@ -341,7 +341,7 @@ def csv_mode(repo, out, name):
                 if u == "PAGE":
                     pause(); gl, why = gallery_links(page, it.get("name", "")); rec["pages"][page] = why or f"{len(gl)} फोटो-लिंक"
                     if not gl:
-                        break
+                        rec.setdefault("csvrej", {})[page] = why or "पेज पर फोटो नहीं"; break
                     u = gl[0]
                 old = next((f for f in have if f["url"] == u), None)
                 if old:
@@ -349,12 +349,12 @@ def csv_mode(repo, out, name):
                 pause()
                 data, why = get(u)
                 if not data:
-                    rec["rej"][u] = why; continue
+                    rec["rej"][u] = why; rec.setdefault("csvrej", {})[u] = why; continue
                 jpg, w, h, dh, why = ready(data)
                 if not jpg:
-                    rec["rej"][u] = why; continue
+                    rec["rej"][u] = why; rec.setdefault("csvrej", {})[u] = why; continue
                 if any(same(dh, x) for x in hashes):
-                    rec["rej"][u] = "दोहरी फोटो (पहले से है)"; continue
+                    rec["rej"][u] = "दोहरी फोटो (पहले से है)"; rec.setdefault("csvrej", {})[u] = "दोहरी फोटो (पहले से है)"; continue
                 k = 1
                 while os.path.exists(os.path.join(gdir, f"{pid}_{k}.jpg")):
                     k += 1
@@ -364,6 +364,8 @@ def csv_mode(repo, out, name):
                              "dh": format(dh, "016x"), "sha": hashlib.sha1(jpg).hexdigest()[:8], "ts": int(time.time()),
                              "kind": kind, "csv": name, "tag": tag})
                 got.append(kind); break
+        if not got:
+            rec.setdefault("csvrej", {})["_"] = f"{name}: कोई फोटो नहीं"
         rec["files"] = have; rec["why"] = "" if have else "कोई फोटो नहीं मिली"
         idx[pid] = rec
         print(f"{'✅' if got else '✖'} {n:>3} {pid} {rec['name'][:34]} · {tag} · नई: {','.join(got) or '—'}")
