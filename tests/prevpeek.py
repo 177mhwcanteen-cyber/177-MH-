@@ -17,7 +17,8 @@ async def main():
                 if u in (URL, URL + "index.html"): return await route.fulfill(body=HTML, content_type="text/html")
                 return await route.continue_()
             await ctx.route("**/*", block)
-            pg = await ctx.new_page()
+            pg = await ctx.new_page(); errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300])); pg.on("console", lambda m: errs.append("c:" + m.text[:200]) if m.type == "error" else None)
             await pg.goto(URL + "?v=" + str(os.getpid())); await pg.wait_for_timeout(9000)
             await pg.screenshot(path=f"{OUT}/{name}-360.png")
             if seg == "sabji":
@@ -28,7 +29,9 @@ async def main():
                     await lf.click(); await pg.wait_for_timeout(300)
                 t = pg.locator('#m .wq [data-w="0.5"]').first
                 if await t.count(): await t.click(); await pg.wait_for_timeout(300)
+            open(f"{OUT}/{name}.txt", "w").write("\n".join(errs) + "\nhv=" + str(await pg.locator("[data-hv]").count()) + " hf=" + str(await pg.locator(".wq.hf").count()) + "\n" + str(await pg.eval_on_selector_all("#m [data-p]", "a=>a.map(x=>x.dataset.p).filter(x=>/ff-/.test(x)).join(' ')")))
             if seg == "fast":
+                await pg.evaluate("(()=>{const e=document.querySelector('#cats [data-c=fchin]');if(e)e.click()})()"); await pg.wait_for_timeout(800)
                 hb = pg.locator('#m [data-hv="h"]').first
                 if await hb.count():
                     await hb.scroll_into_view_if_needed(); await pg.evaluate("window.scrollBy(0,-160)"); await hb.click(); await pg.wait_for_timeout(300)
