@@ -1,4 +1,1 @@
-PASS feed
-PASS online
-PASS rank
-PASS stores
+PASS livepeek
