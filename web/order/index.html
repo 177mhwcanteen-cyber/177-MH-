@@ -419,7 +419,7 @@ const ratTxt=(T=RAT)=>{try{const d=new Date(T),t=d.toLocaleTimeString("en-IN",{h
 const ratHi=(T=RAT)=>{try{const d=new Date(T),h=d.getHours(),td=d.toDateString()===new Date().toDateString();return (td?"":d.getDate()+"/"+(d.getMonth()+1)+" ")+(h<12?"सुबह":h<16?"दोपहर":h<20?"शाम":"रात")+" "+((h%12)||12)+":"+String(d.getMinutes()).padStart(2,"0")}catch(e){return""}};
 function lerrH(){const w=waPh(),u=w?"https://wa.me/91"+w+"?text="+encodeURIComponent("Hello "+((STS[SEG||"mh"]||{}).n||"")+", I want to order: "):"";
   return `<div class="empty lerr"><b>🔄 Menu is refreshing</b><br><span>मेन्यू ताज़ा हो रहा है — एक मिनट में अपने-आप खुलेगा</span><div class="lerrb"><button type="button" class="big" onclick="location.reload()">↻ Try again</button>${u?`<a class="big wa" href="${u}" target="_blank" rel="noopener">💬 Order on WhatsApp</a>`:""}</div></div>`}
-function prep(){CF=R.cfg||{};LM=(R.items||[]).filter(i=>i&&i.id&&+i.s>0&&!(CF.stockOnly&&i.k===0));mkLR();L=[...LM,...LX,...LR].filter(vis);BST=null;T3=null;
+function prep(){CF=R.cfg||{};LM=(R.items||[]).filter(i=>i&&i.id&&+i.s>0&&!(CF.stockOnly&&i.k===0));mkLR();L=[...LM,...LX,...LR].filter(vis);hfPair();BST=null;T3=null;
   {const gone=[];Object.keys(Q).forEach(id=>{if(/^(sx|rs)-/.test(id))return;const i=LM.find(x=>x.id===id);if(!i||i.k===0){if(i)gone.push(i.n);delete Q[id]}});
    /* 23-11: कार्ट का सामान खत्म हुआ तो चुपचाप न हटे — ग्राहक को बताओ */if(gone.length){LS.set("mh_cart",Q);setTimeout(()=>toast("😕 Sold out now — removed from cart: "+gone.slice(0,3).join(", ")+(gone.length>3?" +"+(gone.length-3):"")),400)}}
   const ph=String(CF.phone||R.phone||"");
