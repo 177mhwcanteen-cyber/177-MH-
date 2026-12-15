@@ -1,0 +1,636 @@
+{
+ "b8906015342468": {
+  "name": "EVEREST ROOH-E-TASQEEN SYRUP 750 ML",
+  "files": [
+   {
+    "f": "b8906015342468_1.jpg",
+    "url": "https://dukaan.b-cdn.net/700x700/webp/4571292/fbd38311-c25a-4355-bacd-2468f1c2a307/1622530163170-b0b651cd-29e3-4cc8-a1f4-be09b544586e.jpeg",
+    "page": "https://mydukaan.io/the8991/products/everest-rooh-e-taskeen-sharbat",
+    "host": "mydukaan.io",
+    "w": 524,
+    "h": 700,
+    "kb": 37.7,
+    "dh": "0f3b1b0f0f0f1d17",
+    "sha": "4ca18cb6",
+    "ts": 1797310987,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "GALLERY-ONLY"
+   }
+  ],
+  "rej": {
+   "https://dms.mydukaan.io/original/webp/4571292/fbd38311-c25a-4355-bacd-2468f1c2a307/1622530163170-b0b651cd-29e3-4cc8-a1f4-be09b544586e.jpeg": "300px से छोटी (187×250)"
+  }
+ },
+ "g-everest-dry-mango-amchur-100g": {
+  "name": "EVEREST DRY MANGO (AMCHUR) 100G",
+  "files": [
+   {
+    "f": "g-everest-dry-mango-amchur-100g_2.jpg",
+    "url": "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1000-1000,pr-true,f-auto,q-40,dpr-2/cms/product_variant/c34816ca-437a-4930-aafe-4a2f0b6e4043/Everest-Dry-Mango-Powder.png",
+    "page": "https://www.zepto.com/pn/everest-dry-mango-powder/pvid/39982afd-72c0-4aa3-981f-447372249112",
+    "host": "www.zepto.com",
+    "w": 940,
+    "h": 940,
+    "kb": 37.2,
+    "dh": "1f3b331333273317",
+    "sha": "aa84010b",
+    "ts": 1797310881,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "OK-MAIN"
+   }
+  ],
+  "rej": {}
+ },
+ "b8901786490509": {
+  "name": "EVEREST FISH CURRY MASALA 50 G",
+  "files": [
+   {
+    "f": "b8901786490509_4.jpg",
+    "url": "https://kiranamarket.com/wp-content/uploads/2024/07/8901786490509.jpg",
+    "page": "https://kiranamarket.com/product/everest-fish-curry-masala-50g/",
+    "host": "kiranamarket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.7,
+    "dh": "75635b1309696141",
+    "sha": "5c6a7e82",
+    "ts": 1797310887,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "OK-MAIN"
+   }
+  ],
+  "rej": {}
+ },
+ "g-everest-garam-masala-100g": {
+  "name": "EVEREST GARAM MASALA 100G",
+  "files": [],
+  "rej": {
+   "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1000-1000,pr-true,f-auto,q-40,dpr-2/cms/product_variant/2bf2cbcf-9168-423d-8972-15f89a1204c8/Everest-Garam-Masala.png": "दोहरी फोटो (पहले से है)",
+   "https://cdn.grofers.com/da/cms-assets/cms/product/f7b56441-205b-4e7e-b720-87d8bb0417a2.jpg": "दोहरी फोटो (पहले से है)",
+   "https://www.zepto.com/pn/everest-garam-masala/pvid/bfa09404-e2eb-4d85-843f-e5eb9cd41323": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://blinkit.com/prn/everest-garam-masala/prid/85762": "HTTP 403",
+   "_": "photo-links-PERPLEXITY05-GEMINI.csv: कोई फोटो नहीं"
+  }
+ },
+ "b8906015340075": {
+  "name": "EVEREST GREEN CHILLI SAUCE 650 G",
+  "files": [
+   {
+    "f": "b8906015340075_1.jpg",
+    "url": "https://bisarga.com/wp-content/uploads/2021/06/EVEREST-GREEN-CHILLI-SAUCE-650G.jpg",
+    "page": "https://bisarga.com/product/everest-green-chilli-sauce-650g/",
+    "host": "bisarga.com",
+    "w": 670,
+    "h": 670,
+    "kb": 21.7,
+    "dh": "0c0c0c0c0c0c0c0c",
+    "sha": "72ce6ac4",
+    "ts": 1797310942,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "OK-MAIN"
+   }
+  ],
+  "rej": {}
+ },
+ "b8901786285006": {
+  "name": "EVEREST KASURI METHI 500 G BOX",
+  "files": [
+   {
+    "f": "b8901786285006_1.jpg",
+    "url": "https://thaneshop.com/wp-content/uploads/2025/02/Everest-Kasuri-Methi-500g.jpg",
+    "page": "https://thaneshop.com/product/everest-kasuri-methi-500g/",
+    "host": "thaneshop.com",
+    "w": 1020,
+    "h": 1020,
+    "kb": 39.0,
+    "dh": "3757073123032b23",
+    "sha": "70f28a3f",
+    "ts": 1797310949,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "OK-MAIN"
+   },
+   {
+    "f": "b8901786285006_2.jpg",
+    "url": "https://thaneshop.com/wp-content/uploads/2025/02/Everest-Kasuri-Methi-500-g.jpg",
+    "page": "https://thaneshop.com/product/everest-kasuri-methi-500g/",
+    "host": "thaneshop.com",
+    "w": 1020,
+    "h": 1020,
+    "kb": 38.2,
+    "dh": "1b49696969333333",
+    "sha": "01a95a8b",
+    "ts": 1797310955,
+    "kind": "back",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "OK-MAIN"
+   }
+  ],
+  "rej": {}
+ },
+ "k-ev-kking": {
+  "name": "EVEREST KITCHEN KING MASALA 50 G",
+  "files": [
+   {
+    "f": "k-ev-kking_2.jpg",
+    "url": "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1000-1000,pr-true,f-auto,q-40,dpr-2/cms/product_variant/007865e2-17ae-417d-a05d-8d5dd76d2343/Everest-Kitchen-King-Masala.png",
+    "page": "https://www.zepto.com/pn/everest-kitchen-king-masala/pvid/50db61ea-890c-4183-8357-b3161e990508",
+    "host": "www.zepto.com",
+    "w": 940,
+    "h": 940,
+    "kb": 38.3,
+    "dh": "331b131307171717",
+    "sha": "0d8af644",
+    "ts": 1797310962,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "OK-MAIN"
+   },
+   {
+    "f": "k-ev-kking_3.jpg",
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2026/11/1/a6f67bf3-72c5-4dde-885b-2c296da9dde9_2815_2.png",
+    "page": "https://www.zepto.com/pn/everest-kitchen-king-masala/pvid/50db61ea-890c-4183-8357-b3161e990508",
+    "host": "www.zepto.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 38.8,
+    "dh": "33373f3f3f1f1f13",
+    "sha": "781a46d9",
+    "ts": 1797310968,
+    "kind": "back",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "OK-MAIN"
+   }
+  ],
+  "rej": {}
+ },
+ "b8901652141344": {
+  "name": "PRIYAGOLD BUTTER BITE BUTTER COOKIES 130G",
+  "files": [
+   {
+    "f": "b8901652141344_2.jpg",
+    "url": "https://uvkart.com/static/uploads/products/priyagold-butter-bite-biscuits-1768649941.webp?v=1768649940",
+    "page": "https://uvkart.com/product/priya-gold-premium-butter-bite-biscuits-130g",
+    "host": "uvkart.com",
+    "w": 420,
+    "h": 420,
+    "kb": 31.1,
+    "dh": "00f87d7d6569d800",
+    "sha": "19281d82",
+    "ts": 1797310993,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "OK-MAIN"
+   },
+   {
+    "f": "b8901652141344_3.jpg",
+    "url": "https://uvkart.com/static/uploads/products/priyagold-butter-bite-biscuits-1768649942.webp?v=1768649940",
+    "page": "https://uvkart.com/product/priya-gold-premium-butter-bite-biscuits-130g",
+    "host": "uvkart.com",
+    "w": 420,
+    "h": 420,
+    "kb": 28.5,
+    "dh": "00e081866171c000",
+    "sha": "52f35949",
+    "ts": 1797311000,
+    "kind": "back",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "OK-MAIN"
+   }
+  ],
+  "rej": {}
+ },
+ "b8901652140026": {
+  "name": "PRIYAGOLD BUTTER BITE BUTTER COOKIES 65G",
+  "files": [
+   {
+    "f": "b8901652140026_2.jpg",
+    "url": "https://uvkart.com/static/uploads/products/priyagold-butter-bite-biscuits-1768649941.webp?v=1768649940",
+    "page": "https://uvkart.com/product/priya-gold-premium-butter-bite-biscuits-130g",
+    "host": "uvkart.com",
+    "w": 420,
+    "h": 420,
+    "kb": 31.1,
+    "dh": "00f87d7d6569d800",
+    "sha": "19281d82",
+    "ts": 1797311006,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "GALLERY-ONLY"
+   },
+   {
+    "f": "b8901652140026_3.jpg",
+    "url": "https://uvkart.com/static/uploads/products/priyagold-butter-bite-biscuits-1768649942.webp?v=1768649940",
+    "page": "https://uvkart.com/product/priya-gold-premium-butter-bite-biscuits-130g",
+    "host": "uvkart.com",
+    "w": 420,
+    "h": 420,
+    "kb": 28.5,
+    "dh": "00e081866171c000",
+    "sha": "52f35949",
+    "ts": 1797311013,
+    "kind": "back",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "GALLERY-ONLY"
+   }
+  ],
+  "rej": {}
+ },
+ "b8906029790262": {
+  "name": "PRIYAGOLD CHOCO GOLD MILK CHOCOLATE 10 G",
+  "files": [
+   {
+    "f": "b8906029790262_1.jpg",
+    "url": "https://gs1datakart.org/upload/product_image/890602979/8906029790262/5e9e8e51a4438_f.jpg",
+    "page": "https://mydukaan.io/fmcg277/products/choco-gold-milk-choco-14g",
+    "host": "mydukaan.io",
+    "w": 921,
+    "h": 800,
+    "kb": 39.0,
+    "dh": "2d9dc3076d454505",
+    "sha": "461f018e",
+    "ts": 1797311020,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "GALLERY-ONLY"
+   }
+  ],
+  "rej": {}
+ },
+ "b8901652140200": {
+  "name": "PRIYAGOLD CLASSIC CREME CHOCO BISCUIT",
+  "files": [],
+  "rej": {
+   "https://bantugrocerystore.com/wp-content/uploads/2026/07/imresizer-images-20.jpg": "300px से छोटी (200×200)",
+   "https://priyagold.com/": "पेज पर गैलरी-फोटो नहीं मिली",
+   "_": "photo-links-PERPLEXITY05-GEMINI.csv: कोई फोटो नहीं"
+  }
+ },
+ "b8901652141511": {
+  "name": "PRIYAGOLD MAGIC FRUIT CAKE 150 G",
+  "files": [
+   {
+    "f": "b8901652141511_2.jpg",
+    "url": "https://cdn-cmimgopt.citymall.live/cmimgopt-0c0518c7-82cf-477e-81fd-71668bfaac36.webp",
+    "page": "https://citymall.live/pdp/priyagold-cake-magic-fruit-150-g-hKwyPBsBaekLT78JH8GpQt",
+    "host": "citymall.live",
+    "w": 639,
+    "h": 478,
+    "kb": 35.3,
+    "dh": "032f0f41634b0100",
+    "sha": "4e90bb17",
+    "ts": 1797311128,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "OK-MAIN"
+   }
+  ],
+  "rej": {
+   "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-2048-2048,pr-true,f-auto,q-40,dpr-2/cms/product_variant/8b176802-19df-4406-bdc3-f08b519fa22f/Priya-Gold-Cake-Magic-Fruit.png": "दोहरी फोटो (पहले से है)",
+   "https://cdn-cmimgopt.citymall.live/cmimgopt-84c28551-e150-4f82-a0e8-089936208790.webp": "300px से छोटी (637×269)",
+   "https://www.zepto.com/pn/priyagold-cake-magic-fruit/pvid/a3bef739-701f-42f4-9b7f-2d489192b88a": "पेज पर गैलरी-फोटो नहीं मिली"
+  }
+ },
+ "b8901652140903": {
+  "name": "PRIYAGOLD MARIE LITE BISCUIT",
+  "files": [
+   {
+    "f": "b8901652140903_2.jpg",
+    "url": "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1500-1500,pr-true,f-auto,q-40,dpr-2/cms/product_variant/ac75d775-32a9-40d0-af42-3fb603f46fc8/Priya-Gold-Marie-Lite.jpg",
+    "page": "https://www.zepto.com/pn/priya-gold-marie-lite/pvid/2f229a82-a2e7-436c-8b73-bad4ec7a5a29",
+    "host": "www.zepto.com",
+    "w": 940,
+    "h": 940,
+    "kb": 39.7,
+    "dh": "00c0736341c9c000",
+    "sha": "41d7c47b",
+    "ts": 1797311133,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "GALLERY-ONLY"
+   }
+  ],
+  "rej": {}
+ },
+ "b8908004942000": {
+  "name": "TAPARIA CHILLI POWDER 100G",
+  "files": [
+   {
+    "f": "b8908004942000_1.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/taparia-red-chilli-powder-36044514380548_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-red-chilli-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 38.4,
+    "dh": "2b3b3b0f0f0f0f0f",
+    "sha": "ecd2b4c5",
+    "ts": 1797311145,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   },
+   {
+    "f": "b8908004942000_2.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/2-7594776675297_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-red-chilli-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.9,
+    "dh": "1723333b3b33330f",
+    "sha": "feedf681",
+    "ts": 1797311151,
+    "kind": "back",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   }
+  ],
+  "rej": {}
+ },
+ "b8908004942031": {
+  "name": "TAPARIA CHILLI POWDER 200G",
+  "files": [
+   {
+    "f": "b8908004942031_1.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/taparia-red-chilli-powder-36044514380548_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-red-chilli-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 38.4,
+    "dh": "2b3b3b0f0f0f0f0f",
+    "sha": "ecd2b4c5",
+    "ts": 1797311156,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   },
+   {
+    "f": "b8908004942031_2.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/2-7594776675297_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-red-chilli-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.9,
+    "dh": "1723333b3b33330f",
+    "sha": "feedf681",
+    "ts": 1797311162,
+    "kind": "back",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   }
+  ],
+  "rej": {}
+ },
+ "b8908004942062": {
+  "name": "TAPARIA CHILLI POWDER 500G",
+  "files": [
+   {
+    "f": "b8908004942062_1.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/taparia-red-chilli-powder-36044514380548_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-red-chilli-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 38.4,
+    "dh": "2b3b3b0f0f0f0f0f",
+    "sha": "ecd2b4c5",
+    "ts": 1797311167,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   },
+   {
+    "f": "b8908004942062_2.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/2-7594776675297_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-red-chilli-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.9,
+    "dh": "1723333b3b33330f",
+    "sha": "feedf681",
+    "ts": 1797311173,
+    "kind": "back",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   }
+  ],
+  "rej": {}
+ },
+ "b8908004942055": {
+  "name": "TAPARIA DHANIYA POWDER 200G",
+  "files": [
+   {
+    "f": "b8908004942055_1.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/taparia-coriander-powder-35437897305218_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-coriander-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.3,
+    "dh": "2b3b3b0f0f0f0f0f",
+    "sha": "31c35811",
+    "ts": 1797311179,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   },
+   {
+    "f": "b8908004942055_2.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/taparia-coriander-powder-35441276548369_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-coriander-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 38.5,
+    "dh": "1733333b3b33330f",
+    "sha": "fc740370",
+    "ts": 1797311185,
+    "kind": "back",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   }
+  ],
+  "rej": {}
+ },
+ "b8908004942086": {
+  "name": "TAPARIA DHANIYA POWDER 500G",
+  "files": [
+   {
+    "f": "b8908004942086_1.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/taparia-coriander-powder-35437897305218_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-coriander-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 39.3,
+    "dh": "2b3b3b0f0f0f0f0f",
+    "sha": "31c35811",
+    "ts": 1797311191,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   },
+   {
+    "f": "b8908004942086_2.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/taparia-coriander-powder-35441276548369_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-coriander-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 38.5,
+    "dh": "1733333b3b33330f",
+    "sha": "fc740370",
+    "ts": 1797311196,
+    "kind": "back",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   }
+  ],
+  "rej": {}
+ },
+ "b8908004942048": {
+  "name": "TAPARIA HALDI POWDER 200G",
+  "files": [
+   {
+    "f": "b8908004942048_1.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/taparia-turmeric-powder-36937296649393_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-turmeric-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 38.4,
+    "dh": "0f3b3b0f0f0f0f0f",
+    "sha": "eff06313",
+    "ts": 1797311202,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   },
+   {
+    "f": "b8908004942048_2.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/taparia-turmeric-powder-36940459664747_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-turmeric-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 37.4,
+    "dh": "0f33333b3b3b330f",
+    "sha": "352ed44d",
+    "ts": 1797311208,
+    "kind": "back",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   }
+  ],
+  "rej": {}
+ },
+ "b8908004942079": {
+  "name": "TAPARIA HALDI POWDER 500G",
+  "files": [
+   {
+    "f": "b8908004942079_1.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/taparia-turmeric-powder-36937296649393_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-turmeric-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 38.4,
+    "dh": "0f3b3b0f0f0f0f0f",
+    "sha": "eff06313",
+    "ts": 1797311214,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   },
+   {
+    "f": "b8908004942079_2.jpg",
+    "url": "https://cdn.shopaccino.com/tapariaspices/products/taparia-turmeric-powder-36940459664747_l.jpg?v=759",
+    "page": "https://www.tapariaspices.com/products/taparia-turmeric-powder",
+    "host": "www.tapariaspices.com",
+    "w": 1500,
+    "h": 1500,
+    "kb": 37.4,
+    "dh": "0f33333b3b3b330f",
+    "sha": "352ed44d",
+    "ts": 1797311219,
+    "kind": "back",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "CHECK-VS-OLD"
+   }
+  ],
+  "rej": {}
+ },
+ "b8901652140262": {
+  "name": "PRIYAGOLD CLASSIC CREME ELAICHI BISCUIT 74G",
+  "files": [
+   {
+    "f": "b8901652140262_1.jpg",
+    "url": "https://cdn2.clevup.in/22879/SKU-3263_0-1756646962136.png?width=1200&format=webp",
+    "page": "https://www.hyminimart.com/products/priyagold-classic-creme-elaichi-flavoured-biscuit-128gm",
+    "host": "www.hyminimart.com",
+    "w": 730,
+    "h": 500,
+    "kb": 36.7,
+    "dh": "004131234f475100",
+    "sha": "087fa078",
+    "ts": 1797311051,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "GALLERY-ONLY"
+   }
+  ],
+  "rej": {}
+ },
+ "b8901652140231": {
+  "name": "PRIYAGOLD CLASSIC CREME ORANGE BISCUIT",
+  "files": [
+   {
+    "f": "b8901652140231_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/165/214/0231/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901652140231/priyagold-classic-creme-orange-flavoured-biscuits",
+    "host": "world.openfoodfacts.org",
+    "w": 4608,
+    "h": 2128,
+    "kb": 38.2,
+    "dh": "00000b1f7c5c0000",
+    "sha": "86bab8db",
+    "ts": 1797311084,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "GALLERY-ONLY"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/165/214/0231/ingredients_en.5.400.jpg": "300px से छोटी (400×185)"
+  }
+ },
+ "b8901652142549": {
+  "name": "PRIYAGOLD SNAKKER CHOCO SANDWICH BISCUITS 50G",
+  "files": [
+   {
+    "f": "b8901652142549_1.jpg",
+    "url": "https://image.aapkabazar.co/product/7530/1668061579996.png?type=png",
+    "page": "https://aapkabazar.co/7530/pd/zz-priya-gold-snakker-choco-sandwich-biscuits-100-gm",
+    "host": "aapkabazar.co",
+    "w": 600,
+    "h": 600,
+    "kb": 30.8,
+    "dh": "0000984d15330000",
+    "sha": "de969dba",
+    "ts": 1797311139,
+    "kind": "front",
+    "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+    "tag": "GALLERY-ONLY"
+   }
+  ],
+  "rej": {}
+ }
+}
