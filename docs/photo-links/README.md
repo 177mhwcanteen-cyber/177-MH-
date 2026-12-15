@@ -31,6 +31,7 @@ A branded product must never show a photo of another company's pack (the custome
 - `photo-links-SET08-GEMINI.csv`: Gemini SET-08 (35/44 pages). ⛔ G0359 Crown oil page is a different variant: never use. Check by eye: G0401, G0369, G0370, G0399, G0439. Generic: online gallery only.
 - `photo-links-SET09-GEMINI.csv`: Gemini SET-09 (31/45 pages). Check by eye: G0545, G0546, G0547, G0522, G0463, G0476, G0484, G0539, G0550. G0500 matka kulfi: no photo. Generic: online gallery only.
 - `photo-links-SET10-GEMINI.csv`: Gemini SET-10, last (24/30 pages). ⛔ Tobacco (G0598-G0610, t-...): never in web/order/g, customer page or pub. Wikipedia pages are brand pages: use only if the pack is clearly visible. Size differs: G0563, G0572. Generic: online gallery only.
+- `photo-links-RETRY01-GEMINI.csv`: Gemini RETRY-01, second try (20 of 34 pages). 11 "DO NOT USE" rows and 1 "WRONG LINK" row are skipped (other company's pack; photo later from the company or taken in the shop). "SAME BRAND OTHER SIZE": online gallery only. "GENERIC": only unbranded loose items. G0029: page is plain California almonds, not the blue-pink pouch, check by eye.
 - `177_MH_FIRST_100_PHOTO_LINKS.csv`: ChatGPT की 626-सूची के पहले 100; पंक्तियाँ `docs/photo-links.csv` में भी।
 
 Scripts `scripts/link_photos.py` (main photo candidates → branch foto-web) and `scripts/gallery_photos.py`
