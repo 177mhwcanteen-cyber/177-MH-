@@ -17,6 +17,11 @@ async def main():
             pg.on("response", lambda r: log.append(f"{r.status} {r.url[:110]}") if ("firestore" in r.url or "raw.githubusercontent" in r.url) else None)
             await pg.goto(URL + "?v=" + str(os.getpid())); await pg.wait_for_timeout(9000)
             await pg.screenshot(path=f"{OUT}/{name}-360.png")
+            if seg == "rasoi":
+                dish = "rs-kadai-paneer" if veg == "veg" else "rs-fish-curry"
+                if await pg.locator(f'#m [data-p="{dish}"]').count():
+                    await pg.locator(f'#m [data-p="{dish}"]').first.click(); await pg.wait_for_timeout(1500)
+                    await pg.screenshot(path=f"{OUT}/{name}-saath-360.png")
             open(f"{OUT}/{name}.txt", "w").write((await pg.inner_text("#closed") if await pg.locator("#closed").count() else "") + "\n---\n" + "\n".join(log))
             await ctx.close()
         await b.close()
