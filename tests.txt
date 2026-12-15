@@ -1,1 +1,8 @@
-PASS livepeek
+PASS feed
+PASS gallery
+FAIL khoj —                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError: ['AMUL KADAI DOODH', 'ALWAR MILK CAKE', 'AMUL MILK CHOCO 35G', 'PELICAN MILK SHAKE PKT'] 
+PASS online
+PASS ordershot
+PASS photo
+PASS rank
+PASS stores

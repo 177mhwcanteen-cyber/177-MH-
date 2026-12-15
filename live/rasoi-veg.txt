@@ -1,8 +1,0 @@
-ℹ️ Prices as of 9:43 am · भाव 9:43 am बजे के — the shop confirms the final price on call
----
-200 https://raw.githubusercontent.com/177mhwcanteen-cyber/177-MH-/order-feed/sx.json
-200 https://raw.githubusercontent.com/177mhwcanteen-cyber/177-MH-/order-feed/rates.json
-404 https://firestore.googleapis.com/v1/projects/marwar-rasoi-24d56/databases/(default)/documents/cfav/afaaa3e62a6
-429 https://firestore.googleapis.com/v1/projects/mh177-canteen/databases/(default)/documents/pub/rates?key=AIzaSyB
-404 https://raw.githubusercontent.com/177mhwcanteen-cyber/177-MH-/order-feed/phx.json
-429 https://firestore.googleapis.com/v1/projects/mh177-canteen/databases/(default)/documents/pub/phx?key=AIzaSyBhv
