@@ -1,0 +1,393 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-08",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 2026-12-15 (विक्रम जी: '38 बदलो, 4 छोड़ो', साइज़ जाँच): गैलरी की आगे वाली फोटो अब मुख्य — upd ph; साइज़/गिनती अलग वाली नहीं लगीं; Snickers 22G की पुरानी फोटो वापस; पुरानी web/order/g/<id>_old.jpg में",
+ "items": [
+  {
+   "id": "b8901652140026",
+   "name": "PRIYAGOLD BUTTER BITE BUTTER COOKIES 65G",
+   "short": "PRIYAGOLD BUTTER BITE BU",
+   "upd": {
+    "ph": {
+     "from": [
+      "d7bf24e8",
+      "2bd4f050"
+     ],
+     "to": "69c118d2"
+    }
+   }
+  },
+  {
+   "id": "g-punjabi-chikki-200-g",
+   "name": "PUNJABI CHIKKI 200 G",
+   "short": "PUNJABI CHIKKI 200 G",
+   "upd": {
+    "ph": {
+     "from": [
+      "e1515924",
+      "de72b3e4"
+     ],
+     "to": "26f77b03"
+    }
+   }
+  },
+  {
+   "id": "b8901764072277",
+   "name": "KINLEY STRONG SODA 750ML",
+   "short": "KINLEY STRONG SODA 750ML",
+   "upd": {
+    "ph": {
+     "from": [
+      "3cad3dbb",
+      "4e143b70"
+     ],
+     "to": "7a42b7cd"
+    }
+   }
+  },
+  {
+   "id": "b8901860010005",
+   "name": "FEVIKWIK INSTANT ADHESIVE 450 MG",
+   "short": "FEVIKWIK INSTANT ADHESIV",
+   "upd": {
+    "ph": {
+     "from": [
+      "4fb15767",
+      "6851909f"
+     ],
+     "to": "1a5ba375"
+    }
+   }
+  },
+  {
+   "id": "g-roasted-peanuts-500g",
+   "name": "ROASTED PEANUTS 500 G",
+   "short": "ROASTED PEANUTS 500 G",
+   "upd": {
+    "ph": {
+     "from": [
+      "90521728",
+      "b5ffadaf"
+     ],
+     "to": "9a1e8744"
+    }
+   }
+  },
+  {
+   "id": "b8901652140903",
+   "name": "PRIYAGOLD MARIE LITE BISCUIT",
+   "short": "PRIYAGOLD MARIE LITE BIS",
+   "upd": {
+    "ph": {
+     "from": [
+      "8c39ca9a",
+      "195b0fe1"
+     ],
+     "to": "3511aa22"
+    }
+   }
+  },
+  {
+   "id": "g-disposable-plastic-glass-pack-50",
+   "name": "DISPOSABLE PLASTIC GLASS PACK",
+   "short": "DISPOSABLE PLASTIC GLASS",
+   "upd": {
+    "ph": {
+     "from": [
+      "0d765925",
+      "1dae5a92"
+     ],
+     "to": "88a1141a"
+    }
+   }
+  },
+  {
+   "id": "b8901248101103",
+   "name": "BOROPLUS AYURVEDIC ANTISEPTIC CREAM 19 ML",
+   "short": "BOROPLUS AYURVEDIC ANTIS",
+   "upd": {
+    "ph": {
+     "from": [
+      "940ce112",
+      "7587b39b"
+     ],
+     "to": "84ed2fca"
+    }
+   }
+  },
+  {
+   "id": "b8903553648434",
+   "name": "RAM BANDHU CHILLI PICKLE 200 G JAR",
+   "short": "RAM BANDHU CHILLI PICKLE",
+   "upd": {
+    "ph": {
+     "from": [
+      "78f368e6",
+      "cfbc95ef"
+     ],
+     "to": "5b7cb560"
+    }
+   }
+  },
+  {
+   "id": "g-amul-cheese-cubes-40-retail-pack-1-pc-pc",
+   "name": "AMUL CHEESE CUBES 40 (RETAIL PACK) 1 PC",
+   "short": "AMUL CHEESE CUBES 40 (RE",
+   "upd": {
+    "ph": {
+     "from": [
+      "ca41c218",
+      "44a27164"
+     ],
+     "to": "8f89baf6"
+    }
+   }
+  },
+  {
+   "id": "b7622202818400",
+   "name": "CADBURY 5 STAR 20.2G",
+   "short": "CADBURY 5 STAR 20.2G",
+   "upd": {
+    "ph": {
+     "from": "352abf55",
+     "to": "26ab7dfb"
+    }
+   }
+  },
+  {
+   "id": "b8901207025365",
+   "name": "DABUR HONEY",
+   "short": "DABUR HONEY",
+   "upd": {
+    "ph": {
+     "from": [
+      "9c474102",
+      "ba629230"
+     ],
+     "to": "e95555c8"
+    }
+   }
+  },
+  {
+   "id": "b8906136383593",
+   "name": "FIGO A9 HITECH PEN 0.6MM",
+   "short": "FIGO A9 HITECH PEN 0.6MM",
+   "upd": {
+    "ph": {
+     "from": "7151458c",
+     "to": "fc8ed33a"
+    }
+   }
+  },
+  {
+   "id": "g-flair-mr-grip-ball-pen-blue-pc",
+   "name": "FLAIR MR. GRIP BALL PEN BLUE",
+   "short": "FLAIR MR. GRIP BALL PEN ",
+   "upd": {
+    "ph": {
+     "from": "4a63f71f",
+     "to": "98a6504d"
+    }
+   }
+  },
+  {
+   "id": "b4987176093714",
+   "name": "GILLETTE SERIES SHAVE GEL 60 G",
+   "short": "GILLETTE SERIES SHAVE GE",
+   "upd": {
+    "ph": {
+     "from": [
+      "a271fc83",
+      "5d69a6fa"
+     ],
+     "to": "9dd500d6"
+    }
+   }
+  },
+  {
+   "id": "b8901238910036",
+   "name": "KANGARO STAPLES 24/6 1M",
+   "short": "KANGARO STAPLES 24/6 1M",
+   "upd": {
+    "ph": {
+     "from": [
+      "2e562706",
+      "c9db2470"
+     ],
+     "to": "be50caa9"
+    }
+   }
+  },
+  {
+   "id": "b8901238910005",
+   "name": "KANGARO STAPLES NO.10-1M",
+   "short": "KANGARO STAPLES NO.10-1M",
+   "upd": {
+    "ph": {
+     "from": "876346c3",
+     "to": "f646a67b"
+    }
+   }
+  },
+  {
+   "id": "b8901058905113",
+   "name": "NESTLE KITKAT SHARE & SNAP 57G",
+   "short": "NESTLE KITKAT SHARE & SN",
+   "upd": {
+    "ph": {
+     "from": "f24b8728",
+     "to": "b1f6e7da"
+    }
+   }
+  },
+  {
+   "id": "b8902191000161",
+   "name": "OMEGA PIN-O-CLIP DELUXE",
+   "short": "OMEGA PIN-O-CLIP DELUXE",
+   "upd": {
+    "ph": {
+     "from": [
+      "2b57b4c6",
+      "09f2aa77"
+     ],
+     "to": "ea51a537"
+    }
+   }
+  },
+  {
+   "id": "g-paper-cup-flower-print-pack-80",
+   "name": "PAPER CUP FLOWER PRINT PACK",
+   "short": "PAPER CUP FLOWER PRINT P",
+   "upd": {
+    "ph": {
+     "from": [
+      "924ee920",
+      "329fb37b"
+     ],
+     "to": "4393e618"
+    }
+   }
+  },
+  {
+   "id": "b8906168990059",
+   "name": "PILOT HI-TECPOINT V5 CARTRIDGE PEN BLACK + FREE REFILL",
+   "short": "PILOT HI-TECPOINT V5 CAR",
+   "upd": {
+    "ph": {
+     "from": "faeeeb0a",
+     "to": "a5c3c608"
+    }
+   }
+  },
+  {
+   "id": "b8901652142105",
+   "name": "PRIYAGOLD CHEESE CRACKER 70G",
+   "short": "PRIYAGOLD CHEESE CRACKER",
+   "upd": {
+    "ph": {
+     "from": [
+      "c4f78ec3",
+      "91a141c8"
+     ],
+     "to": "b5b08647"
+    }
+   }
+  },
+  {
+   "id": "b8901652140262",
+   "name": "PRIYAGOLD CLASSIC CREME ELAICHI BISCUIT 74G",
+   "short": "PRIYAGOLD CLASSIC CREME ",
+   "upd": {
+    "ph": {
+     "from": [
+      "fde60f45",
+      "3231fbd1"
+     ],
+     "to": "247366e5"
+    }
+   }
+  },
+  {
+   "id": "b8903553601491",
+   "name": "RAM BANDHU MANGO PICKLE 500 G JAR",
+   "short": "RAM BANDHU MANGO PICKLE ",
+   "upd": {
+    "ph": {
+     "from": [
+      "7a6dae81",
+      "4e0091a3"
+     ],
+     "to": "f1ecf2ae"
+    }
+   }
+  },
+  {
+   "id": "g-transparent-tape-small-roll",
+   "name": "TRANSPARENT TAPE SMALL ROLL",
+   "short": "TRANSPARENT TAPE SMALL R",
+   "upd": {
+    "ph": {
+     "from": "6d3c9d62",
+     "to": "5b97307f"
+    }
+   }
+  },
+  {
+   "id": "b8906010084516",
+   "name": "VI-JOHN 22 DEGREE COOLING TALC 100 G",
+   "short": "VI-JOHN 22 DEGREE COOLIN",
+   "upd": {
+    "ph": {
+     "from": [
+      "af70407e",
+      "bc627752"
+     ],
+     "to": "56f2be4f"
+    }
+   }
+  },
+  {
+   "id": "b8906010225605",
+   "name": "ZED BLACK MANTHAN GUGGAL DHOOP 20 STICKS",
+   "short": "ZED BLACK MANTHAN GUGGAL",
+   "upd": {
+    "ph": {
+     "from": [
+      "825544e1",
+      "27c12e29"
+     ],
+     "to": "a23d986c"
+    }
+   }
+  },
+  {
+   "id": "b8904227326245",
+   "name": "ZED BLACK SAMARPAN PURE CAMPHOR TABLETS 30G JAR",
+   "short": "ZED BLACK SAMARPAN PURE ",
+   "upd": {
+    "ph": {
+     "from": [
+      "e147b0d6",
+      "32a0db81"
+     ],
+     "to": "d6eb67e6"
+    }
+   }
+  },
+  {
+   "id": "g-snickers-22-g-bar-box-32-loose-1-pc-pc",
+   "name": "SNICKERS 22 G BAR 1 PC",
+   "short": "SNICKERS 22 G BAR 1 PC",
+   "upd": {
+    "ph": {
+     "from": "cfa69c72",
+     "to": "89a39492"
+    }
+   }
+  }
+ ]
+}
