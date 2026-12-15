@@ -87,11 +87,12 @@ async def main():
         r1 = [r for r in D["rows"] if r["id"] == "r1"][0]
         assert r1["who"] == "दिनेश जी न्यू" and r1["acc"] == 2 and "स्वरूप" not in r1["ring"], r1
         # 🔥 15-12: "👤 ऑनलाइन खाते" — लगातार सुनने की जगह मालिक का फ़ोन 6 घंटे में एक बार (फ़ोन में रखे); पुराना तरीका settings.sonAcctOld से
-        A1 = await pg.evaluate("""async()=>{await S.db.collection('orders').doc('Su1').set({name:'X',phone:'9000000001',src:'signup',status:'acct',ts:Date.now()});
-          SON.accts=[];localStorage.removeItem('son_acct');await SON.acctLoad(true);const n1=SON.accts.length,t1=JSON.parse(localStorage.getItem('son_acct')).ts;
-          await new Promise(r=>setTimeout(r,30));await SON.acctLoad();const t2=JSON.parse(localStorage.getItem('son_acct')).ts;
-          const o=S.settings.sonAcctOld;S.settings.sonAcctOld=true;const off=SON.acctNew();S.settings.sonAcctOld=o;return {n1,same:t1===t2,off}}""")
-        assert A1["n1"] >= 1 and A1["same"] and A1["off"] is False, A1
+        A1 = await pg.evaluate("""async()=>{const db0=S.db,dm=S.demo;let gets=0;S.demo=false;
+          S.db={collection:()=>({where:()=>({get:async()=>{gets++;return {docs:[{id:'Su1',data:()=>({name:'X',phone:'9000000001',src:'signup',status:'acct',ts:Date.now()})}]}}})})};
+          try{SON.accts=[];SON._acctAt=0;localStorage.removeItem('son_acct');await SON.acctLoad(true);const n1=SON.accts.length,g1=gets;await SON.acctLoad();
+            const o=(S.settings||{}).sonAcctOld;S.settings=S.settings||{};S.settings.sonAcctOld=true;const off=SON.acctNew();S.settings.sonAcctOld=o;
+            return {n1,g1,g2:gets,cached:!!localStorage.getItem('son_acct'),off}}finally{S.db=db0;S.demo=dm;clearInterval(SON._acctT);SON._acctT=0}}""")
+        assert A1["n1"] == 1 and A1["g1"] == 1 and A1["g2"] == 1 and A1["cached"] and A1["off"] is False, A1
         await pg.evaluate("closeSheet()"); await pg.evaluate("SON.report(7)"); await pg.wait_for_timeout(300)
         rt = await pg.text_content("#sheet")
         assert "ऑनलाइन ऑर्डर का हिसाब" in rt and "घंटी" in rt and "रमेश जी" in rt, rt[:300]
