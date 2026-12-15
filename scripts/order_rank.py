@@ -76,10 +76,25 @@ def check(doc, tob=frozenset()):
     return True
 
 
+def snapshot(R, tob, path):
+    """🛟 स्थिर भाव-सूची (Firebase की सीमा भरे तो ग्राहक-पेज इसी से): pub/rates जैसी ही (वह भी सार्वजनिक), बिना t; तम्बाकू कभी नहीं।"""
+    items = [{k: v for k, v in i.items() if k != "t"} for i in (R.get("items") or []) if isinstance(i, dict) and i.get("id")
+             and str(i["id"]) not in tob and i.get("sb") != "tob" and not TOB.search(str(i.get("n", "")) + " " + str(i.get("hi", "")))]
+    if len(items) < 50: return False
+    cfg = {k: v for k, v in (R.get("cfg") or {}).items() if k not in ("rk", "pin")}
+    json.dump({"items": items, "cfg": cfg, "phone": R.get("phone", ""), "ts": R.get("ts", 0), "snap": 1}, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return True
+
+
 def main(a):
+    if len(a) >= 5 and a[3] == "--rates":
+        R0 = fetch(a[1]) if a[0] == "--fetch" else json.load(open(a[1], encoding="utf-8"))
+        print("🛟 rates.json", "✓" if snapshot(R0, tob_ids(), a[4]) else "— बहुत कम सामान, नहीं बदली")
+        a = a[:3]
+        globals()["_R0"] = R0
     if len(a) != 3 or a[0] not in ("--fetch", "--file"):
         print(__doc__); return 2
-    R = fetch(a[1]) if a[0] == "--fetch" else json.load(open(a[1], encoding="utf-8"))
+    R = globals().get("_R0") or (fetch(a[1]) if a[0] == "--fetch" else json.load(open(a[1], encoding="utf-8")))
     tob = tob_ids()
     r = build(R, tob)
     if not r:

@@ -339,15 +339,18 @@ const fee=sub=>0; /* 🛵 12-12 (विक्रम जी): हमेशा फ
 let MODE=LS.get("mh_mode","d");const mode=()=>CF.del===false?"p":CF.pick===false?"d":MODE;
 
 async function load(){const cached=LS.get("mh_rates",null);if(cached&&!R){R=cached;prep();draw()}
-  try{const r=await fetch(B+"pub/rates?key="+C.apiKey,{cache:"no-store"});if(!r.ok)throw 0;R=V({mapValue:{fields:(await r.json()).fields||{}}});LS.set("mh_rates",R);prep();draw()}
-  catch(e){if(!R)$("#m").innerHTML='<div class="empty">📶 Could not load prices — check internet and <button class="lnk" onclick="location.reload()">try again</button></div>'}}
+  try{const r=await fetch(B+"pub/rates?key="+C.apiKey,{cache:"no-store"});if(!r.ok)throw 0;R=V({mapValue:{fields:(await r.json()).fields||{}}});LS.set("mh_rates",R);RFB=0;prep();draw()}
+  catch(e){if(!R){/* 🛟 15-12: Firebase की रोज़ की सीमा भरे (429) या नेट अटके तो भी पेज ख़ाली न रहे — GitHub की रोज़ की स्थिर भाव-सूची (rates.json, order-rank.yml) */
+    try{const r2=await fetch("rates.json",{cache:"no-cache"});if(!r2.ok)throw 0;const j=await r2.json();if(!j||!Array.isArray(j.items)||!j.items.length)throw 0;R=j;RFB=1;prep();draw()}
+    catch(x){$("#m").innerHTML='<div class="empty">📶 Could not load prices — check internet and <button class="lnk" onclick="location.reload()">try again</button></div>'}}}}
+let RFB=0;
 function prep(){CF=R.cfg||{};LM=(R.items||[]).filter(i=>i&&i.id&&+i.s>0&&!(CF.stockOnly&&i.k===0));mkLR();L=[...LM,...LX,...LR].filter(vis);BST=null;
   {const gone=[];Object.keys(Q).forEach(id=>{if(/^(sx|rs)-/.test(id))return;const i=LM.find(x=>x.id===id);if(!i||i.k===0){if(i)gone.push(i.n);delete Q[id]}});
    /* 23-11: कार्ट का सामान खत्म हुआ तो चुपचाप न हटे — ग्राहक को बताओ */if(gone.length){LS.set("mh_cart",Q);setTimeout(()=>toast("😕 Sold out now — removed from cart: "+gone.slice(0,3).join(", ")+(gone.length>3?" +"+(gone.length-3):"")),400)}}
   const ph=String(CF.phone||R.phone||"");
   $("#eta").innerHTML=CF.on===false?"":`<b>⚡ ${+CF.eta||30} min</b><span>${mode()==="d"?"Free delivery":"pickup"}</span>`;
   accChip(); /* 12-12 शाम (विक्रम जी): "✅ Army canteen · Same price…" वाली प्रचार-पट्टी हटाई — वादा अब ऊपर ⚡ समय के नीचे एक शब्द में */
-  $("#closed").innerHTML=CF.on===false?`<div class="closed">⛔ Online orders are paused right now — please visit or call the shop.</div>`:!openNow()?`<div class="closed">🌙 Shop is closed now (open ${esc(CF.open)}–${esc(CF.close)}). You can still order — we will prepare it when we open.</div>`:"";
+  $("#closed").innerHTML=(RFB?`<div class="closed" style="background:#e8efff;color:#1e3a8a">ℹ️ Showing this morning's price list — the shop confirms the final price on call</div>`:"")+(CF.on===false?`<div class="closed">⛔ Online orders are paused right now — please visit or call the shop.</div>`:!openNow()?`<div class="closed">🌙 Shop is closed now (open ${esc(CF.open)}–${esc(CF.close)}). You can still order — we will prepare it when we open.</div>`:"");
   heads()}
 /* ऊपर की पट्टी: दुकान बदलें + उस दुकान की श्रेणियाँ + (रेस्टोरेंट में) वेज/नॉन-वेज */
 function catsOf(st){return [["all","All",st==="sabji"?"🥬":st==="rasoi"?"🍽️":st==="fast"?"🍕":"🛍️"],...secs(st).flatMap(S=>S.c.map(c=>[c[0],c[1],c[2]])),["more","More","🛍️"]]}

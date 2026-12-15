@@ -13,6 +13,12 @@ def file_check(path):
     OR.check(doc, tob)
     raw = open(path, encoding="utf-8").read()
     assert not re.search(r'"(t|q|a|n|cnt|amt|sale|cost|profit)"\s*:', raw), "rank.json में गिनती/रकम जैसा खाना"
+    rp = os.path.join(os.path.dirname(path), "rates.json")
+    if os.path.exists(rp):  # 🛟 स्थिर भाव-सूची: तम्बाकू नहीं, बिक्री-गिनती (t) नहीं
+        R = json.load(open(rp, encoding="utf-8")); ids = [str(i.get("id")) for i in R.get("items", [])]
+        assert ids and not [x for x in ids if x in tob], "rates.json में तम्बाकू"
+        assert not any("t" in i for i in R["items"]) and "rk" not in R.get("cfg", {}), "rates.json में गिनती/rk"
+        assert not [i for i in R["items"] if OR.TOB.search(str(i.get("n", "")) + " " + str(i.get("hi", "")))], "rates.json में तम्बाकू-नाम"
     print(f"✅ rank.json ठीक — {len(doc['r'])} सामान, सिर्फ़ क्रम"); return doc
 
 if len(sys.argv) == 3 and sys.argv[1] == "--file":

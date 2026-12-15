@@ -15,11 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: क्रम बनाओ + जाँचो
-        run: python3 scripts/order_rank.py --fetch web/config.js web/order/rank.json && python3 tests/rank.py --file web/order/rank.json
+        run: python3 scripts/order_rank.py --fetch web/config.js web/order/rank.json --rates web/order/rates.json && python3 tests/rank.py --file web/order/rank.json
       - name: बदला हो तो रखो
         run: |
           git config user.name "order-rank" && git config user.email "order-rank@users.noreply.github.com"
-          git add web/order/rank.json
+          git add web/order/rank.json web/order/rates.json
           git diff --cached --quiet && { echo "क्रम वही"; exit 0; }
           git commit -qm "🔥 ऑर्डर-पेज का बिक्री-क्रम $(TZ=Asia/Kolkata date '+%d-%m')"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
