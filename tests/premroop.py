@@ -86,7 +86,7 @@ async def main():
             hide = "document.querySelectorAll('.pinlock,#sgNag,.sgnag,.toast,.spl-kkg,.smn-kkg').forEach(x=>x.remove())"
 
             async def shoot(name, theme, mode):
-                await pg.evaluate("([t,m,c])=>{document.documentElement.setAttribute('data-theme',t);let s=document.getElementById('premcss');if(m==='new'){if(!s){s=document.createElement('style');s.id='premcss';s.textContent=c;document.head.appendChild(s)}document.documentElement.classList.add('prem')}else{if(s)s.remove();document.documentElement.classList.remove('prem')}}", [theme, mode, CSS])
+                await pg.evaluate("([t,m,c])=>{document.documentElement.setAttribute('data-theme',t);if(window.SPL&&SPL.setPrem){SPL.setPrem(m==='new');return}let s=document.getElementById('premcss');if(m==='new'){if(!s){s=document.createElement('style');s.id='premcss';s.textContent=c;document.head.appendChild(s)}document.documentElement.classList.add('prem')}else{if(s)s.remove();document.documentElement.classList.remove('prem')}}", [theme, mode, CSS])
                 await pg.wait_for_timeout(450); await pg.evaluate(hide)
                 f = os.path.join(OUT, f"{name}-{W}-{theme}-{mode}.png"); await pg.screenshot(path=f); shots[(name, W, theme, mode)] = f
 
