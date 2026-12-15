@@ -348,7 +348,7 @@ const FEED=(()=>{const r=((window.SE_CONFIG||{}).apk||{}).repo;return r?"https:/
 async function getJ(u,ms){const ac=window.AbortController?new AbortController():null,t=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}},ms||7000);
   try{const r=await fetch(u,{cache:"no-cache",signal:ac?ac.signal:undefined});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
 const feed=f=>FEED?getJ(FEED+f).catch(()=>null):Promise.resolve(null);
-let RFB=0,RAT=0,LERR=0,lerrT=0;const rOk=j=>j&&Array.isArray(j.items)&&j.items.length>20;
+let RFB=0,RAT=0,LERR=0,lerrT=0;const rOk=j=>j&&Array.isArray(j.items)&&j.items.length>0;
 async function load(){const cached=LS.get("mh_rates",null);if(cached&&!R){R=cached;RAT=+LS.get("mh_rat",0)||0;RFB=RAT&&Date.now()-RAT>FRESH?2:0;prep();draw()}
   const use=(j,old)=>{R=j;RAT=+j.at||+j.ts||Date.now();try{LS.set("mh_rates",R);LS.set("mh_rat",RAT)}catch(e){}RFB=old?2:0;LERR=0;clearTimeout(lerrT);prep();draw()};
   const f=await feed("rates.json");if(rOk(f)&&Date.now()-(+f.at||0)<FRESH)return use(f,0);
