@@ -1,0 +1,90 @@
+"""🛟 ऑर्डर-पेज का मेन्यू कभी बंद न हो (15-12-2026, विक्रम जी) — order-feed शाखा की स्थिर सूची बनाम Firebase 429.
+जाँच: (A) GitHub की सूची ताज़ा → Firebase पढ़ा ही नहीं, सामान दिखे · (B) सूची पुरानी + Firebase 429 → वही सूची + "Prices as of …" पट्टी
+· (C) सब बंद (सूची नहीं, 429, rates.json नहीं) → "Menu is refreshing" + दोबारा + WhatsApp, फ़ास्ट फ़ूड टैब ग़ायब नहीं
+· (D) फ़ोन में रखी आख़िरी सूची + सब बंद → वही सूची + समय-पट्टी · (E) सब्ज़ी भी GitHub की सूची से · scripts/order_feed.py --test
+उपयोग: python3 tests/feed.py <www> <shots>"""
+import asyncio, json, os, sys, threading, http.server, functools, time, subprocess
+H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H)
+from playwright.async_api import async_playwright
+WWW, SHOTS = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedirs(SHOTS, exist_ok=True)
+assert subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "order_feed.py"), "--test"]).returncode == 0
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8796), functools.partial(http.server.SimpleHTTPRequestHandler, directory=WWW))
+srv.RequestHandlerClass.log_message = lambda *a: None
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+SAMPLE = json.load(open(os.path.join(H, "data", "order-sample.json"), encoding="utf-8"))
+SX = {"items": [{"id": "tamatar", "n": "टमाटर", "e": "Tomato", "u": "kg", "s": 30, "c": "sabzi"}, {"id": "palak", "n": "पालक", "e": "Spinach", "u": "kg", "s": 40, "c": "patta"}], "ts": 1}
+CFG = "window.SE_CONFIG={firebase:{projectId:'mh177-canteen',apiKey:'k'},wa:'9509553600',apk:{repo:'o/r'},stores:{rasoi:{pid:'marwar-rasoi-24d56',key:'r'},sabji:{pid:'sabji-express-9a8f0',key:'s',base:'http://127.0.0.1:8796/'}}};"
+NOW = int(time.time() * 1000)
+errs = []
+
+def fsv(v):
+    if isinstance(v, bool): return {"booleanValue": v}
+    if isinstance(v, int): return {"integerValue": str(v)}
+    if isinstance(v, float): return {"doubleValue": v}
+    if isinstance(v, str): return {"stringValue": v}
+    if isinstance(v, list): return {"arrayValue": {"values": [fsv(x) for x in v]}}
+    if isinstance(v, dict): return {"mapValue": {"fields": {k: fsv(x) for k, x in v.items()}}}
+    return {"nullValue": None}
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        async def page(feed=None, fs_ok=False, local=True, sxfeed=None, cache=None, seg="mh", wait=".t"):
+            hits = {"fs": 0, "sxfs": 0}
+            ctx = await b.new_context(viewport={"width": 360, "height": 780}, service_workers="block", device_scale_factor=2)
+            init = f"localStorage.setItem('mh_seg',{json.dumps(json.dumps(seg))});localStorage.setItem('mh_acc',JSON.stringify({{nm:'Test',ph:'9876543210',ts:1}}));"
+            if cache: init += f"localStorage.setItem('mh_rates',{json.dumps(json.dumps(cache))});localStorage.setItem('mh_rat','{cache['at']}');"
+            await ctx.add_init_script(init)
+            async def fs(route):
+                u = route.request.url
+                if "/projects/sabji-express-9a8f0/" in u: hits["sxfs"] += 1; return await route.fulfill(status=429, json={"error": {}})
+                if "/pub/rates" in u: hits["fs"] += 1
+                if "/pub/rates" in u and fs_ok: return await route.fulfill(json={"fields": {k: fsv(v) for k, v in SAMPLE.items()}})
+                return await route.fulfill(status=429, json={"error": {"code": 429}})
+            async def raw(route):
+                u = route.request.url
+                if u.endswith("/o/r/order-feed/rates.json") and feed: return await route.fulfill(json=feed)
+                if u.endswith("/o/r/order-feed/sx.json") and sxfeed: return await route.fulfill(json=sxfeed)
+                return await route.fulfill(status=404, body="404")
+            await ctx.route("https://firestore.googleapis.com/**", fs)
+            await ctx.route("https://raw.githubusercontent.com/**", raw)
+            await ctx.route("**/config.js", lambda r: r.fulfill(body=CFG, content_type="application/javascript"))
+            if not local: await ctx.route("**/order/rates.json", lambda r: r.fulfill(status=404, body=""))
+            pg = await ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            await pg.goto("http://127.0.0.1:8796/order/"); await pg.wait_for_selector(wait, timeout=15000); await pg.wait_for_timeout(700)
+            return ctx, pg, hits
+
+        # A) ताज़ा सूची → Firebase नहीं
+        ctx, pg, h = await page(feed={**SAMPLE, "at": NOW - 5 * 60e3})
+        assert h["fs"] == 0, f"ताज़ा सूची होते भी Firebase पढ़ा: {h}"
+        assert "Prices as of" not in await pg.inner_text("#closed")
+        assert await pg.locator("#m .t").count() > 5
+        await ctx.close()
+        # B) पुरानी सूची + 429 → पुरानी सूची + समय
+        ctx, pg, h = await page(feed={**SAMPLE, "at": NOW - 3 * 3600e3})
+        assert h["fs"] >= 1, h
+        t = await pg.inner_text("#closed"); assert "Prices as of" in t and "बजे के" in t, t
+        await pg.screenshot(path=f"{SHOTS}/feed-b-purani-suchi.png"); await ctx.close()
+        # C) सब बंद → Menu is refreshing, फ़ास्ट फ़ूड टैब रहे
+        ctx, pg, h = await page(feed=None, local=False, wait=".lerr")
+        tx = await pg.inner_text("#m"); assert "Menu is refreshing" in tx and "WhatsApp" in tx, tx
+        assert await pg.locator('#stores [data-st="fast"]').count() == 1, "फ़ास्ट फ़ूड टैब ग़ायब"
+        assert "wa.me/919509553600" in (await pg.get_attribute(".lerr a.wa", "href") or "")
+        await pg.click('#stores [data-st="fast"]'); await pg.wait_for_timeout(300)
+        assert "Menu is refreshing" in await pg.inner_text("#m")
+        await pg.screenshot(path=f"{SHOTS}/feed-c-sab-band.png"); await ctx.close()
+        # D) फ़ोन में रखी आख़िरी सूची + सब बंद
+        ctx, pg, h = await page(feed=None, local=False, cache={**SAMPLE, "at": NOW - 2 * 3600e3})
+        assert await pg.locator("#m .t").count() > 5 and "Prices as of" in await pg.inner_text("#closed")
+        await ctx.close()
+        # E) सब्ज़ी GitHub की सूची से (सब्ज़ी का Firebase न छुए)
+        ctx, pg, h = await page(feed={**SAMPLE, "at": NOW}, sxfeed={**SX, "at": NOW}, seg="sabji")
+        assert h["sxfs"] == 0 and "Tomato".upper() in (await pg.inner_text("#m")).upper(), h
+        await ctx.close()
+        await b.close()
+    bad = [e for e in errs if "429" not in e]
+    assert not bad, bad
+    print("✅ मेन्यू कभी बंद न हो — पूरी जाँच पास")
+
+asyncio.run(main())

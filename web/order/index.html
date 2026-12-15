@@ -44,6 +44,7 @@ button{font:inherit;cursor:pointer;color:inherit}input,textarea{font:inherit;col
 .stp button{border:0;background:none;color:#fff;width:24px;height:32px;font-weight:900;font-size:16px;padding:0}.stp span{flex:1;text-align:center;font-weight:800;font-size:12.5px;white-space:nowrap}
 .nostock{font-size:11px;font-weight:800;color:var(--r)}
 .empty{text-align:center;color:var(--mut);padding:40px 16px}
+.lerr b{font-size:17px;color:var(--ink,#111)}.lerr span{display:block;margin-top:4px;font-size:14px}.lerrb{display:flex;flex-direction:column;gap:10px;max-width:300px;margin:16px auto 0}.lerrb .big{display:block;text-align:center;text-decoration:none;margin:0}.lerrb .wa{background:#25d366;color:#fff}
 .cbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;border:0;background:var(--g);color:#fff;border-radius:14px;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 6px 20px rgba(12,131,31,.35);max-width:620px;margin:0 auto}
 .cbar[hidden]{display:none}.cbar .ic{font-size:22px}.cbar .tx{flex:1;text-align:left;line-height:1.15}.cbar .tx b{font-size:15px}.cbar .tx small{display:block;font-size:12px;opacity:.9}.cbar .go{font-weight:900;font-size:15px}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
@@ -269,7 +270,7 @@ const TX={mh:[{s:"Grocery & Kitchen",h:"किराना और रसोई",
 const secs=st=>{const A=TX[st]||TX.mh;return st!=="rasoi"?A:VEG==="nonveg"?[...A.filter(x=>x.nv),...A.filter(x=>!x.nv)]:[...A.filter(x=>x.v),...A.filter(x=>!x.v&&!x.nv),...A.filter(x=>x.nv)]};
 function ocat(i){if(i._oc)return i._oc;for(const S of TX[stOf(i)]||TX.mh)for(const c of S.c)if(c[3](i))return i._oc=c[0];return i._oc="more"}
 const cinfo=k=>{for(const st in TX)for(const S of TX[st])for(const c of S.c)if(c[0]===k)return [c,S];return [["more","More","🛍️"],{s:""}]};
-const stOn=k=>{if(k==="sabji"&&!SC.pid)return false;/* 🚫 भैरव: सब्ज़ी की दुकान नहीं (07-12) */const o=(CF.stores||{})[k];return k==="mh"?CF.on!==false:k==="fast"?CF.on!==false&&!(o&&o.on===false)&&L.some(i=>stOf(i)==="fast"):!(o&&o.on===false)};
+const stOn=k=>{if(k==="sabji"&&!SC.pid)return false;/* 🚫 भैरव: सब्ज़ी की दुकान नहीं (07-12) */const o=(CF.stores||{})[k];return k==="mh"?CF.on!==false:k==="fast"?CF.on!==false&&!(o&&o.on===false)&&(L.some(i=>stOf(i)==="fast")||!LM.length):!(o&&o.on===false)};
 const stOf=i=>i.st||(i.c==="fast"?"fast":"mh");
 /* 🧾 ऑर्डर किस दुकान का बने: फास्ट फूड = 177 वाला ही (एक बिल, एक पैकेट) · 🚚 डिलीवरी: 177 + सब्ज़ी + फास्ट फूड एक साथ (177 से), रसोई अलग (2 किमी) */
 /* 🧺 12-12 रात (विक्रम जी): "किराना + फास्ट फूड + सब्ज़ी एक ऑर्डर में आएँ तो 177 में एक ही बिल" — सब्ज़ी भी 177 के ऑर्डर में (sx- सामान, 177 ऐप में SSX से उसी भाव पर);
@@ -301,12 +302,14 @@ const rasoiOpen=()=>{const H=(RJ&&RJ.shop&&RJ.shop.hours)||[];if(!H.length)retur
 /* सब्ज़ी एक्सप्रेस के आज के भाव न मिलें (उसका ऐप अभी तक खुला नहीं) → उसकी सामान-सूची से, "भाव पक्का होगा" नोट के साथ */
 let SXOLD=0;async function sabjiFallback(){if(LX.length||!SC.base)return;try{const r=await fetch(SC.base+"migrate.json",{cache:"no-store"});if(!r.ok)return;const M=(await r.json()).items||{};
     LX=Object.entries(M).filter(([k,v])=>v&&v.active!==false&&+v.sale>0&&!v.virtual).sort((a,b)=>(+a[1].order||0)-(+b[1].order||0)).map(([k,v])=>({id:"sx-"+k,n:k.toUpperCase(),hi:v.name||"",u:v.unit||"kg",s:+v.sale,c:["sabzi","patta","fal","packed"].includes(v.cat)?v.cat:"sabzi",p:v.photo==="b"?SC.base+"img/"+k+".jpg":"",h:v.hue,em:v.emoji||"🥬",st:"sabji"}));SXOLD=LX.length?1:0;build()}catch(e){}}
+const sxMap=X=>(X.items||[]).filter(i=>i&&i.id&&+i.s>0).map(i=>({id:"sx-"+i.id,n:String(i.e||i.n||"").toUpperCase(),hi:i.e?i.n:"",u:i.u||"kg",s:+i.s,c:["sabzi","patta","fal","packed"].includes(i.c)?i.c:"sabzi",p:i.p?(/^https?:/.test(i.p)?i.p:SC.base+String(i.p).replace(/^\.?\//,"")):"",h:i.h,em:"🥬",st:"sabji",...(i.o?{k:0}:{})}));/* 28-11: o=आज गाड़ी में नहीं → Sold out */
 async function loadSabji(){if(!SC.pid)return;const c=LS.get("mh_sx",null);if(Array.isArray(c)&&c.length&&!LX.length){LX=c;build()}
+  /* 🛟 15-12: पहले GitHub की स्थिर सूची (order-feed/sx.json, हर 30 मिनट) — ताज़ा हो तो सब्ज़ी का Firebase भी नहीं छूते */
+  const use=X=>{LX=sxMap(X);/* 28-11: सब्ज़ी एक्सप्रेस का कोई फोन 36 घंटे से नहीं खुला तो भाव पुराने — "भाव फ़ोन पर पक्के होंगे" वाली पट्टी */
+    SXOLD=+X.ts>0&&Date.now()-(+X.ts)>36*3600e3?1:0;LS.set("mh_sx",LX);build();if(!LX.length)sabjiFallback()};
+  const f=await feed("sx.json");if(f&&Array.isArray(f.items)&&f.items.length&&Date.now()-(+f.at||0)<FRESH)return use(f);
   try{const r=await fetch("https://firestore.googleapis.com/v1/projects/"+SC.pid+"/databases/(default)/documents/pub/rates?key="+SC.key,{cache:"no-store"});if(!r.ok)throw 0;
-    const X=V({mapValue:{fields:(await r.json()).fields||{}}})||{};
-    LX=(X.items||[]).filter(i=>i&&i.id&&+i.s>0).map(i=>({id:"sx-"+i.id,n:String(i.e||i.n||"").toUpperCase(),hi:i.e?i.n:"",u:i.u||"kg",s:+i.s,c:["sabzi","patta","fal","packed"].includes(i.c)?i.c:"sabzi",p:i.p?(/^https?:/.test(i.p)?i.p:SC.base+String(i.p).replace(/^\.?\//,"")):"",h:i.h,em:"🥬",st:"sabji",...(i.o?{k:0}:{})}));/* 28-11: o=आज गाड़ी में नहीं → Sold out */
-    /* 28-11: सब्ज़ी एक्सप्रेस का कोई फोन 36 घंटे से नहीं खुला तो भाव पुराने हैं — पहले बिना बताए "आज के भाव" जैसे दिखते थे; अब वही "भाव फ़ोन पर पक्के होंगे" वाली पट्टी */
-    SXOLD=+X.ts>0&&Date.now()-(+X.ts)>36*3600e3?1:0;LS.set("mh_sx",LX);build();if(!LX.length)sabjiFallback()}catch(e){sabjiFallback()}}
+    use(V({mapValue:{fields:(await r.json()).fields||{}}})||{})}catch(e){if(f&&Array.isArray(f.items)&&f.items.length)use(f);else sabjiFallback()}}
 async function loadRasoi(){try{const r=await fetch("rasoi.json",{cache:"no-store"});if(!r.ok)throw 0;RJ=await r.json();
     mkLR();build()}catch(e){}}
 /* 🎛️ मालिक का कंट्रोल (pub/rates.cfg): rp={id:भाव} · rx=[नई डिश] · hide={i:[id],c:[श्रेणी]} · offer="पट्टी" */
@@ -338,19 +341,32 @@ const cpnWhy=sub=>{const c=CF.cpn||{};return !me.cp?"":String(me.cp).toUpperCase
 const fee=sub=>0; /* 🛵 12-12 (विक्रम जी): हमेशा फ़्री डिलीवरी, कोई न्यूनतम नहीं — मालिक की fee/freeAbove/min सेटिंग अब पेज पर नहीं लगती */
 let MODE=LS.get("mh_mode","d");const mode=()=>CF.del===false?"p":CF.pick===false?"d":MODE;
 
-async function load(){const cached=LS.get("mh_rates",null);if(cached&&!R){R=cached;prep();draw()}
-  try{const r=await fetch(B+"pub/rates?key="+C.apiKey,{cache:"no-store"});if(!r.ok)throw 0;R=V({mapValue:{fields:(await r.json()).fields||{}}});LS.set("mh_rates",R);RFB=0;prep();draw()}
-  catch(e){if(!R){/* 🛟 15-12: Firebase की रोज़ की सीमा भरे (429) या नेट अटके तो भी पेज ख़ाली न रहे — GitHub की रोज़ की स्थिर भाव-सूची (rates.json, order-rank.yml) */
-    try{const r2=await fetch("rates.json",{cache:"no-cache"});if(!r2.ok)throw 0;const j=await r2.json();if(!j||!Array.isArray(j.items)||!j.items.length)throw 0;R=j;RFB=1;prep();draw()}
-    catch(x){$("#m").innerHTML='<div class="empty">📶 Could not load prices — check internet and <button class="lnk" onclick="location.reload()">try again</button></div>'}}}}
-let RFB=0;
+/* 🛟 15-12 (विक्रम जी: "मेन्यू कभी बंद न हो"): पहले GitHub की स्थिर भाव-सूची (order-feed शाखा, हर 30 मिनट — order-feed.yml) — ताज़ा (1 घंटे के अंदर) हो तो
+   Firebase छूते ही नहीं (रोज़ की 50,000 पढ़ाई बचे)। पुरानी हो तो Firebase; वह भी न मिले (429/नेट) तो वही पुरानी सूची / फ़ोन में रखी आख़िरी सूची "भाव 10:15 बजे के" के साथ;
+   कुछ भी न मिले तो "मेन्यू ताज़ा हो रहा है — दोबारा / WhatsApp पर ऑर्डर" (कोई दुकान ग़ायब नहीं) और हर मिनट अपने-आप फिर कोशिश। */
+const FEED=(()=>{const r=((window.SE_CONFIG||{}).apk||{}).repo;return r?"https://raw.githubusercontent.com/"+r+"/order-feed/":""})(),FRESH=60*60e3;
+async function getJ(u,ms){const ac=window.AbortController?new AbortController():null,t=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}},ms||7000);
+  try{const r=await fetch(u,{cache:"no-cache",signal:ac?ac.signal:undefined});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+const feed=f=>FEED?getJ(FEED+f).catch(()=>null):Promise.resolve(null);
+let RFB=0,RAT=0,LERR=0,lerrT=0;const rOk=j=>j&&Array.isArray(j.items)&&j.items.length>0;
+async function load(){const cached=LS.get("mh_rates",null);if(cached&&!R){R=cached;RAT=+LS.get("mh_rat",0)||0;RFB=RAT&&Date.now()-RAT>FRESH?2:0;prep();draw()}
+  const use=(j,old)=>{R=j;RAT=+j.at||+j.ts||Date.now();try{LS.set("mh_rates",R);LS.set("mh_rat",RAT)}catch(e){}RFB=old?2:0;LERR=0;clearTimeout(lerrT);prep();draw()};
+  const f=await feed("rates.json");if(rOk(f)&&Date.now()-(+f.at||0)<FRESH)return use(f,0);
+  try{const r=await fetch(B+"pub/rates?key="+C.apiKey,{cache:"no-store"});if(!r.ok)throw 0;const j=V({mapValue:{fields:(await r.json()).fields||{}}});if(!rOk(j))throw 0;j.at=Date.now();return use(j,0)}catch(e){}
+  if(rOk(f))return use(f,1);
+  if(R){RFB=2;prep();draw();return}
+  try{const j=await getJ("rates.json");if(rOk(j))return use(j,1)}catch(e){}
+  LERR=1;clearTimeout(lerrT);lerrT=setTimeout(load,60000);heads();draw()}
+const ratTxt=()=>{try{const d=new Date(RAT),t=d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}),td=d.toDateString()===new Date().toDateString();return (td?"":d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+" ")+t}catch(e){return""}};
+function lerrH(){const w=waPh(),u=w?"https://wa.me/91"+w+"?text="+encodeURIComponent("Hello "+((STS[SEG||"mh"]||{}).n||"")+", I want to order: "):"";
+  return `<div class="empty lerr"><b>🔄 Menu is refreshing</b><br><span>मेन्यू ताज़ा हो रहा है — एक मिनट में अपने-आप खुलेगा</span><div class="lerrb"><button type="button" class="big" onclick="location.reload()">↻ Try again</button>${u?`<a class="big wa" href="${u}" target="_blank" rel="noopener">💬 Order on WhatsApp</a>`:""}</div></div>`}
 function prep(){CF=R.cfg||{};LM=(R.items||[]).filter(i=>i&&i.id&&+i.s>0&&!(CF.stockOnly&&i.k===0));mkLR();L=[...LM,...LX,...LR].filter(vis);BST=null;
   {const gone=[];Object.keys(Q).forEach(id=>{if(/^(sx|rs)-/.test(id))return;const i=LM.find(x=>x.id===id);if(!i||i.k===0){if(i)gone.push(i.n);delete Q[id]}});
    /* 23-11: कार्ट का सामान खत्म हुआ तो चुपचाप न हटे — ग्राहक को बताओ */if(gone.length){LS.set("mh_cart",Q);setTimeout(()=>toast("😕 Sold out now — removed from cart: "+gone.slice(0,3).join(", ")+(gone.length>3?" +"+(gone.length-3):"")),400)}}
   const ph=String(CF.phone||R.phone||"");
   $("#eta").innerHTML=CF.on===false?"":`<b>⚡ ${+CF.eta||30} min</b><span>${mode()==="d"?"Free delivery":"pickup"}</span>`;
   accChip(); /* 12-12 शाम (विक्रम जी): "✅ Army canteen · Same price…" वाली प्रचार-पट्टी हटाई — वादा अब ऊपर ⚡ समय के नीचे एक शब्द में */
-  $("#closed").innerHTML=(RFB?`<div class="closed" style="background:#e8efff;color:#1e3a8a">ℹ️ Showing this morning's price list — the shop confirms the final price on call</div>`:"")+(CF.on===false?`<div class="closed">⛔ Online orders are paused right now — please visit or call the shop.</div>`:!openNow()?`<div class="closed">🌙 Shop is closed now (open ${esc(CF.open)}–${esc(CF.close)}). You can still order — we will prepare it when we open.</div>`:"");
+  $("#closed").innerHTML=(RFB&&RAT?`<div class="closed" style="background:#e8efff;color:#1e3a8a">ℹ️ Prices as of ${esc(ratTxt())} · भाव ${esc(ratTxt())} बजे के — the shop confirms the final price on call</div>`:"")+(CF.on===false?`<div class="closed">⛔ Online orders are paused right now — please visit or call the shop.</div>`:!openNow()?`<div class="closed">🌙 Shop is closed now (open ${esc(CF.open)}–${esc(CF.close)}). You can still order — we will prepare it when we open.</div>`:"");
   heads()}
 /* ऊपर की पट्टी: दुकान बदलें + उस दुकान की श्रेणियाँ + (रेस्टोरेंट में) वेज/नॉन-वेज */
 function catsOf(st){return [["all","All",st==="sabji"?"🥬":st==="rasoi"?"🍽️":st==="fast"?"🍕":"🛍️"],...secs(st).flatMap(S=>S.c.map(c=>[c[0],c[1],c[2]])),["more","More","🛍️"]]}
@@ -471,12 +487,12 @@ function noEmpty(){document.querySelectorAll("#m .sec,#m .tsh").forEach(h=>{cons
 let bnT=0,bnTouch=0;function bnRun(){clearInterval(bnT);const b=$("#bnr .bnt");if(!b)return;const dots=[...document.querySelectorAll("#bnr .bnd i")],n=b.children.length;
   const at=()=>Math.round(b.scrollLeft/Math.max(1,b.clientWidth));b.onscroll=()=>{const k=at();dots.forEach((d,j)=>d.classList.toggle("on",j===k))};b.ontouchstart=()=>bnTouch=Date.now();
   if(n<2||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;bnT=setInterval(()=>{if(!document.body.contains(b)){clearInterval(bnT);return}if(Date.now()-bnTouch<6000||document.hidden)return;b.scrollTo({left:((at()+1)%n)*b.clientWidth,behavior:"smooth"})},4500)}
-function draw(){if(!R&&!LX.length&&!LR.length)return;if(!SEG){$("#m").innerHTML=chooser();bar();return}const s=qs.toLowerCase();
+function draw(){if(!R&&!LX.length&&!LR.length){if(LERR)$("#m").innerHTML=lerrH();return}if(!SEG){$("#m").innerHTML=chooser();bar();return}const s=qs.toLowerCase();
   const TK0=s?qToks(qs):null,TK=TK0&&TK0.length?TK0:null,MS={},srt=s||cat!=="all"?SORT:"pop";
   let F=L.filter(i=>stOf(i)===SEG&&(cat==="all"||ocat(i)===cat)&&(!TK||(MS[i.id]=mScore(i,TK))>0));
   sortBy(F,srt);if(SEG==="rasoi"&&srt==="pop")F.sort((a,b)=>(a.k===0)-(b.k===0)||(VEG==="nonveg"?(a.veg?1:0)-(b.veg?1:0):(b.veg?1:0)-(a.veg?1:0)));/* 🟢 वेज: पहले वेज · 🔴 नॉन-वेज: पहले नॉन-वेज (दोनों में सब दिखे) */
   if(TK&&(srt==="pop"||srt==="new"))F.sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]);/* खोज: पहले नाम का पक्का मेल, उन्हीं में बिक्री-क्रम (sort स्थिर है) */
-  if(!F.length&&!s&&!L.some(i=>stOf(i)===SEG)){$("#m").innerHTML=`<div class="empty">⏳ Loading ${esc(STS[SEG].n)} menu…</div>`;bar();return}
+  if(!F.length&&!s&&!L.some(i=>stOf(i)===SEG)){$("#m").innerHTML=LERR&&(SEG==="mh"||SEG==="fast")?lerrH():`<div class="empty">⏳ Loading ${esc(STS[SEG].n)} menu…</div>`;bar();return}
   let html="";if(!F.length){/* 🔎 12-12: इस दुकान में न मिले तो बाकी दुकानों में भी ढूँढो (Blinkit जैसा) */
     const O=TK?L.filter(i=>stOf(i)!==SEG&&stOn(stOf(i))&&(MS[i.id]=mScore(i,TK))>0).sort(POP).sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]).slice(0,24):[];
     html=`<div class="empty">😕 No match for "${esc(qs)}" in ${esc(STS[SEG].t)}${O.length?"":" — try another name or call the shop."}</div>`+(O.length?`<div class="sec">🔎 Found in other shops <small>${O.length} items</small></div><div class="g">${O.map(card).join("")}</div>`:"")}
@@ -701,7 +717,9 @@ document.addEventListener("click",e=>{if(e.target.closest("#cpa")){me.cp=($("#cp
 const PH=LS.get("mh_ph",{});let phT=0;
 async function loadPhotos(){try{for(let k=0;k<40&&!R;k++)await new Promise(r=>setTimeout(r,250));
   /* 🔥 Firebase बचत (14-12): जिन सामान की Pages फोटो है उनके लिए Firebase की फोटो-खेप (pub/phx + ~20 pub/ph_) पढ़नी ही नहीं */
-  if(R&&!(R.items||[]).some(i=>i&&i.id&&!i.p))return;const r=await fetch(B+"pub/phx?key="+C.apiKey,{cache:"no-store"});if(!r.ok)return;const x=V({mapValue:{fields:(await r.json()).fields||{}}})||{};
+  if(R&&!(R.items||[]).some(i=>i&&i.id&&!i.p))return;
+  {const f=await feed("phx.json");if(f&&f.m&&Object.keys(f.m).length){Object.assign(PH,f.m);try{LS.set("mh_ph",PH);LS.set("mh_phv",String(f.v||""))}catch(e){}if(!$("#ov .sheet"))draw();if(Date.now()-(+f.at||0)<8*3600e3)return}}/* 🛟 15-12: फोटो भी पहले GitHub से */
+  const r=await fetch(B+"pub/phx?key="+C.apiKey,{cache:"no-store"});if(!r.ok)return;const x=V({mapValue:{fields:(await r.json()).fields||{}}})||{};
   const n=+x.n||0,v=String(x.v||"");if(!n)return;if(LS.get("mh_phv","")===v&&Object.keys(PH).length){return}
   for(let k=0;k<n;k++){try{const q=await fetch(B+"pub/ph_"+k+"?key="+C.apiKey);if(!q.ok)continue;const d=V({mapValue:{fields:(await q.json()).fields||{}}})||{};Object.assign(PH,d.m||{});clearTimeout(phT);phT=setTimeout(()=>{if(!$("#ov .sheet"))draw()},150)}catch(e){}}
   try{LS.set("mh_ph",PH);LS.set("mh_phv",v)}catch(e){}}catch(e){}}
