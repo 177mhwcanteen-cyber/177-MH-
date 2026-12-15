@@ -1,0 +1,28 @@
+# 🛟 ऑर्डर-पेज का मेन्यू कभी बंद न हो (15-12-2026, विक्रम जी): हर 30 मिनट Firebase से *एक बार* सार्वजनिक pub/rates (+ सब्ज़ी, + हर 3 घंटे
+# बिना Pages-फोटो वालों की फोटो) पढ़कर शाखा `order-feed` में JSON (scripts/order_feed.py — तम्बाकू/गिनती/ख़रीद भाव का पहरा)।
+# ग्राहक-पेज पहले यही पढ़ता है (raw.githubusercontent.com/<रिपो>/order-feed/…, रिपो config.js के apk.repo से — 177 और भैरव अलग)।
+# Firebase में कुछ नहीं लिखता। कोई Claude रूटीन नहीं — सिर्फ़ यह Action। पढ़ाई न मिले तो पुरानी फ़ाइल वैसी ही (कुछ नहीं मिटता)।
+name: order-feed
+on:
+  schedule: [{ cron: "11,41 * * * *" }]
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: order-feed, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: order-feed शाखा
+        run: |
+          git config user.name "order-feed" && git config user.email "order-feed@users.noreply.github.com"
+          if git fetch -q origin order-feed; then git worktree add -q feed FETCH_HEAD && git -C feed checkout -q -B order-feed;
+          else git worktree add -q --detach feed && git -C feed checkout -q --orphan order-feed && git -C feed rm -rfq . ; fi
+      - name: भाव पढ़ो + जाँचो
+        run: python3 scripts/order_feed.py --test && python3 scripts/order_feed.py web/config.js feed
+      - name: बदला हो तो रखो
+        run: |
+          cd feed && git add -A . && git diff --cached --quiet && { echo "कुछ नहीं बदला"; exit 0; }
+          git commit -qm "🛟 भाव $(TZ=Asia/Kolkata date '+%d-%m %H:%M')"
+          for i in 1 2 3; do git push -q origin order-feed && break; git pull -q --rebase origin order-feed; sleep 3; done
