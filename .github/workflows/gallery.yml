@@ -9,6 +9,7 @@ on:
       offset: { description: "कहाँ से (0 = पहले)", required: false, default: "0" }
       ids: { description: "सिर्फ़ ये id (कॉमा से)", required: false, default: "" }
       again: { description: "पहले रुके लिंक दोबारा (हाँ = 1)", required: false, default: "" }
+      csv: { description: "सिर्फ़ इस CSV के OK-MAIN/GALLERY-ONLY लिंक (जैसे photo-links-PERPLEXITY01-GEMINI.csv)", required: false, default: "" }
 permissions:
   contents: write
 concurrency: { group: gallery, cancel-in-progress: false }
@@ -26,9 +27,9 @@ jobs:
       - name: फोटो लाओ
         timeout-minutes: 140
         continue-on-error: true
-        env: { LIM: "${{ github.event.inputs.limit }}", OFF: "${{ github.event.inputs.offset }}", IDS: "${{ github.event.inputs.ids }}", AGAIN: "${{ github.event.inputs.again }}" }
+        env: { LIM: "${{ github.event.inputs.limit }}", OFF: "${{ github.event.inputs.offset }}", IDS: "${{ github.event.inputs.ids }}", AGAIN: "${{ github.event.inputs.again }}", CSV: "${{ github.event.inputs.csv }}" }
         run: |
-          A="--limit ${LIM:-50} --offset ${OFF:-0}"; [ -n "$IDS" ] && A="$A --ids $IDS"; [ -n "$AGAIN" ] && A="$A --again"
+          A="--limit ${LIM:-50} --offset ${OFF:-0}"; [ -n "$IDS" ] && A="$A --ids $IDS"; [ -n "$AGAIN" ] && A="$A --again"; [ -n "$CSV" ] && A="--csv $CSV"
           python3 scripts/gallery_photos.py . /tmp/fg $A
       - name: सहेजो
         if: always()

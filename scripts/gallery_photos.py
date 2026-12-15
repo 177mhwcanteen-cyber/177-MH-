@@ -302,5 +302,77 @@ def main():
     print(f"✅ पूरा: {nf} फोटो · {tot / 1048576:.1f} MB · फोटो वाले सामान {sum(1 for v in idx.values() if v.get('files'))}")
 
 
+def csv_mode(repo, out, name):
+    """📎 15-12 (विक्रम जी, Perplexity-01/02): सिर्फ़ इस एक CSV के लिंक — notes की शुरुआत OK-MAIN / GALLERY-ONLY वाली पंक्तियाँ।
+    HOLD या खाली image_url = कुछ नहीं। आगे की फोटो: image_url (न चले तो notes का दूसरा openfoodfacts लिंक, फिर पेज)।
+    notes में BACK=<लिंक> = पीछे की फोटो। हर सामान पर ज़्यादा से ज़्यादा 2 नई फोटो (आगे + पीछे), पहले वाली फोटो वैसी ही रहती हैं।
+    index.json में हर नई फ़ाइल पर kind (front/back), csv, tag (OK-MAIN/GALLERY-ONLY) — लगाना विक्रम जी की हाँ के बाद।"""
+    gdir = os.path.join(out, "g"); os.makedirs(gdir, exist_ok=True)
+    idx_p = os.path.join(gdir, "index.json")
+    idx = jl(idx_p)
+    items = load_items(repo)
+    rows = [r for r in read_rows(repo) if r["_csv"] == name]
+    if not rows:
+        print(f"✖ {name} नहीं मिली"); return
+    for n, r in enumerate(rows, 1):
+        pid, notes, img = r.get("product_id", ""), r.get("notes", ""), r.get("image_url", "")
+        tag = notes.split("|")[0].strip().split(" ")[0].upper()
+        if tag not in ("OK-MAIN", "GALLERY-ONLY") or not re.match(r"https?://", img):
+            continue
+        it = items.get(pid)
+        if not it:
+            print(f"✖ {n:>3} {pid} ऐप में नहीं"); continue
+        if is_tob(it):
+            print(f"⛔ {pid} तम्बाकू — कभी नहीं"); continue
+        rec = idx.get(pid) or {"name": it.get("name", ""), "files": [], "pages": {}, "rej": {}}
+        rec.setdefault("rej", {}); rec.setdefault("pages", {})
+        have = [f for f in rec.get("files", []) if os.path.exists(os.path.join(gdir, f["f"]))]
+        hashes = [int(f["dh"], 16) for f in have if f.get("dh")]
+        back = re.findall(r"BACK=(https?://\S+)", notes)
+        offs = [u for u in re.findall(r"https?://\S+", notes) if "openfoodfacts" in u and u not in back]
+        page = r.get("page_url", "")
+        got = []
+        for kind, urls in (("front", [img, r.get("backup_image_url", "")] + offs), ("back", back[:1])):
+            urls = [u for u in urls if re.match(r"https?://", u)]
+            if kind == "front" and re.match(r"https?://", page):
+                urls.append("PAGE")
+            for u in urls:
+                pg = page
+                if u == "PAGE":
+                    pause(); gl, why = gallery_links(page, it.get("name", "")); rec["pages"][page] = why or f"{len(gl)} फोटो-लिंक"
+                    if not gl:
+                        break
+                    u = gl[0]
+                old = next((f for f in have if f["url"] == u), None)
+                if old:
+                    old.update(kind=kind, csv=name, tag=tag); got.append(kind); break
+                pause()
+                data, why = get(u)
+                if not data:
+                    rec["rej"][u] = why; continue
+                jpg, w, h, dh, why = ready(data)
+                if not jpg:
+                    rec["rej"][u] = why; continue
+                if any(same(dh, x) for x in hashes):
+                    rec["rej"][u] = "दोहरी फोटो (पहले से है)"; continue
+                k = 1
+                while os.path.exists(os.path.join(gdir, f"{pid}_{k}.jpg")):
+                    k += 1
+                fn = f"{pid}_{k}.jpg"
+                open(os.path.join(gdir, fn), "wb").write(jpg); hashes.append(dh)
+                have.append({"f": fn, "url": u, "page": pg, "host": host(pg or u), "w": w, "h": h, "kb": round(len(jpg) / 1024, 1),
+                             "dh": format(dh, "016x"), "sha": hashlib.sha1(jpg).hexdigest()[:8], "ts": int(time.time()),
+                             "kind": kind, "csv": name, "tag": tag})
+                got.append(kind); break
+        rec["files"] = have; rec["why"] = "" if have else "कोई फोटो नहीं मिली"
+        idx[pid] = rec
+        print(f"{'✅' if got else '✖'} {n:>3} {pid} {rec['name'][:34]} · {tag} · नई: {','.join(got) or '—'}")
+        json.dump(idx, open(idx_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__":
-    main()
+    if "--csv" in sys.argv:
+        a = sys.argv
+        csv_mode(a[1], a[2], a[a.index("--csv") + 1])
+    else:
+        main()
