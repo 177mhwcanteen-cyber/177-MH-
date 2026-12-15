@@ -1,0 +1,72 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-04",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 2026-12-15: perplexity05-faisla-15-12.json की जाँची हुई कंपनी फोटो अब मुख्य — upd ph; पुरानी web/order/g/<id>_old.jpg में",
+ "items": [
+  {
+   "id": "g-everest-dry-mango-amchur-100g",
+   "name": "EVEREST DRY MANGO (AMCHUR) 100G",
+   "short": "EVEREST DRY MANGO (AMCHU",
+   "upd": {
+    "ph": {
+     "from": "f4524642",
+     "to": "20dcfb28"
+    }
+   }
+  },
+  {
+   "id": "b8901786490509",
+   "name": "EVEREST FISH CURRY MASALA 50 G",
+   "short": "EVEREST FISH CURRY MASAL",
+   "upd": {
+    "ph": {
+     "from": [
+      "8c412038",
+      "a9385978"
+     ],
+     "to": "d14020f0"
+    }
+   }
+  },
+  {
+   "id": "g-everest-garam-masala-100g",
+   "name": "EVEREST GARAM MASALA 100G",
+   "short": "EVEREST GARAM MASALA 100",
+   "upd": {
+    "ph": {
+     "from": "99ae7e5a",
+     "to": "3e5df155"
+    }
+   }
+  },
+  {
+   "id": "b8901786285006",
+   "name": "EVEREST KASURI METHI 500 G BOX",
+   "short": "EVEREST KASURI METHI 500",
+   "upd": {
+    "ph": {
+     "from": "9e38060a",
+     "to": "4c4d2a02"
+    }
+   }
+  },
+  {
+   "id": "b8901652141344",
+   "name": "PRIYAGOLD BUTTER BITE BUTTER COOKIES 130G",
+   "short": "PRIYAGOLD BUTTER BITE BU",
+   "upd": {
+    "ph": {
+     "from": [
+      "157e85f6",
+      "d5943e19"
+     ],
+     "to": "69c118d2"
+    }
+   }
+  }
+ ]
+}

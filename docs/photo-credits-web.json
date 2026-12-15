@@ -2114,5 +2114,50 @@
   "kind": "csv",
   "csv": "photo-links-PERPLEXITY04-GEMINI.csv",
   "date": "2026-12-15"
+ },
+ "g-everest-dry-mango-amchur-100g": {
+  "name": "EVEREST DRY MANGO (AMCHUR) 100G",
+  "src": "https://www.zepto.com/pn/everest-dry-mango-powder/pvid/39982afd-72c0-4aa3-981f-447372249112",
+  "img": "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1000-1000,pr-true,f-auto,q-40,dpr-2/cms/product_variant/c34816ca-437a-4930-aafe-4a2f0b6e4043/Everest-Dry-Mango-Powder.png",
+  "source": "www.zepto.com",
+  "kind": "csv",
+  "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+  "date": "2026-12-15"
+ },
+ "b8901786490509": {
+  "name": "EVEREST FISH CURRY MASALA 50 G",
+  "src": "https://kiranamarket.com/product/everest-fish-curry-masala-50g/",
+  "img": "https://kiranamarket.com/wp-content/uploads/2024/07/8901786490509.jpg",
+  "source": "kiranamarket.com",
+  "kind": "csv",
+  "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+  "date": "2026-12-15"
+ },
+ "g-everest-garam-masala-100g": {
+  "name": "EVEREST GARAM MASALA 100G",
+  "src": "https://www.bigbasket.com/pd/268943/everest-garam-masala-100-g-carton/",
+  "img": "https://www.bbassets.com/media/uploads/p/xl/268943_4-everest-garam-masala.jpg",
+  "source": "www.bigbasket.com",
+  "kind": "csv",
+  "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+  "date": "2026-12-15"
+ },
+ "b8901786285006": {
+  "name": "EVEREST KASURI METHI 500 G BOX",
+  "src": "https://thaneshop.com/product/everest-kasuri-methi-500g/",
+  "img": "https://thaneshop.com/wp-content/uploads/2025/02/Everest-Kasuri-Methi-500g.jpg",
+  "source": "thaneshop.com",
+  "kind": "csv",
+  "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+  "date": "2026-12-15"
+ },
+ "b8901652141344": {
+  "name": "PRIYAGOLD BUTTER BITE BUTTER COOKIES 130G",
+  "src": "https://uvkart.com/product/priya-gold-premium-butter-bite-biscuits-130g",
+  "img": "https://uvkart.com/static/uploads/products/priyagold-butter-bite-biscuits-1768649941.webp?v=1768649940",
+  "source": "uvkart.com",
+  "kind": "csv",
+  "csv": "photo-links-PERPLEXITY05-GEMINI.csv",
+  "date": "2026-12-15"
  }
 }
