@@ -1,67 +1,57 @@
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /order/ HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /fonts/fonts.css HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /icon.png HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /order/rank.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /order/syn.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /order/rasoi.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:06] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:10] "GET /img/w/m-pnr-dosa.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:11] "GET /order/rasoi/s/rs-veg-biryani.jpg?v=1113 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:12] "GET /img/w/m-chowmein.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:59:12] "GET /img/w/ms-milk-cake.jpg HTTP/1.1" 200 -
-Traceback (most recent call last):
-  File "/home/runner/work/177-MH-/177-MH-/tests/khoj.py", line 70, in <module>
-    asyncio.run(main())
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 195, in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 118, in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/home/runner/work/177-MH-/177-MH-/tests/khoj.py", line 62, in main
-    await pg.click('#qp [data-qw]'); await pg.wait_for_timeout(400); assert await pg.input_value("#q")
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 16379, in click
-    await self._impl_obj.click(
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py", line 1127, in click
-    return await self._main_frame.click(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py", line 575, in click
-    return await self._channel.click(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
-    raise e from None
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
-    result = await zone.run_async(lambda: awaitable)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
-    return await func()
-           ^^^^^^^^^^^^
-playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.
-Call log:
-  - waiting for locator("#qp [data-qw]")
-    - locator resolved to 5 elements. Proceeding with the first one: <button type="button" data-qw="bhindi">bhindi</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    56 × waiting for element to be visible, enabled and stable
-       - element is not visible
-     - retrying click action
-       - waiting 500ms
-
+127.0.0.1 - - [15/Dec/2026 13:05:44] "GET /order/ HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:44] "GET /fonts/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:44] "GET /icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:45] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:45] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:45] "GET /order/rank.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:45] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:45] "GET /order/syn.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:45] "GET /order/rasoi.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:45] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:45] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:45] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:45] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:45] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:49] "GET /img/w/m-pnr-dosa.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:49] "GET /order/rasoi/s/rs-veg-biryani.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:50] "GET /img/w/m-chowmein.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:51] "GET /img/w/ms-milk-cake.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-dal-tadka.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-dal-fry.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-matar-paneer.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-shahi-paneer.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-sev-tamatar.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-mix-veg.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-paneer-butter-masala.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-paneer-lababdar.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-mushroom-masala.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-mushroom-paneer.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-mushroom-matar.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-mushroom-kaju-masala.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-paneer-tikka.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-manchurian-dry.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-chilli-paneer-gravy.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-manchurian-gravy.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-plain-tandoori-roti.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-butter-tandoori-roti.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-chilli-paneer-dry.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-plain-naan.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-butter-naan.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-jeera-rice.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-fried-rice.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-veg-pulao.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-plain-rice.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:55] "GET /order/rasoi/s/rs-green-salad.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-kadai-chicken.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-masala-chicken.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-chicken-handi.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-butter-chicken.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-chicken-curry.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-garlic-chicken.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-desi-chicken-half.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-desi-chicken-full.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-chilli-chicken-dry.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-chicken-chilli-gravy.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-tandoori-chicken-plate.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 13:05:56] "GET /order/rasoi/s/rs-tandoori-chicken-half.jpg?v=1113 HTTP/1.1" 200 -
+✅ खोज की पूरी जाँच पास

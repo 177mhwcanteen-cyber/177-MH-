@@ -1,6 +1,6 @@
 PASS feed
 PASS gallery
-FAIL khoj —        - waiting 500ms  
+PASS khoj
 PASS online
 PASS ordershot
 PASS photo
