@@ -105,6 +105,11 @@ async def main():
         assert await c.locator("#m .vd.nv").count() == 0 and await c.locator("#m .vd.v").count() >= 30, "15-12: वेज मोड में नॉन-वेज बिल्कुल नहीं"
         assert "CHICKEN" not in (await c.inner_text("#cats")).upper(), "वेज मोड में नॉन-वेज श्रेणी नहीं"
         assert await c.locator("#c-addon").count() == 0, "कोल्ड ड्रिंक ऊपर से हटी — अब कार्ट में"
+        # 🔥 15-12: रसोई की असली बिक्री वाला क्रम (rasoi-best.json) — वेज में Kadai Paneer पहले, बिल्ला सिर्फ़ 3 पर, पट्टी में नॉन-वेज नहीं
+        mq = await c.eval_on_selector_all("#mq .t .nm", "e=>e.map(x=>x.textContent.trim().toUpperCase())")
+        assert mq and "KADAI PANEER" in mq[0] and "MUSHROOM MATAR" in mq[1], mq[:4]
+        assert await c.locator("#mq .vd.nv").count() == 0 and "Bestseller dishes" in await c.inner_text("#m")
+        assert 1 <= await c.locator("#m .bst").count() <= 3, await c.locator("#m .bst").count()
         await c.screenshot(path=f"{SHOTS}/st4-rasoi-veg.png")
         await c.click('#vegbar [data-veg="nonveg"]'); await c.wait_for_timeout(300)
         first = await c.evaluate("document.querySelector('#m .sec[id^=c-]').textContent")
@@ -112,9 +117,15 @@ async def main():
         assert await c.locator("#m .vd.nv").count() > 10 and await c.locator("#m .vd.v").count() > 10
         strip = await c.evaluate("[...document.querySelectorAll('#mq .t')].slice(0,3).map(t=>!!t.querySelector('.vd.nv'))")
         assert strip and all(strip), strip  # नॉन-वेज: पहले नॉन-वेज
+        mq = await c.eval_on_selector_all("#mq .t .nm", "e=>e.map(x=>x.textContent.trim().toUpperCase())")
+        assert "FISH CURRY" in mq[0] and "KADAI CHICKEN" in mq[1], mq[:4]
         await c.screenshot(path=f"{SHOTS}/st3-rasoi-nonveg.png")
         await c.click('#vegbar [data-veg="veg"]'); await c.wait_for_timeout(300)
-        await c.click('#m [data-p="rs-shahi-paneer"]'); await c.click('#m [data-p="rs-butter-naan"]'); await c.click('#m [data-p="rs-butter-naan"]'); await c.wait_for_timeout(150)
+        await c.click('#m [data-p="rs-shahi-paneer"]'); await c.wait_for_timeout(200)
+        g = await c.inner_text("#rsg"); assert "रोटी" in g and "Butter Tandoori Roti" in g and "Butter Naan" in g, g  # 🫓 15-12: करी डालते ही रोटी का सुझाव
+        await c.screenshot(path=f"{SHOTS}/st4b-roti-sujhav.png")
+        await c.click('#m [data-p="rs-butter-naan"]'); await c.click('#m [data-p="rs-butter-naan"]'); await c.wait_for_timeout(150)
+        assert await c.locator("#rsg").is_hidden(), "रोटी आ गई तो सुझाव नहीं"
         # 4) 🛒 किराना
         await c.click('#stores [data-st="mh"]'); await c.wait_for_timeout(300)
         assert "KOOL" in await c.inner_text("#m") and "TOMATO" not in await c.inner_text("#m")
