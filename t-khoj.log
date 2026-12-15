@@ -1,21 +1,26 @@
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /order/ HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /fonts/fonts.css HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /icon.png HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /order/syn.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /order/rank.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /order/rasoi.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:17] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:21] "GET /img/w/m-pnr-dosa.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:22] "GET /order/rasoi/s/rs-veg-biryani.jpg?v=1113 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:23] "GET /img/w/m-chowmein.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:45:24] "GET /img/w/ms-milk-cake.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:48] "GET /order/ HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:48] "GET /icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:48] "GET /fonts/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:49] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:49] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:49] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:49] "GET /order/rank.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:49] "GET /order/rasoi.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:49] "GET /order/syn.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:49] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:49] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:49] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:49] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:49] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:53] "GET /img/w/m-pnr-dosa.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:54] "GET /order/rasoi/s/rs-veg-biryani.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:55] "GET /img/w/m-chowmein.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:48:55] "GET /img/w/ms-milk-cake.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:49:02] "GET /img/w/ms-kaju-katli.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:49:09] "GET /img/w/ms-rasmalai.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:49:14] "GET /img/w/ms-gulab-jamun.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:49:20] "GET /img/w/ms-motichoor.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:49:27] "GET /img/w/ms-pastry.jpg HTTP/1.1" 200 -
 Traceback (most recent call last):
   File "/home/runner/work/177-MH-/177-MH-/tests/khoj.py", line 70, in <module>
     asyncio.run(main())
@@ -28,7 +33,40 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "/home/runner/work/177-MH-/177-MH-/tests/khoj.py", line 60, in main
-    t = await pg.inner_text("#qp"); assert "Recent" in t and "Popular" in t and "milk" in t, t
-                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 🕘 Recentbhindi🔥 Popularattaoilpaneernamkeen
+  File "/home/runner/work/177-MH-/177-MH-/tests/khoj.py", line 62, in main
+    await pg.click('#qp [data-qw]'); await pg.wait_for_timeout(400); assert await pg.input_value("#q")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 16379, in click
+    await self._impl_obj.click(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py", line 1127, in click
+    return await self._main_frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py", line 575, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#qp [data-qw]")
+    - locator resolved to 5 elements. Proceeding with the first one: <button type="button" data-qw="bhindi">bhindi</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    56 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+

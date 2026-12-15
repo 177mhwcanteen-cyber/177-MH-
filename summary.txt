@@ -1,27 +1,6 @@
-4
-FAIL khoj —                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError: 🕘 Recentbhindi🔥 Popularattaoilpaneernamkeen 
-==> out/t-khoj.log <==
-    t = await pg.inner_text("#qp"); assert "Recent" in t and "Popular" in t and "milk" in t, t
-                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 🕘 Recentbhindi🔥 Popularattaoilpaneernamkeen
+0
+FAIL khoj —        - waiting 500ms  
+     - retrying click action
+       - waiting 500ms
 
-==> out/t-online.log <==
-account/live/points ok
-customer page ok
-✅ ऑनलाइन दुकान टेस्ट पास
-
-==> out/t-ordershot.log <==
-rasoi 412 sw 412 items 53 title Marwar Rasoi blank []
-rasoi 412 sw 412 items 79 title Marwar Rasoi blank []
-✅ चारों टैब 360/412 — पेज आड़ा नहीं, ख़ाली डिब्बा नहीं
-
-==> out/t-rank.log <==
-127.0.0.1 - - [15/Dec/2026 12:46:41] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
-✅ rank.json ठीक — 365 सामान, सिर्फ़ क्रम
-✅ बिक्री-क्रम, खोज, नाम-पहचान, बैनर, छाँटना — पूरा पास
-
-==> out/t-stores.log <==
-127.0.0.1 - - [15/Dec/2026 12:47:09] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:47:09] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-✅ तीन-दुकान ऑर्डर-पेज टेस्ट पास
-909b205c28a289377ebb5c371908f90300626698 Tue Dec 15 07:17:16 UTC 2026
+c8681cbf2b162298c9f9dae7d47be73564477bf9 Tue Dec 15 07:19:33 UTC 2026
