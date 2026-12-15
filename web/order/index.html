@@ -86,9 +86,17 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 12px 8px}
 .chc{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:20px;padding:16px 14px;margin:0 0 12px;text-align:left;color:#111;box-shadow:0 6px 18px #0002;cursor:pointer}
 .chi{font-size:44px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#ffffffb0;border-radius:18px;flex:none}
 .cht{flex:1;display:grid;gap:1px;min-width:0}.cht b{font-size:21px}.cht small{font-weight:700;opacity:.85}.cht em{font-style:normal;font-size:12.5px;opacity:.8}.chn{font-weight:900;font-size:13px;background:#ffffffc8;border-radius:99px;padding:5px 9px;white-space:nowrap}
-.vegbar{display:flex;gap:6px;align-items:center;padding:6px 10px 0;flex-wrap:wrap}.vegbar[hidden]{display:none}
-.vegbar button{border:1.5px solid #d1d5db;background:#fff;border-radius:99px;padding:4px 10px;font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px;color:#111}
-.vegbar button[aria-pressed="true"]{border-color:#111;box-shadow:0 0 0 1.5px #111 inset}.vgc{font-size:12.5px;color:#b45309;font-weight:700}
+.vegbar{display:flex;gap:8px;align-items:center;padding:8px 10px 0;flex-wrap:wrap}
+.sch{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}.sch button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13.5px;min-height:40px}.sch button[aria-pressed=true]{border-color:var(--g);background:var(--gbg);color:var(--g2)}
+.ask{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;margin:4px 12px 14px;padding:14px;border-radius:14px;background:var(--card);box-shadow:var(--sh)}.ask span{color:var(--mut);font-size:14px}.ask .big{display:block;width:100%;max-width:280px;text-decoration:none;text-align:center;background:#25d366;color:#fff;margin:4px 0 0}
+#qp{margin:6px 0 0;background:var(--card);border-radius:12px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.12)}#qp[hidden]{display:none}.qpr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 6px}.qpr small{flex:1 1 100%;color:var(--mut);font-weight:700}.qpr button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:14px;min-height:36px}
+.srch .mic{flex:none;border:0;background:none;font-size:19px;width:40px;height:38px;margin-right:-6px;cursor:pointer}.srch .mic.on{animation:mic 1s infinite}@keyframes mic{50%{transform:scale(1.25)}}@media (prefers-reduced-motion:reduce){.srch .mic.on{animation:none;opacity:.6}}
+.flb{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:8px 2px 3px}
+.adn h3 small{font-weight:600;color:var(--mut);font-size:12px}.adr2{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.adi{flex:0 0 104px;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.adi .ph{width:104px;height:84px;border-radius:10px;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#f6f6f6}.adi b{font-weight:700;line-height:1.2;height:2.4em;overflow:hidden}.adi button{border:1.5px solid var(--g);color:var(--g);background:#fff;border-radius:9px;font-weight:800;min-height:40px}.vegbar[hidden]{display:none}
+.vegbar button{border:1.5px solid #d1d5db;background:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;color:#111;min-height:46px;flex:1 1 0;min-width:0}
+.vegbar button[data-veg=veg][aria-pressed="true"]{border-color:#15803d;background:#ecfdf3;box-shadow:0 0 0 1.5px #15803d inset}.vegbar button[data-veg=nonveg][aria-pressed="true"]{border-color:#7a3e10;background:#fdf3ea;box-shadow:0 0 0 1.5px #7a3e10 inset}
+.vegbar .vgr{flex:1 1 100%;display:flex;gap:6px;align-items:center;justify-content:space-between}.vgc{font-size:12.5px;color:#b45309;font-weight:700}
 .vd{display:inline-block;width:13px;height:13px;border:1.6px solid #15803d;border-radius:3px;position:relative;vertical-align:-1px;margin-right:4px;flex:none;background:#fff}
 .vd::after{content:"";position:absolute;inset:2.3px;border-radius:50%;background:#15803d}.vd.nv{border-color:#92400e}.vd.nv::after{background:#92400e;border-radius:0;inset:auto;left:1.5px;right:1.5px;bottom:2px;top:2px;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .vd.big{width:26px;height:26px;border-width:2.5px}.vd.big::after{inset:5px}.vd.nv.big::after{left:4px;right:4px;top:4px;bottom:5px;inset:auto}
@@ -181,7 +189,7 @@ body[data-seg=sabji] .eta b,body[data-seg=rasoi] .eta b,body[data-seg=sabji] .et
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;-webkit-overflow-scrolling:touch}.gal img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;scroll-snap-align:center}.gdot{text-align:center;margin:6px 0 0}.t .ph[style*="--b:"]{cursor:zoom-in}
 
 /* 🔴 भारत का नॉन-वेज निशान: वर्गाकार डिब्बे में लाल गोल (विक्रम जी 15-12) */
-.vd.nv{border-color:#c62828}.vd.nv::after{background:#c62828;clip-path:none;border-radius:50%;inset:2.3px}.vd.nv.big::after{inset:5px}
+/* 🟤 15-12 (विक्रम जी): FSSAI निशान — वेज = हरे डिब्बे में हरा गोला, नॉन-वेज = भूरे डिब्बे में भूरा तिकोना */.vd.nv{border-color:#7a3e10}.vd.nv::after{background:#7a3e10}
 /* 🖼️ 15-12: हर फोटो पूरी, बीच में (आड़ी/खड़ी/चौकोर जैसी है), बची जगह में उसी फोटो की हल्की धुंधली भराई — कभी काली/सफ़ेद पट्टी नहीं */
 .t .ph.in,.cl i.in,.bnp i.in{background-image:none!important;overflow:hidden;isolation:isolate}
 .t .ph.in::before,.cl i.in::before,.bnp i.in::before{content:"";position:absolute;inset:-14%;background:var(--b) center/cover no-repeat;filter:blur(14px) saturate(1.1);opacity:.55;z-index:-1;pointer-events:none}
@@ -189,7 +197,7 @@ body[data-seg=sabji] .eta b,body[data-seg=rasoi] .eta b,body[data-seg=sabji] .et
 .t .ph.in.sq::after,.cl i.in.sq::after{inset:2%}.cl i{position:relative}.t.pk .ph.in::before{opacity:.25}
 </style></head><body>
 <div class="top"><div class="brand"><img src="../icon.png" alt="" id="logo"><span class="lgo" id="lgo" hidden></span><div><h1 id="ttl">177 Wet Canteen</h1><small id="sub">Barmer</small></div><div class="eta" id="eta"></div><a class="wab" id="waf" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.600-1.700A13 13 0 1 0 16 3z"/><text x="16" y="21.5" text-anchor="middle" font-size="15" fill="#25d366" font-weight="700">✆</text></svg></a><button class="me" id="me" type="button" aria-label="My account">👤</button></div>
-<label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search — milk, Parle, samosa…" autocomplete="off" aria-label="Search items"></label></div>
+<label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search your product…" autocomplete="off" aria-label="Search items"></label></div>
 <nav class="stores" id="stores" aria-label="Shops"></nav>
 <div id="livebar"></div><div id="closed"></div>
 <div class="vegbar" id="vegbar" hidden></div>
@@ -374,8 +382,8 @@ function catsOf(st){return [["all","All",st==="sabji"?"🥬":st==="rasoi"?"🍽�
 function waPh(){return String((window.SE_CONFIG||{}).wa||CF.phone||(R&&R.phone)||"").replace(/\D/g,"").slice(-10)}
 function waBtn(){const w=$("#waf"),ph=waPh();if(!w)return;w.hidden=!ph;if(ph)w.href="https://wa.me/91"+ph+"?text="+encodeURIComponent("Hello "+((STS[SEG||"mh"]||{}).n||"")+", I want to order / ask about ")}
 function heads(){waBtn();const sw=$("#stores");if(sw)sw.innerHTML=SEG?Object.entries(STS).filter(([k])=>stOn(k)).map(([k,v])=>{const n=L.filter(i=>stOf(i)===k&&Q[i.id]>0).length;return `<button type="button" data-st="${k}" aria-pressed="${SEG===k}">${v.ic} ${v.t}${n?`<i>${n}</i>`:""}</button>`}).join(""):"";
-  const vg=$("#vegbar");if(vg){vg.hidden=SEG!=="rasoi";vg.innerHTML=SEG==="rasoi"?`<button type="button" data-veg="veg" aria-pressed="${VEG==="veg"}"><i class="vd v"></i> Veg</button><button type="button" data-veg="nonveg" aria-pressed="${VEG==="nonveg"}"><i class="vd nv"></i> Non-veg</button>${rasoiOpen()?"":`<span class="vgc">🌙 Kitchen opens ${esc(((RJ&&RJ.shop&&RJ.shop.hours)||[]).map(h=>h[0]+"–"+h[1]).join(" & "))}</span>`}<a class="vgm" href="marwar-rasoi-menu.pdf" download="Marwar-Rasoi-Menu.pdf" target="_blank" rel="noopener">📖 Menu</a>`:""}
-  const C2=catsOf(SEG||"mh"),have=new Set(L.filter(i=>stOf(i)===(SEG||"mh")).map(ocat));if(!C2.some(c=>c[0]===cat))cat="all";
+  const vg=$("#vegbar");if(vg){vg.hidden=SEG!=="rasoi";vg.innerHTML=SEG==="rasoi"?`<button type="button" data-veg="veg" aria-pressed="${VEG==="veg"}"><i class="vd v big"></i> Veg only <small>सिर्फ़ वेज</small></button><button type="button" data-veg="nonveg" aria-pressed="${VEG==="nonveg"}"><i class="vd nv big"></i> Non-veg + Veg</button><div class="vgr">${rasoiOpen()?"<span></span>":`<span class="vgc">🌙 Kitchen opens ${esc(((RJ&&RJ.shop&&RJ.shop.hours)||[]).map(h=>h[0]+"–"+h[1]).join(" & "))}</span>`}<a class="vgm" href="marwar-rasoi-menu.pdf" download="Marwar-Rasoi-Menu.pdf" target="_blank" rel="noopener">📖 Menu</a></div>`:""}
+  const C2=catsOf(SEG||"mh"),have=new Set(L.filter(i=>stOf(i)===(SEG||"mh")&&vegOk(i)).map(ocat));if(!C2.some(c=>c[0]===cat))cat="all";
   $("#cats").hidden=!SEG;$("#cats").innerHTML=C2.filter(c=>c[0]==="all"||have.has(c[0])).map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${cat===c[0]}">${c[2]} ${c[1]}</button>`).join("");
   /* 📐 दुकान का नाम ऊपर की पीली पट्टी में ही (अलग बैनर नहीं — जगह बचे) */
   {const k=SEG||"mh",sh=(RJ&&RJ.shop)||{},tt=$("#ttl"),sb=$("#sub"),bn=BRAND(SEG);
@@ -383,7 +391,22 @@ function heads(){waBtn();const sw=$("#stores");if(sw)sw.innerHTML=SEG?Object.ent
    if(tt)tt.textContent=bn.n;document.body.dataset.seg=SEG||"home";try{document.title=bn.n+" · Order online"}catch(e){}
    const lg=$("#logo"),lo=$("#lgo");if(lg&&lo){lg.hidden=!!bn.ic;lo.hidden=!bn.ic;lo.textContent=bn.ic||""}
    if(sb)sb.textContent=(k==="rasoi"?((sh.tag||STS.rasoi.d)+(sh.freeDelivery?" · 🛵 Free delivery":"")):bn.s)+ratT()}
-  const q=$("#q");if(q)q.placeholder=SEG==="sabji"?"Search — tomato, palak, apple…":SEG==="rasoi"?"Search — paneer, biryani, naan…":SEG==="fast"?"Search — dosa, pizza, momos…":"Search — milk, Parle, ice cream…"}
+  hnRun()}
+/* 🔎 हिंट हर 3 सेकंड घूमे — सिर्फ़ वही शब्द जो इस दुकान में सच में मिलते हैं; सुबह दूध-ब्रेड, शाम पिज़्ज़ा-मोमो */
+function hintW(st){const h=new Date().getHours(),M={mh:h<11?["milk","bread","paneer","curd","atta","butter"]:h<17?["atta","oil","paneer","cold drink","namkeen","biscuit"]:["paneer","mithai","ice cream","namkeen","cold drink","milk"],
+  fast:h<11?["dosa","kachori","poha","tea"]:["pizza","momos","dosa","chowmein","pav bhaji","burger"],sabji:["tomato","onion","potato","palak","apple","banana"],rasoi:VEG==="nonveg"?["chicken","biryani","paneer","naan","dal"]:["paneer","dal","naan","thali","kofta"]}[st]||[];
+  return M.filter(w=>{const T=qToks(w);return T.length&&L.some(i=>stOf(i)===st&&vegOk(i)&&mScore(i,T)>=3)})}
+let hnT=0,hnK=0;function hnRun(){clearInterval(hnT);const q=$("#q");if(!q)return;const W=["Search your product…",...hintW(SEG||"mh").map(w=>`Search '${w}'…`)];hnK=0;q.placeholder=W[0];
+  if(W.length>1)hnT=setInterval(()=>{if(document.hidden||q.value)return;hnK=(hnK+1)%W.length;q.placeholder=W[hnK]},3000)}
+function qpH(){const R0=LS.get("mh_rq",[]),P=hintW(SEG||"mh").slice(0,8);if(!R0.length&&!P.length)return "";
+  return (R0.length?`<div class="qpr"><small>🕘 Recent</small>${R0.map(w=>`<button type="button" data-qw="${esc(w)}">${esc(w)}</button>`).join("")}</div>`:"")+(P.length?`<div class="qpr"><small>🔥 Popular</small>${P.map(w=>`<button type="button" data-qw="${esc(w)}">${esc(w)}</button>`).join("")}</div>`:"")}
+(function(){const q=$("#q"),lb=q&&q.closest(".srch");if(!q||!lb)return;const pn=document.createElement("div");pn.id="qp";pn.hidden=true;lb.after(pn);
+  const show=()=>{const h=!q.value&&qpH();pn.innerHTML=h||"";pn.hidden=!h};q.addEventListener("focus",show);q.addEventListener("input",show);q.addEventListener("blur",()=>setTimeout(()=>{pn.hidden=true},180));
+  pn.addEventListener("mousedown",e=>e.preventDefault());pn.addEventListener("click",e=>{const b=e.target.closest("[data-qw]");if(!b)return;q.value=b.dataset.qw;qs=q.value;pn.hidden=true;q.blur();draw()});
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;/* 🎤 बोलकर खोज — सिर्फ़ जहाँ ब्राउज़र दे (hi-IN: हिंदी + Hinglish) */
+  const mb=document.createElement("button");mb.type="button";mb.className="mic";mb.setAttribute("aria-label","Search by voice · बोलकर खोजें");mb.textContent="🎤";lb.appendChild(mb);
+  mb.addEventListener("click",e=>{e.preventDefault();try{const r=new SR();r.lang="hi-IN";r.interimResults=false;r.maxAlternatives=1;mb.classList.add("on");
+    r.onresult=ev=>{const t=((ev.results[0]||[])[0]||{}).transcript||"";if(t){q.value=t.replace(/[।.?!]+$/,"");qs=q.value.trim();draw()}};r.onend=()=>mb.classList.remove("on");r.onerror=()=>{mb.classList.remove("on");toast("🎤 Could not hear — please type")};r.start()}catch(x){toast("🎤 Voice search not available")}})})();
 /* 📏 12-12 रात (विक्रम जी: "मात्रा/साइज़ साफ़"): नाम से साइज़ — "AMUL KOOL CAFE 200ML" → "200 ml", "20-20 KAJU 250G" → "250 g" */
 const SZU="(KGS?|GMS?|GRAMS?|G|MLS?|LTRS?|LITRES?|L|PCS?|N)(?![A-Z])",SZf=(n,u)=>{u=u.toUpperCase();return n+" "+(/^K/.test(u)?"kg":/^(G|GM|GMS|GRAM|GRAMS)$/.test(u)?"g":/^ML/.test(u)?"ml":/^(L|LTR|LTRS|LITRE|LITRES)$/.test(u)?"L":"pcs")};
 const SZ=i=>{const t=String(i.n||""),k=new RegExp("(\\d+)\\s*[X×]\\s*(\\d+(?:\\.\\d+)?)\\s*"+SZU,"i").exec(t);if(k)return k[1]+" × "+SZf(k[2],k[3]);
@@ -440,13 +463,20 @@ function bests(){if(BST)return BST;BST=new Set(CF.top||[]);const G={},A=L.filter
   A.forEach(i=>{const k=stOf(i)+"|"+ocat(i);G[k]=(G[k]||0)+1;if(G[k]<=3&&rkOf(i)<=80)BST.add(i.id)});/* बहुत नीचे वाले क्रम पर "Bestseller" नहीं */["mh","fast"].forEach(st=>A.filter(i=>stOf(i)===st).slice(0,12).forEach(i=>BST.add(i.id)));return BST}
 const isTop=i=>bests().has(i.id);
 /* 🔎 खोज: हिंदी + अंग्रेज़ी + ग़लत वर्तनी (atta / aata / आटा, tel / तेल / oil) — पहले नाम का मेल, फिर उन्हीं में बिक्री-क्रम */
-const SYN=[["oil","tel","तेल"],["atta","flour","आटा"],["rice","chawal","chaval","चावल"],["sugar","cheeni","chini","चीनी","शक्कर"],["salt","namak","नमक"],["milk","doodh","dudh","दूध"],["ghee","घी"],["dal","दाल"],["curd","dahi","दही"],["soap","sabun","साबुन"],["turmeric","haldi","हल्दी"],["chilli","chili","mirch","mirchi","मिर्च","मिर्ची"],["tea","chai","चाय"],["biscuit","biskut","बिस्कुट"],["paneer","पनीर"],["sweets","mithai","मिठाई"],["water","pani","पानी"],["butter","makhan","मक्खन"],["bread","ब्रेड"],["onion","pyaj","pyaz","प्याज"],["potato","aloo","alu","आलू"],["tomato","tamatar","टमाटर"],["masala","spices","मसाला"],["namkeen","नमकीन"],["chocolate","choco","चॉकलेट"],["noodles","maggi","मैगी"],["besan","बेसन"],["maida","मैदा"],["suji","rava","rawa","सूजी"],["jaggery","gud","गुड़","गुड"],["icecream","आइसक्रीम"],["detergent","surf","सर्फ"],["toothpaste","manjan","मंजन"],["shampoo","शैम्पू"],["coffee","कॉफी"],["juice","जूस"],["egg","anda","अंडा"]];
+const SYN=[["oil","tel","तेल"],["atta","flour","आटा"],["rice","chawal","chaval","चावल"],["sugar","cheeni","chini","चीनी","शक्कर"],["salt","namak","नमक"],["milk","doodh","dudh","दूध"],["ghee","घी"],["dal","दाल"],["curd","dahi","दही"],["soap","sabun","साबुन"],["turmeric","haldi","हल्दी"],["chilli","chili","mirch","mirchi","मिर्च","मिर्ची"],["tea","chai","चाय"],["biscuit","biskut","बिस्कुट"],["paneer","पनीर"],["sweets","mithai","मिठाई"],["water","pani","पानी"],["butter","makhan","मक्खन"],["bread","ब्रेड"],["onion","pyaj","pyaz","प्याज"],["potato","aloo","alu","आलू"],["tomato","tamatar","टमाटर"],["masala","spices","मसाला"],["namkeen","नमकीन"],["chocolate","choco","चॉकलेट"],["noodles","maggi","मैगी"],["besan","बेसन"],["maida","मैदा"],["suji","rava","rawa","सूजी"],["jaggery","gud","गुड़","गुड"],["icecream","आइसक्रीम"],["detergent","surf","सर्फ"],["toothpaste","manjan","मंजन"],["shampoo","शैम्पू"],["coffee","कॉफी"],["juice","जूस"],["egg","anda","अंडा"],
+  /* 🔎 15-12 (विक्रम जी + Perplexity की जाँच): */["bhindi","okra","ladyfinger","भिंडी"],["paneer","paner","panir"],["chicken","chiken","chikan","murga","murgh","चिकन"],["biryani","biriyani","briyani","बिरयानी"],["noodles","maggi","maggie","magi","chowmein","मैगी"],["curd","dahi","yogurt","दही"],["tomato","tamatar","tamater","टमाटर"],["icecream","ice-cream","kulfi","आइसक्रीम"],["notebook","copy","register","कॉपी"],["diaper","pampers","huggies"],["sanitary","pad","whisper","stayfree"],["colddrink","softdrink","cola","कोल्डड्रिंक"],["cauliflower","gobhi","gobi","फूलगोभी"],["spinach","palak","पालक"],["coriander","dhaniya","dhania","धनिया"],["brinjal","baingan","बैंगन"],["garlic","lahsun","लहसुन"],["ginger","adrak","अदरक"],["peas","matar","मटर"],["banana","kela","केला"],["apple","seb","सेब"]];
 const nz=t=>String(t||"").toLowerCase().normalize("NFC").replace(/\u093c/g,"").replace(/ee/g,"i").replace(/oo/g,"u").replace(/ph/g,"f").replace(/w/g,"v").replace(/z/g,"j").replace(/([kgcjtdpbs])h/g,"$1").replace(/([a-z])\1+/g,"$1").replace(/[^a-z0-9\u0900-\u097f]+/g,"");
-const SYNM=new Map();SYN.forEach(g=>{const n=g.map(nz);n.forEach(x=>SYNM.set(x,n))});
+const SYNM=new Map();const synAdd=g=>{const n=g.map(nz).filter(Boolean);if(n.length<2)return;n.forEach(x=>{const o=SYNM.get(x);SYNM.set(x,o?[...new Set([...o,...n])]:n)})};SYN.forEach(synAdd);
+/* syn.json (web/order/syn.json) — नए शब्द बिना कोड बदले: [["bhindi","okra","भिंडी"],…] */fetch("syn.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)){j.forEach(g=>Array.isArray(g)&&synAdd(g.map(String)));L.forEach(i=>{delete i._w});if(qs)draw()}}).catch(()=>{});
+const QCAT=Object.fromEntries(Object.entries({milk:"dairy",curd:"dairy",butter:"dairy",paneer:"dairy",egg:"dairy",icecream:"ice",colddrink:"cold",juice:"cold",sweets:"mithai"}).map(([k,v])=>[nz(k),v]));/* "milk" → पहले दूध (Dairy), मिल्क-केक बाद में */
+function dl(a,b,m){if(Math.abs(a.length-b.length)>m)return m+1;let p=[],c=[];for(let j=0;j<=b.length;j++)p[j]=j;for(let i=1;i<=a.length;i++){c=[i];let lo=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<lo)lo=c[j]}if(lo>m)return m+1;p=c}return p[b.length]}
+const fz=(a,W)=>{if(a.length<5)return false;const m=a.length>=8?2:1;return W.some(w=>w.length>=4&&(dl(a,w,m)<=m||(w.length>a.length&&dl(a,w.slice(0,a.length),m)<=m)))};
 const alts=t=>{const n=nz(t);if(!n)return [];return SYNM.get(n)||(n.length>=3?[...SYNM.keys()].filter(k=>k.length>=4&&k.startsWith(n)).flatMap(k=>SYNM.get(k)).concat(n):[n])};
 const wordsOf=i=>i._w||(i._w=(i.n+" "+(i.hi||"")+" "+(i.e||"")+" "+(i.sz||"")).split(/[\s,()\/+\-.&]+/).map(nz).filter(Boolean));
 const catW=i=>i._cw||(i._cw=(cinfo(ocat(i))[0][1]+" "+(i.sb||"")+" "+(i.c||"")).split(/[\s,&]+/).map(nz).filter(Boolean));
-function mScore(i,toks){let sc=9;for(const T of toks){let b=0;for(const a of T){if(!a)continue;const W=wordsOf(i);if(W.some(w=>w.startsWith(a)))b=Math.max(b,3);else if(a.length>=3&&W.some(w=>w.includes(a)))b=Math.max(b,2);else if(catW(i).some(w=>w.startsWith(a)))b=Math.max(b,1)}if(!b)return 0;sc=Math.min(sc,b)}return sc}
+/* अंक: 4.5 पक्का शब्द + सही श्रेणी · 4 पक्का शब्द · 3 शुरुआत · 2 बीच में · 1.5 ग़लत वर्तनी (1-2 अक्षर) · 1 सिर्फ़ श्रेणी */
+function mScore(i,toks){let sc=9;const W=wordsOf(i);for(const T of toks){let b=0;for(const a of T){if(!a)continue;if(W.some(w=>w===a))b=Math.max(b,4);else if(W.some(w=>w.startsWith(a)))b=Math.max(b,3);else if(a.length>=3&&W.some(w=>w.includes(a)))b=Math.max(b,2);else if(catW(i).some(w=>w.startsWith(a)))b=Math.max(b,1)}
+    if(b>=3&&QCAT[T[0]]===ocat(i))b+=.5;if(!b&&T.some(a=>fz(a,W)))b=1.5;if(!b)return 0;sc=Math.min(sc,b)}return sc}
 const qToks=q=>String(q||"").trim().split(/\s+/).filter(Boolean).map(alts).filter(a=>a.length);
 /* ↕ छाँटना: 🔥 लोकप्रिय (डिफ़ॉल्ट) · ₹ सस्ता पहले · ₹ महँगा पहले · 🆕 नया */
 let SORT=LS.get("mh_sort","pop");if(!["pop","lo","hi","new"].includes(SORT))SORT="pop";
@@ -490,27 +520,40 @@ let bnT=0,bnTouch=0;function bnRun(){clearInterval(bnT);const b=$("#bnr .bnt");i
   if(n<2||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;bnT=setInterval(()=>{if(!document.body.contains(b)){clearInterval(bnT);return}if(Date.now()-bnTouch<6000||document.hidden)return;b.scrollTo({left:((at()+1)%n)*b.clientWidth,behavior:"smooth"})},4500)}
 function draw(){if(!R&&!LX.length&&!LR.length){if(LERR)$("#m").innerHTML=lerrH();return}if(!SEG){$("#m").innerHTML=chooser();bar();return}const s=qs.toLowerCase();
   const TK0=s?qToks(qs):null,TK=TK0&&TK0.length?TK0:null,MS={},srt=s||cat!=="all"?SORT:"pop";
-  let F=L.filter(i=>stOf(i)===SEG&&(cat==="all"||ocat(i)===cat)&&(!TK||(MS[i.id]=mScore(i,TK))>0));
+  let F=L.filter(i=>stOf(i)===SEG&&vegOk(i)&&(cat==="all"||ocat(i)===cat)&&(!TK||(MS[i.id]=mScore(i,TK))>0));
+  const NVH=SEG==="rasoi"&&VEG==="veg"&&TK?L.filter(i=>stOf(i)==="rasoi"&&!i.veg&&mScore(i,TK)>0).length:0;/* खोज में छिपे नॉन-वेज */
   sortBy(F,srt);if(SEG==="rasoi"&&srt==="pop")F.sort((a,b)=>(a.k===0)-(b.k===0)||(VEG==="nonveg"?(a.veg?1:0)-(b.veg?1:0):(b.veg?1:0)-(a.veg?1:0)));/* 🟢 वेज: पहले वेज · 🔴 नॉन-वेज: पहले नॉन-वेज (दोनों में सब दिखे) */
   if(TK&&(srt==="pop"||srt==="new"))F.sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]);/* खोज: पहले नाम का पक्का मेल, उन्हीं में बिक्री-क्रम (sort स्थिर है) */
   if(!F.length&&!s&&!L.some(i=>stOf(i)===SEG)){$("#m").innerHTML=LERR&&(SEG==="mh"||SEG==="fast")?lerrH():`<div class="empty">⏳ Loading ${esc(STS[SEG].n)} menu…</div>`;bar();return}
   let html="";if(!F.length){/* 🔎 12-12: इस दुकान में न मिले तो बाकी दुकानों में भी ढूँढो (Blinkit जैसा) */
-    const O=TK?L.filter(i=>stOf(i)!==SEG&&stOn(stOf(i))&&(MS[i.id]=mScore(i,TK))>0).sort(POP).sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]).slice(0,24):[];
-    html=`<div class="empty">😕 No match for "${esc(qs)}" in ${esc(STS[SEG].t)}${O.length?"":" — try another name or call the shop."}</div>`+(O.length?`<div class="sec">🔎 Found in other shops <small>${O.length} items</small></div><div class="g">${O.map(card).join("")}</div>`:"")}
+    const O=TK?L.filter(i=>stOf(i)!==SEG&&stOn(stOf(i))&&vegOk(i)&&(MS[i.id]=mScore(i,TK))>0).sort(POP).sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]).slice(0,24):[];
+    if(TK&&!O.length)missRec(qs);
+    html=sChips(TK)+`<div class="empty">😕 No match for "${esc(qs)}" in ${esc(STS[SEG].t)}${O.length?"":" — we can try to get it for you."}${NVH?`<br><button type="button" class="lnk" data-veg="nonveg">🟤 ${NVH} non-veg dish${NVH>1?"es":""} hidden — show non-veg</button>`:""}</div>`+(O.length?`<div class="sec">🔎 Found in other shops <small>${O.length} items</small></div><div class="g">${O.map(card).join("")}</div>`:askH(qs))}
   else if(cat==="all"&&!s){
     /* 12-12 शाम: कूपन/ऑफ़र की प्रचार-पट्टियाँ पेज पर नहीं (विक्रम जी) — कूपन अब भी कार्ट में लगता है */
     if(SEG==="sabji"&&SXOLD)html+=`<div class="ofr old"><span>ℹ️</span><b>Today's rates may differ a little — final rate is confirmed on call before delivery</b></div>`;
     if(SEG==="rasoi"){const s=rsState();if(s.en)html+=`<div class="ofr" id="rsmsg"><span>${s.ic}</span><b>${s.en}<small style="display:block;font-weight:600;opacity:.8">${s.hi}</small></b></div>`}
     html+=strips(F,"best")+banner(F)+strips(F,"top")+tiles(F)+strips(F);
-    /* 🥤 खाने के साथ (12-11-2026, विक्रम जी): रसोई के पेज पर 177 MH की कोल्ड ड्रिंक, छाछ-लस्सी-दही, आइसक्रीम, मिठाई — असली भाव (MRP), बिल 177 MH का अलग */
-    if(SEG==="rasoi"&&stOn("mh")){const rk=i=>{const o=ocat(i);return o==="cold"?0:o==="dairy"&&has(i,/CHHACH|CHACH|LASSI|DAHI|CURD|BUTTERMILK/)?1:o==="ice"?2:o==="mithai"?3:9},n={};
-      const A=L.filter(i=>stOf(i)==="mh"&&i.k!==0&&rk(i)<9).sort((x,y)=>rk(x)-rk(y)||(y.t||0)-(x.t||0)).filter(i=>(n[rk(i)]=(n[rk(i)]||0)+1)<=5);
-      if(A.length>=2)html+=`<div class="sec" id="c-addon">🥤 Add with your meal <small>from 177 Wet Canteen</small></div><div class="hs">${A.map(card).join("")}</div>`}
+    /* 🥤 "खाने के साथ" (12-11) — 15-12 (विक्रम जी): पेज के ऊपर से हटाकर कार्ट में सुझाव (addonH) */
     secs(SEG).forEach(S=>S.c.forEach(c=>{const G=F.filter(i=>ocat(i)===c[0]);if(G.length)html+=`<div class="sec" id="c-${c[0]}">${c[2]} ${esc(c[1])} <small>${S.nv?"Non-Veg · ":""}${G.length} items</small></div><div class="g">${G.slice(0,6).map(card).join("")}${G.length>6?`<button type="button" class="more" data-c="${c[0]}">See all ${G.length} in ${esc(c[1])} ›</button>`:""}</div>`}));
     const rest=F.filter(i=>ocat(i)==="more");if(rest.length)html+=`<div class="sec">🛍️ More <small>${rest.length} items</small></div><div class="g">${rest.map(card).join("")}</div>`}
   else if(!s){const [c,S]=cinfo(cat);html=`<div class="sec">${c[2]} ${esc(c[1])} <small>${S.nv?"Non-Veg · ":""}${F.length} items</small></div>${srtBar()}<div class="g">${F.slice(0,300).map(card).join("")}</div>`}
-  else html=`<div class="sec">🔎 ${F.length} result${F.length>1?"s":""} <small>best match first · then most bought</small></div>${srtBar()}<div class="g">${F.slice(0,300).map(card).join("")}</div>`;
+  else{const O=TK?L.filter(i=>stOf(i)!==SEG&&stOn(stOf(i))&&vegOk(i)&&(MS[i.id]=mScore(i,TK))>0).sort(POP).sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]).slice(0,8):[];rqSave(qs);
+    html=sChips(TK)+`<div class="sec">🔎 ${F.length} result${F.length>1?"s":""} <small>best match first · then most bought</small></div>${srtBar()}<div class="g">${F.slice(0,300).map(card).join("")}</div>`
+    +(NVH?`<p class="hint" style="margin:8px 4px"><button type="button" class="lnk" data-veg="nonveg">🟤 ${NVH} non-veg dish${NVH>1?"es":""} hidden — show non-veg</button></p>`:"")
+    +(O.length?`<div class="sec">🔎 Also in other shops <small>दूसरी दुकानों में भी</small></div><div class="hs">${O.map(card).join("")}</div>`:"")}
   $("#m").innerHTML=html;bar();bnRun();mqRun();noEmpty();const rn=$("#rkn");if(rn)rn.textContent=L.some(i=>rkOf(i)>0)?"🔥 Order of items = what sells most here, updated daily · ":""}
+/* 🔎 खोज के सहायक (15-12): दुकान-वार गिनती "Grocery (4) · Vegetables (1)", हाल की खोज, न मिले तो WhatsApp पर माँगें */
+function sChips(TK){if(!TK)return "";const o=Object.keys(STS).filter(stOn).map(k=>[k,L.filter(i=>stOf(i)===k&&vegOk(i)&&mScore(i,TK)>0).length]).filter(x=>x[1]);
+  return o.length>1||(o.length===1&&o[0][0]!==SEG)?`<div class="sch" role="group" aria-label="Results by shop">${o.map(([k,n])=>`<button type="button" data-sst="${k}" aria-pressed="${k===SEG}">${STS[k].ic} ${esc(STS[k].t)} (${n})</button>`).join("")}</div>`:""}
+let rqT=0;function rqSave(q){clearTimeout(rqT);rqT=setTimeout(()=>{const v=String(q||"").trim().toLowerCase().slice(0,30);if(v.length<2)return;const R0=LS.get("mh_rq",[]).filter(x=>x!==v);R0.unshift(v);LS.set("mh_rq",R0.slice(0,5))},1500)}
+function missRec(q){const v=String(q||"").trim().toLowerCase().slice(0,30);if(v.length<2)return;const M=LS.get("mh_miss",[]).filter(x=>x!==v);M.unshift(v);LS.set("mh_miss",M.slice(0,20))}
+function askH(q){const w=waPh();return w?`<div class="ask"><b>🙋 Can't find "${esc(q)}"?</b><span>हमें बताइए — हम मँगवाने की कोशिश करेंगे</span><a class="big wa" href="https://wa.me/91${w}?text=${encodeURIComponent("Hello "+STS.mh.n+", please arrange: "+q)}" target="_blank" rel="noopener">💬 Ask on WhatsApp</a></div>`:""}
+const vegOk=i=>!(i&&stOf(i)==="rasoi"&&VEG==="veg"&&!i.veg);
+/* 🥤 कार्ट में रसोई का खाना हो तो 177 की कोल्ड ड्रिंक / छाछ-लस्सी / आइसक्रीम का छोटा सुझाव (असली भाव, बिल 177 का अलग) */
+function addonH(){if(!stOn("mh")||!L.some(i=>stOf(i)==="rasoi"&&Q[i.id]>0))return "";const rk=i=>{const o=ocat(i);return o==="cold"?0:o==="dairy"&&has(i,/CHHACH|CHACH|LASSI|DAHI|CURD|BUTTERMILK/)?1:o==="ice"?2:9},n={};
+  const A=L.filter(i=>stOf(i)==="mh"&&i.k!==0&&rk(i)<9&&!(Q[i.id]>0)).sort((x,y)=>rk(x)-rk(y)||POP(x,y)).filter(i=>(n[rk(i)]=(n[rk(i)]||0)+1)<=3).slice(0,8);
+  return A.length?`<div class="box adn"><h3>🥤 Add a cold drink with your meal? <small>177 Wet Canteen</small></h3><div class="adr2">${A.map(i=>`<div class="adi"><div class="ph" style="${bg(i)}"${photo(i)?"":` data-em="${esc(i.em||"🥤")}"`}></div><b>${esc(i.n)}</b><span>${rs(i.s)}</span><button type="button" data-p="${esc(i.id)}" aria-label="Add ${esc(i.n)}">+ Add</button></div>`).join("")}</div></div>`:""}
 function bar(){const n=cnt(),b=$("#cbar");LS.set("mh_cart",Q);b.hidden=!n;if(!n)return;const t=tot();$("#cbN").textContent=n+(n>1?" items · ":" item · ")+rs(t);
   const f=mode()==="d"?"🛵 Free delivery · no minimum":"🏪 Pickup from shop";$("#cbS").textContent=f}
 function bump(id,dir){const i=L.find(x=>x.id===id);if(!i||i.k===0)return;const s=stepOf(i.u);let q=Math.round(((Q[id]||0)+dir*s)*100)/100;
@@ -521,12 +564,13 @@ document.addEventListener("click",e=>{const sb=e.target.closest("[data-st]"),vb=
   const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");
   const w=e.target.closest("[data-w]");if(w&&CF.on!==false){Q[w.dataset.wi]=+w.dataset.w;LS.set("mh_cart",Q);draw();return}
   if(p||m){bump((p||m).dataset[p?"p":"m"],p?1:-1);if(e.target.closest("#ov"))cart();else draw();return}
+  const ss=e.target.closest("[data-sst]");if(ss){SEG=ss.dataset.sst;LS.set("mh_seg",SEG);cat="all";heads();draw();scrollTo({top:0,behavior:"smooth"});return}
   const so=e.target.closest("[data-srt]");if(so){SORT=so.dataset.srt;LS.set("mh_sort",SORT);draw();return}
   const go=e.target.closest("[data-go]");if(go){const t=document.getElementById(go.dataset.go);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});return}
   const c=e.target.closest("[data-c]");if(c){cat=c.dataset.c;document.querySelectorAll("#cats button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===cat)));draw();window.scrollTo({top:0,behavior:"smooth"});const on=document.querySelector(`#cats [data-c="${cat}"]`);if(on)try{on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}catch(x){}return}});
 let qT=0;$("#q").addEventListener("input",e=>{qs=e.target.value.trim();clearTimeout(qT);qT=setTimeout(draw,160)});
 $("#cbar").onclick=()=>cart();$("#myo").onclick=()=>myOrders();
-const close=()=>{$("#ov").innerHTML="";document.body.style.overflow="";if(!ACC().ph)setTimeout(()=>{if(!ACC().ph&&!$("#ov .sheet"))welcome(false)},50)};
+const close=()=>{$("#ov").innerHTML="";document.body.style.overflow=""};/* 🚪 15-12 (विक्रम जी): पहले देखो, बाद में नाम — Welcome अब अपने-आप नहीं खुलता */
 const sheet=(title,body,btn)=>{$("#ov").innerHTML=`<div class="scrim" data-x><div class="sheet" role="dialog" aria-label="${esc(title)}"><div class="sh"><h2>${title}</h2><button class="x" type="button" data-x aria-label="Close">✕</button></div>${body}</div>${btn||""}</div>`;document.body.style.overflow="hidden";
   $("#ov .scrim").addEventListener("click",e=>{if(e.target.matches("[data-x]")){clearTimeout(trkT);close()}})};
 
@@ -538,7 +582,7 @@ function cart(){const I=L.filter(i=>Q[i.id]>0);if(!I.length){close();draw();retu
   const DV=[...new Set(GS.map(dlv))];
   sheet("🛒 Your cart",`${DV.length>1?`<div class="dlv2" role="note"><b>🚚 These will be 2 separate deliveries</b><span>यह दो अलग डिलीवरी होंगी</span><small>1️⃣ 177 Canteen — ${GS.filter(k=>dlv(k)==="mh").map(k=>STS[k].t.toLowerCase()).join(", ")} · 2️⃣ Marwar Rasoi — food (2 km away, cooked fresh). Each comes with its own bill.</small></div>`:GS.length>1?`<p class="hint" style="margin:0 2px 8px">${ONE()?"📦 One order · one bill — packed together at 177 Canteen.":"📦 One delivery — packed together at 177 Canteen, with a separate bill for each shop."}</p>`:""}${GS.map(k=>{const G=I.filter(i=>stOf(i)===k);return `<div class="box"><h3 class="csh">${STS[k].ic} ${esc(STS[k].n)}<span>${rs(G.reduce((a,i)=>a+Q[i.id]*i.s,0))}</span></h3><p class="eta2">${ETA2(k)}</p>${G.map(i=>`<div class="ci"><div class="ph" style="${bg(i)}"${photo(i)?` data-em="${esc(i.em||EM[i.c]||"🛍️")}"`:""}>${photo(i)?"":(i.em||EM[i.c]||"🛍️")}</div><div><div class="nm">${esc(i.n)}</div><div class="un">${rs(i.s)} / ${U[i.u]||i.u}</div></div>
     <div class="stp"><button type="button" data-m="${esc(i.id)}">−</button><span>${fq(Q[i.id],i.u)}</span><button type="button" data-p="${esc(i.id)}">+</button></div><div class="amt">${rs(Q[i.id]*i.s)}</div></div>`).join("")}</div>`}).join("")}
-  <div class="box bill"><h3>🧾 Your bill</h3>${GS.map(k=>`<div class="row"><span>${STS[k].ic} ${esc(STS[k].n)}</span><span>${rs(I.filter(i=>stOf(i)===k).reduce((a,i)=>a+Q[i.id]*i.s,0))}</span></div>`).join("")}<div class="row"><span>Items total</span><span>${rs(sub)}</span></div>
+  ${addonH()}<div class="box bill"><h3>🧾 Your bill</h3>${GS.map(k=>`<div class="row"><span>${STS[k].ic} ${esc(STS[k].n)}</span><span>${rs(I.filter(i=>stOf(i)===k).reduce((a,i)=>a+Q[i.id]*i.s,0))}</span></div>`).join("")}<div class="row"><span>Items total</span><span>${rs(sub)}</span></div>
     ${mode()==="d"?`<div class="row"><span>Delivery fee</span>${fe?`<span>${rs(fe)}</span>`:`<span class="fr">FREE</span>`}</div>`:""}
     ${dc?`<div class="row"><span>🎟️ Coupon ${esc(String(me.cp).toUpperCase())}</span><span class="fr">− ${rs(dc)}</span></div>`:""}
     <div class="row tot"><span>To pay (approx.)</span><span>${rs(total)}</span></div>
@@ -546,7 +590,10 @@ function cart(){const I=L.filter(i=>Q[i.id]>0);if(!I.length){close();draw();retu
     <p class="hint">Items sold by weight (sweets, veg) are billed after weighing. ${mode()==="d"?"🛵 Delivery is always free — no minimum order.":""}</p></div>
   <div class="box"><h3>🛵 Delivery or pickup?</h3><div class="seg">${CF.del!==false?`<button type="button" data-mode="d" aria-pressed="${mode()==="d"}">🛵 Home delivery</button>`:""}${CF.pick!==false?`<button type="button" data-mode="p" aria-pressed="${mode()==="p"}">🏪 Pickup</button>`:""}</div></div>
   <div class="box"><h3>👤 Order for</h3>
-    <div class="acc"><div><b>${esc(ACC().nm)}</b><span>📱 ${esc(ACC().ph)}</span></div><button type="button" class="lnk" data-chacc>✏️ Change</button></div>
+    ${ACC().ph?`<div class="acc"><div><b>${esc(ACC().nm)}</b><span>📱 ${esc(ACC().ph)}</span></div><button type="button" class="lnk" data-chacc>✏️ Change</button></div>`
+    :`<label class="flb" for="cnm">Your name · नाम</label><input class="f" id="cnm" placeholder="Your name" maxlength="40" autocomplete="name" value="${esc(me.dnm||"")}">
+    <label class="flb" for="cph">Mobile · मोबाइल</label><input class="f" id="cph" placeholder="10-digit mobile" inputmode="tel" maxlength="14" autocomplete="tel" value="${esc(me.dph||"")}">
+    <p class="hint" style="margin:2px 2px 6px">📞 Only to confirm your items and reach your door · saved on this phone for next time.</p>`}
     <input class="f" id="alt" placeholder="📞 Number to call for delivery (if different)" inputmode="tel" maxlength="14" value="${esc(me.alt||"")}">
     ${mode()==="d"?((me.qt||me.un||me.ad)&&!ADED?`<div class="adr"><span>📍</span><div><small>Delivery to · डिलीवरी</small>${me.qt?`<b>Quarter ${esc(me.qt)}</b>`:""}${me.un?`<b>Unit ${esc(me.un)}</b>`:""}${me.ad?(me.qt||me.un?`<small>${esc(me.ad)}</small>`:`<b>${esc(me.ad)}</b>`):""}</div><button type="button" class="lnk" data-aded>✏️ Change</button></div>`
     :`<h3 style="margin:10px 0 4px">📍 Delivery address · डिलीवरी का पता</h3>
@@ -557,7 +604,7 @@ function cart(){const I=L.filter(i=>Q[i.id]>0);if(!I.length){close();draw();retu
     <div class="seg" style="margin-top:8px">${[["u","📱 Pay now · UPI"],["c","🏠 Pay after delivery"]].map(([k,v])=>`<button type="button" data-pay="${k}" aria-pressed="${(me.pay||"u")===k}">${v}</button>`).join("")}</div><p class="hint" id="payh" style="margin:6px 2px 0">${PAYH()}</p>
     <textarea class="f" id="nt" rows="2" maxlength="120" placeholder="Any instructions? (optional)">${esc(NT)}</textarea></div>`,
   `<button class="place" id="place" type="button" ${minOk&&CF.on!==false?"":"disabled"}>${CF.on===false?"Online orders paused":minOk?`✓ Place order · ${rs(total)}`:`Minimum order ${rs(min)}`}</button>`);
-  const keep=()=>{const g=id=>{const x=$("#"+id);return x?x.value.trim():undefined};["alt","qt","un","ad"].forEach(k=>{const v=g(k);if(v!==undefined)me[k]=v});LS.set("mh_me",me);const n=$("#nt");if(n)NT=n.value};
+  const keep=()=>{const g=id=>{const x=$("#"+id);return x?x.value.trim():undefined};["alt","qt","un","ad"].forEach(k=>{const v=g(k);if(v!==undefined)me[k]=v});{const a=g("cnm"),b=g("cph");if(a!==undefined)me.dnm=a;if(b!==undefined)me.dph=b}LS.set("mh_me",me);const n=$("#nt");if(n)NT=n.value};
   const sc=$("#ov .scrim");sc.addEventListener("input",keep);
   sc.addEventListener("click",e=>{const t=e.target;let b;
     if(t.closest("[data-chacc]")){keep();welcome(true);return}
@@ -569,7 +616,12 @@ function cart(){const I=L.filter(i=>Q[i.id]>0);if(!I.length){close();draw();retu
       navigator.geolocation.getCurrentPosition(p=>{me.ll=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5);LS.set("mh_me",me);t.textContent="📍 Location added ✓";toast("📍 Location added")},()=>{t.textContent="📍 Could not get location — please type address"},{enableHighAccuracy:true,timeout:12000})}
     if(t.closest("#place"))place()});
 }
-async function place(){const A=ACC();if(!A.ph){welcome(false);return}const nm=A.nm,ph=A.ph,g=id=>($("#"+id)?$("#"+id).value.trim():""),nt=g("nt"),alt=g("alt").replace(/\D/g,"").slice(-10);
+async function place(){let A=ACC();
+  if(!A.ph){/* 🚪 15-12: नाम-मोबाइल पहली बार यहीं (Place order पर) — अगली बार भरा मिलेगा */const nm0=($("#cnm")?$("#cnm").value:"").trim(),ph0=($("#cph")?$("#cph").value:"").replace(/\D/g,"").slice(-10);
+    if(nm0.length<2){toast("Please write your name · अपना नाम लिखें");$("#cnm")&&$("#cnm").focus();return}
+    if(ph0.length!==10||!/^[6-9]/.test(ph0)){toast("Enter a valid 10-digit mobile number");$("#cph")&&$("#cph").focus();return}
+    LS.set("mh_acc",{nm:nm0,ph:ph0,ts:Date.now()});me.nm=nm0;me.ph=ph0;delete me.dnm;delete me.dph;LS.set("mh_me",me);A=ACC();meBtn();favFetch(ph0)}
+  const nm=A.nm,ph=A.ph,g=id=>($("#"+id)?$("#"+id).value.trim():""),nt=g("nt"),alt=g("alt").replace(/\D/g,"").slice(-10);
   const qt=$("#qt")?g("qt"):me.qt||"",un=$("#un")?g("un"):me.un||"",ar=$("#ad")?g("ad"):me.ad||"",ad=[qt?"Qtr "+qt:"",un?"Unit "+un:"",ar].filter(Boolean).join(" · ");
   /* विक्रम जी 15-11: क्वार्टर / यूनिट / पता — कोई भी एक काफ़ी; काम अटके नहीं */
   if(mode()==="d"&&!qt&&!un&&!ar){toast("Please write your Quarter, Unit or Address — any one");if($("#qt"))$("#qt").focus();return}
@@ -686,34 +738,30 @@ function ACC(){return LS.get("mh_acc",{})}
 function meBtn(){const A=ACC(),P=LS.get("mh_pts",null),b=$("#me");if(!b)return;
   const M_=LS.get("mr_cacc",null);b.innerHTML=A.ph?`<span>👤 ${M_&&M_.d?"Sir ji":esc(String(A.nm).split(" ")[0].slice(0,9))}</span>${M_&&M_.d?`<small>⭐ ${(+M_.d.rt||4.8).toFixed(1)} · ${esc(M_.d.tier||"")}</small>`:RFAV()&&RFAV().rt?`<small>⭐ ${(+RFAV().rt).toFixed(1)} rating</small>`:P&&P.n>0?`<small>🎁 ${P.n} pts</small>`:""}`:"👤 <small>Sign in</small>"}
 document.addEventListener("click",e=>{if(e.target.closest("#me")){ACC().ph?myOrders():welcome(false)}});
-async function report(nm,ph,old){const S=v=>({stringValue:String(v)});
-  const body={fields:{name:S(nm.slice(0,40)),phone:S(ph),addr:S(""),note:S(("👤"+(old&&old!==ph?"|old:"+old:"")+"|ua:"+(navigator.userAgent.match(/\(([^)]+)\)/)||["",""])[1]).slice(0,200)),ts:{integerValue:String(Date.now())},status:S("new"),src:S("signup"),
-    items:{arrayValue:{values:[{mapValue:{fields:{id:S("signup"),n:S(old&&old!==ph?"Number changed":"New account"),q:{doubleValue:1},u:S("pc"),s:{doubleValue:0}}}}]}}}};
-  try{const r=await fetch(B+"orders?key="+C.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw 0;LS.set("mh_pend",null);return true}
-  catch(e){LS.set("mh_pend",{nm,ph,old});return false}}
+/* 15-12 (विक्रम जी): नए ग्राहक का नकली "New account" ऑर्डर अब orders में नहीं बनता — नाम-नंबर असली ऑर्डर के साथ ही दुकान तक पहुँचते हैं */
 function lock(on){document.body.classList.toggle("locked",!!on)}
-function welcome(change){const A=ACC();lock(!A.ph);
-  $("#ov").innerHTML=`<div class="scrim wel"${A.ph?" data-x":""}><div class="sheet" role="dialog" aria-label="Welcome"><div class="sh"><h2>${change?"✏️ Update your details":"👋 Welcome to Marwar Rasoi"}</h2>${A.ph?'<button class="x" type="button" data-x aria-label="Close">✕</button>':""}</div>
-    <div class="box"><p style="margin:0 0 8px">${change?"Change your name or number below.":"Fresh food, groceries and vegetables at your door. Tell us who you are so we can deliver to you."}</p>
+function welcome(change){const A=ACC();lock(false);
+  $("#ov").innerHTML=`<div class="scrim wel" data-x><div class="sheet" role="dialog" aria-label="Welcome"><div class="sh"><h2>${change?"✏️ Update your details":"👋 Welcome to "+esc(BRAND(SEG||"mh").n)}</h2><button class="x" type="button" data-x aria-label="Close">✕</button></div>
+    <div class="box"><p style="margin:0 0 8px">${change?"Change your name or number below.":"Optional — you can browse and order without this. We only use your number to deliver and to show your past orders."}</p>
     <input class="f" id="wnm" placeholder="Your name" maxlength="40" autocomplete="name" value="${esc(A.nm||"")}">
     <input class="f" id="wph" placeholder="Mobile number (10 digits)" inputmode="tel" maxlength="14" autocomplete="tel" value="${esc(A.ph||"")}">
     <div class="safe">📞 <span>Your number helps us <b>confirm your items and reach your door</b>.</span></div><div class="safe go">🛵 <span>Fresh from our shop, <b>straight to your door</b> — quick and hassle-free.</span></div>
     <button class="place in" id="wgo" type="button">${change?"Save":"Continue →"}</button></div></div></div>`;
   try{const u=new URLSearchParams(location.search).get("u");if(u&&/^\d{10}$/.test(u)&&!A.ph)$("#wph").value=u}catch(e){}
-  const sc=$("#ov .scrim");sc.addEventListener("click",async e=>{if(e.target.matches("[data-x]")&&ACC().ph){close();return}
+  const sc=$("#ov .scrim");sc.addEventListener("click",async e=>{if(e.target.matches("[data-x]")){close();return}
     if(!e.target.closest("#wgo"))return;const nm=$("#wnm").value.trim(),ph=$("#wph").value.replace(/\D/g,"").slice(-10);
     if(nm.length<2){toast("Please enter your name");$("#wnm").focus();return}if(ph.length!==10||!/^[6-9]/.test(ph)){toast("Enter a valid 10-digit mobile number");$("#wph").focus();return}
     const old=A.ph||"";const b=e.target.closest("#wgo");b.disabled=true;b.textContent="⏳ …";
     /* 18-11 विक्रम जी: Welcome में सिर्फ़ नाम + मोबाइल — पासवर्ड यहाँ नहीं (लोग उलझते थे); पासवर्ड वाला लॉगिन "My orders" में सबसे नीचे, वैकल्पिक */
     if(old!==ph)LS.set("mr_cacc",null);
     favFetch(ph);
-    if(old!==ph||A.nm!==nm||!A.ts)await report(nm,ph,old);LS.set("mh_acc",{nm,ph,ts:A.ts||Date.now()});me.nm=nm;me.ph=ph;LS.set("mh_me",me);
+    LS.set("mh_acc",{nm,ph,ts:A.ts||Date.now()});me.nm=nm;me.ph=ph;LS.set("mh_me",me);
     close();lock(false);accChip();draw();toast(change?"✓ Details updated":"👋 Welcome, "+nm.split(" ")[0]+"!")});
   setTimeout(()=>{const x=$("#wnm");if(x&&!A.nm)x.focus()},200)}
 function accChip(){meBtn()}/* नाम अब ऊपर 👤 बटन में */
 document.addEventListener("click",e=>{if(e.target.closest("[data-chacc2]"))welcome(true)});
 document.addEventListener("click",e=>{if(e.target.closest("#cpa")){me.cp=($("#cpi").value||"").trim().toUpperCase();LS.set("mh_me",me);cart();return}const f=e.target.closest("[data-fav]");if(f){let A=FAV();const id=f.dataset.fav;A=A.includes(id)?A.filter(x=>x!==id):[id,...A].slice(0,60);LS.set("mh_fav",A);document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b=>b.classList.toggle("on",A.includes(id)));return}const r=e.target.closest("[data-rv]");if(r){const n=+r.dataset.rv;document.querySelectorAll("#rvb [data-rv]").forEach(b=>b.classList.toggle("on",+b.dataset.rv<=n));$("#rvs").disabled=false;return}if(e.target.closest("#rvs"))rvSend()});
-(function(){try{const P=LS.get("mh_pend",null);if(P&&P.ph)report(P.nm,P.ph,P.old)}catch(e){}})();/* बिना नेट बना खाता — अब भेजो */
+try{LS.set("mh_pend",null)}catch(e){}
 /* ---------- 📸 असली फोटो: pub/ph_<n> (112px, ~4 KB) पीछे से आती रहें ---------- */
 const PH=LS.get("mh_ph",{});let phT=0;
 async function loadPhotos(){try{for(let k=0;k<40&&!R;k++)await new Promise(r=>setTimeout(r,250));
@@ -772,7 +820,7 @@ function favBox(){const f=RFAV();if(!f||f.none||!f.rt)return"";const F=(f.fav||[
 /* खाता ताज़ा (दिन में एक बार) + ?u=<मोबाइल> वाले लिंक से सीधे लॉगिन */
 (async function(){const A=MR();if(A&&A.h&&RB&&Date.now()-(A.ts||0)>6*3600e3){try{const d=await mrFetch(A.h);if(d){A.d=d;A.ts=Date.now();LS.set("mr_cacc",A)}}catch(e){}}
   try{const u=new URLSearchParams(location.search).get("u");if(u&&/^\d{10}$/.test(u)&&(!A||A.m!==u)&&RB&&ACC().ph)setTimeout(()=>{if(!$("#ov .sheet"))myOrders()},1200)}catch(e){}})();
-if(!ACC().ph)welcome(false);else{accChip();if(!RFAV()&&!MR())favFetch(ACC().ph)}meBtn();
+accChip();if(ACC().ph&&!RFAV()&&!MR())favFetch(ACC().ph);meBtn();
 load();loadSabji();loadRasoi();loadPhotos();setInterval(()=>{if(!$("#ov .sheet"))load()},5*60000);
 })();
 </script></body></html>

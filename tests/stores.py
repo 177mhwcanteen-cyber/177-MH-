@@ -100,12 +100,16 @@ async def main():
         assert "Non-Veg" not in first, first
         strip = await c.evaluate("[...document.querySelectorAll('#mq .t')].slice(0,4).map(t=>!!t.querySelector('.vd.v'))")
         assert strip and all(strip), strip  # घूमती पट्टी में पहले वेज
-        assert await c.locator("#m .vd.nv").count() > 10 and await c.locator("#m .vd.v").count() >= 30, "वेज मोड में भी नॉन-वेज नीचे अलग हिस्से में"
+        assert await c.locator("#m .vd.nv").count() == 0 and await c.locator("#m .vd.v").count() >= 30, "15-12: वेज मोड में नॉन-वेज बिल्कुल नहीं"
+        assert "CHICKEN" not in (await c.inner_text("#cats")).upper(), "वेज मोड में नॉन-वेज श्रेणी नहीं"
+        assert await c.locator("#c-addon").count() == 0, "कोल्ड ड्रिंक ऊपर से हटी — अब कार्ट में"
         await c.screenshot(path=f"{SHOTS}/st4-rasoi-veg.png")
         await c.click('#vegbar [data-veg="nonveg"]'); await c.wait_for_timeout(300)
         first = await c.evaluate("document.querySelector('#m .sec[id^=c-]').textContent")
         assert "Non-Veg" in first, first  # नॉन-वेज वाले को नॉन-वेज पहले
         assert await c.locator("#m .vd.nv").count() > 10 and await c.locator("#m .vd.v").count() > 10
+        strip = await c.evaluate("[...document.querySelectorAll('#mq .t')].slice(0,3).map(t=>!!t.querySelector('.vd.nv'))")
+        assert strip and all(strip), strip  # नॉन-वेज: पहले नॉन-वेज
         await c.screenshot(path=f"{SHOTS}/st3-rasoi-nonveg.png")
         await c.click('#vegbar [data-veg="veg"]'); await c.wait_for_timeout(300)
         await c.click('#m [data-p="rs-shahi-paneer"]'); await c.click('#m [data-p="rs-butter-naan"]'); await c.click('#m [data-p="rs-butter-naan"]'); await c.wait_for_timeout(150)
@@ -177,7 +181,8 @@ async def main():
         await c.evaluate("localStorage.setItem('mh_acc',JSON.stringify({nm:'Ramesh',ph:'9876543210'}))")
         # 5c) नया ग्राहक (18-11): Welcome में सिर्फ़ नाम + मोबाइल, पासवर्ड नहीं; रेटिंग/पसंद मोबाइल से; पासवर्ड वाला लॉगिन My orders में सबसे नीचे — ग़लत पर भी ऑर्डर नहीं रुकता
         n = await ctx.new_page(); await n.route("https://firestore.googleapis.com/**", fs); await n.route("https://177mhwcanteen-cyber.github.io/**", lambda r: r.fulfill(status=404, body="")); await n.route("**/config.js", lambda r: r.fulfill(body="window.SE_CONFIG={firebase:{projectId:'mh177-canteen',apiKey:'k'},stores:{rasoi:{pid:'marwar-rasoi-24d56',key:'r'},sabji:{pid:'sabji-express-9a8f0',key:'s',base:'https://177mhwcanteen-cyber.github.io/sabji-express-app/'}}};", content_type="application/javascript"))
-        await n.add_init_script("window.__rsClock='17:30';if(!sessionStorage.getItem('x')){localStorage.clear();sessionStorage.setItem('x','1')}"); await n.goto(c.url.split("?")[0] + "?s=rasoi&u=9876543210"); await n.wait_for_selector("#wgo")
+        await n.add_init_script("window.__rsClock='17:30';if(!sessionStorage.getItem('x')){localStorage.clear();sessionStorage.setItem('x','1')}"); await n.goto(c.url.split("?")[0] + "?s=rasoi&u=9876543210"); await n.wait_for_timeout(800)
+        assert await n.locator("#wgo").count() == 0, "15-12: Welcome अपने-आप नहीं"; await n.click("#me"); await n.wait_for_selector("#wgo")
         assert await n.input_value("#wph") == "9876543210" and await n.locator("#wpw").count() == 0 and await n.locator("#wreq").count() == 0, "Welcome में पासवर्ड नहीं"
         await n.screenshot(path=f"{SHOTS}/st6c-welcome.png"); await n.fill("#wnm", "Ramesh"); await n.click("#wgo"); await n.wait_for_timeout(900)
         assert await n.evaluate("JSON.parse(localStorage.getItem('mh_acc')).ph") == "9876543210", "सिर्फ़ नाम + मोबाइल से अंदर"
