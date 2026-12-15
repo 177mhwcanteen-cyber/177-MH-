@@ -1,33 +1,3 @@
-layout exit 0
-a11y exit 0
-4
-==> out/a11y.log <==
-360 {}
-1280 {}
-✅ मोबाइल+लैपटॉप कसाव टेस्ट पास
-
-==> out/layout.log <==
-# डिज़ाइन-जाँच — 0 बातें
-
-✅ डिज़ाइन-जाँच पूरी (बिना गड़बड़)
-
-==> out/t-online.log <==
-account/live/points ok
-customer page ok
-✅ ऑनलाइन दुकान टेस्ट पास
-
-==> out/t-rank.log <==
-127.0.0.1 - - [15/Dec/2026 17:51:33] "GET /img/w/ms-rasmalai.jpg HTTP/1.1" 200 -
-✅ rank.json ठीक — 365 सामान, सिर्फ़ क्रम
-✅ बिक्री-क्रम, खोज, नाम-पहचान, बैनर, छाँटना — पूरा पास
-
-==> out/t-saath.log <==
-127.0.0.1 - - [15/Dec/2026 17:51:43] "GET /order/rasoi/s/rs-water-bottle.jpg?v=1113 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 17:51:43] "GET /order/rasoi/s/rs-chicken-hariyali-tikka.jpg?v=1113 HTTP/1.1" 200 -
-✅ साथ में यह भी लें — पूरी जाँच पास
-
-==> out/t-stores.log <==
-127.0.0.1 - - [15/Dec/2026 17:52:11] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 17:52:11] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-✅ तीन-दुकान ऑर्डर-पेज टेस्ट पास
-6c5aaf3acff1add6445f39e09b791ff3c18bca36 Tue Dec 15 12:22:17 UTC 2026
+1
+✅ live
+d78c5038b51bda31e202ba417822e7d3f7e0adf5 Tue Dec 15 12:26:16 UTC 2026
