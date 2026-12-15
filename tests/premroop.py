@@ -30,8 +30,21 @@ for f in sorted(glob.glob(os.path.join(R, "web/data/items/S-*.json"))):
         if isinstance(i, dict) and i.get("id") and i.get("sub") != "tob" and not i.get("secret"):
             PK[i["id"]] = {k: i.get(k) for k in ("id", "name", "short", "hi", "size", "cat", "sub", "unit", "mrp", "sale", "perPack", "ph", "barcode") if i.get(k) is not None}
 PH = set(os.path.basename(x)[:-4] for x in glob.glob(os.path.join(WWW, "p/*.jpg")))
-ITEMS = [v for v in PK.values() if v["id"] in PH and +(v.get("sale") or 0) > 0][:160]
-print("खेप-सामान फोटो के साथ", len(ITEMS))
+_A = [v for v in PK.values() if (v.get("ph") or v["id"]) in PH and +(v.get("sale") or 0) > 0]
+# ऑफ़र वाले (MRP > बिक्री) पहले, फिर हर श्रेणी से बराबर — ताकि फोटो में हर तरह की टाइल दिखे
+_A.sort(key=lambda v: (0 if +(v.get("mrp") or 0) > +(v.get("sale") or 0) else 1))
+ITEMS, _seen = [], {}
+for v in _A:
+    c = v.get("cat") or "-"
+    if _seen.get(c, 0) < 30: ITEMS.append(v); _seen[c] = _seen.get(c, 0) + 1
+    if len(ITEMS) >= 160: break
+for v in ITEMS: v.setdefault("cat", "kirana"); v["cat"] = v["cat"] or "kirana"
+# 🏷️ सिर्फ़ मॉकअप के लिए: 3 सामान पर दिखावटी छूट (OFF बिल्ला देखने को) — असली डेटा नहीं बदलता
+for v in [x for x in ITEMS if x["cat"] == "kirana"][:3]:
+    if +(v.get("mrp") or 0) <= +v["sale"]: v["mrp"] = round(+v["sale"] * 1.15)
+PKCAT = "kirana"
+QW = next((x["name"].split()[0] for x in ITEMS if x["cat"] == "kirana" and x.get("name")), "BIS")
+print("खेप-सामान फोटो के साथ", len(ITEMS), _seen)
 errs = []
 
 async def label(b, txt, w, color):
@@ -83,9 +96,10 @@ async def main():
                     print("❌", name, W, str(e)[:300]); errs.append(f"{name}:{e}")
 
             async def s_grid(): await pg.evaluate("window.scrollTo(0,0)")
-            async def s_grid2(): await pg.evaluate("window.scrollTo(0,520)")
+            async def s_grid2():  # पैकेट वाली श्रेणी (फोटो contain + धुंधली भराई + OFF)
+                await pg.evaluate("c=>{const b=document.querySelector('[data-cat=\"'+c+'\"]');if(b)b.click();else{S.cat=c;renderBill()}window.scrollTo(0,0)}", PKCAT)
             async def s_search():
-                await pg.fill("#q", "MAGGI"); await pg.wait_for_timeout(500)
+                await pg.fill("#q", QW); await pg.wait_for_timeout(500)
                 if await pg.evaluate("document.querySelectorAll('#grid .card').length") < 3: await pg.fill("#q", "BIS"); await pg.wait_for_timeout(500)
             async def s_tray():
                 await pg.evaluate("(()=>{const L=S.items.filter(i=>!i.virtual&&i.active!==false&&isPc(i.unit)&&+i.sale>0&&SE.photoSrc(i)&&!(typeof isTob==='function'&&isTob(i))).slice(3,7);S.cart=[];L.forEach((i,k)=>quickAdd(i,k+1));refreshAfterCart()})()")

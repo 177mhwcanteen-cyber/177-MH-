@@ -7,8 +7,8 @@
 html.prem body #grid .card{border-radius:16px!important;border:1px solid var(--line)!important;background:var(--surface)!important;
   box-shadow:0 1px 2px rgba(16,24,20,.06),0 4px 14px rgba(16,24,20,.07)!important;overflow:hidden}
 html.prem[data-theme="dark"] body #grid .card{box-shadow:none!important}
-html.prem body #grid .card .tile{margin:6px 6px 0!important;border-radius:12px!important;overflow:hidden!important;width:auto!important;
-  background:color-mix(in srgb,var(--ink) 4%,var(--surface))!important}
+html.prem body #grid .card .tile{margin:6px 6px 0!important;border-radius:12px!important;overflow:hidden!important;width:auto!important}
+html.prem body #grid .card .tile.hasimg{background:color-mix(in srgb,var(--ink) 4%,var(--surface))!important}
 html.prem body #grid .card .tile .phbg{inset:-14%!important;filter:blur(14px) saturate(1.1)!important;opacity:.55!important}
 html.prem body #grid .card .tile.hasimg:not(.food) img{inset:5%!important;width:90%!important;height:90%!important;padding:0!important;object-fit:contain!important;
   filter:drop-shadow(0 2px 5px rgba(0,0,0,.14))!important}
@@ -16,6 +16,11 @@ html.prem body #grid .card .tile.food img{object-fit:cover!important}
 html.prem body #grid .card .nm{font-size:12.5px!important;line-height:1.22!important;font-weight:700!important;letter-spacing:.1px}
 html.prem body #grid .card .pr .pv b,html.prem body #grid .card .pr>b{font-size:15px!important;font-weight:900!important;font-variant-numeric:tabular-nums}
 html.prem body #grid .card .pr s{font-size:11px!important;color:var(--muted)!important}
+/* "+ Add" (कसा रूप में .pr::after): ऑर्डर-पेज जैसा सफ़ेद पिल, हरी किनारी — बिल में जुड़ा = भरा हरा स्टेपर (वैसा ही) */
+html.prem:not(.spl-q) body #grid.grid .card:not(.off) .pr::after{background:var(--surface)!important;color:var(--leaf)!important;border:1.5px solid var(--leaf);
+  height:30px!important;line-height:27px!important;padding:0 10px!important;border-radius:10px!important;font-weight:900!important;box-sizing:border-box;
+  box-shadow:0 1px 3px color-mix(in srgb,var(--leaf) 28%,transparent)!important}
+html.prem.se-lite:not(.spl-q) body #grid.grid .card:not(.off) .pr::after{box-shadow:none!important}
 html.prem body #grid .card .addb{background:var(--surface)!important;color:var(--leaf)!important;border:1.5px solid var(--leaf)!important;border-radius:10px!important;
   min-height:38px!important;font-weight:900!important;letter-spacing:.3px;box-shadow:0 1px 3px color-mix(in srgb,var(--leaf) 25%,transparent)!important}
 html.prem body #grid .card .cstep{border-radius:10px!important;min-height:38px!important;box-shadow:0 2px 6px color-mix(in srgb,var(--leaf) 30%,transparent)}
