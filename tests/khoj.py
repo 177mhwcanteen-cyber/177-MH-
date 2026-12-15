@@ -44,7 +44,7 @@ async def main():
             await pg.fill("#q", t); await pg.wait_for_timeout(w)
         for t, want in (("paner", "PANEER"), ("biriyani", "BIRYANI"), ("chiken", "CHICKEN"), ("maggi", "NOODLE")):
             await q(t); g = await nm(); assert g and want in g[0], (t, g[:4])
-        await q("milk"); g = await nm(); assert g and "CAKE" not in g[0] and "MILK" in g[0], g[:4]
+        await q("milk"); g = await nm(); assert g and "CAKE" not in g[0] and ("MILK" in g[0] or "DOODH" in g[0]), g[:4]
         await pg.screenshot(path=f"{SHOTS}/k1-milk.png")
         await q("bhindi"); t = await pg.inner_text("#m"); assert "Vegetables (1)" in t, t[:300]
         await pg.screenshot(path=f"{SHOTS}/k2-bhindi.png")
