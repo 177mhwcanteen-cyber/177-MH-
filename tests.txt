@@ -1,9 +1,3 @@
-PASS feed
-PASS gallery
-PASS khoj
 PASS online
-PASS ordershot
-PASS photo
-PASS rank
 PASS saath
-FAIL stores —        - waiting 500ms  
+PASS stores
