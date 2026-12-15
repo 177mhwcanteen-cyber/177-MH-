@@ -74,23 +74,23 @@ async def main():
         await c.goto("http://127.0.0.1:8793/order/"); await c.wait_for_timeout(1500)
 
         # 1) पहले "क्या मँगाना है?" — चार दुकानें (🍕 फास्ट फूड 12-12 से अलग, बनता 177 कैंटीन में)
-        assert await c.locator(".chc").count() == 4, await c.inner_text("#m")
+        assert await c.locator(".st1").count() == 4  # 15-12 काम 7: नया होम — 4 दुकान-टाइल, await c.inner_text("#m")
         t = await c.inner_text("#m")
         assert "Vegetables" in t and "Restaurant" in t and "Grocery" in t and "Fast food" in t, t
         await c.screenshot(path=f"{SHOTS}/st1-chooser.png")
         # 2) 🥬 सब्ज़ी: सब्ज़ी एक्सप्रेस के भाव, फोटो उसकी साइट से
-        await c.click('.chc[data-st="sabji"]'); await c.wait_for_timeout(300)
-        t = await c.inner_text("#m")
+        await c.click('.st1[data-st="sabji"]'); await c.wait_for_timeout(300)
+        t = (await c.inner_text("#m")).upper()  # 15-12: नाम Title Case में दिखते हैं
         assert "TOMATO" in t and "SPINACH" in t and "APPLE" in t and "KOOL" not in t, t
         assert "sabji-express-app/img/tamatar.jpg" in await c.evaluate("document.querySelector('#m').innerHTML")
         assert await c.locator('#stores [data-st]').count() == 4
         await c.click('#stores [data-st="fast"]'); await c.wait_for_timeout(300)
-        t = await c.inner_text("#m"); assert "MASALA DOSA" in t and "KOOL" not in t and "TOMATO" not in t, t
+        t = (await c.inner_text("#m")).upper(); assert "MASALA DOSA" in t and "KOOL" not in t and "TOMATO" not in t, t
         assert "Dosa" in await c.inner_text("#cats"), await c.inner_text("#cats")
         await c.screenshot(path=f"{SHOTS}/st1b-fastfood.png")
         # 🔎 दूसरी दुकान का सामान खोजने पर भी मिले
         await c.fill("#q", "kool"); await c.wait_for_timeout(400)
-        t = await c.inner_text("#m"); assert "Found in other shops" in t and "KOOL" in t, t
+        t = await c.inner_text("#m"); assert "Found in other shops" in t and "KOOL" in t.upper(), t
         await c.fill("#q", ""); await c.wait_for_timeout(300)
         await c.click('#stores [data-st="sabji"]'); await c.wait_for_timeout(300)
         await c.click('#m [data-p="sx-tamatar"]'); await c.wait_for_timeout(150)
@@ -129,7 +129,7 @@ async def main():
         assert await c.locator("#rsg .vd.nv").count() == 0, "वेज में नॉन-वेज सुझाव नहीं"
         # 4) 🛒 किराना
         await c.click('#stores [data-st="mh"]'); await c.wait_for_timeout(300)
-        assert "KOOL" in await c.inner_text("#m") and "TOMATO" not in await c.inner_text("#m")
+        assert "KOOL" in (await c.inner_text("#m")).upper() and "TOMATO" not in (await c.inner_text("#m")).upper()
         await c.click('#m [data-p="a1"]'); await c.wait_for_timeout(150)
         assert "4 items" in await c.inner_text("#cbar")
         # 5) कार्ट: दुकान-वार
