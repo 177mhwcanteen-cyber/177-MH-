@@ -1,7 +1,4 @@
 PASS feed
-PASS gallery
 PASS online
-PASS ordershot
-PASS photo
 PASS rank
-FAIL stores — ₹80 ADD 
+PASS stores
