@@ -1,0 +1,25 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-12",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 17:31: छुआरा 400 ग्राम हटाओ (बंद, मिटाया नहीं) — अब सिर्फ़ 500 ग्राम ₹180",
+ "items": [
+  {
+   "id": "g-chhuara-dry-dates-kharek-400-g-loose-pac",
+   "name": "CHHUARA DRY DATES (KHAREK) 400 G LOOSE PACK",
+   "short": "CHHUARA 400G",
+   "upd": {
+    "active": {
+     "from": [
+      true,
+      null
+     ],
+     "to": false
+    }
+   }
+  }
+ ]
+}
