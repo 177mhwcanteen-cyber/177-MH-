@@ -109,7 +109,8 @@ async def main():
         mq = await c.eval_on_selector_all("#mq .t .nm", "e=>e.map(x=>x.textContent.trim().toUpperCase())")
         assert mq and "KADAI PANEER" in mq[0] and "MUSHROOM MATAR" in mq[1], mq[:4]
         assert await c.locator("#mq .vd.nv").count() == 0 and "Bestseller dishes" in await c.inner_text("#m")
-        assert 1 <= await c.locator("#m .bst").count() <= 3, await c.locator("#m .bst").count()
+        bn = await c.eval_on_selector_all("#m .t:has(.bst) .nm", "e=>[...new Set(e.map(x=>x.textContent.trim()))]")
+        assert 1 <= len(bn) <= 3, bn  # एक ही डिश पट्टी और अपनी श्रेणी — दोनों जगह; अलग डिश 3 से ज़्यादा नहीं
         await c.screenshot(path=f"{SHOTS}/st4-rasoi-veg.png")
         await c.click('#vegbar [data-veg="nonveg"]'); await c.wait_for_timeout(300)
         first = await c.evaluate("document.querySelector('#m .sec[id^=c-]').textContent")
