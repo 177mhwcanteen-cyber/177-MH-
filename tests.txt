@@ -1,5 +1,6 @@
 PASS feed
 PASS khoj
+FAIL menupdf —            ^^^^^^^^^^^^^^^^^ AssertionError: print_designs फ़ेल 
 PASS online
 PASS ordershot
 PASS prevpeek

@@ -1,6 +1,7 @@
 layout exit 0
 a11y exit 0
 7
+FAIL menupdf —            ^^^^^^^^^^^^^^^^^ AssertionError: print_designs फ़ेल 
 FAIL stores —            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError: पेमेंट का स्क्रीनशॉट WhatsApp पर 
 ==> out/a11y.log <==
 360 {}
@@ -13,14 +14,19 @@ FAIL stores —            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ✅ डिज़ाइन-जाँच पूरी (बिना गड़बड़)
 
 ==> out/t-feed.log <==
-127.0.0.1 - - [15/Dec/2026 19:05:14] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 19:05:14] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 19:12:17] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 19:12:17] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
 ✅ मेन्यू कभी बंद न हो — पूरी जाँच पास
 
 ==> out/t-khoj.log <==
-127.0.0.1 - - [15/Dec/2026 19:05:27] "GET /order/rasoi/s/rs-chicken-curry.jpg?v=1113 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 19:05:27] "GET /order/rasoi/s/rs-hyderabadi-chicken-biryani.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 19:12:29] "GET /order/rasoi/s/rs-hyderabadi-chicken-biryani.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 19:12:29] "GET /order/rasoi/s/rs-chicken-curry.jpg?v=1113 HTTP/1.1" 200 -
 ✅ खोज की पूरी जाँच पास
+
+==> out/t-menupdf.log <==
+    assert r.returncode == 0, "print_designs फ़ेल"
+           ^^^^^^^^^^^^^^^^^
+AssertionError: print_designs फ़ेल
 
 ==> out/t-online.log <==
 account/live/points ok
@@ -36,17 +42,17 @@ rasoi 412 sw 412 items 77 title Marwar Rasoi blank ['Tandoori Starters', 'Chines
 ✅ prev
 
 ==> out/t-rank.log <==
-127.0.0.1 - - [15/Dec/2026 19:07:13] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 19:14:23] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
 ✅ rank.json ठीक — 365 सामान, सिर्फ़ क्रम
 ✅ बिक्री-क्रम, खोज, नाम-पहचान, बैनर, छाँटना — पूरा पास
 
 ==> out/t-saath.log <==
-127.0.0.1 - - [15/Dec/2026 19:07:23] "GET /order/rasoi/s/rs-water-bottle.jpg?v=1113 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 19:07:23] "GET /order/rasoi/s/rs-dahi.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 19:14:33] "GET /order/rasoi/s/rs-dahi.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 19:14:33] "GET /order/rasoi/s/rs-water-bottle.jpg?v=1113 HTTP/1.1" 200 -
 ✅ साथ में यह भी लें — पूरी जाँच पास
 
 ==> out/t-stores.log <==
     assert await c.locator("#ov a.wa[href*='wa.me/91']").count() == 1, "पेमेंट का स्क्रीनशॉट WhatsApp पर"
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: पेमेंट का स्क्रीनशॉट WhatsApp पर
-4de43b283e7cc826cb2cd1cda26c8dd0e800e3f2 Tue Dec 15 13:37:39 UTC 2026
+6c15699a00184c91cf52d9cd0bcc949e0c3a0952 Tue Dec 15 13:44:51 UTC 2026
