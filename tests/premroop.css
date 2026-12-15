@@ -7,10 +7,11 @@
 html.prem body #grid .card{border-radius:16px!important;border:1px solid var(--line)!important;background:var(--surface)!important;
   box-shadow:0 1px 2px rgba(16,24,20,.06),0 4px 14px rgba(16,24,20,.07)!important;overflow:hidden}
 html.prem[data-theme="dark"] body #grid .card{box-shadow:none!important}
-html.prem body #grid .card .tile{margin:6px 6px 0!important;border-radius:12px!important;overflow:hidden!important;width:auto!important}
+/* सिर्फ़ फोटो वाली टाइल फ्रेम में; art() वाली (बिना फोटो/नेट नहीं) टाइल जैसी है वैसी */
+html.prem body #grid .card .tile.hasimg{margin:6px 6px 0!important;border-radius:12px!important;overflow:hidden!important;width:auto!important}
 html.prem body #grid .card .tile.hasimg{background:color-mix(in srgb,var(--ink) 4%,var(--surface))!important}
 html.prem body #grid .card .tile .phbg{inset:-14%!important;filter:blur(14px) saturate(1.1)!important;opacity:.55!important}
-html.prem body #grid .card .tile.hasimg:not(.food) img{inset:5%!important;width:90%!important;height:90%!important;padding:0!important;object-fit:contain!important;
+html.prem body #grid .card .tile.hasimg:not(.food) img{inset:3%!important;width:94%!important;height:94%!important;padding:0!important;object-fit:contain!important;
   filter:drop-shadow(0 2px 5px rgba(0,0,0,.14))!important}
 html.prem body #grid .card .tile.food img{object-fit:cover!important}
 html.prem body #grid .card .nm{font-size:12.5px!important;line-height:1.22!important;font-weight:700!important;letter-spacing:.1px}
@@ -25,19 +26,20 @@ html.prem body #grid .card .addb{background:var(--surface)!important;color:var(-
   min-height:38px!important;font-weight:900!important;letter-spacing:.3px;box-shadow:0 1px 3px color-mix(in srgb,var(--leaf) 25%,transparent)!important}
 html.prem body #grid .card .cstep{border-radius:10px!important;min-height:38px!important;box-shadow:0 2px 6px color-mix(in srgb,var(--leaf) 30%,transparent)}
 /* ऑफ़र: फोटो के ऊपर-बाएँ टाँगा हुआ बिल्ला (केसरिया = पैसा), नीचे दाँतेदार किनारी */
-html.prem body #grid .card .tile .offr{left:8px!important;top:0!important;bottom:auto!important;flex-direction:column;align-items:center;gap:0!important;
-  padding:4px 4px 5px!important;border-radius:0 0 7px 7px!important;background:var(--accent)!important;color:var(--haldi-ink,#2a1d00)!important;
-  font:900 10.5px/1.05 var(--f-body)!important;box-shadow:0 2px 5px rgba(0,0,0,.18)!important;overflow:visible!important;text-align:center;max-width:44px!important;white-space:normal!important}
-html.prem body #grid .card .tile .offr s{display:none!important}
-html.prem body #grid .card .tile .offr::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;
-  background:radial-gradient(circle at 4px -1px,transparent 3.5px,var(--accent) 4px) 0 0/8px 5px repeat-x}
+html.prem:not(.spl-q) body #grid .card .tile .offr{left:7px!important;top:0!important;bottom:auto!important;flex-direction:row;gap:0!important;
+  padding:3px 6px 3px!important;border-radius:0 0 6px 6px!important;background:var(--accent)!important;color:var(--haldi-ink,#2a1d00)!important;
+  font:900 10px/1.1 var(--f-body)!important;box-shadow:0 2px 4px rgba(0,0,0,.18)!important;overflow:visible!important;max-width:none!important;white-space:nowrap!important}
+html.prem:not(.spl-q) body #grid .card .tile .offr s{display:none!important}
+html.prem:not(.spl-q) body #grid .card .tile .offr::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:4px;
+  background:radial-gradient(circle at 3px 4px,var(--accent) 2.6px,transparent 3px) 0 0/6px 4px repeat-x}
 html.prem body #grid .card .stk,html.prem body #grid .card .rkb{border-radius:99px!important}
 /* खोज-पॉपअप की छोटी टाइलें भी वैसी ही, पर कसी */
 html.prem.spl-q body #grid .card{border-radius:13px!important}
-html.prem.spl-q body #grid .card .tile{margin:4px 4px 0!important;border-radius:10px!important}
+html.prem.spl-q body #grid .card .tile.hasimg{margin:4px 4px 0!important;border-radius:10px!important}
 
 /* ── 2. स्कैन-ट्रे और बिल-शीट की पंक्तियों की फोटो: गोल 10px, धुंधली भराई जैसा हल्का पीछा ── */
-html.prem body #ctray .cti,html.prem body #ctray .ctr img,html.prem body .sheet .bl-ph,html.prem body .sheet .ln .tile{border-radius:10px!important;
+html.prem body #ctray .cti{overflow:hidden!important}
+html.prem body #ctray .cti,html.prem body .sheet .bl-ph,html.prem body .sheet .ln .tile{border-radius:10px!important;
   background:color-mix(in srgb,var(--ink) 5%,var(--surface))!important;box-shadow:inset 0 0 0 1px var(--line)}
 html.prem body #ctray{border-radius:18px 18px 0 0!important}
 
