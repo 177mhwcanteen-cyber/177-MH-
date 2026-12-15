@@ -1,21 +1,21 @@
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /order/ HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /fonts/fonts.css HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /icon.png HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /order/syn.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /order/rank.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /order/rasoi.json HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:39:58] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:40:03] "GET /img/w/m-pnr-dosa.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:40:03] "GET /order/rasoi/s/rs-veg-biryani.jpg?v=1113 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:40:04] "GET /img/w/m-chowmein.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 12:40:05] "GET /img/w/ms-milk-cake.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:43] "GET /order/ HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:43] "GET /icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:43] "GET /fonts/fonts.css HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:44] "GET /fonts/baloo-2-latin-800-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:44] "GET /fonts/mukta-latin-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:44] "GET /fonts/mukta-latin-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:44] "GET /order/rank.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:44] "GET /order/rasoi.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:44] "GET /order/syn.json HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:44] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:44] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:44] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:44] "GET /img/w/ms-gajar-halwa.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:44] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:48] "GET /img/w/m-pnr-dosa.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:49] "GET /order/rasoi/s/rs-veg-biryani.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:50] "GET /img/w/m-chowmein.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 12:43:50] "GET /img/w/ms-milk-cake.jpg HTTP/1.1" 200 -
 Traceback (most recent call last):
   File "/home/runner/work/177-MH-/177-MH-/tests/khoj.py", line 68, in <module>
     asyncio.run(main())
@@ -28,7 +28,7 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "/home/runner/work/177-MH-/177-MH-/tests/khoj.py", line 47, in main
-    await q("milk"); g = await nm(); assert g and "CAKE" not in g[0] and "MILK" in g[0], g[:4]
-                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: ['AMUL KADAI DOODH', 'ALWAR MILK CAKE', 'AMUL MILK CHOCO 35G', 'PELICAN MILK SHAKE PKT']
+  File "/home/runner/work/177-MH-/177-MH-/tests/khoj.py", line 58, in main
+    t = await pg.inner_text("#qp"); assert "Recent" in t and "Popular" in t and "milk" in t, t
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 🕘 Recentbhindi🔥 Popularattaoilpaneernamkeen
