@@ -1,6 +1,7 @@
 layout exit 0
 a11y exit 0
-5
+6
+FAIL feed —     at UtilityScript.evaluate (<anonymous>:377:30)     at UtilityScript.<anonymous> (<anonymous>:1:47) 
 ==> out/a11y.log <==
 360 {}
 1280 {}
@@ -12,9 +13,14 @@ a11y exit 0
 ✅ डिज़ाइन-जाँच पूरी (बिना गड़बड़)
 
 ==> out/t-feed.log <==
-127.0.0.1 - - [15/Dec/2026 18:35:14] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:35:14] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-✅ मेन्यू कभी बंद न हो — पूरी जाँच पास
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:377:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+
+==> out/t-khoj.log <==
+127.0.0.1 - - [15/Dec/2026 18:41:10] "GET /order/rasoi/s/rs-chicken-biryani.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:41:10] "GET /order/rasoi/s/rs-chicken-curry.jpg?v=1113 HTTP/1.1" 200 -
+✅ खोज की पूरी जाँच पास
 
 ==> out/t-online.log <==
 account/live/points ok
@@ -23,16 +29,21 @@ customer page ok
 
 ==> out/t-ordershot.log <==
 rasoi 412 sw 412 items 49 title Marwar Rasoi blank []
-rasoi 412 sw 412 items 77 title Marwar Rasoi blank ['Tandoori Starters', 'Chinese']
+rasoi 412 sw 412 items 77 title Marwar Rasoi blank ['Tandoori Starters', 'Chinese', '+2 moreNaan & Roti']
 ✅ चारों टैब 360/412 — पेज आड़ा नहीं, ख़ाली डिब्बा नहीं
 
 ==> out/t-rank.log <==
-127.0.0.1 - - [15/Dec/2026 18:36:27] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:42:26] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
 ✅ rank.json ठीक — 365 सामान, सिर्फ़ क्रम
 ✅ बिक्री-क्रम, खोज, नाम-पहचान, बैनर, छाँटना — पूरा पास
 
+==> out/t-saath.log <==
+127.0.0.1 - - [15/Dec/2026 18:42:36] "GET /order/rasoi/s/rs-dahi.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:42:36] "GET /order/rasoi/s/rs-water-bottle.jpg?v=1113 HTTP/1.1" 200 -
+✅ साथ में यह भी लें — पूरी जाँच पास
+
 ==> out/t-stores.log <==
-127.0.0.1 - - [15/Dec/2026 18:36:54] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 18:36:54] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:43:04] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 18:43:04] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
 ✅ तीन-दुकान ऑर्डर-पेज टेस्ट पास
-6d1859bbf38d4060cf4359f6e333ffced5cb6ab5 Tue Dec 15 13:07:05 UTC 2026
+186a1a719b721806e0c5bcd924b316997704988f Tue Dec 15 13:13:17 UTC 2026
