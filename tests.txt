@@ -1,1 +1,9 @@
-PASS livepeek
+PASS feed
+PASS gallery
+PASS khoj
+PASS online
+FAIL ordershot —            ^^^^^^^^ AssertionError: ['mh@360: दुकान का नाम कटा', 'fast@360: दुकान का नाम कटा', 'sabji@360: दुकान का नाम कटा', 'rasoi-veg@360: दुकान का नाम कटा', 'rasoi-nv@360: दुकान का नाम कटा'] 
+PASS photo
+PASS rank
+PASS saath
+PASS stores
