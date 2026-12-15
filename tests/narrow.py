@@ -38,7 +38,7 @@ async def main():
         print("फोटो लगीं",n)
         await pg.evaluate("S.tab='bill';showTab();renderBill()");await pg.wait_for_timeout(900)
         out=[]
-        for W,fs in [(360,1),(360,1.3),(320,1),(320,1.3),(393,1.15),(360,1.6),(390,2.0),(360,2.0)]:
+        for W,fs in [(360,1),(360,1.3),(320,1),(320,1.3),(393,1.15),(360,1.6),(390,2.0),(360,2.0),(360,2.6),(390,2.4)]:
             await pg.set_viewport_size({"width":W,"height":800});await pg.wait_for_timeout(200)
             await pg.evaluate("S.tab='bill';showTab();renderBill()");await pg.wait_for_timeout(700)
             if fs!=1:
@@ -55,7 +55,7 @@ async def main():
                 await pg.wait_for_selector("#lock:not([hidden])",timeout=3000);await pg.click('[data-lg="to-owner"]');await pg.fill("#lgEmail","sabziexpress3600@gmail.com");await pg.fill("#lgPass","secret123");await pg.click('[data-lg="owner-go"]');await pg.wait_for_selector("#lock",state="hidden")
             except Exception: pass
             await pg.wait_for_timeout(900);await pg.evaluate("document.querySelectorAll('.pinlock,#sgNag,.sgnag,.toast').forEach(x=>x.remove())")
-        bad=[(W,fs,m["gr"],m["vw"],max(m["cards"] or [0])) for W,fs,m in out if m["gr"]>m["vw"]+1 or max(m["cards"] or [0])>m["vw"]+1 or m["sw"]>m["vw"]+1]
+        bad=[(W,fs,m["gr"],m["vw"],max(m["cards"] or [0])) for W,fs,m in out if m["gr"]>m["vw"]+1 or int(m["pb"].split()[0].split("-")[1])>m["vw"]+1 or max(m["cards"] or [0])>m["vw"]+1 or m["sw"]>m["vw"]+1]
         print("बाहर निकले:",bad)
         await b.close()
     assert not errs, errs[:3]
