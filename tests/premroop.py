@@ -29,7 +29,14 @@ for f in sorted(glob.glob(os.path.join(R, "web/data/items/S-*.json"))):
     for i in (d.get("items") or []) if isinstance(d, dict) else []:
         if isinstance(i, dict) and i.get("id") and i.get("sub") != "tob" and not i.get("secret"):
             PK[i["id"]] = {k: i.get(k) for k in ("id", "name", "short", "hi", "size", "cat", "sub", "unit", "mrp", "sale", "perPack", "ph", "barcode") if i.get(k) is not None}
-PH = set(os.path.basename(x)[:-4] for x in glob.glob(os.path.join(WWW, "p/*.jpg")))
+# www (build) में p/ नहीं होती (Pages पर अलग) — नकल वाले फ़ोल्डर में web/p से ही ले लो (web को कभी नहीं छूता)
+PH = set(os.path.basename(x)[:-4] for x in glob.glob(os.path.join(R, "web/p/*.jpg")))
+if os.path.realpath(WWW) != os.path.realpath(os.path.join(R, "web")):
+    import shutil
+    os.makedirs(os.path.join(WWW, "p"), exist_ok=True)
+    for x in PH:
+        d = os.path.join(WWW, "p", x + ".jpg")
+        if not os.path.exists(d): shutil.copyfile(os.path.join(R, "web/p", x + ".jpg"), d)
 _A = [v for v in PK.values() if (v.get("ph") or v["id"]) in PH and +(v.get("sale") or 0) > 0]
 # ऑफ़र वाले (MRP > बिक्री) पहले, फिर हर श्रेणी से बराबर — ताकि फोटो में हर तरह की टाइल दिखे
 _A.sort(key=lambda v: (0 if +(v.get("mrp") or 0) > +(v.get("sale") or 0) else 1))
@@ -75,6 +82,8 @@ async def main():
             try: await pg.click("[data-migrate]"); await pg.wait_for_timeout(2500)
             except Exception as e: print("migrate", e)
             n = await pg.evaluate("""L=>{let k=0;L.forEach(x=>{if(!S.items.find(i=>i.id===x.id)){S.items.push(Object.assign({active:true,code:String(9000+k)},x));k++}});
+              /* 🔒 तम्बाकू वाले सार्वजनिक फोटो में नहीं (मॉकअप; असली ऐप में उनकी टाइल वैसी ही रहेगी) */
+              S.items.forEach(i=>{try{if(isTob(i))i.active=false}catch(e){}});
               S.staff=S.staff||'विक्रम जी';return [k,S.items.length,S.items.filter(i=>SE.photoSrc(i)).length]}""", ITEMS)
             print(W, "सामान जोड़े/कुल/फोटो वाले", n)
             hide = "document.querySelectorAll('.pinlock,#sgNag,.sgnag,.toast,.spl-kkg,.smn-kkg').forEach(x=>x.remove())"
