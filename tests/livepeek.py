@@ -22,6 +22,10 @@ async def main():
                 if await pg.locator(f'#m [data-p="{dish}"]').count():
                     await pg.locator(f'#m [data-p="{dish}"]').first.click(); await pg.wait_for_timeout(1500)
                     await pg.screenshot(path=f"{OUT}/{name}-saath-360.png")
+                if veg == "veg":
+                    await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(300)
+                    await pg.evaluate("(()=>{const e=document.getElementById('c-bread');if(e)e.scrollIntoView({block:'start'})})()"); await pg.wait_for_timeout(1200)
+                    await pg.screenshot(path=f"{OUT}/{name}-roti-360.png")
             open(f"{OUT}/{name}.txt", "w").write((await pg.inner_text("#closed") if await pg.locator("#closed").count() else "") + "\n---\n" + "\n".join(log))
             await ctx.close()
         await b.close()
