@@ -2,6 +2,12 @@
 
 ## 📜 Permanent rule (Vikram ji, 15-12-2026)
 Per product only 1-2 photos: the **front** (app + online) and the **back** (online only). Never more, so the GitHub limit is not crossed.
+
+## ⛔ Permanent rule (Vikram ji, 15-12-2026): never another company's pack
+A branded product must never show a photo of another company's pack (the customer would see the wrong product).
+- Rows marked **DO NOT USE** or **WRONG LINK** in a Gemini CSV are skipped. Their photo will come later from the company or be taken in the shop.
+- **SAME BRAND OTHER SIZE**: online gallery only. The app main photo (web/p) changes only if the pack design is exactly the same.
+- **GENERIC**: only for unbranded loose items (paper cup, katori). An unbranded item also never gets a branded pack photo.
 - App: `web/p/<id>.jpg` ≤20 KB, front only, changed only after Vikram ji's yes.
 - Order page: `web/order/g/<id>_1.jpg` (front) and `_2.jpg` (back), each ≤40 KB, loaded only on tap, never in billing.
 - Picks live in `docs/gallery-chunav.json`, applied by `scripts/gallery_apply.py`, guarded by `tests/gallery.py`.
