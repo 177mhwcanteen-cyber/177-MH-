@@ -119,10 +119,11 @@ async def main():
         await pg.screenshot(path=f"{SHOTS}/feed-g-fast.png")
         await pg.click("#cbar"); await pg.wait_for_timeout(500)
         await pg.click('[data-spc="ff-chowmein-h"][data-sv="x"]'); await pg.wait_for_timeout(100)
-        assert "Extra spicy" in await pg.evaluate("spTxt(L.filter(i=>Q[i.id]>0))")
+        assert (await pg.evaluate("JSON.parse(localStorage.mh_spice||'{}')")).get("ff-chowmein-h") == "x"
+        assert await pg.locator('[data-spc="ff-chowmein-h"][data-sv="x"].on').count() == 1
         await pg.screenshot(path=f"{SHOTS}/feed-g-cart.png"); await ctx.close()
         ctx, pg, h = await page(feed={**SAMPLE, "items": SAMPLE["items"] + MELA, "at": NOW}, seg="mh")
-        assert await pg.evaluate("L.filter(i=>stOf(i)==='mh'&&i.c==='mela').length") == 0, "ग्रोसरी में मेला वाले नहीं"
+        assert await pg.locator('#m [data-p="m-chk-kadhai"]').count() == 0 and "Chicken Kadhai" not in await pg.inner_text("#m"), "ग्रोसरी में मेला वाले नहीं"
         await ctx.close()
         await b.close()
     bad = [e for e in errs if "429" not in e]
