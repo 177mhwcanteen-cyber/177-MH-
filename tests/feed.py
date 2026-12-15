@@ -103,6 +103,27 @@ async def main():
         w = await pg.eval_on_selector_all("[data-when]", "a=>a.map(x=>x.dataset.when)")
         assert "Tomorrow 7-9 AM" in w, w
         await pg.screenshot(path=f"{SHOTS}/feed-f-cart.png"); await ctx.close()
+        # G) 15-12 काम 9: Half/Full एक कार्ड, ⏱ 15 min, मेला वाले फ़ास्ट फ़ूड में (दोहरे छिपे), तीखापन नोट में
+        MELA = [{"id": "m-msl-dosa", "n": "MASALA DOSA", "s": 100, "c": "mela", "u": "pc", "k": 1}, {"id": "m-chk-kadhai", "n": "CHICKEN KADHAI", "s": 220, "c": "mela", "u": "pc", "k": 1}]
+        ctx, pg, h = await page(feed={**SAMPLE, "items": SAMPLE["items"] + MELA, "at": NOW}, seg="fast")
+        m = await pg.inner_text("#m")
+        assert "⏱ 15 min" in m and "Chowmein Half" not in m and "Momos Half" not in m, "Half अलग कार्ड नहीं"
+        assert await pg.locator('#m [data-p="m-msl-dosa"]').count() == 0, "मेला का दोहरा मसाला डोसा नहीं"
+        assert await pg.locator('#m [data-p="m-chk-kadhai"]').count() >= 1, "मेला की कढ़ाई फ़ास्ट फ़ूड में"
+        hb = pg.locator('#m [data-hf="ff-chowmein"][data-hv="h"]').first
+        assert await hb.count() and "₹40" in await hb.inner_text()
+        await hb.click(); await pg.wait_for_timeout(200)
+        await pg.locator('#m .t:has([data-hf="ff-chowmein"]) .add').first.click(); await pg.wait_for_timeout(200)
+        cq = await pg.evaluate("JSON.parse(localStorage.mh_cart)")
+        assert cq.get("ff-chowmein-h") == 1 and not cq.get("ff-chowmein"), cq
+        await pg.screenshot(path=f"{SHOTS}/feed-g-fast.png")
+        await pg.click("#cbar"); await pg.wait_for_timeout(500)
+        await pg.click('[data-spc="ff-chowmein-h"][data-sv="x"]'); await pg.wait_for_timeout(100)
+        assert "Extra spicy" in await pg.evaluate("spTxt(L.filter(i=>Q[i.id]>0))")
+        await pg.screenshot(path=f"{SHOTS}/feed-g-cart.png"); await ctx.close()
+        ctx, pg, h = await page(feed={**SAMPLE, "items": SAMPLE["items"] + MELA, "at": NOW}, seg="mh")
+        assert await pg.evaluate("L.filter(i=>stOf(i)==='mh'&&i.c==='mela').length") == 0, "ग्रोसरी में मेला वाले नहीं"
+        await ctx.close()
         await b.close()
     bad = [e for e in errs if "429" not in e]
     assert not bad, bad

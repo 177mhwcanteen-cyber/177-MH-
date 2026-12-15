@@ -230,6 +230,8 @@ html body .hs{align-items:flex-start}/* पट्टी के कार्ड �
 html body .wq button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:2px 0}html body .wq button small{font-size:11px;font-weight:700;opacity:.8}
 .pp .per{font-size:11px;font-weight:700;color:var(--mut);margin-left:1px}.pp em.dl{display:block;font-style:normal;font-size:11px;font-weight:800;line-height:1.1}.pp em.dl.up{color:#b42318}.pp em.dl.dn{color:#15803d}
 .ratl.sxt{margin-top:8px;white-space:normal;color:var(--g)}@media (prefers-color-scheme:dark){.ratl.sxt{color:#86efac}.pp em.dl.up{color:#fca5a5}.pp em.dl.dn{color:#86efac}}
+.spc{display:flex;align-items:center;gap:4px;margin:-2px 0 8px 52px;font-size:14px}.spc button{flex:1;min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:800 12px/1.1 "Mukta",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px}.spc button small{font-size:10.5px;font-weight:700;opacity:.75}.spc button.on{background:#b42318;color:#fff;border-color:#b42318}
+.wq.hf button.on{background:#c2410c;border-color:#c2410c}
 </style></head><body>
 <div class="top"><div class="brand"><img src="../icon.png" alt="" id="logo"><span class="lgo" id="lgo" hidden></span><div><h1 id="ttl">177 Wet Canteen</h1><small id="sub">Barmer</small></div><div class="eta" id="eta"></div><a class="wab cab" id="caf" aria-label="Call the shop" hidden>📞</a><a class="wab" id="waf" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.600-1.700A13 13 0 1 0 16 3z"/><text x="16" y="21.5" text-anchor="middle" font-size="15" fill="#25d366" font-weight="700">✆</text></svg></a><button class="me" id="me" type="button" aria-label="My account">👤</button></div>
 <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search your product…" autocomplete="off" aria-label="Search items"></label></div>
@@ -293,7 +295,7 @@ const TX={mh:[{s:"Grocery & Kitchen",h:"किराना और रसोई",
   ["fdosa","Dosa","🥞",i=>/^ff-dosa/.test(i.id)||has(i,/DOSA/)],["futt","Uttapam","🫓",i=>/^ff-uttapam/.test(i.id)||has(i,/UTTAPAM/)],
   ["fchin","Chowmein & Momos","🍜",i=>/^ff-(chowmein|momos)/.test(i.id)||has(i,/CHOWMEIN|MOMO|NOODLE|MANCHURIAN/)],
   ["fpav","Pav Bhaji","🍛",i=>/^ff-(pav|extra-pav)/.test(i.id)||has(i,/PAV BHAJI|\bPAV\b/)],["fpizza","Pizza","🍕",i=>/^ff-pizza/.test(i.id)||has(i,/PIZZA/)],
-  ["fburg","Burger & Sandwich","🍔",i=>/^ff-(burger|sandwich|dabeli)/.test(i.id)||has(i,/BURGER|SANDWICH|DABELI/)],["fjuice","Fresh Juice & Shakes","🧃",i=>/^ff-juice/.test(i.id)||i.sb==="juice"],["fsnack","Hot Snacks","🥟",i=>i.c==="fast"]]}],
+  ["fburg","Burger & Sandwich","🍔",i=>/^ff-(burger|sandwich|dabeli)/.test(i.id)||has(i,/BURGER|SANDWICH|DABELI/)],["fjuice","Fresh Juice & Shakes","🧃",i=>/^ff-juice/.test(i.id)||i.sb==="juice"],["fcurry","Curries & Roti","🥘",i=>i.c==="mela"&&has(i,/KADHAI|KADAI|ROTI|NAAN|CURRY|PANEER|CHICKEN/)],["fsnack","Hot Snacks","🥟",i=>i.c==="fast"]]}],
  sabji:[{s:"Fresh Vegetables",h:"ताज़ी सब्ज़ियाँ",c:[
   ["basic","Onion, Potato & Tomato","🧅",ID("pyaj aloo tamatar lalaloo lahsun adrak")],["leafy","Leafy Greens & Herbs","🌿",i=>i.c==="patta"],
   ["gourd","Gourds & Cucumber","🥒",ID("lauki toroi karela gilki kaddu kheera parwal kundru tinda")],["beans","Beans, Peas & Okra","🫛",ID("matar beans gwarfali semfali bhindi sahjan")],
@@ -314,7 +316,7 @@ const secs=st=>{const A=TX[st]||TX.mh;return st!=="rasoi"?A:VEG==="nonveg"?[...A
 function ocat(i){if(i._oc)return i._oc;for(const S of TX[stOf(i)]||TX.mh)for(const c of S.c)if(c[3](i))return i._oc=c[0];return i._oc="more"}
 const cinfo=k=>{for(const st in TX)for(const S of TX[st])for(const c of S.c)if(c[0]===k)return [c,S];return [["more","More","🛍️"],{s:""}]};
 const stOn=k=>{if(k==="sabji"&&!SC.pid)return false;/* 🚫 भैरव: सब्ज़ी की दुकान नहीं (07-12) */const o=(CF.stores||{})[k];return k==="mh"?CF.on!==false:k==="fast"?CF.on!==false&&!(o&&o.on===false)&&(L.some(i=>stOf(i)==="fast")||!LM.length):!(o&&o.on===false)};
-const stOf=i=>i.st||(i.c==="fast"?"fast":"mh");
+const stOf=i=>i.st||(i.c==="fast"||i.c==="mela"?"fast":"mh");/* 15-12 काम 9: मेला वाले (कढ़ाई, बर्गर, रोटी…) ग्रोसरी में नहीं, फ़ास्ट फ़ूड में */
 /* 🧾 ऑर्डर किस दुकान का बने: फास्ट फूड = 177 वाला ही (एक बिल, एक पैकेट) · 🚚 डिलीवरी: 177 + सब्ज़ी + फास्ट फूड एक साथ (177 से), रसोई अलग (2 किमी) */
 /* 🧺 12-12 रात (विक्रम जी): "किराना + फास्ट फूड + सब्ज़ी एक ऑर्डर में आएँ तो 177 में एक ही बिल" — सब्ज़ी भी 177 के ऑर्डर में (sx- सामान, 177 ऐप में SSX से उसी भाव पर);
    सब्ज़ी ऐप में अलग नकल (sxMirror) अब नहीं, नहीं तो दोहरा बिल। पुराना अलग तरीका चाहिए तो pub/rates.cfg.sxSplit=true। 🍛 रसोई हमेशा अलग। */
@@ -359,8 +361,19 @@ let RBEST=null;async function loadRasoi(){try{const [r,b]=await Promise.all([fet
 const rbRank=i=>{if(!RBEST)return 0;const k=(i.veg?RBEST.veg:RBEST.nonveg)||[],j=k.indexOf(i.id);return j>=0?j+1:0};
 /* 🎛️ मालिक का कंट्रोल (pub/rates.cfg): rp={id:भाव} · rx=[नई डिश] · hide={i:[id],c:[श्रेणी]} · offer="पट्टी" */
 function mkLR(){if(!RJ)return;const rp=CF.rp||{};LR=[...(RJ.items||[]),...((CF.rx||[]).filter(x=>x&&x.id&&x.n&&+x.s>0).map(x=>({id:x.id,n:String(x.n).toUpperCase().slice(0,40),s:+x.s,u:"pc",veg:!!x.veg,c:x.c||(x.veg?"veg":"nonveg")})))].map(i=>({...i,s:+rp[i.id]>0?+rp[i.id]:i.s,st:"rasoi",p:i.p||"",...(rbRank(i)?{r:rbRank(i)}:{})}))}
+/* 🍜 15-12 काम 9: Half/Full एक ही कार्ड — "X HALF"/id-h वाला सामान अपने Full के कार्ड पर बटन बनता है (अलग कार्ड नहीं); भाव वही जो दुकान के हैं */
+const HFS={};function hfPair(){const byN={},byId={};L.forEach(i=>{delete i.hfH;delete i.hfOf;delete i.dupOf;byId[i.id]=i;if(stOf(i)==="fast"&&i.c!=="mela")byN[String(i.n).replace(/\s*\(.*?\)\s*/g," ").replace(/\b(PLATE|FULL)\b/g,"").replace(/\s+/g," ").trim()]=i});
+  L.forEach(i=>{if(stOf(i)!=="fast")return;const nb=String(i.n).replace(/\s*\(.*?\)\s*/g," ").replace(/\b(PLATE|FULL)\b/g,"").replace(/\s+/g," ").trim();
+    if(/-h$/.test(i.id)||/\bHALF\b/.test(nb)){const f=byId[i.id.replace(/-h$/,"")]||byN[nb.replace(/\bHALF\b/,"").replace(/\s+/g," ").trim()];if(f&&f!==i&&!f.hfH){f.hfH=i.id;i.hfOf=f.id}}
+    else if(i.c==="mela"&&byN[nb]&&byN[nb]!==i)i.dupOf=byN[nb].id})}
+/* 🌶️ 15-12 काम 9: तीखापन (चाइनीज़, पाव भाजी, रसोई की सब्ज़ी/करी) — कार्ट में चुनें, ऑर्डर के नोट में जाता है; भाव पर असर नहीं */
+const SPOK=i=>!!i&&(stOf(i)==="fast"?/^ff-(chowmein|momos|pav-bhaji)/.test(i.id)||(i.c==="mela"&&has(i,/KADHAI|MANCHURIAN|PAV BHAJI|CHOWMEIN/)):stOf(i)==="rasoi"&&["veg","nonveg","fish","biryani"].includes(i.c));
+const SPV=[["l","Less spicy","कम तीखा"],["n","Normal","सामान्य"],["x","Extra spicy","ज़्यादा तीखा"]],SPC=()=>LS.get("mh_spice",{})||{};
+const spcH=i=>{const c=SPC()[i.id]||"n";return `<div class="spc" role="group" aria-label="Spice level · तीखापन">🌶️${SPV.map(([k,e,h])=>`<button type="button" data-spc="${esc(i.id)}" data-sv="${k}" aria-pressed="${c===k}" class="${c===k?"on":""}">${e}<small>${h}</small></button>`).join("")}</div>`};
+const spTxt=I=>{const c=SPC();return I.filter(i=>SPOK(i)&&c[i.id]&&c[i.id]!=="n").map(i=>"🌶 "+TC(i.n)+": "+(c[i.id]==="l"?"Less spicy":"Extra spicy")).join(", ")};
+const listed=i=>!(i&&(i.hfOf||i.dupOf));
 const vis=i=>{const H=CF.hide||{};return !((H.i||[]).includes(i.id)||(H.c||[]).includes(ocat(i)))};
-function build(){mkLR();L=[...LM,...LX,...LR].filter(vis);BST=null;T3=null;Object.keys(Q).forEach(id=>{const i=L.find(x=>x.id===id);if(!i&&(LM.length&&LX.length&&LR.length))delete Q[id]});heads();draw()}
+function build(){mkLR();L=[...LM,...LX,...LR].filter(vis);hfPair();BST=null;T3=null;Object.keys(Q).forEach(id=>{const i=L.find(x=>x.id===id);if(!i&&(LM.length&&LX.length&&LR.length))delete Q[id]});heads();draw()}
 /* 🖼️ 14-12 रात (विक्रम जी): सामान की फोटो पर टैप → उसकी आगे + पीछे की फोटो (order/g/<id>_1.jpg आगे, _2.jpg पीछे, हर एक ≤40 KB), खिसकाकर देखें। 📜 पक्का नियम (विक्रम जी 15-12): हर सामान की ज़्यादा से ज़्यादा 2 फोटो — GitHub की सीमा न टूटे।
    सूची g/index.json ({id: फोटो-गिनती}) पहले टैप पर ही आती है और फोटो loading=lazy — पेज हल्का रहे; ऐप की बिलिंग इन्हें कभी नहीं खोलती */
 /* 📸 15-12 (विक्रम जी): आगे वाली फोटो अब ऐप की मुख्य भी; पुरानी ऐप फोटो g/<id>_old.jpg गैलरी में आख़िरी (g/meta.json "old");
@@ -448,12 +461,12 @@ function qpH(){const R0=LS.get("mh_rq",[]),P=hintW(SEG||"mh").slice(0,8);if(!R0.
 const SZU="(KGS?|GMS?|GRAMS?|G|MLS?|LTRS?|LITRES?|L|PCS?|N)(?![A-Z])",SZf=(n,u)=>{u=u.toUpperCase();return n+" "+(/^K/.test(u)?"kg":/^(G|GM|GMS|GRAM|GRAMS)$/.test(u)?"g":/^ML/.test(u)?"ml":/^(L|LTR|LTRS|LITRE|LITRES)$/.test(u)?"L":"pcs")};
 const SZ=i=>{const t=String(i.n||""),k=new RegExp("(\\d+)\\s*[X×]\\s*(\\d+(?:\\.\\d+)?)\\s*"+SZU,"i").exec(t);if(k)return k[1]+" × "+SZf(k[2],k[3]);
   const m=new RegExp("(\\d+(?:\\.\\d+)?)\\s*"+SZU,"i").exec(t);return m?SZf(m[1],m[2]):""};
-function card(i){const q=Q[i.id]||0,off=i.m>i.s?Math.round((i.m-i.s)/i.m*100):0,out=i.k===0,pk=stOf(i)==="mh"&&i.c!=="mithai"&&i.c!=="fast";
+function card(i){const hv=i.hfH&&L.find(x=>x.id===i.hfH),v=hv&&(HFS[i.id]==="h"||(HFS[i.id]!=="f"&&Q[hv.id]>0&&!Q[i.id]))?hv:i,q=Q[v.id]||0,off=v.m>v.s?Math.round((v.m-v.s)/v.m*100):0,out=v.k===0,pk=stOf(i)==="mh"&&i.c!=="mithai"&&i.c!=="fast";
   /* 🛍️ 12-12 शाम (विक्रम जी: Blinkit/Zomato जैसा): फोटो → छूट का फीता फोटो पर → नाम → हिंदी → साइज़ → नीचे भाव + ADD एक सीध में */
-  const btn=out?`<span class="nostock">Sold out</span>`:q?`<div class="stp"><button type="button" data-m="${esc(i.id)}" aria-label="Less">−</button><span>${["pl","pc","plate"].includes(i.u)?q:fq(q,i.u)}</span><button type="button" data-p="${esc(i.id)}" aria-label="More">+</button></div>`:`<button type="button" class="add" data-p="${esc(i.id)}" ${CF.on===false?"disabled":""}>ADD</button>`;
+  const btn=out?`<span class="nostock">Sold out</span>`:q?`<div class="stp"><button type="button" data-m="${esc(v.id)}" aria-label="Less">−</button><span>${["pl","pc","plate"].includes(v.u)?q:fq(q,v.u)}</span><button type="button" data-p="${esc(v.id)}" aria-label="More">+</button></div>`:`<button type="button" class="add" data-p="${esc(v.id)}" ${CF.on===false?"disabled":""}>ADD</button>`;
   return `<div class="t${out?" out":""}${pk?" pk":""}"><div class="ph" role="img" aria-label="${esc(TC(i.n))}" style="${bg(i)}"${photo(i)?` data-em="${esc(i.em||(cinfo(ocat(i))[0][2])||EM[i.c]||"🛍️")}"`:""}>${photo(i)?"":(i.em||(cinfo(ocat(i))[0][2])||EM[i.c]||"🛍️")}</div>${off>=3?`<span class="off">${off}%<small>OFF</small></span>`:""}
-  <div class="b">${isTop(i)?`<span class="bst">🔥 ${stOf(i)==="fast"?"Most ordered":"Bestseller"}</span>`:i.nw?`<span class="bst nw">🆕 New</span>`:""}<div class="nm">${vegDot(i)}${esc(TC(i.n))}</div>${i.hi?`<div class="hi">${esc(i.hi)}</div>`:""}<div class="un"><span>${PATTA(i)?rs(i.s)+" per kg":i.u==="kg"?"per kg":esc(i.sz||SZ(i)||"1 "+(U[i.u]||i.u))}</span><button type="button" class="fav${FAV().includes(i.id)?" on":""}" data-fav="${esc(i.id)}" aria-label="Favourite">❤️</button></div>${i.u==="kg"&&!out&&stOf(i)==="sabji"?`<div class="wq">${(PATTA(i)?[[.1,"100g"],[.25,"250g"],[.5,"500g"]]:[[.25,"250g"],[.5,"500g"],[1,"1kg"]]).map(([w,l])=>`<button type="button" data-w="${w}" data-wi="${esc(i.id)}" class="${q===w?"on":""}" aria-label="${l} ${rs(i.s*w)}">${l}<small>${rs(i.s*w)}</small></button>`).join("")}</div>`:""}
-  <div class="pr"><div class="pp">${PATTA(i)?`<b>${rs(i.s/10)}<small class="per">/100g</small></b>`:`<b>${rs(i.s)}</b>`}${off?`<s>${rs(i.m)}</s>`:""}${i.y?`<em class="dl ${i.s>i.y?"up":"dn"}" title="कल ₹${i.y}">${i.s>i.y?"▲":"▼"}₹${Math.round(Math.abs(i.s-i.y)*100)/100}${PATTA(i)?"/kg":""}</em>`:""}</div>${btn}</div></div></div>`}
+  <div class="b">${isTop(i)?`<span class="bst">🔥 ${stOf(i)==="fast"?"Most ordered":"Bestseller"}</span>`:i.nw?`<span class="bst nw">🆕 New</span>`:""}<div class="nm">${vegDot(i)}${esc(TC(i.n))}</div>${i.hi?`<div class="hi">${esc(i.hi)}</div>`:""}<div class="un"><span>${PATTA(i)?rs(i.s)+" per kg":i.u==="kg"?"per kg":esc(v.sz||SZ(v)||"1 "+(U[v.u]||v.u))}${stOf(i)==="fast"?` · ⏱ 15 min`:""}</span><button type="button" class="fav${FAV().includes(i.id)?" on":""}" data-fav="${esc(i.id)}" aria-label="Favourite">❤️</button></div>${i.u==="kg"&&!out&&stOf(i)==="sabji"?`<div class="wq">${(PATTA(i)?[[.1,"100g"],[.25,"250g"],[.5,"500g"]]:[[.25,"250g"],[.5,"500g"],[1,"1kg"]]).map(([w,l])=>`<button type="button" data-w="${w}" data-wi="${esc(i.id)}" class="${q===w?"on":""}" aria-label="${l} ${rs(i.s*w)}">${l}<small>${rs(i.s*w)}</small></button>`).join("")}</div>`:""}${hv?`<div class="wq hf" role="group" aria-label="Full or Half">${[[i,"Full"],[hv,"Half"]].map(([x,l])=>`<button type="button" data-hf="${esc(i.id)}" data-hv="${x===hv?"h":"f"}" class="${x===v?"on":""}" aria-pressed="${x===v}">${l}<small>${rs(x.s)}</small></button>`).join("")}</div>`:""}
+  <div class="pr"><div class="pp">${PATTA(i)?`<b>${rs(i.s/10)}<small class="per">/100g</small></b>`:`<b>${rs(v.s)}</b>`}${off?`<s>${rs(v.m)}</s>`:""}${i.y?`<em class="dl ${i.s>i.y?"up":"dn"}" title="कल ₹${i.y}">${i.s>i.y?"▲":"▼"}₹${Math.round(Math.abs(i.s-i.y)*100)/100}${PATTA(i)?"/kg":""}</em>`:""}</div>${btn}</div></div></div>`}
 /* 🧩 श्रेणी-टाइलें: हर हिस्से में 2×2 फोटो + "+N more" (Blinkit जैसा) */
 function tiles(F){return secs(SEG).map(S=>{const cs=S.c.map(c=>[c,F.filter(i=>ocat(i)===c[0])]).filter(x=>x[1].length);if(!cs.length)return "";
   const n=cs.length,c3=n>=3&&(3-n%3)%3<(4-n%4)%4;/* 📐 14-12: 5 कार्ड = 3+2 (4+1 में बीच में ख़ाली जगह दिखती थी) */
@@ -514,7 +527,7 @@ const POP=(a,b)=>(a.k===0)-(b.k===0)||popK(a)-popK(b);
 function bests(){if(BST)return BST;BST=new Set(CF.top||[]);const G={},A=L.filter(i=>i.k!==0&&rkOf(i)>0&&i.pn!==-1).sort(POP);
   A.forEach(i=>{const k=stOf(i)+"|"+ocat(i);G[k]=(G[k]||0)+1;if(G[k]<=3&&rkOf(i)<=80)BST.add(i.id)});/* बहुत नीचे वाले क्रम पर "Bestseller" नहीं */["mh","fast"].forEach(st=>A.filter(i=>stOf(i)===st).slice(0,12).forEach(i=>BST.add(i.id)));return BST}
 /* 15-12 (विक्रम जी): "🔥" बिल्ला हर कार्ड पर नहीं — सिर्फ़ हर दुकान के सबसे ज़्यादा बिकने वाले 3 पर (शीर्षक में लिखा ही है) */
-let T3=null;const isTop=i=>{if(!T3){T3=new Set();["mh","fast","sabji"].forEach(st=>L.filter(x=>stOf(x)===st&&x.k!==0&&rkOf(x)>0&&x.pn!==-1).sort(POP).slice(0,3).forEach(x=>T3.add(x.id)));
+let T3=null;const isTop=i=>{if(!T3){T3=new Set();["mh","fast","sabji"].forEach(st=>L.filter(x=>listed(x)&&stOf(x)===st&&x.k!==0&&rkOf(x)>0&&x.pn!==-1).sort(POP).slice(0,3).forEach(x=>T3.add(x.id)));
     L.filter(x=>stOf(x)==="rasoi"&&x.k!==0&&rkOf(x)>0&&(VEG==="nonveg"?!x.veg:x.veg)).sort(POP).slice(0,3).forEach(x=>T3.add(x.id))/* रसोई: वेज में वेज के टॉप 3, नॉन-वेज में नॉन-वेज के */}return T3.has(i.id)};
 /* 🔎 खोज: हिंदी + अंग्रेज़ी + ग़लत वर्तनी (atta / aata / आटा, tel / तेल / oil) — पहले नाम का मेल, फिर उन्हीं में बिक्री-क्रम */
 const SYN=[["oil","tel","तेल"],["atta","flour","आटा"],["rice","chawal","chaval","चावल"],["sugar","cheeni","chini","चीनी","शक्कर"],["salt","namak","नमक"],["milk","doodh","dudh","दूध"],["ghee","घी"],["dal","दाल"],["curd","dahi","दही"],["soap","sabun","साबुन"],["turmeric","haldi","हल्दी"],["chilli","chili","mirch","mirchi","मिर्च","मिर्ची"],["tea","chai","चाय"],["biscuit","biskut","बिस्कुट"],["paneer","पनीर"],["sweets","mithai","मिठाई"],["water","pani","पानी"],["butter","makhan","मक्खन"],["bread","ब्रेड"],["onion","pyaj","pyaz","प्याज"],["potato","aloo","alu","आलू"],["tomato","tamatar","टमाटर"],["masala","spices","मसाला"],["namkeen","नमकीन"],["chocolate","choco","चॉकलेट"],["noodles","maggi","मैगी"],["besan","बेसन"],["maida","मैदा"],["suji","rava","rawa","सूजी"],["jaggery","gud","गुड़","गुड"],["icecream","आइसक्रीम"],["detergent","surf","सर्फ"],["toothpaste","manjan","मंजन"],["shampoo","शैम्पू"],["coffee","कॉफी"],["juice","जूस"],["egg","anda","अंडा"],
@@ -608,7 +621,7 @@ function sChips(TK){if(!TK)return "";const o=Object.keys(STS).filter(stOn).map(k
 let rqT=0;function rqSave(q){clearTimeout(rqT);rqT=setTimeout(()=>{const v=String(q||"").trim().toLowerCase().slice(0,30);if(v.length<2)return;const R0=LS.get("mh_rq",[]).filter(x=>x!==v);R0.unshift(v);LS.set("mh_rq",R0.slice(0,5))},1500)}
 function missRec(q){const v=String(q||"").trim().toLowerCase().slice(0,30);if(v.length<2)return;const M=LS.get("mh_miss",[]).filter(x=>x!==v);M.unshift(v);LS.set("mh_miss",M.slice(0,20))}
 function askH(q){const w=waPh();return w?`<div class="ask"><b>🙋 Can't find "${esc(q)}"?</b><span>हमें बताइए — हम मँगवाने की कोशिश करेंगे</span><a class="big wa" href="https://wa.me/91${w}?text=${encodeURIComponent("Hello "+STS.mh.n+", please arrange: "+q)}" target="_blank" rel="noopener">💬 Ask on WhatsApp</a></div>`:""}
-const vegOk=i=>!(i&&stOf(i)==="rasoi"&&VEG==="veg"&&!i.veg);
+const vegOk=i=>listed(i)&&!(i&&stOf(i)==="rasoi"&&VEG==="veg"&&!i.veg);
 /* 🫓🥤 15-12 (विक्रम जी): कार्ट में रसोई की सब्ज़ी/करी हो तो "रोटी भी लें?" — Butter Tandoori Roti, Butter Naan (rasoi-best.json की roti) + एक कोल्ड ड्रिंक (177 की, बिल अलग)।
    नीचे कार्ट-पट्टी के ऊपर छोटी पट्टी (#rsg) और कार्ट के अंदर भी; पेज के ऊपर कोल्ड ड्रिंक नहीं */
 /* 🍽️ 15-12 (विक्रम जी): "साथ में अक्सर लिया जाता है" — रसोई के असली बिलों से (web/order/rasoi-saath.json: items[id].saath, items[id].roti, nvAlso, popular)।
@@ -663,6 +676,7 @@ document.addEventListener("click",e=>{const sb=e.target.closest("[data-st]"),vb=
   if(sb&&!e.target.closest("#ov")){SEG=sb.dataset.st;LS.set("mh_seg",SEG);cat="all";qs="";const q=$("#q");if(q)q.value="";heads();draw();scrollTo({top:0,behavior:"smooth"});return}
   if(vb){VEG=vb.dataset.veg;LS.set("mh_veg",VEG);T3=null;close();heads();draw();return}
   const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");
+  const hb=e.target.closest("[data-hf]");if(hb){HFS[hb.dataset.hf]=hb.dataset.hv;draw();return}
   const w=e.target.closest("[data-w]");if(w&&CF.on!==false){Q[w.dataset.wi]=+w.dataset.w;LS.set("mh_cart",Q);draw();return}
   if(p||m){const id=(p||m).dataset[p?"p":"m"];bump(id,p?1:-1);if(p&&/^rs-/.test(id)&&!(e.target.closest("#rsg"))){const i=L.find(x=>x.id===id);if(i&&i.c!=="bread"&&i.c!=="extra"){SGL=id;try{sessionStorage.removeItem("rsgx")}catch(y){}}if(i){SGV=1;SGY=scrollY}}if(e.target.closest("#ov"))cart();else draw();return}
   const ss=e.target.closest("[data-sst]");if(ss){SEG=ss.dataset.sst;LS.set("mh_seg",SEG);cat="all";heads();draw();scrollTo({top:0,behavior:"smooth"});return}
@@ -685,7 +699,7 @@ function cart(){const I=L.filter(i=>Q[i.id]>0);if(!I.length){close();draw();retu
   const minOk=sub>=min,GS=Object.keys(STS).filter(k=>I.some(i=>stOf(i)===k));
   const DV=[...new Set(GS.map(dlv))];
   sheet("🛒 Your cart",`${DV.length>1?`<div class="dlv2" role="note"><b>🚚 These will be 2 separate deliveries</b><span>यह दो अलग डिलीवरी होंगी</span><small>1️⃣ 177 Canteen — ${GS.filter(k=>dlv(k)==="mh").map(k=>STS[k].t.toLowerCase()).join(", ")} · 2️⃣ Marwar Rasoi — food (2 km away, cooked fresh). Each comes with its own bill.</small></div>`:GS.length>1?`<p class="hint" style="margin:0 2px 8px">${ONE()?"📦 One order · one bill — packed together at 177 Canteen.":"📦 One delivery — packed together at 177 Canteen, with a separate bill for each shop."}</p>`:""}${GS.map(k=>{const G=I.filter(i=>stOf(i)===k);return `<div class="box"><h3 class="csh">${STS[k].ic} ${esc(STS[k].n)}<span>${rs(G.reduce((a,i)=>a+Q[i.id]*i.s,0))}</span></h3><p class="eta2">${ETA2(k)}</p>${G.map(i=>`<div class="ci"><div class="ph" style="${bg(i)}"${photo(i)?` data-em="${esc(i.em||EM[i.c]||"🛍️")}"`:""}>${photo(i)?"":(i.em||EM[i.c]||"🛍️")}</div><div><div class="nm">${esc(i.n)}</div><div class="un">${rs(i.s)} / ${U[i.u]||i.u}</div></div>
-    <div class="stp"><button type="button" data-m="${esc(i.id)}">−</button><span>${fq(Q[i.id],i.u)}</span><button type="button" data-p="${esc(i.id)}">+</button></div><div class="amt">${rs(Q[i.id]*i.s)}</div></div>`).join("")}</div>`}).join("")}
+    <div class="stp"><button type="button" data-m="${esc(i.id)}">−</button><span>${fq(Q[i.id],i.u)}</span><button type="button" data-p="${esc(i.id)}">+</button></div><div class="amt">${rs(Q[i.id]*i.s)}</div></div>${SPOK(i)?spcH(i):""}`).join("")}</div>`}).join("")}
   ${addonH()}<div class="box bill"><h3>🧾 Your bill</h3>${GS.map(k=>`<div class="row"><span>${STS[k].ic} ${esc(STS[k].n)}</span><span>${rs(I.filter(i=>stOf(i)===k).reduce((a,i)=>a+Q[i.id]*i.s,0))}</span></div>`).join("")}<div class="row"><span>Items total</span><span>${rs(sub)}</span></div>
     ${mode()==="d"?`<div class="row"><span>Delivery fee</span>${fe?`<span>${rs(fe)}</span>`:`<span class="fr">FREE</span>`}</div>`:""}
     ${dc?`<div class="row"><span>🎟️ Coupon ${esc(String(me.cp).toUpperCase())}</span><span class="fr">− ${rs(dc)}</span></div>`:""}
@@ -713,6 +727,7 @@ function cart(){const I=L.filter(i=>Q[i.id]>0);if(!I.length){close();draw();retu
   sc.addEventListener("click",e=>{const t=e.target;let b;
     if(t.closest("[data-chacc]")){keep();welcome(true);return}
     if((b=t.closest("[data-mode]"))){keep();MODE=b.dataset.mode;LS.set("mh_mode",MODE);cart();return}
+    if((b=t.closest("[data-spc]"))){const c=SPC();c[b.dataset.spc]=b.dataset.sv;LS.set("mh_spice",c);b.parentNode.querySelectorAll("button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))});return}
     if((b=t.closest("[data-when]"))){me.when=b.dataset.when;keep();b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));return}
     if((b=t.closest("[data-pay]"))){me.pay=b.dataset.pay;keep();b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const h=$("#payh");if(h)h.textContent=PAYH();return}
     if(t.closest("[data-aded]")){ADED=true;cart();return}
@@ -726,7 +741,7 @@ async function place(){let A=ACC();
     if(nm0.length<2){toast("Please write your name · अपना नाम लिखें");$("#cnm")&&$("#cnm").focus();return}
     if(ph0.length!==10||!/^[6-9]/.test(ph0)){toast("Enter a valid 10-digit mobile number");$("#cph")&&$("#cph").focus();return}
     LS.set("mh_acc",{nm:nm0,ph:ph0,ts:Date.now()});me.nm=nm0;me.ph=ph0;delete me.dnm;delete me.dph;LS.set("mh_me",me);A=ACC();meBtn();favFetch(ph0)}
-  const nm=A.nm,ph=A.ph,g=id=>($("#"+id)?$("#"+id).value.trim():""),nt=g("nt"),alt=g("alt").replace(/\D/g,"").slice(-10);
+  const nm=A.nm,ph=A.ph,g=id=>($("#"+id)?$("#"+id).value.trim():""),nt=[g("nt"),spTxt(L.filter(i=>Q[i.id]>0))].filter(Boolean).join(" · "),alt=g("alt").replace(/\D/g,"").slice(-10);
   const qt=$("#qt")?g("qt"):me.qt||"",un=$("#un")?g("un"):me.un||"",ar=$("#ad")?g("ad"):me.ad||"",ad=[qt?"Qtr "+qt:"",un?"Unit "+un:"",ar].filter(Boolean).join(" · ");
   /* विक्रम जी 15-11: क्वार्टर / यूनिट / पता — कोई भी एक काफ़ी; काम अटके नहीं */
   if(mode()==="d"&&!qt&&!un&&!ar){toast("Please write your Quarter, Unit or Address — any one");if($("#qt"))$("#qt").focus();return}
