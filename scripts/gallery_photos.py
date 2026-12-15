@@ -335,14 +335,15 @@ def csv_mode(repo, out, name):
         got = []
         for kind, urls in (("front", [img, r.get("backup_image_url", "")] + offs), ("back", back[:1])):
             urls = [u for u in urls if re.match(r"https?://", u)]
-            if kind == "front" and re.match(r"https?://", page):
-                urls.append("PAGE")
+            if kind == "front":  # पेज की पहली फोटो: page_url, फिर backup_page_url (DEEP229, विक्रम जी 15-12)
+                urls += [("PAGE", pu) for pu in dict.fromkeys((page, r.get("backup_page_url", ""))) if re.match(r"https?://", pu)]
             for u in urls:
                 pg = page
-                if u == "PAGE":
-                    pause(); gl, why = gallery_links(page, it.get("name", "")); rec["pages"][page] = why or f"{len(gl)} फोटो-लिंक"
+                if isinstance(u, tuple):
+                    pg = u[1]
+                    pause(); gl, why = gallery_links(pg, it.get("name", "")); rec["pages"][pg] = why or f"{len(gl)} फोटो-लिंक"
                     if not gl:
-                        rec.setdefault("csvrej", {})[page] = why or "पेज पर फोटो नहीं"; break
+                        rec.setdefault("csvrej", {})[pg] = why or "पेज पर फोटो नहीं"; continue
                     u = gl[0]
                 old = next((f for f in have if f["url"] == u), None)
                 if old:
