@@ -1377,7 +1377,8 @@
  "b8906033571802": {
   "aage": "b8906033571802_1.jpg",
   "batch": "SET-07",
-  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)"
+  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)",
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv"
  },
  "b8903553831379": {
   "aage": "b8903553831379_1.jpg",
@@ -1605,7 +1606,8 @@
  "g-tapi-imali-ball-toffee-jar-125-loose-1-p-pc": {
   "aage": "g-tapi-imali-ball-toffee-jar-125-loose-1-p-pc_1.jpg",
   "batch": "SET-09",
-  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)"
+  "haan": "15-12 विक्रम जी: लगाओ (सारे सेट की जाँच-शीट, 266 सामान)",
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv"
  },
  "g-transparent-tape-small-roll": {
   "aage": "g-transparent-tape-small-roll_1.jpg",
@@ -1713,5 +1715,15 @@
   "name": "LIFEBUOY GERM GUARD PRO SOAP ₹10",
   "csv": "photo-links-PERPLEXITY02-GEMINI.csv",
   "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY02-GEMINI.csv (Claude ने जाँची)"
+ },
+ "b8901088705639": {
+  "name": "NIHAR SHANTI AMLA BADAM HAIR OIL 62 ML",
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv",
+  "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY03-GEMINI.csv (Claude ने जाँची)"
+ },
+ "g-silver-dona-pack-40": {
+  "name": "SILVER FOIL DONA BOWL PACKET (40 PC)",
+  "csv": "photo-links-PERPLEXITY03-GEMINI.csv",
+  "haan": "2026-12-15 विक्रम जी: photo-links-PERPLEXITY03-GEMINI.csv (Claude ने जाँची)"
  }
 }
