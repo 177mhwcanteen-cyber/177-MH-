@@ -469,7 +469,7 @@ function chooser(){const A=Object.entries(STS).filter(([k])=>stOn(k)),ok=i=>i&&i
   ${CF.offer?`<div class="deal"><span>🎁</span><div><small>Deal of the day · आज का ऑफ़र</small><b>${esc(String(CF.offer).slice(0,90))}</b></div></div>`:""}
   ${row("🔥 Bestsellers <small>सबसे ज़्यादा बिकने वाले</small>",best,"h-best")}
   ${row("🏷️ Offers <small>MRP से कम में</small>",off,"h-off")}
-  <div class="trust2"><span>🛵 Free delivery</span><span>⚡ ${+CF.eta||30} min</span>${hrs?`<span>🕖 ${hrs}</span>`:""}${ph?`<a href="tel:+91${ph}">📞 ${ph}</a>`:""}<span>✅ Wrong item? We replace it · गलत सामान बदलेंगे</span></div>`}
+  <div class="trust2"><span>🛵 Free delivery</span><span>⚡ ${+CF.eta||30} min</span>${hrs?`<span>🕖 ${hrs}</span>`:""}${ph?`<a href="tel:+91${ph}">📞 ${ph}</a>`:""}</div>`}
 /* 🖼️ फोटो तभी आए जब स्क्रीन पर आने वाली हो (सस्ते फोन/धीमे नेट पर तेज़) */
 /* 🖼️ 02-12 (विक्रम जी, ऐप जैसा): फोटो पहले चुपचाप लोड — आ गई तो दिखे (खड़ी/चौकोर = पूरा खाना भरे, लेटी = पूरी दिखे);
    न आए (टूटा लिंक) तो इमोजी; फोटो के ऊपर कभी इमोजी नहीं */
