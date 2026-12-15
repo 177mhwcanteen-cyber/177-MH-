@@ -1,2 +1,2 @@
-PASS ordershot
-PASS stores
+PASS livepeek
+PASS testorder
