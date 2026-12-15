@@ -1,1 +1,13 @@
+PASS dbc
+PASS delta
+PASS feed
+PASS gallery
+PASS khoj
 PASS online
+PASS orail
+PASS ordershot
+PASS photo
+PASS rank
+PASS reads
+PASS ring
+FAIL stores —            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError: 6 
