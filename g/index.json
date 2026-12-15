@@ -10009,20 +10009,60 @@
  },
  "b8901393024630": {
   "name": "MENTOS RAINBOW STICK",
-  "files": [],
+  "files": [
+   {
+    "f": "b8901393024630_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/xl/40094200_13-mentos-rainbow-assorted-flavour-chewy-candy-stick.jpg",
+    "page": "https://www.bigbasket.com/pd/40094200/mentos-rainbow-assorted-flavour-chewy-candy-stick-364-g/",
+    "host": "www.bigbasket.com",
+    "w": 600,
+    "h": 600,
+    "kb": 20.8,
+    "dh": "0000000501000000",
+    "sha": "eef77c7b",
+    "ts": 1797305936
+   },
+   {
+    "f": "b8901393024630_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40094200-3_14-mentos-rainbow-assorted-flavour-chewy-candy-stick.jpg",
+    "page": "https://www.bigbasket.com/pd/40094200/mentos-rainbow-assorted-flavour-chewy-candy-stick-364-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.7,
+    "dh": "4941597961410949",
+    "sha": "90bc8f0e",
+    "ts": 1797305988
+   },
+   {
+    "f": "b8901393024630_3.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40094200-4_12-mentos-rainbow-assorted-flavour-chewy-candy-stick.jpg",
+    "page": "https://www.bigbasket.com/pd/40094200/mentos-rainbow-assorted-flavour-chewy-candy-stick-364-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.7,
+    "dh": "7957575777576169",
+    "sha": "41b4acfd",
+    "ts": 1797306011
+   }
+  ],
   "pages": {
-   "https://www.bigbasket.com/pd/40094200/mentos-rainbow-assorted-flavour-chewy-candy-stick-364-g/": "HTTP 403",
+   "https://www.bigbasket.com/pd/40094200/mentos-rainbow-assorted-flavour-chewy-candy-stick-364-g/": "12 फोटो-लिंक",
    "https://world.openfoodfacts.org/product/8901393024630/mentos": "1 फोटो-लिंक"
   },
   "rej": {
-   "https://www.bbassets.com/media/uploads/p/l/40094200_1-mentos-rainbow-assorted-flavour-chewy-candy-stick-364-g.jpg": "HTTP 404",
-   "https://www.bbassets.com/media/uploads/p/l/40094200_2-mentos-rainbow-assorted-flavour-chewy-candy-stick-364-g.jpg": "HTTP 404",
-   "https://www.bbassets.com/media/uploads/p/l/40094200_3-mentos-rainbow-assorted-flavour-chewy-candy-stick-364-g.jpg": "HTTP 404",
-   "https://www.bbassets.com/media/uploads/p/l/40094200_1.jpg": "HTTP 404",
-   "https://www.bbassets.com/media/uploads/p/l/40094200_2.jpg": "HTTP 404",
-   "https://images.openfoodfacts.org/images/products/890/139/302/4630/front_en.3.200.jpg": "300px से छोटी (150×200)"
+   "https://images.openfoodfacts.org/images/products/890/139/302/4630/front_en.3.200.jpg": "300px से छोटी (150×200)",
+   "https://www.bbassets.com/media/uploads/p/l/40094200_13-mentos-rainbow-assorted-flavour-chewy-candy-stick.jpg?tr=w-500,h-500,q-80": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40094200_13-mentos-rainbow-assorted-flavour-chewy-candy-stick.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/xxl/40094200_13-mentos-rainbow-assorted-flavour-chewy-candy-stick.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/l/40094200-2_14-mentos-rainbow-assorted-flavour-chewy-candy-stick.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/xl/40094200-2_14-mentos-rainbow-assorted-flavour-chewy-candy-stick.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/xxl/40094200-2_14-mentos-rainbow-assorted-flavour-chewy-candy-stick.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/xl/40094200-3_14-mentos-rainbow-assorted-flavour-chewy-candy-stick.jpg": "दोहरी फोटो",
+   "https://www.bbassets.com/media/uploads/p/xxl/40094200-3_14-mentos-rainbow-assorted-flavour-chewy-candy-stick.jpg": "दोहरी फोटो"
   },
-  "why": "कोई फोटो नहीं मिली"
+  "why": ""
  },
  "g-murena-gajak-450-g-pouch-shrinath": {
   "name": "MURENA GAJAK 450 G (SHRINATH)",
@@ -11595,12 +11635,25 @@
  },
  "b8904227349589": {
   "name": "ZED BLACK SANDAL PREMIUM DHOOP STICKS 9 STICKS",
-  "files": [],
+  "files": [
+   {
+    "f": "b8904227349589_1.jpg",
+    "url": "https://5.imimg.com/data5/SELLER/Default/2025/12/566107265/RF/BR/PJ/255161625/sandal-wood-incense-stick-500x500.jpg",
+    "page": "https://www.indiamart.com/proddetail/zed-black-sandal-wood-incense-stick-2858089922262.html",
+    "host": "www.indiamart.com",
+    "w": 382,
+    "h": 500,
+    "kb": 24.3,
+    "dh": "070f0606060e0e06",
+    "sha": "e93592dc",
+    "ts": 1797306378
+   }
+  ],
   "pages": {
-   "https://www.indiamart.com/proddetail/zed-black-sandal-wood-incense-stick-2858089922262.html": "HTTP 429"
+   "https://www.indiamart.com/proddetail/zed-black-sandal-wood-incense-stick-2858089922262.html": "1 फोटो-लिंक"
   },
   "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "why": ""
  },
  "g-zuixua-white-permanent-marker-0637-pc": {
   "name": "ZUIXUA WHITE PERMANENT MARKER 0637",
@@ -11666,7 +11719,8 @@
    "https://www.flipkart.com/20-20-dry-fruits-pistachios-250-g-pistachios/p/itm0b54acb8247da": "1 फोटो-लिंक"
   },
   "rej": {
-   "https://rukminim3.flixcart.com/image/300/300/xif0q/nut-dry-fruit/o/a/l/250-pistachios-250-g-1-pouch-20-20-dry-fruits-original-imahgzpfzhxgkxmy.jpeg": "300px से छोटी (300×217)"
+   "https://rukminim3.flixcart.com/image/300/300/xif0q/nut-dry-fruit/o/a/l/250-pistachios-250-g-1-pouch-20-20-dry-fruits-original-imahgzpfzhxgkxmy.jpeg": "300px से छोटी (300×217)",
+   "https://rukminim2.flixcart.com/image/300/300/xif0q/nut-dry-fruit/o/a/l/250-pistachios-250-g-1-pouch-20-20-dry-fruits-original-imahgzpfzhxgkxmy.jpeg": "300px से छोटी (300×217)"
   },
   "why": "कोई फोटो नहीं मिली"
  },
@@ -11864,7 +11918,20 @@
  },
  "b0820294212237": {
   "name": "BC BIKANERI BHUJIA 400G",
-  "files": [],
+  "files": [
+   {
+    "f": "b0820294212237_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/082/029/421/2237/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/0820294212237",
+    "host": "world.openfoodfacts.org",
+    "w": 4064,
+    "h": 2190,
+    "kb": 37.6,
+    "dh": "0063416011316300",
+    "sha": "b317d27f",
+    "ts": 1797306578
+   }
+  ],
   "pages": {
    "https://shoponline.bt/products/bc-bikaneri-bhujia-180g-copy": "3 फोटो-लिंक",
    "https://www.flipkart.com/bhikharam-chandmal-bikaneri-bhujia-sev/p/itm3bddf2277007a": "छोड़ा — दूसरी जगह से काफ़ी फोटो"
@@ -11872,9 +11939,10 @@
   "rej": {
    "http://shoponline.bt/cdn/shop/files/images_cd3edfb9-9f92-4bf0-83b0-415fb12cbf8e_1200x1200.jpg?v=1760502526": "300px से छोटी (225×225)",
    "https://shoponline.bt/cdn/shop/files/images_cd3edfb9-9f92-4bf0-83b0-415fb12cbf8e_1200x1200.jpg?v=1760502526": "300px से छोटी (225×225)",
-   "https://cdn.shopify.com/s/files/1/0271/2567/8193/files/images_cd3edfb9-9f92-4bf0-83b0-415fb12cbf8e.jpg?v=1760502526": "300px से छोटी (225×225)"
+   "https://cdn.shopify.com/s/files/1/0271/2567/8193/files/images_cd3edfb9-9f92-4bf0-83b0-415fb12cbf8e.jpg?v=1760502526": "300px से छोटी (225×225)",
+   "https://images.openfoodfacts.org/images/products/082/029/421/2237/front_de.4.400.jpg": "300px से छोटी (400×216)"
   },
-  "why": "कोई फोटो नहीं मिली"
+  "why": ""
  },
  "b0820294212862": {
   "name": "BC KHATTA MEETHA NAMKEEN 400G",
@@ -11925,7 +11993,8 @@
    "https://www.flipkart.com/bhikharam-chandmal-masala-boondi-150g-pack-2/p/itmfb674f6d4f420": "1 फोटो-लिंक"
   },
   "rej": {
-   "https://rukminim3.flixcart.com/image/300/300/kbwjvrk0/snack-savourie/t/j/j/300-masala-boondi-150g-pack-of-2-pouch-bhikharam-chandmal-original-imaft5zfw8a3zdsv.jpeg": "300px से छोटी (300×198)"
+   "https://rukminim3.flixcart.com/image/300/300/kbwjvrk0/snack-savourie/t/j/j/300-masala-boondi-150g-pack-of-2-pouch-bhikharam-chandmal-original-imaft5zfw8a3zdsv.jpeg": "300px से छोटी (300×198)",
+   "https://rukminim2.flixcart.com/image/300/300/kbwjvrk0/snack-savourie/t/j/j/300-masala-boondi-150g-pack-of-2-pouch-bhikharam-chandmal-original-imaft5zfw8a3zdsv.jpeg": "300px से छोटी (300×198)"
   },
   "why": "कोई फोटो नहीं मिली"
  },
@@ -12919,7 +12988,44 @@
  },
  "b8906003511388": {
   "name": "JALANI JALJIRA 20 G",
-  "files": [],
+  "files": [
+   {
+    "f": "b8906003511388_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/600/351/1388/front_en.11.400.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906003511388",
+    "host": "world.openfoodfacts.org",
+    "w": 301,
+    "h": 400,
+    "kb": 29.0,
+    "dh": "2f372f2d2d2f1d39",
+    "sha": "22a6b069",
+    "ts": 1797307274
+   },
+   {
+    "f": "b8906003511388_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/600/351/1388/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906003511388",
+    "host": "world.openfoodfacts.org",
+    "w": 1848,
+    "h": 428,
+    "kb": 32.2,
+    "dh": "000003576f020000",
+    "sha": "0430991f",
+    "ts": 1797307282
+   },
+   {
+    "f": "b8906003511388_3.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/600/351/1388/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906003511388",
+    "host": "world.openfoodfacts.org",
+    "w": 2145,
+    "h": 2095,
+    "kb": 37.4,
+    "dh": "4149694f4d4d2919",
+    "sha": "06bf0a33",
+    "ts": 1797307290
+   }
+  ],
   "pages": {
    "https://www.navjeevanplus.com/product/jalani-jaljira-20g": "HTTP 403",
    "https://nainji.in/product/jalani-jaljira-20gm/": "3 फोटो-लिंक"
@@ -12929,7 +13035,7 @@
    "https://i0.wp.com/nainji.in/wp-content/uploads/2025/05/25463169-1746281946410.jpg?fit=292%2C355&#038;ssl=1": "300px से छोटी (292×355)",
    "https://i0.wp.com/nainji.in/wp-content/uploads/2025/05/25463169-1746281955171.jpg?fit=292%2C390&#038;ssl=1": "300px से छोटी (292×390)"
   },
-  "why": "कोई फोटो नहीं मिली"
+  "why": ""
  },
  "b8906003511869": {
   "name": "JALANI NIMBU PANI 30 G",
@@ -14115,12 +14221,12 @@
    "https://in.openfoodfacts.org/product/8901652140231/priyagold-classic-creme-orange-flavoured-biscuits": "1 फोटो-लिंक"
   },
   "rej": {
+   "https://images.openfoodfacts.org/images/products/890/165/214/0231/front_en.3.200.jpg": "300px से छोटी (200×92)",
    "https://www.bbassets.com/media/uploads/p/l/70000423_1-priyagold-sandwich-creme-biscuits-orange-400-g-pouch.jpg": "HTTP 404",
    "https://www.bbassets.com/media/uploads/p/l/70000423_2-priyagold-sandwich-creme-biscuits-orange-400-g-pouch.jpg": "HTTP 404",
    "https://www.bbassets.com/media/uploads/p/l/70000423_3-priyagold-sandwich-creme-biscuits-orange-400-g-pouch.jpg": "HTTP 404",
    "https://www.bbassets.com/media/uploads/p/l/70000423_1.jpg": "HTTP 404",
-   "https://www.bbassets.com/media/uploads/p/l/70000423_2.jpg": "HTTP 404",
-   "https://images.openfoodfacts.org/images/products/890/165/214/0231/front_en.3.200.jpg": "300px से छोटी (200×92)"
+   "https://www.bbassets.com/media/uploads/p/l/70000423_2.jpg": "HTTP 404"
   },
   "why": "कोई फोटो नहीं मिली"
  },
@@ -14975,7 +15081,20 @@
  },
  "b8902102194934": {
   "name": "UJALA SUPREME",
-  "files": [],
+  "files": [
+   {
+    "f": "b8902102194934_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/210/219/4934/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8902102194934",
+    "host": "world.openfoodfacts.org",
+    "w": 1744,
+    "h": 3264,
+    "kb": 39.1,
+    "dh": "16060a0e161e1616",
+    "sha": "4634cdf8",
+    "ts": 1797308221
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/286560/ujala-supreme-250-ml/": "HTTP 403"
   },
@@ -14984,9 +15103,10 @@
    "https://www.bbassets.com/media/uploads/p/l/286560_2-ujala-supreme-250-ml.jpg": "HTTP 404",
    "https://www.bbassets.com/media/uploads/p/l/286560_3-ujala-supreme-250-ml.jpg": "HTTP 404",
    "https://www.bbassets.com/media/uploads/p/l/286560_1.jpg": "HTTP 404",
-   "https://www.bbassets.com/media/uploads/p/l/286560_2.jpg": "HTTP 404"
+   "https://www.bbassets.com/media/uploads/p/l/286560_2.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/210/219/4934/front_en.3.400.jpg": "300px से छोटी (214×400)"
   },
-  "why": "कोई फोटो नहीं मिली"
+  "why": ""
  },
  "b8901491435109": {
   "name": "UNCLE CHIPPS SPICY 53G",
@@ -18023,7 +18143,7 @@
   "name": "555 TOOFAN CHAI 250 G",
   "files": [],
   "pages": {
-   "https://www.indiamart.com/proddetail/toofan-chai-500gm-2853182180712.html": "1 फोटो-लिंक"
+   "https://www.indiamart.com/proddetail/toofan-chai-500gm-2853182180712.html": "HTTP 429"
   },
   "rej": {
    "https://5.imimg.com/data5/SELLER/Default/2024/1/374290082/WA/TO/FC/49047638/toofan-chai-500gm-500x500.jpg": "300px से छोटी (225×500)"
@@ -18046,7 +18166,7 @@
   "files": [],
   "pages": {
    "https://www.indiamart.com/proddetail/5kg-italian-pasta-21127630462.html": "HTTP 429",
-   "https://www.flipkart.com/agastya-new-macaroni-premium-pasta-high-fibre-500gm-pack-1/p/itm3b2ad45169501": "HTTP 429"
+   "https://www.flipkart.com/agastya-new-macaroni-premium-pasta-high-fibre-500gm-pack-1/p/itm3b2ad45169501": "1 फोटो-लिंक"
   },
   "rej": {
    "https://rukminim3.flixcart.com/image/300/300/xif0q/pasta/h/i/g/500-new-macaroni-premium-pasta-high-fibre-500gm-pack-of-1-original-imagutuzgsfq94vv.jpeg": "300px से छोटी (192×300)"
