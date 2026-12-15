@@ -1,0 +1,178 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-05",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 2026-12-15: retry204-faisla-15-12.json की जाँची हुई कंपनी फोटो अब मुख्य — upd ph; पुरानी web/order/g/<id>_old.jpg में",
+ "items": [
+  {
+   "id": "b8901786150120",
+   "name": "EVEREST MEAT MASALA RS 10 PACK",
+   "short": "EVEREST MEAT MASALA RS 1",
+   "upd": {
+    "ph": {
+     "from": [
+      "ff211750",
+      "f938c70f"
+     ],
+     "to": "63cb6abd"
+    }
+   }
+  },
+  {
+   "id": "b8901786080502",
+   "name": "EVEREST SAMBHAR MASALA 50 G",
+   "short": "EVEREST SAMBHAR MASALA 5",
+   "upd": {
+    "ph": {
+     "from": "d9745b0c",
+     "to": "f7118c2d"
+    }
+   }
+  },
+  {
+   "id": "k-ev-biryani",
+   "name": "EVEREST SHAHI BIRYANI MASALA 50 G",
+   "short": "EVEREST SHAHI BIRYANI MA",
+   "upd": {
+    "ph": {
+     "from": [
+      "a3f57b73",
+      "0d2c6390"
+     ],
+     "to": "9497314a"
+    }
+   }
+  },
+  {
+   "id": "b8906015345070",
+   "name": "EVEREST VINEGAR PLAIN (NON-FRUIT) 700 ML",
+   "short": "EVEREST VINEGAR PLAIN (N",
+   "upd": {
+    "ph": {
+     "from": [
+      "cc10c996",
+      "e865cd51"
+     ],
+     "to": "104c3651"
+    }
+   }
+  },
+  {
+   "id": "b8901786330508",
+   "name": "EVEREST WHITE PEPPER POWDER 50 G",
+   "short": "EVEREST WHITE PEPPER POW",
+   "upd": {
+    "ph": {
+     "from": [
+      "f9325933",
+      "99f9cb94"
+     ],
+     "to": "3fa6cab4"
+    }
+   }
+  },
+  {
+   "id": "b8901262177436",
+   "name": "AMUL CHOCOLATE SUNDAE ICE CREAM CUP 125 ML",
+   "short": "AMUL CHOCOLATE SUNDAE IC",
+   "upd": {
+    "ph": {
+     "from": [
+      "7111ab3a",
+      "62ab9252"
+     ],
+     "to": "add06da7"
+    }
+   }
+  },
+  {
+   "id": "b8906079510698",
+   "name": "20-20 BLACK RAISINS SEED 250 G POUCH",
+   "short": "20-20 BLACK RAISINS SEED",
+   "upd": {
+    "ph": {
+     "from": [
+      "b51360d7",
+      "1cbf0c05"
+     ],
+     "to": "7fa7eb73"
+    }
+   }
+  },
+  {
+   "id": "g-20-20-cardamom-kitchen-elaichi-50-g",
+   "name": "20-20 CARDAMOM KITCHEN (ELAICHI) 50 G",
+   "short": "20-20 CARDAMOM KITCHEN (",
+   "upd": {
+    "ph": {
+     "from": [
+      "d7ed4504",
+      "d4cf9ce5"
+     ],
+     "to": "791bb481"
+    }
+   }
+  },
+  {
+   "id": "b7622202818363",
+   "name": "CADBURY DAIRY MILK 20",
+   "short": "CADBURY DAIRY MILK 20",
+   "upd": {
+    "ph": {
+     "from": "1d9cf9fd",
+     "to": "6d3a2682"
+    }
+   }
+  },
+  {
+   "id": "b7622202818462",
+   "name": "CADBURY 5 STAR 20",
+   "short": "CADBURY 5 STAR 20",
+   "upd": {
+    "ph": {
+     "from": "cfad661f",
+     "to": "7200b102"
+    }
+   }
+  },
+  {
+   "id": "k-ev-kking",
+   "name": "EVEREST KITCHEN KING MASALA 50 G",
+   "short": "EVEREST KITCHEN KING MAS",
+   "upd": {
+    "ph": {
+     "from": "20a12825",
+     "to": "30ae2c92"
+    }
+   }
+  },
+  {
+   "id": "b8901652141511",
+   "name": "PRIYAGOLD MAGIC FRUIT CAKE 150 G",
+   "short": "PRIYAGOLD MAGIC FRUIT CA",
+   "upd": {
+    "ph": {
+     "from": [
+      "f0dfcb52",
+      "8180970c"
+     ],
+     "to": "77816ef6"
+    }
+   }
+  },
+  {
+   "id": "b8901393024630",
+   "name": "MENTOS RAINBOW STICK",
+   "short": "MENTOS RAINBOW STICK",
+   "upd": {
+    "ph": {
+     "from": "747ef984",
+     "to": "dd1cd52a"
+    }
+   }
+  }
+ ]
+}
