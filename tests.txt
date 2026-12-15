@@ -1,1 +1,9 @@
-PASS livepeek
+PASS feed
+PASS gallery
+PASS khoj
+PASS online
+PASS ordershot
+PASS photo
+PASS rank
+PASS saath
+FAIL stores —  62 आइटम · 🟩 41 वेज · 🟥 21 नॉन-वेज · समय 11:30–14:30, 18:30–22:30 · भाव के खाने में नया भाव लिखें — तुरंत ग्राहक-पेज पर · 👁 दबाकर कोई भी चीज़ ग्राहक 

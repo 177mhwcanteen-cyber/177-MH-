@@ -1,3 +1,58 @@
-1
-✅ live
-d071bfff380bee7aaad601affcbe0c4343d87591 Tue Dec 15 10:20:45 UTC 2026
+layout exit 0
+a11y exit 0
+8
+FAIL stores —  62 आइटम · 🟩 41 वेज · 🟥 21 नॉन-वेज · समय 11:30–14:30, 18:30–22:30 · भाव के खाने में नया भाव लिखें — तुरंत ग्राहक-पेज पर · 👁 दबाकर कोई भी चीज़ ग्राहक 
+==> out/a11y.log <==
+360 {}
+1280 {}
+✅ मोबाइल+लैपटॉप कसाव टेस्ट पास
+
+==> out/layout.log <==
+# डिज़ाइन-जाँच — 0 बातें
+
+✅ डिज़ाइन-जाँच पूरी (बिना गड़बड़)
+
+==> out/t-feed.log <==
+127.0.0.1 - - [15/Dec/2026 17:14:06] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 17:14:06] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+✅ मेन्यू कभी बंद न हो — पूरी जाँच पास
+
+==> out/t-gallery.log <==
+✅ गैलरी नियम ठीक (हर सामान 1-2 फोटो, ≤40 KB) 
+✅ गैलरी टेस्ट पास
+
+==> out/t-khoj.log <==
+127.0.0.1 - - [15/Dec/2026 17:14:19] "GET /order/rasoi/s/rs-chicken-dum-biryani.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 17:14:19] "GET /order/rasoi/s/rs-garlic-chicken.jpg?v=1113 HTTP/1.1" 200 -
+✅ खोज की पूरी जाँच पास
+
+==> out/t-online.log <==
+account/live/points ok
+customer page ok
+✅ ऑनलाइन दुकान टेस्ट पास
+
+==> out/t-ordershot.log <==
+rasoi 412 sw 412 items 49 title Marwar Rasoi blank []
+rasoi 412 sw 412 items 77 title Marwar Rasoi blank ['Tandoori Starters', 'Chinese', '+2 moreNaan & Roti']
+✅ चारों टैब 360/412 — पेज आड़ा नहीं, ख़ाली डिब्बा नहीं
+
+==> out/t-photo.log <==
+{'n0': 0, 'kept': 1, 'same': True, 'newer': True, 'back': True, 'isFirst': True, 'kept2': 2, 'dup': True, 'cnt': True, 'dup2': False, 'btn': True, 'rows': 2}
+✓ पुरानी फोटो बचती है + 🪞 एक फोटो कई सामान
+✅ फोटो टेस्ट पास
+
+==> out/t-rank.log <==
+127.0.0.1 - - [15/Dec/2026 17:15:54] "GET /img/w/ms-rasmalai.jpg HTTP/1.1" 200 -
+✅ rank.json ठीक — 365 सामान, सिर्फ़ क्रम
+✅ बिक्री-क्रम, खोज, नाम-पहचान, बैनर, छाँटना — पूरा पास
+
+==> out/t-saath.log <==
+127.0.0.1 - - [15/Dec/2026 17:16:05] "GET /order/rasoi/s/rs-water-bottle.jpg?v=1113 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 17:16:05] "GET /order/rasoi/s/rs-chicken-hariyali-tikka.jpg?v=1113 HTTP/1.1" 200 -
+✅ साथ में यह भी लें — पूरी जाँच पास
+
+==> out/t-stores.log <==
+➕ जोड़ें
+
+62 आइटम · 🟩 41 वेज · 🟥 21 नॉन-वेज · समय 11:30–14:30, 18:30–22:30 · भाव के खाने में नया भाव लिखें — तुरंत ग्राहक-पेज पर · 👁 दबाकर कोई भी चीज़ ग्राहक
+76b44fb1f0bad935d9a90a4581933535bef01b1c Tue Dec 15 11:46:34 UTC 2026
