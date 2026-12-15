@@ -6,7 +6,7 @@ URL = "https://177mhwcanteen-cyber.github.io/177-MH-/order/"
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for name, seg, veg in (("mh", "mh", "veg"), ("fast", "fast", "veg"), ("sabji", "sabji", "veg"), ("rasoi-veg", "rasoi", "veg")):
+        for name, seg, veg in (("mh", "mh", "veg"), ("fast", "fast", "veg"), ("sabji", "sabji", "veg"), ("rasoi-veg", "rasoi", "veg"), ("rasoi-nv", "rasoi", "nonveg")):
             ctx = await b.new_context(viewport={"width": 360, "height": 780}, device_scale_factor=2, service_workers="block")
             await ctx.add_init_script(f"localStorage.setItem('mh_seg','\"{seg}\"');localStorage.setItem('mh_veg','\"{veg}\"');localStorage.setItem('mh_acc',JSON.stringify({{nm:'Test',ph:'9000000000',ts:1}}))")
             async def block(route):
