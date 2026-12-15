@@ -358,6 +358,7 @@ async function load(){const cached=LS.get("mh_rates",null);if(cached&&!R){R=cach
   try{const j=await getJ("rates.json");if(rOk(j))return use(j,1)}catch(e){}
   LERR=1;clearTimeout(lerrT);lerrT=setTimeout(load,60000);heads();draw()}
 const ratTxt=()=>{try{const d=new Date(RAT),t=d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}),td=d.toDateString()===new Date().toDateString();return (td?"":d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+" ")+t}catch(e){return""}};
+const ratHi=()=>{try{const d=new Date(RAT),h=d.getHours(),td=d.toDateString()===new Date().toDateString();return (td?"":d.getDate()+"/"+(d.getMonth()+1)+" ")+(h<12?"सुबह":h<16?"दोपहर":h<20?"शाम":"रात")+" "+((h%12)||12)+":"+String(d.getMinutes()).padStart(2,"0")}catch(e){return""}};
 function lerrH(){const w=waPh(),u=w?"https://wa.me/91"+w+"?text="+encodeURIComponent("Hello "+((STS[SEG||"mh"]||{}).n||"")+", I want to order: "):"";
   return `<div class="empty lerr"><b>🔄 Menu is refreshing</b><br><span>मेन्यू ताज़ा हो रहा है — एक मिनट में अपने-आप खुलेगा</span><div class="lerrb"><button type="button" class="big" onclick="location.reload()">↻ Try again</button>${u?`<a class="big wa" href="${u}" target="_blank" rel="noopener">💬 Order on WhatsApp</a>`:""}</div></div>`}
 function prep(){CF=R.cfg||{};LM=(R.items||[]).filter(i=>i&&i.id&&+i.s>0&&!(CF.stockOnly&&i.k===0));mkLR();L=[...LM,...LX,...LR].filter(vis);BST=null;
@@ -366,7 +367,7 @@ function prep(){CF=R.cfg||{};LM=(R.items||[]).filter(i=>i&&i.id&&+i.s>0&&!(CF.st
   const ph=String(CF.phone||R.phone||"");
   $("#eta").innerHTML=CF.on===false?"":`<b>⚡ ${+CF.eta||30} min</b><span>${mode()==="d"?"Free delivery":"pickup"}</span>`;
   accChip(); /* 12-12 शाम (विक्रम जी): "✅ Army canteen · Same price…" वाली प्रचार-पट्टी हटाई — वादा अब ऊपर ⚡ समय के नीचे एक शब्द में */
-  $("#closed").innerHTML=(RFB&&RAT?`<div class="closed" style="background:#e8efff;color:#1e3a8a">ℹ️ Prices as of ${esc(ratTxt())} · भाव ${esc(ratTxt())} बजे के — the shop confirms the final price on call</div>`:"")+(CF.on===false?`<div class="closed">⛔ Online orders are paused right now — please visit or call the shop.</div>`:!openNow()?`<div class="closed">🌙 Shop is closed now (open ${esc(CF.open)}–${esc(CF.close)}). You can still order — we will prepare it when we open.</div>`:"");
+  $("#closed").innerHTML=(RFB&&RAT?`<div class="closed" style="background:#e8efff;color:#1e3a8a">ℹ️ Prices as of ${esc(ratTxt())} · भाव ${esc(ratHi())} बजे के — the shop confirms the final price on call</div>`:"")+(CF.on===false?`<div class="closed">⛔ Online orders are paused right now — please visit or call the shop.</div>`:!openNow()?`<div class="closed">🌙 Shop is closed now (open ${esc(CF.open)}–${esc(CF.close)}). You can still order — we will prepare it when we open.</div>`:"");
   heads()}
 /* ऊपर की पट्टी: दुकान बदलें + उस दुकान की श्रेणियाँ + (रेस्टोरेंट में) वेज/नॉन-वेज */
 function catsOf(st){return [["all","All",st==="sabji"?"🥬":st==="rasoi"?"🍽️":st==="fast"?"🍕":"🛍️"],...secs(st).flatMap(S=>S.c.map(c=>[c[0],c[1],c[2]])),["more","More","🛍️"]]}
