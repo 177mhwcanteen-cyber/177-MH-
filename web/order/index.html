@@ -589,7 +589,7 @@ const ROTI0=()=>(RSA&&RSA.popular&&RSA.popular.bread&&RSA.popular.bread[0])||"rs
 function rotiNeed(){if(!RSA)return 0;const t=cartRs().reduce((a,i)=>a+((RSA.items[i.id]||{}).roti||0)*Q[i.id],0);return Math.max(0,Math.round(t))}
 function sagFor(base){const S0=[];if(!RSA||!base)return S0;const vo=vegOnly(),ok=i=>i&&!(Q[i.id]>0)&&vegOk(i)&&(!vo||i.veg)&&!S0.some(x=>x.id===i.id);
   const need=rotiNeed(),bq=breadQ(),r=rsI(ROTI0());if(need&&r&&(bq<need||Q[r.id]>0))S0.push({...r,_n:need-bq,_roti:1});
-  ((RSA.items[base]||{}).saath||[]).map(rsI).forEach(i=>{if(ok(i)&&!(i.c==="bread"&&S0.some(x=>x._roti)))S0.push(i)});
+  ((RSA.items[base]||{}).saath||[]).map(rsI).forEach(i=>{if(ok(i))S0.push(i)});
   if(!vo&&rsI(base)&&rsI(base).c==="bread")((RSA.nvAlso||{})[base]||[]).map(rsI).forEach(i=>{if(ok(i))S0.push(i)});
   return S0.slice(0,5)}
 function sugCold(n){if(!stOn("mh")||!cartRs().length)return [];const rk=i=>{const o=ocat(i);return o==="cold"?0:o==="dairy"&&has(i,/CHHACH|CHACH|LASSI|DAHI|CURD|BUTTERMILK/)?1:o==="ice"?2:9},c={};
