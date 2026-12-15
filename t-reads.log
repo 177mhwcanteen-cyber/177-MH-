@@ -1,4 +1,0 @@
-हिस्से: ['days/*/bills', 'days/*/bills/*', 'presence/*', 'settings/main', 'days/*/meta/stock', 'pub/cx_*', 'items/*', 'photos']
-गिनती: 79 6 {'settings/zz': 2, 'pstock/*': 4}
-कुल: 12079 2
-✅ पढ़ाई-मीटर टेस्ट पास
