@@ -6,15 +6,7 @@
   "sw": 360,
   "bad": [],
   "empty": [],
-  "blank": [
-   "+23 moreBath & Body",
-   "+5 moreHair Care",
-   "+13 moreCleaning & Laundry",
-   "+34 moreHome Needs",
-   "+10 morePooja Needs",
-   "+72 moreStationery",
-   "Gifts & Party"
-  ],
+  "blank": [],
   "clash": false,
   "bnw": 340,
   "slides": [
@@ -176,13 +168,7 @@
   "sw": 412,
   "bad": [],
   "empty": [],
-  "blank": [
-   "Tandoori Starters",
-   "Chinese",
-   "+2 moreNaan & Roti",
-   "+1 moreRice & Pulao",
-   "Salad, Dahi & Water"
-  ],
+  "blank": [],
   "clash": false,
   "bnw": 0,
   "slides": [],

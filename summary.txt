@@ -1,78 +1,11 @@
-layout exit 0
-a11y exit 0
-12
-FAIL stores —            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError: 6 
-==> out/a11y.log <==
-360 {}
-1280 {}
-✅ मोबाइल+लैपटॉप कसाव टेस्ट पास
-
-==> out/layout.log <==
-# डिज़ाइन-जाँच — 0 बातें
-
-✅ डिज़ाइन-जाँच पूरी (बिना गड़बड़)
-
-==> out/t-dbc.log <==
-✅ निशान से पुरानी याद अमान्य, बाद की मान्य
-✅ 36 घंटे का नियम
-✅ पूरा टेस्ट पास
-
-==> out/t-delta.log <==
-याद खाली: पूरा (याद खाली)
-साथी: [1797327481885, 1797327476603, False]
-✅ कोटा-बचाव टेस्ट पास
-
-==> out/t-feed.log <==
-127.0.0.1 - - [15/Dec/2026 15:08:07] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 15:08:07] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-✅ मेन्यू कभी बंद न हो — पूरी जाँच पास
-
-==> out/t-gallery.log <==
-✅ गैलरी नियम ठीक (हर सामान 1-2 फोटो, ≤40 KB) 
-✅ गैलरी टेस्ट पास
-
-==> out/t-khoj.log <==
-127.0.0.1 - - [15/Dec/2026 15:08:20] "GET /order/rasoi/s/rs-chicken-dum-biryani.jpg?v=1113 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 15:08:20] "GET /order/rasoi/s/rs-garlic-chicken.jpg?v=1113 HTTP/1.1" 200 -
-✅ खोज की पूरी जाँच पास
-
-==> out/t-online.log <==
-account/live/points ok
-customer page ok
-✅ ऑनलाइन दुकान टेस्ट पास
-
-==> out/t-orail.log <==
-127.0.0.1 - - [15/Dec/2026 15:08:46] "GET /lib/leaflet.css HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 15:08:46] "GET /lib/leaflet.js HTTP/1.1" 200 -
-✅ ऑनलाइन ऑर्डर पट्टी + पर्ची टेस्ट पास
-
+2
 ==> out/t-ordershot.log <==
 rasoi 412 sw 412 items 48 title Marwar Rasoi blank []
-rasoi 412 sw 412 items 75 title Marwar Rasoi blank ['Tandoori Starters', 'Chinese', '+2 moreNaan & Roti']
+rasoi 412 sw 412 items 75 title Marwar Rasoi blank []
 ✅ चारों टैब 360/412 — पेज आड़ा नहीं, ख़ाली डिब्बा नहीं
 
-==> out/t-photo.log <==
-{'n0': 0, 'kept': 1, 'same': True, 'newer': True, 'back': True, 'isFirst': True, 'kept2': 2, 'dup': True, 'cnt': True, 'dup2': False, 'btn': True, 'rows': 2}
-✓ पुरानी फोटो बचती है + 🪞 एक फोटो कई सामान
-✅ फोटो टेस्ट पास
-
-==> out/t-rank.log <==
-127.0.0.1 - - [15/Dec/2026 15:10:04] "GET /img/w/ms-rasmalai.jpg HTTP/1.1" 200 -
-✅ rank.json ठीक — 365 सामान, सिर्फ़ क्रम
-✅ बिक्री-क्रम, खोज, नाम-पहचान, बैनर, छाँटना — पूरा पास
-
-==> out/t-reads.log <==
-गिनती: 3 6 {'settings/zz': 2, 'pstock/*': 4}
-कुल: 12003 2
-✅ पढ़ाई-मीटर टेस्ट पास
-
-==> out/t-ring.log <==
-127.0.0.1 - - [15/Dec/2026 15:10:35] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [15/Dec/2026 15:10:35] "GET /fonts/baloo-2-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-✅ ऑर्डर-घंटी टेस्ट पास
-
 ==> out/t-stores.log <==
-    assert 1 <= await c.locator("#m .bst").count() <= 3, await c.locator("#m .bst").count()
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 6
-87c6781c120c0930fcd7e87d47692e08eae3b17c Tue Dec 15 09:40:49 UTC 2026
+127.0.0.1 - - [15/Dec/2026 15:13:21] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 15:13:21] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+✅ तीन-दुकान ऑर्डर-पेज टेस्ट पास
+8655d7848bf2d71214615d93aa2065c190b30b38 Tue Dec 15 09:43:32 UTC 2026
