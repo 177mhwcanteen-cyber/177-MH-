@@ -2056,7 +2056,17 @@ function stockPairs(pairs){return pairs.map(([id,d])=>packMap(id,d)).filter(p=>p
 function stockMem(pairs){for(const [id,d] of pairs){const cur=+(S.pstock[id]?.qty)||0;S.pstock[id]={...(S.pstock[id]||{}),qty:r2(cur+d),ts:Date.now()}}}
 function packMap(id,q){const it=item(id);return it&&it.packOf&&+it.perPack>0&&item(it.packOf)?[it.packOf,r2(q*it.perPack)]:[id,q]}
 function trackedPairs(lines,sign){return lines.filter(l=>{const it=item(l.id);return it&&(it.track||(it.packOf&&+it.perPack>0&&item(it.packOf)?.track))})/* 11-12 ऑडिट-2: perPack 0 वाला पैकेट पीस-स्टॉक में ग़लत id पर न घटे */.map(l=>packMap(l.id,sign*l.qty))}
-async function handleScan(code){
+/* 🔁 15-12 (विक्रम जी: "एक आइटम स्कैन करता हूँ तो 2 आइटम ऑटोमेटिक जुड़ जाते हैं") — एक ही सामान दो रास्तों से एक साथ आए तो दूसरा छोड़ो:
+   (क) उसी सामान का दूसरा बारकोड 2.5 s में (पैकेट पर कंपनी का + दुकान का स्टिकर/टैग; ITF/EAN दोनों) — असली दूसरा पैकेट लगभग हमेशा उसी बारकोड से आता है
+   (ख) वही सामान दूसरे स्कैनर से 1.5 s में (गन ने पढ़ा और खुले कैमरे ने भी)।
+   उसी बारकोड से उसी स्कैनर का दोबारा = असली +1 (गन से तेज़ी से दो पैकेट) — वह कभी नहीं रुकता। हाथ से टैप/खोज पर कोई असर नहीं। ls se_scan2=1 = पहरा बंद */
+function scanTwice(it,code,src){src=src||"";if(window.SF&&SF._force)return false;try{if(localStorage.getItem("se_scan2")==="1")return false}catch(e){}
+  const L=S._scLast,now=Date.now();
+  if(L&&L.id===it.id&&((L.code!==code&&now-L.t<2500)||(src&&L.src&&L.src!==src&&now-L.t<1500))){L.t=now;
+    try{window.SCX&&SCX.drop&&SCX.drop()}catch(e){}try{window.SEW&&SEW.crumb&&SEW.crumb("scan","दोहरा स्कैन छोड़ा: "+code+" ("+(src||"?")+"/"+(L.src||"?")+")")}catch(e){}
+    S._scDup=(S._scDup||0)+1;return true}
+  S._scLast={id:it.id,code,src,t:now};return false}
+async function handleScan(code){const scSrc=S._scSrc||"";S._scSrc="";/* 🔁 15-12: कौन-सा स्कैनर (gun/cam) */
   code=window.SE&&SE.normCode?SE.normCode(code):String(code||"").trim();if(!code)return;
   if(window.SA&&SA.scan(code))return;/* 🔢 बिल का बारकोड (BW-…) = वही बिल + वापसी */
   if(window.STR&&(STR.scanQR(code)||STR.scan(code)))return;/* 📦 07-12: चालान का QR / चालान बनाते समय स्कैन */
@@ -2078,7 +2088,8 @@ async function handleScan(code){
     if(S.tab!=="bill"){S.tab="bill";showTab()}if(vw.it.active===false){toast(vw.it.name+" अभी बंद है");return}if(!(priceOf(vw.it)>0)){toast(vw.it.name+" का रेट नहीं डाला गया");return}
     if(vw.kind==="fix"&&vw.it.unit!=="pc"){beep(true);openQty(vw.it);return}quickAdd(vw.it,vw.qty);return}
   const it=findByCode(code);
-  if(!it&&window.SCX&&SCX.wait&&SCX.wait(code,handleScan))return;/* ⏳ 14-12: ऐप अभी खुला, सूची आई नहीं पर बारकोड याद में — "अनजान" नहीं, सूची आते ही जुड़ेगा */
+  if(!it&&window.SCX&&SCX.wait&&SCX.wait(code,handleScan))return;
+  if(it&&scanTwice(it,code,scSrc))return;/* 🔁 15-12: एक स्कैन = एक सामान (दो बारकोड / गन+कैमरा साथ) *//* ⏳ 14-12: ऐप अभी खुला, सूची आई नहीं पर बारकोड याद में — "अनजान" नहीं, सूची आते ही जुड़ेगा */
   beep(!!it);
   if(!it){unknownCode(code);return}
   if(window.SBC)SBC.seen(it,code);/* दुकान वाला लेबल स्कैन हुआ = लेबल लगा है → अपने-आप ✅ */
@@ -2206,7 +2217,7 @@ async function decodeImage(file){
 function camFlash(ok){const w=$("#camwin");if(!w||w.hidden)return;w.classList.remove("ok","bad");void w.offsetWidth;w.classList.add(ok?"ok":"bad");clearTimeout(camFlash._t);camFlash._t=setTimeout(()=>w.classList.remove("ok","bad"),450)}
 /* 14-12: [data-camscan] वाली शीट (📦 इन्वेंट्री-गिनती, 🏭 माँग-थैला) खुली हो तब भी कैमरा-स्कैन चले — बाकी शीट पर नहीं */
 function camBusy(){const sh=$("#sheet");if(sh.querySelector("[data-camscan]")&&!document.querySelector(".qpop,#lock:not([hidden]),.plock"))return false;return !!(sh.innerHTML.trim()||document.querySelector(".qpop,#lock:not([hidden]),.plock"))}
-function onCamCode(c){if(camBusy()){try{window.SCX&&SCX.drop&&SCX.drop()}catch(e){}return}Promise.resolve(handleScan(c)).catch(()=>{}).then(()=>{try{window.SCX&&SCX.end("x")}catch(e){}})}
+function onCamCode(c){if(camBusy()){try{window.SCX&&SCX.drop&&SCX.drop()}catch(e){}return}S._scSrc="cam";Promise.resolve(handleScan(c)).catch(()=>{}).then(()=>{try{window.SCX&&SCX.end("x")}catch(e){}})}
 async function camOn(){
   if(SE.cam.on||camOn._busy)return;camOn._busy=1;try{
   const vid=$("#camvid");document.documentElement.classList.add("camon");$("#camwin").hidden=false;camLayout();$("#camlast").textContent="बारकोड लाल लाइन पर रखें · 10-15 cm दूर";
@@ -2264,7 +2275,7 @@ document.addEventListener("keydown",e=>{
     if(gun&&window.SE&&SE.scanOk&&!SE.scanOk(SE.normCode(b),"gun")){e.preventDefault();const ae=document.activeElement;if(ae&&ae.tagName==="INPUT"&&ae.value.endsWith(b)){ae.value=ae.value.slice(0,-b.length);if(ae.id==="q")S.q=ae.value}try{beep(false)}catch(x){}toast("⚠ यह सामान का बारकोड नहीं — छोड़ दिया");return}
     if(gun&&(!inPop||/^\d{8,14}$/.test(b)&&!(document.activeElement&&document.activeElement.matches&&document.activeElement.matches("#qIn,#aIn,#rtIn")))){e.preventDefault();e.stopImmediatePropagation();
       const ae=document.activeElement;if(ae&&ae.tagName==="INPUT"&&ae.value.endsWith(b)){ae.value=ae.value.slice(0,-b.length);if(ae.id==="q"){S.q=ae.value}}
-      try{window.SCX&&SCX.begin&&SCX.begin(b,"gun")}catch(x){}Promise.resolve(handleScan(b)).catch(()=>{}).then(()=>{try{window.SCX&&SCX.end("x")}catch(x){}});return}
+      try{window.SCX&&SCX.begin&&SCX.begin(b,"gun")}catch(x){}S._scSrc="gun";try{const nc=SE.normCode(b);if(SE.cam&&SE.cam.on){SE.cam._seen[nc]=Date.now();SE.cam._lastE={c:nc,t:Date.now()}}}catch(x){}/* 🔁 15-12: गन ने पढ़ा तो खुला कैमरा वही/पास वाला दोबारा न जोड़े */Promise.resolve(handleScan(b)).catch(()=>{}).then(()=>{try{window.SCX&&SCX.end("x")}catch(x){}});return}
     if(e.target&&e.target.id==="q"){const v=e.target.value.trim();if(v&&findByCode(v)){e.preventDefault();e.target.value="";S.q="";handleScan(v)}else if(/^\d{6,}$/.test(v)){e.preventDefault();e.target.value="";S.q="";renderBill();handleScan(v)}}
     return}
   if(e.key.length!==1||e.ctrlKey||e.metaKey||e.altKey)return;
