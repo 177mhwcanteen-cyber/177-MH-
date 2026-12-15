@@ -450,6 +450,9 @@ html.prem body #grid .card:not(.tob){border-radius:16px!important;border:1px sol
 html.prem[data-theme="dark"] body #grid .card:not(.tob){box-shadow:none!important}
 @media (prefers-color-scheme:dark){html.prem:not([data-theme="light"]) body #grid .card:not(.tob){box-shadow:none!important}}
 /* सिर्फ़ फोटो वाली टाइल फ्रेम में; art() वाली (बिना फोटो/नेट नहीं) टाइल जैसी है वैसी */
+/* बिल में जुड़ा = हरा घेरा वैसा ही दिखे (कसा रूप/12-12 जैसा) */
+html.prem body #grid .card:not(.tob).in{border-color:var(--leaf)!important;box-shadow:0 0 0 2px var(--leaf),0 8px 18px -8px color-mix(in srgb,var(--leaf) 55%,transparent)!important}
+html.prem.se-lite body #grid .card:not(.tob).in{box-shadow:0 0 0 2px var(--leaf)!important}
 html.prem body #grid .card:not(.tob) .tile.hasimg{margin:6px 6px 0!important;border-radius:12px!important;overflow:hidden!important;width:auto!important}
 html.prem body #grid .card:not(.tob) .tile.hasimg{background:color-mix(in srgb,var(--ink) 4%,var(--surface))!important}
 html.prem body #grid .card:not(.tob) .tile .phbg{inset:-14%!important;filter:blur(14px) saturate(1.1)!important;opacity:.55!important}
