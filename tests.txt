@@ -1,2 +1,7 @@
-PASS livepeek
-PASS testorder
+PASS feed
+PASS khoj
+PASS online
+PASS ordershot
+PASS rank
+FAIL saath — ₹40 + Add 
+PASS stores

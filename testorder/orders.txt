@@ -1,5 +1,0 @@
-[{"id":"1Q9jyELurd7c1YYKS2VS","ts":1797328129497,"total":190,"n":1,"items":[["rs-kadai-paneer",1]],"mode":"p","st":"rasoi","shop":"rasoi"},{"id":"HuukqKiy270pJdLSjTkB","ts":1797328129497,"total":59,"n":2,"items":[["ff-kachori",1],["b8904043901015",1]],"mode":"p","st":"new","shop":"mh"}]
----
-POST 200 https://firestore.googleapis.com/v1/projects/mh177-canteen/databases/(default)/documents/orders?documentId=HuukqKiy270pJ
-POST 200 https://firestore.googleapis.com/v1/projects/marwar-rasoi-24d56/databases/(default)/documents/orders?key=AIzaSyBRBI02Rqh
-POST 200 https://firestore.googleapis.com/v1/projects/mh177-canteen/databases/(default)/documents/orders?key=AIzaSyBhvxZD72IquK2V
