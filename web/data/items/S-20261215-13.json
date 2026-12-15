@@ -1,0 +1,30 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261215-13",
+ "date": "2026-12-15",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 17:33: छुआरा का नाम छोटा, साइज़ 500 ग्राम",
+ "items": [
+  {
+   "id": "g-chhuara-dry-dates-kharek-500-g-loose-pac",
+   "name": "CHHUARA DRY DATES (KHAREK) 500 G LOOSE PACK",
+   "short": "CHHUARA 500G",
+   "upd": {
+    "name": {
+     "from": "CHHUARA DRY DATES (KHAREK) 500 G LOOSE PACK",
+     "to": "CHHUARA 500 G"
+    },
+    "short": {
+     "from": "CHHUARA 500G",
+     "to": "CHHUARA 500 G"
+    },
+    "hi": {
+     "from": "छुआरा (सूखा खजूर/खारक) 500 ग्राम",
+     "to": "छुआरा 500 ग्राम"
+    }
+   }
+  }
+ ]
+}
