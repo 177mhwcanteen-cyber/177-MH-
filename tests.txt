@@ -5,4 +5,4 @@ PASS ordershot
 PASS prevpeek
 PASS rank
 PASS saath
-PASS stores
+FAIL stores —            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError: पेमेंट का स्क्रीनशॉट WhatsApp पर 
