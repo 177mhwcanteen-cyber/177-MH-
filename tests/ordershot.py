@@ -43,7 +43,7 @@ async def main():
             for name, seg, veg in (("mh", "mh", "veg"), ("fast", "fast", "veg"), ("sabji", "sabji", "veg"), ("rasoi-veg", "rasoi", "veg"), ("rasoi-nv", "rasoi", "nonveg")):
                 ctx = await b.new_context(viewport={"width": W, "height": 800}, device_scale_factor=2, service_workers="block")
                 await ctx.add_init_script(f"localStorage.setItem('mh_seg','\"{seg}\"');localStorage.setItem('mh_veg','\"{veg}\"');localStorage.setItem('mh_acc',JSON.stringify({{nm:'Test',ph:'9000000000',ts:1}}))")
-                await ctx.route("https://firestore.googleapis.com/v1/projects/mh177-canteen/**", fs177)  # 🔥 177 का Firebase नहीं पढ़ते (सीमा बचे) — स्थिर rates.json
+                await ctx.route("https://firestore.googleapis.com/v1/projects/**", fs177)  # 🔥 असली Firebase नहीं पढ़ते (177 हो या भैरव — सीमा बचे) — स्थिर rates.json
                 pg = await ctx.new_page(); errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)))
                 await pg.goto("http://127.0.0.1:8798/order/")
