@@ -28,3 +28,7 @@
   रसोई मेन्यू PDF दोबारा (scripts/print_designs.py, ग्राहक वाली हल्की 130dpi)।
 
 जाँच: tests/feed.py (G: मोमो पर Full/Half नहीं, चाउमीन पर अभी है), tests/fast.py, tests/stores.py, tests/online.py, rank, ordershot।
+
+भाग 2 का जवाब (16-12 रात, विक्रम जी: "1"): सिर्फ़ चाउमीन हाफ ₹40 भी बंद — खेप S-20261216-12 (ff-chowmein-h active:false) + HALF_OFF में।
+डेसी चिकन हाफ, तंदूरी चिकन हाफ (रसोई) और केक ½ किलो वैसे ही रहेंगे — इन्हें नहीं छूना।
+Full/Half का ढाँचा (hfPair) कोड में रहता है; feed.py नकली जोड़े ff-chowmein-x से उसे जाँचता है।

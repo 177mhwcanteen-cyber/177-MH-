@@ -375,7 +375,7 @@ const spcH=i=>{const c=SPC()[i.id]||"n";return `<div class="spc" role="group" ar
 const spTxt=I=>{const c=SPC();return I.filter(i=>SPOK(i)&&c[i.id]&&c[i.id]!=="n").map(i=>"🌶 "+TC(i.n)+": "+(c[i.id]==="l"?"Less spicy":"Extra spicy")).join(", ")};
 const listed=i=>!(i&&(i.hfOf||i.dupOf));
 /* ✂️ 16-12 (विक्रम जी): मोमो की हाफ प्लेट का सिस्टम हटा — ऐप में भी बंद (खेप S-20261216-11); पेज पर पक्का पहरा, ताकि pub/rates दोबारा छपने तक भी न दिखे */
-const HALF_OFF=new Set(["ff-momos-h"]);
+const HALF_OFF=new Set(["ff-momos-h","ff-chowmein-h"]);/* 16-12 रात: चाउमीन हाफ भी (विक्रम जी "1") */
 const vis=i=>{const H=CF.hide||{};return !HALF_OFF.has(i.id)&&!((H.i||[]).includes(i.id)||(H.c||[]).includes(ocat(i)))};
 function build(){mkLR();L=[...LM,...LX,...LR].filter(vis);hfPair();BST=null;T3=null;Object.keys(Q).forEach(id=>{const i=L.find(x=>x.id===id);if(!i&&(LM.length&&LX.length&&LR.length))delete Q[id]});heads();draw()}
 /* 🖼️ 14-12 रात (विक्रम जी): सामान की फोटो पर टैप → उसकी आगे + पीछे की फोटो (order/g/<id>_1.jpg आगे, _2.jpg पीछे, हर एक ≤40 KB), खिसकाकर देखें। 📜 पक्का नियम (विक्रम जी 15-12): हर सामान की ज़्यादा से ज़्यादा 2 फोटो — GitHub की सीमा न टूटे।
