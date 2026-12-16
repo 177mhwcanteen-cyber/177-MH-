@@ -1,0 +1,39 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261216-09",
+ "date": "2026-12-16",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 16-12: 502 पताका बीड़ी छोटा बंडल ₹15; Hair & Care बादाम तेल 62ml ₹20",
+ "items": [
+  {
+   "id": "t-502-sm",
+   "name": "502 PATAKA BIRI छोटा बंडल",
+   "short": "502 PATAKA BIRI छोटा",
+   "cat": "kirana",
+   "sub": "tob",
+   "unit": "pc",
+   "mrp": 15,
+   "sale": 15,
+   "secret": "S-27",
+   "ph": "e189733e"
+  },
+  {
+   "id": "b8901088735926",
+   "name": "HAIR & CARE ALMOND HAIR OIL 62ML",
+   "short": "HAIR&CARE ALMOND OIL 62M",
+   "hi": "हेयर एंड केयर बादाम तेल 62 ml",
+   "brand": "HAIR & CARE",
+   "alias": "badam tel almond oil बादाम तेल hair oil marico",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "8901088735926",
+   "mrp": 20,
+   "sale": 20,
+   "ph": "07f0797b",
+   "mrpOk": 1
+  }
+ ]
+}
