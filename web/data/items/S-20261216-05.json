@@ -1,0 +1,31 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261216-05",
+ "date": "2026-12-16",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 16-12: खारी (बेकरी, थैली में) — पूरा पैकेट ₹50, 20 पैकेट, काउंटर",
+ "items": [
+  {
+   "id": "g-khari-packet",
+   "name": "KHARI PACKET",
+   "short": "KHARI PACKET",
+   "hi": "खारी (पैकेट)",
+   "alias": "khari khaari puff khari biscuit खारी खारी बिस्किट",
+   "cat": "mithai",
+   "sub": "bakery",
+   "unit": "pc",
+   "mrp": 50,
+   "sale": 50,
+   "rack": "22-2",
+   "ph": "85f39e3f",
+   "open": {
+    "qty": 20,
+    "exp": "",
+    "batchNo": ""
+   },
+   "tag": 1
+  }
+ ]
+}
