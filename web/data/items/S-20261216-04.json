@@ -1,0 +1,49 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261216-04",
+ "date": "2026-12-16",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 16-12: फ्रूट केक (टूटी-फ्रूटी, कटा हुआ गोल केक, थैली में) — 1 पीस (थैली) ₹50; डिब्बे में 10 पीस; 3 डिब्बे = 30 पीस; पैकेट पर नाम/MRP नहीं; काउंटर",
+ "items": [
+  {
+   "id": "g-fruit-cake-pc",
+   "name": "FRUIT CAKE (TUTTI FRUTTI) 1 PC",
+   "short": "FRUIT CAKE 1 PC",
+   "hi": "फ्रूट केक (1 पीस)",
+   "alias": "cake fruit cake tutti frutti cake केक फ्रूट केक टूटी फ्रूटी plum cake",
+   "cat": "mithai",
+   "sub": "bakery",
+   "unit": "pc",
+   "mrp": 50,
+   "sale": 50,
+   "rack": "22-2",
+   "ph": "ba06d1f2",
+   "open": {
+    "qty": 30,
+    "exp": "",
+    "batchNo": ""
+   },
+   "tag": 1
+  },
+  {
+   "id": "g-fruit-cake-box-10",
+   "name": "FRUIT CAKE (TUTTI FRUTTI) BOX (10 PC)",
+   "short": "FRUIT CAKE BOX 10PC",
+   "hi": "फ्रूट केक डिब्बा (10 पीस)",
+   "alias": "cake box fruit cake box केक डिब्बा",
+   "cat": "mithai",
+   "sub": "bakery",
+   "unit": "pc",
+   "mrp": 500,
+   "sale": 500,
+   "perPack": 10,
+   "packOf": "g-fruit-cake-pc",
+   "rack": "22-2",
+   "ph": "ba06d1f2",
+   "phid": "g-fruit-cake-pc",
+   "tag": 1
+  }
+ ]
+}
