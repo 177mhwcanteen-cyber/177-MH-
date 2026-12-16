@@ -101,8 +101,8 @@ SRc.draw=function(b,o,widthPx,cfg){
   if(sh.cust&&((b.partyName&&b.partyName!=="VIP ग्राहक")||b.custPhone))LR("ग्राहक: "+(b.partyName||"")+(b.custPhone?" · "+b.custPhone:""),"",fs(th==="compact"?14:17));
   SEP();
   /* ---------- सामान ---------- */
-  const L=b.lines||[];const nm=l=>SE.capNm(sh.en&&window.SN?SN.withEn(String(l.name||"")):String(l.name||""));/* 🔠 पुराने बिल भी CAPITAL में छपें */const qf=l=>(o.fq?o.fq(l.qty,l.unit):String(l.qty)).replace(" कि.ग्रा"," kg");
-  const rateT=l=>l.free?"मुफ्त":money(l.rate);
+  const L=b.lines||[];const nm=l=>SE.capNm(sh.en&&window.SN?SN.withEn(String(l.name||"")):String(l.name||""));/* 🔠 पुराने बिल भी CAPITAL में छपें */const qf=l=>+l.pcs>0?l.pcs+" pc":(o.fq?o.fq(l.qty,l.unit):String(l.qty)).replace(" कि.ग्रा"," kg");
+  const rateT=l=>l.free?"मुफ्त":money(+l.pcs>0&&+l.pcRate>0?l.pcRate:l.rate);
   /* 🗂️ 03-12 (विक्रम जी): सामान हिस्सों में — किराना·दुकान / सब्ज़ी-फल / मिठाई / दूध-दही·बेकरी·अन्य / फास्ट फूड (आख़िर, टोकन के ठीक ऊपर)।
      सिर्फ़ तब जब बिल में 2+ हिस्से हों; हर हिस्से की काली पट्टी पर नाम + उस हिस्से का जोड़। क्र. पूरे बिल में लगातार। billSegs = index.html */
   const SG=(sh.seg!==0&&typeof billSegs==="function")?billSegs(L):null,SEGON=!!(SG&&SG.length>1);const SEQ=[];{let n=0;(SEGON?SG:[{lines:L}]).forEach(g=>{if(SEGON)SEQ.push({h:g});g.lines.forEach(l=>SEQ.push({l,i:n++}))})}

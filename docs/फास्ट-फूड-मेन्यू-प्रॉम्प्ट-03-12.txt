@@ -37,5 +37,5 @@ ff-dosa-onion · ff-dosa-cheese · ff-uttapam-onion · ff-uttapam-ot · ff-uttap
   ऑर्डर पेज पर "Fresh Juice & Shakes" (`fjuice`)। जूस भी मेन्यू में है = टोकन कटेगा (न चाहिए तो ⚡ शीट → 🎟️ टोकन से हटाएँ)।
 • फोटो मेन्यू-बोर्ड से काटी (≤15 KB) — अच्छी फोटो आएँ तो उसी id पर बदलें।
 • बाकी 20 आइटम + गाजर हलवा (ms-gajar-halwa ₹440/kg = ₹44/100 g) ऐप में पहले से उसी भाव पर — कुछ नहीं बदला।
-• नाम अलग, भाव वही (विक्रम जी से पूछा, हाँ आए तो `upd name`): ONION DOSA→CRISPY DOSA ₹90 · ONION/ONION TOMATO/OTC UTTAPAM →
+• ✅ दोनों नाम (विक्रम जी 15-12: "दोनों ही नाम रखना ताकि कोई कन्फ्यूज़न ना हो") — खेप S-20261215-16, `upd` name/short/hi/alias = "नया (पुराना)", वही id/भाव; पहले: ONION DOSA→CRISPY DOSA ₹90 · ONION/ONION TOMATO/OTC UTTAPAM →
   CLASSIC/SPECIAL/MIX VEG UTTAPAM ₹120/130/140 · ONION CAPSICUM PIZZA→VEG DELIGHT PIZZA ₹150।

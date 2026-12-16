@@ -1,0 +1,31 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261216-07",
+ "date": "2026-12-16",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 16-12: टोस्ट (बेकरी, थैली में; उन्होंने 'टॉर्च' लिखा = टोस्ट) — पूरा पैकेट ₹30, 4 पैकेट, काउंटर",
+ "items": [
+  {
+   "id": "g-toast-packet",
+   "name": "TOAST PACKET",
+   "short": "TOAST PACKET",
+   "hi": "टोस्ट (पैकेट)",
+   "alias": "toast rusk bread toast टोस्ट रस्क बेकरी टोस्ट",
+   "cat": "mithai",
+   "sub": "bakery",
+   "unit": "pc",
+   "mrp": 30,
+   "sale": 30,
+   "rack": "22-2",
+   "ph": "d91ef5ab",
+   "open": {
+    "qty": 4,
+    "exp": "",
+    "batchNo": ""
+   },
+   "tag": 1
+  }
+ ]
+}

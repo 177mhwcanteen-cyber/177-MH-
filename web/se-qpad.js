@@ -10,7 +10,7 @@ const H=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;","
 const RS=x=>"₹"+(Math.round(x*100)/100).toLocaleString("en-IN");
 const st={id:null,v:"",fresh:true,cur:0,rate:0};
 SQP.QUICK=[2,5,10,12,24];
-const line=id=>(S.cart||[]).find(l=>l.id===id&&!l.changed&&!l.free);
+const line=id=>(S.cart||[]).find(l=>l.id===id&&!l.changed&&!l.free&&!l.pcs);
 function draw(){const d=document.getElementById("qpNum");if(!d)return;const n=st.v===""?0:+st.v;
   d.textContent=st.v===""?"0":st.v;d.classList.toggle("ph",st.fresh);
   const t=document.getElementById("qpTot");if(t)t.textContent=n>0?`${n} × ${RS(st.rate)} = ${RS(n*st.rate)}`:"0 = सामान बिल से हटेगा";

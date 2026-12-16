@@ -1,0 +1,32 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261216-01",
+ "date": "2026-12-16",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 16-12: गुलाबी कोकोनट रोल का डिब्बा (4 टुकड़े) — ₹100 एक डिब्बा, 9 डिब्बे, काउंटर; बिना बारकोड = टैग",
+ "items": [
+  {
+   "id": "g-coconut-roll-box-4",
+   "name": "PINK COCONUT ROLL BOX (4 PC)",
+   "short": "COCONUT ROLL BOX 4PC",
+   "hi": "कोकोनट रोल डिब्बा (4 पीस)",
+   "alias": "coconut roll nariyal roll pink roll नारियल रोल कोकोनट रोल gulabi roll",
+   "cat": "mithai",
+   "unit": "pc",
+   "mrp": 100,
+   "sale": 100,
+   "perPack": 0,
+   "rack": "22-2",
+   "ph": "86967cf5",
+   "open": {
+    "qty": 9,
+    "exp": "",
+    "batchNo": ""
+   },
+   "tag": 1,
+   "sub": "mithai"
+  }
+ ]
+}

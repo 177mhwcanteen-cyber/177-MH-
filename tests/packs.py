@@ -135,6 +135,16 @@ async def main():
         r4 = await pg.evaluate("SPK.apply()"); assert r4["packs"] == 1 and r4["inq"] == 1, r4
         assert await pg.evaluate("S.pstock['g-test-pc'].qty") == q0 + 17
         await pg.evaluate("SPK.apply(true)"); assert await pg.evaluate("S.pstock['g-test-pc'].qty") == q0 + 17, "माल दोबारा न जुड़े"
+        # 🔐 16-12: tzIn = तिजोरी में "📦 माल आया" उसी दिन (पीस में), दोबारा नहीं
+        json.dump({"app": "mh177-pack", "org": "mh177", "v": 5, "id": "S-TEST-04", "items": [{"id": "g-test-pc", "name": "X", "inq": 7, "bill": "KTC-T", "tzIn": "gd"}]},
+                  open(os.path.join(WWW, "data/items/S-TEST-04.json"), "w"), ensure_ascii=False)
+        json.dump({"app": "mh177-packs", "v": 5, "packs": [{"id": "S-TEST-01", "n": 4, "sha": "x1"}, {"id": "S-TEST-02", "n": 1, "sha": "x2"}, {"id": "S-TEST-03", "n": 1, "sha": "x3"}, {"id": "S-TEST-04", "n": 1, "sha": "x4"}]},
+                  open(os.path.join(WWW, "data/items/index.json"), "w"))
+        r5 = await pg.evaluate("SPK.apply()"); assert r5["inq"] == 1 and r5.get("tz") == 1, r5
+        tzv = await pg.evaluate("(()=>{const m=window.__MOCK__['days/'+today()+'/meta']||{};const e=((m.tobx||{}).ev||{})['pk_S-TEST-04_g-test-pc'];return e?[e.k,e.loc,e.c['g-test-pc'],e.note]:null})()")
+        assert tzv == ["buy", "gd", 7, "बिल KTC-T"], tzv
+        r6 = await pg.evaluate("SPK.apply(true)"); assert r6.get("tz") == 0, ("तिजोरी में दोबारा नहीं", r6)
+        assert await pg.evaluate("S.pstock['g-test-pc'].qty") == q0 + 24
         bcs = await pg.evaluate("item('g-test-pc').barcode")
         assert bcs.split(",")[-1] == "8906079599991" and bcs.startswith("2"), bcs
         assert await pg.evaluate("findByCode('8906079599991').id") == "g-test-pc"

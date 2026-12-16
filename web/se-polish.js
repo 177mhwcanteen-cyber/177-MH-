@@ -4,6 +4,10 @@
    डेटा कभी नहीं छूती; सिर्फ़ दिखावट + कुछ छोटे लिखे शब्द। window.SPL */
 (function(){"use strict";
 const SPL=window.SPL={v:"04-12"};
+/* 15-12 🎨 प्रीमियम रूप: डिफ़ॉल्ट चालू; फोन में se_prem="0" = पुराना रूप (कुछ मिटता नहीं, बस class हटती है) */
+SPL.prem=()=>{try{return localStorage.getItem("se_prem")!=="0"}catch(e){return true}};
+SPL.setPrem=function(on){try{localStorage.setItem("se_prem",on?"1":"0")}catch(e){}document.documentElement.classList.toggle("prem",!!on)};
+document.documentElement.classList.toggle("prem",SPL.prem());
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 
 /* ===================== 1) CSS परत ===================== */
@@ -436,6 +440,72 @@ html body .grid .card.off .pr:has(.nopr){background:none!important;padding-left:
 html body #cats2 .chip .subx{font-style:normal;font-size:11px;opacity:.75;margin-left:2px}
 html body .qpop .qn .qrt{font-weight:800;color:var(--ink)}
 html:not(.spl-q) body #grid.grid .card.addnew .pr::after{display:none}/* "नया सामान" कार्ड पूरा ही बटन है — कटा "+ A" नहीं */
+/* ===== 15-12 🎨 बिलिंग-प्रीमियम-रूप (विक्रम जी: "ऑर्डर-पेज जैसा प्रीमियम" — मॉकअप पर हाँ 15-12) =====
+   सिर्फ़ html.prem पर (SPL.prem — फोन में se_prem="0" = 🎨 पुराना रूप, 📱 फोन की सेहत से)। सिर्फ़ दिखावट: टाइल का ढाँचा, फोटो,
+   नाम/भाव, बिल में जुड़ना, छपाई — कुछ नहीं बदलता। 🔒 तम्बाकू टाइल (.card.tob) वैसी ही। 🪶 हल्का मोड = न छाया न धुंध।
+   ब्योरा docs/बिलिंग-प्रीमियम-रूप-प्रॉम्प्ट-15-12.txt; झलक tests/premroop.py */
+/* ── 1. बिलिंग ग्रिड की टाइल ── */
+html.prem body #grid .card:not(.tob){border-radius:16px!important;border:1px solid var(--line)!important;background:var(--surface)!important;
+  box-shadow:0 1px 2px rgba(16,24,20,.06),0 4px 14px rgba(16,24,20,.07)!important;overflow:hidden}
+html.prem[data-theme="dark"] body #grid .card:not(.tob){box-shadow:none!important}
+@media (prefers-color-scheme:dark){html.prem:not([data-theme="light"]) body #grid .card:not(.tob){box-shadow:none!important}}
+/* सिर्फ़ फोटो वाली टाइल फ्रेम में; art() वाली (बिना फोटो/नेट नहीं) टाइल जैसी है वैसी */
+/* बिल में जुड़ा = हरा घेरा वैसा ही दिखे (कसा रूप/12-12 जैसा) */
+html.prem body #grid .card:not(.tob).in{border-color:var(--leaf)!important;box-shadow:0 0 0 2px var(--leaf),0 8px 18px -8px color-mix(in srgb,var(--leaf) 55%,transparent)!important}
+html.prem.se-lite body #grid .card:not(.tob).in{box-shadow:0 0 0 2px var(--leaf)!important}
+html.prem body #grid .card:not(.tob) .tile.hasimg{margin:6px 6px 0!important;border-radius:12px!important;overflow:hidden!important;width:auto!important}
+html.prem body #grid .card:not(.tob) .tile.hasimg{background:color-mix(in srgb,var(--ink) 4%,var(--surface))!important}
+html.prem body #grid .card:not(.tob) .tile .phbg{inset:-14%!important;filter:blur(14px) saturate(1.1)!important;opacity:.55!important}
+html.prem body #grid .card:not(.tob) .tile.hasimg:not(.food) img{inset:3%!important;width:94%!important;height:94%!important;padding:0!important;object-fit:contain!important;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.14))!important}
+html.prem body #grid .card:not(.tob) .tile.food img{object-fit:cover!important}
+html.prem body #grid .card:not(.tob) .nm{font-size:12.5px!important;line-height:1.22!important;font-weight:700!important;letter-spacing:.1px}
+html.prem body #grid .card:not(.tob) .pr .pv b,html.prem body #grid .card:not(.tob) .pr>b{font-size:15px!important;font-weight:900!important;font-variant-numeric:tabular-nums}
+html.prem body #grid .card:not(.tob) .pr s{font-size:11px!important;color:var(--muted)!important}
+/* "+ Add" (कसा रूप में .pr::after): ऑर्डर-पेज जैसा सफ़ेद पिल, हरी किनारी — बिल में जुड़ा = भरा हरा स्टेपर (वैसा ही) */
+html.prem:not(.spl-q) body #grid.grid .card:not(.tob):not(.off) .pr::after{background:var(--surface)!important;color:var(--leaf)!important;border:1.5px solid var(--leaf);
+  height:30px!important;line-height:27px!important;padding:0 10px!important;border-radius:10px!important;font-weight:900!important;box-sizing:border-box;
+  box-shadow:0 1px 3px color-mix(in srgb,var(--leaf) 28%,transparent)!important}
+html.prem.se-lite:not(.spl-q) body #grid.grid .card:not(.tob):not(.off) .pr::after{box-shadow:none!important}
+html.prem body #grid .card:not(.tob) .addb{background:var(--surface)!important;color:var(--leaf)!important;border:1.5px solid var(--leaf)!important;border-radius:10px!important;
+  min-height:38px!important;font-weight:900!important;letter-spacing:.3px;box-shadow:0 1px 3px color-mix(in srgb,var(--leaf) 25%,transparent)!important}
+html.prem body #grid .card:not(.tob) .cstep{border-radius:10px!important;min-height:38px!important;box-shadow:0 2px 6px color-mix(in srgb,var(--leaf) 30%,transparent)}
+/* ऑफ़र: फोटो के ऊपर-बाएँ टाँगा हुआ बिल्ला (केसरिया = पैसा), नीचे दाँतेदार किनारी */
+html.prem:not(.spl-q) body #grid .card:not(.tob) .tile .offr{left:7px!important;top:0!important;bottom:auto!important;flex-direction:row;gap:0!important;
+  padding:3px 6px 3px!important;border-radius:0 0 6px 6px!important;background:var(--accent)!important;color:var(--haldi-ink,#2a1d00)!important;
+  font:900 10px/1.1 var(--f-body)!important;box-shadow:0 2px 4px rgba(0,0,0,.18)!important;overflow:visible!important;max-width:none!important;white-space:nowrap!important}
+html.prem:not(.spl-q) body #grid .card:not(.tob) .tile .offr s{display:none!important}
+html.prem:not(.spl-q) body #grid .card:not(.tob) .tile .offr::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:4px;
+  background:radial-gradient(circle at 3px 4px,var(--accent) 2.6px,transparent 3px) 0 0/6px 4px repeat-x}
+html.prem body #grid .card:not(.tob) .stk,html.prem body #grid .card:not(.tob) .rkb{border-radius:99px!important}
+/* खोज-पॉपअप की छोटी टाइलें भी वैसी ही, पर कसी */
+html.prem.spl-q body #grid .card:not(.tob){border-radius:13px!important}
+html.prem.spl-q body #grid .card:not(.tob) .tile.hasimg{margin:4px 4px 0!important;border-radius:10px!important}
+
+/* ── 2. स्कैन-ट्रे और बिल-शीट की पंक्तियों की फोटो: गोल 10px, धुंधली भराई जैसा हल्का पीछा ── */
+html.prem body #ctray .cti{overflow:hidden!important}
+html.prem body #ctray .cti,html.prem body .sheet .bl-ph,html.prem body .sheet .ln .tile{border-radius:10px!important;
+  background:color-mix(in srgb,var(--ink) 5%,var(--surface))!important;box-shadow:inset 0 0 0 1px var(--line)}
+html.prem body #ctray{border-radius:18px 18px 0 0!important}
+
+/* ── 3. ⚡ फास्ट फूड / 🥡 डिस्पोज़ल / 🍬 मिठाई शीट की टाइलें ── */
+html.prem body .ff-sh .ff-t,html.prem body .dp-sh .ff-t{border-radius:16px!important;border:1px solid var(--line)!important;
+  box-shadow:0 1px 2px rgba(16,24,20,.06),0 4px 14px rgba(16,24,20,.07)!important}
+html.prem[data-theme="dark"] body .ff-sh .ff-t,html.prem[data-theme="dark"] body .dp-sh .ff-t{box-shadow:none!important}
+@media (prefers-color-scheme:dark){html.prem:not([data-theme="light"]) body .ff-sh .ff-t,html.prem:not([data-theme="light"]) body .dp-sh .ff-t{box-shadow:none!important}}
+html.prem body .ff-sh .ff-ph{margin:6px 6px 0!important;border-radius:12px!important;overflow:hidden!important}
+html.prem body .ff-sh .ff-ph img{object-fit:cover!important}
+html.prem body .ff-sh .ff-pr{font-size:15px!important;font-weight:900!important}
+html.prem body .ff-sh .ff-add{border-radius:10px!important;min-height:38px!important}
+html.prem body .mt-b{border-radius:16px!important;border:1px solid var(--line)!important;background:var(--surface)!important;
+  box-shadow:0 1px 2px rgba(16,24,20,.06),0 4px 14px rgba(16,24,20,.07)!important}
+html.prem body .mt-b img{border-radius:12px!important;margin:6px 6px 0!important;width:calc(100% - 12px)!important}
+
+/* ── 4. 🪶 हल्का मोड / सस्ता फोन: न छाया, न धुंध, न drop-shadow ── */
+html.prem.se-lite body #grid .card:not(.tob),html.prem.se-lite body .ff-t,html.prem.se-lite body .mt-b{box-shadow:none!important}
+html.prem.se-lite body #grid .card:not(.tob) .tile .phbg{filter:none!important;opacity:.12!important}
+html.prem.se-lite body #grid .card:not(.tob) .tile img{filter:none!important}
+@media (prefers-reduced-motion:reduce){html.prem body #grid .card:not(.tob){transition:none!important}}
 `;
 function addCss(){if($("#spl-css"))return;const st=document.createElement("style");st.id="spl-css";st.textContent=css;document.head.appendChild(st)}
 

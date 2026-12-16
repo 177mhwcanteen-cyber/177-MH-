@@ -290,6 +290,7 @@ main{padding-block:10px 120px}
 .qchips2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .qchips2 button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 0;font-weight:800;font-size:16px}
 .qpop .big{padding:13px;font-size:17px}
+.qpc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:2px dashed var(--haldi);border-radius:14px;padding:6px 8px}.qpc-l{font-weight:800}.qpc button{min-width:44px;min-height:44px;border-radius:12px;font-size:20px;font-weight:800}.qpc b{min-width:28px;text-align:center;font-size:20px}.qpc em{font-style:normal;font-weight:800}.qpc .qpc-go{margin-left:auto;padding:0 14px;font-size:16px;background:var(--leaf);color:#fff}.qpc .qpc-go:disabled{opacity:.45}
 /* v9 customer strip */
 .btabs{overflow:visible;align-items:center;gap:8px}
 #bts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0;max-width:52%}
@@ -1025,6 +1026,12 @@ html .ob-g>div{background:var(--surface2)}
 /* 🖼️ 02-12 (विक्रम जी): फोटो पर इमोजी/ब्रांड-नाम नहीं — फोटो आ गई तो वह छिपे; इमोजी सिर्फ़ जहाँ फोटो नहीं (या न खुले) */
 .tile.imgok>.em,.tile.imgok>.tbr{display:none!important}
 .qov-e{grid-column:1/-1;margin:6px;font-size:13px;color:#64748b}.qov-m{margin:0;padding:4px 12px 8px;font-size:12px;color:#64748b}
+/* 📏 15-12 (विक्रम जी का स्क्रीनशॉट: तीसरा कॉलम फ़ोन से बाहर कटा) — बड़े फ़ॉन्ट पर ⭐VIP·📒उधार·🏢संस्था पट्टी फ़ोन से चौड़ी हो जाती थी
+   और श्रेणी-पट्टी को फ़ोन से बाहर धकेल देती थी (पेज आड़ा खिसकने लगता)। अब वह ज़्यादा से ज़्यादा 62% जगह लेती है (ज़्यादा हो तो आड़ी खिसके), ग्रिड हमेशा फ़ोन के अंदर। */
+html body section#p-bill:not([hidden]){grid-template-columns:fit-content(62%) minmax(0,1fr)!important;max-width:100%}
+html body section#p-bill>#modes.modes:not([hidden]){min-width:0!important;max-width:100%!important;overflow-x:auto;scrollbar-width:none}
+html body section#p-bill>#modes.modes::-webkit-scrollbar{display:none}
+html body section#p-bill>#grid.grid{max-width:100%;min-width:0}
 </style>
 
 <header class="px">
@@ -1211,6 +1218,9 @@ const _rsNF=new Intl.NumberFormat("en-IN",{maximumFractionDigits:2});const rs=n=
 /* ⚡ 07-12: वही HTML दोबारा न लिखो (हर स्कैन/सेव पर ऊपर की पट्टियाँ फिर से बनती थीं) */
 function setH(el,h){if(!el)return;if(el._h===h&&el.innerHTML.length)return;el._h=h;el.innerHTML=h}
 function today(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+/* 🍬 16-12: पीस-भाव वाली मिठाई की लाइन (l.pcs) पर वज़न नहीं, "2 पीस" दिखे */
+function lr(l){return l&&+l.pcs>0&&+l.pcRate>0?+l.pcRate:l&&l.rate}
+function lq(l){return l&&+l.pcs>0?l.pcs+" पीस":fq(l&&l.qty,l&&l.unit)}
 function fq(q,u){q=+q||0;if(u==="kg")return q>0&&q<1?Math.round(q*1000)+" ग्राम":(+q.toFixed(3))+" कि.ग्रा";return (+q.toFixed(2))+" "+(UNITS[u]||u)}
 function ftime(ts){const d=new Date(ts);return d.toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})}
 function fdate(s){const [y,m,d]=s.split("-");return d+"-"+m+"-"+y}
@@ -1487,8 +1497,8 @@ function cardHTML(it,LL){{
     if(!S.isOwner&&left!=null&&!(it.track&&left<=lowOf(it)))left=null; // साथी को सिर्फ़ कम/खत्म स्टॉक दिखे
     const id=esc(it.id),pc=isPc(it.unit),xp=expInfo(it),low=left!=null&&(it.track?left<=lowOf(it):left<=0.5);
     const mrp=+it.mrp||0,off=S.mode!=="inst"&&p>0&&mrp>p?Math.round((mrp-p)/mrp*100):0;
-    const pkN=packsOf(it).map(x=>+x.perPack||0).filter(Boolean);const _ph=!!SE.photoSrc(it);/* 27-11: फोटो वाली टाइल पर कुछ न ढके — रैक नीचे लिखाई में */const sz=[pkN.length?"🔹खुला+📦"+pkN.join("/"):"",it.size,it.code?"#"+it.code:"",_ph&&rkOf(it)?"📍"+rkOf(it):""].filter(Boolean).join(" · ");
-    return `<div class="card ${p>0?"":"off"} ${inCart>0?"in":""}${pc?"":" u-kg"}" role="button" tabindex="0" data-item="${id}">${pcIn?`<span class="qbub" aria-hidden="true">${+inCart.toFixed(2)}</span>`:""}${tileHTML(it,"",off&&p>0?`<i class="offr"><s>${rs(mrp)}</s>${off}% OFF</i>`:"")}${left!=null?`<span class="stk ${low?"low":""}">${left<=0?"खत्म":(low&&it.track?"सिर्फ ":"बचे ")+fq(left,it.unit)}</span>`:""}${rkOf(it)&&!_ph?`<span class="rkb${xp?" rkb2":""}">📍${esc(rkOf(it))}${window.SRX&&SRX.more(it)?`<i>+${SRX.more(it)}</i>`:""}</span>`:""}${xp&&!xp.soft?`<span class="xp ${xp.k}">${xp.k==="dead"?"तारीख देखें"/* 24-11: बिलर को "एक्सपायर" नहीं — सिर्फ़ जाँच का इशारा */:xp.t}</span>`:inCart&&!pc?`<span class="badge">${fq(inCart,it.unit)}</span>`:""}<span class="nm">${esc(SE.capNm(it.name))}${!it.hi&&SN.en(it)?`<small class="en">${esc(SN.en(it))}</small>`:""}</span>${sz?`<span class="sz">${esc(sz)}</span>`:""}<span class="pr">${p>0?`<span class="pv"><b>${rs(p)}</b>${pc&&!it.uLbl?"":`<small class="pu">/ ${esc(puLbl(it))}</small>`}</span>${off?`<s>${rs(mrp)}</s><i class="offp">${off}% OFF</i>`/* 12-12: ग्रिड में यह छिपा, OFF फोटो पर (offr) */:""}`:it.sx?`<i class="nopr">भाव नहीं</i>`:(+it.oldSale>0?`<i class="offp" style="font-style:normal">पुराना ${rs(it.oldSale)}</i> · रेट बाकी`:"रेट बाकी")}</span>${S.isOwner&&window.SR?SR.marginHTML(it,p):""}${pc&&p>0?(inCart?`<span class="cstep"><button type="button" data-dec="${id}" aria-label="${esc(SE.capNm(it.name))} एक कम">−</button><b data-qo="${id}" role="button" aria-label="${esc(SE.capNm(it.name))} की गिनती लिखें">${+inCart.toFixed(2)}</b><button type="button" data-inc="${id}" aria-label="${esc(SE.capNm(it.name))} एक और">+</button></span>`:`<span class="addb">+ जोड़ें</span>`):""}</div>`;
+    const pkN=packsOf(it).map(x=>+x.perPack||0).filter(Boolean);const _ph=!!SE.photoSrc(it);/* 27-11: फोटो वाली टाइल पर कुछ न ढके — रैक नीचे लिखाई में */const sz=[pkN.length?"🔹खुला+📦"+pkN.join("/"):"",pcRateOf(it)?"🍬1 पीस "+rs(pcRateOf(it)):"",it.size,it.code?"#"+it.code:"",_ph&&rkOf(it)?"📍"+rkOf(it):""].filter(Boolean).join(" · ");
+    return `<div class="card ${p>0?"":"off"} ${inCart>0?"in":""}${pc?"":" u-kg"}${isTob(it)?" tob":""}" role="button" tabindex="0" data-item="${id}">${pcIn?`<span class="qbub" aria-hidden="true">${+inCart.toFixed(2)}</span>`:""}${tileHTML(it,"",off&&p>0?`<i class="offr"><s>${rs(mrp)}</s>${off}% OFF</i>`:"")}${left!=null?`<span class="stk ${low?"low":""}">${left<=0?"खत्म":(low&&it.track?"सिर्फ ":"बचे ")+fq(left,it.unit)}</span>`:""}${rkOf(it)&&!_ph?`<span class="rkb${xp?" rkb2":""}">📍${esc(rkOf(it))}${window.SRX&&SRX.more(it)?`<i>+${SRX.more(it)}</i>`:""}</span>`:""}${xp&&!xp.soft?`<span class="xp ${xp.k}">${xp.k==="dead"?"तारीख देखें"/* 24-11: बिलर को "एक्सपायर" नहीं — सिर्फ़ जाँच का इशारा */:xp.t}</span>`:inCart&&!pc?`<span class="badge">${fq(inCart,it.unit)}</span>`:""}<span class="nm">${esc(SE.capNm(it.name))}${!it.hi&&SN.en(it)?`<small class="en">${esc(SN.en(it))}</small>`:""}</span>${sz?`<span class="sz">${esc(sz)}</span>`:""}<span class="pr">${p>0?`<span class="pv"><b>${rs(p)}</b>${pc&&!it.uLbl?"":`<small class="pu">/ ${esc(puLbl(it))}</small>`}</span>${off?`<s>${rs(mrp)}</s><i class="offp">${off}% OFF</i>`/* 12-12: ग्रिड में यह छिपा, OFF फोटो पर (offr) */:""}`:it.sx?`<i class="nopr">भाव नहीं</i>`:(+it.oldSale>0?`<i class="offp" style="font-style:normal">पुराना ${rs(it.oldSale)}</i> · रेट बाकी`:"रेट बाकी")}</span>${S.isOwner&&window.SR?SR.marginHTML(it,p):""}${pc&&p>0?(inCart?`<span class="cstep"><button type="button" data-dec="${id}" aria-label="${esc(SE.capNm(it.name))} एक कम">−</button><b data-qo="${id}" role="button" aria-label="${esc(SE.capNm(it.name))} की गिनती लिखें">${+inCart.toFixed(2)}</b><button type="button" data-inc="${id}" aria-label="${esc(SE.capNm(it.name))} एक और">+</button></span>`:`<span class="addb">+ जोड़ें</span>`):""}</div>`;
   }}
 /* कार्ट बदला तो सिर्फ़ वही एक कार्ड दोबारा बनाओ — 5000 सामान पर भी झटपट */
 function patchCard(id){const g=$("#grid");const c=g&&g.querySelector('[data-item="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');const it=item(id);if(!c||!it)return false;
@@ -1497,7 +1507,7 @@ function patchCard(id){const g=$("#grid");const c=g&&g.querySelector('[data-item
 let _stT=0;function syncSoon(){clearTimeout(_stT);_stT=setTimeout(()=>{try{syncTab()}catch(e){}},300)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)try{syncTab()}catch(e){}});window.addEventListener("pagehide",()=>{try{syncTab()}catch(e){}});
 function cartTouched(id){syncSoon();renderCart();if(S.tab!=="bill")return;if(S.q||!patchCard(id))renderBill()}
-function setQty(id,q){q=Math.round((+q||0)*1000)/1000;const i=S.cart.findIndex(l=>l.id===id&&!l.changed&&!l.free);const it=item(id);
+function setQty(id,q){q=Math.round((+q||0)*1000)/1000;const i=S.cart.findIndex(l=>l.id===id&&!l.changed&&!l.free&&!l.pcs);const it=item(id);
   if(i<0){if(q>0&&it)quickAdd(it,q);return}
   if(!(q>0))S.cart.splice(i,1);else{const l=S.cart[i];l.qty=q;l.amt=r2(q*l.rate)}cartTouched(id)}
 $("#p-bill").addEventListener("click",e=>{
@@ -1511,7 +1521,7 @@ $("#p-bill").addEventListener("click",e=>{
   const fl=e.target.closest("[data-flt]");if(fl){S.flt=S.flt===fl.dataset.flt?"":fl.dataset.flt;renderBill();return}
   const dc=e.target.closest("[data-dec]");if(dc){decItem(dc.dataset.dec);return}
   const ic=e.target.closest("[data-inc]");if(ic){const x=item(ic.dataset.inc);if(x)quickAdd(x,1);return}
-  const qo=e.target.closest("[data-qo]");if(qo){const x=item(qo.dataset.qo),li=S.cart.findIndex(l=>l.id===qo.dataset.qo&&!l.changed&&!l.free);if(!x)return;if(!isPc(x.unit)){openQty(x,li>-1?li:undefined);return}inlineQty(qo,x);return}
+  const qo=e.target.closest("[data-qo]");if(qo){const x=item(qo.dataset.qo),li=S.cart.findIndex(l=>l.id===qo.dataset.qo&&!l.changed&&!l.free&&!l.pcs);if(!x)return;if(!isPc(x.unit)){openQty(x,li>-1?li:undefined);return}inlineQty(qo,x);return}
   if(e.target.closest(".qinl"))return;
   if(e.target.closest("[data-tools]")){S.toolsOpen=!S.toolsOpen;renderBill();return}
   if(S.toolsOpen&&e.target.closest(".tlpanel [data-lblmode],.tlpanel [data-ratemode]")){S.toolsOpen=false;setTimeout(renderBill,0)}/* मोड चालू = पैनल बंद, श्रेणियाँ वापस (मोड-चिप पट्टी में रहती है) */
@@ -1529,7 +1539,7 @@ function inlineQty(el,it){const cur=el.textContent.trim();const inp=document.cre
   const fin=ok=>{if(done)return;done=true;const v=parseFloat(String(inp.value).replace(",","."));if(ok&&isFinite(v)&&String(v)!==cur){setQty(it.id,Math.max(0,v));beep(true)}else cartTouched(it.id)};
   inp.addEventListener("keydown",ev=>{ev.stopPropagation();if(ev.key==="Enter"){ev.preventDefault();fin(true)}if(ev.key==="Escape"){ev.preventDefault();fin(false)}});
   inp.addEventListener("blur",()=>fin(true));inp.addEventListener("click",ev=>ev.stopPropagation())}
-function decItem(id){let i=-1;S.cart.forEach((l,k)=>{if(l.id===id&&!l.changed&&!l.free)i=k});if(i<0)i=S.cart.map(l=>l.id).lastIndexOf(id);if(i<0)return;const l=S.cart[i];if(l.qty>1){l.qty=r2(l.qty-1);l.amt=r2(l.qty*l.rate)}else S.cart.splice(i,1);cartTouched(id);beep(true)}
+function decItem(id){let i=-1;S.cart.forEach((l,k)=>{if(l.id===id&&!l.changed&&!l.free&&!l.pcs)i=k});if(i<0)i=S.cart.map(l=>l.id).lastIndexOf(id);if(i<0)return;const l=S.cart[i];if(l.qty>1){l.qty=r2(l.qty-1);l.amt=r2(l.qty*l.rate)}else S.cart.splice(i,1);cartTouched(id);beep(true)}
 $("#p-bill").addEventListener("change",e=>{
   if(e.target.id==="partySel"){if(e.target.value==="__new"){e.target.value=S.partyId;openNewParty(id=>{S.partyId=id;renderBill()})}else S.partyId=e.target.value}
   if(e.target.id==="instSel")S.inst=e.target.value;
@@ -1566,7 +1576,7 @@ function quickAdd(it,q){if(it&&it.virtual&&S.tab==="bill"&&S.lblMode&&window.SL&
   if(S.rateMode&&window.SR&&SR.rateSheet){SR.rateSheet(it);return}if(S.lblMode&&window.SL&&SL.tap){SL.tap(it,+q||1);return}}
   if(it&&it.id==="xyz"&&window.SR)return SR.xyzSheet(q);
   const p=priceOf(it);if(!(p>0))return;
-  const ex=S.cart.find(l=>l.id===it.id&&!l.changed&&!l.free);
+  const ex=S.cart.find(l=>l.id===it.id&&!l.changed&&!l.free&&!l.pcs);
   if(ex){ex.qty=Math.round((ex.qty+q)*1000)/1000;ex.amt=r2(ex.qty*ex.rate)}
   else S.cart.push({key:Math.random().toString(36).slice(2),id:it.id,name:billNm(it),realName:it.name,emoji:it.emoji,unit:it.unit,qty:q,rate:p,board:p,cost:(window.SF?SF.costOf(it):(+it.cost||0)),changed:false,free:false,amt:r2(q*p)});
   const wasQ=!!S.q;clearSearch();if(wasQ)refreshAfterCart();else cartTouched(it.id);popItem(it.id);beep(true);const xn=expNote(it);/* 03-12 (विक्रम जी): हर जोड़ पर काला संदेश ट्रे ढकता था — अब सिर्फ़ एक्सपायरी वाली बात पर संदेश; बाकी में नीचे की पट्टी हल्का उछले (addFx) */if(xn)toast(xn+" — "+it.name,4500);else addFx(r2(q*p));
@@ -1579,13 +1589,35 @@ function setMode(m){
 
 /* ---------- quantity sheet ---------- */
 function presets(it){if(it.unit==="kg")return [[.1,"0.1"],[.25,"¼ · 0.25"],[.5,"½ · 0.5"],[1,"1 किलो"],[1.5,"1.5 किलो"],[2,"2 किलो"],[3,"3 किलो"],[5,"5 किलो"]];return [1,2,3,4,5,6,10,12].map(n=>[n,n+" "+(UNITS[it.unit]||"")])}
+/* 🍬 16-12 मिठाई का पीस-भाव (items.pcRate, विक्रम जी के भाव से): किलो वाली मिठाई पीस में भी बिके — बिल में "KAJU KATLI (पीस @₹15) · 2 पीस = ₹30"।
+   लाइन किलो में ही रहती है (qty = पीस × pcWt ग्राम; pcWt न हो तो ₹ के बराबर वज़न) ताकि किलो-स्टॉक, मिठाई रिपोर्ट और पुराने हिसाब न बिगड़ें; l.pcs = कितने पीस */
+function pcRateOf(it){return it&&it.unit==="kg"&&+it.pcRate>0?+it.pcRate:0}
+function pcLine(it,n,key){const pr=pcRateOf(it),sale=priceOf(it),amt=r2(n*pr),q=+it.pcWt>0?Math.round(n*+it.pcWt)/1000:(sale>0?Math.round(amt/sale*100000)/100000:0),rt=+it.pcWt>0&&q>0?r2(amt/q):sale;
+  return {key:key||Math.random().toString(36).slice(2),id:it.id,name:billNm(it)+" (पीस @₹"+pr+")",realName:it.name,emoji:it.emoji,unit:"kg",qty:q,rate:rt,board:rt,cost:(window.SF?SF.costOf(it):(+it.cost||0)),changed:false,free:false,amt,pcs:n,pcRate:pr}}
+function addPcs(it,n,lineIdx,keep){n=Math.max(0,Math.round(+n||0));if(!pcRateOf(it))return;let amt=0;
+  if(lineIdx!=null&&S.cart[lineIdx]){if(n>0){S.cart[lineIdx]=pcLine(it,n,S.cart[lineIdx].key);amt=S.cart[lineIdx].amt}else{rmLog({...S.cart[lineIdx]});S.cart.splice(lineIdx,1)}}
+  else if(n>0){const ex=S.cart.findIndex(l=>l.id===it.id&&+l.pcs>0&&!l.free&&+l.pcRate===pcRateOf(it));const ln=ex>-1?pcLine(it,S.cart[ex].pcs+n,S.cart[ex].key):pcLine(it,n);if(ex>-1)S.cart[ex]=ln;else S.cart.push(ln);amt=r2(n*pcRateOf(it))}
+  if(!keep){closeSheet();clearSearch()}refreshAfterCart();beep(true);if(amt)addFx(amt);if(lineIdx!=null&&S.chk&&S.cart.length)drawCheckout()}
+const pcBlock=(it,n,edit)=>`<div class="qpc" role="group" aria-label="पीस में"><span class="qpc-l">🍬 पीस में</span><button type="button" data-pcm aria-label="एक पीस कम">−</button><b id="pcN" aria-live="polite">${n}</b><button type="button" data-pcp aria-label="एक पीस ज़्यादा">＋</button><em id="pcA">= ${rs(r2(n*pcRateOf(it)))}</em><button type="button" class="qpc-go" data-pcadd${n>0?"":" disabled"}>${edit?"बदलें":"जोड़ें"}</button></div>`;
+function pcWire(it,sh,st,lineIdx){const upd=()=>{const N=document.getElementById("pcN"),A=document.getElementById("pcA"),G=sh.querySelector("[data-pcadd]");if(N)N.textContent=st.pc;if(A)A.textContent="= "+rs(r2(st.pc*pcRateOf(it)));if(G)G.disabled=!(st.pc>0)};
+  return e=>{if(e.target.closest("[data-pcm]")){st.pc=Math.max(0,st.pc-1);upd();return 1}if(e.target.closest("[data-pcp]")){st.pc=Math.min(999,st.pc+1);upd();return 1}
+    if(e.target.closest("[data-pcadd]")){if(st.pc>0)addPcs(it,st.pc,lineIdx);return 1}return 0}}
+/* बिल की पीस वाली लाइन दबाई → सिर्फ़ पीस गिनती बदलें */
+function openPcs(it,lineIdx){const ln=S.cart[lineIdx],st={pc:+ln.pcs||1};const hd=$("header").getBoundingClientRect(),top=Math.max(8,Math.round(hd.bottom)+6);
+  $("#sheet").innerHTML=`<div class="qscrim" data-close></div><div class="qpop" style="top:${top}px" role="dialog" aria-label="${esc(SE.capNm(it.name))} कितने पीस">
+    <div class="qh">${tileHTML(it)}<div class="qn"><b>${esc(SE.capNm(it.name))}</b><span class="qrt">1 पीस ${rs(pcRateOf(it))}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    ${pcBlock(it,st.pc,1)}<button class="lnk" data-rm style="justify-self:center">बिल से हटाएँ</button></div>`;
+  const sh=$("#sheet"),pw=pcWire(it,sh,st,lineIdx);sh.oninput=null;sh.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(st.pc>0)addPcs(it,st.pc,lineIdx)}};
+  sh.onclick=e=>{if(e.target.closest("[data-close]")){closeSheet();return}if(pw(e))return;if(e.target.closest("[data-rm]")){rmLog({...S.cart[lineIdx]});S.cart.splice(lineIdx,1);closeSheet();refreshAfterCart()}}}
 function openQty(it,lineIdx){if(it&&it.id==="xyz"&&window.SR)return SR.xyzSheet(null,lineIdx);
+  if(lineIdx!=null&&S.cart[lineIdx]&&+S.cart[lineIdx].pcs>0&&pcRateOf(it))return openPcs(it,lineIdx);
   const ln=lineIdx!=null?S.cart[lineIdx]:null,kg=it.unit==="kg",u=UNITS[it.unit]||it.unit;
-  const board=priceOf(it);let rate=ln&&it.flex?ln.rate:board;const st={qty:ln?ln.qty:0,amt:null};
+  const board=priceOf(it);let rate=ln&&it.flex?ln.rate:board;const st={qty:ln?ln.qty:0,amt:null,pc:1};const pcOn=!ln&&pcRateOf(it)>0;
   const hd=$("header").getBoundingClientRect(),top=Math.max(8,Math.round(hd.bottom)+6);
   const chips=kg?[[.25,"¼"],[.5,"½"],[1,"1"],[2,"2"]]:it.sub==="tob"?[[1,"1"],[5,"5"],[10,"10"],[20,"20"]]:[[1,"1"],[2,"2"],[3,"3"],[5,"5"]];
   $("#sheet").innerHTML=`<div class="qscrim" data-close></div><div class="qpop" style="top:${top}px" role="dialog" aria-label="${esc(SE.capNm(it.name))} कितना चाहिए">
-    <div class="qh">${tileHTML(it)}<div class="qn"><b>${esc(SE.capNm(it.name))}</b><span class="qrt">${board>0?rs(board)+" / "+esc(puLbl(it)):"भाव नहीं"}${it.flex?" · भाव बदल सकते हैं":""}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    <div class="qh">${tileHTML(it)}<div class="qn"><b>${esc(SE.capNm(it.name))}</b><span class="qrt">${board>0?rs(board)+" / "+esc(puLbl(it)):"भाव नहीं"}${it.flex?" · भाव बदल सकते हैं":""}${pcOn?" · 1 पीस "+rs(pcRateOf(it)):""}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
+    ${pcOn?pcBlock(it,st.pc,0):""}
     <div class="qrow"><label class="qf"><input id="qIn" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="${ln?(kg&&window.SWT?SWT.grams(ln.qty):+(+ln.qty).toFixed(3)):""}" aria-label="${kg?"ग्राम (जैसे 250) या किलो (जैसे 1)":"गिनती"}"><span>${kg?(window.SWT?"ग्राम":"कि.ग्रा"):u}</span></label><span class="or">या</span><label class="qf"><span>₹</span><input id="aIn" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" aria-label="कितने रुपये का"></label></div>
     ${it.flex?`<label class="qf" style="border-style:dashed"><span>भाव ₹</span><input id="rtIn" inputmode="decimal" autocomplete="off" value="${rate}" aria-label="इस बार का भाव"><span>/ ${u}</span></label>`:""}
     <div class="qchips2 one">${chips.map(([v,l])=>kg&&window.SWT?`<button type="button" class="wt2" data-q="${v}"><b>${SWT.lbl(v)[0]}</b><small>${SWT.lbl(v)[1]}</small></button>`:`<button type="button" data-q="${v}">${l}${kg?" kg":""}</button>`).join("")}${kg?[10,20,50,100].map(v=>`<button type="button" class="rp" data-a="${v}">₹${v}</button>`).join(""):""}</div>
@@ -1601,7 +1633,7 @@ function openQty(it,lineIdx){if(it&&it.id==="xyz"&&window.SR)return SR.xyzSheet(
     const say=document.getElementById("wtSay");if(say){if(st.qty>0){const [a,b]=SWT.lbl(st.qty);say.className="wt-say"+(big?" warn":"");say.innerHTML=`<b>= ${a}</b><small>${b}</small><em>${rs(amt)}</em>`}else{say.className="wt-say idle";say.textContent="250 लिखें = 250 ग्राम · 1 लिखें = 1 किलो"}}};
   const add=()=>{if(!(st.qty>0))return;if(st.big&&!st.armed){st.armed=true;upd();try{beep(false)}catch(e){}return}const byAmt=kg&&st.amt>0&&rate>0,q=byAmt?Math.round(st.amt/rate*100000)/100000:Math.round(st.qty*1000)/1000;
     const line={key:ln?ln.key:Math.random().toString(36).slice(2),id:it.id,name:billNm(it),realName:it.name,emoji:it.emoji,unit:it.unit,qty:q,rate:r2(rate),board:r2(board),cost:(window.SF?SF.costOf(it):(+it.cost||0)),changed:r2(rate)!==r2(board),free:false,amt:byAmt?r2(st.amt):r2(q*rate)};
-    if(ln)S.cart[lineIdx]=line;else{const ex=S.cart.findIndex(l=>l.id===it.id&&!l.changed&&!l.free);if(ex>-1){S.cart[ex].qty=Math.round((S.cart[ex].qty+q)*100000)/100000;S.cart[ex].amt=r2(S.cart[ex].amt+line.amt)}else S.cart.push(line)}
+    if(ln)S.cart[lineIdx]=line;else{const ex=S.cart.findIndex(l=>l.id===it.id&&!l.changed&&!l.free&&!l.pcs);if(ex>-1){S.cart[ex].qty=Math.round((S.cart[ex].qty+q)*100000)/100000;S.cart[ex].amt=r2(S.cart[ex].amt+line.amt)}else S.cart.push(line)}
     closeSheet();clearSearch();refreshAfterCart();beep(true);addFx(line.amt);
     if(lineIdx!=null&&S.chk&&S.cart.length)drawCheckout();};
   upd();try{qi.focus();qi.select()}catch(e){}setTimeout(()=>{try{if(document.activeElement!==qi&&document.activeElement!==ai)qi.focus()}catch(e){}},30);
@@ -1611,8 +1643,10 @@ function openQty(it,lineIdx){if(it&&it.id==="xyz"&&window.SR)return SR.xyzSheet(
     if(e.target===ai){const v=parseFloat(String(ai.value).replace(",","."))||0;st.amt=kg&&v>0?v:null;st.qty=rate>0?(kg?Math.round(v/rate*1000)/1000:Math.max(0,Math.round(v/rate))):0;qi.value=st.qty>0?(kg&&window.SWT?SWT.grams(st.qty):+st.qty.toFixed(3)):"";upd()}
   };
   sh.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add()}};
+  const pw=pcOn?pcWire(it,sh,st,null):null;
   sh.onclick=e=>{
     if(e.target.closest("[data-close]")){closeSheet();return}
+    if(pw&&pw(e))return;
     const ca=e.target.closest("[data-a]");if(ca&&rate>0){const v=+ca.dataset.a;st.amt=v;st.qty=Math.round(v/rate*100000)/100000;qi.value=window.SWT?SWT.grams(st.qty):+st.qty.toFixed(3);ai.value=v;upd();add();return}
     const c=e.target.closest("[data-q]");if(c){st.amt=null;st.qty=+c.dataset.q;qi.value=kg&&window.SWT?SWT.grams(st.qty):st.qty;ai.value=r2(st.qty*rate);upd();add();return}
     if(e.target.closest("[data-rm]")){rmLog({...S.cart[lineIdx]});S.cart.splice(lineIdx,1);closeSheet();refreshAfterCart();return}
@@ -1626,8 +1660,8 @@ function renderSide(){
   const el=$("#side");if(!el)return;const on=S.tab==="bill";document.body.classList.toggle("hasside",on);if(!on){el.innerHTML="";return}
   const tot=cartTotal(),sv=savedOf({mode:S.mode,lines:S.cart});
   el.innerHTML=`<div class="sdh"><b>🧾 चालू बिल</b><span>${S.mode==="inst"?"🏢 "+esc(S.inst||"संस्था"):S.mode==="udhar"?"📒 "+esc((S.parties.find(p=>p.id===S.partyId)||{}).name||"उधार"):"⭐ VIP ग्राहक"}</span></div>
-  <div class="sdl">${S.cart.length?S.cart.map((l,i)=>{const it=item(l.id),pc=isPc(l.unit);return `<div class="sdr"><div class="sdn"><b>${esc(appNm(l))}</b><span>₹${l.rate}${pc?"":"/"+(UNITS[l.unit]||l.unit)}${rkOf(l.id)?` · <i class="sdrk">📍${esc(rkOf(l.id))}</i>`:""}</span></div>
-    <div class="sdq">${pc&&!l.changed&&!l.free?`<button data-sdec="${esc(l.id)}" aria-label="एक कम">−</button><b>${l.qty}</b><button data-sinc="${esc(l.id)}" aria-label="एक और">+</button>`:`<button data-sedit="${i}" class="wide">${fq(l.qty,l.unit)}</button>`}</div>
+  <div class="sdl">${S.cart.length?S.cart.map((l,i)=>{const it=item(l.id),pc=isPc(l.unit);return `<div class="sdr"><div class="sdn"><b>${esc(appNm(l))}</b><span>₹${lr(l)}${pc?"":"/"+(l.pcs?"पीस":UNITS[l.unit]||l.unit)}${rkOf(l.id)?` · <i class="sdrk">📍${esc(rkOf(l.id))}</i>`:""}</span></div>
+    <div class="sdq">${pc&&!l.changed&&!l.free&&!l.pcs?`<button data-sdec="${esc(l.id)}" aria-label="एक कम">−</button><b>${l.qty}</b><button data-sinc="${esc(l.id)}" aria-label="एक और">+</button>`:`<button data-sedit="${i}" class="wide">${lq(l)}</button>`}</div>
     <div class="sda">₹${l.amt}</div><button class="sdx" data-sdel="${i}" aria-label="${esc(l.name)} हटाएँ">✕</button></div>`}).join(""):`<p class="note" style="text-align:center;margin:30px 8px">स्कैन करें, कोड लिखें या सामान पर क्लिक करें<br><br><kbd>/</kbd> खोज · <kbd>F9</kbd> बिल · <kbd>Esc</kbd> बंद</p>`}</div>
   <div class="sdf">${sv>0?`<div class="sdsv">🎉 MRP से ₹${sv} की बचत</div>`:""}<div class="sdt"><span>${S.cart.length} सामान</span><b>${rs(tot)}</b></div>
   <button class="big" data-sgo ${S.cart.length?"":"disabled"}>💾 बिल बनाएँ <small>F9</small></button></div>`;
@@ -1669,10 +1703,10 @@ function ctray(show){let t=$("#ctray");
   const qOn=!!(S.q&&S.q.trim());if(!qOn)S._ctQShow=0;const qmin=qOn&&!S._ctQShow;t.classList.toggle("qmin",qmin);
   const minNow=t.classList.contains("min")||qmin;
   t.innerHTML=`<div class="cth"><span>${qmin?`🔍 खोज चालू · बिल छिपा · ${S.cart.length} सामान · ${rs(cartTotal())}`:`🧾 चालू बिल · ${S.cart.length} सामान · ${rs(cartTotal())}`}</span><button type="button" data-ctmin>${minNow?"▴ दिखाएँ":"▾ छोटा"}</button></div>
-  <div class="ctl">${L.map(({l,i},n)=>{const it=item(l.id),pc=isPc(l.unit),ps=it&&(SE.photoSrc(it)||it.sxImg);const kgL=!pc&&!l.changed&&!l.free&&l.rate>0;return `<div class="ctr${n===0?" ctbig":""}${(l.key||l.id)===hl?" hl":""}" data-cti="${i}">
-    <span class="cti" role="button" tabindex="0" aria-label="${pc&&!l.changed&&!l.free?"फोटो दबाएँ = एक और":"फोटो दबाएँ = वज़न बदलें"}">${ps?`<img src="${esc(ps)}" alt="" loading="lazy" onerror="this.remove()">`:esc(l.emoji||"🛒")}<em class="ctplus">${pc&&!l.changed&&!l.free?"＋1":"⚖️"}</em></span>
-    <span class="ctn"><b>${esc(appNm(l))}</b><small>₹${l.rate}${pc?"":"/"+(UNITS[l.unit]||l.unit)}${kgL?` · <i>₹${r2(l.amt)} = ${fq(l.qty,l.unit)}</i>`:""}${rkOf(l.id)?" · 📍"+esc(rkOf(l.id)):""}</small></span>
-    <span class="ctq">${pc&&!l.changed&&!l.free?`<button type="button" data-ctdec="${esc(l.id)}" aria-label="एक कम">−</button><b data-ctq="${esc(l.id)}" role="button" tabindex="0" aria-label="गिनती लिखें, अभी ${l.qty}">${l.qty}</b><button type="button" data-ctinc="${esc(l.id)}" aria-label="एक और">+</button>`:(l.unit==="kg"&&window.SWT?`<button type="button" class="w w2" data-ctedit="${i}" aria-label="वज़न बदलें, अभी ${SWT.text(l.qty)}"><b>⚖️ ${SWT.lbl(l.qty)[0]}</b><small>${SWT.lbl(l.qty)[1]}</small></button>`:`<button type="button" class="w" data-ctedit="${i}" aria-label="वज़न बदलें">⚖️ ${fq(l.qty,l.unit)}</button>`)}</span>
+  <div class="ctl">${L.map(({l,i},n)=>{const it=item(l.id),pc=isPc(l.unit),ps=it&&(SE.photoSrc(it)||it.sxImg);const kgL=!pc&&!l.changed&&!l.free&&!l.pcs&&l.rate>0;return `<div class="ctr${n===0?" ctbig":""}${(l.key||l.id)===hl?" hl":""}" data-cti="${i}">
+    <span class="cti" role="button" tabindex="0" aria-label="${pc&&!l.changed&&!l.free&&!l.pcs?"फोटो दबाएँ = एक और":"फोटो दबाएँ = वज़न बदलें"}">${ps?`<img src="${esc(ps)}" alt="" loading="lazy" onerror="this.remove()">`:esc(l.emoji||"🛒")}<em class="ctplus">${pc&&!l.changed&&!l.free&&!l.pcs?"＋1":"⚖️"}</em></span>
+    <span class="ctn"><b>${esc(appNm(l))}</b><small>₹${lr(l)}${pc?"":"/"+(l.pcs?"पीस":UNITS[l.unit]||l.unit)}${kgL?` · <i>₹${r2(l.amt)} = ${lq(l)}</i>`:""}${rkOf(l.id)?" · 📍"+esc(rkOf(l.id)):""}</small></span>
+    <span class="ctq">${pc&&!l.changed&&!l.free&&!l.pcs?`<button type="button" data-ctdec="${esc(l.id)}" aria-label="एक कम">−</button><b data-ctq="${esc(l.id)}" role="button" tabindex="0" aria-label="गिनती लिखें, अभी ${l.qty}">${l.qty}</b><button type="button" data-ctinc="${esc(l.id)}" aria-label="एक और">+</button>`:(l.unit==="kg"&&window.SWT?`<button type="button" class="w w2" data-ctedit="${i}" aria-label="वज़न बदलें, अभी ${SWT.text(l.qty)}"><b>⚖️ ${SWT.lbl(l.qty)[0]}</b><small>${SWT.lbl(l.qty)[1]}</small></button>`:`<button type="button" class="w" data-ctedit="${i}" aria-label="वज़न बदलें">⚖️ ${lq(l)}</button>`)}</span>
     ${kgL?`<button type="button" class="cta ctab" data-ctamt="${i}" aria-label="रुपये से बदलें">₹${l.amt}</button>`:`<span class="cta">₹${l.amt}</span>`}<button type="button" class="ctx" data-ctdel="${i}" aria-label="${esc(appNm(l))} हटाएँ">✕</button></div>`}).join("")}</div>`;
   if(hl){const r=t.querySelector(".ctr.hl");if(r)r.scrollIntoView({block:"nearest"})}
   const go=$("#cartbtn .go");if(go)go.textContent="🧾 बिल बनाएँ →";}
@@ -1682,7 +1716,7 @@ function rmLog(l){try{if(S.isOwner||S.demo||!S.db||!l)return;const k=Date.now().
 document.addEventListener("click",e=>{const t=e.target.closest("#ctray");if(!t)return;
   if(e.target.closest("[data-ctmin]")){if(t.classList.contains("qmin")){S._ctQShow=1;t.classList.remove("min");lsSet("se_ctmin","0");ctray(true);return}if(S.q&&S.q.trim()&&!t.classList.contains("min")){S._ctQShow=0}t.classList.toggle("min");lsSet("se_ctmin",t.classList.contains("min")?"1":"0");ctray(true);return}
   /* 👆 03-12 (विक्रम जी): ट्रे की फोटो पर टिक-टिक = हर टैप पर एक और (4 पैकेट = 4 टैप); किलो वाले पर फोटो = वज़न बदलें */
-  const ph=e.target.closest(".cti");if(ph){const r=ph.closest("[data-cti]"),l=r&&S.cart[+r.dataset.cti],x=l&&item(l.id);if(x){if(isPc(l.unit)&&!l.changed&&!l.free){quickAdd(x,1);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}else openQty(x,+r.dataset.cti)}return}
+  const ph=e.target.closest(".cti");if(ph){const r=ph.closest("[data-cti]"),l=r&&S.cart[+r.dataset.cti],x=l&&item(l.id);if(x){if(isPc(l.unit)&&!l.changed&&!l.free&&!l.pcs){quickAdd(x,1);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}else openQty(x,+r.dataset.cti)}return}
   const d=e.target.closest("[data-ctdec]");if(d){const l=S.cart.find(x=>x.id===d.dataset.ctdec&&!x.changed&&!x.free);if(l&&l.qty<=1)rmLog({...l});decItem(d.dataset.ctdec);return}
   const i=e.target.closest("[data-ctinc]");if(i){const x=item(i.dataset.ctinc);if(x)quickAdd(x,1);return}
   const am=e.target.closest("[data-ctamt]");if(am){const l=S.cart[+am.dataset.ctamt],x=l&&item(l.id);if(x){openQty(x,+am.dataset.ctamt);setTimeout(()=>{const a=$("#aIn");if(a){a.focus();a.select()}},60)}return}
@@ -1719,7 +1753,7 @@ function drawCheckout(){if(window.SF&&SF.drawCheckout)return SF.drawCheckout();
     <div class="sh-head"><div><h3>बिल ${esc(c.no)}</h3><span class="note">${esc(custName)} · बिलर: ${esc(biller())}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
     ${anyChg?`<div class="warn">⚠ इस बिल में किसी सामान का भाव बदला गया है। मालिक को रिपोर्ट में दिखेगा।</div>`:""}
     ${overLim?`<div class="warn">⚠ ${esc(party.name)} की उधार सीमा ${rs(party.limit)} है। इस बिल के बाद बाकी ${rs(bal(party.id)+tot)} हो जाएगा। मालिक से पूछकर ही उधार दें।</div>`:""}
-    <ul class="lines">${S.cart.map((l,i)=>`<li><span class="em">${esc(l.emoji||"🛒")}</span><button class="mid" data-edit="${i}" style="border:0;background:none;text-align:left;padding:0"><b>${esc(appNm(l))}</b><span class="${l.changed||l.free?"chg":""}">${fq(l.qty,l.unit)} × ${l.free?"मुफ्त":rs(l.rate)}${l.changed?" (फिक्स "+rs(l.board)+")":""}${rkOf(l.id)?` · <i class="sdrk">📍${esc(rkOf(l.id))}</i>`:""}</span></button><span class="am">${rs(l.amt)}</span><button class="del" data-del="${i}" aria-label="${esc(l.name)} हटाएँ">✕</button></li>`).join("")}</ul>
+    <ul class="lines">${S.cart.map((l,i)=>`<li><span class="em">${esc(l.emoji||"🛒")}</span><button class="mid" data-edit="${i}" style="border:0;background:none;text-align:left;padding:0"><b>${esc(appNm(l))}</b><span class="${l.changed||l.free?"chg":""}">${lq(l)} × ${l.free?"मुफ्त":rs(lr(l))}${l.changed?" (फिक्स "+rs(l.board)+")":""}${rkOf(l.id)?` · <i class="sdrk">📍${esc(rkOf(l.id))}</i>`:""}</span></button><span class="am">${rs(l.amt)}</span><button class="del" data-del="${i}" aria-label="${esc(l.name)} हटाएँ">✕</button></li>`).join("")}</ul>
     <div class="row2"><label class="fld">कुल<input class="inp" value="${rs(cartTotal())}" disabled></label>${S.mode==="inst"?"<span></span>":`<label class="fld">छूट (₹)<input class="inp ${(+c.disc)>0?"bad":""}" id="discIn" inputmode="decimal" value="${c.disc||""}" placeholder="0"></label>`}</div>
     <div class="amtline"><span>देना है (राउंड)</span><b>${rs(tot)}</b></div>
     <div class="paym">${pays.map(([k,v])=>`<button data-pay="${k}" aria-pressed="${c.pay===k||c.udPick===k}">${v}</button>`).join("")}</div>
@@ -1843,7 +1877,7 @@ function receiptText(b){
   b={...b,pay:b.pay||{}};
   const L="━━━━━━━━━━━━━━━";
   let t=`🛒 *177 वेट कैंटीन*\n_किराना · मिठाई · फास्ट फूड_\nबाड़मेर\n${L}\n*${SF.custTag(b)}*\n🧾 बिल नं: ${b.no}\n📅 ${fdate(b.date)} · ${ftime(b.ts)}\n👤 ${b.partyName}${b.custPhone?" ("+b.custPhone+")":""}\n${L}\n`;
-  b.lines.forEach((l,i)=>t+=l.free?`${i+1}. ${SN.withEn(l.name)} ${fq(l.qty,l.unit)} — 🎁 मुफ्त\n`:`${i+1}. ${SN.withEn(l.name)}\n    ${fq(l.qty,l.unit)} × ₹${l.rate} = *₹${l.amt}*\n`);
+  b.lines.forEach((l,i)=>t+=l.free?`${i+1}. ${SN.withEn(l.name)} ${lq(l)} — 🎁 मुफ्त\n`:`${i+1}. ${SN.withEn(l.name)}\n    ${lq(l)} × ₹${lr(l)} = *₹${l.amt}*\n`);
   t+=`${L}\n`;if(b.disc)t+=`🏷️ छूट: −₹${b.disc}\n`;{const ro=window.SF&&SF.roff?SF.roff(b):0;if(ro)t+=`_जोड़ ₹${r2(b.sub!=null?b.sub:b.lines.reduce((a,l)=>a+(+l.amt||0),0))} · ${SF.roffTxt(ro)}_\n`}t+=`💰 *कुल रकम: ₹${b.total}*\n`;
   if(b.pay.cash)t+=`✅ नकद मिला: ₹${b.pay.cash}\n`;if(b.pay.upi)t+=`✅ UPI मिला: ₹${b.pay.upi}\n`;if(b.pay.udhar)t+=`📒 उधार में: ₹${b.pay.udhar}\n`;
   if(b.partyId&&bal(b.partyId)>0){t+=`📒 खाते में कुल बाकी: *₹${r2(bal(b.partyId))}*\n`}
@@ -1857,7 +1891,7 @@ function receiptText(b){
 function receiptHTML(b){if(window.SF)return SF.paperHTML(b,{});
   return `<div class="receipt"><h4>177 वेट कैंटीन</h4><div class="meta"><span>${esc(b.no)}</span><span>${fdate(b.date)} · ${ftime(b.ts)}</span></div>
   <div class="meta"><span>ग्राहक: <b style="color:var(--ink)">${esc(b.partyName)}</b></span><span>बिलर: ${esc(b.byName)}</span></div>
-  <table>${b.lines.map(l=>`<tr><td>${esc(appNm(l))} <span class="note">${fq(l.qty,l.unit)} × ${l.free?"मुफ्त":rs(l.rate)}</span>${l.changed?' <span class="pill red">रेट बदला</span>':""}${l.free?' <span class="pill red">मुफ्त</span>':""}</td><td class="r">${rs(l.amt)}</td></tr>`).join("")}
+  <table>${b.lines.map(l=>`<tr><td>${esc(appNm(l))} <span class="note">${lq(l)} × ${l.free?"मुफ्त":rs(lr(l))}</span>${l.changed?' <span class="pill red">रेट बदला</span>':""}${l.free?' <span class="pill red">मुफ्त</span>':""}</td><td class="r">${rs(l.amt)}</td></tr>`).join("")}
   ${b.disc?`<tr><td>छूट <span class="pill red">छूट दी</span></td><td class="r">−${rs(b.disc)}</td></tr>`:""}
   <tr class="tot"><td>कुल</td><td class="r">${rs(b.total)}</td></tr></table>
   <div class="meta" style="margin-top:6px">${b.mode==="inst"?'<span class="pill blue">संस्था · खरीद रेट</span>':""}${b.pay.cash?`<span class="pill green">नकद ${rs(b.pay.cash)}</span>`:""}${b.pay.upi?`<span class="pill blue">UPI ${rs(b.pay.upi)}</span>`:""}${b.pay.udhar?`<span class="pill red">उधार ${rs(b.pay.udhar)}</span>`:""}${b.cancelled?`<span class="pill red">रद्द${b.cancelReason?" · "+esc(b.cancelReason):""}</span>`:""}</div></div>`;
@@ -2050,7 +2084,17 @@ function stockPairs(pairs){return pairs.map(([id,d])=>packMap(id,d)).filter(p=>p
 function stockMem(pairs){for(const [id,d] of pairs){const cur=+(S.pstock[id]?.qty)||0;S.pstock[id]={...(S.pstock[id]||{}),qty:r2(cur+d),ts:Date.now()}}}
 function packMap(id,q){const it=item(id);return it&&it.packOf&&+it.perPack>0&&item(it.packOf)?[it.packOf,r2(q*it.perPack)]:[id,q]}
 function trackedPairs(lines,sign){return lines.filter(l=>{const it=item(l.id);return it&&(it.track||(it.packOf&&+it.perPack>0&&item(it.packOf)?.track))})/* 11-12 ऑडिट-2: perPack 0 वाला पैकेट पीस-स्टॉक में ग़लत id पर न घटे */.map(l=>packMap(l.id,sign*l.qty))}
-async function handleScan(code){
+/* 🔁 15-12 (विक्रम जी: "एक आइटम स्कैन करता हूँ तो 2 आइटम ऑटोमेटिक जुड़ जाते हैं") — एक ही सामान दो रास्तों से एक साथ आए तो दूसरा छोड़ो:
+   (क) उसी सामान का दूसरा बारकोड 2.5 s में (पैकेट पर कंपनी का + दुकान का स्टिकर/टैग; ITF/EAN दोनों) — असली दूसरा पैकेट लगभग हमेशा उसी बारकोड से आता है
+   (ख) वही सामान दूसरे स्कैनर से 1.5 s में (गन ने पढ़ा और खुले कैमरे ने भी)।
+   उसी बारकोड से उसी स्कैनर का दोबारा = असली +1 (गन से तेज़ी से दो पैकेट) — वह कभी नहीं रुकता। हाथ से टैप/खोज पर कोई असर नहीं। ls se_scan2=1 = पहरा बंद */
+function scanTwice(it,code,src){src=src||"";if(window.SF&&SF._force)return false;try{if(localStorage.getItem("se_scan2")==="1")return false}catch(e){}
+  const L=S._scLast,now=Date.now();
+  if(L&&L.id===it.id&&((L.code!==code&&now-L.t<2500)||(src&&L.src&&L.src!==src&&now-L.t<1500))){L.t=now;
+    try{window.SCX&&SCX.drop&&SCX.drop()}catch(e){}try{window.SEW&&SEW.crumb&&SEW.crumb("scan","दोहरा स्कैन छोड़ा: "+code+" ("+(src||"?")+"/"+(L.src||"?")+")")}catch(e){}
+    S._scDup=(S._scDup||0)+1;return true}
+  S._scLast={id:it.id,code,src,t:now};return false}
+async function handleScan(code){const scSrc=S._scSrc||"";S._scSrc="";/* 🔁 15-12: कौन-सा स्कैनर (gun/cam) */
   code=window.SE&&SE.normCode?SE.normCode(code):String(code||"").trim();if(!code)return;
   if(window.SA&&SA.scan(code))return;/* 🔢 बिल का बारकोड (BW-…) = वही बिल + वापसी */
   if(window.STR&&(STR.scanQR(code)||STR.scan(code)))return;/* 📦 07-12: चालान का QR / चालान बनाते समय स्कैन */
@@ -2072,7 +2116,8 @@ async function handleScan(code){
     if(S.tab!=="bill"){S.tab="bill";showTab()}if(vw.it.active===false){toast(vw.it.name+" अभी बंद है");return}if(!(priceOf(vw.it)>0)){toast(vw.it.name+" का रेट नहीं डाला गया");return}
     if(vw.kind==="fix"&&vw.it.unit!=="pc"){beep(true);openQty(vw.it);return}quickAdd(vw.it,vw.qty);return}
   const it=findByCode(code);
-  if(!it&&window.SCX&&SCX.wait&&SCX.wait(code,handleScan))return;/* ⏳ 14-12: ऐप अभी खुला, सूची आई नहीं पर बारकोड याद में — "अनजान" नहीं, सूची आते ही जुड़ेगा */
+  if(!it&&window.SCX&&SCX.wait&&SCX.wait(code,handleScan))return;
+  if(it&&scanTwice(it,code,scSrc))return;/* 🔁 15-12: एक स्कैन = एक सामान (दो बारकोड / गन+कैमरा साथ) *//* ⏳ 14-12: ऐप अभी खुला, सूची आई नहीं पर बारकोड याद में — "अनजान" नहीं, सूची आते ही जुड़ेगा */
   beep(!!it);
   if(!it){unknownCode(code);return}
   if(window.SBC)SBC.seen(it,code);/* दुकान वाला लेबल स्कैन हुआ = लेबल लगा है → अपने-आप ✅ */
@@ -2087,7 +2132,7 @@ async function handleScan(code){
   if(it.active===false){toast(it.name+" अभी बंद है");return}
   const p=priceOf(it);if(!(p>0)){toast(it.name+" का रेट नहीं डाला गया");return}
   if(!isPc(it.unit)){openQty(it);return}
-  const ex=S.cart.find(l=>l.id===it.id&&!l.changed&&!l.free);
+  const ex=S.cart.find(l=>l.id===it.id&&!l.changed&&!l.free&&!l.pcs);
   if(ex){ex.qty=r2(ex.qty+1);ex.amt=r2(ex.qty*ex.rate);ex.sc=(ex.sc||0)+1}
   else S.cart.push({key:Math.random().toString(36).slice(2),id:it.id,name:billNm(it),realName:it.name,emoji:it.emoji,unit:it.unit,qty:1,rate:p,board:p,cost:(window.SF?SF.costOf(it):(+it.cost||0)),changed:false,free:false,amt:p,sc:1});
   clearSearch();refreshAfterCart();popItem(it.id);try{window.SCX&&SCX.end("bill")}catch(e){}/* 14-12: नाप — पंक्ति बिल में */
@@ -2200,7 +2245,7 @@ async function decodeImage(file){
 function camFlash(ok){const w=$("#camwin");if(!w||w.hidden)return;w.classList.remove("ok","bad");void w.offsetWidth;w.classList.add(ok?"ok":"bad");clearTimeout(camFlash._t);camFlash._t=setTimeout(()=>w.classList.remove("ok","bad"),450)}
 /* 14-12: [data-camscan] वाली शीट (📦 इन्वेंट्री-गिनती, 🏭 माँग-थैला) खुली हो तब भी कैमरा-स्कैन चले — बाकी शीट पर नहीं */
 function camBusy(){const sh=$("#sheet");if(sh.querySelector("[data-camscan]")&&!document.querySelector(".qpop,#lock:not([hidden]),.plock"))return false;return !!(sh.innerHTML.trim()||document.querySelector(".qpop,#lock:not([hidden]),.plock"))}
-function onCamCode(c){if(camBusy()){try{window.SCX&&SCX.drop&&SCX.drop()}catch(e){}return}Promise.resolve(handleScan(c)).catch(()=>{}).then(()=>{try{window.SCX&&SCX.end("x")}catch(e){}})}
+function onCamCode(c){if(camBusy()){try{window.SCX&&SCX.drop&&SCX.drop()}catch(e){}return}S._scSrc="cam";Promise.resolve(handleScan(c)).catch(()=>{}).then(()=>{try{window.SCX&&SCX.end("x")}catch(e){}})}
 async function camOn(){
   if(SE.cam.on||camOn._busy)return;camOn._busy=1;try{
   const vid=$("#camvid");document.documentElement.classList.add("camon");$("#camwin").hidden=false;camLayout();$("#camlast").textContent="बारकोड लाल लाइन पर रखें · 10-15 cm दूर";
@@ -2258,7 +2303,7 @@ document.addEventListener("keydown",e=>{
     if(gun&&window.SE&&SE.scanOk&&!SE.scanOk(SE.normCode(b),"gun")){e.preventDefault();const ae=document.activeElement;if(ae&&ae.tagName==="INPUT"&&ae.value.endsWith(b)){ae.value=ae.value.slice(0,-b.length);if(ae.id==="q")S.q=ae.value}try{beep(false)}catch(x){}toast("⚠ यह सामान का बारकोड नहीं — छोड़ दिया");return}
     if(gun&&(!inPop||/^\d{8,14}$/.test(b)&&!(document.activeElement&&document.activeElement.matches&&document.activeElement.matches("#qIn,#aIn,#rtIn")))){e.preventDefault();e.stopImmediatePropagation();
       const ae=document.activeElement;if(ae&&ae.tagName==="INPUT"&&ae.value.endsWith(b)){ae.value=ae.value.slice(0,-b.length);if(ae.id==="q"){S.q=ae.value}}
-      try{window.SCX&&SCX.begin&&SCX.begin(b,"gun")}catch(x){}Promise.resolve(handleScan(b)).catch(()=>{}).then(()=>{try{window.SCX&&SCX.end("x")}catch(x){}});return}
+      try{window.SCX&&SCX.begin&&SCX.begin(b,"gun")}catch(x){}S._scSrc="gun";try{const nc=SE.normCode(b);if(SE.cam&&SE.cam.on){SE.cam._seen[nc]=Date.now();SE.cam._lastE={c:nc,t:Date.now()}}}catch(x){}/* 🔁 15-12: गन ने पढ़ा तो खुला कैमरा वही/पास वाला दोबारा न जोड़े */Promise.resolve(handleScan(b)).catch(()=>{}).then(()=>{try{window.SCX&&SCX.end("x")}catch(x){}});return}
     if(e.target&&e.target.id==="q"){const v=e.target.value.trim();if(v&&findByCode(v)){e.preventDefault();e.target.value="";S.q="";handleScan(v)}else if(/^\d{6,}$/.test(v)){e.preventDefault();e.target.value="";S.q="";renderBill();handleScan(v)}}
     return}
   if(e.key.length!==1||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -2666,7 +2711,7 @@ function renderReport(){
   ${rows.length?rows.map(o=>{const rates=[...o.rates];const p=o.cost>0?r2(o.amt-o.cost*o.qty):null;return `<tr class="${o.chg?"flag":""}"><td>${esc(o.name)}</td><td class="n">${fq(o.qty,o.unit)}</td><td class="n">${rates.map(r=>rs(r)).join(", ")}</td><td class="n">${rs(o.board)}</td><td class="n">${rs(o.amt)}</td><td class="n">${p==null?"—":rs(p)}</td></tr>`}).join(""):`<tr><td colspan="6" class="note">इस दिन कोई बिक्री नहीं</td></tr>`}
   </tbody></table></div>${noCost>0?`<p class="note" style="margin:-6px 0 12px">${rs(noCost)} की बिक्री ऐसे सामान की है जिसका खरीद रेट नहीं डाला — उनका मुनाफ़ा नहीं जुड़ा।</p>`:""}`),
     (()=>{const N=[];sale.forEach(b=>(b.lines||[]).forEach(l=>{if(l.ns!=null)N.push({b,l})}));
-      return R("nostock","item","🚫","बिना स्टॉक बिके (स्टॉक था नहीं, बिल बना)",N.length?N.length+" बार":"कोई नहीं",()=>N.length?`<p class="note" style="margin:0 0 8px">बिलिंग नहीं रुकी — पर ऐप में इनका स्टॉक कम/शून्य था। वजह: खरीद चढ़ी नहीं, गिनती ग़लत, या माल बिना बिल आया। खरीद चढ़ाते ही स्टॉक अपने-आप सही हो जाता है।</p><div class="list">${N.map(({b,l})=>`<div class="li"><div class="mid"><b>${esc(SE.capNm?SE.capNm(l.name):l.name)}</b><span>बिल ${esc(b.no)} · ${ftime(b.ts)} · ${esc(b.byName||"")} · बिकते समय स्टॉक ${fq(l.ns,l.unit)}</span></div><div class="rt">${fq(l.qty,l.unit)}</div></div>`).join("")}</div>`:`<div class="empty">✅ आज हर सामान स्टॉक में रहते बिका</div>`,N.length>0)})(),
+      return R("nostock","item","🚫","बिना स्टॉक बिके (स्टॉक था नहीं, बिल बना)",N.length?N.length+" बार":"कोई नहीं",()=>N.length?`<p class="note" style="margin:0 0 8px">बिलिंग नहीं रुकी — पर ऐप में इनका स्टॉक कम/शून्य था। वजह: खरीद चढ़ी नहीं, गिनती ग़लत, या माल बिना बिल आया। खरीद चढ़ाते ही स्टॉक अपने-आप सही हो जाता है।</p><div class="list">${N.map(({b,l})=>`<div class="li"><div class="mid"><b>${esc(SE.capNm?SE.capNm(l.name):l.name)}</b><span>बिल ${esc(b.no)} · ${ftime(b.ts)} · ${esc(b.byName||"")} · बिकते समय स्टॉक ${fq(l.ns,l.unit)}</span></div><div class="rt">${lq(l)}</div></div>`).join("")}</div>`:`<div class="empty">✅ आज हर सामान स्टॉक में रहते बिका</div>`,N.length>0)})(),
     R("short","item","📉","माल में कमी",shortTot>0?rs(shortTot):"कोई नहीं",()=>`${srows.length?`<h3 style="margin:0 0 6px;color:var(--chili)">⚠ माल में कमी (रात के स्टॉक से)</h3><div class="list">${srows.map(r=>`<div class="li"><div class="mid"><b>${esc(SE.capNm(r.it.name))}</b><span>आया ${fq(r.open,r.it.unit)} · बिका ${fq(r.sold,r.it.unit)} · खराब ${fq(r.waste,r.it.unit)} · बचा ${fq(r.close,r.it.unit)}</span></div><div class="rt" style="color:var(--chili)">${fq(r.short,r.it.unit)}<small>${rs(r.shortVal)}</small></div></div>`).join("")}</div>`:""}${srows.length?"":`<div class="empty">रात के स्टॉक से कोई कमी नहीं 👍</div>`}`,shortTot>0),
     R("stock","item","🏷️","स्टॉक · कम स्टॉक · एक्सपायरी","",null),
     R("profit","item","💹","सामान-वार मुनाफ़ा (तारीख से–तक)","",()=>window.SQ?SQ.html():""),
@@ -3039,7 +3084,7 @@ async function boot(){
   const sortItems=a=>a.sort((x,y)=>(x.order??999)-(y.order??999)||x.name.localeCompare(y.name,"hi"));
   /* ⚡ 07-12 (पूरी-जाँच): खेप चढ़ते समय 100+ सामान एक साथ लिखे जाते हैं → हर एक पर 1500 सामान छँटना + पूरा बिल दोबारा (फोन अटकता था)।
      अब पहली बार तुरंत, बाद के बदलाव 60ms में जोड़कर एक बार */
-  const _itApply=s=>{S.items=sortItems(s.docs.map(d=>({id:d.id,...d.data()})));bootMark(s);if(window.SR)SR.addVirtual();if(window.SSX)SSX.merge();if(S.isOwner&&window.SF&&S.items.some(i=>!i.plu&&!i.virtual))SF.ensurePLU();S.cart.forEach(l=>{const it=item(l.id);if(it&&!l.changed&&!l.free){l.board=priceOf(it);l.rate=l.board;l.cost=+it.cost||0;l.amt=r2(l.qty*l.rate)}});paneSoon();renderCart()};
+  const _itApply=s=>{S.items=sortItems(s.docs.map(d=>({id:d.id,...d.data()})));bootMark(s);if(window.SR)SR.addVirtual();if(window.SSX)SSX.merge();if(S.isOwner&&window.SF&&S.items.some(i=>!i.plu&&!i.virtual))SF.ensurePLU();S.cart.forEach(l=>{const it=item(l.id);if(it&&!l.changed&&!l.free&&!l.pcs){l.board=priceOf(it);l.rate=l.board;l.cost=+it.cost||0;l.amt=r2(l.qty*l.rate)}});paneSoon();renderCart()};
   SDL.listen("items",s=>{if(!S._itFirst){S._itFirst=1;_itApply(s);return}S._itSnap=s;if(S._itT)return;S._itT=setTimeout(()=>{S._itT=0;_itApply(S._itSnap)},60)},()=>toast("सामान की लिस्ट लोड नहीं हुई"));
   db.doc("settings/main").onSnapshot(s=>{S.settings=s.exists?s.data():{};if(window.SDL)SDL.sync();try{if(window.SE&&SE.prnRelease)SE.prnRelease(S.settings.prnWant)}catch(e){}checkLock();if(s.exists&&S.isOwner&&window.SF&&SF.lblPush)SF.lblPush();if(S.tab!=="set")paneSoon()});
   if(S.isOwner)db.collection("presence").onSnapshot(s=>{S.presence=s.docs.map(d=>d.data());if(S.tab==="bills"&&!paneTyping($("#p-bills")))renderBills()},()=>{});

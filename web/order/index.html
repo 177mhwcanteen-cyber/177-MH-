@@ -269,7 +269,7 @@ const STS={mh:{n:"177 Wet Canteen",ic:"🛒",t:"Grocery",d:"Grocery · Dry fruit
   sabji:{n:"Sabji Express",ic:"🥬",t:"Vegetables",d:"Fresh vegetables & fruits · daily mandi rates",bg:"linear-gradient(135deg,#bbf7d0,#16a34a)"},
   rasoi:{n:"Marwar Rasoi",ic:"🍛",t:"Restaurant",d:"Veg & Non-veg · Tandoor · Biryani",bg:"linear-gradient(135deg,#fecaca,#dc2626)"}};
 /* 🏷️ हर टैब की अपनी पहचान (नाम, छोटा लोगो, रंग — रंग CSS में body[data-seg]) */
-const BRAND=k=>k==="sabji"?{n:STS.sabji.n,ic:"🥬",s:"Fresh vegetables & fruits · daily mandi rates"}:k==="rasoi"?{n:STS.rasoi.n,ic:"🍛",s:STS.rasoi.d}:k==="fast"?{n:STS.mh.n,s:"🍕 Fast food · made fresh in the canteen"}:k==="mh"?{n:STS.mh.n,s:"🛒 Grocery · Jalipa Cantt, Barmer"}:{n:STS.mh.n,s:"Grocery · Fast food · Vegetables · Restaurant"};
+const /* 📐 16-12: दुकान का नाम कभी न कटे — लंबा नाम (जैसे "Bhairav Canteen") 412px पर ⚡30 min से भिड़े तो ⚡ समय छिपे, नाम पूरा दिखे */fitTop=()=>{const f=()=>{const t=document.getElementById("ttl"),e=document.getElementById("eta");if(!t||!e)return;e.style.display="";if(t.scrollWidth>t.clientWidth+1)e.style.display="none"};f();requestAnimationFrame(f);try{document.fonts.ready.then(f)}catch(_){}},BRAND=k=>k==="sabji"?{n:STS.sabji.n,ic:"🥬",s:"Fresh vegetables & fruits · daily mandi rates"}:k==="rasoi"?{n:STS.rasoi.n,ic:"🍛",s:STS.rasoi.d}:k==="fast"?{n:STS.mh.n,s:"🍕 Fast food · made fresh in the canteen"}:k==="mh"?{n:STS.mh.n,s:"🛒 Grocery · Jalipa Cantt, Barmer"}:{n:STS.mh.n,s:"Grocery · Fast food · Vegetables · Restaurant"};
 let SEG=LS.get("mh_seg",""),VEG=LS.get("mh_veg","")||"veg";/* 🟢 15-12 (विक्रम जी): डिफ़ॉल्ट वेज, पूछना नहीं; पसंद फ़ोन में याद */
 /* सीधा लिंक: …/order/?s=sabji या ?s=rasoi → वही दुकान खुले (QR/पर्चे के लिए) */try{const qs0=new URLSearchParams(location.search).get("s");if(["mh","fast","sabji","rasoi"].includes(qs0)){SEG=qs0;LS.set("mh_seg",qs0)}}catch(e){}
 const XCATS=[["all","All","🥬"],["sabzi","Vegetables","🥕"],["patta","Leafy greens","🌿"],["fal","Fruits","🍎"],["packed","Packed","📦"]];
@@ -425,7 +425,7 @@ function prep(){CF=R.cfg||{};LM=(R.items||[]).filter(i=>i&&i.id&&+i.s>0&&!(CF.st
   {const gone=[];Object.keys(Q).forEach(id=>{if(/^(sx|rs)-/.test(id))return;const i=LM.find(x=>x.id===id);if(!i||i.k===0){if(i)gone.push(i.n);delete Q[id]}});
    /* 23-11: कार्ट का सामान खत्म हुआ तो चुपचाप न हटे — ग्राहक को बताओ */if(gone.length){LS.set("mh_cart",Q);setTimeout(()=>toast("😕 Sold out now — removed from cart: "+gone.slice(0,3).join(", ")+(gone.length>3?" +"+(gone.length-3):"")),400)}}
   const ph=String(CF.phone||R.phone||"");
-  $("#eta").innerHTML=CF.on===false?"":`<b>⚡ ${+CF.eta||30} min</b><span>${mode()==="d"?"Free delivery":"pickup"}</span>`;
+  $("#eta").innerHTML=CF.on===false?"":`<b>⚡ ${+CF.eta||30} min</b><span>${mode()==="d"?"Free delivery":"pickup"}</span>`;fitTop();
   accChip(); /* 12-12 शाम (विक्रम जी): "✅ Army canteen · Same price…" वाली प्रचार-पट्टी हटाई — वादा अब ऊपर ⚡ समय के नीचे एक शब्द में */
   $("#closed").innerHTML=(RFB&&RAT?`<div class="ratl" role="note">🕘 Prices as of ${esc(ratTxt())} · भाव ${esc(ratHi())} बजे के</div>`:"")+(CF.on===false?`<div class="closed">⛔ Online orders are paused right now — please visit or call the shop.</div>`:!openNow()?`<div class="closed">🌙 Shop is closed now (open ${esc(CF.open)}–${esc(CF.close)}). You can still order — we will prepare it when we open.</div>`:"");
   heads()}
@@ -440,7 +440,7 @@ function heads(){waBtn();const sw=$("#stores");if(sw)sw.innerHTML=SEG?Object.ent
   /* 📐 दुकान का नाम ऊपर की पीली पट्टी में ही (अलग बैनर नहीं — जगह बचे) */
   {const k=SEG||"mh",sh=(RJ&&RJ.shop)||{},tt=$("#ttl"),sb=$("#sub"),bn=BRAND(SEG);
    /* 🏷️ 14-12 (विक्रम जी): नाम-पहचान टैब के हिसाब से — 🛒 ग्रॉसरी + 🍕 फ़ास्ट फ़ूड = 177 Wet Canteen · 🥬 = Sabji Express · 🍛 = Marwar Rasoi (पहले हर टैब पर "Marwar Rasoi" — ग्राहक उलझता था) */
-   if(tt)tt.textContent=bn.n;document.body.dataset.seg=SEG||"home";try{document.title=bn.n+" · Order online"}catch(e){}
+   if(tt)tt.textContent=bn.n;fitTop();document.body.dataset.seg=SEG||"home";try{document.title=bn.n+" · Order online"}catch(e){}
    const lg=$("#logo"),lo=$("#lgo");if(lg&&lo){lg.hidden=!!bn.ic;lo.hidden=!bn.ic;lo.textContent=bn.ic||""}
    if(sb)sb.textContent=(k==="rasoi"?((sh.tag||STS.rasoi.d)+(sh.freeDelivery?" · 🛵 Free delivery":"")):bn.s)+ratT()}
   hnRun()}

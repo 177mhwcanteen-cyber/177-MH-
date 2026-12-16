@@ -70,6 +70,7 @@
 | WhatsApp (`SE.wa`) | `wa.py` |
 | 🍬 मिठाई टैग / कोड वाला टैग (`se-mtag.js` SMT) | `mtag.py` |
 | बारकोड-मोड "और सामान" (`se-lbx.js` SLX) | `lbx.py` |
+| खुला पीस / पूरा पैकेट "दो भाव" लेबल + मिठाई पीस-भाव (`SL.pairOf`, `SMT.pcTxt`, `addPcs`) | `pcpack.py` |
 | वज़न-पहरा (`se-wt.js` SWT) | `wt.py` |
 | गिनती-पैड (`se-qpad.js` SQP) | `qpad.py` |
 | XYZ (`se-xyz.js` SXY) | `xyz.py` |

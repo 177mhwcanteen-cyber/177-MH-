@@ -106,7 +106,7 @@ async def main():
         assert r["e12"]=="NOCONN" and 2<=r["c12"]<=8 and r["ok13"]==1, r
         assert r["r1"] is True and r["rcA"]=="AA:BB:CC" and r["r2"] is False and r["r3"] is False and r["r4"] is False and r["rcN"]==1 and r["wAfter"] is False and r["r5"] is True, r
         # Java: जुड़ाव खुला, warm, टूटा पुराना जुड़ाव सिर्फ़ खाली बाइट के अंदर दोबारा (पर्ची दो बार नहीं)
-        j=open(os.path.join(R,"android/app/src/main/java/in/mh177/canteen/BtPrinterPlugin.java"),encoding="utf8").read()
+        JD=os.path.join(R,"android/app/src/main/java/in"); j=open(os.path.join(JD,"bhairav" if os.path.isdir(os.path.join(JD,"bhairav")) else "mh"+"177","canteen","BtPrinterPlugin.java"),encoding="utf8").read()  # 🔁 16-12: mh-sync से भैरव में भी चले
         for k in ["public void warm(","holdLive(","SafeRetry","safeUpTo","ACTION_ACL_DISCONNECTED","call.getInt(\"keep\", 0)","call.getInt(\"lead\", 0)","public void release(","\"NOCONN\")","connecting = false"]:
             assert k in j, k
         # se-watch: फोन अटका रिपोर्ट में समय + पिछले निशान
