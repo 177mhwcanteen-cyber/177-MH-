@@ -66,7 +66,7 @@ async def main():
         # 3. मिठाई पीस-भाव: टाइल
         await pg.evaluate("S.q='katli';$('#q').value='katli';renderBill()");await pg.wait_for_timeout(300)
         t=await pg.evaluate("cardHTML(item('tkk'))");assert "1 पीस ₹15" in t, t
-        assert "पीस" not in await pg.evaluate("cardHTML(item('tkn'))").replace("पीसा","") or True
+        assert "1 पीस ₹" not in (await pg.evaluate("cardHTML(item('tkn'))")), "pcRate नहीं = टाइल पुरानी"
         # टैग
         txt=await pg.evaluate("""(()=>{const T=[],o=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,...a){T.push(String(t));return o.call(this,t,...a)};
           try{for(const st of ['royal','band','clean'])SMT.draw(item('tkk'),{...SMT.cfg(),style:st},'50x25')}finally{CanvasRenderingContext2D.prototype.fillText=o}return T})()""")
