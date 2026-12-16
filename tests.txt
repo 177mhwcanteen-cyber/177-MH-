@@ -1,10 +1,2 @@
-PASS feed
-PASS gallery
-PASS khoj
-PASS online
-PASS ordershot
-PASS photo
+PASS livepeek
 PASS prevpeek
-PASS rank
-PASS saath
-PASS stores
