@@ -29,7 +29,7 @@ async function patchBill(b,ch){
   await S.db.doc("days/"+b.date+"/bills/"+b.no).update(ch);
 }
 const sumLines=L=>r2(L.reduce((a,l)=>a+num(l.amt),0));
-const lineTxt=l=>l.name+" "+fq(l.qty,l.unit);
+const lineTxt=l=>l.name+" "+lq(l);
 
 /* ================= 💰 भुगतान (सेटल) ================= */
 SB.settleSheet=function(b,offline){
@@ -241,7 +241,7 @@ SB.editSheet=function(b){
     const rbk=e.target.closest("[data-sbrback]");if(rbk){const l=E[+rbk.dataset.sbrback];l.rate=num(l.board);l.changed=false;delete l.why;l.amt=r2(l.qty*l.rate);RI=-1;draw();return}
     const m=e.target.closest("[data-sbm]");if(m){const i=+m.dataset.sbm;setQ(i,E[i].qty-step(E[i]));draw();return}
     const p=e.target.closest("[data-sbp2]");if(p){const i=+p.dataset.sbp2;setQ(i,E[i].qty+step(E[i]));draw();return}
-    const a=e.target.closest("[data-sbadd]");if(a){const it=item(a.dataset.sbadd);if(!it)return;const ex=E.findIndex(l=>l.id===it.id&&!l.changed&&!l.free);
+    const a=e.target.closest("[data-sbadd]");if(a){const it=item(a.dataset.sbadd);if(!it)return;const ex=E.findIndex(l=>l.id===it.id&&!l.changed&&!l.free&&!l.pcs);
       if(ex>-1)setQ(ex,E[ex].qty+(it.unit==="kg"?0.5:1));else{const r=+it.sale||0,qty=it.unit==="kg"?0.5:1;E.push({id:it.id,name:(typeof billNm==="function"?billNm(it):(it.secret?"Misc Item "+it.secret:it.name)),realName:it.name,emoji:it.emoji||"",unit:it.unit,qty,rate:r,board:r,cost:(window.SF?SF.costOf(it):(+it.cost||0)),amt:r2(qty*r),changed:false,free:false,added:true})}
       q="";draw();toast("➕ "+it.name+" जुड़ा — मात्रा ठीक कर लें");return}
     if(e.target.closest("[data-sbsave]"))await saveEdit(b,E);
@@ -274,7 +274,7 @@ async function saveEdit(b,E){
   if(sig(lines)===sig(before)){toast("कुछ नहीं बदला");SB.settleSheet(b);return}
   const subX=sumLines(lines),total=Math.round(subX),totalBefore=num(b.total);/* कुल रकम पूरे रुपये में — राउंड ऑफ = total − sub */
   const diff=[];const bm=new Map(before.map(l=>[l.id+"|"+l.name,l]));
-  lines.forEach(l=>{const o=bm.get(l.id+"|"+l.name);if(!o)diff.push("+ "+lineTxt(l));else{if(Math.abs(o.qty-l.qty)>0.0005)diff.push(l.name+" "+fq(o.qty,l.unit)+" → "+fq(l.qty,l.unit));if(num(o.rate)!==num(l.rate))diff.push(l.name+" भाव ₹"+o.rate+" → ₹"+l.rate+(l.why?" ("+l.why+")":""))}bm.delete(l.id+"|"+l.name)});
+  lines.forEach(l=>{const o=bm.get(l.id+"|"+l.name);if(!o)diff.push("+ "+lineTxt(l));else{if(Math.abs(o.qty-l.qty)>0.0005)diff.push(l.name+" "+fq(o.qty,l.unit)+" → "+lq(l));if(num(o.rate)!==num(l.rate))diff.push(l.name+" भाव ₹"+o.rate+" → ₹"+l.rate+(l.why?" ("+l.why+")":""))}bm.delete(l.id+"|"+l.name)});
   bm.forEach(o=>diff.push("− "+o.name+" "+fq(o.qty,o.unit)+" हटाया"));
   const ed={ts:Date.now(),by:S.uid||"",byName:biller(),before:before.map(lineTxt).join(", "),after:lines.map(lineTxt).join(", "),diff:diff.join("; "),totalBefore,totalAfter:total};
   const edits=[...(b.edits||[]),ed];
@@ -390,7 +390,7 @@ SB.instCost=function(l){const it=item(l.id);let pr=it&&window.SF?num(SF.costOf(i
 SB.costAsk=function(miss){
   $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="खरीद भाव"><div class="grab"></div>
   <div class="sh-head"><div><h3>🏢 खरीद भाव लिखें</h3><span class="note">${esc(S.inst||"संस्था")} को माल खरीद भाव पर जाता है। इनका खरीद भाव ऐप में नहीं है:</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
-  <div class="sbe-list">${miss.map((l,i)=>`<div class="sbe-row"><div class="sbe-n"><b>${esc(l.name)}</b><span>${fq(l.qty,l.unit)} · बिक्री भाव ₹${l.rate}</span></div>
+  <div class="sbe-list">${miss.map((l,i)=>`<div class="sbe-row"><div class="sbe-n"><b>${esc(l.name)}</b><span>${lq(l)} · बिक्री भाव ₹${l.rate}</span></div>
     <label class="ic-cost">₹<input class="inp" id="icc${i}" data-icc="${i}" inputmode="decimal" placeholder="खरीद" aria-label="${esc(l.name)} का खरीद भाव"> /${esc(UNITS[l.unit]||l.unit)}</label></div>`).join("")}</div>
   <button class="big" data-iccsave style="margin-top:10px">💾 चालान सेव करें</button></div></div>`;
   const f=$("#icc0");if(f)f.focus();
@@ -427,7 +427,7 @@ SB.instReprice=function(bill){
   bill.rateChanged=false;bill.instRate="purchase";
 };
 const saleOf=l=>num(l.saleRate)||num((item(l.id)||{}).sale);
-const qtxt=l=>fq(l.qty,l.unit).replace(" कि.ग्रा"," kg");
+const qtxt=l=>lq(l).replace(" कि.ग्रा"," kg");
 SB.challanHTML=function(b,o){
   o=o||{};const L=b.lines||[];const miss=L.filter(l=>l.noCost);
   return `<div class="paper pp-ch${o.anim?" pp-anim":""}">

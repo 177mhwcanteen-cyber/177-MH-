@@ -278,7 +278,7 @@ SPC.saveEdit=async function(it,opt){opt=opt||{};const $i=id=>document.getElement
       for(let i=0;i<logs.length;i++)await S.db.collection("priceLog").doc("r"+(now+i).toString(36)+(i?"x"+i:"")).set(logs[i])}
   }catch(e){return bad("सेव नहीं हुआ — नेट देखें "+(e&&e.code||""))}
   if(ch.sale){it.sale=ch.sale;it.rateTs=now;it.rateByName=by;it.ratePrev=ov.sale;
-    try{const rp=L=>(L||[]).forEach(l=>{if(l.id===it.id&&!l.changed&&!l.free&&S.mode!=="inst"){l.rate=ch.sale;l.board=ch.sale;l.amt=r2(n(l.qty)*ch.sale)}});rp(S.cart);(S.bt||[]).forEach(b=>{if(b.cart!==S.cart&&b.mode!=="inst")rp(b.cart)});if(typeof syncTab==="function")syncTab()}catch(x){}}
+    try{const rp=L=>(L||[]).forEach(l=>{if(l.id===it.id&&!l.changed&&!l.free&&!l.pcs&&S.mode!=="inst"){l.rate=ch.sale;l.board=ch.sale;l.amt=r2(n(l.qty)*ch.sale)}});rp(S.cart);(S.bt||[]).forEach(b=>{if(b.cart!==S.cart&&b.mode!=="inst")rp(b.cart)});if(typeof syncTab==="function")syncTab()}catch(x){}}
   ["mrp","rack","cost"].forEach(f=>{if(f in ch)it[f]=ch[f]});if(own()&&S.priceLog)S.priceLog=logs.concat(S.priceLog).slice(0,200);
   logs.forEach(l=>myAdd({id:it.id,name:it.short||it.name,f:l.field,o:l.old,v:l.new}));
   const wasNoMrp=!(ov.mrp>0)&&ch.mrp;

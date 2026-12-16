@@ -246,7 +246,41 @@ SL.draw=function(d,cfg,sk){
 };
 /* 🍬 06-12 (विक्रम जी: "काजू कतली का बारकोड वाला लेबल क्यों छपा? वादा मिठाई-टैग का था"): खुली (किलो वाली) मिठाई = हमेशा ट्रे-टैग (SMT.draw, बिना बारकोड) — लेबल टैब, बिलिंग का बारकोड-मोड, ट्रे, सब जगह */
 const isTag=it=>!!(window.SMT&&SMT.auto&&SMT.auto(it));SL.isTag=isTag;
-SL.canvasFor=(it,o,cfg,sk)=>isTag(it)?SMT.draw(it,null,sk):SL.draw(SL.dataOf(it,o),cfg,sk);
+/* 🔹📦 16-12 "दो भाव" लेबल (विक्रम जी: खुला पीस ₹10 · पूरा पैकेट ₹100 — एक ही लेबल पर दोनों भाव):
+   पीस-सामान का कोई पैकेट (packOf+perPack) हो, या यह खुद पैकेट हो — तो ऊपर नाम (CAPITAL) + हिंदी,
+   बीच में दो डिब्बे [खुला पीस ₹] (रेखा वाला) [पूरा पैकेट ₹] (बड़ा, काला), नीचे इसी सामान का बारकोड + 4 अंक कोड */
+SL.pairOf=function(it){try{if(!it||it.active===false||isTag(it))return null;const ok=(pc,pk)=>pc&&pk&&pc.id!==pk.id&&+pc.sale>0&&+pk.sale>0&&+pk.perPack>0;
+  if(it.packOf){const pc=item(it.packOf);return ok(pc,it)?{pc,pk:it,n:+it.perPack,me:"pk"}:null}
+  const pk=(S.items||[]).filter(p=>p&&p.active!==false&&p.packOf===it.id&&+p.perPack>0).sort((a,b)=>(+a.perPack||0)-(+b.perPack||0))[0];
+  return ok(it,pk)?{pc:it,pk,n:+pk.perPack,me:"pc"}:null}catch(e){return null}};
+SL.drawPair=function(d,P,cfg,sk){
+  sk=sk&&SZ()[sk]?sk:sizeKey();const [wmm,hmm]=SZ()[sk],W=wmm*8,H=hmm*8,U=Math.min(H/200,W/400*1.25);
+  const PX=Math.round(20*U),PT=Math.round(12*U),PB=Math.round(10*U),X0=PX,X1=W-PX,G=Math.max(3,Math.round(4*U));
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#000";x.textBaseline="middle";
+  const fit=(t,px,maxW,w)=>{let s=Math.max(9,Math.round(px));for(;s>9;s--){x.font=`${w} ${s}px ${F}`;if(x.measureText(t).width<=maxW)break}x.font=`${w} ${s}px ${F}`;return s};
+  const put=(t,yc,px,w,a,b)=>{fit(t,px,b-a,w);const tw=x.measureText(t).width;x.fillText(t,Math.round((a+b-tw)/2),Math.round(yc))};
+  const rr=(a,b,w,h,r)=>{r=Math.min(r,h/2,w/2);x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  const me=P.me==="pk"?P.pk:P.pc,base=P.pc,nm=SE.capNm(String(base.short||base.name||"").replace(/\s*\(?\s*\d+\s*(pc|pcs|पीस)\s*\)?\s*$/i,"").trim()).toLocaleUpperCase("en-IN");
+  const hi=String(base.hi||"").replace(/\s*\((खुला पीस|पूरा पैकेट)\)\s*/g,"").trim(),sub=[hi,d.code?"#"+d.code:""].filter(Boolean).join("  ·  ");
+  const digPx=Math.max(13,Math.round(16*U)),digH=digPx+Math.max(1,Math.round(digPx*.1));
+  const nH=Math.round(26*U),sH=sub?Math.round(17*U):0,bxH=Math.round(62*U),avail=H-PT-PB;
+  const bcH=Math.max(30+digH,avail-nH-sH-bxH-G*3);
+  let y=PT;put(nm,y+nH/2,nH,800,X0,X1);y+=nH+(sH?G*.5:G);
+  if(sH){put(sub,y+sH/2,sH,700,X0,X1);y+=sH+G}
+  /* दो डिब्बे: बायाँ खुला पीस (रेखा), दायाँ पूरा पैकेट (काला, ~55% चौड़ा) */
+  const gap=Math.round(8*U),lw=Math.round((X1-X0-gap)*.45),rx=X0+lw+gap,rw=X1-rx,bh=Math.min(bxH,avail-(y-PT)-bcH-G);
+  x.lineWidth=Math.max(3,Math.round(3*U));rr(X0+1,y+1,lw-2,bh-2,Math.round(10*U));x.stroke();
+  put("खुला पीस",y+bh*.25,bh*.26,700,X0+6,X0+lw-6);put("₹"+fmtP(+P.pc.sale),y+bh*.66,bh*.52,800,X0+6,X0+lw-6);
+  x.save();rr(rx,y,rw,bh,Math.round(10*U));x.fill();x.fillStyle="#fff";
+  put("पूरा पैकेट · "+P.n+" पीस",y+bh*.25,bh*.26,700,rx+6,X1-6);put("₹"+fmtP(+P.pk.sale),y+bh*.66,bh*.6,800,rx+6,X1-6);x.restore();
+  y+=bh+G;cv._top=Math.round(y);
+  const bc=d.bc||"";if(bc){const bm=SL.barCanvas(bc,W-2*PX,Math.max(16,H-PB-y-digH),true,digPx,4);
+    if(bm){x.imageSmoothingEnabled=false;const bx=Math.round((W-bm.c.width)/2),by=H-PB-bm.c.height;x.drawImage(bm.c,bx,by);cv._bc={x:bx,y:by,w:bm.c.width,h:bm.c.height,m:bm.m,fmt:bm.fmt}}
+    else{x.font=`700 ${Math.round(14*U)}px ${F}`;x.fillText(bc,X0,H-PB-digH)}}
+  cv._pair=P.me;return cv};
+SL.labelFor=(it,o,cfg,sk)=>{const P=SL.pairOf(it);return P?SL.drawPair(SL.dataOf(it,o),P,cfg,sk):SL.draw(SL.dataOf(it,o),cfg,sk)};
+SL.canvasFor=(it,o,cfg,sk)=>isTag(it)?SMT.draw(it,null,sk):SL.labelFor(it,o,cfg,sk);
 /* दिखाने के लिए नमूना सामान */
 SL.sample=function(){const q=Q.map(r=>item(r.id)).find(Boolean);if(q)return q;
   const k=(S.items||[]).find(i=>i.active!==false&&!i.virtual&&+i.sale>0&&String(i.barcode||"").trim());
@@ -286,7 +320,7 @@ const _slRun=async function(rows){
   const total=rows.reduce((a,r)=>a+r.n,0);if(total>600){toast("एक बार में 600 लेबल तक — संख्या कम करें");return 0}
   try{if(rows.some(r=>r.tg)&&window.SMT)await new Promise(ok=>SMT.fontsThen(ok));if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}
   const sk=sizeKey(),[w,h]=SZ()[sk],cfg=SL.cfg(),how=LSl.get("se_lout")||"label";
-  const jobs=rows.map(r=>({r,cv:r.tg?SMT.draw(r.it,null,sk):SL.draw(SL.dataOf(r.it,r),cfg,sk)}));
+  const jobs=rows.map(r=>({r,cv:r.tg?SMT.draw(r.it,null,sk):SL.labelFor(r.it,r,cfg,sk)}));
   try{
     if(how==="a4"||!SE.canDirect("label")){const imgs=[];jobs.forEach(j=>{const u=j.cv.toDataURL("image/png");for(let i=0;i<j.r.n;i++)imgs.push(u)});
       /* 24-11: image-rendering:pixelated — A4/लेज़र पर बड़ा करते समय बार धुंधली-धूसर न हों (Canva बारकोड ऐप वाली "रेज़ोल्यूशन" बात), किनारे धारदार */
@@ -312,7 +346,7 @@ const hitsHTML=()=>hits(V.q).map(i=>`<button type="button" data-sladd="${esc(i.i
 function rowHTML(r){const it=item(r.id);if(!it)return "";const d=SL.dataOf(it,r),sh=SL.cfg().show,id=esc(r.id);
   return `<div class="sl-row${V.flash===r.id?" flash":""}${V.prev===r.id?" sel":""}">
     <button type="button" class="sl-tl" data-slprev="${id}" aria-label="${esc(it.name)} की झलक">${tileHTML(it)}</button>
-    <div class="sl-nm" data-slprev="${id}"><b>${esc(d.name)}</b><span>${d.price>0?rs(d.price):'<em>भाव नहीं</em>'}${it.code?" · #"+esc(it.code):""}${typeof rkOf==="function"&&rkOf(it)?` · <b class="sl-rk">📍${esc(rkOf(it))}</b>`:""}${SL.stockN(it)!=null?" · स्टॉक "+SL.stockN(it):""}${d.bc?"":' · <em>⚠ बारकोड नहीं</em>'}${doneTag(it)}</span></div>
+    <div class="sl-nm" data-slprev="${id}"><b>${esc(d.name)}</b><span>${d.price>0?rs(d.price):'<em>भाव नहीं</em>'}${it.code?" · #"+esc(it.code):""}${typeof rkOf==="function"&&rkOf(it)?` · <b class="sl-rk">📍${esc(rkOf(it))}</b>`:""}${SL.stockN(it)!=null?" · स्टॉक "+SL.stockN(it):""}${SL.pairOf(it)?" · 🔹📦 दो भाव":""}${d.bc?"":' · <em>⚠ बारकोड नहीं</em>'}${doneTag(it)}</span></div>
     <div class="sl-n"><button type="button" data-slm="${id}" aria-label="एक कम">−</button><input data-sln="${id}" inputmode="numeric" value="${Math.round(+r.n)||0}" aria-label="${esc(it.name)} के कितने लेबल"><button type="button" data-slp="${id}" aria-label="एक ज़्यादा">＋</button></div>
     <button type="button" class="sl-x" data-slx="${id}" aria-label="${esc(it.name)} हटाएँ">✕</button>
     ${sh.mfg||sh.exp?`<div class="sl-dt">${sh.mfg?`<label>पैक<input type="date" data-slmfg="${id}" value="${esc(r.mfg||today())}"></label>`:""}${sh.exp?`<label>एक्सपायरी<input type="date" data-slexp="${id}" value="${esc(r.exp||it.exp||"")}"></label>`:""}</div>`:""}</div>`}

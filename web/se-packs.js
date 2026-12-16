@@ -11,7 +11,7 @@ const own=()=>typeof S!=="undefined"&&S&&S.isOwner&&!S.demo&&S.db;
 const base=()=>{const u=(window.SE&&SE.cfg&&SE.cfg.updateUrl)||"";return (window.SE&&SE.isNative&&u)?u.replace(/\/?$/,"/"):""};
 SPK.url=p=>base()+p;
 const empty=v=>v==null||v===""||v===0||v==="0";
-const FILL=["offer","packMrp","subtitle","mfr","ctn","rack","mrp","sale","cost","barcode","ph","hi","brand","size","alias","emoji","sub","secret","perPack","packOf","unit","phid","tag","par"];
+const FILL=["offer","packMrp","subtitle","mfr","ctn","rack","mrp","sale","cost","barcode","ph","hi","brand","size","alias","emoji","sub","secret","perPack","packOf","unit","phid","tag","par","pcRate","pcWt"];/* 🍬 16-12: मिठाई पीस-भाव (pcRate ₹) + एक पीस का वज़न (pcWt ग्राम) */
 const PRICE=["mrp","sale","cost"];
 /* ⏰ 23-11: खेप की एक्सपायरी (open.exp) → सामान का pexp ("खेप की तारीख" — सिर्फ़ जानकारी/चेतावनी, बिल कभी नहीं रोकती)।
    "2027-12" (सिर्फ़ महीना) = उस महीने का आख़िरी दिन। ⚠ exp में मत डालना: exp निकलते ही बिल रुक जाता है — दूध/दही/ब्रेड की
@@ -65,12 +65,12 @@ async function one(x,pk,R){
       emoji:x.emoji||(x.sub==="tob"?"🚬":"🛒"),cat:x.cat||"kirana",sub:x.sub||"",unit:x.unit||"pc",
       code:String(x.code&&!(S.items||[]).some(i=>String(i.code)===String(x.code))?x.code:(typeof nextCode==="function"?nextCode(x.cat||"kirana"):nextPkCode())),barcode:String(x.barcode||""),mrp:+x.mrp||0,sale:+x.sale||+x.mrp||0,cost:+x.cost||0,
       perPack:+x.perPack||0,...(x.packOf?{packOf:x.packOf}:{}),track:x.track!=null?!!x.track:!x.packOf,min:+x.min||(x.packOf?0:2),
-      rack:x.rack||"",secret:x.secret||"",ph:x.ph||"",...(normExp((x.open||{}).exp||x.exp)?{pexp:normExp((x.open||{}).exp||x.exp)}:{}),...(x.mfr?{mfr:x.mfr}:{}),...(+x.ctn>1?{ctn:+x.ctn}:{}),hue:Math.floor(Math.random()*360),active:true,
+      rack:x.rack||"",secret:x.secret||"",ph:x.ph||"",...(normExp((x.open||{}).exp||x.exp)?{pexp:normExp((x.open||{}).exp||x.exp)}:{}),...(x.mfr?{mfr:x.mfr}:{}),...(+x.ctn>1?{ctn:+x.ctn}:{}),...(+x.pcRate>0?{pcRate:+x.pcRate}:{}),...(+x.pcWt>0?{pcWt:+x.pcWt}:{}),hue:Math.floor(Math.random()*360),active:true,
       order:(S.items||[]).length+1,src:"pack:"+pk,addedTs:ts,addedBy:S.uid||"",...(x.mrpOk?{mrpOk:ts,mrpBy:"पैकेट की फोटो (Claude)"}:{})};/* 📸 14-12: MRP पैकेट से पक्का — वरना "📸 MRP पक्की करें" सूची में (SMR) */
     if(!d.barcode&&typeof ean13==="function")d.barcode=ean13((SE.OWNPFX.slice(0,6)+d.code.padStart(5,"0")).slice(0,11)+"0");
     await S.db.collection("items").doc(x.id).set(d);/* 19-11: set के बाद onSnapshot पहले ही जोड़ देता है → push से टाइल दो बार दिखती थी */if(!item(x.id))S.items.push({id:x.id,...d});R.add++;x._id=x.id;if(!x.barcode&&!x.packOf)R.lbl++}
   else{
-    const p={};for(const k of FILL){const v=x[k];if(v==null||v==="")continue;if(empty(ex[k])&&!empty(v))p[k]=k==="perPack"||PRICE.includes(k)?+v:v}
+    const p={};for(const k of FILL){const v=x[k];if(v==null||v==="")continue;if(empty(ex[k])&&!empty(v))p[k]=k==="perPack"||k==="pcRate"||k==="pcWt"||PRICE.includes(k)?+v:v}
     {const e0=normExp((x.open||{}).exp||x.exp);if(e0&&(empty(ex.pexp)||String(ex.pexp)<e0))p.pexp=e0}/* नई खेप में आगे की तारीख = नया माल → वही दिखे */
     /* 🏷️ कंपनी का बारकोड बाद में मिला (22-11): सामान पर अभी सिर्फ़ दुकान वाला (20…) कोड हो तो कंपनी वाला साथ में जोड़ो — पुराना कोड नहीं हटता */
     {const bc=String(x.barcode||"").trim(),cur=String(ex.barcode||"");if(bc&&!p.barcode&&cur&&!cur.split(",").includes(bc)&&cur.split(",").every(c=>/^2\d{12}$/.test(c.trim()))){
