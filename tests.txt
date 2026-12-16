@@ -1,2 +1,9 @@
-PASS livepeek
+PASS fast
+PASS feed
+PASS online
+PASS ordershot
+PASS org
+PASS packs
 PASS prevpeek
+PASS rank
+PASS stores

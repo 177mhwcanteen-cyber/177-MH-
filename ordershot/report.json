@@ -1,0 +1,166 @@
+[
+ {
+  "seg": "mh",
+  "W": 360,
+  "cut": false,
+  "sw": 360,
+  "bad": [],
+  "empty": [],
+  "blank": [],
+  "clash": false,
+  "bnw": 340,
+  "slides": [
+   340
+  ],
+  "title": "177 Wet Canteen",
+  "items": 204,
+  "errs": []
+ },
+ {
+  "seg": "fast",
+  "W": 360,
+  "cut": false,
+  "sw": 360,
+  "bad": [],
+  "empty": [],
+  "blank": [],
+  "clash": false,
+  "bnw": 340,
+  "slides": [
+   340,
+   340
+  ],
+  "title": "177 Wet Canteen",
+  "items": 59,
+  "errs": []
+ },
+ {
+  "seg": "sabji",
+  "W": 360,
+  "cut": false,
+  "sw": 360,
+  "bad": [],
+  "empty": [],
+  "blank": [],
+  "clash": false,
+  "bnw": 340,
+  "slides": [
+   340
+  ],
+  "title": "Sabji Express",
+  "items": 8,
+  "errs": []
+ },
+ {
+  "seg": "rasoi",
+  "W": 360,
+  "cut": false,
+  "sw": 360,
+  "bad": [],
+  "empty": [],
+  "blank": [],
+  "clash": false,
+  "bnw": 0,
+  "slides": [],
+  "title": "Marwar Rasoi",
+  "items": 49,
+  "errs": []
+ },
+ {
+  "seg": "rasoi",
+  "W": 360,
+  "cut": false,
+  "sw": 360,
+  "bad": [],
+  "empty": [],
+  "blank": [],
+  "clash": false,
+  "bnw": 0,
+  "slides": [],
+  "title": "Marwar Rasoi",
+  "items": 77,
+  "errs": []
+ },
+ {
+  "seg": "mh",
+  "W": 412,
+  "cut": false,
+  "sw": 412,
+  "bad": [],
+  "empty": [],
+  "blank": [],
+  "clash": false,
+  "bnw": 392,
+  "slides": [
+   392
+  ],
+  "title": "177 Wet Canteen",
+  "items": 204,
+  "errs": []
+ },
+ {
+  "seg": "fast",
+  "W": 412,
+  "cut": false,
+  "sw": 412,
+  "bad": [],
+  "empty": [],
+  "blank": [],
+  "clash": false,
+  "bnw": 392,
+  "slides": [
+   392,
+   392
+  ],
+  "title": "177 Wet Canteen",
+  "items": 59,
+  "errs": []
+ },
+ {
+  "seg": "sabji",
+  "W": 412,
+  "cut": false,
+  "sw": 412,
+  "bad": [],
+  "empty": [],
+  "blank": [],
+  "clash": false,
+  "bnw": 392,
+  "slides": [
+   392
+  ],
+  "title": "Sabji Express",
+  "items": 8,
+  "errs": []
+ },
+ {
+  "seg": "rasoi",
+  "W": 412,
+  "cut": false,
+  "sw": 412,
+  "bad": [],
+  "empty": [],
+  "blank": [],
+  "clash": false,
+  "bnw": 0,
+  "slides": [],
+  "title": "Marwar Rasoi",
+  "items": 49,
+  "errs": []
+ },
+ {
+  "seg": "rasoi",
+  "W": 412,
+  "cut": false,
+  "sw": 412,
+  "bad": [],
+  "empty": [],
+  "blank": [],
+  "clash": false,
+  "bnw": 0,
+  "slides": [],
+  "title": "Marwar Rasoi",
+  "items": 77,
+  "errs": []
+ }
+]
