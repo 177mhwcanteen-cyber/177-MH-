@@ -1,0 +1,20 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261216-02",
+ "date": "2026-12-16",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 16-12: कोकोनट रोल डिब्बा — मिठाई के 🍬 हिस्से में दिखे (sub खाली था तो भरो)",
+ "items": [
+  {
+   "id": "g-coconut-roll-box-4",
+   "name": "PINK COCONUT ROLL BOX (4 PC)",
+   "sub": "mithai",
+   "cat": "mithai",
+   "mrp": 100,
+   "sale": 100,
+   "unit": "pc"
+  }
+ ]
+}
