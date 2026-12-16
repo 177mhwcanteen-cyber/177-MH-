@@ -163,7 +163,7 @@ SFF.moreHTML=function(){return `<h4 class="ff-mh">⚙️ और काम</h4><b
 SFF.footHTML=function(){const C=(S.cart||[]).map((l,i)=>({...l,_i:i}));const N=C.length,T=C.reduce((a,l)=>a+(+l.amt||0),0);
   const G=N?(typeof billSegs==="function"?billSegs(C):[{k:"all",e:"🧾",t:"बिल",lines:C,sum:T}]):[];
   const nmOf=l=>String(typeof appNm==="function"?appNm(l):l.name||"").replace(/\s*PLATE\s*\(8PC\)/i," (8)");
-  const row=l=>{const pc=l.unit!=="kg"&&!l.changed&&!l.free,i=it(l.id),ph=i&&window.SE&&SE.photoSrc?SE.photoSrc(i):"";
+  const row=l=>{const pc=l.unit!=="kg"&&!l.changed&&!l.free&&!l.pcs,i=it(l.id),ph=i&&window.SE&&SE.photoSrc?SE.photoSrc(i):"";
     return `<div class="ffc-r"><span class="ffc-i">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" onerror="this.remove()">`:esc(l.emoji||"🍽️")}</span><b>${esc(nmOf(l))}${SFF.isKot(l)?` <i class="ff-kt2" title="टोकन कटेगा">🎟️</i>`:""}</b>
       ${pc?`<span class="ffc-q"><button type="button" data-ffdec="${esc(l.id)}" aria-label="एक कम">−</button><em>${l.qty}</em><button type="button" data-ffinc="${esc(l.id)}" aria-label="एक और">+</button></span>`:`<em class="ffc-w">${esc(typeof fq==="function"?fq(l.qty,l.unit):String(l.qty))}</em>`}
       <span class="ffc-a">${rsf(l.amt)}</span><button type="button" class="ffc-x" data-ffdel="${l._i}" aria-label="${esc(nmOf(l))} हटाएँ">✕</button></div>`};
@@ -175,7 +175,8 @@ const unitT=i=>i.unit==="kg"?"/kg":i.unit==="pl"?"/प्लेट":"/पीस"
 SFF.mtHTML=function(){const ids=SFF.ctrSorted();
   const tiles=ids.map(id=>{const i=it(id);if(!i)return "";const ph=window.SE&&SE.photoSrc?SE.photoSrc(i):"",n=inCart(id);
     return `<div class="mt-t"><button type="button" class="mt-b" data-mtadd="${esc(id)}" aria-label="${esc(i.name)} जोड़ें">${ph?`<img src="${esc(ph)}" alt="" loading="lazy">`:`<i>${esc(i.emoji||"🍬")}</i>`}${n?`<em class="ff-n">${Math.round(n*100)/100}</em>`:`<span class="mt-pl" aria-hidden="true">+ Add</span>`}
-      <b>${esc(String(i.short||i.name).replace(/^(DG|SHAHI|ALWAR|CRISPY|KESAR|KESARIYA|MARWARI|MALAI|VEG)\s+/i,""))}</b><span>${rsf(price(i))}${unitT(i)}</span></button>
+      <b>${esc(String(i.short||i.name).replace(/^(DG|SHAHI|ALWAR|CRISPY|KESAR|KESARIYA|MARWARI|MALAI|VEG)\s+/i,""))}</b><span>${rsf(price(i))}${unitT(i)}${typeof pcRateOf==="function"&&pcRateOf(i)?" · "+rsf(pcRateOf(i))+"/पीस":""}</span></button>
+      ${typeof pcRateOf==="function"&&pcRateOf(i)&&!SFF.edit?`<button type="button" class="mt-pc" data-mtpc="${esc(id)}" aria-label="${esc(i.name)} एक पीस जोड़ें">+1 पीस ${rsf(pcRateOf(i))}</button>`:""}
       ${SFF.edit?`<button type="button" class="mt-x" data-mtrm="${esc(id)}" aria-label="काउंटर से हटाएँ">✕</button>`:""}</div>`}).join("");
   let add="";if(SFF.edit){const q=SFF.eq.trim().toLowerCase(),have=new Set(ids);
     const R=q?(S.items||[]).filter(i=>i.active!==false&&!i.virtual&&!have.has(i.id)&&(String(i.name).toLowerCase().includes(q)||String(i.hi||"").includes(SFF.eq.trim())||String(i.alias||"").toLowerCase().includes(q))).slice(0,12):[];
@@ -217,6 +218,7 @@ document.addEventListener("click",e=>{const t=e.target;let b;
   if(t.closest("#mtBtn")){SFF.sheet("mt");return}
   if((b=t.closest("[data-mtadd]"))){const i=it(b.dataset.mtadd);if(!i)return;if(!(price(i)>0)){toast&&toast("इसका भाव ₹0 है — ✏️ भाव बदलें से भाव डालें");return}
     if(typeof isPc==="function"&&isPc(i.unit)){try{quickAdd(i,1)}catch(x){}try{beep(true)}catch(x){}redraw()}else{try{openQty(i)}catch(x){}}return}
+  if((b=t.closest("[data-mtpc]"))){const i=it(b.dataset.mtpc);if(i&&typeof addPcs==="function"){addPcs(i,1,null,1);redraw()}return}
   if(t.closest("[data-mtedit]")&&S.isOwner){SFF.edit=!SFF.edit;SFF.eq="";redrawMt();return}
   if((b=t.closest("[data-mtrm]"))&&S.isOwner){SFF.saveCtr(SFF.ctrIds().filter(x=>x!==b.dataset.mtrm));redrawMt();try{renderBill()}catch(x){}return}
   if((b=t.closest("[data-mtput]"))&&S.isOwner){SFF.saveCtr([...SFF.ctrIds(),b.dataset.mtput]);SFF.eq="";redrawMt();try{renderBill()}catch(x){}return}
@@ -322,7 +324,7 @@ html .brand .who{flex:none;width:36px;height:36px;max-width:36px;padding:0;borde
 .mt-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 8px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#831843,#581c87);color:#fff;scroll-margin-top:10px}
 .mt-h b{font-size:17px}.mt-h span{font-size:12px;opacity:.85;flex:1}.mt-h .chip{background:#fff;color:#581c87;border:0}
 .mt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mt-t{position:relative}.mt-b{position:relative;width:100%;display:flex;flex-direction:column;align-items:stretch;border:2px solid #f0abfc;border-radius:14px;overflow:hidden;background:#fff;padding:0 0 6px;cursor:pointer;color:inherit;font:inherit;text-align:center}
+.mt-t{position:relative}.mt-pc{display:block;width:100%;margin-top:4px;min-height:44px;border-radius:10px;border:2px dashed #c026d3;background:#fff;color:#581c87;font-weight:800;font-size:14px}.mt-b{position:relative;width:100%;display:flex;flex-direction:column;align-items:stretch;border:2px solid #f0abfc;border-radius:14px;overflow:hidden;background:#fff;padding:0 0 6px;cursor:pointer;color:inherit;font:inherit;text-align:center}
 .mt-b img,.mt-b i{width:100%;height:66px;object-fit:cover;font-size:36px;font-style:normal;display:flex;align-items:center;justify-content:center;background:#fdf4ff}
 .mt-b b{font-size:12.5px;line-height:1.15;margin:4px 4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
 .mt-b span{font-size:12px;font-weight:900;color:#9d174d}

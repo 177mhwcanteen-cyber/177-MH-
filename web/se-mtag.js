@@ -35,6 +35,8 @@ const title=s=>String(s||"").toLowerCase().replace(/(^|[\s(\-/])([a-z])/g,(m,a,b
 SMT.names=function(it){let en=String(it.tagEn||it.name||"").trim();for(let i=0;i<3;i++)en=en.replace(SIZE_RE,"").trim();en=en.replace(/\s*\([^)]*\)\s*$/,"").trim()||String(it.name||"");
   let hi=String(it.tagHi||it.hi||"").trim();for(let i=0;i<3;i++)hi=hi.replace(HI_RE,"").trim();hi=hi.replace(/\s*\([^)]*\)\s*$/,"").trim();
   return {en:title(en),hi}};
+/* 🍬 16-12: किलो वाली मिठाई का पीस-भाव (items.pcRate) — टैग पर "1 पीस ₹15" भी */
+SMT.pcTxt=it=>(it&&(it.unit==="kg"||it.unit==="g")&&+it.pcRate>0)?"1 पीस ₹"+fmtP(+it.pcRate):"";
 SMT.per=it=>it.unit==="kg"||it.unit==="g"?"प्रति किलो":it.unit==="pl"?"प्रति प्लेट":"प्रति पीस";
 const fmtP=v=>{v=Math.round((+v||0)*100)/100;return Number.isInteger(v)?String(v):v.toFixed(2)};
 const MON=["जन.","फ़र.","मार्च","अप्रै.","मई","जून","जुला.","अग.","सित.","अक्टू.","नव.","दिस."];
@@ -45,7 +47,7 @@ SMT.draw=function(it,cfg,sk){cfg=cfg||SMT.cfg();sk=sk&&SZ()[sk]?sk:sizeKey();con
   const W=wmm*8,H=hmm*8,K=Math.min(W/400,H/200),PX=Math.round(24*W/400),PT=Math.round(16*H/200),PB=Math.round(14*H/200);
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#000";x.strokeStyle="#000";x.textBaseline="middle";
-  const nm=SMT.names(it),price=+it.sale>0?"₹"+fmtP(it.sale):"₹ —",per=cfg.unit?SMT.per(it):"",day=it.code?"कोड "+it.code+(cfg.date?" · "+SMT.dayTxt():""):(cfg.date?"आज ताज़ा · "+SMT.dayTxt():"");
+  const nm=SMT.names(it),price=+it.sale>0?"₹"+fmtP(it.sale):"₹ —",per=cfg.unit?SMT.per(it):"",pc=SMT.pcTxt(it),day=it.code?"कोड "+it.code+(cfg.date?" · "+SMT.dayTxt():""):(cfg.date?"आज ताज़ा · "+SMT.dayTxt():"");
   const fit=(t,px,maxW,font,w,min)=>{let s=Math.round(px);min=min||12;for(;s>min;s--){x.font=`${w} ${s}px ${font}`;if(x.measureText(t).width<=maxW)break}x.font=`${w} ${s}px ${font}`;return s};
   const put=(t,cx,cy,al)=>{const tw=x.measureText(t).width,tx=al==="l"?cx:al==="r"?cx-tw:cx-tw/2;x.fillText(t,Math.round(tx),Math.round(cy));return tw};
   const rr=(a,b,w,h,r)=>{r=Math.min(r,h/2,w/2);x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
@@ -61,8 +63,9 @@ SMT.draw=function(it,cfg,sk){cfg=cfg||SMT.cfg();sk=sk&&SZ()[sk]?sk:sizeKey();con
     [[L+7*K,T+7*K],[R-7*K,T+7*K],[L+7*K,B-7*K],[R-7*K,B-7*K]].forEach(([a,b])=>{x.fillStyle="#fff";x.fillRect(a-7*K,b-7*K,14*K,14*K);x.fillStyle="#000";dia(a,b,6*K)});
     const pw=Math.round((R-L)*0.36),bx=R-14*K-pw,by=T+16*K,bh=B-T-32*K;
     rr(bx,by,pw,bh,9*K);x.fill();x.fillStyle="#fff";
-    const ps=fit(price,62*K,pw-14*K,FH,800,18);put(price,bx+pw/2,by+bh*(per?0.42:0.52),"c");
-    if(per){fit(per,20*K,pw-12*K,FH,700,11);put(per,bx+pw/2,by+bh*0.42+ps*0.62,"c")}
+    const ps=fit(price,62*K,pw-14*K,FH,800,18);const py=by+bh*(pc?0.32:per?0.42:0.52);put(price,bx+pw/2,py,"c");
+    if(per){fit(per,20*K,pw-12*K,FH,700,11);put(per,bx+pw/2,py+ps*0.62,"c")}
+    if(pc){fit(pc,22*K,pw-12*K,FH,800,11);put(pc,bx+pw/2,py+ps*0.62+(per?22*K:0),"c")}
     x.fillStyle="#000";const tl=L+18*K,tr=bx-10*K,tw=tr-tl;
     const en=enLines(tw,40*K,14,0.58);const lh=en.s*1.02;let y=T+18*K+lh/2;
     en.L.forEach(t=>{x.font=`900 ${en.s}px ${FE}`;put(t,tl,y,"l");y+=lh});
@@ -75,8 +78,9 @@ SMT.draw=function(it,cfg,sk){cfg=cfg||SMT.cfg();sk=sk&&SZ()[sk]?sk:sizeKey();con
     const bh=Math.round((B-T)*0.44);rr(L,T,R-L,bh,9*K);x.fill();x.fillStyle="#fff";
     const en=enLines(R-L-24*K,46*K,14);const lh=en.s*1.0;let y=T+bh/2-(en.L.length-1)*lh/2;en.L.forEach(t=>{x.font=`900 ${en.s}px ${FE}`;put(t,(L+R)/2,y,"c");y+=lh});
     x.fillStyle="#000";const y0=T+bh+6*K,pw=Math.round((R-L)*0.42);
-    const ps=fit(price,58*K,pw,FH,800,18);put(price,R,y0+(B-y0)*0.4,"r");
-    if(per){fit(per,18*K,pw,FH,700,10);put(per,R,y0+(B-y0)*0.4+ps*0.6,"r")}
+    const ps=fit(price,58*K,pw,FH,800,18);const py=y0+(B-y0)*(pc?0.3:0.4);put(price,R,py,"r");
+    if(per){fit(per,18*K,pw,FH,700,10);put(per,R,py+ps*0.6,"r")}
+    if(pc){fit(pc,19*K,pw,FH,800,10);put(pc,R,py+ps*0.6+(per?18*K:0),"r")}
     if(nm.hi){fit(nm.hi,40*K,R-L-pw-10*K,FH,800,14);put(nm.hi,L+4*K,y0+(B-y0)*(day?0.4:0.5),"l")}
     if(day){fit(day,(it.code?26:16)*K,R-L-pw-10*K,FH,800,11);put(day,L+4*K,B-9*K,"l")}
     x.fillRect(L,B-1,R-L,Math.max(2,Math.round(2*K)));
@@ -87,8 +91,9 @@ SMT.draw=function(it,cfg,sk){cfg=cfg||SMT.cfg();sk=sk&&SZ()[sk]?sk:sizeKey();con
     const en=enLines(tw,42*K,14),lh=en.s*1.02;let y=T+12*K+lh/2;en.L.forEach(t=>{x.font=`900 ${en.s}px ${FE}`;put(t,tl,y,"l");y+=lh});
     if(nm.hi){const top=y-lh/2+4*K,bot=B-8*K-(day?18*K:0);fit(nm.hi,Math.min(36*K,bot-top),tw,FH,800,14);put(nm.hi,tl,(top+bot)/2,"l")}
     if(day){fit(day,(it.code?24:15)*K,tw,FH,800,11);put(day,tl,B-16*K,"l")}
-    const ps=fit(price,60*K,pw-14*K,FH,800,18);put(price,R,(T+B)/2-(per?8*K:0),"r");
-    if(per){fit(per,18*K,pw-14*K,FH,700,10);put(per,R,(T+B)/2-8*K+ps*0.6,"r")}
+    const ps=fit(price,60*K,pw-14*K,FH,800,18);const py=(T+B)/2-(pc?20*K:per?8*K:0);put(price,R,py,"r");
+    if(per){fit(per,18*K,pw-14*K,FH,700,10);put(per,R,py+ps*0.6,"r")}
+    if(pc){fit(pc,19*K,pw-14*K,FH,800,10);put(pc,R,py+ps*0.6+(per?19*K:0),"r")}
     x.fillRect(R-pw,T+16*K,Math.max(2,Math.round(2*K)),B-T-32*K);
   }
   /* थर्मल जैसा: सिर्फ़ काला/सफ़ेद (धूसर किनारे साफ़) */

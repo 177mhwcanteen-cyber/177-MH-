@@ -58,12 +58,12 @@ SFP.build=function(b,o){o=o||{};SFP._txtNo=null;const R=window.SRc,sc=R&&R.slimC
   else if(o.custTag&&!o.vip)C(String(R&&R.en?R.en(String(o.custTag)):o.custTag).replace(/^[^A-Za-z0-9₹]+/,""),0,1);
   DASH();
   const L=b.lines||[],AMW=8,QW=COLS>=48?14:10,NW=COLS-AMW-QW-1;
-  const qf=l=>l.unit==="pl"?String(Math.round(+l.qty*100)/100):asc(R&&R.en?R.en((o.fq?o.fq(l.qty,l.unit):String(l.qty)).replace(" कि.ग्रा"," kg")):String(l.qty)).replace(/\s+/g,"");
+  const qf=l=>+l.pcs>0?l.pcs+" pc":l.unit==="pl"?String(Math.round(+l.qty*100)/100):asc(R&&R.en?R.en((o.fq?o.fq(l.qty,l.unit):String(l.qty)).replace(" कि.ग्रा"," kg")):String(l.qty)).replace(/\s+/g,"");
   const plate=l=>{const t=window.SFF&&SFF.plateTag?SFF.plateTag(l):"";return t&&!/\b(HALF|FULL)\b/i.test(String(l.name||""))?t:""};
   const nm=l=>{let t=R&&R.slimName?R.slimName(l.name):String(l.name||"");const p=plate(l);return asc(t+(p?" "+p:""))};
   BOLD(1);LN(pad("ITEM",NW)+" "+pad("QTYxRATE",QW,true)+pad("AMT",AMW,true));BOLD(0);
   const SG=(sh.seg!==0&&typeof billSegs==="function")?billSegs(L):null,SEGON=!!(SG&&SG.length>1);
-  const row=(l,i)=>{const q=qf(l)+(l.free?" FREE":"x"+String(mny(l.rate)).replace("Rs.","")),am=mny(l.amt);let n=(sh.sr?(i+1)+". ":"")+nm(l);
+  const row=(l,i)=>{const q=qf(l)+(l.free?" FREE":"x"+String(mny(+l.pcs>0&&+l.pcRate>0?l.pcRate:l.rate)).replace("Rs.","")),am=mny(l.amt);let n=(sh.sr?(i+1)+". ":"")+nm(l);
     const right=pad(asc(q),QW,true)+pad(asc(am),AMW,true);
     /* 09-12: नाम सामान्य अक्षर (bold = दो बार गर्म = धीमा) */
     if(n.length<=NW){B.txt(pad(n,NW)+" ");B.txt(right);B.raw(0x0a)}
