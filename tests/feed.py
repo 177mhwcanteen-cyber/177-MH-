@@ -109,24 +109,27 @@ async def main():
         assert await pg.input_value("#nt") == "Ring the bell · Call on arrival", await pg.input_value("#nt")
         await pg.screenshot(path=f"{SHOTS}/feed-f-cart.png"); await ctx.close()
         # G) 15-12 काम 9: Half/Full एक कार्ड, ⏱ 15 min, मेला वाले फ़ास्ट फ़ूड में (दोहरे छिपे), तीखापन नोट में
-        MELA = [{"id": "m-msl-dosa", "n": "MASALA DOSA", "s": 100, "c": "mela", "u": "pc", "k": 1}, {"id": "m-chk-kadhai", "n": "CHICKEN KADHAI", "s": 220, "c": "mela", "u": "pc", "k": 1}]
+        MELA = [{"id": "m-msl-dosa", "n": "MASALA DOSA", "s": 100, "c": "mela", "u": "pc", "k": 1}, {"id": "m-chk-kadhai", "n": "CHICKEN KADHAI", "s": 220, "c": "mela", "u": "pc", "k": 1},
+                {"id": "ff-chowmein-x", "n": "TEST NOODLES", "s": 60, "c": "fast", "sb": "chinese", "u": "pl", "k": 1}, {"id": "ff-chowmein-x-h", "n": "TEST NOODLES HALF", "s": 35, "c": "fast", "sb": "chinese", "u": "pl", "k": 1}]  # 16-12: असली मोमो/चाउमीन हाफ हटे — Full/Half का ढाँचा नकली जोड़े से जाँचते हैं
         ctx, pg, h = await page(feed={**SAMPLE, "items": SAMPLE["items"] + MELA, "at": NOW}, seg="fast")
         m = await pg.inner_text("#m")
         assert "⏱ 15 min" in m and "Chowmein Half" not in m and "Momos Half" not in m, "Half अलग कार्ड नहीं"
         assert await pg.locator('#m [data-p="m-msl-dosa"]').count() == 0, "मेला का दोहरा मसाला डोसा नहीं"
         assert await pg.locator('#m [data-p="m-chk-kadhai"]').count() >= 1, "मेला की कढ़ाई फ़ास्ट फ़ूड में"
-        hb = pg.locator('#m [data-hf="ff-chowmein"][data-hv="h"]').first
-        assert await hb.count() and "₹40" in await hb.inner_text()
+        await pg.click('#cats [data-c="fchin"]'); await pg.wait_for_timeout(400)
+        hb = pg.locator('#m [data-hf="ff-chowmein-x"][data-hv="h"]').first
+        assert await hb.count() and "₹35" in await hb.inner_text()
         await hb.click(); await pg.wait_for_timeout(200)
-        await pg.locator('#m .t:has([data-hf="ff-chowmein"]) .add').first.click(); await pg.wait_for_timeout(200)
+        await pg.locator('#m .t:has([data-hf="ff-chowmein-x"]) .add').first.click(); await pg.wait_for_timeout(200)
         cq = await pg.evaluate("JSON.parse(localStorage.mh_cart)")
-        assert cq.get("ff-chowmein-h") == 1 and not cq.get("ff-chowmein"), cq
+        assert cq.get("ff-chowmein-x-h") == 1 and not cq.get("ff-chowmein-x"), cq
         assert await pg.locator('#m [data-hf="ff-momos"]').count() == 0 and await pg.locator('#m [data-p="ff-momos-h"]').count() == 0, "16-12: मोमो की हाफ प्लेट हटी"
+        assert await pg.locator('#m [data-hf="ff-chowmein"]').count() == 0 and await pg.locator('#m [data-p="ff-chowmein-h"]').count() == 0, "16-12 रात: चाउमीन की हाफ प्लेट हटी"
         await pg.screenshot(path=f"{SHOTS}/feed-g-fast.png")
         await pg.click("#cbar"); await pg.wait_for_timeout(500)
-        await pg.click('[data-spc="ff-chowmein-h"][data-sv="x"]'); await pg.wait_for_timeout(100)
-        assert (await pg.evaluate("JSON.parse(localStorage.mh_spice||'{}')")).get("ff-chowmein-h") == "x"
-        assert await pg.locator('[data-spc="ff-chowmein-h"][data-sv="x"].on').count() == 1
+        await pg.click('[data-spc="ff-chowmein-x-h"][data-sv="x"]'); await pg.wait_for_timeout(100)
+        assert (await pg.evaluate("JSON.parse(localStorage.mh_spice||'{}')")).get("ff-chowmein-x-h") == "x"
+        assert await pg.locator('[data-spc="ff-chowmein-x-h"][data-sv="x"].on').count() == 1
         await pg.screenshot(path=f"{SHOTS}/feed-g-cart.png"); await ctx.close()
         ctx, pg, h = await page(feed={**SAMPLE, "items": SAMPLE["items"] + MELA, "at": NOW}, seg="mh")
         assert await pg.locator('#m [data-p="m-chk-kadhai"]').count() == 0 and "Chicken Kadhai" not in await pg.inner_text("#m"), "ग्रोसरी में मेला वाले नहीं"
