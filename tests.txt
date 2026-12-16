@@ -4,6 +4,5 @@ PASS online
 PASS ordershot
 PASS org
 PASS packs
-PASS prevpeek
 PASS rank
 PASS stores

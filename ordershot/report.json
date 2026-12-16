@@ -6,7 +6,12 @@
   "sw": 360,
   "bad": [],
   "empty": [],
-  "blank": [],
+  "blank": [
+   "+32 moreChips & Namkeen",
+   "+8 moreBiscuits & Cakes",
+   "+32 moreChocolates & Candies",
+   "+1 moreTea & Coffee"
+  ],
   "clash": false,
   "bnw": 340,
   "slides": [

@@ -1,12 +1,12 @@
-9
+8
 ==> out/t-fast.log <==
 goal [2500, 1500, True, True, True, True, True, False, False]
 ✓ 🎯 बिक्री-लक्ष्य
 ✅ फास्ट फूड + बिल नंबर टेस्ट पास
 
 ==> out/t-feed.log <==
-127.0.0.1 - - [16/Dec/2026 22:08:14] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
-127.0.0.1 - - [16/Dec/2026 22:08:14] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 00:17:25] "GET /img/w/ms-jalebi.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 00:17:25] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
 ✅ मेन्यू कभी बंद न हो — पूरी जाँच पास
 
 ==> out/t-online.log <==
@@ -20,25 +20,22 @@ rasoi 412 sw 412 items 77 title Marwar Rasoi blank []
 ✅ चारों टैब 360/412 — पेज आड़ा नहीं, ख़ाली डिब्बा नहीं
 
 ==> out/t-org.log <==
-127.0.0.1 - - [16/Dec/2026 22:09:13] code 404, message File not found
-127.0.0.1 - - [16/Dec/2026 22:09:13] "GET /data/items/X1.json?t=1797439153483 HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 00:18:27] code 404, message File not found
+127.0.0.1 - - [17/Dec/2026 00:18:27] "GET /data/items/X1.json?t=1797446907479 HTTP/1.1" 404 -
 ✅ संस्था-पहरा टेस्ट पास (mh177)
 
 ==> out/t-packs.log <==
 apply: {'packs': 1, 'add': 3, 'fill': 1, 'same': 0, 'cnt': 2, 'co': 1, 'lbl': 1, 'bad': 0, 'inq': 0, 'upd': 0, 'tz': 0, 'stock': 2}
-fresh {'none': 0, 'n': 67, 'exp': 67, 'nwOn': True, 'oldDb': [False, 'fresh-1797439161052'], 'again': 0} 67
+fresh {'none': 0, 'n': 67, 'exp': 67, 'nwOn': True, 'oldDb': [False, 'fresh-1797446916177'], 'again': 0} 67
 ✅ खेप टेस्ट पास
 
-==> out/t-prevpeek.log <==
-✅ prev
-
 ==> out/t-rank.log <==
-127.0.0.1 - - [16/Dec/2026 22:10:12] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 00:18:54] "GET /img/w/ms-paneer.jpg HTTP/1.1" 200 -
 ✅ rank.json ठीक — 383 सामान, सिर्फ़ क्रम
 ✅ बिक्री-क्रम, खोज, नाम-पहचान, बैनर, छाँटना — पूरा पास
 
 ==> out/t-stores.log <==
-127.0.0.1 - - [16/Dec/2026 22:10:39] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [16/Dec/2026 22:10:39] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 00:19:22] "GET /fonts/mukta-devanagari-700-normal.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 00:19:22] "GET /fonts/mukta-devanagari-400-normal.woff2 HTTP/1.1" 200 -
 ✅ तीन-दुकान ऑर्डर-पेज टेस्ट पास
-6ef6e16029a23a7166482e5c444266199b0895c8 Wed Dec 16 16:40:51 UTC 2026
+bc4d7c47ef73b8eb2fe2e57cb565099b49860def Wed Dec 16 18:49:33 UTC 2026
