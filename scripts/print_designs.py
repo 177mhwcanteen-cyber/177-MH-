@@ -46,10 +46,10 @@ LEFT = [
 RIGHT = [
     ("चिकन करी", "Chicken Curries", G("kadai-chicken", "chicken-curry", "chicken-handi", "masala-chicken", "garlic-chicken", "butter-chicken", "desi-chicken-half", "desi-chicken-full")),
     ("तंदूरी चिकन", "Tandoori Chicken", G("tandoori-chicken-plate", "tandoori-chicken-half", "tandoori-chicken-full", "chicken-tikka", "chicken-hariyali-tikka")),
-    ("चाइनीज़", "Chinese", G("chilli-chicken-dry", "chicken-chilli-gravy")),
+    ("चाइनीज़", "Chinese", G("chilli-chicken-dry", "chicken-chilli-gravy", "chicken-fried-rice")),
     ("चिकन बिरयानी", "Chicken Biryani", G("chicken-biryani", "hyderabadi-chicken-biryani", "chicken-dum-biryani")),
     ("मछली", "Fish", G("fish-curry", "fish-masala")),
-    ("सलाद, दही, पानी", "Extras", G("green-salad", "dahi", "water-bottle")),
+    ("सलाद, दही, रायता, पानी", "Extras", G("green-salad", "dahi", "mix-veg-raita", "water-bottle")),
 ]
 BOTTOM = [
     ("रोटी और नान", "Naan & Roti", G("plain-tandoori-roti", "butter-tandoori-roti", "plain-naan", "butter-naan", "garlic-naan", "lachha-paratha")),

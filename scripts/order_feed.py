@@ -57,10 +57,29 @@ def rates(R, tob, at):
     return {"items": items, "cfg": c, "phone": R.get("phone", ""), "ts": R.get("ts", 0), "at": at, "snap": 1}
 
 
-def sabji(X, at):
+def sabji(X, at, hist=None):
     items = [{k: v for k, v in i.items() if k in ("id", "n", "e", "u", "s", "c", "p", "h", "o", "r", "b")} for i in (X.get("items") or [])
              if isinstance(i, dict) and i.get("id") and not OR.TOB.search(str(i.get("n", "")) + " " + str(i.get("e", "")))]
-    return {"items": items, "ts": X.get("ts", 0), "at": at} if items else None
+    if not items: return None
+    o = {"items": items, "ts": X.get("ts", 0), "at": at}
+    if hist is not None: o["y"] = yday(hist, o)
+    return o
+
+
+def ist_day(ms):
+    return time.strftime("%Y-%m-%d", time.gmtime(int(ms or 0) / 1000 + 5.5 * 3600))
+
+
+def yday(hist, o):
+    """📈 15-12 काम 8: सब्ज़ी का कल का भाव (▲▼) — sx-hist.json में हर दिन (भारत की तारीख़, भाव बनने के समय से) का आख़िरी भाव, 5 दिन।
+    y = सिर्फ़ जिनका भाव पिछले दिन से अलग है। सार्वजनिक भाव ही (बिक्री भाव), कोई गिनती/ख़रीद नहीं।"""
+    d = ist_day(o.get("ts") or o["at"])
+    hist[d] = {str(i["id"]): i["s"] for i in o["items"] if isinstance(i.get("s"), (int, float)) and i["s"] > 0}
+    for k in sorted(hist)[:-5]: hist.pop(k, None)
+    prev = [k for k in sorted(hist) if k < d]
+    if not prev: return {}
+    P = hist[prev[-1]]
+    return {k: P[k] for k, v in hist[d].items() if k in P and P[k] != v}
 
 
 def main(a):
@@ -83,8 +102,13 @@ def main(a):
             if o: write(rp, o, tob); print(f"✓ rates.json (रोज़ वाली नकल से): {len(o['items'])} सामान")
     if sx:
         try:
-            o = sabji(doc(sx[0], sx[1], "pub/rates"), at)
-            if o: write(os.path.join(out, "sx.json"), o, tob); print(f"✓ sx.json: {len(o['items'])} सब्ज़ी")
+            hp = os.path.join(out, "sx-hist.json")
+            try: hist = json.load(open(hp, encoding="utf-8"))
+            except Exception: hist = {}
+            o = sabji(doc(sx[0], sx[1], "pub/rates"), at, hist)
+            if o:
+                write(os.path.join(out, "sx.json"), o, tob); write(hp, hist, tob)
+                print(f"✓ sx.json: {len(o['items'])} सब्ज़ी · कल से बदले भाव {len(o.get('y') or {})}")
         except Exception as e:
             print("⚠ सब्ज़ी का pub/rates नहीं मिला:", str(e)[:120])
     # 📸 फोटो: सिर्फ़ बिना Pages-फोटो वाले सामान, हर 3 घंटे में एक बार
@@ -123,6 +147,14 @@ def test():
     assert rates({"items": R["items"][:10]}, set(), 1) is None
     s = sabji({"items": [{"id": "tamatar", "n": "टमाटर", "e": "Tomato", "s": 30, "zz": 1}], "ts": 9}, 7)
     assert s["items"][0] == {"id": "tamatar", "n": "टमाटर", "e": "Tomato", "s": 30} and s["at"] == 7
+    H = {}
+    d1 = int(time.mktime(time.strptime("2026-12-14 04:00", "%Y-%m-%d %H:%M")) * 1000)
+    o1 = sabji({"items": [{"id": "tamatar", "s": 30}, {"id": "aloo", "s": 25}], "ts": d1}, d1, H)
+    assert o1["y"] == {}
+    o2 = sabji({"items": [{"id": "tamatar", "s": 35}, {"id": "aloo", "s": 25}, {"id": "kela", "s": 50}], "ts": d1 + 864e5}, d1 + 864e5, H)
+    assert o2["y"] == {"tamatar": 30} and len(H) == 2, o2
+    o3 = sabji({"items": [{"id": "tamatar", "s": 32}], "ts": d1 + 864e5 + 3600e3}, d1, H)
+    assert o3["y"] == {"tamatar": 30} and len(H) == 2
     print("✅ order_feed जाँच पास"); return 0
 
 

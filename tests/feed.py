@@ -87,6 +87,49 @@ async def main():
         ctx, pg, h = await page(feed={**SAMPLE, "at": NOW}, sxfeed={**SX, "at": NOW}, seg="sabji")
         assert h["sxfs"] == 0 and "Tomato".upper() in (await pg.inner_text("#m")).upper(), h
         await ctx.close()
+        # F) 15-12 काम 8: सब्ज़ी — भाव का समय, ▲▼ कल से, चिप पर भाव, पत्ते 100g, कार्ट में "Tomorrow 7-9 AM"
+        ctx, pg, h = await page(feed={**SAMPLE, "at": NOW}, sxfeed={**SX, "ts": NOW - 3600e3, "at": NOW, "y": {"tamatar": 25, "palak": 50}}, seg="sabji")
+        m = await pg.inner_text("#m")
+        assert "Rates updated" in m and "बजे के भाव" not in m and "भाव" in m and "▲▼ vs yesterday" in m, m[:300]
+        assert "▲₹5" in m and "▼₹10/kg" in m, "कल से भाव बदला ▲▼"
+        assert "/100g" in m and "₹4 per kg" not in m and "₹40 per kg" in m, "पत्ते 100g के भाव से"
+        t = pg.locator('#m .t:has([data-wi="sx-palak"])').first
+        assert "100g" in await t.inner_text() and "₹4" in await t.inner_text()
+        await pg.screenshot(path=f"{SHOTS}/feed-f-sabji.png")
+        await pg.click('#m [data-w="0.1"][data-wi="sx-palak"]'); await pg.wait_for_timeout(200)
+        assert (await pg.evaluate("JSON.parse(localStorage.mh_cart)"))["sx-palak"] == 0.1
+        await pg.click('#m [data-w="0.25"][data-wi="sx-tamatar"]'); await pg.wait_for_timeout(200)
+        await pg.click("#cbar"); await pg.wait_for_timeout(500)
+        w = await pg.eval_on_selector_all("[data-when]", "a=>a.map(x=>x.dataset.when)")
+        assert "Tomorrow 7-9 AM" in w, w
+        # 15-12 काम 10: वज़न वाले भाव "≈ ₹8" (₹7.5 नहीं) · नोट के झटपट बटन
+        ct = await pg.inner_text("#ov")
+        assert "≈ ₹8" in ct and "₹7.5" not in ct, "₹7.5 → ≈ ₹8"
+        await pg.click('[data-ntc="🔔 Ring the bell"]'); await pg.click('[data-ntc="📞 Call on arrival"]'); await pg.click('[data-ntc="🔔 Ring the bell"]')
+        assert await pg.input_value("#nt") == "Ring the bell · Call on arrival", await pg.input_value("#nt")
+        await pg.screenshot(path=f"{SHOTS}/feed-f-cart.png"); await ctx.close()
+        # G) 15-12 काम 9: Half/Full एक कार्ड, ⏱ 15 min, मेला वाले फ़ास्ट फ़ूड में (दोहरे छिपे), तीखापन नोट में
+        MELA = [{"id": "m-msl-dosa", "n": "MASALA DOSA", "s": 100, "c": "mela", "u": "pc", "k": 1}, {"id": "m-chk-kadhai", "n": "CHICKEN KADHAI", "s": 220, "c": "mela", "u": "pc", "k": 1}]
+        ctx, pg, h = await page(feed={**SAMPLE, "items": SAMPLE["items"] + MELA, "at": NOW}, seg="fast")
+        m = await pg.inner_text("#m")
+        assert "⏱ 15 min" in m and "Chowmein Half" not in m and "Momos Half" not in m, "Half अलग कार्ड नहीं"
+        assert await pg.locator('#m [data-p="m-msl-dosa"]').count() == 0, "मेला का दोहरा मसाला डोसा नहीं"
+        assert await pg.locator('#m [data-p="m-chk-kadhai"]').count() >= 1, "मेला की कढ़ाई फ़ास्ट फ़ूड में"
+        hb = pg.locator('#m [data-hf="ff-chowmein"][data-hv="h"]').first
+        assert await hb.count() and "₹40" in await hb.inner_text()
+        await hb.click(); await pg.wait_for_timeout(200)
+        await pg.locator('#m .t:has([data-hf="ff-chowmein"]) .add').first.click(); await pg.wait_for_timeout(200)
+        cq = await pg.evaluate("JSON.parse(localStorage.mh_cart)")
+        assert cq.get("ff-chowmein-h") == 1 and not cq.get("ff-chowmein"), cq
+        await pg.screenshot(path=f"{SHOTS}/feed-g-fast.png")
+        await pg.click("#cbar"); await pg.wait_for_timeout(500)
+        await pg.click('[data-spc="ff-chowmein-h"][data-sv="x"]'); await pg.wait_for_timeout(100)
+        assert (await pg.evaluate("JSON.parse(localStorage.mh_spice||'{}')")).get("ff-chowmein-h") == "x"
+        assert await pg.locator('[data-spc="ff-chowmein-h"][data-sv="x"].on').count() == 1
+        await pg.screenshot(path=f"{SHOTS}/feed-g-cart.png"); await ctx.close()
+        ctx, pg, h = await page(feed={**SAMPLE, "items": SAMPLE["items"] + MELA, "at": NOW}, seg="mh")
+        assert await pg.locator('#m [data-p="m-chk-kadhai"]').count() == 0 and "Chicken Kadhai" not in await pg.inner_text("#m"), "ग्रोसरी में मेला वाले नहीं"
+        await ctx.close()
         await b.close()
     bad = [e for e in errs if "429" not in e]
     assert not bad, bad
