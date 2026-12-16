@@ -1,0 +1,83 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261216-06",
+ "date": "",
+ "by": "",
+ "note": "KTC 5073 (16-12-2026) सिगरेट खरीद → स्टॉक + तिजोरी गोदाम",
+ "items": [
+  {
+   "id": "t-gfpm",
+   "name": "GOLD FLAKE PREMIUM MINT (1 पीस)",
+   "short": "GOLD FLAKE PREMIUM MINT ",
+   "sub": "tob",
+   "secret": "S-03",
+   "inq": 500,
+   "tzIn": "gd"
+  },
+  {
+   "id": "t-gfpm-pk",
+   "name": "GOLD FLAKE PREMIUM MINT 10 पैक",
+   "short": "GOLD FLAKE PREMIUM MINT ",
+   "sub": "tob",
+   "mrp": 135,
+   "secret": "S-04",
+   "mrpOk": 1
+  },
+  {
+   "id": "t-gfss",
+   "name": "GOLD FLAKE SUPER STAR MINT (1 पीस)",
+   "short": "GOLD FLAKE SUPER STAR MI",
+   "sub": "tob",
+   "secret": "S-01",
+   "inq": 500,
+   "tzIn": "gd"
+  },
+  {
+   "id": "t-gfss-pk",
+   "name": "GOLD FLAKE SUPER STAR MINT 10 पैक",
+   "short": "GOLD FLAKE SUPER STAR MI",
+   "sub": "tob",
+   "mrp": 89,
+   "secret": "S-02",
+   "mrpOk": 1
+  },
+  {
+   "id": "t-clcn",
+   "name": "CLASSIC CONNECT (1 पीस)",
+   "short": "CLASSIC CONNECT (1 पीस)",
+   "sub": "tob",
+   "secret": "S-07",
+   "inq": 200,
+   "tzIn": "gd"
+  },
+  {
+   "id": "t-clcn-pk",
+   "name": "CLASSIC CONNECT 20 पैक",
+   "short": "CLASSIC CONNECT 20 पैक",
+   "sub": "tob",
+   "mrp": 428,
+   "secret": "S-08",
+   "mrpOk": 1
+  },
+  {
+   "id": "t-cldb",
+   "name": "CLASSIC DOUBLE BURST (1 पीस)",
+   "short": "CLASSIC DOUBLE BURST (1 ",
+   "sub": "tob",
+   "secret": "S-05",
+   "inq": 200,
+   "tzIn": "gd"
+  },
+  {
+   "id": "t-cldb-pk",
+   "name": "CLASSIC DOUBLE BURST 20 पैक",
+   "short": "CLASSIC DOUBLE BURST 20 ",
+   "sub": "tob",
+   "mrp": 480,
+   "secret": "S-06",
+   "mrpOk": 1
+  }
+ ]
+}

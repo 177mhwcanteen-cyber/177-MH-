@@ -37,7 +37,7 @@
 
 == हालत (16-12 शाम) ==
 ✅ बही: kinjaltrad-5073 + harshtradi-20261216 (ask: नंबर/तारीख़) — mh177-hisab में push।
-✅ खेप S-20261216-05 (inq 500/500/200/200 पीस, tzIn "gd", पैक MRP 135/89/428/480 mrpOk) — cost/bill निजी pack-kharid.json में।
+✅ खेप S-20261216-06 (inq 500/500/200/200 पीस, tzIn "gd", पैक MRP 135/89/428/480 mrpOk) — cost/bill निजी pack-kharid.json में।
 ✅ कोड: se-packs.js inq → tobx "buy" (id pk_<खेप>_<id>, दोबारा नहीं, out.tz गिनती); pack.py KEEP में tzIn; tests/packs.py में जाँच।
 ⏳ kh.vbe.json दोबारा नहीं बना — इस सेशन में firestore.googleapis.com (pub/obk मालिक-चाबी) बंद था।
    अगला Claude (नेट वाला): `python3 scripts/kharid_lock.py <mh177-hisab>` → kh.vbe.json push। तब तक नई खेप का ख़रीद भाव फ़ोन पर नहीं, स्टॉक/तिजोरी चढ़ जाएँगे।
