@@ -1,0 +1,64 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261216-03",
+ "date": "2026-12-16",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 16-12: ROYAL GERMAN BAKE क्रीम रोल — 1 पीस ₹15; 10 डिब्बे × 10 पीस = 100 पीस; डिब्बे पर MRP खाली (भाव विक्रम जी का); EXP 27-01-2027, बैच SE/39",
+ "items": [
+  {
+   "id": "g-royal-german-cream-roll-pc",
+   "name": "ROYAL GERMAN BAKE CREAM ROLL 1 PC",
+   "short": "CREAM ROLL 1 PC",
+   "hi": "क्रीम रोल (1 पीस)",
+   "brand": "ROYAL GERMAN BAKE",
+   "alias": "cream roll creamroll क्रीम रोल royal german bake jam roll",
+   "cat": "mithai",
+   "sub": "bakery",
+   "unit": "pc",
+   "mrp": 15,
+   "sale": 15,
+   "rack": "22-2",
+   "ph": "8e2ea189",
+   "open": {
+    "qty": 100,
+    "exp": "2027-01-27",
+    "batchNo": "SE/39"
+   },
+   "tag": 1
+  },
+  {
+   "id": "g-royal-german-cream-roll-box-10",
+   "name": "ROYAL GERMAN BAKE CREAM ROLL BOX (10 PC)",
+   "short": "CREAM ROLL BOX 10PC",
+   "hi": "क्रीम रोल डिब्बा (10 पीस)",
+   "brand": "ROYAL GERMAN BAKE",
+   "alias": "cream roll box क्रीम रोल डिब्बा",
+   "cat": "mithai",
+   "sub": "bakery",
+   "unit": "pc",
+   "mrp": 150,
+   "sale": 150,
+   "perPack": 10,
+   "packOf": "g-royal-german-cream-roll-pc",
+   "rack": "22-2",
+   "ph": "8e2ea189",
+   "phid": "g-royal-german-cream-roll-pc",
+   "tag": 1
+  }
+ ],
+ "companies": [
+  {
+   "id": "c-satguru-daurai",
+   "name": "SATGURU ENTERPRISES (ROYAL GERMAN BAKE)",
+   "phone": "7014911271",
+   "addr": "PLOT NO. 26, NEAR FCI STORAGE, BEAWAR ROAD, VILLAGE DAURAI",
+   "city": "Daurai, Ajmer",
+   "brands": [
+    "ROYAL GERMAN BAKE"
+   ],
+   "note": "स्रोत: 16-12-2026 क्रीम रोल डिब्बे की फोटो (Mfd & Mkt By)"
+  }
+ ]
+}
