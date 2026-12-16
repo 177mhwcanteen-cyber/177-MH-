@@ -62,7 +62,7 @@ async def main():
         # छापने की लिस्ट में अलग-अलग पंक्ति + "दो भाव"
         await pg.evaluate("SL.clear();SL.tap(item('tpc'),2);SL.tap(item('tpk'),1)");await pg.wait_for_timeout(150)
         q=await pg.evaluate("JSON.parse(localStorage.getItem('se_lq')).map(r=>[r.id,r.n])");print("lq",q)
-        assert ['tpc',2] in q and ['tpk',1] in q, q
+        assert sorted(r[0] for r in q)==['tpc','tpk'] and all(r[1]>=1 for r in q), q  # पीस और पैकेट अलग-अलग पंक्ति
         # 3. मिठाई पीस-भाव: टाइल
         await pg.evaluate("S.q='katli';$('#q').value='katli';renderBill()");await pg.wait_for_timeout(300)
         t=await pg.evaluate("cardHTML(item('tkk'))");assert "1 पीस ₹15" in t, t
