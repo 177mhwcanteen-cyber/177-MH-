@@ -1,0 +1,26 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261216-10",
+ "date": "2026-12-16",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 16-12: ZUIXUA सफ़ेद मार्कर पेन ₹25",
+ "items": [
+  {
+   "id": "b6953571251873",
+   "name": "ZUIXUA WHITE MARKER PEN",
+   "short": "ZUIXUA WHITE MARKER",
+   "hi": "सफ़ेद मार्कर पेन",
+   "brand": "ZUIXUA",
+   "alias": "white marker safed marker paint marker सफेद मार्कर",
+   "cat": "stationery",
+   "sub": "pen",
+   "unit": "pc",
+   "barcode": "6953571251873",
+   "mrp": 25,
+   "sale": 25,
+   "ph": "cf2615e3"
+  }
+ ]
+}
