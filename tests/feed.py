@@ -121,6 +121,7 @@ async def main():
         await pg.locator('#m .t:has([data-hf="ff-chowmein"]) .add').first.click(); await pg.wait_for_timeout(200)
         cq = await pg.evaluate("JSON.parse(localStorage.mh_cart)")
         assert cq.get("ff-chowmein-h") == 1 and not cq.get("ff-chowmein"), cq
+        assert await pg.locator('#m [data-hf="ff-momos"]').count() == 0 and await pg.locator('#m [data-p="ff-momos-h"]').count() == 0, "16-12: मोमो की हाफ प्लेट हटी"
         await pg.screenshot(path=f"{SHOTS}/feed-g-fast.png")
         await pg.click("#cbar"); await pg.wait_for_timeout(500)
         await pg.click('[data-spc="ff-chowmein-h"][data-sv="x"]'); await pg.wait_for_timeout(100)
