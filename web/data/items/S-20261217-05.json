@@ -1,0 +1,69 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261217-05",
+ "date": "2026-12-17",
+ "by": "विक्रम जी",
+ "note": "17-12: GOLDEX EXEL BALL PEN — पैकेट (5 पेन) ₹25 (MRP '₹25 for 5 Units', बारकोड 8904146803186), 1 पेन ₹5; रैक 11-36; 2 पैकेट = 10 पेन",
+ "items": [
+  {
+   "id": "g-goldex-exel-ball-pen-pc",
+   "name": "GOLDEX EXEL BALL PEN",
+   "short": "GOLDEX EXEL PEN",
+   "hi": "गोल्डेक्स एक्सेल बॉल पेन (1 पेन)",
+   "brand": "GOLDEX",
+   "alias": "exel excel pen ball pen goldex पेन बॉल पेन",
+   "cat": "stationery",
+   "sub": "pen",
+   "unit": "pc",
+   "mrp": 5,
+   "sale": 5,
+   "perPack": 5,
+   "rack": "11-36",
+   "ph": "b1ca7a87",
+   "mfr": "c-ostern",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": "PKD 06/25"
+   },
+   "tag": 1
+  },
+  {
+   "id": "b8904146803186",
+   "name": "GOLDEX EXEL BALL PEN (5 PC)",
+   "short": "GOLDEX EXEL PEN 5PC",
+   "hi": "गोल्डेक्स एक्सेल पेन पैकेट (5 पेन)",
+   "brand": "GOLDEX",
+   "alias": "exel pen packet पेन पैकेट",
+   "cat": "stationery",
+   "sub": "pen",
+   "unit": "pc",
+   "barcode": "8904146803186",
+   "mrp": 25,
+   "sale": 25,
+   "perPack": 5,
+   "packOf": "g-goldex-exel-ball-pen-pc",
+   "track": false,
+   "rack": "11-36",
+   "ph": "b1ca7a87",
+   "mfr": "c-ostern",
+   "phid": "g-goldex-exel-ball-pen-pc",
+   "mrpOk": 1
+  }
+ ],
+ "companies": [
+  {
+   "id": "c-ostern",
+   "name": "OSTERN PVT. LTD. (GOLDEX)",
+   "phone": "8276000197",
+   "addr": "LANDMARK BUILDING, 228A, A.J.C BOSE ROAD, 5TH FLOOR",
+   "city": "Kolkata",
+   "brands": [
+    "GOLDEX"
+   ],
+   "note": "स्रोत: 17-12-2026 EXEL पेन पैकेट की फोटो"
+  }
+ ]
+}
