@@ -2064,7 +2064,7 @@ document.addEventListener("change",e=>{
 function codes(it){return String(it.barcode||"").split(/[,\s]+/).filter(Boolean)}
 /* ⚡ 14-12 (भाग B): findByCode = पहले बारकोड-नक्शा (SCX, O(1), फोन की याद में) — वही पुराना नियम; नक्शा न हो/गड़बड़ हो तो findByCode0 (पुराना सीधा तरीका) */
 function findByCode(c){if(window.SCX&&SCX.find){try{return SCX.find(c)}catch(e){}}return findByCode0(c)}
-function findByCode0(c){const V=window.SE&&SE.codeVariants?SE.codeVariants(c):[String(c||"").trim()];if(window.SF&&SF.isDup&&SF.isDup(c))return SF._force||null;for(const v of V){const it=S.items.find(i=>codes(i).includes(v));if(it)return it}const v0=V[0];return S.items.find(i=>i.code&&String(i.code)===v0)}
+function findByCode0(c){const V=window.SE&&SE.codeVariants?SE.codeVariants(c):[String(c||"").trim()];if(window.SF&&SF.isDup&&SF.isDup(c))return SF._force||null;for(const v of V){const b=S.items.find(i=>i.id==="b"+v&&i.active!==false);if(b)return b}/* 17-12: "b"+कोड वाला सामान पहले */for(const v of V){const it=S.items.find(i=>codes(i).includes(v));if(it)return it}const v0=V[0];return S.items.find(i=>i.code&&String(i.code)===v0)}
 function beep(ok){camFlash(ok);try{if(navigator.vibrate)navigator.vibrate(ok?30:[60,40,60])}catch(e){}try{const A=beep.a||(beep.a=new (window.AudioContext||window.webkitAudioContext)());const o=A.createOscillator(),g=A.createGain();o.frequency.value=ok?1250:330;g.gain.value=ok?.06:.08;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+(ok?.06:.25))/* 14-12: सफल = हल्की छोटी बीप */}catch(e){}}
 async function adjStock(pairs,why){
   /* 📦→🔹 पैकेट वाला सामान (packOf) का स्टॉक उसके पीस वाले सामान में गिना जाता है: 1 पैकेट = perPack पीस */
@@ -3000,9 +3000,9 @@ async function hideReplaced(col,id,d){if(col!=="items"||!d.replaces)return;try{c
 /* 📝 _upd: Claude के भेजे सीमित बदलाव (जैसे भाव) — सिर्फ़ तब जब अभी का मान ठीक "from" हो (मालिक ने बीच में खुद बदला हो तो नहीं छूता), हर बदलाव priceLog में */
 /* 22-11: हर _upd एक ही बार — पहले migrate.json का पुराना _upd हर नए संस्करण पर दोबारा चलता था (आप ₹280 रखें, अगले अपडेट पर फिर ₹255) */
 async function applyUpd(m){const U=m&&m._upd;if(!U)return 0;let n=0;const dref=S.db.collection("settings").doc("updDone");let DN={};try{const dg=await dref.get();DN=(dg.exists&&dg.data().d)||{}}catch(e){}const mark={};
-  const ukey=(col,id,k,v)=>(col+"|"+id+"|"+k+"|"+JSON.stringify(v.to)).replace(/[.~*\/\[\]]/g,"_");
+  const ukey=(col,id,k,v)=>(col+"|"+id+"|"+k+"|"+JSON.stringify(v.to!==undefined?v.to:{rm:v.rm})).replace(/[.~*\/\[\]]/g,"_");
   for(const [col,docs] of Object.entries(U))for(const [id,f] of Object.entries(docs)){try{const ref=S.db.collection(col).doc(id);const g=await ref.get();if(!g.exists)continue;const cur=g.data()||{},p={};
-    for(const [k,v] of Object.entries(f)){const uk=ukey(col,id,k,v);if(DN[uk])continue;const now=cur[k]==null?null:cur[k];if(String(now)===String(v.to)){mark[uk]=Date.now();continue}/* from = एक मान या सूची (22-11: बीच का बदलाव लगा हो या नहीं) */if((Array.isArray(v.from)?v.from.some(f=>now===(f==null?null:f)):now===(v.from==null?null:v.from))&&String(now)!==String(v.to)){p[k]=v.to;mark[uk]=Date.now()}}
+    for(const [k,v] of Object.entries(f)){const uk=ukey(col,id,k,v);if(DN[uk])continue;const now=cur[k]==null?null:cur[k];/* 17-12: {rm:"कोड"} = सूची (barcode) से सिर्फ़ वह एक कोड हटे, बाकी वैसे */if(v&&v.rm!=null&&v.to===undefined){const T=String(now||"").split(/[,\s]+/).filter(Boolean),R=T.filter(t=>t!==String(v.rm));if(R.length!==T.length){p[k]=R.join(",")}mark[uk]=Date.now();continue}if(String(now)===String(v.to)){mark[uk]=Date.now();continue}/* from = एक मान या सूची (22-11: बीच का बदलाव लगा हो या नहीं) */if((Array.isArray(v.from)?v.from.some(f=>now===(f==null?null:f)):now===(v.from==null?null:v.from))&&String(now)!==String(v.to)){p[k]=v.to;mark[uk]=Date.now()}}
     if(!Object.keys(p).length)continue;await ref.update(p);n++;if(col==="items"){const it=item(id);if(it)Object.assign(it,p);for(const k of ["sale","cost","mrp"])if(k in p&&typeof logPrice==="function")logPrice(id,k,cur[k]||0,p[k])}}catch(e){}}
   if(Object.keys(mark).length)try{await dref.set({d:mark},{merge:true})}catch(e){}
   return n}

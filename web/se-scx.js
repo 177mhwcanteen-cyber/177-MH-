@@ -22,6 +22,7 @@ const NORM=c=>window.SE&&SE.normCode?SE.normCode(c):String(c||"").trim();
 const OLD=c=>typeof findByCode0==="function"?findByCode0(c):undefined;
 const STALE={};
 /* ---------- B1 नक्शा ---------- */
+let BI=new Map();/* 17-12: id "b"+कोड → सामान (वह सामान इसी बारकोड से बना) */
 let A=null,N=-1,SIG="",M=new Map(),K=new Map(),MV=new Map(),IDS=[],BCS=[],CDS=[],bT=0,builds=0,lastMs=0;
 /* फोन की याद के लिए पहचान: गिनती + दो 32-bit हैश (id, barcode, code) */
 function sigOf(L){let a=0x811c9dc5|0,b=5381|0;const n=L.length;
@@ -34,6 +35,7 @@ function build(L){const t0=now(),m=new Map(),k4=new Map(),mv=new Map(),n=L.lengt
   for(let k=0;k<n;k++){const it=L[k];if(!it)continue;ids[k]=it.id;bcs[k]=it.barcode;cds[k]=it.code;for(const t of toks(it))if(!m.has(t))m.set(t,k);
     if(it.code){const c=String(it.code);if(!k4.has(c))k4.set(c,k)}}
   for(let k=0;k<n;k++){const it=L[k];if(!it)continue;for(const t of toks(it))for(const f of forms(t))if(f&&!m.has(f)&&!mv.has(f))mv.set(f,k)}
+  const bi=new Map();for(let k=0;k<n;k++){const it=L[k];if(it&&typeof it.id==="string"&&it.id.charCodeAt(0)===98&&!bi.has(it.id))bi.set(it.id,k)}BI=bi;
   M=m;K=k4;MV=mv;A=L;N=n;IDS=ids;BCS=bcs;CDS=cds;SIG="";builds++;lastMs=Math.round((now()-t0)*10)/10;if(n){PRE=null;saveSoon()}return lastMs}
 /* नक्शा अभी की सूची जैसा? — वही सूची, वही गिनती, हर सामान का id/barcode/code वही (सिर्फ़ तुलना, 1000 सामान ≈ 0.02 ms)।
    सीधा it.barcode=… (सामान में बारकोड जोड़ा/बदला) भी पकड़ में — पुराना findByCode यही तीन चीज़ें पढ़ता था, इसलिए नतीजा हमेशा वही */
@@ -48,6 +50,9 @@ SCX.find=function(c){
   if(!sOK())return undefined;
   const V=VAR(c);if(window.SF&&SF.isDup&&SF.isDup(c))return SF._force||null;
   const L=S.items;fresh(L);
+  /* 🔁 17-12 (विक्रम जी: ऑरेंज क्रीम बिस्किट स्कैन पर ₹50 चिक्की आई) — एक बारकोड दो सामानों पर हो (किसी फ़ोन से "बारकोड जोड़ें"
+     से ग़लत सामान पर जुड़ गया) तो जिस सामान का id ही "b"+कोड है वही पहले — docs/बारकोड-गलत-सामान-प्रॉम्प्ट-17-12.txt */
+  for(const v of V){const k=BI.get("b"+v);if(k!==undefined){const it=L[k];if(it&&it.id==="b"+v&&it.active!==false){if(CUR&&!CUR.tf)CUR.tf=now();return it}}}
   let r=look(L,V);if(r===STALE){build(L);r=look(L,V);if(r===STALE)return OLD(c)}
   /* पुराना नियम कुछ नहीं देता — तब ही दुकान में लिखे कोड के दूसरे रूप (14 अंक/GS1/12 अंक) से */
   if(r===undefined){for(const v of V){const k=MV.get(v);if(k!==undefined){const it=L[k];if(it&&toks(it).some(t=>forms(t).includes(v))){r=it;break}}}}

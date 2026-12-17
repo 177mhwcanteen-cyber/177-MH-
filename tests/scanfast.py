@@ -103,6 +103,13 @@ async def main():
           await sl(900);SE.cam._seen={};SE.cam._emit(c2,onCamCode,'ean_13');await sl(300);const e=q('fk22');return {a,b,c,d,e,dup:S._scDup||0}}""")
         print("दोहरा स्कैन:", r)
         assert r["a"] == 1 and r["b"] == 2 and r["c"] == 4 and r["d"] == [1, 0] and r["e"] == 1, r
+        # 🔁 17-12: एक बारकोड दो सामान पर (किसी फ़ोन से "बारकोड जोड़ें" से ग़लत सामान पर भी) → id "b"+कोड वाला ही आए
+        r = await pg.evaluate("""()=>{const L=S.items.filter(i=>!i.virtual&&i.active!==false);const X=L[3],Y=L[4],code="8901652140231";
+          const oy=Y.barcode,ox=X.barcode;Y.barcode=(oy?oy+",":"")+code;const B={id:"b"+code,name:"PRIYAGOLD ORANGE TEST",barcode:code,sale:10,unit:"pc",cat:"kirana"};
+          S.items.push(B);const a=findByCode(code),b=findByCode0(code);S.items.splice(S.items.indexOf(B),1);const c=findByCode(code);Y.barcode=oy;
+          return {a:a&&a.id,b:b&&b.id,c:c&&c.id,y:Y.id}}""")
+        print("b-id पहले:", r)
+        assert r["a"] == "b8901652140231" and r["b"] == "b8901652140231" and r["c"] == r["y"], r
         await pg.evaluate("S.cart=[];renderCart&&renderCart()")
 
         # 🛡️ फालतू QR / लिखाई कभी बिल में नहीं
