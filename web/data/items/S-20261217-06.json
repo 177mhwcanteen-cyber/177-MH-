@@ -1,0 +1,70 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261217-06",
+ "date": "2026-12-17",
+ "by": "विक्रम जी",
+ "note": "17-12: FLAIR SPRINGO BALL PEN (FP-8009) — पैकेट 5 पेन MRP ₹30 (बारकोड 8901765084590), 1 पेन ₹6 (पैकेट पर USP/Piece); रैक 11-36; विक्रम जी: 'ऊपर वाले पेन के हिसाब से' → 2 पैकेट = 10 पेन",
+ "items": [
+  {
+   "id": "g-flair-springo-ball-pen-pc",
+   "name": "FLAIR SPRINGO BALL PEN",
+   "short": "FLAIR SPRINGO PEN",
+   "hi": "फ्लेयर स्प्रिंगो बॉल पेन (1 पेन)",
+   "brand": "FLAIR",
+   "alias": "flair springo pen ball pen blue pen पेन बॉल पेन फ्लेयर",
+   "cat": "stationery",
+   "sub": "pen",
+   "unit": "pc",
+   "mrp": 6,
+   "sale": 6,
+   "perPack": 5,
+   "rack": "11-36",
+   "ph": "e135e866",
+   "mfr": "c-flair",
+   "open": {
+    "qty": 10,
+    "exp": "",
+    "batchNo": "MFD 10/2026"
+   },
+   "tag": 1,
+   "mrpOk": 1
+  },
+  {
+   "id": "b8901765084590",
+   "name": "FLAIR SPRINGO BALL PEN (5 PC)",
+   "short": "FLAIR SPRINGO PEN 5PC",
+   "hi": "फ्लेयर स्प्रिंगो पेन पैकेट (5 पेन)",
+   "brand": "FLAIR",
+   "alias": "springo pen packet पेन पैकेट",
+   "cat": "stationery",
+   "sub": "pen",
+   "unit": "pc",
+   "barcode": "8901765084590",
+   "mrp": 30,
+   "sale": 30,
+   "perPack": 5,
+   "packOf": "g-flair-springo-ball-pen-pc",
+   "track": false,
+   "rack": "11-36",
+   "ph": "e135e866",
+   "mfr": "c-flair",
+   "phid": "g-flair-springo-ball-pen-pc",
+   "mrpOk": 1
+  }
+ ],
+ "companies": [
+  {
+   "id": "c-flair",
+   "name": "FLAIR WRITING EQUIPMENTS PVT. LTD.",
+   "phone": "02228683084",
+   "addr": "SURVEY NO. 253, VILLAGE SHANKAR TALAO, NH-48",
+   "city": "Valsad, Gujarat 396375",
+   "brands": [
+    "FLAIR"
+   ],
+   "note": "स्रोत: 17-12-2026 Springo पेन पैकेट की फोटो; consumercare@flairpens.com"
+  }
+ ]
+}
