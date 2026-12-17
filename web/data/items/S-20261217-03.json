@@ -1,0 +1,21 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261217-03",
+ "date": "2026-12-17",
+ "by": "विक्रम जी",
+ "note": "17-12: APSARA NON DUST ERASER 1 PC (₹3, रैक 11-45) पर कंपनी का बारकोड 8901324010664 (पैकेट की फोटो, PRODUCT CODE 102300012) — दुकान का कोड भी रहे, यह जुड़े",
+ "items": [
+  {
+   "id": "g-apsara-non-dust-eraser-1-pc-pc",
+   "name": "APSARA NON DUST ERASER 1 PC",
+   "cat": "stationery",
+   "unit": "pc",
+   "barcode": "8901324010664",
+   "mrp": 3,
+   "sale": 3,
+   "rack": "11-45"
+  }
+ ]
+}
