@@ -191,6 +191,13 @@ async def main():
           o.set=((window.__MOCK__.settings||{}).main||{}).fresh;delete window.SE_CONFIG.freshTs;return o}""")
         print("fresh", {k:v for k,v in f.items() if k!="set"}, f.get("set",{}).get("n"))
         assert f["none"] == 0 and f["n"] == f["exp"] and f["n"] > 3 and f["nwOn"] and f["oldDb"] == [False, "fresh-" + str(f["set"]["id"]).split("-")[1]] and f["again"] == 0, f
+        # 🧹 17-12: सारा स्टॉक शून्य (config zero) — सिर्फ़ ts से पुराना, नकल settings/zero_<id>, दूसरी बार कुछ नहीं
+        z = await pg.evaluate("""async()=>{const T=Date.now();S.pstock={zA:{qty:5,ts:T-5000},zB:{qty:-2,ts:T-5000},zC:{qty:3,ts:T+9e9},zD:{qty:0,ts:1}};
+          window.SE_CONFIG.zero={id:"Z-T",ts:T};const n=await SPK.zero();const M=window.__MOCK__;const P=M.pstock||{};
+          const o={n,a:S.pstock.zA.qty,b:S.pstock.zB.qty,c:S.pstock.zC.qty,dbA:(P.zA||{}).qty,bk:((M.settings||{})["zero_Z-T"]||{}).before,
+            lg:Object.values(M.stockLog||{}).filter(x=>String(x.why).includes("शून्य")).length,again:await SPK.zero()};delete window.SE_CONFIG.zero;return o}""")
+        print("zero", z)
+        assert z["n"] == 2 and z["a"] == 0 and z["b"] == 0 and z["c"] == 3 and z["dbA"] == 0 and z["bk"] == {"zA": 5, "zB": -2} and z["lg"] == 2 and z["again"] == 0, z
         await br.close()
     assert not errs, errs
     print("✅ खेप टेस्ट पास")
