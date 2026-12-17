@@ -15,7 +15,7 @@ SPV.boot=async function(){if(!ok()){SPV.ready=true;return}
     for(const k of K)SPV.known.add(k.url);
     for(let i=0;i<K.length;i+=40){await Promise.all(K.slice(i,i+40).map(async k=>{try{const b=await blobOf(c,k);if(b)SPV.url.set(k.url,URL.createObjectURL(b))}catch(e){}}))}
     SPV.n=SPV.url.size}catch(e){}
-  SPV.ready=true;if(SPV.url.size)repaint();setTimeout(SPV.fill,20000)};
+  SPV.ready=true;if(SPV.url.size)repaint();setTimeout(SPV.fill,5000)};/* 17-12 दोपहर: 5 से. बाद ही भराई — रिचार्ज ख़त्म होने से पहले ज़्यादा फोटो फ़ोन में */
 /* एक फोटो नेट से → तिजोरी */
 SPV.get=async function(u){if(!ok()||SPV.busy.has(u)||SPV.url.has(u)||navigator.onLine===false)return;SPV.busy.add(u);
   try{const r=await fetch(u,{mode:"cors",cache:"no-store"});if(r.ok){const b=await r.clone().blob();
