@@ -1,0 +1,27 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261217-04",
+ "date": "2026-12-17",
+ "by": "विक्रम जी",
+ "note": "17-12: CAMSON ART BRUSH सेट (S-33, नं. 2, 10 ब्रश, Acrylic/Oil/Water Colour) — पूरा पैकेट ₹100, रैक 11-45; पैकेट पर MRP/बारकोड नहीं; गिनती नहीं बताई",
+ "items": [
+  {
+   "id": "g-camson-art-brush-set",
+   "name": "CAMSON ART BRUSH SET (10 PC)",
+   "short": "CAMSON ART BRUSH 10PC",
+   "hi": "कैमसन आर्ट ब्रश सेट (पैकेट)",
+   "brand": "CAMSON",
+   "alias": "brush art brush paint brush painting brush colour brush ब्रश पेंट ब्रश कलर ब्रश camson",
+   "cat": "stationery",
+   "sub": "pen",
+   "unit": "pc",
+   "mrp": 100,
+   "sale": 100,
+   "rack": "11-45",
+   "ph": "ad3165d1",
+   "tag": 1
+  }
+ ]
+}
