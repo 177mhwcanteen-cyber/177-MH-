@@ -11,7 +11,9 @@ os.makedirs(SHOTS, exist_ok=True)
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8795), functools.partial(http.server.SimpleHTTPRequestHandler, directory=WWW))
 srv.RequestHandlerClass.log_message = lambda *a: None
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-RATES = json.load(open(os.path.join(ROOT, "web", "order", "rates.json"), encoding="utf-8"))
+_RP = os.path.join(ROOT, "web", "order", "rates.json")
+if not os.path.exists(_RP): print("⏭ छोड़ा — यह जाँच 177 की भाव-सूची (rates.json) पर है; भैरव रिपो में वह फ़ाइल नहीं रहती (17-12)"); os._exit(0)
+RATES = json.load(open(_RP, encoding="utf-8"))
 SX = {"items": [{"id": "tamatar", "n": "टमाटर", "e": "Tomato", "u": "kg", "s": 30, "c": "sabzi"}, {"id": "bhindi", "n": "भिंडी", "e": "Lady Finger (Okra)", "u": "kg", "s": 60, "c": "sabzi"}], "ts": 1}
 CFG = "window.SE_CONFIG={firebase:{projectId:'mh177-canteen',apiKey:'k'},wa:'9509553600',stores:{rasoi:{pid:'marwar-rasoi-24d56',key:'r'},sabji:{pid:'sabji-express-9a8f0',key:'s',base:'http://127.0.0.1:8795/'}}};"
 errs = []
