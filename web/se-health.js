@@ -42,7 +42,7 @@ SHL.info=async function(){const o={native:false};
 /* ---------- 🧹 ऐप का कैश (सच में) ---------- */
 SHL.webClean=async function(){const r={sw:0,mem:0,ls:[]};
   /* ऑफ़लाइन कैश तभी मिटाओ जब नेट हो — वरना बिना नेट ऐप न खुले */
-  try{if(navigator.onLine!==false&&window.caches&&caches.keys){const K=await caches.keys();for(const k of K){if(await caches.delete(k))r.sw++}}}catch(e){}
+  try{if(navigator.onLine!==false&&window.caches&&caches.keys){const K=await caches.keys();for(const k of K){if(/^se-pvault/.test(k))continue;/* 🖼️ 17-12: फोटो-तिजोरी कभी नहीं मिटे */if(await caches.delete(k))r.sw++}}}catch(e){}
   try{if(window.SRR){SRR.C={};SRR.res=null}if(window.SCH)SCH._c={};if(window.SRP){SRP._c={};SRP.D={};SRP.X.res=null}if(window.SG)SG._rc=null;if(window.SQ)SQ.res=null;r.mem=1}catch(e){}
   try{SHL.SAFE.forEach(k=>{if(localStorage.getItem(k)!=null&&!SHL.KEEP.test(k)){localStorage.removeItem(k);r.ls.push(k)}})}catch(e){}
   return r};
@@ -89,7 +89,8 @@ const ring=(pct,lbl,val,sub,bad)=>{const p=Math.max(0,Math.min(100,pct==null?0:p
     <text x="32" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">${pct==null?"—":Math.round(p)+"%"}</text></svg><b>${E(lbl)}</b><span>${E(val)}</span>${sub?`<small>${E(sub)}</small>`:""}</div>`};
 SHL.bodyHTML=function(o){o=o||SHL.last||{};const lc=SHL.lastClean;
   const ram=o.ramTotal?Math.round(o.ramFree/o.ramTotal*100):null,disk=o.diskTotal?Math.round(o.diskFree/o.diskTotal*100):null;
-  return `${o.warn&&o.warn.length?`<div class="shl-w">⚠ फोन धीमा हो सकता है: ${o.warn.map(E).join(" · ")} — नीचे <b>🧹</b> और <b>📂</b> दबाएँ</div>`:`<div class="shl-ok">✅ फोन ठीक लग रहा है${o.native?"":" (पूरी जानकारी नए APK में)"}</div>`}
+  const pv=window.SPV&&SPV.stat?SPV.stat():null;/* 🖼️ 17-12 फोटो-तिजोरी */
+  return `${pv&&pv.want?`<div class="note" style="margin:0 0 6px">🖼️ फोटो फ़ोन में: <b>${pv.have}/${pv.want}</b>${pv.have<pv.want?" · बाकी नेट पर अपने-आप आएँगी":" · सब पक्की ✓"}</div>`:""}${o.warn&&o.warn.length?`<div class="shl-w">⚠ फोन धीमा हो सकता है: ${o.warn.map(E).join(" · ")} — नीचे <b>🧹</b> और <b>📂</b> दबाएँ</div>`:`<div class="shl-ok">✅ फोन ठीक लग रहा है${o.native?"":" (पूरी जानकारी नए APK में)"}</div>`}
     <div class="shl-gs">${ring(ram,"RAM खाली",o.ramTotal?MB(o.ramFree)+" / "+MB(o.ramTotal):o.ramTotalGB?"कुल ~"+o.ramTotalGB+" GB":"—",o.lowRamDevice?"कम-RAM फोन":"",o.ramLow||(ram!=null&&ram<15))}
       ${ring(disk,"जगह खाली",o.diskTotal?MB(o.diskFree)+" / "+MB(o.diskTotal):"—","",o.diskTotal&&o.diskFree<1073741824)}
       ${ring(o.cache!=null?Math.max(0,100-Math.min(100,o.cache/(300*1048576)*100)):null,"ऐप का कैश",o.cache!=null?MB(o.cache):o.webUsed!=null?MB(o.webUsed):"—",o.battery!=null?"🔋 "+o.battery+"%"+(o.powerSave?" · बचत चालू":""):"",o.cache>150*1048576)}</div>

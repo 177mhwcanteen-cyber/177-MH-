@@ -1,0 +1,42 @@
+/* 🖼️ फोटो-तिजोरी (17-12-2026, विक्रम जी: "फ़ोटो स्थायी रूप से ऐप के अंदर रख दो") — window.SPV
+   APK में सामान की फोटो GitHub Pages (दूसरा पता) से आती थी; sw.js उसे नहीं रखता, WebView कैश छोटा → धीमे नेट पर रंगीन डिब्बा।
+   अब: हर बाहर वाली फोटो एक बार आए → Cache Storage "se-pvault-1" (पक्की) → आगे हमेशा फ़ोन से (blob URL)।
+   ⛔ यह तिजोरी 🧹 कैश-साफ़ (se-health) से कभी नहीं मिटती। ब्योरा docs/फोटो-तिजोरी-और-रुके-बिल-पट्टी-प्रॉम्प्ट-17-12.txt */
+(function(){
+const SPV=window.SPV={NAME:"se-pvault-1",url:new Map(),known:new Set(),busy:new Set(),q:[],ready:false,n:0};
+const ok=()=>!!(window.caches&&caches.open&&window.URL&&URL.createObjectURL);
+const ext=u=>/^https?:\/\//i.test(u||"")&&u.indexOf(location.origin+"/")!==0;
+let rT=0;const repaint=()=>{clearTimeout(rT);rT=setTimeout(()=>{try{typeof renderPane==="function"&&typeof S!=="undefined"&&S.tab==="bill"&&renderPane(true)}catch(e){}},400)};
+async function blobOf(c,u){const r=await c.match(u);if(!r)return null;const b=await r.blob();return b&&b.size?b:null}
+/* ऐप खुलते ही: तिजोरी की हर फोटो का blob URL (डिस्क से, नेट नहीं) */
+SPV.boot=async function(){if(!ok()){SPV.ready=true;return}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+  try{const c=await caches.open(SPV.NAME),K=await c.keys();
+    for(const k of K)SPV.known.add(k.url);
+    for(let i=0;i<K.length;i+=40){await Promise.all(K.slice(i,i+40).map(async k=>{try{const b=await blobOf(c,k);if(b)SPV.url.set(k.url,URL.createObjectURL(b))}catch(e){}}))}
+    SPV.n=SPV.url.size}catch(e){}
+  SPV.ready=true;if(SPV.url.size)repaint();setTimeout(SPV.fill,20000)};
+/* एक फोटो नेट से → तिजोरी */
+SPV.get=async function(u){if(!ok()||SPV.busy.has(u)||SPV.url.has(u)||navigator.onLine===false)return;SPV.busy.add(u);
+  try{const r=await fetch(u,{mode:"cors",cache:"no-store"});if(r.ok){const b=await r.clone().blob();
+      if(b&&b.size&&/^image\//.test(b.type||"image/")){const c=await caches.open(SPV.NAME);await c.put(u,r);SPV.known.add(u);
+        SPV.url.set(u,URL.createObjectURL(b));SPV.n=SPV.url.size;SPV.prune(u,c);repaint()}}}catch(e){}
+  SPV.busy.delete(u)};
+/* उसी फोटो का पुराना संस्करण (दूसरा ?v=) — नया आ चुका तभी हटे */
+SPV.prune=function(u,c){try{const base=u.split("?")[0];for(const k of Array.from(SPV.known))if(k!==u&&k.split("?")[0]===base){SPV.known.delete(k);c.delete(k);const o=SPV.url.get(k);if(o){URL.revokeObjectURL(o);SPV.url.delete(k)}}}catch(e){}};
+/* धीमी कतार — एक बार में 2, बिलिंग धीमी न हो */
+let run=0;function pump(){while(run<2&&SPV.q.length){const u=SPV.q.shift();if(SPV.url.has(u))continue;run++;SPV.get(u).finally(()=>{run--;setTimeout(pump,150)})}}
+SPV.want=function(u){if(!ok()||SPV.url.has(u)||SPV.busy.has(u)||SPV.q.includes(u))return;SPV.q.push(u);if(SPV.ready)setTimeout(pump,1500)};
+/* 📥 पीछे से पूरी भराई: चालू सामान की हर बाहर वाली फोटो */
+SPV.fill=function(){try{if(navigator.onLine===false||typeof S==="undefined"||!S.items)return;
+  for(const it of S.items){if(!it||it.active===false)continue;const u=SPV.raw?SPV.raw(it):"";if(ext(u)&&!SPV.url.has(u))SPV.want(u)}}catch(e){}
+  pump();setTimeout(SPV.fill,10*60000)};
+SPV.stat=()=>({have:SPV.url.size,want:(()=>{let n=0;try{for(const it of (S.items||[])){if(it&&it.active!==false&&ext(SPV.raw(it)))n++}}catch(e){}return n})()});
+/* SE.photoSrc पर परत */
+function wrap(){if(!window.SE||!SE.photoSrc||SE.photoSrc._pv)return false;const o=SE.photoSrc;SPV.raw=o;
+  const f=function(it){const u=o.apply(this,arguments);if(!ext(u))return u;const b=SPV.url.get(u);if(b)return b;SPV.want(u);return u};
+  f._pv=1;SE.photoSrc=f;return true}
+if(!wrap())document.addEventListener("DOMContentLoaded",wrap);
+window.addEventListener("online",()=>setTimeout(pump,3000));
+SPV.boot();
+})();

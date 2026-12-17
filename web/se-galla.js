@@ -219,7 +219,10 @@ SG.sheet=function(kind){
       ...(kind==="in"?{person:String(per).trim().slice(0,30),note:String(note).trim().slice(0,120)}:kind==="out"?{to:to||"",note:String(note).trim().slice(0,120),...(String(per).trim()&&!NOPER(to)?{person:String(per).trim().slice(0,30)}:{}),...(to===ADV?{adv:true}:{})}:{notes,coins:num(coins),...(String(note).trim()?{note:String(note).trim().slice(0,120)}:{})}),...(kind==="close"&&String(keep).trim()!==""?{keep:num(keep)}:{}),...(inc.length?{inc}:{}),...(HM&&HM.hand?{hand:{to:String(per).trim().slice(0,30)}}:{}),...(HM&&HM.recv?{recv:{id:HM.recv.id,from:HM.recv.byName||""}}:{}),...(!AM&&String(upi).trim()!==""?(kind==="open"?{upiY:num(upi)}:{upi:num(upi)}):{})};
     const id="g"+doc.ts.toString(36)+Math.random().toString(36).slice(2,5);
     const sb=e.target.closest("[data-sgsave]");if(sb.dataset.busy)return;sb.dataset.busy="1";sb.disabled=true;/* 23-11: "पैसा दिया"/गिनती दो बार दबने पर दो एंट्री नहीं (गल्ला कम दिखता था) — 24-11: रोक सिर्फ़ इसी बटन पर */
-    try{if(S.demo)S.galla.push({id,...doc});else await S.db.collection("days/"+today()+"/galla").doc(id).set(doc);
+    try{if(S.demo)S.galla.push({id,...doc});else{/* 🐢 17-12 (विक्रम जी: "यह भी सेव नहीं हो रहा"): धीमे नेट पर set() का वादा सर्वर की हाँ तक लटका रहता था → बटन धुंधला, शीट बंद नहीं।
+        अब Firestore पहले फ़ोन में लिखता है (कतार), हम 1.5 से. से ज़्यादा नहीं रुकते; नेट आते ही अपने-आप सर्वर पर। असली गलती (अनुमति) बाद में आए तो सिर्फ़ बताना। */
+        const wp=S.db.collection("days/"+today()+"/galla").doc(id).set(doc);let bad=null;wp.catch(er=>{bad=er;try{toast("⚠ गल्ला सर्वर पर नहीं गया ("+((er&&er.code)||"गलती")+") — दोबारा गिनकर सेव करें")}catch(x){}});
+        await Promise.race([wp,new Promise(r=>setTimeout(r,1500))]);if(bad)throw bad}
       if(!S.galla.some(g=>g.id===id))S.galla.push({id,...doc});
       if(!AM)SG.ghMark(doc);if(doc.adv)SG.ghAdv(id,doc,false);/* ⏰ 01-12: फोन की घंटी-सेवा को "इस घंटे की गिनती हो गई" — इसके बिना घंटी गिनने के बाद भी बजती रहती थी (docs/चार-काम-01-12-प्रॉम्प्ट.txt) */
       LSg.set("sg_last_"+today(),String(doc.ts));if(!AM){LSg.set("sg_cd","0");SG.cdDraw();if(window.SRG&&SRG.start&&SE.isNative)setTimeout(()=>{try{SRG.start(false)}catch(x){}},300)}closeSheet();beep(true);

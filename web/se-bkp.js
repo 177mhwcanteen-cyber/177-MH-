@@ -57,9 +57,11 @@ SBK.reason=function(code){const c=String(code||"").toLowerCase();const off=navig
 SBK.code=function(){const o=OB();return (typeof S!=="undefined"&&S.obErr)||(o.find(x=>x.err)||{err:{}}).err.c||""};
 /* netbar का अंदर (index.html netbar() बुलाता है) */
 SBK.barHTML=function(n){const r=SBK.reason(SBK.code()),off=navigator.onLine===false;
-  return `<div class="nbk-t">${off?"📴 इंटरनेट नहीं है — बिलिंग चालू है · "+n+" बिल फ़ोन में सेव":"⏳ "+n+" बिल भेजने बाकी — "+(r.k==="wait"?E(r.t):"कारण: "+E(r.t))}</div>
-    ${r.do?`<div class="nbk-do">👉 ${E(r.do)}</div>`:""}
-    <div class="nbk-b"><button type="button" data-sbk="send">🔁 अभी दोबारा भेजें</button><button type="button" data-sbk="net">📶 नेट दोबारा जोड़ें</button>${own()?`<button type="button" data-sbk="save">💾 बैकअप</button>`:`<button type="button" data-sbk="wa">📤 रुके बिल मालिक को भेजें</button>`}</div>
+  /* 17-12 (विक्रम जी: "इसका क्या जवाब देना, कुछ पता नहीं"): एक साफ़ लाइन — बिल सुरक्षित, कुछ नहीं करना; लंबा "क्या करें" सिर्फ़ जब कारण नेट नहीं */
+  const netish=off||r.k==="net"||r.k==="wait";
+  return `<div class="nbk-t">⏳ ${n} बिल फ़ोन में सुरक्षित — ${netish?"नेट ठीक होते ही अपने-आप जाएँगे। बिलिंग चालू रखें, कुछ नहीं करना।":E(r.t)}</div>
+    ${!netish&&r.do?`<div class="nbk-do">👉 ${E(r.do)}</div>`:""}
+    <div class="nbk-b nbk-1"><button type="button" data-sbk="send">🔁 अभी भेजें</button><button type="button" data-sbk="net">📶 नेट जोड़ें</button>${own()?`<button type="button" data-sbk="save">💾 बैकअप</button>`:`<button type="button" data-sbk="wa">📤 मालिक को</button>`}</div>
     ${SBK.st.at?`<div class="nbk-s">🔐 ताले वाला बैकअप: ${E(SBK.st.n)} बिल · ${E(ago(SBK.st.at))}${SBK.st.where?" · "+E(SBK.st.where):""}</div>`:""}`};
 function ago(t){const m=Math.round((Date.now()-t)/60000);return m<1?"अभी":m<60?m+" मिनट पहले":Math.round(m/60)+" घंटे पहले"}
 

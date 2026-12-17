@@ -57,7 +57,7 @@ async def main():
           const o={bar:nb.textContent,btn:[...nb.querySelectorAll('[data-sbk]')].map(x=>x.dataset.sbk),hid:nb.hidden};
           o.ok=await SBK.backup(true);o.st=SBK.st;o.file=__F.files['ruke-bill-mh177.vbe'];o.cov=await SBK.covered();netbar();o.bar2=nb.textContent;return o}""")
         print({k:v for k,v in r.items() if k!="file"})
-        assert not r["hid"] and "2 बिल भेजने बाकी" in r["bar"] and "Firebase" in r["bar"] and "भारत का समय" in r["bar"], r["bar"]
+        assert not r["hid"] and "2 बिल फ़ोन में सुरक्षित" in r["bar"] and "Firebase" in r["bar"] and "भारत का समय" in r["bar"], r["bar"]
         assert r["btn"]==["send","net","wa"], r["btn"]
         assert r["ok"] and r["st"]["n"]==2 and "VBE-बिल-बैकअप" in r["st"]["where"] and r["cov"] and "ताले वाला बैकअप: 2 बिल" in r["bar2"], r
         F=json.loads(r["file"]);assert F["t"]=="vbe-bkp" and F["org"]=="mh177" and F["wa"]=="9509553600" and len(F["chunks"])==1, F

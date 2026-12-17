@@ -57,7 +57,7 @@ async def main():
           SMN.home();await W(150);const gx=document.querySelector('#smnHome .hm-grid [data-hmgo="xapp"]');gx.click();await W(200);const pk=document.querySelector('#sheet [data-smnpk="health"]');o.tile=!!pk||!!document.querySelector('#sheet .shl');if(pk)pk.click();await W(400);
           o.sheet=!!document.querySelector('#sheet .shl');o.warn=(document.querySelector('.shl-w')||{}).textContent||'';o.rings=document.querySelectorAll('.shl-g svg').length;
           document.querySelector('[data-shl="clean"]').click();for(let i=0;i<30&&!document.querySelector('.shl-done');i++)await W(100);o.done=(document.querySelector('.shl-done')||{}).textContent||'';
-          o.kept=['se_outbox','se_tabs','se_cnt_'+today(),'se_spare_no'].map(k=>localStorage.getItem(k)!=null);o.wx=localStorage.getItem('se_wx');o.sw=(await caches.keys()).length;o.srr=Object.keys(SRR.C).length;
+          o.kept=['se_outbox','se_tabs','se_cnt_'+today(),'se_spare_no'].map(k=>localStorage.getItem(k)!=null);o.wx=localStorage.getItem('se_wx');o.sw=(await caches.keys()).filter(k=>!/^se-pvault/.test(k)).length;o.srr=Object.keys(SRR.C).length;
           document.querySelector('[data-shl="files"]').click();await W(200);document.querySelector('[data-shl="power"]').click();await W(200);o.help=(document.getElementById('shlHelp')||{}).innerText||'';
           document.querySelector('[data-shl="lite"]').click();await W(250);o.lite=document.documentElement.classList.contains('se-lite');document.querySelector('[data-shl="lite"]').click();await W(250);o.lite2=document.documentElement.classList.contains('se-lite');
           closeSheet();document.getElementById('who').click();await W(150);o.who=!!document.querySelector('#sheet [data-shl="open"]');closeSheet();
