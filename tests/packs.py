@@ -152,6 +152,37 @@ async def main():
         s0 = await pg.evaluate("item('g-test-pc').sale")
         n = await pg.evaluate(f"applyUpd({{_upd:{{items:{{'g-test-pc':{{sale:{{from:[-5,{s0}],to:{s0}+3}}}}}}}}}})")
         assert n == 1 and await pg.evaluate("item('g-test-pc').sale") == s0 + 3
+        # 🧹 सारा स्टॉक एक बार शून्य (भैरव, 17-12): config zero:{id,ts} — ts से पुराना 0, नया नहीं; पहले का स्टॉक settings/zero_<id> + stockLog; बाकी गिनती "हो गया"; बीच में टूटे तो अगली बार पूरा; सिर्फ़ एक बार
+        z = await pg.evaluate("""async()=>{const o={},M=window.__MOCK__,C=c=>M[c]=M[c]||{},T=Date.now()+5000,db=S.db;
+          o.none=await SPK.zero();
+          C('pstock')['z-new']={qty:9,ts:T+1};C('pstock')['z-neg']={qty:-4,ts:T-1e6};C('pstock')['z-nots']={qty:2.5};C('pstock')['z-0']={qty:0,ts:1};
+          C('openings')['cnt_z1']={kind:'count',itemId:'g-test-pc',qty:33,done:false,ts:T-1e6};C('openings')['cnt_z2']={kind:'count',itemId:'g-test-pc',qty:44,done:false,ts:T+1};C('openings')['xl_z3']={kind:'xloc',itemId:'g-test-pc',done:false,ts:1};SPK._cnt=null;
+          const was={};for(const [k,v] of Object.entries(M.pstock))if(+v.qty&&!(+v.ts>=T))was[k]=+v.qty;o.was=was;
+          window.SE_CONFIG.zero={id:'Z-TEST',ts:T};
+          S.isOwner=false;o.staff=await SPK.zero();S.isOwner=true;o.staffQ=M.pstock['z-neg'].qty;
+          const bt=db.batch;db.batch=()=>{const b=bt.call(db);b.commit=async()=>{await b._ops[0]();await b._ops[1]();throw new Error('net')};return b};
+          try{await SPK.zero();o.err=''}catch(e){o.err=e.message}db.batch=bt;
+          o.mid={...M.settings['zero_Z-TEST']};o.midMain=(M.settings.main||{}).zero||null;
+          const one=Object.keys(M.pstock).find(k=>M.pstock[k].z0);M.pstock[one].qty=-3;o.one=one;
+          const calls=[];for(const f of ['rehide','zero','autoStock']){const g=SPK[f];SPK[f]=async function(){calls.push(f);return g.apply(this,arguments)};SPK[f]._g=g}
+          await SPK.apply();for(const f of ['rehide','zero','autoStock'])SPK[f]=SPK[f]._g;o.calls=calls;
+          o.doc=M.settings['zero_Z-TEST'];o.main=M.settings.main.zero;o.now={};for(const k in was)o.now[k]=M.pstock[k].qty;o.mem=S.pstock['g-test-pc'].qty;
+          o.newQ=M.pstock['z-new'].qty;o.op=['cnt_z1','cnt_z2','xl_z3'].map(k=>M.openings[k].done);
+          o.log={};Object.values(M.stockLog).filter(x=>String(x.why).includes('Z-TEST')).forEach(x=>o.log[x.itemId]=[x.was,x.d]);
+          M.pstock['g-test-pc'].qty=6;M.pstock['g-test-pc'].ts=T-10;o.again=await SPK.zero();S.settings={...S.settings,zero:null};o.again2=await SPK.zero();o.keep=M.pstock['g-test-pc'].qty;
+          delete window.SE_CONFIG.zero;M.openings['cnt_z2'].done=true;for(const k of ['z-new','z-neg','z-nots','z-0'])delete M.pstock[k];SPK._cnt=null;return o}""")
+        assert z["none"] == 0 and z["staff"] == 0 and z["staffQ"] == -4, z
+        assert len(z["was"]) >= 4 and z["was"]["z-neg"] == -4 and z["was"]["z-nots"] == 2.5 and "g-test-pc" in z["was"], z["was"]
+        assert z["err"] == "net" and z["mid"]["q"] == z["was"] and not z["mid"]["done"] and z["midMain"] is None, ("टूटने पर: नकल पूरी, done नहीं", z["mid"], z["err"])
+        assert z["calls"] == ["rehide", "zero", "autoStock"], z["calls"]
+        assert z["doc"]["q"] == z["was"] and z["doc"]["done"] and z["doc"]["cnt"].get("cnt_z1") == 33 and "cnt_z2" not in z["doc"]["cnt"] and z["doc"]["n"] == len(z["was"]) and z["doc"]["skip"] == 1, z["doc"]
+        one = z["now"].pop(z["one"]); assert one == -3, "शून्य होने के बाद की बिक्री दोबारा न मिटे"
+        assert all(v == 0 for v in z["now"].values()) and z["newQ"] == 9, z["now"]
+        assert z["mem"] == 0 or z["one"] == "g-test-pc", z["mem"]
+        assert z["op"] == [True, False, False], z["op"]
+        assert z["log"] == {k: [v, -v] for k, v in z["was"].items()}, z["log"]
+        assert z["main"]["id"] == "Z-TEST" and z["again"] == 0 and z["again2"] == 0 and z["keep"] == 6, z
+        print("zero", z["doc"]["n"], "सामान")
         # 🆕 नई शुरुआत (भैरव): freshTs से पहले के सामान छिपें (मिटें नहीं), बाद वाले चालू; दूसरी बार कुछ नहीं; 177 (freshTs नहीं) में कुछ नहीं
         f = await pg.evaluate("""async()=>{const o={};o.none=await SPK.fresh();const T=Date.now();const A=S.items.filter(i=>!i.virtual&&i.active!==false);
           const nw=A[0];nw.addedTs=T+1000;const M=(window.__MOCK__.items||{})[nw.id];if(M)M.addedTs=T+1000;

@@ -134,8 +134,35 @@ SPK.rehide=async function(){const id=String((window.SE_CONFIG||{}).rehide||"");i
   L.forEach(i=>{i.active=false;i.hiddenBy=id});
   await S.db.doc("settings/main").set({rehide:{id,n,ts:Date.now(),by:typeof biller==="function"?biller():""}},{merge:true});S.settings={...(S.settings||{}),rehide:{id,n}};
   if(n){say("🆕 पुराना "+n+" सामान फिर छिपा (मिटा नहीं) — अब सिर्फ़ नया सामान");try{if(typeof renderBill==="function")renderBill()}catch(e){}}return n};
+/* 🧹 सारा स्टॉक एक बार शून्य (17-12-2026, विक्रम जी — भैरव): config.js में zero:{id:"Z-…",ts:<ms>} हो तो मालिक के फोन पर सिर्फ़ एक बार —
+   pstock में ts से पुराना हर स्टॉक (घटा हुआ भी) 0; पहले का स्टॉक settings/zero_<id>.q (सामान → गिनती) और हर सामान की stockLog पंक्ति ("पहले 12", was) में।
+   जो गिनती अभी स्टॉक में नहीं जुड़ी (openings, done:false, ts से पुरानी) वह "हो गया" (zero:<id>; गिनती settings/zero_<id>.cnt में), ताकि बाद में फिर न जुड़े। ts के बाद का स्टॉक/गिनती नहीं छूता।
+   क्रम: पहले सुरक्षित नकल (सर्वर की पक्की हाँ) → फिर 200-200 के batch (pstock.z0 = निशान) → आख़िर में done। बीच में नेट टूटे तो अगली बार वहीं से; पुरानी नकल नहीं बदलती।
+   177 MH की config में zero नहीं = कुछ नहीं। वापस लाना हो तो settings/zero_<id>.q से। */
+const sure=f=>{let t;const p=window.SOF&&SOF.strictRun?SOF.strictRun(f,null,[]):Promise.resolve(f());/* बिना-नेट परत (SOF) की जल्दी वाली हाँ नहीं — असली हाँ, 60 से. तक */
+  return Promise.race([p,new Promise((_,no)=>{t=setTimeout(()=>no(new Error("नेट धीमा")),60e3)})]).finally(()=>clearTimeout(t))};
+SPK.zero=async function(){const Z=(window.SE_CONFIG||{}).zero||{},id=String(Z.id||""),T=+Z.ts||0;
+  if(!/^[\w-]{3,40}$/.test(id)||!(T>0)||!own()||S.demo||!S.db||navigator.onLine===false)return 0;
+  const st=(S.settings||{}).zero;if(st&&st.id===id)return 0;
+  const nm=typeof biller==="function"?biller():"",by=S.uid||"",SV={source:"server"},ref=S.db.doc("settings/zero_"+id);
+  const fin=async(n,c)=>{await S.db.doc("settings/main").set({zero:{id,n,cnt:c,ts:Date.now(),by:nm}},{merge:true});S.settings={...(S.settings||{}),zero:{id,n,cnt:c}}};
+  const g=await ref.get(SV),old=(g.exists&&g.data())||{};if(old.done){await fin(+old.n||0,+old.nc||0);return 0}
+  const ps=await S.db.collection("pstock").get(SV),L=[],q={},cnt={};let skip=0;
+  for(const d of ps.docs){const v=d.data()||{},n=+v.qty||0;if(v.z0===id||!n)continue;if(+v.ts>=T){skip++;continue}L.push([d.id,n]);if(!(d.id in (old.q||{})))q[d.id]=n}
+  const os=await S.db.collection("openings").where("done","==",false).get(SV);
+  const C=os.docs.filter(d=>{const v=d.data()||{};return v.kind==="count"&&!(+v.ts>=T)});C.forEach(d=>{cnt[d.id]=+d.data().qty||0});
+  await sure(()=>ref.set({id,before:T,q,cnt,startTs:old.startTs||Date.now(),by,byName:nm,done:0},{merge:true}));
+  for(let k=0;k<L.length;k+=200){const b=S.db.batch(),ts=Date.now(),dt=today(),part=L.slice(k,k+200);
+    for(const [i,n] of part){b.set(S.db.collection("pstock").doc(i),{qty:0,ts,by,byName:nm,last:"🧹 स्टॉक शून्य",z0:id},{merge:true});
+      b.set(S.db.collection("stockLog").doc("z_"+id+"_"+i),{itemId:i,d:-n,was:n,why:"🧹 स्टॉक शून्य — नई गिनती ("+id+") · पहले "+n/* "गिनती" शब्द ज़रूरी: रात का हिसाब (se-night) घटा हुआ स्टॉक 0 होने को "माल आया" न माने */,ts,date:dt,by,byName:nm})}
+    await sure(()=>b.commit());S.pstock=S.pstock||{};for(const [i] of part)S.pstock[i]={...(S.pstock[i]||{}),qty:0,ts,z0:id}}
+  for(let k=0;k<C.length;k+=400){const b=S.db.batch(),ts=Date.now();C.slice(k,k+400).forEach(d=>b.update(S.db.collection("openings").doc(d.id),{done:true,doneTs:ts,zero:id}));await sure(()=>b.commit())}
+  SPK._cnt=null;const n=Object.keys({...(old.q||{}),...q}).length,nc=Object.keys({...(old.cnt||{}),...cnt}).length;
+  await sure(()=>ref.set({done:Date.now(),n,nc,skip},{merge:true}));await fin(n,nc);
+  say("🧹 "+n+" सामान का स्टॉक शून्य हुआ — पहले की गिनती सुरक्षित है"+(nc?" · "+nc+" बाकी गिनती बंद":"")+(skip?" · "+skip+" नए स्टॉक नहीं छुए":""));
+  try{if(typeof renderBill==="function")renderBill()}catch(e){}return n};
 SPK.apply=async function(force){
-  if(!own()||SPK._busy)return null;SPK._busy=1;try{await SPK.cleanTest()}catch(e){}try{await SPK.fresh()}catch(e){}try{await SPK.unfresh()}catch(e){}try{await SPK.rehide()}catch(e){}const out={packs:0,add:0,fill:0,same:0,cnt:0,co:0,lbl:0,bad:0,inq:0,upd:0,tz:0};
+  if(!own()||SPK._busy)return null;SPK._busy=1;try{await SPK.cleanTest()}catch(e){}try{await SPK.fresh()}catch(e){}try{await SPK.unfresh()}catch(e){}try{await SPK.rehide()}catch(e){}try{await SPK.zero()}catch(e){}const out={packs:0,add:0,fill:0,same:0,cnt:0,co:0,lbl:0,bad:0,inq:0,upd:0,tz:0};
   try{
     const r=await fetch(SPK.url("data/items/index.json")+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)return null;
     const idx=await r.json();if(idx&&!SE.orgOk(idx.org)){say(SE.orgErr(idx.org));return null}const list=(idx&&idx.packs)||[];if(!list.length){out.stock=await SPK.autoStock();return out}
