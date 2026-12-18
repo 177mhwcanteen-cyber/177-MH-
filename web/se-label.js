@@ -279,7 +279,13 @@ SL.drawPair=function(d,P,cfg,sk){
     if(bm){x.imageSmoothingEnabled=false;const bx=Math.round((W-bm.c.width)/2),by=H-PB-bm.c.height;x.drawImage(bm.c,bx,by);cv._bc={x:bx,y:by,w:bm.c.width,h:bm.c.height,m:bm.m,fmt:bm.fmt}}
     else{x.font=`700 ${Math.round(14*U)}px ${F}`;x.fillText(bc,X0,H-PB-digH)}}
   cv._pair=P.me;return cv};
-SL.labelFor=(it,o,cfg,sk)=>{const P=SL.pairOf(it);return P?SL.drawPair(SL.dataOf(it,o),P,cfg,sk):SL.draw(SL.dataOf(it,o),cfg,sk)};
+/* ⛔ 18-12 (विक्रम जी: "किसी भी बारकोड पर खुले वाली / एक पीस की रेट बंद — केवल पैकेट की रेट; लोग कंफ्यूज होते हैं"):
+   जोड़ी (पीस + पैकेट) वाले सामान का लेबल = सिर्फ़ पैकेट का सादा लेबल (पैकेट का नाम, भाव, बारकोड) — पीस वाले पर भी।
+   "दो भाव" (SL.drawPair) कोड रखा है, बस इस्तेमाल नहीं; वापस चाहिए तो SL.PAIR2=true */
+SL.PAIR2=false;
+SL.labelFor=(it,o,cfg,sk)=>{const P=SL.pairOf(it);if(!P)return SL.draw(SL.dataOf(it,o),cfg,sk);
+  if(SL.PAIR2)return SL.drawPair(SL.dataOf(it,o),P,cfg,sk);
+  const cv=SL.draw(SL.dataOf(P.pk,o),cfg,sk);cv._pair="pk1";return cv};
 SL.canvasFor=(it,o,cfg,sk)=>isTag(it)?SMT.draw(it,null,sk):SL.labelFor(it,o,cfg,sk);
 /* दिखाने के लिए नमूना सामान */
 SL.sample=function(){const q=Q.map(r=>item(r.id)).find(Boolean);if(q)return q;

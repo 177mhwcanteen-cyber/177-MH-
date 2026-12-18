@@ -43,22 +43,20 @@ async def main():
         assert ['tpc',1,10] in c and ['tpk',1,100] in c, c
         pairs=await pg.evaluate("trackedPairs(S.cart,-1)");print("stock",pairs)
         assert sum(q for i,q in pairs if i=='tpc')==-11, pairs
-        # 2. "दो भाव" लेबल — दोनों सामान पर, बारकोड अपना-अपना
+        # 2. ⛔ 18-12: पीस हो या पैकेट — लेबल पर सिर्फ़ पैकेट का भाव + पैकेट का बारकोड, "खुला पीस" कभी नहीं
+        pkbc=await pg.evaluate("SL.dataOf(item('tpk'),{}).bc")
         for sk in ["50x25","40x30"]:
-            r=await pg.evaluate(f"""(()=>{{const o={{}};for(const id of ['tpc','tpk']){{const it=item(id),P=SL.pairOf(it);const cv=SL.canvasFor(it,{{}},null,'{sk}');
-              o[id]={{pc:P&&P.pc.id,pk:P&&P.pk.id,n:P&&P.n,me:cv._pair,bc:!!cv._bc,top:cv._top,bcY:cv._bc&&cv._bc.y,w:cv.width,h:cv.height,code:SL.dataOf(it,{{}}).bc,u:cv.toDataURL()}}}}return o}})()""")
-            for id_,me in [('tpc','pc'),('tpk','pk')]:
-                x=r[id_];assert x['pc']=='tpc' and x['pk']=='tpk' and x['n']==10 and x['me']==me and x['bc'], (sk,id_,{k:v for k,v in x.items() if k!='u'})
-                assert x['top']<=x['bcY'], ("लिखाई बारकोड पर चढ़ी",sk,id_,x['top'],x['bcY'])
-                import base64;open(os.path.join(SHOTS,f"pcpack-label-{id_}-{sk}.png"),"wb").write(base64.b64decode(x['u'].split(",")[1]))
-            assert r['tpc']['code']!=r['tpk']['code']
-        # ड्रॉ के अंदर दोनों भाव लिखे गए (canvas fillText पकड़ो)
-        txt=await pg.evaluate("""(()=>{const T=[],o=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,...a){T.push(String(t));return o.call(this,t,...a)};
-          try{SL.canvasFor(item('tpk'),{},null,'50x25')}finally{CanvasRenderingContext2D.prototype.fillText=o}return T})()""")
-        print("label",txt);assert "₹10" in txt and "₹100" in txt and any("खुला पीस" in t for t in txt) and any("पूरा पैकेट" in t and "10 पीस" in t for t in txt), txt
-        # जोड़ी न हो तो पुराना लेबल ही
+            for id_ in ['tpc','tpk']:
+                txt=await pg.evaluate(f"""(()=>{{const T=[],o=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,...a){{T.push(String(t));return o.call(this,t,...a)}};
+                  let cv;try{{cv=SL.canvasFor(item('{id_}'),{{}},null,'{sk}')}}finally{{CanvasRenderingContext2D.prototype.fillText=o}}return {{T,me:cv._pair,bc:!!cv._bc,u:cv.toDataURL()}}}})()""")
+                print("label",id_,sk,txt['T'])
+                assert txt['me']=="pk1" and txt['bc'], (id_,sk,txt['me'])
+                assert not any("खुला पीस" in t for t in txt['T']) and not any(t.strip()=="₹10" for t in txt['T']), (id_,txt['T'])
+                assert any("100" in t for t in txt['T']), (id_,txt['T'])
+                import base64;open(os.path.join(SHOTS,f"pcpack-label-{id_}-{sk}.png"),"wb").write(base64.b64decode(txt['u'].split(",")[1]))
         assert await pg.evaluate("SL.pairOf(item('tkn'))") is None
-        assert await pg.evaluate("SL.canvasFor(item('tpc'),{},Object.assign(SL.cfg()),'50x25')._pair")=="pc"
+        # "दो भाव" कोड अब भी चलता है (SL.PAIR2)
+        assert await pg.evaluate("(()=>{SL.PAIR2=true;try{return SL.canvasFor(item('tpc'),{},null,'50x25')._pair}finally{SL.PAIR2=false}})()")=="pc"
         # छापने की लिस्ट में अलग-अलग पंक्ति + "दो भाव"
         await pg.evaluate("SL.clear();SL.tap(item('tpc'),2);SL.tap(item('tpk'),1)");await pg.wait_for_timeout(150)
         q=await pg.evaluate("JSON.parse(localStorage.getItem('se_lq')).map(r=>[r.id,r.n])");print("lq",q)
