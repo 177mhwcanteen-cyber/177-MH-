@@ -1,0 +1,65 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261218-06",
+ "date": "2026-12-18",
+ "by": "विक्रम जी",
+ "note": "लेकसिटी ड्राई फ्रूट्स बिल JU/26-27/3405 (17-12) — 9 लाइन स्टॉक में",
+ "items": [
+  {
+   "id": "g-2020-raisins-regular-250-g",
+   "name": "20-20 HEALTHY RAISINS KISHMISH REGULAR 250 G",
+   "short": "20-20 HEALTHY RAISINS KI",
+   "inq": 40
+  },
+  {
+   "id": "b8906079510247",
+   "name": "20-20 KISHMISH 250G",
+   "short": "20-20 KISHMISH 250G",
+   "inq": 40
+  },
+  {
+   "id": "b8906079510872",
+   "name": "20-20 BRAIN NUT WALNUT KERNELS 250 G BOX",
+   "short": "20-20 BRAIN NUT WALNUT K",
+   "inq": 24
+  },
+  {
+   "id": "b8906079510261",
+   "name": "20-20 CASHEW CHOICE PREMIUM QUALITY 250 G",
+   "short": "20-20 CASHEW CHOICE PREM",
+   "inq": 48
+  },
+  {
+   "id": "b38612261457",
+   "name": "20-20 FLAX SEED 200 G JAR",
+   "short": "20-20 FLAX SEED 200 G JA",
+   "inq": 30
+  },
+  {
+   "id": "b8906079510803",
+   "name": "20-20 PUMPKIN SEED 200 G JAR",
+   "short": "20-20 PUMPKIN SEED 200 G",
+   "inq": 30
+  },
+  {
+   "id": "b8906079510063",
+   "name": "20-20 ANJEER SILVER PREMIUM DRY FIG 500 G BOX",
+   "short": "20-20 ANJEER SILVER PREM",
+   "inq": 12
+  },
+  {
+   "id": "b38678984326",
+   "name": "20-20 CLASSIC KIMIA DATES 500 G BOX",
+   "short": "20-20 CLASSIC KIMIA DATE",
+   "inq": 24
+  },
+  {
+   "id": "b8906079511121",
+   "name": "20-20 CALIFORNIA ALMONDS 250 G (YELLOW POUCH)",
+   "short": "20-20 CALIFORNIA ALMONDS",
+   "inq": 60
+  }
+ ]
+}
