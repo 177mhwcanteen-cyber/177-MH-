@@ -1,0 +1,21 @@
+Continue in this same chat. First: if any rows of the earlier file (PERPLEXITY-SAB-BAAKI-18-12.csv) are still not done or NOT FOUND, finish / search them again properly and give them first.
+
+NEW TASK — attached file PERPLEXITY-JODNA-18-12.csv (116 rows). Columns: number, item_id, item_name, hindi_name, type, pack_size.
+- Rows R001–R062 = dishes of our restaurant "Marwar Rasoi" (Barmer, Rajasthan — North Indian veg + non-veg). Our current photos are AI-made and look fake.
+- Rows K001–K054 = loose / unbranded grocery items of our canteen (dals, chana, rajma, spices, gud, til, mishri, gond, peanuts, dry coconut, imli, chikki, chips) and plain disposables (paper cup, glass, plate, dona, katori).
+
+Do a deep research and cover EVERY row. For each row give 2 photos (R rows: 2-3):
+- image_url = DIRECT link to the image file (.jpg/.jpeg/.png/.webp), at least 800 px wide, plus page_url, source and license.
+
+WHERE TO SEARCH (free-to-use photos): Pexels, Unsplash, Pixabay, Wikimedia Commons, Openverse, Freepik FREE photos. For K rows, if no free photo is good, a shop listing (Blinkit/Zepto/JioMart/Amazon "loose/unbranded") that shows ONLY the product with no brand or logo.
+Do NOT use Zomato, Swiggy, other restaurants' menus or food blogs for R rows — those photos belong to other restaurants.
+
+STRICT RULES:
+- Exact item: Dal Tadka ≠ Dal Makhani, Butter Naan ≠ Roti, chicken dish must not show paneer, veg dish never shows meat/egg. Toor ≠ Chana ≠ Moong (yellow) ≠ Masoor (orange); Urad sabut kali = whole black urad; Rajma = red kidney beans, Chitra rajma = speckled; Kala chana small brown, Kabuli big white; Rai = black mustard seed; Mishri dana = small sugar crystals, Mishri dali = big rock-sugar lumps.
+- Indian-style serving for dishes (katori/plate/handi), bright light, top or 45° view, food in centre (square crop friendly).
+- No text, watermark, logo, brand packet or people's faces.
+- Never invent links. If nothing good: NOT FOUND.
+
+OUTPUT: downloadable CSV (and also a CSV block), every value in double quotes, one line per photo, same order as input:
+"number","item_id","item_name","photo_no","image_url","page_url","source","license","width_px","notes"
+At the end: how many rows found, how many NOT FOUND. Then write: DONE TILL <last number>. If you cannot finish, stop there and I will say "continue".
