@@ -1,0 +1,25 @@
+Claude Duet के लिए — Perplexity की फोटो-लिंक CSV से फोटो लगाना (177 MH + मारवाड़ रसोई)
+
+रिपो: 177mhwcanteen-cyber/177-MH- (पहले CLAUDE.md और docs/SHURU-YAHAN-SE.md पढ़ो)।
+विक्रम जी Perplexity की CSV (image_url वाली) भेजेंगे। हर CSV पर यह करो:
+
+1. CSV को docs/photo-links/photo-links-<नाम>-RESULT.csv में रखो। जिन पंक्तियों में image_url है, उनके notes की शुरुआत "OK-MAIN | " करो
+   (रसोई की डिश / सिर्फ़ गैलरी वाली = "GALLERY-ONLY | ")। commit + `git pull --rebase` + push।
+2. GitHub Action चलाओ (वहाँ इंटरनेट खुला है, Claude के अंदर नहीं):
+   gh api -X POST repos/177mhwcanteen-cyber/177-MH-/actions/workflows/gallery-csv.yml/dispatches -f ref=main -f 'inputs[csv]=<CSV का नाम>'
+   पूरा होने पर नई शाखा foto-csv-<run_id> बनती है (g/*.jpg + g/index.json)। कुछ भी अपने-आप web/ में नहीं लगता।
+3. वह शाखा लो (git fetch origin foto-csv-<id>; git archive FETCH_HEAD g | tar -x -C /tmp/fc), सारी फोटो की एक शीट बनाकर
+   हर फोटो आँख से देखो। फ़ैसला-फ़ाइल docs/photo-links/<नाम>-faisla.json — {id: {csv, kya: main | main+back | gallery | ruko, why}}:
+   • main = सही ब्रांड/सामान/साइज़, साफ़ पैकेट-फोटो → ऐप + ऑनलाइन
+   • gallery = वही सामान पर साइज़ अलग → सिर्फ़ ऑनलाइन
+   • ruko = दूसरा ब्रांड, गलत सामान, धुंधली, विज्ञापन, शेल्फ़ — ⛔ किसी ब्रांड वाले सामान पर दूसरी कंपनी का पैकेट कभी नहीं
+4. लगाओ: ls web/data/items/S-<आज>-* से अगला खाली नंबर →
+   python3 scripts/csv_foto_apply.py . <फ़ैसला.json> /tmp/fc S-<आज>-NN   (पहले --dry)
+   फिर cp -r web /tmp/w पर tests/gallery.py और tests/org.py → "✅" आए तभी commit + push।
+5. रसोई की डिश (R…): web/order/rasoi.json की p वाली फोटो order/rasoi/<id>.jpg हैं — बदलनी हों तो 480px चौकोर, ≤40 KB,
+   पुरानी <id>_old.jpg रखो; मुफ़्त साइट (Pexels/Unsplash/Pixabay/Wikimedia) वाली पहले चुनो, Zomato/Swiggy वाली आख़िर में।
+6. docs/SHURU-YAHAN-SE.md में एक लाइन (कितनी लगीं / रुकीं / क्यों), फिर विक्रम जी को 3-6 लाइन हिंदी में:
+   "क्या लगा, क्या रुका, ऐप अपडेट करें" + रुकी फोटो की एक शीट।
+
+नियम: पुराना डेटा/फोटो कभी नहीं मिटता · ख़रीद भाव कभी नहीं छूना · तम्बाकू की फोटो कभी ऑनलाइन नहीं ·
+177 MH और भैरव का डेटा कभी न मिले · --force कभी नहीं · कोई schedule/रिमाइंडर नहीं बनाना — CSV आए तभी काम।
