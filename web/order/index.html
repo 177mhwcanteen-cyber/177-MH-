@@ -128,7 +128,7 @@ body.sgon #m{padding-bottom:150px}.sgnote{font-size:12px;color:var(--mut);paddin
 .waf{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.28);text-decoration:none}.waf svg{width:30px;height:30px;fill:#fff}
 .mnu{position:fixed;right:12px;bottom:calc(138px + env(safe-area-inset-bottom));z-index:5;width:54px;height:54px;border-radius:50%;background:linear-gradient(#8a2018,#5a120e);border:2px solid #e2b55a;color:#ffe9b0;display:grid;place-items:center;align-content:center;box-shadow:0 6px 16px rgba(0,0,0,.28);text-decoration:none;font:800 9.5px/1 "Baloo 2",sans-serif;letter-spacing:.5px}.mnu span{font-size:21px;line-height:1.05}
 .rv{display:flex;gap:6px;justify-content:center;margin:8px 0}.rv button{border:0;background:none;font-size:34px;line-height:1;padding:2px;filter:grayscale(1);opacity:.45}.rv button.on{filter:none;opacity:1}
-[style*="--b:"]{background-color:#f1f3f5}[style*="--b:"].in{background-image:var(--b)}
+[style*="--b:"]{background-color:#f1f3f5}[style*="--q:"]:not(.in){background-image:var(--q);background-size:cover;background-position:center}[style*="--b:"].in{background-image:var(--b)}
 [style*="--b:"].in.ls{background-size:contain!important;background-repeat:no-repeat;background-color:#fff}
 .nb{background:linear-gradient(135deg,#fff1e6,#fbd5b5)!important;display:grid;place-items:center}
 .hs{display:flex;gap:7px;overflow-x:auto;padding:4px 10px 6px;scroll-snap-type:x proximity;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}.hs .t{flex:0 0 31%;max-width:150px;scroll-snap-align:start}
@@ -261,6 +261,7 @@ const rs=n=>"₹"+(Math.round(n*100)/100).toLocaleString("en-IN");const NTC=[["�
 const CATS=[["all","All","🛍️"],["mithai","Sweets","🍬"],["fast","Snacks","🥟"],["kirana","Grocery","🛒"],["daily","Daily Needs","🧴"],["sabzi","Fruits & Veg","🥬"],["stationery","Stationery","✏️"],["gift","Gifts & Toys","🎁"],["kapde","Clothing","👕"]];
 const EM={mithai:"🍬",fast:"🥟",kirana:"🛒",daily:"🧴",sabzi:"🥬",stationery:"✏️",gift:"🎁",kapde:"👕"};
 let R=null,CF={},L=[],LM=[],LX=[],LR=[],RJ=null,cat="all",qs="",Q=LS.get("mh_cart",{}),me=LS.get("mh_me",{});
+let RC=LS.get("mh_rc",null),RCO=LS.get("mh_rco",{});const RCW=(Math.min(innerWidth||400,640)/2.2)*(devicePixelRatio||1)>260?480:240;
 /* 🛍️ तीन दुकानें, एक पेज (11-11-2026): हर दुकान का अलग ऑर्डर/बिल — एक ही बार में ऑर्डर */
 const SC=((window.SE_CONFIG||{}).stores||{}).sabji||{};if(!SC.pid)try{const ft=document.querySelector("footer");if(ft)ft.innerHTML=ft.innerHTML.replace(" · 🥬 Sabji Express","")/* ftNoSx भैरव 07-12 */}catch(e){}
 const STS={mh:{n:"177 Wet Canteen",ic:"🛒",t:"Grocery",d:"Grocery · Dry fruits · Cold drinks · Ice cream · Sweets",bg:"linear-gradient(135deg,#fde68a,#f59e0b)"},
@@ -359,10 +360,20 @@ async function loadSabji(){if(!SC.pid)return;const c=LS.get("mh_sx",null);if(Arr
     use(V({mapValue:{fields:(await r.json()).fields||{}}})||{})}catch(e){if(f&&Array.isArray(f.items)&&f.items.length)use(f);else sabjiFallback()}}
 /* 🔥 15-12 (विक्रम जी): रसोई की "Bestseller dishes" — असली बिक्री (10-11 से 08-12) से क्रम, rasoi-best.json में (हर महीने बदलें; सिर्फ़ क्रम, गिनती नहीं) */
 let RBEST=null;async function loadRasoi(){try{const [r,b]=await Promise.all([fetch("rasoi.json",{cache:"no-store"}),fetch("rasoi-best.json",{cache:"no-cache"}).catch(()=>null)]);if(!r.ok)throw 0;RJ=await r.json();
-    try{if(b&&b.ok)RBEST=await b.json()}catch(e){}mkLR();build()}catch(e){}}
+    try{if(b&&b.ok)RBEST=await b.json()}catch(e){}mkLR();build()}catch(e){}rcLoad()}
+/* 📸 18-12 (विक्रम जी, DUET-RASOI-FOTO-KRAM-PROMPT-18-12): रसोई की हर डिश की सारी फोटो rasoi/c/<id>/<n>.webp (+ -480, -240) · सूची rasoi/c/o.json, मालिक के ऐप के लिए पूरी rasoi/c/index.json (क्रम = Claude का सुझाव)।
+   विक्रम जी का तय क्रम मारवाड़ रसोई के Firebase में hello/rasoiFoto (j = {dish:{o,h}}) — रसोई ऐप ☰ → 📸 डिश-फोटो का क्रम। मुख्य = पहली दिखने वाली, बाकी गैलरी में उसी क्रम में।
+   पेज खुलने पर एक ही पढ़ाई; न मिले तो फ़ोन में रखा पिछला, वह भी नहीं तो index.json का क्रम। टाइल पर पहले 16px की धुंधली झलक (b), फिर साफ़ फोटो (240/480 फ़ोन के हिसाब से)। */
+async function rcLoad(){try{const r=await fetch("rasoi/c/o.json",{cache:"no-cache"});if(r.ok){RC=await r.json();LS.set("mh_rc",RC)}}catch(e){}
+  if(RB&&RS.key)try{const r=await fetch(RB+"hello/rasoiFoto?key="+RS.key,{cache:"no-store"});if(r.ok){const j=(((await r.json()).fields||{}).j||{}).stringValue;if(j){RCO=JSON.parse(j)||{};LS.set("mh_rco",RCO)}}}catch(e){}
+  if(RC){mkLR();build()}}
+const rcVis=id=>{const L=RC&&RC[id];if(!Array.isArray(L)||!L.length)return null;const ns=L.map(x=>x.n),d=RCO[id]||{},o=(d.o||[]).filter(n=>ns.includes(n)),H=d.h||[];
+  const v=o.concat(ns.filter(n=>!o.includes(n))).filter(n=>!H.includes(n));return v.length?v:null};
+const rcUrl=(id,n,w)=>"order/rasoi/c/"+encodeURIComponent(id)+"/"+n+(w?"-"+w:"")+".webp";
+const rcPh=i=>{const v=rcVis(i.id);if(!v)return {};const m=(RC[i.id]||[]).find(x=>x.n===v[0])||{};return {p:rcUrl(i.id,v[0],RCW),pq:m.b||"",gx:v}};
 const rbRank=i=>{if(!RBEST)return 0;const k=(i.veg?RBEST.veg:RBEST.nonveg)||[],j=k.indexOf(i.id);return j>=0?j+1:0};
 /* 🎛️ मालिक का कंट्रोल (pub/rates.cfg): rp={id:भाव} · rx=[नई डिश] · hide={i:[id],c:[श्रेणी]} · offer="पट्टी" */
-function mkLR(){if(!RJ)return;const rp=CF.rp||{};LR=[...(RJ.items||[]),...((CF.rx||[]).filter(x=>x&&x.id&&x.n&&+x.s>0).map(x=>({id:x.id,n:String(x.n).toUpperCase().slice(0,40),s:+x.s,u:"pc",veg:!!x.veg,c:x.c||(x.veg?"veg":"nonveg")})))].map(i=>({...i,s:+rp[i.id]>0?+rp[i.id]:i.s,st:"rasoi",p:i.p||"",...(rbRank(i)?{r:rbRank(i)}:{})}))}
+function mkLR(){if(!RJ)return;const rp=CF.rp||{};LR=[...(RJ.items||[]),...((CF.rx||[]).filter(x=>x&&x.id&&x.n&&+x.s>0).map(x=>({id:x.id,n:String(x.n).toUpperCase().slice(0,40),s:+x.s,u:"pc",veg:!!x.veg,c:x.c||(x.veg?"veg":"nonveg")})))].map(i=>({...i,s:+rp[i.id]>0?+rp[i.id]:i.s,st:"rasoi",p:i.p||"",...(rbRank(i)?{r:rbRank(i)}:{}),...rcPh(i)}))}
 /* 🍜 15-12 काम 9: Half/Full एक ही कार्ड — "X HALF"/id-h वाला सामान अपने Full के कार्ड पर बटन बनता है (अलग कार्ड नहीं); भाव वही जो दुकान के हैं */
 const HFS={};function hfPair(){const byN={},byId={};L.forEach(i=>{delete i.hfH;delete i.hfOf;delete i.dupOf;byId[i.id]=i;if(stOf(i)==="fast"&&i.c!=="mela")byN[String(i.n).replace(/\s*\(.*?\)\s*/g," ").replace(/\b(PLATE|FULL)\b/g,"").replace(/\s+/g," ").trim()]=i});
   L.forEach(i=>{if(stOf(i)!=="fast")return;const nb=String(i.n).replace(/\s*\(.*?\)\s*/g," ").replace(/\b(PLATE|FULL)\b/g,"").replace(/\s+/g," ").trim();
@@ -383,7 +394,9 @@ function build(){mkLR();L=[...LM,...LX,...LR].filter(vis);hfPair();BST=null;T3=n
 /* 📸 15-12 (विक्रम जी): आगे वाली फोटो अब ऐप की मुख्य भी; पुरानी ऐप फोटो g/<id>_old.jpg गैलरी में आख़िरी (g/meta.json "old");
    अपवाद (meta "pehle") पर पहले ऐप वाली मुख्य फोटो, फिर नई */
 let GI=null,GM=null;const gIdx=async()=>{if(GI)return GI;try{const[r,m]=await Promise.all([fetch("g/index.json",{cache:"no-cache"}),fetch("g/meta.json",{cache:"no-cache"}).catch(()=>null)]);GI=r.ok?await r.json():{};GM=m&&m.ok?await m.json():{}}catch(e){GI={};GM=GM||{}}return GI};
-async function gal(id){const i=L.find(x=>x.id===id);if(!i)return;const G=await gIdx(),n=Math.min(+G[id]||0,2),M=GM||{},has=(k)=>Array.isArray(M[k])&&M[k].includes(id);
+async function gal(id){const i=L.find(x=>x.id===id);if(!i)return;
+  if(Array.isArray(i.gx)&&i.gx.length){const R2=RC[id]||[],cr=[...new Set(i.gx.map(n=>(R2.find(x=>x.n===n)||{})).filter(x=>x.by&&!/perplexity|purani/.test(x.src||"")).map(x=>x.by+" ("+(x.lic||"")+")"))];
+    return sheet(esc(i.n),`<div class="gal">${i.gx.map((n,k)=>`<img src="${esc("../"+rcUrl(id,n,480))}" srcset="${esc("../"+rcUrl(id,n,480))} 480w, ${esc("../"+rcUrl(id,n))} 1200w" sizes="(max-width:640px) 100vw, 640px" alt="${esc(i.n)} — photo ${k+1}" loading="${k?"lazy":"eager"}" decoding="async">`).join("")}</div>${i.gx.length>1?`<p class="hint gdot">⇆ Swipe · ${i.gx.length} photos</p>`:""}<p class="hint gdot">${esc(i.sz||SZ(i)||"")} · <b>${rs(i.s)}</b></p>${cr.length?`<p class="hint gdot" style="font-size:10px;opacity:.7">📷 ${esc(cr.slice(0,4).join(" · "))}</p>`:""}`)}const G=await gIdx(),n=Math.min(+G[id]||0,2),M=GM||{},has=(k)=>Array.isArray(M[k])&&M[k].includes(id);
   let S=n?Array.from({length:n},(_,k)=>"g/"+encodeURIComponent(id)+"_"+(k+1)+".jpg"):photo(i)?[photo(i)]:[];if(!S.length)return;
   if(n&&has("pehle")&&photo(i))S=[photo(i),...S];if(n&&has("old"))S=[...S,"g/"+encodeURIComponent(id)+"_old.jpg"];
   sheet(esc(i.n),`<div class="gal">${S.map((s,k)=>`<img src="${esc(s)}" alt="${esc(i.n)} — photo ${k+1}" loading="lazy" decoding="async">`).join("")}</div>${S.length>1?`<p class="hint gdot">⇆ Swipe · ${S.length} photos</p>`:""}<p class="hint gdot">${esc(i.sz||SZ(i)||"")} · <b>${rs(i.s)}</b></p>`)}
@@ -391,9 +404,9 @@ document.addEventListener("click",e=>{const ph=e.target.closest(".t .ph");if(!ph
 const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
 /* रसोई की फोटो: टाइल छोटी है → 200px वाली हल्की नकल (order/rasoi/s/, scripts/rasoi_thumbs.py) — पेज जल्दी खुले */
 /* 📸 14-12: पहले GitHub Pages की असली फोटो (≤20 KB, साफ़, बड़ी टाइल पर अच्छी) — 112px वाली Firebase नकल (PH) सिर्फ़ उन सामान पर जिनकी Pages फोटो नहीं */
-const pOf=i=>/^(https?:|data:)/.test(i.p)?i.p:"../"+i.p.replace(/^order\/rasoi\/(?!s\/)/,"order/rasoi/s/").replace(/^img\/(?!w\/)/,"img/w/");/* 📸 14-12: खाने की फोटो धुंधली-काली पट्टी के बिना (scripts/img_clean.py) */
+const pOf=i=>/^(https?:|data:)/.test(i.p)?i.p:"../"+i.p.replace(/^order\/rasoi\/(?!s\/|c\/)/,"order/rasoi/s/").replace(/^img\/(?!w\/)/,"img/w/");/* 📸 14-12: खाने की फोटो धुंधली-काली पट्टी के बिना (scripts/img_clean.py) */
 const photo=i=>(i&&/^blob:/.test(i.p||"")&&(i.p="p/"+i.id+".jpg"),0)||i.p&&/* 18-12: blob = फ़ोन का पता, सार्वजनिक में बेकार → अपनी p/<id>.jpg *//\/p\/[^/]+$|\/p\/[^/?]+\?/.test(i.p)?pOf(i):PH&&PH[i.id]?PH[i.id]:i.p?pOf(i):"";
-const bg=i=>photo(i)?`--b:url('${esc(photo(i))}')`:`background:linear-gradient(135deg,hsl(${(+i.h||((i.id||"").length*47))%360} 70% 92%),hsl(${(+i.h||((i.id||"").length*47))%360} 60% 80%))`;
+const bg=i=>photo(i)?`--b:url('${esc(photo(i))}')${i.pq&&/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(i.pq)?`;--q:url('${i.pq}')`:""}`:`background:linear-gradient(135deg,hsl(${(+i.h||((i.id||"").length*47))%360} 70% 92%),hsl(${(+i.h||((i.id||"").length*47))%360} 60% 80%))`;
 const openNow=()=>{if(!CF.open||!CF.close)return true;const n=new Date(),m=n.getHours()*60+n.getMinutes(),p=s=>{const[a,b]=String(s).split(":");return(+a)*60+(+b||0)};return m>=p(CF.open)&&m<p(CF.close)};
 const tot=()=>L.reduce((a,i)=>a+(Q[i.id]||0)*i.s,0),cnt=()=>L.filter(i=>Q[i.id]>0).length;
 /* 🎟️ कूपन (मालिक ⚙️ ऑनलाइन दुकान में रखता है: cfg.cpn {code,pct,flat,min,first}) — छूट ऑर्डर के नोट में 🎟CODE-₹X जाती है */
@@ -512,7 +525,7 @@ function lbCrop(im){try{const w=im.naturalWidth,h=im.naturalHeight;if(w<48||h<48
   if(t<ch*.05&&ch-1-b<ch*.05&&l<cw*.05&&cw-1-rr<cw*.05)return null;
   const sx=l/k,sy=t/k,sw=(rr-l+1)/k,sh=(b-t+1)/k,o=Math.min(1,420/Math.max(sw,sh)),c2=document.createElement("canvas");c2.width=Math.round(sw*o);c2.height=Math.round(sh*o);
   c2.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,c2.width,c2.height);return {r:sw/Math.max(1,sh),u:c2.toDataURL("image/jpeg",.86)}}catch(e){return null}}
-const LZ="IntersectionObserver"in window?new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){LZ.unobserve(e.target);phLoad(e.target)}}),{rootMargin:"300px"}):null;
+const LZ="IntersectionObserver"in window?new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){LZ.unobserve(e.target);phLoad(e.target)}}),{rootMargin:(c=>c&&!c.saveData&&/4g/.test(c.effectiveType||"")?"900px":"300px")(navigator.connection)}):null;
 function lz(root){(root||document).querySelectorAll('[style*="--b:"]:not(.in):not(.nb)').forEach(e=>LZ?LZ.observe(e):phLoad(e))}
 new MutationObserver(()=>{clearTimeout(lz.t);lz.t=setTimeout(lz,30)}).observe(document.body,{childList:true,subtree:true});
 const FAV=()=>LS.get("mh_fav",[]);
