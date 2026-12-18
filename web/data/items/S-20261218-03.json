@@ -1,0 +1,41 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261218-03",
+ "date": "2026-12-18",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 18-12 17:35: फ्रूट केक का पैकेट (1 पीस) ₹45 है, ₹50 नहीं — डिब्बा 10 पीस = ₹450",
+ "items": [
+  {
+   "id": "g-fruit-cake-pc",
+   "name": "FRUIT CAKE (TUTTI FRUTTI) 1 PC",
+   "short": "FRUIT CAKE (TUTTI FRUTTI",
+   "upd": {
+    "mrp": {
+     "from": 50,
+     "to": 45
+    },
+    "sale": {
+     "from": 50,
+     "to": 45
+    }
+   }
+  },
+  {
+   "id": "g-fruit-cake-box-10",
+   "name": "FRUIT CAKE (TUTTI FRUTTI) BOX (10 PC)",
+   "short": "FRUIT CAKE (TUTTI FRUTTI",
+   "upd": {
+    "mrp": {
+     "from": 500,
+     "to": 450
+    },
+    "sale": {
+     "from": 500,
+     "to": 450
+    }
+   }
+  }
+ ]
+}
