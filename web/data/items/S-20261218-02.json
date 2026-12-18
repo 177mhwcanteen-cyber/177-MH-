@@ -1,0 +1,58 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261218-02",
+ "date": "2026-12-18",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 2026-12-18: sab-ek-saath-18-12-faisla.json की जाँची हुई कंपनी फोटो अब मुख्य — upd ph; पुरानी web/order/g/<id>_old.jpg में",
+ "items": [
+  {
+   "id": "imvwago8cbnlc",
+   "name": "NIHAR BADAM AMLA 240ML",
+   "short": "NIHAR BADAM AMLA 240ML",
+   "upd": {
+    "ph": {
+     "from": null,
+     "to": "5af57b01"
+    }
+   }
+  },
+  {
+   "id": "bmwyz7f5n",
+   "name": "KINLEY WATER 1L",
+   "short": "KINLEY WATER 1L",
+   "upd": {
+    "ph": {
+     "from": [
+      null,
+      "7b190676r4"
+     ],
+     "to": "329ca3a2"
+    }
+   }
+  },
+  {
+   "id": "bmx02hqsi",
+   "name": "SPRITE",
+   "short": "SPRITE",
+   "upd": {
+    "ph": {
+     "from": null,
+     "to": "e7e312bd"
+    }
+   }
+  },
+  {
+   "id": "bmx0hdyuf",
+   "name": "AMUL BINDAAS",
+   "short": "AMUL BINDAAS",
+   "upd": {
+    "ph": {
+     "from": null,
+     "to": "c561641f"
+    }
+   }
+  }
+ ]
+}

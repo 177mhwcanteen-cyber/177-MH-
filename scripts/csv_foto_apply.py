@@ -46,6 +46,17 @@ def main():
     import pack
     plan = json.load(open(fp, encoding="utf-8"))
     items = load_items(repo)
+    # 18-12: फ़ोन पर बने सामान (रिपो की खेप में नहीं, सिर्फ़ web/order/rates.json में) — खेप का upd ph फ़ोन पर उन्हें भी बदलता है
+    rph = {}
+    try:
+        import re
+        for x in json.load(open("web/order/rates.json", encoding="utf-8")).get("items", []):
+            if x.get("id") and x["id"] not in items:
+                items[x["id"]] = {"id": x["id"], "name": x.get("n", ""), "hi": x.get("hi", "")}
+                m = re.search(r"/p/" + re.escape(x["id"]) + r"\.jpg\?v=([\w-]+)", x.get("p", ""))
+                rph[x["id"]] = [None] + ([m.group(1)] if m else [])
+    except Exception:
+        pass
     g = "web/order/g"
     ip, mp = os.path.join(g, "index.json"), os.path.join(g, "meta.json")
     gidx = json.load(open(ip, encoding="utf-8"))
@@ -65,6 +76,11 @@ def main():
         fs = [f for f in fi.get(iid, {}).get("files", []) if f.get("csv") == e["csv"]]
         F = next((f for f in fs if f.get("kind") == "front"), None)
         B = next((f for f in fs if f.get("kind") == "back"), None) if e["kya"] == "main+back" else None
+        # 18-12: फ़ैसले में फ़ाइल का नाम दिया हो ("f" आगे, "b" पीछे) तो वही — आँख से चुनी हुई
+        if e.get("f"):
+            F = next((f for f in fs if f["f"] == e["f"]), None)
+        if e.get("b") and e["kya"] == "main+back":
+            B = next((f for f in fs if f["f"] == e["b"]), None)
         if not F:
             print("✖ फोटो नहीं", iid); continue
         fpath = os.path.join(gd, "g", F["f"])
@@ -114,7 +130,7 @@ def main():
             tmp = f"/tmp/csvfoto/{iid}.png"
             Image.open(fpath).convert("RGB").save(tmp)
             PP.clean(tmp).save(tmp)
-            frm = PP.cur_ph(iid)
+            frm = PP.cur_ph(iid) or rph.get(iid, [])
             to, _ = pack.photo(tmp, iid)
             if to not in frm:
                 out.append({"id": iid, "name": it.get("name", iid), "upd": {"ph": {"from": frm if len(frm) > 1 else (frm[0] if frm else None), "to": to}}})

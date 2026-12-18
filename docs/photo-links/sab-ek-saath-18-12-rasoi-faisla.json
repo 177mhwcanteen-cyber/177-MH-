@@ -1,0 +1,320 @@
+{
+ "rs-dal-tadka": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-dal-tadka_1.jpg",
+  "gal": "rs-dal-tadka_2.jpg",
+  "why": ""
+ },
+ "rs-dal-fry": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-dal-fry_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-mushroom-masala": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-mushroom-masala_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-mushroom-paneer": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-mushroom-paneer_2.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-mushroom-matar": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-mushroom-matar_2.jpg",
+  "gal": "rs-mushroom-matar_1.jpg",
+  "why": ""
+ },
+ "rs-kaju-masala": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-kaju-masala_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-kaju-paneer-masala": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-kaju-paneer-masala_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-kaju-curry": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-kaju-curry_2.jpg",
+  "gal": "rs-kaju-curry_1.jpg",
+  "why": ""
+ },
+ "rs-matar-paneer": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-matar-paneer_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-paneer-butter-masala": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-paneer-butter-masala_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-paneer-lababdar": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-paneer-lababdar_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-paneer-handi": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-paneer-handi_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-paneer-masala": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-paneer-masala_1.jpg",
+  "gal": "rs-paneer-masala_2.jpg",
+  "why": ""
+ },
+ "rs-kadai-paneer": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-kadai-paneer_2.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-mix-veg": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-mix-veg_1.jpg",
+  "gal": "rs-mix-veg_2.jpg",
+  "why": ""
+ },
+ "rs-sev-tamatar": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-sev-tamatar_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-manchurian-gravy": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-manchurian-gravy_1.jpg",
+  "gal": "rs-manchurian-gravy_2.jpg",
+  "why": ""
+ },
+ "rs-manchurian-dry": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-manchurian-dry_1.jpg",
+  "gal": "rs-manchurian-dry_2.jpg",
+  "why": ""
+ },
+ "rs-paneer-tikka": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-paneer-tikka_1.jpg",
+  "gal": "rs-paneer-tikka_2.jpg",
+  "why": ""
+ },
+ "rs-chilli-paneer-gravy": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-chilli-paneer-gravy_2.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-chilli-paneer-dry": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-chilli-paneer-dry_1.jpg",
+  "gal": "rs-chilli-paneer-dry_2.jpg",
+  "why": ""
+ },
+ "rs-paneer-hariyali-tikka": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-paneer-hariyali-tikka_1.jpg",
+  "gal": "rs-paneer-hariyali-tikka_2.jpg",
+  "why": ""
+ },
+ "rs-kadai-chicken": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-kadai-chicken_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-chicken-curry": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-chicken-curry_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-chicken-handi": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-chicken-handi_2.jpg",
+  "gal": "rs-chicken-handi_1.jpg",
+  "why": ""
+ },
+ "rs-masala-chicken": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-masala-chicken_1.jpg",
+  "gal": "rs-masala-chicken_2.jpg",
+  "why": ""
+ },
+ "rs-butter-chicken": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-butter-chicken_1.jpg",
+  "gal": "rs-butter-chicken_2.jpg",
+  "why": ""
+ },
+ "rs-desi-chicken-half": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-desi-chicken-half_2.jpg",
+  "gal": "rs-desi-chicken-half_1.jpg",
+  "why": ""
+ },
+ "rs-desi-chicken-full": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-desi-chicken-full_2.jpg",
+  "gal": "rs-desi-chicken-full_1.jpg",
+  "why": ""
+ },
+ "rs-chilli-chicken-dry": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-chilli-chicken-dry_1.jpg",
+  "gal": "rs-chilli-chicken-dry_2.jpg",
+  "why": ""
+ },
+ "rs-chicken-chilli-gravy": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-chicken-chilli-gravy_1.jpg",
+  "gal": "rs-chicken-chilli-gravy_2.jpg",
+  "why": ""
+ },
+ "rs-tandoori-chicken-plate": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-tandoori-chicken-plate_1.jpg",
+  "gal": "rs-tandoori-chicken-plate_2.jpg",
+  "why": ""
+ },
+ "rs-tandoori-chicken-half": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-tandoori-chicken-half_2.jpg",
+  "gal": "rs-tandoori-chicken-half_1.jpg",
+  "why": ""
+ },
+ "rs-tandoori-chicken-full": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-tandoori-chicken-full_2.jpg",
+  "gal": "rs-tandoori-chicken-full_1.jpg",
+  "why": ""
+ },
+ "rs-chicken-tikka": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-chicken-tikka_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-chicken-hariyali-tikka": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-chicken-hariyali-tikka_1.jpg",
+  "gal": "rs-chicken-hariyali-tikka_2.jpg",
+  "why": ""
+ },
+ "rs-chicken-fried-rice": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-chicken-fried-rice_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-plain-tandoori-roti": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-plain-tandoori-roti_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-butter-tandoori-roti": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-butter-tandoori-roti_1.jpg",
+  "gal": "rs-butter-tandoori-roti_2.jpg",
+  "why": ""
+ },
+ "rs-plain-naan": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-plain-naan_2.jpg",
+  "gal": "rs-plain-naan_1.jpg",
+  "why": ""
+ },
+ "rs-garlic-naan": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-garlic-naan_2.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-lachha-paratha": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-lachha-paratha_1.jpg",
+  "gal": "rs-lachha-paratha_2.jpg",
+  "why": ""
+ },
+ "rs-jeera-rice": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-jeera-rice_2.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-fried-rice": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-fried-rice_1.jpg",
+  "gal": "rs-fried-rice_2.jpg",
+  "why": ""
+ },
+ "rs-veg-pulao": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-veg-pulao_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-plain-rice": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-plain-rice_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-chicken-biryani": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-chicken-biryani_1.jpg",
+  "gal": "rs-chicken-biryani_2.jpg",
+  "why": ""
+ },
+ "rs-hyderabadi-chicken-biryani": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-hyderabadi-chicken-biryani_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-chicken-dum-biryani": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-chicken-dum-biryani_1.jpg",
+  "gal": "rs-chicken-dum-biryani_2.jpg",
+  "why": ""
+ },
+ "rs-fish-curry": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-fish-curry_1.jpg",
+  "gal": "rs-fish-curry_2.jpg",
+  "why": ""
+ },
+ "rs-green-salad": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-green-salad_1.jpg",
+  "gal": "rs-green-salad_2.jpg",
+  "why": ""
+ },
+ "rs-dahi": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-dahi_1.jpg",
+  "gal": null,
+  "why": ""
+ },
+ "rs-mix-veg-raita": {
+  "csv": "photo-links-SAB-EK-SAATH-18-12-TAIYAR.csv",
+  "main": "rs-mix-veg-raita_1.jpg",
+  "gal": null,
+  "why": ""
+ }
+}

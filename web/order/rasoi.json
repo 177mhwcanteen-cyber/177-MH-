@@ -72,7 +72,7 @@
    "c": "veg",
    "veg": true,
    "em": "🍲",
-   "p": "order/rasoi/rs-dal-tadka.jpg?v=1113"
+   "p": "order/rasoi/rs-dal-tadka.jpg?v=1218"
   },
   {
    "id": "rs-dal-fry",
@@ -83,7 +83,7 @@
    "c": "veg",
    "veg": true,
    "em": "🍲",
-   "p": "order/rasoi/rs-dal-fry.jpg?v=1113"
+   "p": "order/rasoi/rs-dal-fry.jpg?v=1218"
   },
   {
    "id": "rs-mushroom-masala",
@@ -93,7 +93,7 @@
    "c": "veg",
    "veg": true,
    "em": "🍄",
-   "p": "order/rasoi/rs-mushroom-masala.jpg?v=1113"
+   "p": "order/rasoi/rs-mushroom-masala.jpg?v=1218"
   },
   {
    "id": "rs-mushroom-paneer",
@@ -103,7 +103,7 @@
    "c": "veg",
    "veg": true,
    "em": "🍄",
-   "p": "order/rasoi/rs-mushroom-paneer.jpg?v=1113"
+   "p": "order/rasoi/rs-mushroom-paneer.jpg?v=1218"
   },
   {
    "id": "rs-mushroom-matar",
@@ -113,7 +113,7 @@
    "c": "veg",
    "veg": true,
    "em": "🍄",
-   "p": "order/rasoi/rs-mushroom-matar.jpg?v=1113"
+   "p": "order/rasoi/rs-mushroom-matar.jpg?v=1218"
   },
   {
    "id": "rs-mushroom-kaju-masala",
@@ -133,7 +133,7 @@
    "c": "veg",
    "veg": true,
    "em": "🥜",
-   "p": "order/rasoi/rs-kaju-masala.jpg?v=1113"
+   "p": "order/rasoi/rs-kaju-masala.jpg?v=1218"
   },
   {
    "id": "rs-kaju-paneer-masala",
@@ -143,7 +143,7 @@
    "c": "veg",
    "veg": true,
    "em": "🥜",
-   "p": "order/rasoi/rs-kaju-paneer-masala.jpg?v=1113"
+   "p": "order/rasoi/rs-kaju-paneer-masala.jpg?v=1218"
   },
   {
    "id": "rs-kaju-curry",
@@ -154,7 +154,7 @@
    "c": "veg",
    "veg": true,
    "em": "🥜",
-   "p": "order/rasoi/rs-kaju-curry.jpg?v=1113"
+   "p": "order/rasoi/rs-kaju-curry.jpg?v=1218"
   },
   {
    "id": "rs-matar-paneer",
@@ -165,7 +165,7 @@
    "c": "veg",
    "veg": true,
    "em": "🧀",
-   "p": "order/rasoi/rs-matar-paneer.jpg?v=1113"
+   "p": "order/rasoi/rs-matar-paneer.jpg?v=1218"
   },
   {
    "id": "rs-shahi-paneer",
@@ -187,7 +187,7 @@
    "c": "veg",
    "veg": true,
    "em": "🧀",
-   "p": "order/rasoi/rs-paneer-butter-masala.jpg?v=1113"
+   "p": "order/rasoi/rs-paneer-butter-masala.jpg?v=1218"
   },
   {
    "id": "rs-paneer-lababdar",
@@ -197,7 +197,7 @@
    "c": "veg",
    "veg": true,
    "em": "🧀",
-   "p": "order/rasoi/rs-paneer-lababdar.jpg?v=1113"
+   "p": "order/rasoi/rs-paneer-lababdar.jpg?v=1218"
   },
   {
    "id": "rs-paneer-bhurji",
@@ -217,7 +217,7 @@
    "c": "veg",
    "veg": true,
    "em": "🧀",
-   "p": "order/rasoi/rs-paneer-handi.jpg?v=1113"
+   "p": "order/rasoi/rs-paneer-handi.jpg?v=1218"
   },
   {
    "id": "rs-paneer-masala",
@@ -227,7 +227,7 @@
    "c": "veg",
    "veg": true,
    "em": "🧀",
-   "p": "order/rasoi/rs-paneer-masala.jpg?v=1113"
+   "p": "order/rasoi/rs-paneer-masala.jpg?v=1218"
   },
   {
    "id": "rs-kadai-paneer",
@@ -238,7 +238,7 @@
    "c": "veg",
    "veg": true,
    "em": "🧀",
-   "p": "order/rasoi/rs-kadai-paneer.jpg?v=1113"
+   "p": "order/rasoi/rs-kadai-paneer.jpg?v=1218"
   },
   {
    "id": "rs-mix-veg",
@@ -249,7 +249,7 @@
    "c": "veg",
    "veg": true,
    "em": "🥕",
-   "p": "order/rasoi/rs-mix-veg.jpg?v=1113"
+   "p": "order/rasoi/rs-mix-veg.jpg?v=1218"
   },
   {
    "id": "rs-sev-tamatar",
@@ -260,7 +260,7 @@
    "c": "veg",
    "veg": true,
    "em": "🍅",
-   "p": "order/rasoi/rs-sev-tamatar.jpg?v=1113"
+   "p": "order/rasoi/rs-sev-tamatar.jpg?v=1218"
   },
   {
    "id": "rs-manchurian-gravy",
@@ -270,7 +270,7 @@
    "c": "veg",
    "veg": true,
    "em": "🥢",
-   "p": "order/rasoi/rs-manchurian-gravy.jpg?v=1113"
+   "p": "order/rasoi/rs-manchurian-gravy.jpg?v=1218"
   },
   {
    "id": "rs-manchurian-dry",
@@ -280,7 +280,7 @@
    "c": "veg",
    "veg": true,
    "em": "🥢",
-   "p": "order/rasoi/rs-manchurian-dry.jpg?v=1113"
+   "p": "order/rasoi/rs-manchurian-dry.jpg?v=1218"
   },
   {
    "id": "rs-paneer-tikka",
@@ -291,7 +291,7 @@
    "c": "veg",
    "veg": true,
    "em": "🍢",
-   "p": "order/rasoi/rs-paneer-tikka.jpg?v=1113"
+   "p": "order/rasoi/rs-paneer-tikka.jpg?v=1218"
   },
   {
    "id": "rs-chilli-paneer-gravy",
@@ -301,7 +301,7 @@
    "c": "veg",
    "veg": true,
    "em": "🌶️",
-   "p": "order/rasoi/rs-chilli-paneer-gravy.jpg?v=1113"
+   "p": "order/rasoi/rs-chilli-paneer-gravy.jpg?v=1218"
   },
   {
    "id": "rs-chilli-paneer-dry",
@@ -311,7 +311,7 @@
    "c": "veg",
    "veg": true,
    "em": "🌶️",
-   "p": "order/rasoi/rs-chilli-paneer-dry.jpg?v=1113"
+   "p": "order/rasoi/rs-chilli-paneer-dry.jpg?v=1218"
   },
   {
    "id": "rs-paneer-malai-tikka",
@@ -331,7 +331,7 @@
    "c": "veg",
    "veg": true,
    "em": "🍢",
-   "p": "order/rasoi/rs-paneer-hariyali-tikka.jpg?v=1113"
+   "p": "order/rasoi/rs-paneer-hariyali-tikka.jpg?v=1218"
   },
   {
    "id": "rs-kadai-chicken",
@@ -342,7 +342,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🍗",
-   "p": "order/rasoi/rs-kadai-chicken.jpg?v=1113"
+   "p": "order/rasoi/rs-kadai-chicken.jpg?v=1218"
   },
   {
    "id": "rs-chicken-curry",
@@ -353,7 +353,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🍗",
-   "p": "order/rasoi/rs-chicken-curry.jpg?v=1113"
+   "p": "order/rasoi/rs-chicken-curry.jpg?v=1218"
   },
   {
    "id": "rs-chicken-handi",
@@ -363,7 +363,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🍗",
-   "p": "order/rasoi/rs-chicken-handi.jpg?v=1113"
+   "p": "order/rasoi/rs-chicken-handi.jpg?v=1218"
   },
   {
    "id": "rs-masala-chicken",
@@ -373,7 +373,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🍗",
-   "p": "order/rasoi/rs-masala-chicken.jpg?v=1113"
+   "p": "order/rasoi/rs-masala-chicken.jpg?v=1218"
   },
   {
    "id": "rs-garlic-chicken",
@@ -394,7 +394,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🍗",
-   "p": "order/rasoi/rs-butter-chicken.jpg?v=1113"
+   "p": "order/rasoi/rs-butter-chicken.jpg?v=1218"
   },
   {
    "id": "rs-desi-chicken-half",
@@ -404,7 +404,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🐓",
-   "p": "order/rasoi/rs-desi-chicken-half.jpg?v=1113"
+   "p": "order/rasoi/rs-desi-chicken-half.jpg?v=1218"
   },
   {
    "id": "rs-desi-chicken-full",
@@ -414,7 +414,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🐓",
-   "p": "order/rasoi/rs-desi-chicken-full.jpg?v=1113"
+   "p": "order/rasoi/rs-desi-chicken-full.jpg?v=1218"
   },
   {
    "id": "rs-chilli-chicken-dry",
@@ -424,7 +424,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🌶️",
-   "p": "order/rasoi/rs-chilli-chicken-dry.jpg?v=1113"
+   "p": "order/rasoi/rs-chilli-chicken-dry.jpg?v=1218"
   },
   {
    "id": "rs-chicken-chilli-gravy",
@@ -434,7 +434,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🌶️",
-   "p": "order/rasoi/rs-chicken-chilli-gravy.jpg?v=1113"
+   "p": "order/rasoi/rs-chicken-chilli-gravy.jpg?v=1218"
   },
   {
    "id": "rs-tandoori-chicken-plate",
@@ -444,7 +444,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🍗",
-   "p": "order/rasoi/rs-tandoori-chicken-plate.jpg?v=1113"
+   "p": "order/rasoi/rs-tandoori-chicken-plate.jpg?v=1218"
   },
   {
    "id": "rs-tandoori-chicken-half",
@@ -455,7 +455,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🍗",
-   "p": "order/rasoi/rs-tandoori-chicken-half.jpg?v=1113"
+   "p": "order/rasoi/rs-tandoori-chicken-half.jpg?v=1218"
   },
   {
    "id": "rs-tandoori-chicken-full",
@@ -466,7 +466,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🍗",
-   "p": "order/rasoi/rs-tandoori-chicken-full.jpg?v=1113"
+   "p": "order/rasoi/rs-tandoori-chicken-full.jpg?v=1218"
   },
   {
    "id": "rs-chicken-tikka",
@@ -476,7 +476,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🍢",
-   "p": "order/rasoi/rs-chicken-tikka.jpg?v=1113"
+   "p": "order/rasoi/rs-chicken-tikka.jpg?v=1218"
   },
   {
    "id": "rs-chicken-hariyali-tikka",
@@ -486,7 +486,7 @@
    "c": "nonveg",
    "veg": false,
    "em": "🍢",
-   "p": "order/rasoi/rs-chicken-hariyali-tikka.jpg?v=1113"
+   "p": "order/rasoi/rs-chicken-hariyali-tikka.jpg?v=1218"
   },
   {
    "id": "rs-chicken-fried-rice",
@@ -496,7 +496,8 @@
    "u": "pl",
    "c": "nonveg",
    "veg": false,
-   "em": "🍚"
+   "em": "🍚",
+   "p": "order/rasoi/rs-chicken-fried-rice.jpg?v=1218"
   },
   {
    "id": "rs-plain-tandoori-roti",
@@ -507,7 +508,7 @@
    "c": "bread",
    "veg": true,
    "em": "🫓",
-   "p": "order/rasoi/rs-plain-tandoori-roti.jpg?v=1113"
+   "p": "order/rasoi/rs-plain-tandoori-roti.jpg?v=1218"
   },
   {
    "id": "rs-butter-tandoori-roti",
@@ -518,7 +519,7 @@
    "c": "bread",
    "veg": true,
    "em": "🫓",
-   "p": "order/rasoi/rs-butter-tandoori-roti.jpg?v=1113"
+   "p": "order/rasoi/rs-butter-tandoori-roti.jpg?v=1218"
   },
   {
    "id": "rs-plain-naan",
@@ -528,7 +529,7 @@
    "c": "bread",
    "veg": true,
    "em": "🫓",
-   "p": "order/rasoi/rs-plain-naan.jpg?v=1113"
+   "p": "order/rasoi/rs-plain-naan.jpg?v=1218"
   },
   {
    "id": "rs-butter-naan",
@@ -550,7 +551,7 @@
    "c": "bread",
    "veg": true,
    "em": "🫓",
-   "p": "order/rasoi/rs-garlic-naan.jpg?v=1113"
+   "p": "order/rasoi/rs-garlic-naan.jpg?v=1218"
   },
   {
    "id": "rs-lachha-paratha",
@@ -561,7 +562,7 @@
    "c": "bread",
    "veg": true,
    "em": "🫓",
-   "p": "order/rasoi/rs-lachha-paratha.jpg?v=1113"
+   "p": "order/rasoi/rs-lachha-paratha.jpg?v=1218"
   },
   {
    "id": "rs-jeera-rice",
@@ -572,7 +573,7 @@
    "c": "rice",
    "veg": true,
    "em": "🍚",
-   "p": "order/rasoi/rs-jeera-rice.jpg?v=1113"
+   "p": "order/rasoi/rs-jeera-rice.jpg?v=1218"
   },
   {
    "id": "rs-fried-rice",
@@ -582,7 +583,7 @@
    "c": "rice",
    "veg": true,
    "em": "🍚",
-   "p": "order/rasoi/rs-fried-rice.jpg?v=1113"
+   "p": "order/rasoi/rs-fried-rice.jpg?v=1218"
   },
   {
    "id": "rs-veg-pulao",
@@ -592,7 +593,7 @@
    "c": "rice",
    "veg": true,
    "em": "🍚",
-   "p": "order/rasoi/rs-veg-pulao.jpg?v=1113"
+   "p": "order/rasoi/rs-veg-pulao.jpg?v=1218"
   },
   {
    "id": "rs-plain-rice",
@@ -602,7 +603,7 @@
    "c": "rice",
    "veg": true,
    "em": "🍚",
-   "p": "order/rasoi/rs-plain-rice.jpg?v=1113"
+   "p": "order/rasoi/rs-plain-rice.jpg?v=1218"
   },
   {
    "id": "rs-veg-biryani",
@@ -624,7 +625,7 @@
    "c": "biryani",
    "veg": false,
    "em": "🍛",
-   "p": "order/rasoi/rs-chicken-biryani.jpg?v=1113"
+   "p": "order/rasoi/rs-chicken-biryani.jpg?v=1218"
   },
   {
    "id": "rs-hyderabadi-chicken-biryani",
@@ -634,7 +635,7 @@
    "c": "biryani",
    "veg": false,
    "em": "🍛",
-   "p": "order/rasoi/rs-hyderabadi-chicken-biryani.jpg?v=1113"
+   "p": "order/rasoi/rs-hyderabadi-chicken-biryani.jpg?v=1218"
   },
   {
    "id": "rs-chicken-dum-biryani",
@@ -644,7 +645,7 @@
    "c": "biryani",
    "veg": false,
    "em": "🍛",
-   "p": "order/rasoi/rs-chicken-dum-biryani.jpg?v=1113"
+   "p": "order/rasoi/rs-chicken-dum-biryani.jpg?v=1218"
   },
   {
    "id": "rs-fish-curry",
@@ -655,7 +656,7 @@
    "c": "fish",
    "veg": false,
    "em": "🐟",
-   "p": "order/rasoi/rs-fish-curry.jpg?v=1113"
+   "p": "order/rasoi/rs-fish-curry.jpg?v=1218"
   },
   {
    "id": "rs-fish-masala",
@@ -675,7 +676,7 @@
    "c": "extra",
    "veg": true,
    "em": "🥗",
-   "p": "order/rasoi/rs-green-salad.jpg?v=1113"
+   "p": "order/rasoi/rs-green-salad.jpg?v=1218"
   },
   {
    "id": "rs-dahi",
@@ -686,7 +687,7 @@
    "c": "extra",
    "veg": true,
    "em": "🥣",
-   "p": "order/rasoi/rs-dahi.jpg?v=1113"
+   "p": "order/rasoi/rs-dahi.jpg?v=1218"
   },
   {
    "id": "rs-mix-veg-raita",
@@ -696,7 +697,8 @@
    "u": "pc",
    "c": "extra",
    "veg": true,
-   "em": "🥣"
+   "em": "🥣",
+   "p": "order/rasoi/rs-mix-veg-raita.jpg?v=1218"
   },
   {
    "id": "rs-water-bottle",
