@@ -194,22 +194,6 @@ SPK.apply=async function(force){
 /* 📦→📊 गिनती अपने-आप स्टॉक (विक्रम जी, 09-11-2026: "जो मैं स्टॉक दे रहा हूँ वो ऑटोमेटिक स्टॉक अपडेट कर दो"):
    जिस सामान का ऐप में अभी कोई स्टॉक-खाता नहीं, उसकी खेप वाली गिनती सीधे स्टॉक (pstock + stockLog)। जिसका स्टॉक पहले से है,
    उसका स्टॉक नहीं बदलते — गिनती "बाकी" में रहती है, ▶ से या 🔢 स्टॉक-गिनती (रैक-वार) से मिलाएँ। बिलिंग का "चालू" (settings.live) अलग है। */
-/* 🧹 सारा स्टॉक शून्य (भैरव, विक्रम जी 17-12-2026): config.js zero:{id,ts} — मालिक के फोन पर एक बार; सिर्फ़ ts से पुराना स्टॉक,
-   हर सामान stockLog में (पहले कितना था) + पूरी नकल settings/zero_<id> — कुछ मिटता नहीं, वापस लाया जा सकता है */
-SPK.zero=async function(){const Z=(window.SE_CONFIG||{}).zero;if(!Z||!Z.id||!+Z.ts||!own()||S.demo||!S.db)return 0;
-  const st=(S.settings||{}).zero;if(st&&st.id===Z.id)return 0;
-  try{const g=await S.db.doc("settings/main").get();const z=g.exists&&g.data().zero;if(z&&z.id===Z.id)return 0}catch(e){return 0}
-  const ps=S.pstock||{};if(!Object.keys(ps).length)return 0;/* स्टॉक अभी लोड नहीं — अगली बार */const ts=Date.now(),nm=typeof biller==="function"?biller():"",bk={};
-  const L=Object.entries(ps).filter(([id,v])=>v&&+v.qty&&!(+v.ts>+Z.ts));
-  L.forEach(([id,v])=>bk[id]=+v.qty);
-  await S.db.doc("settings/zero_"+Z.id).set({id:Z.id,ts,by:S.uid||"",byName:nm,n:L.length,before:bk});
-  for(let k=0;k<L.length;k+=200){const w=S.db.batch();L.slice(k,k+200).forEach(([id,v],j)=>{
-    w.set(S.db.collection("pstock").doc(id),{qty:0,ts,by:S.uid||"",byName:nm,last:"🧹 सारा स्टॉक शून्य ("+Z.id+")"},{merge:true});
-    w.set(S.db.collection("stockLog").doc("z"+ts.toString(36)+(k+j)),{itemId:id,d:-(+v.qty),why:"🧹 सारा स्टॉक शून्य (विक्रम जी) · पहले "+(+v.qty),ts,date:today(),by:S.uid||"",byName:nm})});await w.commit()}
-  L.forEach(([id])=>{ps[id]={...(ps[id]||{}),qty:0,ts}});
-  let c=0;try{const C=await SPK.counts();for(const x of C){try{await S.db.collection("openings").doc(x.id).update({done:true,doneTs:ts,zero:Z.id});c++}catch(e){}}}catch(e){}
-  await S.db.doc("settings/main").set({zero:{id:Z.id,n:L.length,c,ts,by:nm}},{merge:true});S.settings={...(S.settings||{}),zero:{id:Z.id}};
-  say("🧹 सारा स्टॉक शून्य: "+L.length+" सामान (पहले का हिसाब सुरक्षित)");try{if(typeof renderBill==="function")renderBill()}catch(e){}return L.length};
 SPK.autoStock=async function(){if(!own())return 0;let L=[];try{L=await SPK.counts()}catch(e){return 0}const ts=Date.now(),nm=typeof biller==="function"?biller():"";let n=0;
   for(const c of L){if((S.pstock||{})[c.itemId])continue;const q=+c.qty||0;
     try{await S.db.collection("pstock").doc(c.itemId).set({qty:q,ts,by:S.uid||"",byName:nm,last:"📦 खेप की गिनती"},{merge:true});
