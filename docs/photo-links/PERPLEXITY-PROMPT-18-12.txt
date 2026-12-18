@@ -1,0 +1,55 @@
+=====================================================================
+PROMPT 1  —  attach file: PERPLEXITY-SAB-BAAKI-18-12.csv   (29 rows)
+=====================================================================
+Deep research. You are helping a small army canteen shop (177 MH Wet Canteen, Barmer, Rajasthan, India) put real product photos on its app and online order page. The attached CSV PERPLEXITY-SAB-BAAKI-18-12.csv has the 29 products that STILL have no usable photo (checked 18-12-2026). Columns: number, product_id, product_name, brand, pack_size, barcode, category, reason ("no photo" / "current photo blurry" / "current photo too thin/long").
+
+Cover EVERY row — do not skip. Work brand by brand (all AMUL together, GOLDEX together, FLAIR together …).
+
+For EACH row find:
+1. image_url = DIRECT link to the FRONT pack photo — the image file itself (.jpg/.jpeg/.png/.webp or a CDN image link: cdn.grofers.com, cdn.zeptonow.com, instamart-media-assets.swiggy.com, m.media-amazon.com, rukminim2.flixcart.com, a shop's /cdn/shop/files/ or /wp-content/uploads/, images.openfoodfacts.org).
+2. page_url = page where that photo is shown; backup_page_url = one more page.
+3. If a BACK side photo exists (ingredients/barcode side) add BACK=<direct link> in notes.
+
+WHERE: brand website, Blinkit, Zepto, Swiggy Instamart, JioMart, DMart Ready, Amazon.in, Flipkart, Open Food Facts (by barcode), GS1 DataKart, small online kirana/stationery shops, Google Images. ALWAYS search by BARCODE when given. Do NOT give IndiaMART/BigBasket pages as the only source — give the direct image file link instead.
+
+STRICT RULES:
+- Same brand, same product, same variant/flavour, same pack size. Prefer a page showing the same barcode.
+- Pens: "GOLDEX EXEL PEN" and "FLAIR SPRINGO PEN" = single pen; the "5PC" rows = the 5-pen pack. Give the right one for each.
+- If only another size of the SAME product exists: give it, size_matched = "no", write the found size in notes.
+- NEVER another brand's photo for a branded product. NOT FOUND is better than a wrong photo.
+- Rows with no brand (CHIPS generic, MUNG DAAL, SABUT LAL MIRCH PKT, MISHRI DANA) — a clean generic photo is OK, but never one with another brand's name/logo.
+- Do not invent links. Only links you actually opened.
+- Prefer clean white-background front photos; no ads, lifestyle or shelf photos; no hand-held photos.
+
+OUTPUT: a downloadable CSV (and also a CSV block), every value in double quotes, exactly these 12 columns, one line per input row, same order:
+"number","product_id","product_name","pack_size","image_url","page_url","backup_page_url","photo_count","source","barcode_matched","size_matched","notes"
+- barcode_matched / size_matched = yes / no / unknown
+- notes = short English note; add BACK=<link> if found
+- Not found: image_url and page_url empty, notes = "NOT FOUND - searched X, Y, Z".
+
+At the end: how many found exact, how many other size, how many not found. Then write: DONE TILL <last number>. If you cannot finish, write DONE TILL <last number> and I will say "continue".
+
+
+=====================================================================
+PROMPT 2  —  attach file: FOTO-KHINCHNI-BAAKI-18-12.csv   (15 rows, local / small brands)
+=====================================================================
+Deep research. I run a small army canteen shop (177 MH Wet Canteen, Barmer, Rajasthan, India). The attached FOTO-KHINCHNI-BAAKI-18-12.csv lists 15 products whose photos are hard to find online (mostly small / regional brands). Columns: नंबर (number), सामान (product), ब्रांड (brand), साइज़ (size), बारकोड (barcode).
+
+For EACH BRAND (group rows brand by brand) find the manufacturer / company details so we can ask them for product photos:
+1. Company / manufacturer legal name (as on pack — use barcode GS1 lookup, FSSAI listing, IndiaMART/TradeIndia/JustDial seller page, company website)
+2. City and full address
+3. Phone and WhatsApp number (if listed)
+4. Email
+5. Website / Instagram / Facebook (if our exact product photo is there, give the direct image link)
+6. Source link for each detail
+
+RULES:
+- Only real details you actually found, with source link. Never guess numbers.
+- If one brand name matches several companies, list all and say which most likely makes our product (match product type and region — Rajasthan / Gujarat / Delhi likely).
+- Indian barcodes starting 890 → GS1 DataKart / Open Food Facts for company name. Barcode 6953… = made in China (ZUIXUA) — give importer/seller if found.
+
+OUTPUT: one CSV (and a CSV block), every value in double quotes, these columns, one line per brand:
+"brand","products_in_file","company_name","city_address","phone","whatsapp","email","website_or_social","product_photo_link","source_links","notes"
+products_in_file = row numbers (e.g. P012 P013).
+
+At the end: how many brands found with a phone number, how many not found. Then write: DONE (or DONE TILL <last brand> — I will say "continue").
