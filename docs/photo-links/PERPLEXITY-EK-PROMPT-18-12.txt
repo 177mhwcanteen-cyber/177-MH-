@@ -1,0 +1,31 @@
+Deep research. Attached file: PERPLEXITY-SAB-EK-SAATH-18-12.csv (145 rows).
+
+I run an army canteen shop (177 MH Wet Canteen, Barmer, Rajasthan, India) and a restaurant (Marwar Rasoi, Barmer). I need the BEST real product and food photos for our app and online order page. Columns: number, item_id, item_name, hindi_name, brand, pack_size, barcode, type, reason.
+
+THE FILE HAS 3 PARTS — cover EVERY row, do not skip, do not stop early:
+- P001–P029 = branded/packed canteen products (still no good photo). 1-2 photos each: FRONT of pack (+ BACK side if found).
+- R001–R062 = restaurant dishes (veg + non-veg North Indian). Our current photos are AI-made and look fake. 3-4 photos each, from DIFFERENT sources.
+- K001–K054 = loose/unbranded grocery items (dals, chana, rajma, spices, gud, til, mishri, gond, peanuts, dry coconut, imli, chikki, chips) and plain disposables (paper cup, glass, plate, dona, katori). 2 photos each.
+
+WHERE TO SEARCH (try all, in this order):
+- P and K rows: BigBasket, Blinkit, Zepto, Swiggy Instamart, JioMart, DMart Ready, Flipkart, Amazon.in, IndiaMART/TradeIndia, brand websites, Open Food Facts and GS1 DataKart (search by BARCODE when given), small online kirana/stationery shops, Google Images.
+- R rows: Pexels, Unsplash, Pixabay, Wikimedia Commons, Openverse, Freepik free; then good recipe/food websites; then Zomato/Swiggy dish photos as the last option. Write the source for every photo.
+- Always give the DIRECT image file link (ends .jpg/.jpeg/.png/.webp or a CDN image link such as bbassets.com, cdn.grofers.com, cdn.zeptonow.com, m.media-amazon.com, rukminim2.flixcart.com, 5.imimg.com, images.pexels.com, images.unsplash.com, upload.wikimedia.org). A page link alone is not enough.
+- Keep searching each row in new places until a good photo is found. Write NOT FOUND only after trying at least 5 sources, and name them.
+
+STRICT RULES:
+- P rows: same brand, same product, same flavour/variant, same pack size; prefer a page with the same barcode. Other size of the SAME product is allowed only with size_matched = "no". NEVER another brand's photo.
+- R rows: exact dish — Dal Tadka ≠ Dal Makhani, Butter Naan ≠ Tandoori Roti, chicken dish must not show paneer, veg dish never shows meat or egg. Indian-style serving (katori/plate/handi), bright light, appetising, top or 45° view, food in the centre (square crop friendly).
+- K rows: the product itself (heap of grains/spice, or plain item), white/plain background. Toor ≠ Chana ≠ Moong yellow ≠ Masoor orange; Urad sabut kali = whole black urad, Urad dhuli = white split; Rajma = red kidney beans, Chitra rajma = speckled; Kala chana small brown, Kabuli big white; Rai = black mustard seed; Mishri dana = small sugar crystals, Mishri dali = big rock-sugar lumps; Gond = edible gum crystals. No brand packet (no Tata, Fortune, Catch, Everest, MDH…).
+- All rows: big clear photo (at least 600 px, dishes 800 px), no watermark, no text over the photo, no people's faces, no shelf/advertisement photos.
+- Never invent or guess links — only links you actually found.
+
+OUTPUT: a downloadable CSV file (and also the same as a CSV block). Every value in double quotes. ONE LINE PER PHOTO, same order as the input file, exactly these 13 columns:
+"number","item_id","item_name","photo_no","side","image_url","page_url","source","license","width_px","barcode_matched","size_matched","notes"
+- photo_no = 1, 2, 3, 4 · side = front / back / dish / product
+- license = what the page says (free / CC0 / CC-BY / shop photo / unknown)
+- barcode_matched / size_matched = yes / no / unknown (only P rows; others "-")
+- not found: image_url and page_url empty, notes = "NOT FOUND - searched A, B, C, D, E"
+
+At the end give a short summary: P found / R found (with 3+ photos) / K found / NOT FOUND count. Then write: DONE TILL <last number>.
+If you cannot finish all 145 rows in one answer, finish as many as possible, write DONE TILL <last number>, and I will say "continue".
