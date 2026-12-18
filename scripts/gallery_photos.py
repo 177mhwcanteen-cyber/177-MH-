@@ -150,8 +150,9 @@ def same(a, b):
     return bin(a ^ b).count("1") <= 6
 
 
-def ready(data):
-    """फोटो → (≤40 KB JPEG, w, h, dhash, कारण): पारदर्शी → सफ़ेद, किनारे का खाली हिस्सा काटो, 800px वर्ग में बीच में।"""
+def ready(data, cover=False):
+    """फोटो → (≤40 KB JPEG, w, h, dhash, कारण): पारदर्शी → सफ़ेद, किनारे का खाली हिस्सा काटो, 800px वर्ग में बीच में।
+    cover=True (18-12, रसोई की डिश): सफ़ेद भराई नहीं — फोटो के बीच का वर्ग।"""
     from PIL import Image, ImageChops
     try:
         im = Image.open(io.BytesIO(data)); im.load()
@@ -164,10 +165,15 @@ def ready(data):
     bg = Image.new("RGB", im.size, (255, 255, 255)); bg.paste(im, mask=im.split()[3]); im = bg
     diff = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).convert("L").point(lambda v: 255 if v > 18 else 0)
     bb = diff.getbbox()
+    if cover:
+        side = min(im.size)
+        sq = im.crop(((im.width - side) // 2, (im.height - side) // 2, (im.width - side) // 2 + side, (im.height - side) // 2 + side))
+        bb = None
     if bb:
         im = im.crop(bb)
-    side = int(max(im.size) * 1.06)
-    sq = Image.new("RGB", (side, side), (255, 255, 255)); sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
+    if not cover:
+        side = int(max(im.size) * 1.06)
+        sq = Image.new("RGB", (side, side), (255, 255, 255)); sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
     dh = dhash(sq)
     for px in (BIG, 680, 560, 480):
         t = sq.resize((px, px), Image.LANCZOS) if side > px else sq
@@ -302,6 +308,20 @@ def main():
     print(f"✅ पूरा: {nf} फोटो · {tot / 1048576:.1f} MB · फोटो वाले सामान {sum(1 for v in idx.values() if v.get('files'))}")
 
 
+def extra_items(repo):
+    """18-12 (विक्रम जी, 145 वाली फ़ाइल): फ़ोन पर बने सामान (web/order/rates.json, रिपो की खेप में नहीं) और
+    रसोई की डिश (web/order/rasoi.json) — इनकी भी CSV फोटो उतरें। ⛔ तम्बाकू वैसे भी इन फ़ाइलों में नहीं आता।"""
+    ex = {}
+    for f, key in (("web/order/rates.json", "rates"), ("web/order/rasoi.json", "rasoi")):
+        try:
+            for x in json.load(open(os.path.join(repo, f), encoding="utf-8")).get("items", []):
+                if x.get("id"):
+                    ex[x["id"]] = {"id": x["id"], "name": x.get("n", ""), "hi": x.get("hi", ""), "_" + key: 1}
+        except Exception:
+            pass
+    return ex
+
+
 def csv_mode(repo, out, name):
     """📎 15-12 (विक्रम जी, Perplexity-01/02): सिर्फ़ इस एक CSV के लिंक — notes की शुरुआत OK-MAIN / GALLERY-ONLY / CHECK-VS-OLD (P05, पुरानी फोटो से मिलान) वाली पंक्तियाँ।
     HOLD या खाली image_url = कुछ नहीं। आगे की फोटो: image_url (न चले तो notes का दूसरा openfoodfacts लिंक, फिर पेज)।
@@ -310,7 +330,7 @@ def csv_mode(repo, out, name):
     gdir = os.path.join(out, "g"); os.makedirs(gdir, exist_ok=True)
     idx_p = os.path.join(gdir, "index.json")
     idx = jl(idx_p)
-    items = load_items(repo)
+    items = {**extra_items(repo), **load_items(repo)}
     rows = [r for r in read_rows(repo) if r["_csv"] == name]
     if not rows:
         print(f"✖ {name} नहीं मिली"); return
@@ -352,7 +372,7 @@ def csv_mode(repo, out, name):
                 data, why = get(u)
                 if not data:
                     rec["rej"][u] = why; rec.setdefault("csvrej", {})[u] = why; continue
-                jpg, w, h, dh, why = ready(data)
+                jpg, w, h, dh, why = ready(data, cover=bool(it.get("_rasoi")))
                 if not jpg:
                     rec["rej"][u] = why; rec.setdefault("csvrej", {})[u] = why; continue
                 if any(same(dh, x) for x in hashes):
