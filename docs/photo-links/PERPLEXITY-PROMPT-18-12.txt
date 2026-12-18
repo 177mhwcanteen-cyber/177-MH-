@@ -53,3 +53,48 @@ OUTPUT: one CSV (and a CSV block), every value in double quotes, these columns, 
 products_in_file = row numbers (e.g. P012 P013).
 
 At the end: how many brands found with a phone number, how many not found. Then write: DONE (or DONE TILL <last brand> — I will say "continue").
+
+
+=====================================================================
+PROMPT 3  —  attach file: PERPLEXITY-RASOI-DISH-18-12.csv   (62 dishes, Marwar Rasoi restaurant)
+=====================================================================
+Deep research. I run a small restaurant "Marwar Rasoi" in Barmer, Rajasthan, India (North Indian veg + non-veg: dal, sabzi, paneer, chicken, mutton, fish, biryani, rice, roti/naan). The attached CSV lists our 62 dishes. Columns: number, dish_id, dish_name, hindi_name, category, veg_or_nonveg. Our current photos are AI-made and look fake. I want REAL, appetising, high-quality food photos for our online order page.
+
+For EACH dish find 2-3 photos:
+1. image_url = DIRECT link to the image file (.jpg/.jpeg/.png/.webp), at least 800 px wide.
+2. page_url = page where the photo is shown, license = the licence written on that page.
+
+WHERE TO SEARCH (free-to-use photos ONLY): Pexels, Unsplash, Pixabay, Wikimedia Commons (CC0 / CC-BY / CC-BY-SA), Openverse (openverse.org), Freepik FREE photos (not premium).
+Do NOT take photos from Zomato, Swiggy, other restaurants' menus, food blogs or Google Images — those belong to other restaurants/photographers and customers would think it is our food.
+
+STRICT RULES:
+- Exact dish: "Dal Tadka" must look like dal tadka (not dal makhani); "Butter Naan" = naan, not roti; chicken dish must not show paneer, veg dish must never show meat or egg.
+- Indian home/restaurant style serving (katori/plate/handi), top or 45° view, bright natural light, no text/watermark/logo/people's faces.
+- Prefer a clean or wooden background; square-crop friendly (main food in the centre).
+- If nothing good is found write NOT FOUND — do not give a wrong dish.
+
+OUTPUT: downloadable CSV (and CSV block), every value in double quotes, one line per photo (2-3 lines per dish), same order as input:
+"number","dish_id","dish_name","photo_no","image_url","page_url","source","license","author","width_px","notes"
+At the end: how many dishes got 2+ good photos, how many NOT FOUND. Then: DONE TILL <last number> (I will say "continue").
+
+
+=====================================================================
+PROMPT 4  —  attach file: PERPLEXITY-KHULA-SAMAN-18-12.csv   (54 loose / unbranded grocery items, 177 MH canteen)
+=====================================================================
+Deep research. My army canteen shop (177 MH Wet Canteen, Barmer, India) sells loose/unbranded grocery items packed in plain clear pouches — dals, chana, rajma, spices (jeera, rai, methi, ajwain, saunf, kali mirch, lal mirch), gud (jaggery), til, mishri, gond, peanuts, dry coconut, imli, chikki, chips, and disposables (paper cups, glasses, plates, dona, katori). Our own photos are poor. The attached CSV has 54 items. Columns: number, product_id, product_name, pack_size, unit, category.
+
+For EACH row find 1-2 photos of the PRODUCT ITSELF (the grains/spice/food heap or the plain item):
+1. image_url = DIRECT image file link (.jpg/.png/.webp), at least 600 px, clean white or plain background.
+2. page_url + source + license.
+
+WHERE: Pexels, Unsplash, Pixabay, Wikimedia Commons, Openverse first (free licence). Only if none is good: a shop's product photo that shows ONLY the loose product with no brand name or logo visible (Blinkit/Zepto/JioMart/Amazon "loose"/"unbranded" listings), and mark source accordingly.
+
+STRICT RULES:
+- Correct item: Toor dal ≠ Chana dal ≠ Moong dal (yellow split) ≠ Masoor (orange-red); Urad sabut kali = whole black urad; Urad dhuli = white split; Rajma = red kidney beans, Chitra rajma = speckled; Kala chana = brown/black small, Kabuli = big white; Rai = black mustard seed; Mishri dana = small sugar crystals, Mishri dali = big rock-sugar lumps; Gond = edible gum crystals.
+- NEVER a branded packet (no Tata, Fortune, Catch, Everest, MDH, etc.). No text, watermark or logo.
+- Disposables: plain items only (paper cup, silver/foil plate, dona, compartment thali, plastic glass) with no brand print.
+- If not found write NOT FOUND.
+
+OUTPUT: downloadable CSV (and CSV block), every value in double quotes, one line per photo, same order:
+"number","product_id","product_name","photo_no","image_url","page_url","source","license","notes"
+At the end: found / not found count. Then: DONE TILL <last number> (I will say "continue").
