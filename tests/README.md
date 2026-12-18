@@ -59,6 +59,7 @@
 | 📊 आज की रिपोर्ट (`se-aaj.js` SAJ) | `aaj.py` |
 | फोन की सेहत (`se-health.js` SHL) | `health.py` |
 | अ हिंदी नाम एक फ़ोन में (`SE.hiNm/dnm`, se_hinm) | `hinm.py` |
+| ♻️ बंद सामान स्कैन पर चालू (`reviveByCode`, SPN.adopt) | `revive.py` |
 | तम्बाकू-तिजोरी (`se-tob.js` STZ) | `tob.py` |
 | इन्वेंट्री-केंद्र (`se-inv.js` SIV, 🔟 रोज़ 10 की गिनती) | `inv.py` |
 | 💡 सलाह (`se-salah.js` SSL) | `salah.py` |

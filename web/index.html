@@ -2063,6 +2063,15 @@ document.addEventListener("change",e=>{
 /* ---------- barcode ---------- */
 function codes(it){return String(it.barcode||"").split(/[,\s]+/).filter(Boolean)}
 /* ⚡ 14-12 (भाग B): findByCode = पहले बारकोड-नक्शा (SCX, O(1), फोन की याद में) — वही पुराना नियम; नक्शा न हो/गड़बड़ हो तो findByCode0 (पुराना सीधा तरीका) */
+/* ♻️ 18-12: बंद सामान स्कैन पर अपने-आप चालू — बिलिंग कभी न रुके (नियम 16); हर बार revTs/revBy + मालिक की रिपोर्ट में priceLog नहीं, items.rev */
+async function reviveByCode(code,f0){const V=window.SE&&SE.codeVariants?SE.codeVariants(code):[String(code||"").trim()];
+  let it=f0&&f0.active===false?f0:null;if(!it)for(const v of V){it=S.items.find(i=>i.active===false&&(i.id==="b"+v||codes(i).includes(v)));if(it)break}
+  if(!it&&window.SPN&&SPN.find){const x=SPN.find(code);if(x){const e=item(x.id);if(e&&e.active===false)it=e}}
+  if(!it)return null;const ts=Date.now(),nm=typeof biller==="function"?biller():"";
+  it.active=true;it.revTs=ts;it.revBy=nm;
+  try{if(!S.demo&&S.db)S.db.collection("items").doc(it.id).set({active:true,revTs:ts,revBy:nm,revUid:S.uid||""},{merge:true}).catch(e=>{try{SE.report&&SE.report(e,"revive")}catch(x){}})}catch(e){}
+  try{window.SCX&&SCX.build&&SCX.build()}catch(e){}
+  toast("♻️ "+SE.capNm(it.name)+" — बंद था, स्कैन से चालू किया");return it}
 function findByCode(c){if(window.SCX&&SCX.find){try{return SCX.find(c)}catch(e){}}return findByCode0(c)}
 function findByCode0(c){const V=window.SE&&SE.codeVariants?SE.codeVariants(c):[String(c||"").trim()];if(window.SF&&SF.isDup&&SF.isDup(c))return SF._force||null;for(const v of V){const b=S.items.find(i=>i.id==="b"+v&&i.active!==false);if(b)return b}/* 17-12: "b"+कोड वाला सामान पहले */for(const v of V){const it=S.items.find(i=>codes(i).includes(v));if(it)return it}const v0=V[0];return S.items.find(i=>i.code&&String(i.code)===v0)}
 function beep(ok){camFlash(ok);try{if(navigator.vibrate)navigator.vibrate(ok?30:[60,40,60])}catch(e){}try{const A=beep.a||(beep.a=new (window.AudioContext||window.webkitAudioContext)());const o=A.createOscillator(),g=A.createGain();o.frequency.value=ok?1250:330;g.gain.value=ok?.06:.08;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+(ok?.06:.25))/* 14-12: सफल = हल्की छोटी बीप */}catch(e){}}
@@ -2100,6 +2109,7 @@ async function handleScan(code){const scSrc=S._scSrc||"";S._scSrc="";/* 🔁 15-
   code=window.SE&&SE.normCode?SE.normCode(code):String(code||"").trim();if(!code)return;
   if(window.SA&&SA.scan(code))return;/* 🔢 बिल का बारकोड (BW-…) = वही बिल + वापसी */
   if(window.STR&&(STR.scanQR(code)||STR.scan(code)))return;/* 📦 07-12: चालान का QR / चालान बनाते समय स्कैन */
+  try{const f0=findByCode(code);if(!f0||f0.active===false)await reviveByCode(code,f0)}catch(e){}/* ♻️ 18-12 (विक्रम जी: "बारकोड स्कैन पर आइटम नहीं आ रहा, ग्राहक खाली जा रहे"): बंद (active:false) सामान का बारकोड = वह सामान दुकान में है → अपने-आप चालू, फिर सामान्य स्कैन */
   if(window.SPN&&SPN.map)try{await SPN.scan(code)}catch(e){}/* 🗂️ 07-12: भैरव — बारकोड लिस्ट में नहीं पर 177 की पहचान-सूची में → सामान अपने-आप बने, फिर सामान्य स्कैन */
   if(window.SF&&SF.isDup&&!SF._force&&SF.isDup(code)&&SF.dupPick(code))return;/* ⚠️ एक कंपनी-बारकोड दो सामान पर → "कौन सा?" (22-11) */
   if(window.SRX&&SRX.scan(code))return;/* 📍 रैक बदलें शीट खुली: स्कैन = सामान / खाना */
