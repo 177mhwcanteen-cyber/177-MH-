@@ -33,7 +33,7 @@ SPV.fill=function(){try{if(navigator.onLine===false||typeof S==="undefined"||!S.
   pump();setTimeout(SPV.fill,10*60000)};
 SPV.stat=()=>({have:SPV.url.size,want:(()=>{let n=0;try{for(const it of (S.items||[])){if(it&&it.active!==false&&ext(SPV.raw(it)))n++}}catch(e){}return n})()});
 /* SE.photoSrc पर परत */
-function wrap(){if(!window.SE||!SE.photoSrc||SE.photoSrc._pv)return false;const o=SE.photoSrc;SPV.raw=o;
+function wrap(){if(!window.SE||!SE.photoSrc||SE.photoSrc._pv)return false;const o=SE.photoSrc;SPV.raw=o;SE.photoRaw=function(){return o.apply(SE,arguments)};/* 18-12: सार्वजनिक/Firebase में हमेशा असली पता — blob कभी नहीं (pub/rates में 777 blob गए थे) */
   const f=function(it){const u=o.apply(this,arguments);if(!ext(u))return u;const b=SPV.url.get(u);if(b)return b;SPV.want(u);return u};
   f._pv=1;SE.photoSrc=f;return true}
 if(!wrap())document.addEventListener("DOMContentLoaded",wrap);

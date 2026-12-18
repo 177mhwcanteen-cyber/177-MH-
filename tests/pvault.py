@@ -22,6 +22,9 @@ async def main():
         await pg.reload();await pg.wait_for_function("window.SPV&&SPV.ready",timeout=15000)
         o=await pg.evaluate("u=>({b:(SPV.url.get(u)||'').slice(0,5),src:SE.photoSrc({id:'x1',ph:'a1'})})",U)
         assert o["b"]=="blob:",o
+        # 18-12: सार्वजनिक सूची (pub/rates) में blob: कभी नहीं — असली पता
+        r=await pg.evaluate("""()=>{const it=(S.items||[]).find(i=>i&&i.active!==false&&/^https?:/.test(String((SE.photoRaw||SE.photoSrc)(i)||"")));if(!it)return null;const u=SE.photoRaw(it);SPV.url.set(u,"blob:https://x/1");return {app:SE.photoSrc(it),pub:SON.rawPh(it)}}""")
+        if r: assert r["app"].startswith("blob:") and not r["pub"].startswith("blob:") and r["pub"], r
         await pg.evaluate("SHL.webClean&&SHL.webClean()");await pg.wait_for_timeout(800)
         k=await pg.evaluate("caches.keys()");assert "se-pvault-1" in k,k
         # पुराना संस्करण नया आने पर हटे

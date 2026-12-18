@@ -203,7 +203,7 @@ SX.checkOrderDone=function(){const o=S.sxOrder;if(!o)return;const b=(S.dayBills|
   [SX.orders||[],(window.SOR&&SOR.own)||[]].forEach(A=>A.forEach(x=>{if(x.id===o.id){x.billNo=b.no;x.status=st}}));
   SX.orderSet(o.id,st,{billNo:b.no});toast("🧾 बिल "+b.no+" ऑर्डर पर जुड़ा — पहुँचाकर दाएँ पट्टी में ✅ सेटल दबाएँ",4000);try{if(window.SOR)SOR.render()}catch(e){}}};
 SX.pubRates=async function(force){if(S.demo||!S.db||!S.isOwner)return;const k="sx_pubr";const last=LS.get(k)||0;
-  const L=S.items.filter(i=>i.active!==false&&!i.virtual&&!i.pending&&num(i.sale)>0&&i.id!=="xyz"&&!i.track).map(i=>{const ps=SE.photoSrc(i);return {id:i.id,n:i.name,e:window.SN&&SN.en?SN.en(i):"",u:i.unit,s:num(i.sale),c:i.cat||"",p:ps&&!/^data:/.test(ps)?ps:"",h:num(i.hue)}});
+  const L=S.items.filter(i=>i.active!==false&&!i.virtual&&!i.pending&&num(i.sale)>0&&i.id!=="xyz"&&!i.track).map(i=>{let ps="";try{ps=String((SE.photoRaw||SE.photoSrc).call(SE,i)||"")}catch(e){}if(/^blob:/.test(ps))ps="";return {id:i.id,n:i.name,e:window.SN&&SN.en?SN.en(i):"",u:i.unit,s:num(i.sale),c:i.cat||"",p:ps&&!/^data:/.test(ps)?ps:"",h:num(i.hue)}});
   const h=JSON.stringify(L.map(i=>[i.id,i.s,i.p]));if(!force&&Date.now()-last<6*3600e3&&LS.get("sx_pubh")===h)return;
   try{await S.db.collection("pub").doc("rates").set({type:"rates",items:L,ts:Date.now(),phone:String(S.settings.ownerPh||"").replace(/\D/g,"").slice(-10)});LS.set(k,Date.now());LS.set("sx_pubh",h)}catch(e){}};
 

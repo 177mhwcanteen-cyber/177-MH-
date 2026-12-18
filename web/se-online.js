@@ -16,6 +16,8 @@ SON.save=async function(p){const c={...SON.cfg(),...p};S.settings={...(S.setting
   try{if(!S.demo&&S.db)await S.db.doc("settings/main").set({online:c},{merge:true})}catch(e){toast("सेव नहीं हुआ — सिर्फ़ विक्रम जी बदल सकते हैं");return}SON.publish(true)};
 
 /* ================= 📢 सार्वजनिक भाव-सूची (pub/rates) ================= */
+/* 18-12: फोटो-तिजोरी का blob: पता सिर्फ़ इसी फ़ोन में चलता है — सार्वजनिक में असली पता, blob कभी नहीं */
+SON.rawPh=i=>{let u="";try{u=String((SE.photoRaw||SE.photoSrc).call(SE,i)||"")}catch(e){}return /^blob:/.test(u)?"":u};
 SON.inStock=it=>{const q=id=>+(S.pstock&&S.pstock[id]&&S.pstock[id].qty)||0;
   /* 23-11: पैकेट वाला सामान — पीस वाले में कम से कम एक पैकेट जितने पीस हों तभी "स्टॉक में" */
   if(!it.track&&it.packOf&&+it.perPack>0){const pa=typeof item==="function"?item(it.packOf):null;if(pa&&pa.track)return q(pa.id)>=+it.perPack||q(it.id)>0?1:0}/* पैकेट की अपनी गिनती हो तब भी "स्टॉक में" */
@@ -28,7 +30,7 @@ SON.inStock=it=>{const q=id=>+(S.pstock&&S.pstock[id]&&S.pstock[id].qty)||0;
 SON.top7Rank=function(){const t=S.top7||{},r={};Object.keys(t).filter(id=>+t[id]>0).sort((a,b)=>t[b]-t[a]||String(a).localeCompare(b)).forEach((id,k)=>r[id]=k+1);return r};
 SON.list=function(){const top=S.top7||{},oc=SON.cfg(),RK=(oc.rk&&oc.rk.r&&Object.keys(oc.rk.r).length)?oc.rk.r:SON.top7Rank(),PIN=oc.pin||{},NW=new Set((oc.rk&&oc.rk.nw)||[]);
   return S.items.filter(i=>i.active!==false&&!i.virtual&&!i.pending&&!i.noOnline&&num(i.sale)>0&&i.id!=="xyz"&&!/^xyz\b/i.test(String(i.name||i.short||"").trim())/* 12-12 शाम (विक्रम जी): XYZ वाला कोई भी सामान ग्राहक-पेज पर नहीं */&&!(typeof noPub==="function"?noPub(i):(typeof isTob==="function"&&isTob(i)))&&!i.secret&&i.sub!=="tob")
-    .map(i=>{const ps=SE.photoSrc(i);const o={id:i.id,n:SE.capNm(i.short||i.name),u:i.unit||"pc",s:num(i.sale),c:i.cat||"",k:SON.inStock(i)};
+    .map(i=>{const ps=SON.rawPh(i);const o={id:i.id,n:SE.capNm(i.short||i.name),u:i.unit||"pc",s:num(i.sale),c:i.cat||"",k:SON.inStock(i)};
       if(num(i.mrp)>num(i.sale))o.m=num(i.mrp);if(i.hi)o.hi=String(i.hi).slice(0,40);const en=window.SN&&SN.en?SN.en(i):"";if(en)o.e=en;if(i.sub)o.sb=i.sub;
       if(ps&&!/^data:/.test(ps))o.p=ps;if(i.emoji)o.em=i.emoji;if(num(i.hue))o.h=num(i.hue);if(i.size)o.sz=String(i.size).slice(0,16);const rk=+RK[i.id]||0;if(rk>0){o.r=rk;o.t=Math.max(1,3000-rk)/* पुराने खुले पेज के लिए — सिर्फ़ क्रम, गिनती नहीं */}if(+PIN[i.id])o.pn=+PIN[i.id]>0?1:-1;if(!rk&&NW.has(i.id))o.nw=1;return o})};
 SON.rankCalc=async function(){const T0=typeof today==="function"?today():new Date().toISOString().slice(0,10),U={},sc={};(S.items||[]).forEach(i=>U[i.id]=String(i.unit||"pc"));
@@ -68,7 +70,7 @@ SON.publishPhotos=async function(force){if(S.demo||!S.db||!S.isOwner||SON._pp)re
    भैरव की GitHub मशीन (भैरव रिपो का pehchan.yml) यही पढ़कर भैरव के ऐप-अपडेट में डालती है। */
 SON.pehList=function(){const tob=i=>(typeof noPub==="function"?noPub(i):(typeof isTob==="function"&&isTob(i)))||!!i.secret||i.sub==="tob";
   return S.items.filter(i=>i.active!==false&&!i.virtual&&!i.pending&&!tob(i)&&String(i.barcode||"").replace(/\D/g,"").length>=6)
-    .map(i=>{const o={id:i.id,b:String(i.barcode),n:SE.capNm(i.name)};const ps=SE.photoSrc(i);
+    .map(i=>{const o={id:i.id,b:String(i.barcode),n:SE.capNm(i.name)};const ps=SON.rawPh(i);
       [["short","sh"],["hi","hi"],["brand","br"],["size","sz"],["cat","c"],["sub","sb"],["unit","u"],["emoji","em"]].forEach(([k,j])=>{if(i[k])o[j]=String(i[k]).slice(0,60)});
       [["mrp","m"],["sale","s"],["perPack","pp"],["packMrp","pm"],["ctn","ct"]].forEach(([k,j])=>{if(num(i[k])>0)o[j]=num(i[k])});
       if(ps&&/^https?:|^p\//.test(ps))o.p=ps.replace(/^p\//,"https://177mhwcanteen-cyber.github.io/177-MH-/p/");return o})};
