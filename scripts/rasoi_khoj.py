@@ -9,6 +9,7 @@ from PIL import Image, ImageOps
 REPO, OUT = sys.argv[1], sys.argv[2]
 ONLY = set(filter(None, (sys.argv[3] if len(sys.argv) > 3 else "").split(",")))
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
+UAW = {"User-Agent": "RasoiFotoKhoj/1.0 (python-urllib; photo search for a small restaurant menu)"}  # Wikimedia को साफ़ नाम चाहिए
 Q = {  # डिश → खोज के शब्द (अंग्रेज़ी, रेस्टोरेंट जैसी फोटो)
  "rs-dal-tadka": ["dal tadka", "yellow dal"], "rs-dal-fry": ["dal fry", "dal makhani"],
  "rs-mushroom-masala": ["mushroom masala curry", "mushroom curry indian"], "rs-mushroom-paneer": ["mushroom paneer curry"],
@@ -42,9 +43,10 @@ Q = {  # डिश → खोज के शब्द (अंग्रेज़�
  "rs-dahi": ["curd bowl", "dahi yogurt bowl"], "rs-mix-veg-raita": ["vegetable raita", "raita"],
 }
 def get(url, tries=2, js=True, lim=25_000_000):
+    err = None
     for t in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UAW if "wikimedia.org" in url else UA), timeout=40) as r:
                 b = r.read(lim)
                 return json.loads(b) if js else b
         except Exception as e:
@@ -61,6 +63,18 @@ def unsplash(q):
                     "src": "unsplash", "lic": "Unsplash License", "by": (p.get("user") or {}).get("name", ""), "w": p.get("width"), "h": p.get("height"),
                     "t": (p.get("alt_description") or p.get("description") or "")[:120]})
     return out
+def pexels(q):  # Pexels License (मुफ़्त, बिना नाम के भी) — खोज-पेज से photo id, फिर images.pexels.com की असली फोटो
+    import re
+    b = get("https://www.pexels.com/search/" + urllib.parse.quote(q) + "/", js=False, tries=1)
+    out, seen = [], set()
+    for slug, pid in re.findall(rb'/photo/([a-z0-9-]+)-(\d{5,9})/', b or b""):
+        pid = pid.decode()
+        if pid in seen: continue
+        seen.add(pid); out.append(px(pid, slug.decode()))
+    return out[:12]
+def px(pid, slug=""):
+    return {"u": "https://images.pexels.com/photos/%s/pexels-photo-%s.jpeg?auto=compress&cs=tinysrgb&w=1600" % (pid, pid), "page": "https://www.pexels.com/photo/%s/" % pid,
+            "src": "pexels", "lic": "Pexels License", "by": "", "w": None, "h": None, "t": slug.replace("-", " ")[:120]}
 def openverse(q):
     j = get("https://api.openverse.org/v1/images/?page_size=12&license_type=commercial&mature=false&q=" + urllib.parse.quote(q)) or {}
     out = []
@@ -108,17 +122,20 @@ def main():
     for it in items:
         iid = it["id"]
         if iid not in Q or (ONLY and iid not in ONLY): continue
-        L = list(CR.get(iid, []))
+        PX = json.load(open(os.path.join(REPO, "docs", "photo-links", "rasoi-pexels-18-12.json"), encoding="utf-8")) if os.path.exists(os.path.join(REPO, "docs", "photo-links", "rasoi-pexels-18-12.json")) else {}
+        L = [px(str(x)) for x in PX.get(iid, []) if str(x).isdigit()]  # Claude ने Pexels पर देखकर चुनी (सबसे पहले)
+        for q in Q[iid][:1]: L += pexels(q); time.sleep(1.5)
+        L += list(CR.get(iid, []))
         for q in Q[iid]:
-            for fn in (unsplash, openverse, commons):
-                try: L += fn(q)
+            for fn in (openverse, commons):
+                try: L += fn(q)[:5]
                 except Exception as e: print("  ✗", fn.__name__, e)
-                time.sleep(1.2)
+                time.sleep(2.5)
         seen, n, rec = set(), 0, []
         d = os.path.join(OUT, "cand", iid); os.makedirs(d, exist_ok=True)
         for c in L:
             u = c.get("u")
-            if not u or u in seen or n >= 22: continue
+            if not u or u in seen or n >= 24: continue
             seen.add(u)
             if c.get("w") and c.get("h") and (max(c["w"], c["h"]) < 700 or min(c["w"], c["h"]) < 450): continue
             b = get(u, js=False)
