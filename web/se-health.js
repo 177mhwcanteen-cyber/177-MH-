@@ -16,7 +16,7 @@ const MB=b=>b==null?"—":b>=1073741824?(b/1073741824).toFixed(1)+" GB":Math.max
 const P=()=>{try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BtPrinter}catch(e){return null}};
 const has=f=>{const p=P();return !!(p&&typeof p[f]==="function"&&window.SE&&SE.isNative)};
 /* कभी न मिटने वाली चाबियाँ (फोन-याद) */
-SHL.KEEP=/^(se_outbox|se_bkp_|sak_me|se_tabs|se_cnt_|se_tok_|se_spare_no|se_dev|se_prn|se_printer|se_auth|se_pin|se_user|se_biller|se_settings|firebase|se_night|se_lite|se_prem|se_srr|rep_|smn_|se_swhint)/;
+SHL.KEEP=/^(se_outbox|se_bkp_|sak_me|se_tabs|se_cnt_|se_tok_|se_spare_no|se_dev|se_prn|se_printer|se_auth|se_pin|se_user|se_biller|se_settings|firebase|se_night|se_lite|se_prem|se_hinm|se_srr|rep_|smn_|se_swhint)/;
 SHL.SAFE=["se_wx"];/* दोबारा बन जाने वाली */
 SHL.lite=()=>{try{return localStorage.getItem("se_lite")==="1"}catch(e){return false}};
 SHL.setLite=function(on){try{localStorage.setItem("se_lite",on?"1":"0")}catch(e){}document.documentElement.classList.toggle("se-lite",!!on)};
@@ -102,6 +102,7 @@ SHL.bodyHTML=function(o){o=o||SHL.last||{};const lc=SHL.lastClean;
       <button type="button" class="shl-a" data-shl="power"><i>${PWR}</i><b>फोन रीस्टार्ट</b><small>${o.a11y?"पावर-मेन्यू":"एक बार अनुमति"}</small></button>
       <button type="button" class="shl-a" data-shl="net"><i>🔌</i><b>नेट दोबारा जोड़ें</b><small>${o.online===false?"📴 नेट नहीं":E(o.net||"ऑनलाइन")}${o.outbox?" · "+o.outbox+" बिल बाकी":""}</small></button>
       <button type="button" class="shl-a${SHL.lite()?" on":""}" data-shl="lite" aria-pressed="${SHL.lite()}"><i>🪶</i><b>हल्का मोड</b><small>${SHL.lite()?"चालू — तेज़":"सस्ते फोन के लिए"}</small></button>
+      ${window.SE&&SE.setHiNm?`<button type="button" class="shl-a shl-wide${SE.hiNm()?" on":""}" data-shl="hinm" aria-pressed="${SE.hiNm()}"><i>अ</i><b>सामान के नाम हिंदी में</b><small>${SE.hiNm()?"चालू — सिर्फ़ इस फ़ोन में · दबाएँ = अंग्रेज़ी":"सिर्फ़ इस फ़ोन में (छपा बिल वैसा ही)"}</small></button>`:""}
       ${window.SPL&&SPL.setPrem?`<button type="button" class="shl-a shl-wide${SPL.prem()?"":" on"}" data-shl="prem" aria-pressed="${!SPL.prem()}"><i>🎨</i><b>पुराना रूप</b><small>${SPL.prem()?"अभी नया प्रीमियम रूप — दबाएँ = पुराना":"चालू — दबाएँ = नया रूप"}</small></button>`:""}
     </div>
     <div class="shl-help" id="shlHelp" hidden></div>
@@ -120,6 +121,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-shl]
     if(k==="files"){await SHL.cleaner()}else if(k==="restart"){T("🔄 ऐप दोबारा शुरू हो रहा है…");await SHL.restart();return}
     else if(k==="power"){await SHL.power()}else if(k==="net"){await SHL.net();await redraw();return}
     else if(k==="lite"){SHL.setLite(!SHL.lite());T(SHL.lite()?"🪶 हल्का मोड चालू":"हल्का मोड बंद");await redraw();return}
+    else if(k==="hinm"&&window.SE&&SE.setHiNm){SE.setHiNm(!SE.hiNm());T(SE.hiNm()?"अ इस फ़ोन में सामान के नाम हिंदी में":"सामान के नाम अंग्रेज़ी में");try{typeof renderBill==="function"&&renderBill()}catch(e){}await redraw();return}
     else if(k==="prem"&&window.SPL){SPL.setPrem(!SPL.prem());T(SPL.prem()?"🎨 नया प्रीमियम रूप चालू":"🎨 पुराना रूप चालू");await redraw();return}}
   finally{if(b.isConnected){b.disabled=false;if(sm&&sm.textContent==="⏳ …")sm.textContent=old}}});
 /* 👤 नाम वाली शीट में सीधा (06-12 शाम, विक्रम जी: "साथी के लिए सेटिंग नहीं खुलती — नाम वाले बटन में ही फोन की सेहत ग्राफ़िक्स के साथ, वहीं से सब काम, लाइव दिखे")

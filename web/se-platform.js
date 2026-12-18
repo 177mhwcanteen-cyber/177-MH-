@@ -44,6 +44,11 @@ function initFB(){
    items/* में जो भी लिखा जाए (टाइप किया, AI ने पढ़ा, बिल से आया, पुराने ऐप से) — name/short/brand के अंग्रेज़ी अक्षर अपने-आप बड़े।
    हिंदी (hi) वैसी ही। एक ही जगह पर पहरा, ताकि कोई रास्ता छूटे नहीं। */
 SE.capNm=s=>typeof s==="string"?s.replace(/[a-z]+/g,m=>m.toUpperCase()):s;
+/* अ 18-12 (विक्रम जी: "मनसा जी को इंग्लिश कम आती है — सिर्फ़ उनके फ़ोन में सामान हिंदी में"): फ़ोन का अपना बटन se_hinm, सिर्फ़ दिखावट — छपाई/डेटा नहीं बदलता */
+SE.hiNm=()=>{try{return localStorage.getItem("se_hinm")==="1"}catch(e){return false}};
+SE.setHiNm=function(on){try{localStorage.setItem("se_hinm",on?"1":"0")}catch(e){}document.documentElement.classList.toggle("hinm",!!on)};
+SE.dnm=(it,en)=>{const h=it&&String(it.hi||"").trim();return SE.hiNm()&&h?h:en};
+try{if(SE.hiNm())document.documentElement.classList.add("hinm")}catch(e){}
 SE.capItem=function(d){if(!d||typeof d!=="object")return d;let o=d;for(const k of ["name","short","brand"])if(typeof d[k]==="string"&&/[a-z]/.test(d[k])){if(o===d)o={...d};o[k]=SE.capNm(d[k])}return o};
 function capGuard(){try{const F=firebase.firestore,isI=r=>r&&typeof r.path==="string"&&/^items\/[^/]+$/.test(r.path);
   const wrap=(P,m,pos)=>{if(!P||!P[m]||P[m]._cap)return;const f=P[m];P[m]=function(){const a=[...arguments];const r=pos?a[0]:this;if(isI(r)&&a[pos])a[pos]=SE.capItem(a[pos]);return f.apply(this,a)};P[m]._cap=1};
