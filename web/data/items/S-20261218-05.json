@@ -1,0 +1,22 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261218-05",
+ "date": "2026-12-18",
+ "by": "विक्रम जी",
+ "note": "विक्रम जी 18-12 18:03 'हाँ': फ्रूट केक डिब्बा (10 पीस) बंद — active:false (मिटा नहीं), लेबल पर ₹50 वाला पैकेट ही",
+ "items": [
+  {
+   "id": "g-fruit-cake-box-10",
+   "name": "FRUIT CAKE (TUTTI FRUTTI) BOX (10 PC)",
+   "short": "FRUIT CAKE (TUTTI FRUTTI",
+   "upd": {
+    "active": {
+     "from": true,
+     "to": false
+    }
+   }
+  }
+ ]
+}
