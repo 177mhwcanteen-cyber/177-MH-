@@ -1,0 +1,29 @@
+# 🍛 18-12: रसोई की डिश की नई फोटो खोजो (सिर्फ़ मुफ़्त लाइसेंस: Unsplash / Openverse / Wikimedia + 145 वाली CSV की R)।
+# नतीजा नई शाखा rasoi-khoj-<run_id> पर: cand/<id>/NN.webp + cand/index.json। web/ को कभी नहीं छूता — चुनना Claude करता है, आँख से जाँचकर।
+name: rasoi-khoj
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: "डिश id (कॉमा से; ख़ाली = सब)", required: false, default: "" }
+permissions:
+  contents: write
+concurrency: { group: rasoi-khoj, cancel-in-progress: false }
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install pillow
+      - name: फोटो खोजो
+        continue-on-error: true
+        timeout-minutes: 110
+        env: { IDS: "${{ github.event.inputs.ids }}" }
+        run: python3 scripts/rasoi_khoj.py . /tmp/out "$IDS"
+      - name: सहेजो
+        if: always()
+        run: |
+          cd /tmp/out
+          git init -q -b rasoi-khoj-${{ github.run_id }}; git config user.name "rasoi bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "🍛 रसोई फोटो खोज $(date -u +%F)"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rasoi-khoj-${{ github.run_id }}
