@@ -45,7 +45,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         ctx = await b.new_context(viewport={"width": 360, "height": 780}, service_workers="block", device_scale_factor=2)
-        await ctx.add_init_script("if(!sessionStorage.getItem('k')){sessionStorage.setItem('k','1');localStorage.clear()}")
+        await ctx.add_init_script("if(!sessionStorage.getItem('k')){sessionStorage.setItem('k','1');localStorage.clear()};localStorage.setItem('mh_seg','\"rasoi\"');localStorage.setItem('mh_veg','\"nonveg\"')")
         pg, T, st = await run(ctx, True)
         assert "rasoi/c/rs-butter-chicken/2-480.webp" in st, "⭐ मालिक की नंबर 1 (फोटो 2) टाइल पर, फ़ोन 2x → 480: " + st
         assert "--q:url('data:image/webp;base64," in st, "धुंधली झलक: " + st
@@ -59,7 +59,7 @@ async def main():
         await pg.screenshot(path=f"{SHOTS}/rc1-gallery.png"); await b.close()
         b = await p.chromium.launch()
         ctx = await b.new_context(viewport={"width": 360, "height": 780}, service_workers="block", device_scale_factor=1)
-        await ctx.add_init_script("if(!sessionStorage.getItem('k')){sessionStorage.setItem('k','1');localStorage.clear()}")
+        await ctx.add_init_script("if(!sessionStorage.getItem('k')){sessionStorage.setItem('k','1');localStorage.clear()};localStorage.setItem('mh_seg','\"rasoi\"');localStorage.setItem('mh_veg','\"nonveg\"')")
         pg, T, st = await run(ctx, False)
         assert "rasoi/c/" not in st and "rs-butter-chicken" in st, "सूची नहीं → पुरानी फोटो: " + st
         await pg.screenshot(path=f"{SHOTS}/rc2-fallback.png"); await b.close()

@@ -1,0 +1,1525 @@
+{
+"_note": "18-12: Claude की आँख से चुनी (बेस्टसेलर में नई मुफ़्त फोटो पहले), फिर अभी वाली ऐप-फोटो, फिर पुरानी AI फोटो। कुछ नहीं मिटा।",
+"rs-dal-tadka": [
+{
+"f": "rs-dal-tadka/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/30203314/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/30203314/"
+},
+{
+"f": "rs-dal-tadka/n04.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/33430562/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/33430562/"
+},
+{
+"f": "rs-dal-tadka/n06.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/17200447/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/17200447/"
+},
+{
+"f": "rs-dal-tadka/n08.webp",
+"src": "wikimedia",
+"lic": "CC BY-SA 4.0",
+"by": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Dal_Tadka-Delhi.jpg",
+"why": "नई — Wikimedia (मुफ़्त)",
+"key": "https://commons.wikimedia.org/wiki/File:Dal_Tadka-Delhi.jpg"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-dal-tadka.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-dal-tadka"
+}
+],
+"rs-dal-fry": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-dal-fry.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-dal-fry"
+},
+{
+"f": "rs-dal-fry/n04.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/19834445/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/19834445/"
+},
+{
+"f": "rs-dal-fry/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/12737916/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/12737916/"
+},
+{
+"f": "rs-dal-fry/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/28674561/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/28674561/"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-dal-fry.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-dal-fry"
+}
+],
+"rs-mushroom-masala": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-mushroom-masala.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-mushroom-masala"
+},
+{
+"f": "rs-mushroom-masala/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/35041661/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/35041661/"
+},
+{
+"f": "rs-mushroom-masala/n09.webp",
+"src": "wikimedia",
+"lic": "CC BY-SA 4.0",
+"by": "Preeti Tamilarasan",
+"page": "https://commons.wikimedia.org/wiki/File:Mushroom_Tikka_Masala_by_Preeti_Tamilarasan.jpg",
+"why": "नई — Wikimedia (मुफ़्त)",
+"key": "https://commons.wikimedia.org/wiki/File:Mushroom_Tikka_Masala_by_Preeti_Tamilarasan.jpg"
+},
+{
+"f": "rs-mushroom-masala/n03.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/35041660/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/35041660/"
+},
+{
+"f": "rs-mushroom-masala/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/35041663/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/35041663/"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-mushroom-masala.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-mushroom-masala"
+}
+],
+"rs-mushroom-paneer": [
+{
+"f": "rs-mushroom-paneer/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/35041660/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/35041660/"
+},
+{
+"f": "rs-mushroom-paneer/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/35041661/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/35041661/"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-mushroom-paneer.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-mushroom-paneer"
+}
+],
+"rs-mushroom-matar": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-mushroom-matar.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-mushroom-matar"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-mushroom-matar.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-mushroom-matar"
+}
+],
+"rs-mushroom-kaju-masala": [
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-mushroom-kaju-masala.jpg",
+"src": "purani-ai",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो (बड़ी HD) · ⭐ Claude का सुझाव",
+"key": "hd:rs-mushroom-kaju-masala"
+}
+],
+"rs-kaju-masala": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-kaju-masala.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-kaju-masala"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-kaju-masala.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-kaju-masala"
+}
+],
+"rs-kaju-paneer-masala": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-kaju-paneer-masala.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-kaju-paneer-masala"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-kaju-paneer-masala.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-kaju-paneer-masala"
+}
+],
+"rs-kaju-curry": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-kaju-curry.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-kaju-curry"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-kaju-curry.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-kaju-curry"
+}
+],
+"rs-matar-paneer": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-matar-paneer.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-matar-paneer"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-matar-paneer.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-matar-paneer"
+}
+],
+"rs-shahi-paneer": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-shahi-paneer.jpg",
+"src": "purani-ai",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-shahi-paneer"
+},
+{
+"f": "rs-shahi-paneer/n06.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/11115801/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/11115801/"
+},
+{
+"f": "rs-shahi-paneer/n05.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/30858402/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/30858402/"
+},
+{
+"f": "rs-shahi-paneer/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/12737799/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/12737799/"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-shahi-paneer.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-shahi-paneer"
+}
+],
+"rs-paneer-butter-masala": [
+{
+"f": "rs-paneer-butter-masala/n07.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/12737805/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/12737805/"
+},
+{
+"f": "rs-paneer-butter-masala/n06.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/9609835/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/9609835/"
+},
+{
+"f": "rs-paneer-butter-masala/n04.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/11115801/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/11115801/"
+},
+{
+"f": "rs-paneer-butter-masala/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/11188417/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/11188417/"
+},
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-paneer-butter-masala.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो",
+"key": "cur:rs-paneer-butter-masala"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-paneer-butter-masala.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-paneer-butter-masala"
+}
+],
+"rs-paneer-lababdar": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-paneer-lababdar.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-paneer-lababdar"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-paneer-lababdar.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-paneer-lababdar"
+}
+],
+"rs-paneer-bhurji": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-paneer-bhurji.jpg",
+"src": "purani-ai",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-paneer-bhurji"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-paneer-bhurji.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-paneer-bhurji"
+}
+],
+"rs-paneer-handi": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-paneer-handi.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-paneer-handi"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-paneer-handi.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-paneer-handi"
+}
+],
+"rs-paneer-masala": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-paneer-masala.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-paneer-masala"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-paneer-masala.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-paneer-masala"
+}
+],
+"rs-kadai-paneer": [
+{
+"f": "rs-kadai-paneer/n05.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/30858402/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/30858402/"
+},
+{
+"f": "rs-kadai-paneer/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/12737816/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/12737816/"
+},
+{
+"f": "rs-kadai-paneer/n03.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/5127316/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/5127316/"
+},
+{
+"f": "rs-kadai-paneer/n04.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/29685056/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/29685056/"
+},
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-kadai-paneer.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो",
+"key": "cur:rs-kadai-paneer"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-kadai-paneer.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-kadai-paneer"
+}
+],
+"rs-mix-veg": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-mix-veg.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-mix-veg"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-mix-veg.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-mix-veg"
+}
+],
+"rs-sev-tamatar": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-sev-tamatar.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-sev-tamatar"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-sev-tamatar.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-sev-tamatar"
+}
+],
+"rs-manchurian-gravy": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-manchurian-gravy.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-manchurian-gravy"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-manchurian-gravy.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-manchurian-gravy"
+}
+],
+"rs-manchurian-dry": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-manchurian-dry.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-manchurian-dry"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-manchurian-dry.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-manchurian-dry"
+}
+],
+"rs-paneer-tikka": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-paneer-tikka.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-paneer-tikka"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-paneer-tikka.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-paneer-tikka"
+}
+],
+"rs-chilli-paneer-gravy": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-chilli-paneer-gravy.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-chilli-paneer-gravy"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-chilli-paneer-gravy.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-chilli-paneer-gravy"
+}
+],
+"rs-chilli-paneer-dry": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-chilli-paneer-dry.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-chilli-paneer-dry"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-chilli-paneer-dry.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-chilli-paneer-dry"
+}
+],
+"rs-paneer-malai-tikka": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-paneer-malai-tikka.jpg",
+"src": "purani-ai",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-paneer-malai-tikka"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-paneer-malai-tikka.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-paneer-malai-tikka"
+}
+],
+"rs-paneer-hariyali-tikka": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-paneer-hariyali-tikka.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-paneer-hariyali-tikka"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-paneer-hariyali-tikka.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-paneer-hariyali-tikka"
+}
+],
+"rs-kadai-chicken": [
+{
+"f": "rs-kadai-chicken/n04.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/29685081/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/29685081/"
+},
+{
+"f": "rs-kadai-chicken/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/29684985/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/29684985/"
+},
+{
+"f": "rs-kadai-chicken/n05.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/5410422/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/5410422/"
+},
+{
+"f": "rs-kadai-chicken/n06.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/35532821/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/35532821/"
+},
+{
+"f": "rs-kadai-chicken/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/29685076/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/29685076/"
+},
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-kadai-chicken.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो",
+"key": "cur:rs-kadai-chicken"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-kadai-chicken.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-kadai-chicken"
+}
+],
+"rs-chicken-curry": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-chicken-curry.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-chicken-curry"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-chicken-curry.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-chicken-curry"
+}
+],
+"rs-chicken-handi": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-chicken-handi.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-chicken-handi"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-chicken-handi.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-chicken-handi"
+}
+],
+"rs-masala-chicken": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-masala-chicken.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-masala-chicken"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-masala-chicken.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-masala-chicken"
+}
+],
+"rs-garlic-chicken": [
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-garlic-chicken.jpg",
+"src": "purani-ai",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो (बड़ी HD) · ⭐ Claude का सुझाव",
+"key": "hd:rs-garlic-chicken"
+}
+],
+"rs-butter-chicken": [
+{
+"f": "rs-butter-chicken/n11.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/9609844/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/9609844/"
+},
+{
+"f": "rs-butter-chicken/n14.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/7625056/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/7625056/"
+},
+{
+"f": "rs-butter-chicken/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/40262820/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/40262820/"
+},
+{
+"f": "rs-butter-chicken/n10.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/29685054/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/29685054/"
+},
+{
+"f": "rs-butter-chicken/n08.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/35158690/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/35158690/"
+},
+{
+"f": "rs-butter-chicken/n05.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/40262818/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/40262818/"
+},
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-butter-chicken.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो",
+"key": "cur:rs-butter-chicken"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-butter-chicken.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-butter-chicken"
+}
+],
+"rs-desi-chicken-half": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-desi-chicken-half.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-desi-chicken-half"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-desi-chicken-half.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-desi-chicken-half"
+}
+],
+"rs-desi-chicken-full": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-desi-chicken-full.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-desi-chicken-full"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-desi-chicken-full.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-desi-chicken-full"
+}
+],
+"rs-chilli-chicken-dry": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-chilli-chicken-dry.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-chilli-chicken-dry"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-chilli-chicken-dry.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-chilli-chicken-dry"
+}
+],
+"rs-chicken-chilli-gravy": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-chicken-chilli-gravy.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-chicken-chilli-gravy"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-chicken-chilli-gravy.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-chicken-chilli-gravy"
+}
+],
+"rs-tandoori-chicken-plate": [
+{
+"f": "rs-tandoori-chicken-plate/n05.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/31771054/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/31771054/"
+},
+{
+"f": "rs-tandoori-chicken-plate/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/20371525/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/20371525/"
+},
+{
+"f": "rs-tandoori-chicken-plate/n06.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/9738994/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/9738994/"
+},
+{
+"f": "rs-tandoori-chicken-plate/n04.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/12737811/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/12737811/"
+},
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-tandoori-chicken-plate.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो",
+"key": "cur:rs-tandoori-chicken-plate"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-tandoori-chicken-plate.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-tandoori-chicken-plate"
+}
+],
+"rs-tandoori-chicken-half": [
+{
+"f": "rs-tandoori-chicken-half/n07.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/9609836/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/9609836/"
+},
+{
+"f": "rs-tandoori-chicken-half/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/20371525/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/20371525/"
+},
+{
+"f": "rs-tandoori-chicken-half/n11.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/31771054/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/31771054/"
+},
+{
+"f": "rs-tandoori-chicken-half/n12.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/9738994/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/9738994/"
+},
+{
+"f": "rs-tandoori-chicken-half/n06.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/29173124/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/29173124/"
+},
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-tandoori-chicken-half.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो",
+"key": "cur:rs-tandoori-chicken-half"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-tandoori-chicken-half.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-tandoori-chicken-half"
+}
+],
+"rs-tandoori-chicken-full": [
+{
+"f": "rs-tandoori-chicken-full/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/20371525/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/20371525/"
+},
+{
+"f": "rs-tandoori-chicken-full/n06.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/29173119/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/29173119/"
+},
+{
+"f": "rs-tandoori-chicken-full/n07.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/9738994/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/9738994/"
+},
+{
+"f": "rs-tandoori-chicken-full/n05.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/12737811/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/12737811/"
+},
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-tandoori-chicken-full.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो",
+"key": "cur:rs-tandoori-chicken-full"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-tandoori-chicken-full.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-tandoori-chicken-full"
+}
+],
+"rs-chicken-tikka": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-chicken-tikka.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-chicken-tikka"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-chicken-tikka.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-chicken-tikka"
+}
+],
+"rs-chicken-hariyali-tikka": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-chicken-hariyali-tikka.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-chicken-hariyali-tikka"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-chicken-hariyali-tikka.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-chicken-hariyali-tikka"
+}
+],
+"rs-chicken-fried-rice": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-chicken-fried-rice.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-chicken-fried-rice"
+}
+],
+"rs-plain-tandoori-roti": [
+{
+"f": "rs-plain-tandoori-roti/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/flatbread-on-wooden-plate-12737800/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/flatbread-on-wooden-plate-12737800/"
+},
+{
+"f": "rs-plain-tandoori-roti/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/1117862/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/1117862/"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-plain-tandoori-roti.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-plain-tandoori-roti"
+}
+],
+"rs-butter-tandoori-roti": [
+{
+"f": "rs-butter-tandoori-roti/n03.webp",
+"src": "wikimedia",
+"lic": "CC BY-SA 4.0",
+"by": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Butter_Tandoori_Roti.jpg",
+"why": "नई — Wikimedia (मुफ़्त) · ⭐ Claude का सुझाव",
+"key": "https://commons.wikimedia.org/wiki/File:Butter_Tandoori_Roti.jpg"
+},
+{
+"f": "rs-butter-tandoori-roti/n02.webp",
+"src": "wikimedia",
+"lic": "CC BY-SA 4.0",
+"by": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Butter-tandoori-roti.jpg",
+"why": "नई — Wikimedia (मुफ़्त)",
+"key": "https://commons.wikimedia.org/wiki/File:Butter-tandoori-roti.jpg"
+},
+{
+"f": "rs-butter-tandoori-roti/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/1117862/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/1117862/"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-butter-tandoori-roti.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-butter-tandoori-roti"
+}
+],
+"rs-plain-naan": [
+{
+"f": "rs-plain-naan/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/12737664/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/12737664/"
+},
+{
+"f": "rs-plain-naan/n05.webp",
+"src": "wikimedia",
+"lic": "CC0",
+"by": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Plain_Naan_-_Gurkha_Kitchen_2025-10-17.jpg",
+"why": "नई — Wikimedia (मुफ़्त)",
+"key": "https://commons.wikimedia.org/wiki/File:Plain_Naan_-_Gurkha_Kitchen_2025-10-17.jpg"
+},
+{
+"f": "rs-plain-naan/n03.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/6183640/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/6183640/"
+},
+{
+"f": "rs-plain-naan/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/1117862/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/1117862/"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-plain-naan.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-plain-naan"
+}
+],
+"rs-butter-naan": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-butter-naan.jpg",
+"src": "purani-ai",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-butter-naan"
+},
+{
+"f": "rs-butter-naan/n03.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/12737664/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/12737664/"
+},
+{
+"f": "rs-butter-naan/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/6183640/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/6183640/"
+},
+{
+"f": "rs-butter-naan/n05.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/12737662/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/12737662/"
+},
+{
+"f": "rs-butter-naan/n16.webp",
+"src": "wikimedia",
+"lic": "CC BY-SA 2.5",
+"by": "OpenCage",
+"page": "https://commons.wikimedia.org/wiki/File:Naan_shiva.jpg",
+"why": "नई — Wikimedia (मुफ़्त)",
+"key": "https://commons.wikimedia.org/wiki/File:Naan_shiva.jpg"
+},
+{
+"f": "rs-butter-naan/n09.webp",
+"src": "wikimedia",
+"lic": "CC BY-SA 4.0",
+"by": "Ganesh Mohan T",
+"page": "https://commons.wikimedia.org/wiki/File:Butter_Naan_2.jpg",
+"why": "नई — Wikimedia (मुफ़्त)",
+"key": "https://commons.wikimedia.org/wiki/File:Butter_Naan_2.jpg"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-butter-naan.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-butter-naan"
+}
+],
+"rs-garlic-naan": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-garlic-naan.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-garlic-naan"
+},
+{
+"f": "rs-garlic-naan/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/38579059/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/38579059/"
+},
+{
+"f": "rs-garlic-naan/n03.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/12737802/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/12737802/"
+},
+{
+"f": "rs-garlic-naan/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/35066813/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/35066813/"
+},
+{
+"f": "rs-garlic-naan/n06.webp",
+"src": "wikimedia",
+"lic": "CC BY 4.0",
+"by": "ノボホショコロトソ",
+"page": "https://commons.wikimedia.org/wiki/File:Cheese_naan_and_Garlic_naan.jpg",
+"why": "नई — Wikimedia (मुफ़्त)",
+"key": "https://commons.wikimedia.org/wiki/File:Cheese_naan_and_Garlic_naan.jpg"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-garlic-naan.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-garlic-naan"
+}
+],
+"rs-lachha-paratha": [
+{
+"f": "rs-lachha-paratha/n03.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/top-view-of-lachha-bread-20446390/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/top-view-of-lachha-bread-20446390/"
+},
+{
+"f": "rs-lachha-paratha/n05.webp",
+"src": "wikimedia",
+"lic": "CC BY-SA 2.0",
+"by": "Sonia Goyal",
+"page": "https://commons.wikimedia.org/wiki/File:Lachha-paratha.jpg",
+"why": "नई — Wikimedia (मुफ़्त)",
+"key": "https://commons.wikimedia.org/wiki/File:Lachha-paratha.jpg"
+},
+{
+"f": "rs-lachha-paratha/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/35066811/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/35066811/"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-lachha-paratha.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-lachha-paratha"
+}
+],
+"rs-jeera-rice": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-jeera-rice.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-jeera-rice"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-jeera-rice.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-jeera-rice"
+}
+],
+"rs-fried-rice": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-fried-rice.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-fried-rice"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-fried-rice.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-fried-rice"
+}
+],
+"rs-veg-pulao": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-veg-pulao.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-veg-pulao"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-veg-pulao.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-veg-pulao"
+}
+],
+"rs-plain-rice": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-plain-rice.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-plain-rice"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-plain-rice.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-plain-rice"
+}
+],
+"rs-veg-biryani": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-veg-biryani.jpg",
+"src": "purani-ai",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-veg-biryani"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-veg-biryani.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-veg-biryani"
+}
+],
+"rs-chicken-biryani": [
+{
+"f": "rs-chicken-biryani/n12.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/9609840/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/9609840/"
+},
+{
+"f": "rs-chicken-biryani/n09.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/9609860/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/9609860/"
+},
+{
+"f": "rs-chicken-biryani/n02.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/39536492/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/39536492/"
+},
+{
+"f": "rs-chicken-biryani/n05.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/39536491/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/39536491/"
+},
+{
+"f": "rs-chicken-biryani/n10.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/7469283/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/7469283/"
+},
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-chicken-biryani.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो",
+"key": "cur:rs-chicken-biryani"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-chicken-biryani.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-chicken-biryani"
+}
+],
+"rs-hyderabadi-chicken-biryani": [
+{
+"f": "rs-hyderabadi-chicken-biryani/n06.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/delicious-hyderabadi-biryani-with-side-dishes-35287418/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/delicious-hyderabadi-biryani-with-side-dishes-35287418/"
+},
+{
+"f": "rs-hyderabadi-chicken-biryani/n03.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/28674660/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/28674660/"
+},
+{
+"f": "rs-hyderabadi-chicken-biryani/n01.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/16020573/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/16020573/"
+},
+{
+"f": "rs-hyderabadi-chicken-biryani/n04.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/36652961/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/36652961/"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-hyderabadi-chicken-biryani.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-hyderabadi-chicken-biryani"
+}
+],
+"rs-chicken-dum-biryani": [
+{
+"f": "rs-chicken-dum-biryani/n04.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/20642812/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी · ⭐ Claude का सुझाव",
+"key": "https://www.pexels.com/photo/20642812/"
+},
+{
+"f": "rs-chicken-dum-biryani/n03.webp",
+"src": "pexels",
+"lic": "Pexels License",
+"by": "",
+"page": "https://www.pexels.com/photo/23830980/",
+"why": "नई — Pexels (मुफ़्त), रेस्टोरेंट जैसी",
+"key": "https://www.pexels.com/photo/23830980/"
+},
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-chicken-dum-biryani.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो",
+"key": "cur:rs-chicken-dum-biryani"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-chicken-dum-biryani.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-chicken-dum-biryani"
+}
+],
+"rs-fish-curry": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-fish-curry.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-fish-curry"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-fish-curry.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-fish-curry"
+}
+],
+"rs-fish-masala": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-fish-masala.jpg",
+"src": "purani-ai",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-fish-masala"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-fish-masala.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-fish-masala"
+}
+],
+"rs-green-salad": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-green-salad.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-green-salad"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-green-salad.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-green-salad"
+}
+],
+"rs-dahi": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-dahi.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-dahi"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-dahi.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-dahi"
+}
+],
+"rs-mix-veg-raita": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-mix-veg-raita.jpg",
+"src": "perplexity",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-mix-veg-raita"
+}
+],
+"rs-water-bottle": [
+{
+"f": "/home/claude/177-mh-/web/order/rasoi/rs-water-bottle.jpg",
+"src": "purani-ai",
+"why": "अभी (18-12 तक) ऐप/ऑर्डर-पेज वाली मुख्य फोटो · ⭐ Claude का सुझाव",
+"key": "cur:rs-water-bottle"
+},
+{
+"f": "/home/claude/marwar-rasoi-app/docs/photo-hd/rs-water-bottle.jpg",
+"src": "purani-ai",
+"why": "पुरानी AI फोटो (मारवाड़ ऐप की HD)",
+"key": "hd:rs-water-bottle"
+}
+]
+}
