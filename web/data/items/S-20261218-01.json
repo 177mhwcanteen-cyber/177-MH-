@@ -1,0 +1,141 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261218-01",
+ "date": "2026-12-18",
+ "by": "विक्रम जी",
+ "note": "फोटो बदली 2026-12-18: sab-baaki-faisla-18-12.json की जाँची हुई कंपनी फोटो अब मुख्य — upd ph; पुरानी web/order/g/<id>_old.jpg में",
+ "items": [
+  {
+   "id": "b8901262151931",
+   "name": "AMUL KADAI DOODH BOTTLE",
+   "short": "AMUL KADAI DOODH BOTTLE",
+   "upd": {
+    "ph": {
+     "from": "68b01552",
+     "to": "93420121"
+    }
+   }
+  },
+  {
+   "id": "g-zodiac-comb-5in",
+   "name": "ZODIAC COMB 5 INCH",
+   "short": "ZODIAC COMB 5 INCH",
+   "upd": {
+    "ph": {
+     "from": "d8c02a85",
+     "to": "9a9803d7"
+    }
+   }
+  },
+  {
+   "id": "b8901262176545",
+   "name": "AMUL BADSHAHI KULFI 60 ML",
+   "short": "AMUL BADSHAHI KULFI 60 M",
+   "upd": {
+    "ph": {
+     "from": [
+      "d78a53ae",
+      "b07de592"
+     ],
+     "to": "c3aea159"
+    }
+   }
+  },
+  {
+   "id": "b8901262070454",
+   "name": "AMUL DARK CHOCOLATE 55% 35 G",
+   "short": "AMUL DARK CHOCOLATE 55% ",
+   "upd": {
+    "ph": {
+     "from": [
+      "cfeb56e7",
+      "e43648ca"
+     ],
+     "to": "29ae92b9"
+    }
+   }
+  },
+  {
+   "id": "b709351303876",
+   "name": "SABUT LAL MIRCH PACKET",
+   "short": "SABUT LAL MIRCH PACKET",
+   "upd": {
+    "ph": {
+     "from": [
+      "72121641",
+      "9d0126fe"
+     ],
+     "to": "dece2922"
+    }
+   }
+  },
+  {
+   "id": "b8904389815809",
+   "name": "SHAPE GLUE STICK 8G",
+   "short": "SHAPE GLUE STICK 8G",
+   "upd": {
+    "ph": {
+     "from": "61258c4c",
+     "to": "76d928ce"
+    }
+   }
+  },
+  {
+   "id": "g-kansuee-double-sided-foam-tape-pack-24",
+   "name": "KANSUEE DOUBLE SIDED FOAM TAPE PACK (24 PC)",
+   "short": "KANSUEE DOUBLE SIDED FOA",
+   "upd": {
+    "ph": {
+     "from": "51340c1d",
+     "to": "f2adb071"
+    }
+   }
+  },
+  {
+   "id": "b6953571251873",
+   "name": "ZUIXUA WHITE MARKER PEN",
+   "short": "ZUIXUA WHITE MARKER PEN",
+   "upd": {
+    "ph": {
+     "from": "cf2615e3",
+     "to": "a46bc83e"
+    }
+   }
+  },
+  {
+   "id": "g-goldex-exel-ball-pen-pc",
+   "name": "GOLDEX EXEL BALL PEN",
+   "short": "GOLDEX EXEL BALL PEN",
+   "upd": {
+    "ph": {
+     "from": "b1ca7a87",
+     "to": "9def3c7c"
+    }
+   }
+  },
+  {
+   "id": "b8904146803186",
+   "name": "GOLDEX EXEL BALL PEN (5 PC)",
+   "short": "GOLDEX EXEL BALL PEN (5 ",
+   "upd": {
+    "ph": {
+     "from": "b1ca7a87",
+     "to": "68f68ef0"
+    }
+   }
+  },
+  {
+   "id": "g-flair-springo-ball-pen-pc",
+   "name": "FLAIR SPRINGO BALL PEN",
+   "short": "FLAIR SPRINGO BALL PEN",
+   "upd": {
+    "ph": {
+     "from": "e135e866",
+     "to": "f88402a3"
+    }
+   }
+  }
+ ]
+}
