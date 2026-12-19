@@ -1,0 +1,1325 @@
+{
+ "b8980800494327": {
+  "name": "TAPARIA POHA 1KG",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-ruhi-poha-1kg": {
+  "name": "RUHI PREMIUM POHA 1KG",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-ruhi-soya-chunks-500g": {
+  "name": "RUHI SOYA CHUNKS 500G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901786065004": {
+  "name": "EVEREST CHAAT MASALA 500 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/206776_5-everest-masala-chaat-500-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/206776/everest-masala-chaat-500-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.3,
+    "dh": "596369616349496d",
+    "sha": "4cdc8e93"
+   },
+   {
+    "k": 2,
+    "url": "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-2.png",
+    "page": "https://www.everestspices.com/products/chaat-masala/",
+    "host": "www.everestspices.com",
+    "w": 700,
+    "h": 1026,
+    "kb": 39.8,
+    "dh": "232727272b333317",
+    "sha": "486c9ecd"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/206776_1-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_2-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_3-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_4-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_6-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_7-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_8-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_5.jpg": "दोहरी (पहले से है)",
+   "https://www.everestspices.com/products/chaat-masala/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/206776/everest-masala-chaat-500-g-carton/": "bbassets CDN",
+   "https://www.everestspices.com/products/chaat-masala/": "3 फोटो-लिंक"
+  }
+ },
+ "b8906061250168": {
+  "name": "VIBHOR PREMIUM KACHI GHANI MUSTARD OIL 800 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://vibhorfoods.com/storage/media/product/image/kachi-ghani-list-1765473682.webp",
+    "page": "https://vibhorfoods.com/product/kachi-ghani-mustard-oil",
+    "host": "vibhorfoods.com",
+    "w": 667,
+    "h": 833,
+    "kb": 39.6,
+    "dh": "33171e1e0e0e0e23",
+    "sha": "901bfbd5"
+   }
+  ],
+  "rej": {
+   "https://vibhorfoods.com/path-to-image/kachi-ghani-mustard-oil.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://vibhorfoods.com/product/kachi-ghani-mustard-oil": "2 फोटो-लिंक"
+  }
+ },
+ "b8906015342468": {
+  "name": "EVEREST ROOH-E-TASQEEN SYRUP 750 ML",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901262071246": {
+  "name": "AMUL CHOCOLATE SYRUP 250 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/1246/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262071246",
+    "host": "world.openfoodfacts.org",
+    "w": 1766,
+    "h": 1024,
+    "kb": 39.3,
+    "dh": "0001014145010300",
+    "sha": "fd896f88"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/1246/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262071246",
+    "host": "world.openfoodfacts.org",
+    "w": 1807,
+    "h": 1416,
+    "kb": 38.7,
+    "dh": "1d61616161610303",
+    "sha": "de5e747b"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/126/207/1246/front_en.3.full.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/126/207/1246/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.amul.com/products/amul-chocolatesyrub-info.php": "HTTP 404"
+  }
+ },
+ "b8906030065502": {
+  "name": "FRUTIN'S CHILLI FLAKES 40 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906030065496": {
+  "name": "FRUTIN'S OREGANO LEAVES 30 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906030065519": {
+  "name": "FRUTIN'S PIZZA SPICE MIX 50 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-wheel-brand-kewra-wb-food-essence-20-ml": {
+  "name": "WHEEL BRAND KEWRA WB FOOD ESSENCE 20 ML",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-wheel-brand-white-rose-food-essence-20-m": {
+  "name": "WHEEL BRAND WHITE ROSE FOOD ESSENCE 20 ML",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-everest-chaat-masala-500g": {
+  "name": "EVEREST CHAAT MASALA 500G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/206776_5-everest-masala-chaat-500-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/206776/everest-masala-chaat-500-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.3,
+    "dh": "596369616349496d",
+    "sha": "4cdc8e93"
+   },
+   {
+    "k": 2,
+    "url": "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-2.png",
+    "page": "https://www.everestspices.com/products/chaat-masala/",
+    "host": "www.everestspices.com",
+    "w": 700,
+    "h": 1026,
+    "kb": 39.8,
+    "dh": "232727272b333317",
+    "sha": "486c9ecd"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/206776_1-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_2-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_3-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_4-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_6-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_7-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_8-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_5.jpg": "दोहरी (पहले से है)",
+   "https://www.everestspices.com/products/chaat-masala/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/206776/everest-masala-chaat-500-g-carton/": "bbassets CDN",
+   "https://www.everestspices.com/products/chaat-masala/": "3 फोटो-लिंक"
+  }
+ },
+ "b8901786240500": {
+  "name": "EVEREST CUMIN (JEERA) POWDER 50 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/30002394_4-everest-cumin-powder-50-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/30002394/everest-cumin-powder-50-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.9,
+    "dh": "2d2f6d6d6d2d6d6d",
+    "sha": "2648dd3d"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/624/0500/front_en.5.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786240500",
+    "host": "world.openfoodfacts.org",
+    "w": 2176,
+    "h": 4160,
+    "kb": 37.0,
+    "dh": "0e1e1e161616161e",
+    "sha": "b812e98e"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/624/0500/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786240500",
+    "host": "world.openfoodfacts.org",
+    "w": 4160,
+    "h": 2176,
+    "kb": 39.7,
+    "dh": "00230929090f4400",
+    "sha": "d83c1bf6"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30002394_1-everest-cumin-powder-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_2-everest-cumin-powder-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_3-everest-cumin-powder-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_5-everest-cumin-powder-50-g-carton.jpg": "सामान का हिस्सा 432px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_6-everest-cumin-powder-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_7-everest-cumin-powder-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_8-everest-cumin-powder-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_4.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_5.jpg": "सामान का हिस्सा 432px — छोटा"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/30002394/everest-cumin-powder-50-g-carton/": "bbassets CDN"
+  }
+ },
+ "b8901786270507": {
+  "name": "EVEREST DRY MANGO (AMCHUR) POWDER 50 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/30002499_4-everest-powder-dry-mango-50-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/30002499/everest-powder-dry-mango-50-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.3,
+    "dh": "2f2c6d6d2d292d65",
+    "sha": "ddfe3e71"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/627/0507/front_en.6.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786270507",
+    "host": "world.openfoodfacts.org",
+    "w": 1721,
+    "h": 2510,
+    "kb": 39.0,
+    "dh": "3f3b233333233333",
+    "sha": "b815cc06"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/627/0507/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786270507",
+    "host": "world.openfoodfacts.org",
+    "w": 1413,
+    "h": 462,
+    "kb": 37.3,
+    "dh": "0000405224000000",
+    "sha": "b058a47a"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30002499_1-everest-powder-dry-mango-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_2-everest-powder-dry-mango-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_3-everest-powder-dry-mango-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_5-everest-powder-dry-mango-50-g-carton.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_6-everest-powder-dry-mango-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_7-everest-powder-dry-mango-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_8-everest-powder-dry-mango-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_4.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_5.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://images.openfoodfacts.org/images/products/890/178/627/0507/1.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/178/627/0507/3.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/30002499/everest-powder-dry-mango-50-g-carton/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/everest-dry-mango-powder-spice-amchur-12W8JVV0T4": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8901786410507": {
+  "name": "EVEREST KASHMIRILAL CHILLI POWDER 50 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40059446_4-everest-powder-kashmirilal-chilli-50-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40059446/everest-powder-kashmirilal-chilli-50-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.5,
+    "dh": "2d27672b2d292d6d",
+    "sha": "6ca4425d"
+   },
+   {
+    "k": 2,
+    "url": "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-31.png",
+    "page": "https://www.everestspices.com/products/kashmirilal-chilli-powder/",
+    "host": "www.everestspices.com",
+    "w": 700,
+    "h": 1026,
+    "kb": 37.7,
+    "dh": "1f0f2b2b23233317",
+    "sha": "ccdb80bd"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/641/0507/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786410507",
+    "host": "world.openfoodfacts.org",
+    "w": 2198,
+    "h": 4096,
+    "kb": 38.9,
+    "dh": "160e0f0f0307060e",
+    "sha": "fb4480e0"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40059446_1-everest-powder-kashmirilal-chilli-50-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_2-everest-powder-kashmirilal-chilli-50-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_3-everest-powder-kashmirilal-chilli-50-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_5-everest-powder-kashmirilal-chilli-50-g.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_6-everest-powder-kashmirilal-chilli-50-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_7-everest-powder-kashmirilal-chilli-50-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_8-everest-powder-kashmirilal-chilli-50-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_4.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_5.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.everestspices.com/products/kashmirilal-chilli-powder/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली",
+   "https://images.openfoodfacts.org/images/products/890/178/641/0507/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40059446/everest-powder-kashmirilal-chilli-50-g/": "bbassets CDN",
+   "https://www.everestspices.com/products/kashmirilal-chilli-powder/": "3 फोटो-लिंक"
+  }
+ },
+ "b8901786091003": {
+  "name": "EVEREST CHHOLE MASALA 100 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/268078_3-everest-chhole-masala-100-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.5,
+    "dh": "2727676161692965",
+    "sha": "9098353f"
+   },
+   {
+    "k": 2,
+    "url": "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-3.png",
+    "page": "https://www.everestspices.com/products/chhole-masala/",
+    "host": "www.everestspices.com",
+    "w": 700,
+    "h": 1026,
+    "kb": 39.4,
+    "dh": "230f273f0b133317",
+    "sha": "2e9488f7"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/609/1003/front_en.8.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786091003",
+    "host": "world.openfoodfacts.org",
+    "w": 4160,
+    "h": 2176,
+    "kb": 38.7,
+    "dh": "00613153494d6700",
+    "sha": "cf8b08d7"
+   },
+   {
+    "k": 4,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/609/1003/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786091003",
+    "host": "world.openfoodfacts.org",
+    "w": 1908,
+    "h": 3051,
+    "kb": 37.4,
+    "dh": "0f1f1f0b0333231f",
+    "sha": "0fb2711a"
+   },
+   {
+    "k": 5,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/609/1003/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786091003",
+    "host": "world.openfoodfacts.org",
+    "w": 761,
+    "h": 2952,
+    "kb": 38.7,
+    "dh": "0c0c0c0c0c0c0c0c",
+    "sha": "8cdca142"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/268078_1-everest-chhole-masala-100-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268078_2-everest-chhole-masala-100-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268078_4-everest-chhole-masala-100-g-carton.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/268078_5-everest-chhole-masala-100-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268078_6-everest-chhole-masala-100-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268078_7-everest-chhole-masala-100-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268078_8-everest-chhole-masala-100-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268078_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268078_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268078_3.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/268078_4.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/268078_5.jpg": "HTTP 404",
+   "https://www.everestspices.com/products/chhole-masala/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली",
+   "https://images.openfoodfacts.org/images/products/890/178/609/1003/3.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/": "bbassets CDN",
+   "https://www.jiomart.com/product/everest-chhole-masala-100-g-mffn6i-7534808": "पेज पर फोटो नहीं",
+   "https://www.swiggy.com/instamart/p/everest-chole-masala-P5K5WZWOK7": "पेज पर फोटो नहीं",
+   "https://www.everestspices.com/products/chhole-masala/": "3 फोटो-लिंक"
+  }
+ },
+ "b8901786160501": {
+  "name": "EVEREST CHICKEN MASALA 50 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/268076_2-everest-chicken-masala-50-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/268076/everest-chicken-masala-50-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.5,
+    "dh": "2d21656d6d696961",
+    "sha": "c41b7cf2"
+   },
+   {
+    "k": 2,
+    "url": "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-4.png",
+    "page": "https://www.everestspices.com/products/chicken-masala/",
+    "host": "www.everestspices.com",
+    "w": 700,
+    "h": 1026,
+    "kb": 37.5,
+    "dh": "231717370f333317",
+    "sha": "a8610714"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/616/0501/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786160501",
+    "host": "world.openfoodfacts.org",
+    "w": 2000,
+    "h": 2666,
+    "kb": 36.6,
+    "dh": "233b3b3939393b3b",
+    "sha": "f5f6e1c6"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/268076_1-everest-chicken-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268076_3-everest-chicken-masala-50-g-carton.jpg": "सामान का हिस्सा 432px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/268076_4-everest-chicken-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268076_5-everest-chicken-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268076_6-everest-chicken-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268076_7-everest-chicken-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268076_8-everest-chicken-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268076_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268076_2.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/268076_3.jpg": "सामान का हिस्सा 432px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/268076_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268076_5.jpg": "HTTP 404",
+   "https://www.everestspices.com/products/chicken-masala/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली",
+   "https://images.openfoodfacts.org/images/products/890/178/616/0501/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/268076/everest-chicken-masala-50-g-carton/": "bbassets CDN",
+   "https://www.jiomart.com/p/groceries/everest-chicken-masala-50-g/490000089": "पेज पर फोटो नहीं",
+   "https://www.everestspices.com/products/chicken-masala/": "3 फोटो-लिंक"
+  }
+ },
+ "b8901786100507": {
+  "name": "EVEREST GARAM MASALA 50 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/268012_2-everest-garam-masala-50-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/268012/everest-garam-masala-50-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.7,
+    "dh": "2f29654d6b63632f",
+    "sha": "4856c6ef"
+   },
+   {
+    "k": 2,
+    "url": "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-12.png",
+    "page": "https://www.everestspices.com/products/garam-masala/",
+    "host": "www.everestspices.com",
+    "w": 700,
+    "h": 1026,
+    "kb": 38.3,
+    "dh": "170b0f0f1f0f1717",
+    "sha": "b8df914f"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/610/0507/front_en.4.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786100507",
+    "host": "world.openfoodfacts.org",
+    "w": 2176,
+    "h": 4160,
+    "kb": 37.0,
+    "dh": "1e1616162e26160e",
+    "sha": "3413a185"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/268012_1-everest-garam-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268012_3-everest-garam-masala-50-g-carton.jpg": "सामान का हिस्सा 432px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/268012_4-everest-garam-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268012_5-everest-garam-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268012_6-everest-garam-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268012_7-everest-garam-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268012_8-everest-garam-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268012_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268012_2.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/268012_3.jpg": "सामान का हिस्सा 432px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/268012_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268012_5.jpg": "HTTP 404",
+   "https://www.everestspices.com/products/garam-masala/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली",
+   "https://images.openfoodfacts.org/images/products/890/178/610/0507/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/268012/everest-garam-masala-50-g-carton/": "bbassets CDN",
+   "https://www.everestspices.com/products/garam-masala/": "3 फोटो-लिंक"
+  }
+ },
+ "b8901786060504": {
+  "name": "EVEREST CHAAT MASALA 50 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/268002_3-everest-chaat-masala-50-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/268002/everest-chaat-masala-50-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.0,
+    "dh": "29297931236d2921",
+    "sha": "43a5ec46"
+   },
+   {
+    "k": 2,
+    "url": "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-2.png",
+    "page": "https://www.everestspices.com/products/chaat-masala/",
+    "host": "www.everestspices.com",
+    "w": 700,
+    "h": 1026,
+    "kb": 39.8,
+    "dh": "232727272b333317",
+    "sha": "486c9ecd"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/606/0504/front_en.15.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786060504",
+    "host": "world.openfoodfacts.org",
+    "w": 4083,
+    "h": 6175,
+    "kb": 39.9,
+    "dh": "2303030307232303",
+    "sha": "540a3c1d"
+   },
+   {
+    "k": 4,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/606/0504/4.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786060504",
+    "host": "world.openfoodfacts.org",
+    "w": 2511,
+    "h": 4304,
+    "kb": 37.8,
+    "dh": "07031313131b3317",
+    "sha": "f961d4c3"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/268002_1-everest-chaat-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268002_2-everest-chaat-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268002_4-everest-chaat-masala-50-g-carton.jpg": "सामान का हिस्सा 432px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/268002_5-everest-chaat-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268002_6-everest-chaat-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268002_7-everest-chaat-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268002_8-everest-chaat-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268002_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268002_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268002_3.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/268002_4.jpg": "सामान का हिस्सा 432px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/268002_5.jpg": "HTTP 404",
+   "https://www.everestspices.com/products/chaat-masala/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली",
+   "https://images.openfoodfacts.org/images/products/890/178/606/0504/1.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/606/0504/2.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/606/0504/3.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/268002/everest-chaat-masala-50-g-carton/": "bbassets CDN",
+   "https://www.everestspices.com/products/chaat-masala/": "3 फोटो-लिंक"
+  }
+ },
+ "b8906015345056": {
+  "name": "EVERPLUS HOME STYLE MIXED PICKLE 4.5 KG JAR",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906030060583": {
+  "name": "FRUTIN'S GREEN CHILLI SAUCE 650 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906030060590": {
+  "name": "FRUTIN'S SOYA SAUCE 650 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906079510797": {
+  "name": "20-20 HEALTHY TRAIL MIX 200 G JAR",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906079510261": {
+  "name": "20-20 CASHEW CHOICE PREMIUM QUALITY 250 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-vinayak-cashews-w320-250-g": {
+  "name": "VINAYAK CASHEWS W320 250 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8908004942529": {
+  "name": "TAPARIA ATTA 5KG",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906015342345": {
+  "name": "EVEREST SOYA DRESSING CULINARY SAUCE 750 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-gayatri-lahsun-achar-garlic-pickle-300-g": {
+  "name": "GAYATRI LAHSUN ACHAR (GARLIC PICKLE) 300 G JAR",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8903553645433": {
+  "name": "RAM BANDHU MIXED PICKLE 200 G JAR",
+  "files": [],
+  "rej": {},
+  "pages": {
+   "https://www.swiggy.com/instamart/p/ram-bandhu-mixed-pickle-PGNHHNYWJ9": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8903553645495": {
+  "name": "RAM BANDHU MIXED PICKLE 500 G JAR",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/355/364/5495/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8903553645495",
+    "host": "world.openfoodfacts.org",
+    "w": 2076,
+    "h": 4608,
+    "kb": 38.1,
+    "dh": "1e1e1e16160e1e1e",
+    "sha": "191453f8"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/355/364/5495/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.swiggy.com/instamart/p/ram-bandhu-mixed-pickle-PGNHHNYWJ9": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8908013486045": {
+  "name": "GAYATRI ATHANA LAL MIRCHI ACHAR (RED) 200 G POUCH",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8903553004131": {
+  "name": "RAM BANDHU GINGER GARLIC PASTE 100 G POUCH",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-2020-anjeer-silver-250-g": {
+  "name": "20-20 ANJEER SILVER PREMIUM DRY FIG 250 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906079510322": {
+  "name": "20-20 DIVINE ROASTED CASHEW SALTED 200 G POUCH",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906079510063": {
+  "name": "20-20 ANJEER SILVER PREMIUM DRY FIG 500 G BOX",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8908019008142": {
+  "name": "APPLETON ROASTED & SALTED CASHEW 250 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8908004942512": {
+  "name": "TAPARIA ATTA 10KG",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906005502575": {
+  "name": "BIKAJI BAAT CHEET PAPAD MOONG URAD 400 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/600/550/2575/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906005502575",
+    "host": "world.openfoodfacts.org",
+    "w": 556,
+    "h": 1200,
+    "kb": 38.2,
+    "dh": "1e161e1e16161616",
+    "sha": "cd4bf389"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/600/550/2575/front_fr.4.full.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/600/550/2575/1.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {}
+ },
+ "g-karishma-glassware-black-currant-gift-se": {
+  "name": "KARISHMA GIFT SET 5PC",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-parkash-twisted-candle-pastel-yellow-pac": {
+  "name": "PARKASH TWISTED CANDLE PASTEL YELLOW (PACK OF 2)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b38678984326": {
+  "name": "20-20 CLASSIC KIMIA DATES 500 G BOX",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906162710097": {
+  "name": "KHARI SING 500 G (ROAVEN)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8908005271024": {
+  "name": "REAL ROASTED NO.1 MALAI CHANA 500 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8908005271154": {
+  "name": "NL NO.1 GUJARATI SINGDANA 500 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8939131255602": {
+  "name": "XTRIO GLASS CLEANER EXTRA SHINE 500 ML",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-ak-gold-saunf-fennel-seeds-1-kg": {
+  "name": "AK GOLD SAUNF (FENNEL SEEDS) 1 KG",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906032372752": {
+  "name": "NIEU CHILLI GARLIC SPREAD 1 KG POUCH",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906030060552": {
+  "name": "FRUTIN'S MONOSODIUM GLUTAMATE (AJINOMOTO) 500 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906015346411": {
+  "name": "EVERPLUS SALAD MAYONNAISE 1 KG POUCH",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906002482481": {
+  "name": "SNICKERS 22 G BAR BOX (32 PC)",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/100130419_1-snickers-peanut-filled-chocolate-bar-22-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100130419_2-snickers-peanut-filled-chocolate-bar-22-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100130419_3-snickers-peanut-filled-chocolate-bar-22-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100130419_4-snickers-peanut-filled-chocolate-bar-22-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100130419_5-snickers-peanut-filled-chocolate-bar-22-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100130419_6-snickers-peanut-filled-chocolate-bar-22-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100130419_7-snickers-peanut-filled-chocolate-bar-22-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100130419_8-snickers-peanut-filled-chocolate-bar-22-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100130419_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100130419_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100130419_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100130419_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100130419_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/100130419/snickers-peanut-filled-chocolate-bar-22-g-pouch/": "bbassets CDN"
+  }
+ },
+ "b8908009247636": {
+  "name": "SANJIVANI PREMIUM RUSK ELAICHI 350 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-rony-large-tooth-picks-dibbi": {
+  "name": "RONY LARGE TOOTH PICKS (DIBBI)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-sri-meenakshi-appalam-urad-papad-size-4-": {
+  "name": "SRI MEENAKSHI APPALAM (URAD PAPAD) SIZE 4 90 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8907459000846": {
+  "name": "KOPIKO CAPPUCCINO CANDY JAR (240 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-krusherz-dodo-surprise-egg-choco-toy-jar-pc": {
+  "name": "KRUSHERZ DODO SURPRISE EGG (CHOCO + TOY) 1 PC",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8908005285014": {
+  "name": "KRUSHERZ DODO SURPRISE EGG JAR (30 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906033571857": {
+  "name": "TAPI IMALI BALL TOFFEE JAR (125 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906060951059": {
+  "name": "PELICAN CHOCOSEUR ROLLS 300 G BOX",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-marudhar-ajwain-500-g": {
+  "name": "MARUDHAR AJWAIN 500 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901262030564": {
+  "name": "AMUL COW GHEE 200 ML JAR",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/203/0564/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262030564",
+    "host": "world.openfoodfacts.org",
+    "w": 3000,
+    "h": 4000,
+    "kb": 36.3,
+    "dh": "2b1b3939393b3b1b",
+    "sha": "737f8770"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40050538_1-amul-cow-ghee-200-ml-jar.jpg": "सामान का हिस्सा 402px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40050538_2-amul-cow-ghee-200-ml-jar.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050538_3-amul-cow-ghee-200-ml-jar.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050538_4-amul-cow-ghee-200-ml-jar.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050538_5-amul-cow-ghee-200-ml-jar.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050538_6-amul-cow-ghee-200-ml-jar.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050538_7-amul-cow-ghee-200-ml-jar.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050538_8-amul-cow-ghee-200-ml-jar.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050538_1.jpg": "सामान का हिस्सा 402px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40050538_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050538_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050538_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050538_5.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/126/203/0564/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40050538/amul-cow-ghee-200-ml-jar/": "bbassets CDN",
+   "https://old.amul.com/products/amul-yellowghee-info.php": "पेज पर गैलरी-फोटो नहीं मिली"
+  }
+ },
+ "b8901262031059": {
+  "name": "AMUL PURE GHEE 500 ML CARTON",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/ciw/2026/2/18/873bc8aa-da04-4b52-85a5-23ea53abc185_0H4796CVJ9_MN_18022026.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/amul-pure-ghee-0H4796CVJ9?storeId=1278169",
+    "host": "www.swiggy.com",
+    "w": 1900,
+    "h": 1900,
+    "kb": 37.9,
+    "dh": "0313131313131323",
+    "sha": "32dc9eb4"
+   },
+   {
+    "k": 2,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/InstamartAssets/ErrorStates/IM_error_api_failure",
+    "page": "https://www.swiggy.com/stores/instamart/p/amul-pure-ghee-0H4796CVJ9?storeId=1278169",
+    "host": "www.swiggy.com",
+    "w": 3600,
+    "h": 3600,
+    "kb": 13.7,
+    "dh": "0041514f4f0c0c28",
+    "sha": "8e2c593a"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/203/1059/front_en.12.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262031059",
+    "host": "world.openfoodfacts.org",
+    "w": 2036,
+    "h": 3970,
+    "kb": 38.3,
+    "dh": "1e1a1616160e1e06",
+    "sha": "607fd21c"
+   },
+   {
+    "k": 4,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/203/1059/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262031059",
+    "host": "world.openfoodfacts.org",
+    "w": 1744,
+    "h": 3264,
+    "kb": 36.4,
+    "dh": "061e1212120e0616",
+    "sha": "59c22c01"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/126/203/1059/2.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.swiggy.com/stores/instamart/p/amul-pure-ghee-0H4796CVJ9?storeId=1278169": "2 फोटो-लिंक",
+   "https://old.amul.com/products/amul-ghee-info.php": "पेज पर गैलरी-फोटो नहीं मिली"
+  }
+ },
+ "b8906060951004": {
+  "name": "PELICAN MAWA ROLLS BOX",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906029790064": {
+  "name": "PRIYAGOLD SNAKKER CHOCO WAFER 20 G (BOX 30 / LOOSE) PACK (30 PC)",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/602/979/0064/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906029790064",
+    "host": "world.openfoodfacts.org",
+    "w": 1808,
+    "h": 4032,
+    "kb": 38.0,
+    "dh": "0616161616161616",
+    "sha": "f7d87cc1"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/602/979/0064/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906029790064",
+    "host": "world.openfoodfacts.org",
+    "w": 4032,
+    "h": 1459,
+    "kb": 40.0,
+    "dh": "00007f7f47430000",
+    "sha": "e6de57b8"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/602/979/0064/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {}
+ },
+ "g-priyagold-snakker-choco-wafer-20-g-box-3-pc": {
+  "name": "PRIYAGOLD SNAKKER CHOCO WAFER 20 G 1 PC",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/602/979/0033/front_en.10.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906029790033",
+    "host": "world.openfoodfacts.org",
+    "w": 4356,
+    "h": 1138,
+    "kb": 38.4,
+    "dh": "0000032535410000",
+    "sha": "afab1eae"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/602/979/0033/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906029790033",
+    "host": "world.openfoodfacts.org",
+    "w": 4484,
+    "h": 795,
+    "kb": 36.5,
+    "dh": "0000003405000000",
+    "sha": "6d6f8292"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/602/979/0033/4.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906029790033",
+    "host": "world.openfoodfacts.org",
+    "w": 3740,
+    "h": 604,
+    "kb": 36.0,
+    "dh": "0000005964000000",
+    "sha": "ca69b87c"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/602/979/0033/2.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/602/979/0033/3.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {}
+ },
+ "b8901262070805": {
+  "name": "AMUL BINDAAZ JAR 75",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906015340242": {
+  "name": "EVERPLUS MIXED FRUIT JAM 250G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8905950003434": {
+  "name": "BIKAJI BIKANERI BHUJIA 400 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/30011828_5-bikaji-namkeen-bikaneri-bhujia-400-g-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/30011828/bikaji-namkeen-bikaneri-bhujia-400-g-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.0,
+    "dh": "0031343133333100",
+    "sha": "d1b3d179"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/595/000/3434/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8905950003434",
+    "host": "world.openfoodfacts.org",
+    "w": 1407,
+    "h": 1416,
+    "kb": 39.7,
+    "dh": "7d657575737b3d3d",
+    "sha": "b6ac3550"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/595/000/3434/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8905950003434",
+    "host": "world.openfoodfacts.org",
+    "w": 1260,
+    "h": 374,
+    "kb": 37.8,
+    "dh": "0000657575780000",
+    "sha": "05ee49f3"
+   },
+   {
+    "k": 4,
+    "url": "https://images.openfoodfacts.org/images/products/890/595/000/3434/4.jpg",
+    "page": "https://world.openfoodfacts.org/product/8905950003434",
+    "host": "world.openfoodfacts.org",
+    "w": 613,
+    "h": 298,
+    "kb": 34.6,
+    "dh": "00007f75f5652c00",
+    "sha": "aabf3b01"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30011828_1-bikaji-namkeen-bikaneri-bhujia-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011828_2-bikaji-namkeen-bikaneri-bhujia-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011828_3-bikaji-namkeen-bikaneri-bhujia-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011828_4-bikaji-namkeen-bikaneri-bhujia-400-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/30011828_6-bikaji-namkeen-bikaneri-bhujia-400-g-pouch.jpg": "सामान का हिस्सा 447px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/30011828_7-bikaji-namkeen-bikaneri-bhujia-400-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/30011828_8-bikaji-namkeen-bikaneri-bhujia-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011828_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011828_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011828_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011828_4.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/30011828_5.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/595/000/3434/front_en.3.full.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/595/000/3434/1.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/30011828/bikaji-namkeen-bikaneri-bhujia-400-g-pouch/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/bikaji-bikaneri-bhujia-SK910APZ5W": "पेज पर फोटो नहीं",
+   "https://www.bikaji.com/bikaneri-bhujia.html": "URLError"
+  }
+ },
+ "b8905950003519": {
+  "name": "BIKAJI KUCH KUCH 400G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/30011830_6-bikaji-namkeen-all-in-one-kuch-kuch-400-g-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/30011830/bikaji-namkeen-all-in-one-kuch-kuch-400-g-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.0,
+    "dh": "0071323233333100",
+    "sha": "10238f7a"
+   },
+   {
+    "k": 2,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/4/7/f12d7ef0-e0de-4ff9-8926-5509573b2997_4384_4.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/bikaji-all-in-one-kuch-kuch-KCH1V8PYVC?storeId=1395725",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 36.6,
+    "dh": "0031b4b434713100",
+    "sha": "643a5360"
+   },
+   {
+    "k": 3,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/4/7/bdee0775-1eac-445d-9392-2ff6ea22cd59_4384_5.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/bikaji-all-in-one-kuch-kuch-KCH1V8PYVC?storeId=1395725",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 37.9,
+    "dh": "1e16060616160606",
+    "sha": "05ead8f5"
+   },
+   {
+    "k": 4,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/InstamartAssets/ErrorStates/IM_error_api_failure",
+    "page": "https://www.swiggy.com/stores/instamart/p/bikaji-all-in-one-kuch-kuch-KCH1V8PYVC?storeId=1395725",
+    "host": "www.swiggy.com",
+    "w": 3600,
+    "h": 3600,
+    "kb": 13.7,
+    "dh": "0041514f4f0c0c28",
+    "sha": "8e2c593a"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30011830_1-bikaji-namkeen-all-in-one-kuch-kuch-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011830_2-bikaji-namkeen-all-in-one-kuch-kuch-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011830_3-bikaji-namkeen-all-in-one-kuch-kuch-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011830_4-bikaji-namkeen-all-in-one-kuch-kuch-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011830_5-bikaji-namkeen-all-in-one-kuch-kuch-400-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/30011830_7-bikaji-namkeen-all-in-one-kuch-kuch-400-g-pouch.jpg": "सामान का हिस्सा 447px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/30011830_8-bikaji-namkeen-all-in-one-kuch-kuch-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011830_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011830_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011830_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011830_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011830_5.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/4/7/580aea0a-012f-49ad-910c-317c1ee9952e_4384_1.png": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/4/7/24117431-ccf9-4d5c-bff1-1473d6cd75ac_4384_2.png": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/4/7/20d458ae-2295-480e-b17b-74d4457083b9_4384_3.png": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/595/000/3519/front_en.3.full.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/595/000/3519/1.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/30011830/bikaji-namkeen-all-in-one-kuch-kuch-400-g-pouch/": "bbassets CDN",
+   "https://www.swiggy.com/stores/instamart/p/bikaji-all-in-one-kuch-kuch-KCH1V8PYVC?storeId=1395725": "6 फोटो-लिंक"
+  }
+ },
+ "b8905950003571": {
+  "name": "BIKAJI TANA-TAN ALOO BHUJIA 400G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/30011829_7-bikaji-namkeen-alu-bhujia-tana-tan-400-g-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/30011829/bikaji-namkeen-alu-bhujia-tana-tan-400-g-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.0,
+    "dh": "0031323331333100",
+    "sha": "40ca837b"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/595/000/3571/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8905950003571",
+    "host": "world.openfoodfacts.org",
+    "w": 2304,
+    "h": 4096,
+    "kb": 37.1,
+    "dh": "1f1f1b0f07172313",
+    "sha": "228ac37d"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30011829_1-bikaji-namkeen-alu-bhujia-tana-tan-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011829_2-bikaji-namkeen-alu-bhujia-tana-tan-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011829_3-bikaji-namkeen-alu-bhujia-tana-tan-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011829_4-bikaji-namkeen-alu-bhujia-tana-tan-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011829_5-bikaji-namkeen-alu-bhujia-tana-tan-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011829_6-bikaji-namkeen-alu-bhujia-tana-tan-400-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/30011829_8-bikaji-namkeen-alu-bhujia-tana-tan-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011829_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011829_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011829_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011829_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011829_5.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/595/000/3571/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/30011829/bikaji-namkeen-alu-bhujia-tana-tan-400-g-pouch/": "bbassets CDN",
+   "https://www.bikaji.com/tana-tan-aloo-bhujia.html": "URLError"
+  }
+ },
+ "g-comfort-citronella-incense-box-12-pouch": {
+  "name": "COMFORT CITRONELLA INCENSE BOX (12 POUCH)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8904227303307": {
+  "name": "ZED BLACK DEEP CHANDAN PREMIUM AGARBATTI 40G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ }
+}
