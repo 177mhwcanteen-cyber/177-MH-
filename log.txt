@@ -1,0 +1,101 @@
+✖   1 b8906020900660 JAIN RASRANG JEERA RICE PAPAD 500G · 0 उम्मीदवार · 
+✖   2 b8905950004271 BIKAJI PANEER BHJ 350G · 0 उम्मीदवार · www.bikaji.com: URLError
+✅   3 b8905950003892 BIKAJI SOYA STICKS MASALA MUNCH 200G · 3 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.bikaji.com: URLError
+✅   4 b8901652140231 PRIYAGOLD CLASSIC CREME ORANGE BISCUIT · 2 उम्मीदवार · 
+✖   5 b8901652142549 PRIYAGOLD SNAKKER CHOCO SANDWICH BISCUIT · 0 उम्मीदवार · 
+✖   6 b8904227326252 ZED BLACK SAMARPAN CAMPHOR TABLETS 15G J · 0 उम्मीदवार · 
+✅   7 b8901324055795 APSARA PLATINUM EXTRA DARK PENCILS 10 PC · 1 उम्मीदवार · www.swiggy.com: पेज पर फोटो नहीं | www.flipkart.com: 5 फोटो-लिंक
+✅   8 b8901765091635 FLAIR SUPER GLOW HIGHLIGHTER 5 PC · 1 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.amazon.in: पेज पर गैलरी-फोटो नहीं मिली
+✖   9 b8904106881797 PENTONIC 0.6 GEL PEN BLUE PACK (10 PC) · 0 उम्मीदवार · www.amazon.in: पेज पर गैलरी-फोटो नहीं मिली
+✖  10 b8934489454493 LUVCUSH DONUT CAKE CHOCO · 0 उम्मीदवार · 
+✖  11 b8934489454509 LUVCUSH DONUT CAKE STRAWBERRY VANILLA · 0 उम्मीदवार · 
+✖  12 b8908004279304 DOMS X-TRA SUPER DARK PENCILS 10 PC · 0 उम्मीदवार · www.swiggy.com: पेज पर फोटो नहीं | domsindia.com: 1 फोटो-लिंक
+✖  13 b8901324054972 NATARAJ 621 BOLD PENCILS 10 PC · 0 उम्मीदवार · www.amazon.in: पेज पर गैलरी-फोटो नहीं मिली
+✖  14 b8909106092488 VIM DISHWASH BAR LEMON 275 G · 0 उम्मीदवार · www.bigbasket.com: bbassets CDN
+✅  15 b8901262260107 AMUL GOLD FULL CREAM MILK 500 ML · 5 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.jiomart.com: पेज पर फोटो नहीं
+✅  16 b8901262180016 AMUL MALAI PANEER FRESH 200 G · 4 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.bigbasket.com: bbassets CDN
+✅  17 b8901262174619 AMUL AMERICAN NUTS ICE CREAM CUP 125 ML · 1 उम्मीदवार · www.bigbasket.com: bbassets CDN
+✅  18 b8901262175838 AMUL FRUIT N NUT FANTASY ICE CREAM CUP 1 · 2 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.jiomart.com: पेज पर फोटो नहीं
+✅  19 b8901262175845 AMUL RAJBHOG ICE CREAM CUP 125 ML · 3 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.swiggy.com: पेज पर फोटो नहीं | www.amul.com: पेज पर गैलरी-फोटो नहीं मिली
+✅  20 b8901262176637 AMUL KASHMIRI KULFI KESAR 60 ML · 4 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.swiggy.com: पेज पर फोटो नहीं
+✖  21 b8901262300681 AMUL KAJU MALAI KULFI 60 ML · 0 उम्मीदवार · 
+✖  22 b8901262300353 AMUL JUMBO TRICONE CHOCO BROWNIE 100 G · 0 उम्मीदवार · 
+✖  23 b8901262176767 AMUL BOMBAY KULFI DRY FRUITS 60 ML · 0 उम्मीदवार · www.swiggy.com: पेज पर फोटो नहीं
+✖  24 b8901262176606 AMUL RAJASTHANI KULFI KEWDA 60 ML · 0 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.swiggy.com: पेज पर फोटो नहीं
+✅  25 b8901262173964 AMUL CREME RICH CARAMEL ICE CREAM CUP 12 · 4 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.swiggy.com: 5 फोटो-लिंक
+✅  26 b8901262300506 AMUL CHOCOCHIPS GOLD ICE CREAM CUP 125 M · 2 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.swiggy.com: पेज पर फोटो नहीं
+✅  27 b8901262170956 AMUL BUTTERSCOTCH 750 ML (BUY 1 GET 1 —  · 1 उम्मीदवार · www.bigbasket.com: bbassets CDN
+✅  28 b8901262173605 AMUL AMERICAN NUTS ICE CREAM 500 ML + 25 · 1 उम्मीदवार · www.swiggy.com: पेज पर फोटो नहीं
+✖  29 b8901425029947 CAMLIN FINE TIP PERMANENT MARKER BOX (10 · 0 उम्मीदवार · www.amazon.in: पेज पर गैलरी-फोटो नहीं मिली
+✖  30 b8907234504156 CELLO PERMA MARK MARKER BOX (10 PC) · 0 उम्मीदवार · www.amazon.in: पेज पर गैलरी-फोटो नहीं मिली
+✖  31 b8906073774355 DOMS REFILO WHITE BOARD MARKER BOX (10 P · 0 उम्मीदवार · domsindia.com: 1 फोटो-लिंक | www.amazon.in: पेज पर गैलरी-फोटो नहीं मिली
+✅  32 b8901324060027 APSARA NON DUST ERASER 20 PC BOX · 2 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.amazon.in: पेज पर गैलरी-फोटो नहीं मिली
+✅  33 b8901262175821 AMUL BUTTERSCOTCH BLISS ICE CREAM CUP 12 · 3 उम्मीदवार · 
+✅  34 b8901262176521 AMUL RAJBHOG KULFI 60 ML · 1 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.swiggy.com: पेज पर फोटो नहीं
+✖  35 b8901262177122 AMUL TRICONE BUTTERSCOTCH 120 ML · 0 उम्मीदवार · 
+✅  36 b8901262178648 AMUL TRICONE BUTTERSCOTCH GOLD 120 ML · 1 उम्मीदवार · www.swiggy.com: पेज पर फोटो नहीं
+✅  37 b8901262152228 AMUL KOOL ELAICHI FLAVOURED MILK 180ML · 4 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.swiggy.com: पेज पर फोटो नहीं
+✅  38 b8901262152341 AMUL KOOL GOLD PREMIUM KESAR FLAVOURED M · 2 उम्मीदवार · www.bigbasket.com: bbassets CDN
+✅  39 b8901764012914 COCA-COLA ORIGINAL TASTE 250 ML · 4 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.swiggy.com: पेज पर फोटो नहीं
+✅  40 b8901262151917 AMUL KADHAI DOODH 200 ML CAN · 1 उम्मीदवार · www.bigbasket.com: bbassets CDN
+✅  41 b8901262151337 AMUL STRAWBERRY SHAKERS 200 ML CAN · 5 उम्मीदवार · www.bigbasket.com: bbassets CDN
+✅  42 b8901262020268 AMUL CHEESE CUBES 40 (RETAIL PACK) · 1 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.swiggy.com: पेज पर फोटो नहीं
+✅  43 b8901262020015 AMUL CHEESE SLICES 200 G (10 SLICES) · 4 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.jiomart.com: पेज पर फोटो नहीं
+✅  44 b8901262180115 AMUL MALAI PANEER FROZEN 200G · 4 उम्मीदवार · 
+✅  45 b8901262010016 AMUL PASTEURISED BUTTER 100 G · 6 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.swiggy.com: पेज पर फोटो नहीं
+✅  46 b8901262020244 AMUL PROCESSED CHEESE BLOCK 200 G · 2 उम्मीदवार · www.bigbasket.com: bbassets CDN | www.swiggy.com: पेज पर फोटो नहीं
+✅  47 b8901262070010 AMUL MILK CHOCOLATE 35 G · 3 उम्मीदवार · www.jiomart.com: पेज पर फोटो नहीं
+✖  48 b8906029791177 PRIYAGOLD CHOCO GOLD FRUIT & NUT · 0 उम्मीदवार · 
+✖  49 b8904252301262 SPECIAL CHOICE POPPY SEEDS (KHAS KHAS) 1 · 0 उम्मीदवार · 
+✖  50 b8906000013045 SUGANDH ELAICHI CHAI RS 10 · 0 उम्मीदवार · 
+✖  51 g-chhuara-dry-dates-kharek-500-g-loose-pac CHHUARA 500 G · 0 उम्मीदवार · 
+✖  52 g-chhuara-dry-dates-kharek-400-g-loose-pac CHHUARA DRY DATES (KHAREK) 400 G LOOSE P · 0 उम्मीदवार · 
+✖  53 g-toy-car-candy-5 TOY CAR CANDY ₹5 · 0 उम्मीदवार · 
+✖  54 g-jrex-super-padlock-no-1 J.REX SUPER PADLOCK NO. 1 · 0 उम्मीदवार · 
+✖  55 g-sania-active-padlock-43-mm-pc SANIA ACTIVE PADLOCK 43 MM 1 PC · 0 उम्मीदवार · 
+✖  56 g-sania-active-padlock-43-mm-box-10 SANIA ACTIVE PADLOCK 43 MM BOX (10 PC) · 0 उम्मीदवार · 
+✖  57 g-birthday-number-candle-box-7-pc BIRTHDAY NUMBER CANDLE BOX (7 PC) · 0 उम्मीदवार · 
+✖  58 b18901057310069 KANGARO NO.10 STAPLER BOX (10 PC) · 0 उम्मीदवार · 
+✖  59 g-nainy-birthday-candles-box NAINY PRABHAT BIRTHDAY CANDLES BOX · 0 उम्मीदवार · 
+✖  60 g-pexon-correction-tape-px-9803-16m-x-5mm PEXON CORRECTION TAPE PX-9803 16M X 5MM · 0 उम्मीदवार · 
+✖  61 g-zuixua-white-permanent-marker-0637-box-10 ZUIXUA WHITE PERMANENT MARKER BOX (10 PC · 0 उम्मीदवार · 
+✖  62 g-apsara-non-dust-eraser-1-pc-pc APSARA NON DUST ERASER 1 PC · 0 उम्मीदवार · 
+✖  63 g-camson-art-brush-set CAMSON ART BRUSH SET (10 PC) · 0 उम्मीदवार · 
+✖  64 b8901207049835 DABUR ODONIL GEL POCKET WILD FOREST 10 G · 0 उम्मीदवार · 
+✖  65 b8908000034235 DOMS PENCIL SHARPENER 20 PC PACK · 0 उम्मीदवार · 
+✖  66 b8906044232877 ODDY INKJET GLOSSY PAPER A4 130 GSM 50 S · 0 उम्मीदवार · 
+✖  67 g-jay-mahakali-cotton-wicks-gol-batti JAY MAHAKALI COTTON WICKS (GOL BATTI) · 0 उम्मीदवार · 
+✖  68 g-ball-pen-loose BALL PEN (LOOSE) · 0 उम्मीदवार · 
+✖  69 g-vimal-surya-stand-candles-4-pc VIMAL SURYA STAND CANDLES 4 PC · 0 उम्मीदवार · 
+✖  70 g-supreme-register-180-pages SUPREME REGISTER 180 PAGES · 0 उम्मीदवार · 
+✖  71 g-tree-birds-vanilla-special-essence-100-m TREE BIRDS VANILLA SPECIAL ESSENCE 100 M · 0 उम्मीदवार · 
+✖  72 g-vimal-brite-stainless-steel-scrubber VIMAL BRITE STAINLESS STEEL SCRUBBER · 0 उम्मीदवार · 
+✖  73 g-novex-fruit-and-kitchen-knife NOVEX FRUIT AND KITCHEN KNIFE · 0 उम्मीदवार · 
+✖  74 b8904176411399 NOVEX VEGETABLE PEELER DA-139 · 0 उम्मीदवार · 
+✖  75 b8906030063461 FRUTIN'S CUSTARD POWDER VANILLA 1KG · 0 उम्मीदवार · 
+✖  76 g-yummino-vermicelli-1kg YUMMINO VERMICELLI 1KG · 0 उम्मीदवार · 
+✖  77 g-taparia-vermicelli-500g TAPARIA VERMICELLI 500G · 0 उम्मीदवार · 
+✖  78 g-mahi-suji-500g MAHI PREMIUM SUJI 500G · 0 उम्मीदवार · 
+✖  79 g-taparia-maida-1kg TAPARIA MAIDA 1KG · 0 उम्मीदवार · 
+✖  80 g-taparia-classic-besan-500g TAPARIA CLASSIC BESAN 500G · 0 उम्मीदवार · 
+✖  81 b8980800494358 TAPARIA MAIDA 500G · 0 उम्मीदवार · 
+✖  82 g-kesari-kasuri-methi-100g KESARI KASURI METHI 100G · 0 उम्मीदवार · 
+✖  83 b8906138860108 SRK CLASSIC JEERA 1 KG · 0 उम्मीदवार · 
+✖  84 b8908004942086 TAPARIA DHANIYA POWDER 500G · 0 उम्मीदवार · 
+✖  85 b8908004942062 TAPARIA CHILLI POWDER 500G · 0 उम्मीदवार · 
+✖  86 b8908004942048 TAPARIA HALDI POWDER 200G · 0 उम्मीदवार · 
+✖  87 b8908004942079 TAPARIA HALDI POWDER 500G · 0 उम्मीदवार · 
+✖  88 b8908004942000 TAPARIA CHILLI POWDER 100G · 0 उम्मीदवार · 
+✖  89 b8908004942031 TAPARIA CHILLI POWDER 200G · 0 उम्मीदवार · 
+✖  90 b8908004942055 TAPARIA DHANIYA POWDER 200G · 0 उम्मीदवार · 
+✖  91 b8908014289041 ATULYA AMERICAN SWEET CORN 1 KG PACK · 0 उम्मीदवार · 
+✖  92 g-atulya-frozen-green-peas-loose-kg ATULYA FROZEN GREEN PEAS (LOOSE PER KG) · 0 उम्मीदवार · 
+✖  93 g-atulya-frozen-green-peas-5kg ATULYA FROZEN GREEN PEAS 5KG BAG · 0 उम्मीदवार · 
+✖  94 g-raj-sarovar-cafe-matka-kulfi RAJ SAROVAR CAFE MATKA KULFI · 0 उम्मीदवार · 
+✖  95 ms-paneer LOOSE PANEER (PER KG) · 0 उम्मीदवार · 
+✖  96 g-kulhad-lassi-50 KULHAD LASSI · 0 उम्मीदवार · 
+✖  97 g-jay-kisan-gur-mawa-chiki-250g GUR MAWA CHIKI 250 G (JAY KISAN) · 0 उम्मीदवार · 
+✖  98 g-gur-sing-chikki-250-g-box GUR SING CHIKKI 250 G (JAY KISAN) · 0 उम्मीदवार · 
+✖  99 g-gur-sing-chikki-500-g-box GUR SING CHIKKI 500 G (JAY KISAN) · 0 उम्मीदवार · 
+✖ 100 g-lotus-on-on-16-5-g-pc LOTUS ON & ON CHOCO GEMS 16.5 G · 0 उम्मीदवार · 
+✅ पूरा: 77 उम्मीदवार, 100 सामान
