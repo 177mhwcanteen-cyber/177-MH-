@@ -1,0 +1,60 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261219-03",
+ "date": "2026-12-19",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई की फोटो 19-12: मावा चमचम ₹580/किलो; प्रोटीन वड़ा पाव ₹60; प्रोटीन ब्राउन ब्रेड ₹60",
+ "items": [
+  {
+   "id": "ms-mawa-chamcham",
+   "name": "MAWA CHAMCHAM",
+   "short": "MAWA CHAMCHAM",
+   "hi": "मावा चमचम",
+   "alias": "chamcham cham cham mawa chamcham चमचम मावा चम चम",
+   "emoji": "🍬",
+   "cat": "mithai",
+   "sub": "mithai",
+   "unit": "kg",
+   "mrp": 0,
+   "sale": 580,
+   "track": false,
+   "ph": "83424c6d"
+  },
+  {
+   "id": "b8906119620172",
+   "name": "PROTEIN VADA PAV",
+   "short": "PROTEIN VADA PAV",
+   "hi": "प्रोटीन वड़ा पाव",
+   "brand": "PROTEIN",
+   "alias": "vada pav pao paav वड़ा पाव protein प्रोटीन bun",
+   "cat": "mithai",
+   "sub": "bakery",
+   "unit": "pc",
+   "barcode": "8906119620172",
+   "mrp": 60,
+   "sale": 60,
+   "rack": "21-1",
+   "ph": "c372f0e2",
+   "mfr": "c-bishnoi-foods"
+  },
+  {
+   "id": "b8906119620196",
+   "name": "PROTEIN BROWN BREAD",
+   "short": "PROTEIN BROWN BREAD",
+   "hi": "प्रोटीन ब्राउन ब्रेड",
+   "brand": "PROTEIN",
+   "alias": "brown bread whole wheat bread atta bread ब्राउन ब्रेड protein प्रोटीन",
+   "cat": "mithai",
+   "sub": "bakery",
+   "unit": "pc",
+   "barcode": "8906119620196",
+   "mrp": 60,
+   "sale": 60,
+   "rack": "21-1",
+   "ph": "34410c4d",
+   "mfr": "c-bishnoi-foods"
+  }
+ ]
+}
