@@ -367,7 +367,7 @@ SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:1500,XGAP:800,
     if(this.on)return true;this._seen={};this._lastE=null;
     if(SE.isNative){const B=N.BarcodeScanner,F=N.BarcodeFormat;
       const pm=await B.checkPermissions().catch(()=>({}));if(pm.camera!=="granted"){const r=await B.requestPermissions().catch(()=>({}));if(r.camera!=="granted")throw {msg:"कैमरे की अनुमति नहीं मिली — फोन की सेटिंग में 177 वेट कैंटीन को कैमरा दें"}}
-      this._h.push(await B.addListener("barcodesScanned",ev=>{const L=((ev&&ev.barcodes)||[]).filter(b=>b&&b.rawValue);if(!L.length)return;const L2=L.filter(x=>!/^(https?:|www\.)/i.test(String(x.rawValue)));if(!L2.length)return;const z=SE.camZone(),dp=window.devicePixelRatio||1;/* 12-12: ML Kit के कोने असली पिक्सल में — CSS पिक्सल में बदलो; खिड़की से बाहर/बहुत छोटा (दूर पड़ा) बारकोड छोड़ो */const L3=L2.map(x=>SE.boxCss(x,dp)).filter(x=>SE.scanNear(x,z));if(!L3.length){SE.camFar();return}const b=L3.length>1?SE.pickCenter(L3,(z.x0+z.x1)/2,(z.y0+z.y1)/2):L3[0];this._emit(String(b.rawValue),cb,b.format)}));
+      this._h.push(await B.addListener("barcodesScanned",ev=>{const L=((ev&&ev.barcodes)||[]).filter(b=>b&&b.rawValue);if(!L.length)return;const L2=L.filter(x=>!/^(https?:|www\.)/i.test(String(x.rawValue))&&SE.scanUse(x));if(!L2.length)return;const z=SE.camZone(),dp=window.devicePixelRatio||1;/* 12-12: ML Kit के कोने असली पिक्सल में — CSS पिक्सल में बदलो; खिड़की से बाहर/बहुत छोटा (दूर पड़ा) बारकोड छोड़ो */const L3=L2.map(x=>SE.boxCss(x,dp)).filter(x=>SE.scanNear(x,z));if(!L3.length){SE.camFar();return}const b=L3.length>1?SE.pickCenter(L3,(z.x0+z.x1)/2,(z.y0+z.y1)/2):L3[0];this._emit(String(b.rawValue),cb,b.format)}));
       document.documentElement.classList.add("camnative");
       await B.startScan({formats:[F.Ean13,F.Ean8,F.UpcA,F.UpcE,F.Code128,F.Code39,F.Code93,F.Itf,F.Codabar,F.QrCode,F.DataMatrix].filter(Boolean)});
       try{this.canTorch=!!(await B.isTorchAvailable()).available}catch(e){this.canTorch=false}
@@ -394,7 +394,7 @@ SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:1500,XGAP:800,
               const sx=ox+visW*r[0],sy=oy+visH*r[1],sw=visW*(r[2]-r[0]),sh=visH*(r[3]-r[1]),k=Math.min(1,960/sw),mx=sw*.12,my=sh*.12;
               z={x0:sx-mx,y0:sy-my,x1:sx+sw+mx,y1:sy+sh+my,W:visW};
               if(n%3){cv.width=Math.round(sw*k);cv.height=Math.round(sh*k);cx.drawImage(video,sx,sy,sw,sh,0,0,cv.width,cv.height);src=cv;map={sx,sy,k}}}}
-          const r=await bd.detect(src);if(r&&r.length){const w=(src.videoWidth||src.width),h=(src.videoHeight||src.height);let r2=r.filter(x=>!/^(https?:|www\.)/i.test(String(x.rawValue)));
+          const r=await bd.detect(src);if(r&&r.length){const w=(src.videoWidth||src.width),h=(src.videoHeight||src.height);let r2=r.filter(x=>!/^(https?:|www\.)/i.test(String(x.rawValue))&&SE.scanUse(x));
             /* 12-12: दूर पड़ा / चौखटे से बाहर वाला बारकोड बिल में न जुड़े (पूरे फ्रेम वाली जाँच में भी) */
             if(r2.length&&z){r2=r2.map(x=>map?SE.boxMap(x,map):x).filter(x=>SE.scanNear(x,z));if(!r2.length)SE.camFar()}
             if(r2.length){const b=r2.length>1?(z?SE.pickCenter(r2,(z.x0+z.x1)/2,(z.y0+z.y1)/2):SE.pickCenter(r2,w/2,h/2)):r2[0];this._emit(String(b.rawValue),cb,b.format)}}}catch(e){}
@@ -411,6 +411,10 @@ SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:1500,XGAP:800,
     else if(this._stream){this.torch=!this.torch;await this._stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:this.torch}]})}}catch(e){}return this.torch}
 };
 /* कई बारकोड दिखें तो वही जो खिड़की के बीच के सबसे पास */
+/* 🐞 19-12 (विक्रम जी का वीडियो: P&G पैकेट 4987176332592 पर स्कैन चलता रहा, कुछ नहीं हुआ): पैकेट पर बारकोड के पास कंपनी का QR भी था —
+   कैमरा दोनों पढ़ता, pickCenter कभी QR चुनता, फिर scanOk उसे छोड़ देता और असली बारकोड उस फ़्रेम में गुम। अब छाँटने से पहले ही
+   वही कोड रखो जो आगे मान्य है (अनजान QR, ग़लत जाँच-अंक बाहर) — असली बारकोड कभी किसी फालतू कोड के पीछे न छिपे। */
+SE.scanUse=function(x){try{const c=SE.normCode(String(x&&x.rawValue||""));return !!c&&c.length>=4&&SE.scanOk(c,x&&x.format)}catch(e){return true}};
 SE.pickCenter=function(L,cx,cy){let best=L[0],bd=1e18;for(const b of L){let x=null,y=null;const bb=b.boundingBox||b.bounds;const cp=b.cornerPoints;
   if(bb&&bb.width!=null){x=(bb.x!=null?bb.x:bb.left)+bb.width/2;y=(bb.y!=null?bb.y:bb.top)+bb.height/2}
   else if(Array.isArray(cp)&&cp.length){x=0;y=0;cp.forEach(p=>{x+=(p.x!=null?p.x:p[0]);y+=(p.y!=null?p.y:p[1])});x/=cp.length;y/=cp.length}
