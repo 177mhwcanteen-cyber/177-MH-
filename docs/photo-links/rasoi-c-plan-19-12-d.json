@@ -1,0 +1,83 @@
+{
+ "_note": "19-12 फोटो-घर (4): Claude ने Pexels/Wikimedia से चुनीं, rasoi-khoj 50455406350, आँख से जाँचीं — कुछ नहीं मिटा।",
+ "rs-kaju-paneer-masala": [
+  {
+   "f": "rs-kaju-paneer-masala/01.webp",
+   "src": "pexels",
+   "lic": "Pexels License",
+   "by": "",
+   "page": "https://www.pexels.com/photo/28674560/",
+   "why": "नई (19-12) — Pexels (मुफ़्त), आँख से जाँची",
+   "key": "https://www.pexels.com/photo/28674560/"
+  },
+  {
+   "f": "rs-kaju-paneer-masala/09.webp",
+   "src": "wikimedia",
+   "lic": "CC BY-SA 4.0",
+   "by": "Koynadalmia",
+   "page": "https://commons.wikimedia.org/wiki/File:Kadai_Paneer-Delhi-12.jpg",
+   "why": "नई (19-12) — Wikimedia (CC BY-SA 4.0), आँख से जाँची",
+   "key": "https://commons.wikimedia.org/wiki/File:Kadai_Paneer-Delhi-12.jpg"
+  }
+ ],
+ "rs-paneer-handi": [
+  {
+   "f": "rs-paneer-handi/03.webp",
+   "src": "pexels",
+   "lic": "Pexels License",
+   "by": "",
+   "page": "https://www.pexels.com/photo/35041650/",
+   "why": "नई (19-12) — Pexels (मुफ़्त), आँख से जाँची",
+   "key": "https://www.pexels.com/photo/35041650/"
+  },
+  {
+   "f": "rs-paneer-handi/04.webp",
+   "src": "pexels",
+   "lic": "Pexels License",
+   "by": "",
+   "page": "https://www.pexels.com/photo/9609835/",
+   "why": "नई (19-12) — Pexels (मुफ़्त), आँख से जाँची",
+   "key": "https://www.pexels.com/photo/9609835/"
+  }
+ ],
+ "rs-paneer-masala": [
+  {
+   "f": "rs-paneer-masala/07.webp",
+   "src": "pexels",
+   "lic": "Pexels License",
+   "by": "",
+   "page": "https://www.pexels.com/photo/30858402/",
+   "why": "नई (19-12) — Pexels (मुफ़्त), आँख से जाँची",
+   "key": "https://www.pexels.com/photo/30858402/"
+  },
+  {
+   "f": "rs-paneer-masala/08.webp",
+   "src": "pexels",
+   "lic": "Pexels License",
+   "by": "",
+   "page": "https://www.pexels.com/photo/30858420/",
+   "why": "नई (19-12) — Pexels (मुफ़्त), आँख से जाँची",
+   "key": "https://www.pexels.com/photo/30858420/"
+  },
+  {
+   "f": "rs-paneer-masala/09.webp",
+   "src": "pexels",
+   "lic": "Pexels License",
+   "by": "",
+   "page": "https://www.pexels.com/photo/28674562/",
+   "why": "नई (19-12) — Pexels (मुफ़्त), आँख से जाँची",
+   "key": "https://www.pexels.com/photo/28674562/"
+  }
+ ],
+ "rs-paneer-tikka": [
+  {
+   "f": "rs-paneer-tikka/04.webp",
+   "src": "pexels",
+   "lic": "Pexels License",
+   "by": "",
+   "page": "https://www.pexels.com/photo/34541595/",
+   "why": "नई (19-12) — Pexels (मुफ़्त), आँख से जाँची",
+   "key": "https://www.pexels.com/photo/34541595/"
+  }
+ ]
+}
