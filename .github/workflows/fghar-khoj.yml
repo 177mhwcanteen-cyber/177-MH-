@@ -1,0 +1,31 @@
+# 📸 फोटो-घर भरो (19-12-2026, विक्रम जी — docs/photo-links/DUET-FOTO-GHAR-PROMPT-19-12.txt)
+# Claude .github/fghar-khoj-request बदलकर चलाता है (पहली पंक्ति = scripts/fghar_khoj.py के तर्क) → शाखा fghar-khoj-<run> (सिर्फ़ उम्मीदवार)।
+# foto-gallery / web/order को नहीं छूता — Claude आँख से जाँचकर ही जोड़ता है। ⛔ तम्बाकू कभी नहीं।
+name: fghar-khoj
+on:
+  push:
+    branches: [main]
+    paths: [".github/fghar-khoj-request"]
+permissions:
+  contents: write
+concurrency: { group: fghar-khoj, cancel-in-progress: false }
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install pillow
+      - name: खोज
+        timeout-minutes: 110
+        continue-on-error: true
+        run: |
+          A="$(grep -v '^#' .github/fghar-khoj-request | head -1)"
+          mkdir -p /tmp/out; python3 scripts/fghar_khoj.py . /tmp/out $A 2>&1 | tee /tmp/out/log.txt
+      - name: सहेजो
+        if: always()
+        run: |
+          cd /tmp/out; git init -q; git checkout -q -b "fghar-khoj-${{ github.run_id }}"
+          git config user.name "fghar bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "📸 फोटो-घर उम्मीदवार ${{ github.run_id }}" || exit 0
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:fghar-khoj-${{ github.run_id }}"
