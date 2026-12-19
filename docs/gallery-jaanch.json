@@ -131,7 +131,12 @@
  },
  "b8901262200028": {
   "skip": true,
-  "why": "धुंधली, कटी हुई फोटो"
+  "why": "धुंधली, कटी हुई फोटो",
+  "urls": {
+   "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/ciw/2025/12/17/2c932cc8-f48f-45d9-873b-30b107bc8570_WS244GHYV9_MN_16122025.png": "marketing badge overlay",
+   "https://instamart-media-assets.swiggy.com/swiggy/image/upload/InstamartAssets/ErrorStates/IM_error_api_failure": "placeholder icon",
+   "https://images.openfoodfacts.org/images/products/890/126/220/0028/2.jpg": "blurry"
+  }
  },
  "b8906073774270": {
   "skip": true,
@@ -228,7 +233,10 @@
  },
  "g-snickers-22-g-bar-box-32-loose-1-pc-pc": {
   "note": "साइज़ अलग (G0535, पेज 26.4g) — मुख्य फोटो देखकर ही",
-  "aankh": "15-12 आँख से जाँच: सिर्फ़ पीछे/बारकोड की फोटो, आगे नहीं"
+  "aankh": "15-12 आँख से जाँच: सिर्फ़ पीछे/बारकोड की फोटो, आगे नहीं",
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/600/248/2481/2.jpg": "duplicate of k1"
+  }
  },
  "b8909106095731": {
   "note": "G0577 पेज पर दूसरा बारकोड — देखकर ही"
@@ -1115,6 +1123,39 @@
    "https://images.openfoodfacts.org/images/products/890/600/835/1545/2.jpg": "upside-down duplicate",
    "https://images.openfoodfacts.org/images/products/890/600/835/1545/3.jpg": "dark close-up",
    "https://images.openfoodfacts.org/images/products/890/600/835/1545/4.jpg": "thin strip"
+  }
+ },
+ "b8901786530502": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/30002498_5-everest-masala-shahi-paneer-50-g-carton.jpg": "size strip"
+  }
+ },
+ "b8901786130504": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/282201_5-everest-sabji-masala-50-g-carton.jpg": "size strip",
+   "https://images.openfoodfacts.org/images/products/890/178/613/0504/front_en.6.full.jpg": "hand-held"
+  }
+ },
+ "b8902167001116": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/216/700/1116/front_en.5.full.jpg": "blurry cluttered"
+  }
+ },
+ "g-amul-bindaaz-coated-wafer-12-g-jar-75-lo-pc": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/126/207/0379/2.jpg": "thin strip"
+  }
+ },
+ "b8905950003632": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/30011831_4-bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch.jpg": "old-new pack collage"
+  }
+ },
+ "b8909106083691": {
+  "urls": {
+   "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/2/26/162a1ad9-4fab-4c4f-8c7a-3abc0f163b6c_89079_4.png": "size badge overlay",
+   "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/2/26/8ab5fd93-a646-4083-b803-169a2047a4f6_89079_5.png": "barcode only",
+   "https://instamart-media-assets.swiggy.com/swiggy/image/upload/InstamartAssets/ErrorStates/IM_error_api_failure": "placeholder icon"
   }
  }
 }
