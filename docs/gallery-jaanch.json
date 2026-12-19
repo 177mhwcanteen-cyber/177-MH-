@@ -32,12 +32,17 @@
  "b8901786531004": {
   "urls": {
    "https://image.aapkabazar.co/product/1938/1698826528622.png?type=webp&width=600": "14-12 आँख से जाँच: FSSAI लाइसेंस की तस्वीर, सामान नहीं",
-   "https://image.aapkabazar.co/product/1938/1698826531843.png?type=webp&width=600": "14-12 आँख से जाँच: सिर्फ़ बारकोड"
+   "https://image.aapkabazar.co/product/1938/1698826531843.png?type=webp&width=600": "14-12 आँख से जाँच: सिर्फ़ बारकोड",
+   "https://www.bbassets.com/media/uploads/p/l/40059449_2-everest-masala-shahi-paneer-100-g.jpg": "size strip"
   }
  },
  "b8901786020508": {
   "urls": {
-   "https://image.aapkabazar.co/product/3830/1736078025126.png?type=webp&width=600": "14-12 आँख से जाँच: FSSAI लाइसेंस की तस्वीर, सामान नहीं"
+   "https://image.aapkabazar.co/product/3830/1736078025126.png?type=webp&width=600": "14-12 आँख से जाँच: FSSAI लाइसेंस की तस्वीर, सामान नहीं",
+   "https://images.openfoodfacts.org/images/products/890/178/602/0508/front_en.26.full.jpg": "hand-held",
+   "https://images.openfoodfacts.org/images/products/890/178/602/0508/2.jpg": "export pack label",
+   "https://images.openfoodfacts.org/images/products/890/178/602/0508/3.jpg": "hand-held",
+   "https://images.openfoodfacts.org/images/products/890/178/602/0508/4.jpg": "small back, unreadable"
   }
  },
  "b8901262071581": {
@@ -127,7 +132,12 @@
  },
  "b8901262200677": {
   "skip": true,
-  "why": "1 kg पाउच पर वज़न नहीं दिखता; यही लिंक 390 g की फोटो थी (photo-jaanch)"
+  "why": "1 kg पाउच पर वज़न नहीं दिखता; यही लिंक 390 g की फोटो थी (photo-jaanch)",
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/40147629_3-amul-masti-dahi-1-kg-pouch.jpg": "size strip",
+   "https://images.openfoodfacts.org/images/products/890/126/220/0677/front_en.10.full.jpg": "hand-held",
+   "https://images.openfoodfacts.org/images/products/890/126/220/0677/1.jpg": "hand-held"
+  }
  },
  "b8901262200028": {
   "skip": true,
@@ -229,7 +239,10 @@
   "note": "साइज़ अलग (G0494, पेज 50g) — मुख्य फोटो देखकर ही"
  },
  "b8901888010407": {
-  "note": "G0507 विदेशी दुकान — देखकर ही"
+  "note": "G0507 विदेशी दुकान — देखकर ही",
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/229922_7-real-fruit-power-juice-mixed-1-l.jpg": "different pack design, size strip"
+  }
  },
  "g-snickers-22-g-bar-box-32-loose-1-pc-pc": {
   "note": "साइज़ अलग (G0535, पेज 26.4g) — मुख्य फोटो देखकर ही",
@@ -1156,6 +1169,177 @@
    "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/2/26/162a1ad9-4fab-4c4f-8c7a-3abc0f163b6c_89079_4.png": "size badge overlay",
    "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/2/26/8ab5fd93-a646-4083-b803-169a2047a4f6_89079_5.png": "barcode only",
    "https://instamart-media-assets.swiggy.com/swiggy/image/upload/InstamartAssets/ErrorStates/IM_error_api_failure": "placeholder icon"
+  }
+ },
+ "b8901786151004": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/178/615/1004/front_en.7.full.jpg": "cluttered, phone watermark"
+  }
+ },
+ "b8901786171002": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/178/617/1002/front_en.36.full.jpg": "cropped front",
+   "https://images.openfoodfacts.org/images/products/890/178/617/1002/1.jpg": "export pack label"
+  }
+ },
+ "b8901786330508": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/266581_4-everest-powder-white-pepper-50-g-carton.jpg": "size strip"
+  }
+ },
+ "k-ev-kking": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/178/612/0505/2.jpg": "export pack label"
+  }
+ },
+ "b8901786285006": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/206780_4-everest-kasuri-methi-500-g-carton.jpg": "size strip"
+  }
+ },
+ "g-everest-garam-masala-100g": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/268943_3-everest-garam-masala-100-g-carton.jpg": "older pack design, size strip"
+  }
+ },
+ "b8901786070503": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/178/607/0503/front_en.5.full.jpg": "blurry close-up"
+  }
+ },
+ "b8901786090501": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/178/609/0501/3.jpg": "address strip only"
+  }
+ },
+ "b8901786080502": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/278285_4-everest-masala-sambhar-50-g-carton.jpg": "size strip"
+  }
+ },
+ "b8901786490509": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/30002391_5-everest-fish-curry-masala-50-g-carton.jpg": "size strip",
+   "https://www.bbassets.com/media/uploads/p/l/268029_2-everest-masala-fish-curry-50-g-carton.jpg": "size strip",
+   "https://images.openfoodfacts.org/images/products/890/178/649/0509/front_en.3.full.jpg": "cluttered"
+  }
+ },
+ "b8901262176545": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/126/217/6545/front_en.9.full.jpg": "same as app photo",
+   "https://images.openfoodfacts.org/images/products/890/126/217/6545/1.jpg": "same as app photo"
+  }
+ },
+ "b8901262177139": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/40344410_1-amul-choco-vanilla-tricone-ice-cream-120-ml.jpg": "different variant (choco vanilla)"
+  }
+ },
+ "b8901764042508": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/176/404/2508/front_en.3.full.jpg": "empty bottle",
+   "https://images.openfoodfacts.org/images/products/890/176/404/2508/3.jpg": "thin strip"
+  }
+ },
+ "b8901764032400": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/176/403/2400/front_en.5.full.jpg": "dark cluttered",
+   "https://images.openfoodfacts.org/images/products/890/176/403/2400/2.jpg": "thin strip"
+  }
+ },
+ "b8906007285018": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/600/728/5018/3.jpg": "blurry back"
+  }
+ },
+ "b8901571011032": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/157/101/1032/front_en.3.full.jpg": "cluttered background"
+  }
+ },
+ "b8901207056659": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/40050791_5-dabur-red-indias-no1-ayurvedic-fluroide-free-paste-45-g.jpg": "older pack design"
+  }
+ },
+ "b8901207027253": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/100012572_4-dabur-red-indias-no1-ayurvedic-fluroide-free-paste-100-g.jpg": "older pack design",
+   "https://www.bbassets.com/media/uploads/p/l/100012572_5-dabur-red-indias-no1-ayurvedic-fluroide-free-paste-100-g.jpg": "size strip",
+   "https://www.bbassets.com/media/uploads/p/l/100012572_6-dabur-red-indias-no1-ayurvedic-fluroide-free-paste-100-g.jpg": "size strip",
+   "https://www.bbassets.com/media/uploads/p/l/270736_1-dabur-red-toothpaste-100-g.jpg": "multipack"
+  }
+ },
+ "b8901207020001": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/40304746_1-dabur-glucoplus-c-instant-glucose-juicy-orange-flavour-400-g-jar.jpg": "different pack design",
+   "https://www.bbassets.com/media/uploads/p/l/40304746_3-dabur-glucoplus-c-instant-glucose-juicy-orange-flavour-400-g-jar.jpg": "packaging-may-vary collage",
+   "https://images.openfoodfacts.org/images/products/890/120/702/0001/front_en.3.full.jpg": "cluttered"
+  }
+ },
+ "b8901808000044": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/100005552_4-weikfield-cornflour-100-g-carton.jpg": "cornflour pack, size strip",
+   "https://images.openfoodfacts.org/images/products/890/180/800/0044/1.jpg": "duplicate angle"
+  }
+ },
+ "b8901808000785": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/100005747_5-weikfield-cocoa-50-g-box.jpg": "pack without unsweetened band",
+   "https://www.bbassets.com/media/uploads/p/l/100005747_6-weikfield-cocoa-50-g-box.jpg": "cashback sticker",
+   "https://www.bbassets.com/media/uploads/p/l/100005747_7-weikfield-cocoa-50-g-box.jpg": "size strip",
+   "https://images.openfoodfacts.org/images/products/890/180/800/0785/front_en.26.full.jpg": "dark background",
+   "https://images.openfoodfacts.org/images/products/890/180/800/0785/1.jpg": "cluttered",
+   "https://images.openfoodfacts.org/images/products/890/180/800/0785/2.jpg": "thin strip"
+  }
+ },
+ "b8906002000494": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/600/200/0494/3.jpg": "blurry back"
+  }
+ },
+ "b8906005503084": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/600/550/3084/front_en.3.full.jpg": "different box design, cluttered",
+   "https://images.openfoodfacts.org/images/products/890/600/550/3084/2.jpg": "label of different box"
+  }
+ },
+ "b8901207032103": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/265842_5-real-indias-no1-juice-guava-180-ml.jpg": "size strip",
+   "https://images.openfoodfacts.org/images/products/890/120/703/2103/front_en.27.full.jpg": "price tag on shelf",
+   "https://images.openfoodfacts.org/images/products/890/120/703/2103/1.jpg": "cropped top"
+  }
+ },
+ "b8904043922027": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/404/392/2027/front_en.3.full.jpg": "hand-held"
+  }
+ },
+ "b690225101134": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/280154_4-india-gate-basmati-rice-dubar-1-kg-pouch.jpg": "new-pack banner overlay",
+   "https://www.bbassets.com/media/uploads/p/l/280154_6-india-gate-basmati-rice-dubar-1-kg-pouch.jpg": "promo art",
+   "https://images.openfoodfacts.org/images/products/069/022/510/1134/front_en.25.full.jpg": "old pack"
+  }
+ },
+ "b690225103138": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/220612_4-india-gate-basmati-rice-dubar-5-kg-pouch.jpg": "new-pack banner overlay",
+   "https://www.bbassets.com/media/uploads/p/l/220612_6-india-gate-basmati-rice-dubar-5-kg-pouch.jpg": "promo art",
+   "https://images.openfoodfacts.org/images/products/069/022/510/3138/front_en.3.full.jpg": "old pack"
+  }
+ },
+ "b690225101127": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/243337_4-india-gate-basmati-rice-tibar-1-kg-pouch.jpg": "different variant pack",
+   "https://images.openfoodfacts.org/images/products/069/022/510/1127/front_en.3.full.jpg": "old pack"
+  }
+ },
+ "b690225103121": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/40051748_5-india-gate-basmati-rice-tibar-5-kg.jpg": "new-pack banner overlay",
+   "https://images.openfoodfacts.org/images/products/069/022/510/3121/front_en.3.full.jpg": "old pack"
   }
  }
 }
