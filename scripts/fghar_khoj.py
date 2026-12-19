@@ -15,7 +15,7 @@ import hashlib, io, json, os, re, subprocess, sys, time, random, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from link_photos import load_items, is_tob, get  # noqa: E402
 import link_photos  # noqa: E402
-link_photos.GET_TIMEOUT = 25
+link_photos.GET_TIMEOUT = 15
 from gallery_photos import gallery_links, bb_cdn, off_imgs, dhash, same, host  # noqa: E402
 
 MAXN = 8      # हर सामान पर ज़्यादा से ज़्यादा उम्मीदवार
@@ -95,7 +95,7 @@ def bb_more(page):
 
 
 def pause():
-    time.sleep(3 + random.random() * 2)
+    time.sleep(2 + random.random())
 
 
 def known_hashes(repo):
