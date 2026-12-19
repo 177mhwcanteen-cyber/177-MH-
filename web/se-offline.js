@@ -27,12 +27,19 @@ SOF.patch=function(){try{const F=window.firebase&&firebase.firestore;if(!F)retur
 }catch(e){}};
 /* बिल के रास्ते सख़्त */
 SOF.wrapBills=function(){try{for(const n of ["commitBill","flushOutbox"]){const f=window[n];if(typeof f==="function"&&!f._sof){const g=function(){return SOF.strictRun(f,this,arguments)};g._sof=1;window[n]=g}}}catch(e){}};
-/* शांत पट्टी: बिना नेट / कतार में सूचनाएँ */
-SOF.bar=function(){try{let b=document.getElementById("sofBar");const off=navigator.onLine===false;
-  if(!off&&!SOF.pending){if(b)b.remove();return}
-  if(!b){b=document.createElement("div");b.id="sofBar";b.setAttribute("role","status");document.body.appendChild(b)}
-  b.textContent=off?"📴 बिना नेट — सब फ़ोन में सेव हो रहा है, नेट आते ही अपने-आप जाएगा"+(SOF.pending?" · "+SOF.pending+" सूचना":""):"⏳ "+SOF.pending+" सूचना फ़ोन में — नेट मिलते ही जा रही है"}catch(e){}};
-const st=document.createElement("style");st.textContent="#sofBar{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:60;pointer-events:none;background:var(--surface,#fff);color:var(--ink,#123);border:1px solid var(--line,#ccd);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:600;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:.95}html.spl-q #sofBar{display:none}";
+/* शांत गोला (19-12, विक्रम जी की फोटो: पूरी पट्टी टाइलें ढकती थी) — कोने में छोटा, नेट हो तो सिर्फ़ 45 से.+ अटकी सूचना पर */
+let since=0,tmr=0;
+SOF.msg=function(){const off=navigator.onLine===false,n=SOF.pending,long=since&&Date.now()-since>180000;
+  return off?"📴 बिना नेट — सब फ़ोन में सेव है"+(n?" ("+n+" सूचना)":"")+"। कुछ नहीं करना, नेट आते ही अपने-आप जाएगा। बिलिंग चालू रखें।"
+    :"⏳ "+n+" सूचना फ़ोन में सुरक्षित — "+(long?"Firebase की रोज़ की सीमा या धीमा नेट; ":"")+"सर्वर मिलते ही अपने-आप जाएँगी। कुछ नहीं करना, बिलिंग चालू रखें।"};
+SOF.bar=function(){try{let b=document.getElementById("sofBar");const off=navigator.onLine===false,n=SOF.pending;
+  if(!n){since=0}else if(!since)since=Date.now();
+  const show=off||(n&&Date.now()-since>45000);
+  if(!show){if(b)b.remove();if(n&&!tmr)tmr=setTimeout(()=>{tmr=0;SOF.bar()},46000);return}
+  if(!b){b=document.createElement("button");b.id="sofBar";b.type="button";b.className="sof-chip";b.setAttribute("role","status");
+    b.onclick=()=>{try{typeof toast==="function"?toast(SOF.msg()):alert(SOF.msg())}catch(e){}};document.body.appendChild(b)}
+  b.textContent=(off?"📴":"⏳")+(n?" "+n:"");b.title=SOF.msg();b.setAttribute("aria-label",SOF.msg())}catch(e){}};
+const st=document.createElement("style");st.textContent="#sofBar.sof-chip{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 66px);z-index:60;min-width:38px;min-height:38px;padding:4px 10px;border-radius:19px;background:var(--surface,#fff);color:var(--ink,#123);border:1px solid var(--line,#ccd);font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.15);opacity:.92}html.spl-q #sofBar,body.sheet-open #sofBar{display:none}";
 document.head.appendChild(st);
 addEventListener("online",()=>{SOF.bar();try{typeof flushOutbox==="function"&&setTimeout(flushOutbox,1500)}catch(e){}try{window.SPV&&setTimeout(SPV.fill,4000)}catch(e){}});
 addEventListener("offline",()=>SOF.bar());

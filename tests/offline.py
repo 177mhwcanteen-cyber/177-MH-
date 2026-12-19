@@ -9,7 +9,7 @@ JS="""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const o={};
   o.bills=!!(window.commitBill&&commitBill._sof&&flushOutbox._sof);
   Object.defineProperty(navigator,'onLine',{get:()=>false,configurable:true});dispatchEvent(new Event('offline'));
   let t=Date.now();await SOF.guard(new Promise(()=>{}),'x');o.ms=Date.now()-t;
-  o.bar=(document.getElementById('sofBar')||{}).textContent||'';
+  o.bar=((document.getElementById('sofBar')||{}).title||'')+((document.getElementById('sofBar')||{}).textContent||'');
   let rj;const p=new Promise((a,b)=>rj=b);await SOF.guard(p,'y');const l0=SOF.late;rj({code:'permission-denied'});await W(50);o.late=SOF.late-l0;
   SOF.strict++;t=Date.now();await SOF.guard(W(800),'z');o.strictMs=Date.now()-t;SOF.strict--;
   const ref=await S.db.collection('testoff').add({a:1});o.id=!!(ref&&ref.id);
