@@ -1,0 +1,73 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261219-04",
+ "date": "2026-12-19",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 19-12 (दूसरी खेप): Lay's American Cream & Onion ₹35, Lay's Classic Salted ₹35, Kurkure Puffcorn ₹20 (छोटा), Doritos Sweet Chilli ₹48 (बड़ा) — Uncle Chipps Spicy ₹20 और Lay's Tomato Tango ₹20 पहले से सही",
+ "items": [
+  {
+   "id": "b8901491001076",
+   "name": "LAYS AMERICAN STYLE CREAM & ONION 35",
+   "short": "LAYS CREAM&ONION ₹35",
+   "hi": "लेज़ क्रीम एंड अनियन",
+   "brand": "LAYS",
+   "alias": "lays chips american cream onion green",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8901491001076",
+   "mrp": 35,
+   "sale": 35,
+   "ph": "d1c6535b",
+   "mrpOk": 1
+  },
+  {
+   "id": "b8901491001052",
+   "name": "LAYS CLASSIC SALTED 35",
+   "short": "LAYS CLASSIC SALTED ₹35",
+   "hi": "लेज़ क्लासिक नमकीन",
+   "brand": "LAYS",
+   "alias": "lays chips classic salted yellow",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8901491001052",
+   "mrp": 35,
+   "sale": 35,
+   "ph": "19676544",
+   "mrpOk": 1
+  },
+  {
+   "id": "b8901491366052",
+   "name": "KURKURE PLAYZ PUFFCORN YUMMY CHEESE 20",
+   "short": "KURKURE PUFFCORN ₹20",
+   "hi": "कुरकुरे पफकॉर्न चीज़",
+   "brand": "KURKURE",
+   "alias": "kurkure playz puffcorn cheese",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8901491366052",
+   "mrp": 20,
+   "sale": 20,
+   "ph": "c960ec46"
+  },
+  {
+   "id": "b8901491990097",
+   "name": "DORITOS SWEET CHILLI NACHO 48",
+   "short": "DORITOS SWEET CHILLI ₹48",
+   "hi": "डोरिटोस स्वीट चिली बड़ा",
+   "brand": "DORITOS",
+   "alias": "doritos nacho chips sweet chilli big",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8901491990097",
+   "mrp": 48,
+   "sale": 48,
+   "ph": "c8eabfb4"
+  }
+ ]
+}
