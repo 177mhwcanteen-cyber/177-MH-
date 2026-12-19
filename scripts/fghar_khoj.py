@@ -44,15 +44,17 @@ def make(data):
     sq = Image.new("RGB", (side, side), (255, 255, 255)); sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
     if side < MIN_LONG:
         return None, w, h, 0, f"सामान का हिस्सा {side}px — छोटा"
-    if side > BIG:
-        sq = sq.resize((BIG, BIG), Image.LANCZOS)
-    sq = sq.filter(ImageFilter.UnsharpMask(radius=1, percent=55, threshold=2))
     dh = dhash(sq)
-    for q in (86, 82, 78, 75):
-        b = io.BytesIO(); sq.save(b, "JPEG", quality=q, optimize=True, progressive=True)
-        if b.tell() <= MAX_KB * 1024:
-            return b.getvalue(), w, h, dh, ""
-    return None, w, h, dh, f"75 गुणवत्ता पर भी {MAX_KB} KB से भारी"
+    # 🌟 19-12 पक्का नियम: पहले गुणवत्ता 86→75; फिर भी भारी तो नाप घटाओ, पर 480 से नीचे कभी नहीं (docs/फोटो-घर-प्रॉम्प्ट-19-12.txt)
+    top = min(BIG, side)
+    for px in [top] + [x for x in (720, 640, 560, 480) if x < top]:
+        t = sq.resize((px, px), Image.LANCZOS) if side > px else sq
+        t = t.filter(ImageFilter.UnsharpMask(radius=1, percent=55, threshold=2))
+        for q in (86, 82, 78, 75):
+            b = io.BytesIO(); t.save(b, "JPEG", quality=q, optimize=True, progressive=True)
+            if b.tell() <= MAX_KB * 1024:
+                return b.getvalue(), w, h, dh, ""
+    return None, w, h, dh, f"480px और 75 गुणवत्ता पर भी {MAX_KB} KB से भारी"
 
 
 def jio_imgs(page):
@@ -61,14 +63,35 @@ def jio_imgs(page):
         return [], why or "पेज नहीं खुला"
     s = data[:3_000_000].decode("utf-8", "ignore")
     pid = (re.search(r"/(\d{6,})(?:[/?#]|$)", page) or [None, ""])[1]
-    out = []
+    allu = []
     for u in re.findall(r'(https://www\.jiomart\.com/images/product/original/[^"\'\s\\]+?\.(?:jpe?g|png|webp))', s, re.I):
         u = u.split("?")[0]
-        if pid and pid not in u:
-            continue
-        if u not in out:
-            out.append(u)
+        if u not in allu:
+            allu.append(u)
+    out = [u for u in allu if pid and pid in u] or allu[:8]  # नए पते (/product/…-<n>) में id फोटो-नाम में नहीं होता
     return out, ("" if out else "पेज पर फोटो नहीं")
+
+
+def swiggy_imgs(page):
+    data, why = get(page, accept=HTML)
+    if not data:
+        return [], why or "पेज नहीं खुला"
+    s = data[:3_000_000].decode("utf-8", "ignore").replace("\\u002F", "/").replace("\\/", "/")
+    out = []
+    for u in re.findall(r'(https://instamart-media-assets\.swiggy\.com/swiggy/image/upload/[^"\'\s\\)]+)', s):
+        u = re.sub(r"/fl_lossy,f_auto,q_auto[^/]*/", "/", u)
+        if u not in out and not re.search(r"icon|logo|banner|offer", u, re.I):
+            out.append(u)
+    return out[:8], ("" if out else "पेज पर फोटो नहीं")
+
+
+def bb_more(page):
+    m = re.search(r"bigbasket\.com/pd/(\d+)/([^/?#]+)", page)
+    if not m:
+        return []
+    pd, slug = m.groups()
+    return [f"https://www.bbassets.com/media/uploads/p/l/{pd}_{k}-{slug}.jpg" for k in range(1, 9)] + \
+           [f"https://www.bbassets.com/media/uploads/p/l/{pd}_{k}.jpg" for k in range(1, 6)]
 
 
 def pause():
@@ -106,7 +129,9 @@ def web_hashes(repo, pid):
 def main():
     a = sys.argv[1:]
     repo, out = a[0], a[1]
-    batch = json.load(open(os.path.join(repo, a[a.index("--batch") + 1]), encoding="utf-8"))
+    batch = []
+    for bf in a[a.index("--batch") + 1].split(","):  # कई बैच कॉमा से
+        batch += json.load(open(os.path.join(repo, bf), encoding="utf-8"))
     items = load_items(repo)
     try:
         for x in json.load(open(os.path.join(repo, "web/order/rates.json"), encoding="utf-8")).get("items", []):
@@ -127,16 +152,16 @@ def main():
         for pg in row.get("pages", []):
             h = host(pg)
             if "bigbasket" in h:
-                urls += [(u, pg) for u in bb_cdn(pg)]; notes[pg] = "bbassets CDN"; continue
+                urls += [(u, pg) for u in bb_more(pg)]; notes[pg] = "bbassets CDN"; continue
             pause()
-            gl, why = jio_imgs(pg) if "jiomart" in h else gallery_links(pg, it.get("name", ""))
+            gl, why = jio_imgs(pg) if "jiomart" in h else swiggy_imgs(pg) if "swiggy" in h else gallery_links(pg, it.get("name", ""))
             notes[pg] = why or f"{len(gl)} फोटो-लिंक"
             urls += [(u, pg) for u in gl[:8]]
         for u in row.get("imgs", []):
             urls.append((u, row.get("pages", [""])[0] if row.get("pages") else ""))
         bc = str(it.get("barcode") or (pid[1:] if re.fullmatch(r"b\d{8,14}", pid) else ""))
         if row.get("off", True) and re.fullmatch(r"\d{8,14}", bc):
-            pause(); urls += [(u, f"https://world.openfoodfacts.org/product/{bc}") for u in off_imgs(bc)]
+            pause(); urls += [(re.sub(r"\.\d+\.jpg$", ".full.jpg", u), f"https://world.openfoodfacts.org/product/{bc}") for u in off_imgs(bc)]
         d = os.path.join(out, pid); os.makedirs(d, exist_ok=True)
         got, rej, seen = [], {}, set()
         for u, pg in urls:
