@@ -1,0 +1,26 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261219-02",
+ "date": "2026-12-19",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई की फोटो 18-12: मलाई वर्क पेड़ा ₹580/किलो",
+ "items": [
+  {
+   "id": "ms-malai-varq-peda",
+   "name": "MALAI VARQ PEDA",
+   "short": "MALAI VARQ PEDA",
+   "hi": "मलाई वर्क पेड़ा",
+   "alias": "malai peda varq peda chandi peda silver peda मलाई पेड़ा वर्क पेड़ा चांदी",
+   "emoji": "🍬",
+   "cat": "mithai",
+   "sub": "mithai",
+   "unit": "kg",
+   "mrp": 0,
+   "sale": 580,
+   "track": false,
+   "ph": "e595af6f"
+  }
+ ]
+}
