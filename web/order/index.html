@@ -7,7 +7,7 @@
 <meta property="og:title" content="177 Wet Canteen — Grocery · Fast food · Vegetables · Restaurant 🛵">
 <meta property="og:description" content="Fresh restaurant food, groceries, dry fruits & green vegetables — free home delivery. Jalipa Cantt, Barmer.">
 <meta property="og:image" content="https://177mhwcanteen-cyber.github.io/177-MH-/order/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c6b2a"><link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
+<meta name="theme-color" content="#0c6b2a"><link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="177 Order">
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{--bg:#f4f6f3;--card:#fff;--ink:#14181c;--mut:#667068;--line:#e4e8e3;--g:#0c831f;--g2:#0a6b19;--gbg:#e9f6ec;--y:#f8cb46;--r:#d93a2b;--sh:0 2px 10px rgba(16,40,20,.08)}
@@ -234,6 +234,7 @@ html body .wq button{display:flex;flex-direction:column;align-items:center;justi
 .wq.hf button.on{background:#c2410c;border-color:#c2410c}
 .ntc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}.ntc button{flex:1 1 calc(50% - 6px);min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:800 12.5px/1.15 "Mukta",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px}.ntc button small{font-size:11px;font-weight:700;opacity:.75}.ntc button.on{border-color:var(--g);background:var(--gbg)}
 #a2hs{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.18);padding:8px 8px 8px 12px;max-width:520px;margin:0 auto}#a2hs>span{font-size:22px}#a2hs b{flex:1;min-width:0;font-size:14px;display:flex;flex-direction:column}#a2hs b small{font-size:12px;color:var(--mut);font-weight:600}#a2hs button{min-height:40px;min-width:40px;border-radius:10px;border:0;font-weight:800}#a2hs [data-a2=y]{background:var(--g);color:#fff;padding:0 14px}#a2hs [data-a2=n]{background:none;color:var(--mut);font-size:16px}
+.sv{display:grid;gap:10px;margin:4px 0 8px}.sv1{display:flex;gap:12px;align-items:flex-start;background:var(--gbg);border-radius:12px;padding:10px 12px}.sv1 b{display:block;font-size:15.5px}.sv1 small{display:block;font-size:13.5px;color:var(--mut);font-weight:600;margin-top:2px}.svn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:900}.svi{width:20px;height:20px;vertical-align:-4px;color:#0a64d8}.svh{margin:0 2px 10px}.svc{min-height:44px;border-radius:12px;border:1.5px solid var(--g);background:#fff;color:var(--g2);font-weight:800;font-size:15px}
 </style></head><body>
 <div class="top"><div class="brand"><img src="../icon.png" alt="" id="logo"><span class="lgo" id="lgo" hidden></span><div><h1 id="ttl">177 Wet Canteen</h1><small id="sub">Barmer</small></div><div class="eta" id="eta"></div><a class="wab cab" id="caf" aria-label="Call the shop" hidden>📞</a><a class="wab" id="waf" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.600-1.700A13 13 0 1 0 16 3z"/><text x="16" y="21.5" text-anchor="middle" font-size="15" fill="#25d366" font-weight="700">✆</text></svg></a><button class="me" id="me" type="button" aria-label="My account">👤</button></div>
 <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search your product…" autocomplete="off" aria-label="Search items"></label></div>
@@ -242,7 +243,7 @@ html body .wq button{display:flex;flex-direction:column;align-items:center;justi
 <div class="vegbar" id="vegbar" hidden></div>
 <nav class="cats" id="cats" aria-label="Categories"></nav>
 <main id="m"><div class="g"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></main>
-<footer>Jalipa Cantt, Barmer — 🛒 177 Wet Canteen · 🍕 Fast food · 🥬 Sabji Express · 🍛 Marwar Rasoi<br><span id="rkn"></span>Prices come live from the shop · Some product photos: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (CC BY-SA) · <button class="lnk" id="myo" type="button">📦 My orders</button></footer>
+<footer>Jalipa Cantt, Barmer — 🛒 177 Wet Canteen · 🍕 Fast food · 🥬 Sabji Express · 🍛 Marwar Rasoi<br><span id="rkn"></span>Prices come live from the shop · Some product photos: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (CC BY-SA) · <button class="lnk" id="myo" type="button">📦 My orders</button> · <button class="lnk" id="svf" type="button">📲 Save as app · ऐप की तरह सेव करें</button></footer>
 <button class="cbar" id="cbar" hidden type="button"><span class="ic">🛒</span><span class="tx"><b id="cbN"></b><small id="cbS"></small></span><span class="go">View cart ›</span></button>
 
 
@@ -974,12 +975,42 @@ function favBox(){const f=RFAV();if(!f||f.none||!f.rt)return"";const F=(f.fav||[
 (async function(){const A=MR();if(A&&A.h&&RB&&Date.now()-(A.ts||0)>6*3600e3){try{const d=await mrFetch(A.h);if(d){A.d=d;A.ts=Date.now();LS.set("mr_cacc",A)}}catch(e){}}
   try{const u=new URLSearchParams(location.search).get("u");if(u&&/^\d{10}$/.test(u)&&(!A||A.m!==u)&&RB&&ACC().ph)setTimeout(()=>{if(!$("#ov .sheet"))myOrders()},1200)}catch(e){}})();
 accChip();if(ACC().ph&&!RFAV()&&!MR())favFetch(ACC().ph);meBtn();
-/* 📲 15-12 काम 11: फ़ोन में छोटा कैश (sw-order.js, सिर्फ़ /order/) + "होम-स्क्रीन पर जोड़ें" (दूसरे ऑर्डर के बाद) */
+/* 📲 15-12 काम 11 + 19-12 (विक्रम जी: "किसी भी मोबाइल में ऐप की तरह सेव") — sw-order.js + SAV: हर फ़ोन/ब्राउज़र का सही तरीका.
+   ब्योरा docs/ऑर्डर-पेज-ऐप-की-तरह-सेव-प्रॉम्प्ट-19-12.txt */
 let A2=null;try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw-order.js",{scope:"./"}).catch(()=>{})}catch(e){}
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();A2=e;a2Show()});
-function a2Show(){if(!A2||LS.get("mh_a2no",0)>Date.now()||(LS.get("mh_orders",[])||[]).length<2||$("#a2hs"))return;const d=document.createElement("div");d.id="a2hs";d.setAttribute("role","note");
-  d.innerHTML=`<span>📲</span><b>Add to home screen<small>अगली बार एक टैप में ऑर्डर</small></b><button type="button" data-a2="y">Add</button><button type="button" data-a2="n" aria-label="Not now">✕</button>`;document.body.appendChild(d);
-  d.addEventListener("click",async e=>{const b=e.target.closest("[data-a2]");if(!b)return;if(b.dataset.a2==="y"&&A2){try{A2.prompt();await A2.userChoice}catch(x){}A2=null}else LS.set("mh_a2no",Date.now()+14*864e5);d.remove()})}
+const SAV=window.SAV={
+  ua:()=>navigator.userAgent||"",
+  saved:()=>{try{return !!(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone)}catch(e){return false}},
+  ios:()=>/iPhone|iPad|iPod/i.test(SAV.ua())||(/Macintosh/.test(SAV.ua())&&navigator.maxTouchPoints>1),
+  inapp:()=>/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Snapchat|; wv\)/i.test(SAV.ua()),
+  kind(){if(SAV.saved())return"saved";if(SAV.inapp())return"inapp";if(A2)return"prompt";
+    if(SAV.ios())return /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(SAV.ua())?"iosother":"ios";return"android"},
+  step:(n,t,h)=>`<div class="sv1"><span class="svn">${n}</span><div><b>${t}</b><small>${h}</small></div></div>`,
+  share:'<svg class="svi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  open(){const k=SAV.kind(),S=SAV.step,u=location.href.split("#")[0];
+    if(k==="prompt"){SAV.ask();return}
+    if(k==="saved"){toast("✅ App already saved on this phone · ऐप पहले से सेव है");return}
+    const copy=`<button type="button" class="svc" data-svcopy>📋 Copy link · लिंक कॉपी करें</button>`;
+    const body=k==="inapp"?S(1,"Tap ⋮ or ••• (top corner)","ऊपर कोने में ⋮ या ••• दबाएँ")+S(2,`Choose "Open in ${SAV.ios()?"Safari":"Chrome"}"`,SAV.ios()?"\"Safari में खोलें\" चुनें":"\"Chrome में खोलें\" चुनें")+S(3,"Then tap 📲 Save as app again","फिर वहाँ नीचे 📲 ऐप की तरह सेव करें दबाएँ")+copy
+      :k==="ios"?S(1,`Tap Share ${SAV.share} (bottom bar)`,"नीचे बीच में शेयर बटन दबाएँ")+S(2,"Scroll down → \"Add to Home Screen\" ➕","नीचे खिसकाएँ → \"होम स्क्रीन पर जोड़ें\"")+S(3,"Tap \"Add\" (top right)","ऊपर दाएँ \"Add / जोड़ें\" दबाएँ — होम स्क्रीन पर दुकान का आइकन आ जाएगा")
+      :k==="iosother"?S(1,`Tap Share ${SAV.share} (top right / bottom)`,"शेयर बटन दबाएँ")+S(2,"\"Add to Home Screen\" ➕","\"होम स्क्रीन पर जोड़ें\" — न दिखे तो लिंक कॉपी करके Safari में खोलें")+S(3,"Tap \"Add\"","\"Add / जोड़ें\" दबाएँ")+copy
+      :S(1,"Tap ⋮ menu (top right)","ऊपर दाएँ ⋮ मेन्यू दबाएँ (Samsung में नीचे ☰)")+S(2,"\"Install app\" or \"Add to Home screen\"","\"ऐप इंस्टॉल करें\" या \"होम स्क्रीन पर जोड़ें\"")+S(3,"Tap \"Install / Add\"","\"Install / जोड़ें\" दबाएँ — होम स्क्रीन पर आइकन आ जाएगा");
+    sheet("📲 Save as app · ऐप की तरह सेव करें",`<p class="hint svh">Order in one tap next time — works like an app, even on slow net.<br>अगली बार एक टैप में ऑर्डर — बिल्कुल ऐप की तरह।</p><div class="sv">${body}</div>`);
+    const c=document.querySelector("[data-svcopy]");if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(u);toast("📋 Link copied · लिंक कॉपी हो गया")}catch(e){prompt("Copy this link",u)}}},
+  async ask(){if(!A2)return SAV.open();const p=A2;A2=null;try{p.prompt();const r=await p.userChoice;if(r&&r.outcome==="accepted")LS.set("mh_a2ok",1)}catch(x){}SAV.paint()},
+  bar(force){if(SAV.saved()||LS.get("mh_a2ok",0)||$("#a2hs")||$("#ov .sheet"))return;if(!force&&LS.get("mh_a2no",0)>Date.now())return;
+    const d=document.createElement("div");d.id="a2hs";d.setAttribute("role","note");
+    d.innerHTML=`<span>📲</span><b>Save as app<small>ऐप की तरह सेव करें — एक टैप में ऑर्डर</small></b><button type="button" data-a2="y">Save</button><button type="button" data-a2="n" aria-label="Not now">✕</button>`;document.body.appendChild(d);
+    d.addEventListener("click",e=>{const b=e.target.closest("[data-a2]");if(!b)return;d.remove();if(b.dataset.a2==="y")SAV.open();else LS.set("mh_a2no",Date.now()+3*864e5)})},
+  paint(){const f=$("#svf");if(f)f.hidden=SAV.saved()||!!LS.get("mh_a2ok",0)}
+};
+function a2Show(){SAV.bar(true)}/* ऑर्डर होते ही (पुराना नाम) */
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();A2=e;SAV.paint()});
+addEventListener("appinstalled",()=>{LS.set("mh_a2ok",1);A2=null;$("#a2hs")&&$("#a2hs").remove();SAV.paint();toast("✅ Saved! Open from your home screen · होम स्क्रीन से खोलें")});
+document.addEventListener("click",e=>{if(e.target.closest("#svf"))SAV.open()});
+SAV.paint();setTimeout(()=>SAV.bar(false),10000);
+try{fetch("manifest.webmanifest").then(r=>r.json()).then(m=>{const t=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(t&&m.short_name)t.content=m.short_name}).catch(()=>{})}catch(e){}
+try{if(new URLSearchParams(location.search).get("my"))setTimeout(()=>{if(!$("#ov .sheet"))myOrders()},900)}catch(e){}
 load();loadSabji();loadRasoi();loadPhotos();setInterval(()=>{if(!$("#ov .sheet"))load()},5*60000);
 })();
 </script></body></html>

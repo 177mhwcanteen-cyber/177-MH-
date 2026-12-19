@@ -1,7 +1,7 @@
 /* 📲 15-12 काम 11: ग्राहक ऑर्डर-पेज का अपना छोटा कैश (सिर्फ़ /order/ के अंदर; दुकान/बिलिंग ऐप से कोई लेना-देना नहीं)।
    पेज और मेन्यू (JSON) = पहले नेट (4 से. में न आए तो फ़ोन में रखा पिछला) · फोटो/फ़ॉन्ट/आइकन = फ़ोन में रखा तुरंत, पीछे से ताज़ा।
    ऑर्डर, Firebase, WhatsApp — कुछ भी कैश नहीं; सिर्फ़ GET। */
-const V = "ord-v1", RT = "ord-rt", MAX = 400;
+const V = "ord-v2", RT = "ord-rt", MAX = 400;
 const SHELL = ["./", "manifest.webmanifest", "icon-192.png", "../icon.png", "../fonts/fonts.css", "hero.jpg"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => Promise.allSettled(SHELL.map(f => c.add(f))))) });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => /^ord-/.test(x) && x !== V && x !== RT).map(x => caches.delete(x)))).then(() => self.clients.claim())));

@@ -1,0 +1,27 @@
+📲 ग्राहक ऑर्डर-पेज को फ़ोन में "ऐप की तरह" सेव करना — प्रॉम्प्ट (विक्रम जी, 19-12-2026 रात)
+
+विक्रम जी के शब्द: "कोई भी मेरी ऑनलाइन वेबसाइट का पेज खोले तो उसे ऐप अपने मोबाइल में सेव करने का ऑप्शन मिले … आईफोन, सैमसंग,
+एंड्रॉयड किसी भी मोबाइल में काम करे … लोग आराम से सेव करके ऑर्डर कर सकें, कभी दिक्कत न हो।"
+
+पहले क्या था (15-12 काम 11): manifest + sw-order.js (पेज/मेन्यू फ़ोन में), "Add to home screen" पट्टी सिर्फ़ Chrome में और सिर्फ़
+2 ऑर्डर के बाद। iPhone में कोई रास्ता नहीं, Samsung/MIUI/Firefox में बटन नहीं, WhatsApp/Instagram के अंदर खुला पेज सेव नहीं होता।
+
+क्या बनाना है (web/order/index.html + manifest + sw-order.js — दुकान/बिलिंग ऐप को नहीं छूना):
+1. 📲 "ऐप की तरह सेव करें" — हर ग्राहक को:
+   - पहली बार पेज खुलने के 10 से. बाद नीचे पट्टी (सामान/कार्ट न ढके: नीचे की कार्ट-पट्टी के ऊपर, ✕ = 3 दिन चुप);
+   - ऑर्डर होते ही फिर पट्टी;
+   - footer में हमेशा "📲 ऐप की तरह सेव करें" बटन (जब तक सेव न हो)।
+2. फ़ोन/ब्राउज़र के हिसाब से अपने-आप सही तरीका (SAV.kind()):
+   - Android Chrome / Samsung Internet / Edge (beforeinstallprompt मिला) → "Add" दबाते ही फ़ोन का अपना "Install" बटन।
+   - iPhone/iPad Safari → चित्र-जैसी 3 सीढ़ी: नीचे ⬆ Share → "Add to Home Screen" (➕ होम स्क्रीन पर जोड़ें) → ऊपर "Add"।
+   - iPhone पर Chrome/दूसरा ब्राउज़र → iOS 16.4+ में Share ⬆ (ऊपर दाएँ) से भी होता है; न हो तो "Safari में खोलें" + लिंक कॉपी।
+   - WhatsApp/Instagram/Facebook के अंदर खुला पेज → "⋮ / ••• → Open in Chrome / Safari में खोलें" + 📋 लिंक कॉपी बटन।
+   - बाकी Android (MIUI, Firefox, पुराना Samsung) → "⋮ मेन्यू → Install app / Add to Home screen"।
+   - हर निर्देश हिंदी + अंग्रेज़ी, बड़े अक्षर, ≥40px बटन।
+3. सेव हो चुका (display-mode standalone / navigator.standalone / appinstalled) → कोई पट्टी/बटन नहीं; appinstalled पर "धन्यवाद" टोस्ट।
+4. manifest पक्का: id, description, orientation portrait, 192 + 512 (any) + अलग maskable 512 (किनारे पर जगह), shortcuts
+   (🛒 ऑर्डर, 📦 मेरे ऑर्डर); iPhone के लिए apple-touch-icon 180 (भरा पृष्ठभूमि), apple-mobile-web-app-capable/title/status-bar।
+5. सेव ऐप बिना नेट भी खुले: sw-order.js में पेज + मेन्यू पहले से (कैश संस्करण बढ़ाओ ord-v2); ऑर्डर भेजना नेट से ही (कभी कैश नहीं)।
+6. ⛔ ग्राहक की कोई जानकारी नहीं जुड़ती; सिर्फ़ फ़ोन की LS चाबियाँ mh_a2no (कब तक चुप), mh_a2ok (सेव हुआ)।
+जाँच: tests/a2hs.py (Android-Chrome, iPhone-Safari, WhatsApp-अंदर, पहले से सेव — चारों में सही शीट/कुछ नहीं, 360px पर कुछ न ढके) + tests/online.py, tests/stores.py.
+भैरव: mh-sync से वही कोड; नाम/आइकन उनका अपना manifest से।
