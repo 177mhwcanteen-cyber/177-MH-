@@ -7508,7 +7508,23 @@
  },
  "b8909106065932": {
   "name": "CLINIC PLUS SHAMPOO 80 ML",
-  "files": [],
+  "files": [
+   {
+    "f": "b8909106065932_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/266628_6-clinic-plus-strong-long-health-shampoo-80-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/266628/clinic-plus-strong-long-health-shampoo-80-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 22.1,
+    "dh": "040c0c0c0c0e060e",
+    "sha": "a42b769f",
+    "ts": 1797662465,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/266628/clinic-plus-strong-long-health-shampoo-80-ml/": "HTTP 403",
    "https://www.sanglimart.com/product-details/clinic-plus-shampoo-80-ml": "पेज पर गैलरी-फोटो नहीं मिली"
@@ -7520,7 +7536,7 @@
    "https://www.bbassets.com/media/uploads/p/l/266628_1.jpg": "HTTP 404",
    "https://www.bbassets.com/media/uploads/p/l/266628_2.jpg": "HTTP 404"
   },
-  "why": "कोई फोटो नहीं मिली"
+  "why": ""
  },
  "b8909106046351": {
   "name": "CLINIC PLUS STRONG & LONG SHAMPOO SACHET ₹1",
@@ -9223,7 +9239,7 @@
    "https://blinkit.com/prn/good-knight-flash-liquid-vaporiser-mosquito-repellent-refill-2-x-45-ml-pack-of-2/prid/417405": "HTTP 403"
   },
   "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "why": ""
  },
  "b8904063253842": {
   "name": "HALDIRAM SALTED PEANUTS",
@@ -19276,6 +19292,238 @@
     "dh": "00232d0d03657102",
     "sha": "f6fdfafb",
     "ts": 1797660911,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262070096": {
+  "name": "AMUL ALMOND BAR CHOCOLATE 35G",
+  "files": [
+   {
+    "f": "b8901262070096_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/0096/front_en.7.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262070096",
+    "host": "world.openfoodfacts.org",
+    "w": 1558,
+    "h": 662,
+    "kb": 36.2,
+    "dh": "0000014971010000",
+    "sha": "7c5f990e",
+    "ts": 1797662465,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262151344": {
+  "name": "AMUL BADAM SHAKERS CAN",
+  "files": [
+   {
+    "f": "b8901262151344_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/1344/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262151344",
+    "host": "world.openfoodfacts.org",
+    "w": 291,
+    "h": 664,
+    "kb": 38.7,
+    "dh": "0606060616161616",
+    "sha": "5338b6bd",
+    "ts": 1797662465,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b8901262151344_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/1344/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262151344",
+    "host": "world.openfoodfacts.org",
+    "w": 521,
+    "h": 610,
+    "kb": 37.6,
+    "dh": "61030f0f0d296171",
+    "sha": "f9c753af",
+    "ts": 1797662465,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262150118": {
+  "name": "AMUL FRESH CREAM 1L",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262151863": {
+  "name": "AMUL FRESH CREAM 250ML",
+  "files": [
+   {
+    "f": "b8901262151863_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40102603_3-amul-fresh-cream-25-milk-fat-low-fat-250-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/40102603/amul-fresh-cream-25-milk-fat-low-fat-250-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 26.5,
+    "dh": "0e0e1e1e1e0e0e0e",
+    "sha": "cf9d0024",
+    "ts": 1797662465,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b8901262151863_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/1863/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262151863",
+    "host": "world.openfoodfacts.org",
+    "w": 2121,
+    "h": 1485,
+    "kb": 38.2,
+    "dh": "000121231d0d2500",
+    "sha": "18d28cfe",
+    "ts": 1797662465,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262151658": {
+  "name": "AMUL MANGO LASSI 1 LTR",
+  "files": [
+   {
+    "f": "b8901262151658_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/1658/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262151658",
+    "host": "world.openfoodfacts.org",
+    "w": 1678,
+    "h": 1200,
+    "kb": 39.3,
+    "dh": "0051614763430f00",
+    "sha": "41afb09f",
+    "ts": 1797662465,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262120029": {
+  "name": "AMUL MITHAI MATE 400G TIN",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262030465": {
+  "name": "AMUL PURE GHEE 500ML JAR",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b7622202330353": {
+  "name": "CADBURY 5 STAR 3D 40G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b7622202324758": {
+  "name": "CADBURY DAIRY MILK CRISPELLO 35G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b7622202842269": {
+  "name": "CADBURY DAIRY MILK SILK HAZELNUT",
+  "files": [
+   {
+    "f": "b7622202842269_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/762/220/284/2269/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/7622202842269",
+    "host": "world.openfoodfacts.org",
+    "w": 1213,
+    "h": 2974,
+    "kb": 37.5,
+    "dh": "1606060616161606",
+    "sha": "37bc7efb",
+    "ts": 1797662465,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b7622202842269_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/762/220/284/2269/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/7622202842269",
+    "host": "world.openfoodfacts.org",
+    "w": 1477,
+    "h": 1263,
+    "kb": 38.9,
+    "dh": "61014721211d0707",
+    "sha": "7bc3ae5a",
+    "ts": 1797662465,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901764012501": {
+  "name": "COCA-COLA ORIGINAL TASTE 2.5L",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8908000034204": {
+  "name": "DOMS DUST FREE ERASER BOX (20 PC)",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8906008351545": {
+  "name": "MANNA BLACK DATES PREMIUM SELECT 400G",
+  "files": [
+   {
+    "f": "b8906008351545_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/600/835/1545/front_en.17.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906008351545",
+    "host": "world.openfoodfacts.org",
+    "w": 615,
+    "h": 377,
+    "kb": 38.0,
+    "dh": "0011017d79332300",
+    "sha": "38d162df",
+    "ts": 1797662465,
     "by": "duet",
     "side": "peeche",
     "note": ""
