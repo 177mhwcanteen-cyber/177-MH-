@@ -1452,7 +1452,23 @@
  },
  "b8901262151917": {
   "name": "AMUL KADHAI DOODH 200 ML CAN",
-  "files": [],
+  "files": [
+   {
+    "f": "b8901262151917_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40128000_4-amul-kadhai-doodh-200-ml-can.jpg",
+    "page": "https://www.bigbasket.com/pd/40128000/amul-kadhai-doodh-200-ml-can/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 27.0,
+    "dh": "0e0e0e0e0e0e0e0e",
+    "sha": "9a770a30",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/40128000/amul-kadhai-doodh-200-ml-can/": "HTTP 403"
   },
@@ -1463,7 +1479,7 @@
    "https://www.bbassets.com/media/uploads/p/l/40128000_1.jpg": "HTTP 404",
    "https://www.bbassets.com/media/uploads/p/l/40128000_2.jpg": "HTTP 404"
   },
-  "why": "कोई फोटो नहीं मिली"
+  "why": ""
  },
  "b8901262178747": {
   "name": "AMUL MASALA PANEER NUGGETS 260G",
@@ -14215,7 +14231,38 @@
  },
  "b8901652140231": {
   "name": "PRIYAGOLD CLASSIC CREME ORANGE BISCUIT",
-  "files": [],
+  "files": [
+   {
+    "f": "b8901652140231_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/165/214/0231/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901652140231",
+    "host": "world.openfoodfacts.org",
+    "w": 4608,
+    "h": 2128,
+    "kb": 37.6,
+    "dh": "00000b1f7c5c0000",
+    "sha": "b1678fba",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b8901652140231_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/165/214/0231/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901652140231",
+    "host": "world.openfoodfacts.org",
+    "w": 4608,
+    "h": 2128,
+    "kb": 37.5,
+    "dh": "0004996139570000",
+    "sha": "9cdf5d0e",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
   "pages": {
    "https://www.bigbasket.com/pd/70000423/priyagold-sandwich-creme-biscuits-orange-400-g-pouch/": "HTTP 403",
    "https://in.openfoodfacts.org/product/8901652140231/priyagold-classic-creme-orange-flavoured-biscuits": "1 फोटो-लिंक"
@@ -14228,7 +14275,7 @@
    "https://www.bbassets.com/media/uploads/p/l/70000423_1.jpg": "HTTP 404",
    "https://www.bbassets.com/media/uploads/p/l/70000423_2.jpg": "HTTP 404"
   },
-  "why": "कोई फोटो नहीं मिली"
+  "why": ""
  },
  "b8901652140156": {
   "name": "PRIYAGOLD COCONUT CRUNCH GOLD COOKIES 65G",
@@ -18626,6 +18673,524 @@
  "b8905950003571": {
   "name": "BIKAJI TANA-TAN ALOO BHUJIA 400G",
   "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8905950003892": {
+  "name": "BIKAJI SOYA STICKS MASALA MUNCH 200G",
+  "files": [
+   {
+    "f": "b8905950003892_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/595/000/3892/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8905950003892",
+    "host": "world.openfoodfacts.org",
+    "w": 2304,
+    "h": 3224,
+    "kb": 37.7,
+    "dh": "3f3f17373737330b",
+    "sha": "0e9daeae",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b8905950003892_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/595/000/3892/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8905950003892",
+    "host": "world.openfoodfacts.org",
+    "w": 2529,
+    "h": 3399,
+    "kb": 39.6,
+    "dh": "1f1f3f1f37170f23",
+    "sha": "24c70a4a",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901324055795": {
+  "name": "APSARA PLATINUM EXTRA DARK PENCILS 10 PC",
+  "files": [
+   {
+    "f": "b8901324055795_1.jpg",
+    "url": "https://rukminim3.flixcart.com/image/480/640/katyzrk0/pencil/z/e/u/platinum-extra-dark-pencils-pencil-pack-of-10-pencils-apsara-original-imafsbnkupctmfg3.jpeg?q=20",
+    "page": "https://www.flipkart.com/apsara-platinum-extra-dark-pencils-pencil-pack-10-pencils/p/itme88639489c1c0",
+    "host": "www.flipkart.com",
+    "w": 480,
+    "h": 486,
+    "kb": 21.8,
+    "dh": "030503070e1c3030",
+    "sha": "dd216a19",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901765091635": {
+  "name": "FLAIR SUPER GLOW HIGHLIGHTER 5 PC",
+  "files": [
+   {
+    "f": "b8901765091635_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40245768_1-flair-super-glow-hi-lighter-pen-easy-grip-5-pcs.jpg",
+    "page": "https://www.bigbasket.com/pd/40245768/flair-super-glow-hi-lighter-pen-easy-grip-5-pcs/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.9,
+    "dh": "7171031333737371",
+    "sha": "12353507",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262260107": {
+  "name": "AMUL GOLD FULL CREAM MILK 500 ML",
+  "files": [
+   {
+    "f": "b8901262260107_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40090893_8-amul-amul-gold-500-ml-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/40090893/amul-amul-gold-500-ml-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.4,
+    "dh": "794d5d4b4b697d70",
+    "sha": "8aa2928a",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b8901262260107_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/226/0107/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262260107",
+    "host": "world.openfoodfacts.org",
+    "w": 2839,
+    "h": 2537,
+    "kb": 39.8,
+    "dh": "3d9d656d68687070",
+    "sha": "51db3ab2",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "bagal",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262180016": {
+  "name": "AMUL MALAI PANEER FRESH 200 G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262174619": {
+  "name": "AMUL AMERICAN NUTS ICE CREAM CUP 125 ML",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262175838": {
+  "name": "AMUL FRUIT N NUT FANTASY ICE CREAM CUP 125 ML",
+  "files": [
+   {
+    "f": "b8901262175838_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40190793_1-amul-fruit-n-nut-fantasy-ice-cream-125-ml-plastic-iml-cup.jpg",
+    "page": "https://www.bigbasket.com/pd/40190793/amul-fruit-n-nut-fantasy-ice-cream-125-ml-plastic-iml-cup/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.5,
+    "dh": "0e331b0f23230d0f",
+    "sha": "66b9e3b5",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262175845": {
+  "name": "AMUL RAJBHOG ICE CREAM CUP 125 ML",
+  "files": [
+   {
+    "f": "b8901262175845_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40190796_1-amul-rajbhog-ice-cream-125-ml-plastic-iml-cup.jpg",
+    "page": "https://www.bigbasket.com/pd/40190796/amul-rajbhog-ice-cream-125-ml-plastic-iml-cup/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.4,
+    "dh": "0e130f1f33234d0f",
+    "sha": "040795c7",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262176637": {
+  "name": "AMUL KASHMIRI KULFI KESAR 60 ML",
+  "files": [
+   {
+    "f": "b8901262176637_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/217/6637/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262176637",
+    "host": "world.openfoodfacts.org",
+    "w": 1331,
+    "h": 1352,
+    "kb": 38.9,
+    "dh": "4979797171757961",
+    "sha": "a48e1cb4",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   },
+   {
+    "f": "b8901262176637_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/217/6637/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262176637",
+    "host": "world.openfoodfacts.org",
+    "w": 999,
+    "h": 1976,
+    "kb": 37.8,
+    "dh": "161616161e1e1e16",
+    "sha": "97e8c019",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262173964": {
+  "name": "AMUL CREME RICH CARAMEL ICE CREAM CUP 125 ML",
+  "files": [
+   {
+    "f": "b8901262173964_1.jpg",
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/ciw/2026/2/11/8e48e3bc-a5ee-4faa-88d8-bcf8fbd2033a_QSNCMQ3UXA_MN_11022026.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/amul-creme-rich-caramel-ice-cream-cup-QSNCMQ3UXA?locId=MTcuNDk5NTM3ODgsNzguMzkwNDgxODQw",
+    "host": "www.swiggy.com",
+    "w": 1920,
+    "h": 1920,
+    "kb": 38.2,
+    "dh": "0f23333323232333",
+    "sha": "2f003ec3",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b8901262173964_2.jpg",
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2025/3/27/b46e40bc-3c00-4a31-8264-7c5347ef8897_307381_2.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/amul-creme-rich-caramel-ice-cream-cup-QSNCMQ3UXA?locId=MTcuNDk5NTM3ODgsNzguMzkwNDgxODQw",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1286,
+    "kb": 37.7,
+    "dh": "0f0f03232b2b2333",
+    "sha": "8c3e4d96",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262300506": {
+  "name": "AMUL CHOCOCHIPS GOLD ICE CREAM CUP 125 ML",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262170956": {
+  "name": "AMUL BUTTERSCOTCH 750 ML (BUY 1 GET 1 — SINGLE PC)",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262173605": {
+  "name": "AMUL AMERICAN NUTS ICE CREAM 500 ML + 250 ML FREE",
+  "files": [
+   {
+    "f": "b8901262173605_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/217/3605/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262173605",
+    "host": "world.openfoodfacts.org",
+    "w": 4624,
+    "h": 3468,
+    "kb": 36.8,
+    "dh": "525555555d413107",
+    "sha": "75d9016f",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "bagal",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901324060027": {
+  "name": "APSARA NON DUST ERASER 20 PC BOX",
+  "files": [
+   {
+    "f": "b8901324060027_1.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/20004358_5-apsara-non-dust-eraser-non-toxic-dust-free-20-pcs.jpg",
+    "page": "https://www.bigbasket.com/pd/20004358/apsara-non-dust-eraser-non-toxic-dust-free-20-pcs/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.7,
+    "dh": "0060730518070400",
+    "sha": "1a1a99d0",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262175821": {
+  "name": "AMUL BUTTERSCOTCH BLISS ICE CREAM CUP 125 ML",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262176521": {
+  "name": "AMUL RAJBHOG KULFI 60 ML",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262178648": {
+  "name": "AMUL TRICONE BUTTERSCOTCH GOLD 120 ML",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262152228": {
+  "name": "AMUL KOOL ELAICHI FLAVOURED MILK 180ML",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262152341": {
+  "name": "AMUL KOOL GOLD PREMIUM KESAR FLAVOURED MILK",
+  "files": [
+   {
+    "f": "b8901262152341_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/2341/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262152341",
+    "host": "world.openfoodfacts.org",
+    "w": 1393,
+    "h": 4076,
+    "kb": 36.0,
+    "dh": "0e161e1e1e1e1e0e",
+    "sha": "fcb15151",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901764012914": {
+  "name": "COCA-COLA ORIGINAL TASTE 250 ML",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262151337": {
+  "name": "AMUL STRAWBERRY SHAKERS 200 ML CAN",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262020268": {
+  "name": "AMUL CHEESE CUBES 40 (RETAIL PACK)",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262020015": {
+  "name": "AMUL CHEESE SLICES 200 G (10 SLICES)",
+  "files": [
+   {
+    "f": "b8901262020015_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/202/0015/front_en.17.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262020015",
+    "host": "world.openfoodfacts.org",
+    "w": 3013,
+    "h": 2905,
+    "kb": 37.2,
+    "dh": "495addbddedef07d",
+    "sha": "bb359abd",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b8901262020015_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/202/0015/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262020015",
+    "host": "world.openfoodfacts.org",
+    "w": 1449,
+    "h": 1392,
+    "kb": 38.2,
+    "dh": "07071b1303110101",
+    "sha": "425ccbc2",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262180115": {
+  "name": "AMUL MALAI PANEER FROZEN 200G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262010016": {
+  "name": "AMUL PASTEURISED BUTTER 100 G",
+  "files": [
+   {
+    "f": "b8901262010016_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/201/0016/front_en.53.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262010016",
+    "host": "world.openfoodfacts.org",
+    "w": 1286,
+    "h": 941,
+    "kb": 37.3,
+    "dh": "20676791b38bd30d",
+    "sha": "05351258",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b8901262010016_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/201/0016/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262010016",
+    "host": "world.openfoodfacts.org",
+    "w": 3016,
+    "h": 4032,
+    "kb": 38.1,
+    "dh": "032321213133232b",
+    "sha": "68e10b27",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262020244": {
+  "name": "AMUL PROCESSED CHEESE BLOCK 200 G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262070010": {
+  "name": "AMUL MILK CHOCOLATE 35 G",
+  "files": [
+   {
+    "f": "b8901262070010_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/0010/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262070010",
+    "host": "world.openfoodfacts.org",
+    "w": 1409,
+    "h": 665,
+    "kb": 38.3,
+    "dh": "00007f4d6c6c0100",
+    "sha": "acd5cad7",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   },
+   {
+    "f": "b8901262070010_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/0010/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262070010",
+    "host": "world.openfoodfacts.org",
+    "w": 1343,
+    "h": 980,
+    "kb": 37.6,
+    "dh": "00232d0d03657102",
+    "sha": "f6fdfafb",
+    "ts": 1797660911,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
   "pages": {},
   "rej": {},
   "why": ""
