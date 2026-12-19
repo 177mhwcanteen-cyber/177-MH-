@@ -794,6 +794,21 @@
     "dh": "0c0c0c0c0c0c0c0c",
     "sha": "c9b5e802",
     "ts": 1797300613
+   },
+   {
+    "f": "g-amul-bindaaz-coated-wafer-12-g-jar-75-lo-pc_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/0379/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262070379",
+    "host": "world.openfoodfacts.org",
+    "w": 928,
+    "h": 234,
+    "kb": 34.9,
+    "dh": "00002b7cfd070000",
+    "sha": "1abddc34",
+    "ts": 1797663133,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
    }
   ],
   "pages": {
@@ -1248,6 +1263,21 @@
     "dh": "0606070707270707",
     "sha": "27e62602",
     "ts": 1797300712
+   },
+   {
+    "f": "b8901262300537_2.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40323656_1-amul-gold-duetz-mango-ice-cream-60-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/40323656/amul-gold-duetz-mango-ice-cream-60-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 29.6,
+    "dh": "060e0e0e0e0e1e0e",
+    "sha": "784c7fa4",
+    "ts": 1797663133,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
    }
   ],
   "pages": {
@@ -3496,6 +3526,36 @@
     "dh": "070b33330713330f",
     "sha": "45fc203b",
     "ts": 1797274481
+   },
+   {
+    "f": "b8901262200028_2.jpg",
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/158912b22dd88b3f431e45fea23f0a23",
+    "page": "https://www.swiggy.com/stores/instamart/p/amul-masti-dahi-cup-WS244GHYV9?storeId=1267915",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1286,
+    "kb": 39.9,
+    "dh": "0c2727776721290e",
+    "sha": "064405f3",
+    "ts": 1797663133,
+    "by": "duet",
+    "side": "bagal",
+    "note": ""
+   },
+   {
+    "f": "b8901262200028_3.jpg",
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/a0c03e9503bb75ab53a4f4801b87956d",
+    "page": "https://www.swiggy.com/stores/instamart/p/amul-masti-dahi-cup-WS244GHYV9?storeId=1267915",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1286,
+    "kb": 39.1,
+    "dh": "4453160616060721",
+    "sha": "0bb0a9d5",
+    "ts": 1797663133,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
    }
   ],
   "pages": {
@@ -6120,6 +6180,21 @@
     "dh": "cc0f8f89c9c98796",
     "sha": "d85df650",
     "ts": 1797278851
+   },
+   {
+    "f": "b8903553601439_4.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/355/360/1439/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8903553601439",
+    "host": "world.openfoodfacts.org",
+    "w": 1672,
+    "h": 3264,
+    "kb": 38.7,
+    "dh": "0e061e1e12160e0e",
+    "sha": "80efdb27",
+    "ts": 1797663133,
+    "by": "duet",
+    "side": "bagal",
+    "note": ""
    }
   ],
   "pages": {
@@ -10826,6 +10901,21 @@
     "dh": "0000007f7d000000",
     "sha": "c46bec83",
     "ts": 1797284346
+   },
+   {
+    "f": "g-snickers-22-g-bar-box-32-loose-1-pc-pc_4.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/600/248/2481/front_en.40.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906002482481",
+    "host": "world.openfoodfacts.org",
+    "w": 3181,
+    "h": 681,
+    "kb": 38.2,
+    "dh": "0000206549090000",
+    "sha": "681ccab5",
+    "ts": 1797663133,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
    }
   ],
   "pages": {
@@ -11477,12 +11567,43 @@
  },
  "b8909106083691": {
   "name": "VIM DISHWASH BAR TUB 480 G",
-  "files": [],
+  "files": [
+   {
+    "f": "b8909106083691_1.jpg",
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/2/26/0c67ecc3-8a97-43c4-b26a-e33f0ad6883a_89079_1.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/vim-dishwash-bar-tub-lemon-LRI9H6WUBV?locId=MTMuMTIzODY5MzUsODAuMTk0NDI5MTAw",
+    "host": "www.swiggy.com",
+    "w": 1920,
+    "h": 1920,
+    "kb": 38.4,
+    "dh": "00270dd9d15a1b00",
+    "sha": "9e7165f8",
+    "ts": 1797663133,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b8909106083691_2.jpg",
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/2/26/6f37f491-df10-4fc8-9256-586d34a4d080_89079_3.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/vim-dishwash-bar-tub-lemon-LRI9H6WUBV?locId=MTMuMTIzODY5MzUsODAuMTk0NDI5MTAw",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 37.1,
+    "dh": "002b474d65638a00",
+    "sha": "1487d995",
+    "ts": 1797663133,
+    "by": "duet",
+    "side": "bagal",
+    "note": ""
+   }
+  ],
   "pages": {
    "https://sanglimart.com/product-details/vim-tub-bar-480-gm": "पेज पर गैलरी-फोटो नहीं मिली"
   },
   "rej": {},
-  "why": "कोई फोटो नहीं मिली"
+  "why": ""
  },
  "g-vimal-brite-stainless-steel-scrubber": {
   "name": "VIMAL BRITE STAINLESS STEEL SCRUBBER",
