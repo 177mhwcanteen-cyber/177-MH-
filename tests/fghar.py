@@ -38,7 +38,8 @@ async def main():
         gid = next(k for k, v in GI.items() if v >= 1)
         await pg.evaluate("""(gid)=>{S.isOwner=true;const L=S.items.filter(i=>!i.virtual&&!(typeof isTob==='function'&&isTob(i)));
           L[0].rack='3-2';L[1].rack='1-4';L[2].rack='12-1';L[1].id=gid;L[1].mrp=40;L[1].sale=38;S.pstock[gid]={qty:7}}""", gid)
-        await pg.evaluate("SFG.open()"); await pg.wait_for_selector(".sfg-sh .sfg-c")
+        await pg.evaluate("SBB.jpPop()"); await pg.click("[data-sbbjo='fg']")  # 19-12: 🔍 जाँच पॉपअप से
+        await pg.wait_for_selector(".sfg-sh .sfg-c")
         racks = await pg.evaluate("[...document.querySelectorAll('.sfg-rk')].map(h=>h.textContent)")
         nums = [int(''.join(c for c in r if c.isdigit()) or 9999) for r in racks if 'बिना' not in r]
         assert nums == sorted(nums) and nums[:3] == [1, 3, 12], f"रैक-क्रम गलत {racks[:5]}"

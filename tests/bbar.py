@@ -76,7 +76,7 @@ async def main():
         assert r["cnt"]=="2/2" and "2 / 2" in r["flash"], r
         assert r["g0"] is True and r["ai0"]==0 and r["back"]=="RAMESH" and r["swipe"]==1, r
         assert r["rack"] and r["ck"] and r["st"] and r["stph"]=="9123456780", r
-        assert r["jp"]==["भाव जाँच","रैक जाँच"] and r["jpop"]==4 and r["pc"] and r["jclose"], r  # 🔍 एक बटन, दोनों नाम, पॉपअप (14-12: तीसरा 🏭 कंपनी / माँग, चौथा 📊 आज की रिपोर्ट — मालिक)
+        assert r["jp"]==["भाव जाँच","रैक जाँच"] and r["jpop"]==5 and r["pc"] and r["jclose"], r  # 🔍 एक बटन, दोनों नाम, पॉपअप (14-12: तीसरा 🏭 कंपनी / माँग, चौथा 📊 आज की रिपोर्ट — मालिक)  # 19-12: पाँचवाँ 📸 फोटो-घर (मालिक)
         assert r["sx"]==["sabzi","","","true",True], r["sx"]  # 🥬 बोर्ड खुले, खोज साफ़
         assert r["rc"]==[True,2,True,True] and r["rl"]==2, r
         g=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.tab='bill';showTab();S.bt=[blankTab()];loadTab(0);refreshAfterCart();

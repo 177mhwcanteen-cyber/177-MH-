@@ -209,7 +209,7 @@ const SG=[["saman","📦 सामान और भाव"],["dukan","🏪 द�
 const MAP=[
  {key:"items",t:/^सामान और भाव/,i:"💰",n:"सामान और भाव",d:"भाव बदलें · सामान खोजें · बंद/चालू करें",g:"saman",kw:"rate price bhav item"},
  {key:"new",i:"➕",n:"नया सामान जोड़ें",d:"नाम, भाव, बारकोड, रैक — हाथ से",g:"saman",kw:"new item add"},
- {key:"photo",id:/^sphCard$/,i:"📸",n:"सामान की फोटो",d:"असली फोटो जोड़ें · बाकी फोटो देखें",g:"saman",kw:"photo image"},
+ {key:"photo",id:/^sphCard$/,i:"📸",n:"सामान की फोटो",d:"📸 फोटो-घर · असली फोटो जोड़ें · बाकी फोटो देखें",g:"saman",kw:"photo image फोटो घर foto ghar"},
  {key:"sbc",id:/^sbcCard$/,i:"🔖",n:"बारकोड पहरा",d:"बिना बारकोड वाले सामान · छपे / लगे",g:"saman",kw:"barcode"},
  {key:"pchk",id:/^spcSet$/,i:"💲",n:"भाव जाँच",d:"छूट की सीमा % — इससे ज़्यादा पर साथी को दोबारा दबाना",g:"saman",kw:"bhav jaanch discount limit pcmax mrp"},
  {key:"rack",id:/^srkCard$/,i:"📍",n:"रैक और खाने",d:"रैक का नक्शा · खाने के स्टिकर · रैक बदलें",g:"saman",kw:"rack khana sticker"},

@@ -202,7 +202,7 @@ SPH.pick=function(Q,done){done=done||0;let k=0,qs="";const url={};
 /* ---------- ⚙️ कार्ड ---------- */
 SPH.settingsHTML=function(){if(!S.isOwner&&!S.demo)return "";const N=SPH.need(),A=S.items.filter(pub).length,kb=Object.values(SE.photos||{}).reduce((a,u)=>a+String(u).length*.75,0)/1024;
   const c=[0,1,2].map(w=>N.filter(x=>x.w===w).length);
-  return `<div class="card2 sph" id="sphCard"><h3>📸 असली फोटो (Amazon/Blinkit जैसा भरोसा)</h3>
+  return `<div class="card2 sph" id="sphCard"><h3>📸 असली फोटो (Amazon/Blinkit जैसा भरोसा)</h3>${typeof S!=="undefined"&&S.isOwner&&window.SFG?`<button type="button" class="big" style="margin:4px 0 10px" onclick="SFG.open()">📸 फोटो-घर खोलें — रैक-वार, कौन-सी फोटो ऑनलाइन/ऐप में</button>`:""}
   <div class="son-k"><div><span>अच्छी फोटो</span><b style="color:var(--leaf)">${A-N.length}</b></div><div><span>फोटो नहीं</span><b style="color:${c[0]?"var(--chili)":"var(--leaf)"}">${c[0]}</b></div><div><span>धुंधली/खराब</span><b style="color:${c[1]?"var(--chili)":"var(--leaf)"}">${c[1]}</b></div><div><span>दुकान वाली</span><b>${c[2]}</b></div></div>
   <p class="note" style="margin:0">सब ${N.length} की सूची अपने-आप बनती है — फोटो लगते ही सामान सूची से हट जाता है। एक बार में कितने का प्रॉम्प्ट? (पहले बिना फोटो, फिर धुंधली) · भार ${kb<1024?Math.round(kb)+" KB":(kb/1024).toFixed(1)+" MB"}</p>
   <div class="row2" style="margin:0;grid-template-columns:repeat(3,1fr)">${[10,15,20].map(n=>`<button class="big ghost" data-sphb="${n}" data-k="pack" ${N.some(x=>!isFood(x.i))?"":"disabled"}>📦 ${n}</button>`).join("")}</div>
