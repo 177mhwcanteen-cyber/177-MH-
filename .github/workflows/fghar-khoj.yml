@@ -21,6 +21,7 @@ jobs:
         continue-on-error: true
         run: |
           A="$(grep -v '^#' .github/fghar-khoj-request | head -1)"
+          git fetch -q origin +foto-gallery:refs/remotes/origin/foto-gallery || true
           mkdir -p /tmp/out; python3 scripts/fghar_khoj.py . /tmp/out $A 2>&1 | tee /tmp/out/log.txt
       - name: सहेजो
         if: always()
