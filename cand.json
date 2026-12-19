@@ -1,0 +1,832 @@
+{
+ "b8906015340075": {
+  "name": "EVEREST GREEN CHILLI SAUCE 650 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-everest-garam-masala-500g": {
+  "name": "EVEREST GARAM MASALA 500G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901786530502": {
+  "name": "EVEREST SHAHI PANEER MASALA 50 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/30002498_5-everest-masala-shahi-paneer-50-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/30002498/everest-masala-shahi-paneer-50-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.7,
+    "dh": "2725652567696921",
+    "sha": "413dd81d"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30002498_1-everest-masala-shahi-paneer-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_2-everest-masala-shahi-paneer-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_3-everest-masala-shahi-paneer-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_4-everest-masala-shahi-paneer-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_6-everest-masala-shahi-paneer-50-g-carton.jpg": "सामान का हिस्सा 430px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_7-everest-masala-shahi-paneer-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_8-everest-masala-shahi-paneer-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002498_5.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/178/653/0502/front_en.4.full.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/178/653/0502/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/30002498/everest-masala-shahi-paneer-50-g-carton/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/everest-shahi-paneer-masala-ROH5IAVDZJ": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8901786130504": {
+  "name": "EVEREST SABJI MASALA 50 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/282201_5-everest-sabji-masala-50-g-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/282201/everest-sabji-masala-50-g-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.7,
+    "dh": "252363636363636b",
+    "sha": "00f26389"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/613/0504/front_en.6.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786130504",
+    "host": "world.openfoodfacts.org",
+    "w": 2176,
+    "h": 4160,
+    "kb": 39.9,
+    "dh": "1e1e1e262236160e",
+    "sha": "a1b14e7a"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/282201_1-everest-sabji-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_2-everest-sabji-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_3-everest-sabji-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_4-everest-sabji-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_6-everest-sabji-masala-50-g-carton.jpg": "सामान का हिस्सा 433px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/282201_7-everest-sabji-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_8-everest-sabji-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/282201_5.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/178/613/0504/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/282201/everest-sabji-masala-50-g-carton/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/everest-sabzi-masala-powder-HHB9O1Z9SW": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8902167001116": {
+  "name": "MDH SHAHI PANEER MASALA 50 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/216/700/1116/front_en.5.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8902167001116",
+    "host": "world.openfoodfacts.org",
+    "w": 2176,
+    "h": 4160,
+    "kb": 39.1,
+    "dh": "1e1e163232361e1e",
+    "sha": "83a36392"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/216/700/1116/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {}
+ },
+ "g-chitra-rajma-500-g-packed": {
+  "name": "CHITRA RAJMA 500 G (PACKED)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906014889674": {
+  "name": "TRUE STORY HIMALAYAN ROCK SALT 1 KG",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906014888882": {
+  "name": "TRUE STORY ORGANIC BROWN SUGAR 500 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-aloo-chips-loose-pack-80": {
+  "name": "ALOO CHIPS LOOSE PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-moongfali-dana-raw-peanuts-500-g-loose-p": {
+  "name": "MOONGFALI DANA (RAW PEANUTS) 500 G LOOSE PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-kala-chana-black-chickpeas-500-g-loose-p": {
+  "name": "KALA CHANA (BLACK CHICKPEAS) 500 G LOOSE PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8908013486403": {
+  "name": "GAYATRI KER SANGARI PICKLE 500 G JAR",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8903553601439": {
+  "name": "RAM BANDHU MANGO PICKLE 200 G JAR",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/355/360/1439/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8903553601439",
+    "host": "world.openfoodfacts.org",
+    "w": 1672,
+    "h": 3264,
+    "kb": 38.7,
+    "dh": "0e061e1e12160e0e",
+    "sha": "80efdb27"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/355/360/1439/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {}
+ },
+ "g-sabut-moong-whole-green-gram-500-g-loose": {
+  "name": "SABUT MOONG (WHOLE GREEN GRAM) 500 G LOOSE PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-banana-chips-long-cut-masala-200-g-loose": {
+  "name": "BANANA CHIPS (LONG CUT, MASALA) 200 G LOOSE PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-kabuli-chana-white-chickpeas-500-g-loose": {
+  "name": "KABULI CHANA (WHITE CHICKPEAS) 500 G LOOSE PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-khane-ka-gond-edible-gum-200-g-loose-pac": {
+  "name": "KHANE KA GOND (EDIBLE GUM) 200 G LOOSE PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-mishri-dana-sugar-crystal-200-g-loose-pa": {
+  "name": "MISHRI DANA (SUGAR CRYSTAL) 200 G LOOSE PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-snickers-22-g-bar-box-32-loose-1-pc-pc": {
+  "name": "SNICKERS 22 G BAR 1 PC",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/600/248/2481/front_en.40.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906002482481",
+    "host": "world.openfoodfacts.org",
+    "w": 3181,
+    "h": 681,
+    "kb": 38.2,
+    "dh": "0000206549090000",
+    "sha": "681ccab5"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/600/248/2481/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906002482481",
+    "host": "world.openfoodfacts.org",
+    "w": 800,
+    "h": 203,
+    "kb": 37.3,
+    "dh": "0000336716140000",
+    "sha": "4ef5e5f8"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/600/248/2481/1.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/600/248/2481/3.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/600/248/2481/4.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {}
+ },
+ "b8908003452906": {
+  "name": "ZOOPY INSTANT NOODLES MAZEDAAR MASALA 100 G + 100 G FREE",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-kali-mirch-black-pepper-100-g-pack": {
+  "name": "KALI MIRCH (BLACK PEPPER) 100 G PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-kopiko-cappuccino-candy-jar-240-loose-1--pc": {
+  "name": "KOPIKO CAPPUCCINO CANDY 1 PC",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8908010843070": {
+  "name": "T.CON GOLD CELEBRATION PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906162110026": {
+  "name": "T.CON TANTASY CENTER FILL CARAMEL (BOX)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-vi-brand-magaj-melon-seeds-sortex-1-kg": {
+  "name": "VI BRAND MAGAJ (MELON SEEDS) SORTEX 1 KG",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-ajwain-100-g-pack": {
+  "name": "AJWAIN 100 G PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906020730472": {
+  "name": "SAVOUR DALIA WHEAT PORRIDGE 400 G",
+  "files": [],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/602/073/0472/front_en.4.full.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/602/073/0472/1.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {}
+ },
+ "g-dry-coconut-gola-loose-per-kg": {
+  "name": "SUKHA NARIYAL GOLA KG",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901262030571": {
+  "name": "AMUL PURE GHEE 1 L JAR",
+  "files": [],
+  "rej": {},
+  "pages": {
+   "https://www.jiomart.com/p/groceries/amul-pure-ghee-1-l-jar/613311086": "पेज पर फोटो नहीं"
+  }
+ },
+ "g-amul-bindaaz-coated-wafer-12-g-jar-75-lo-pc": {
+  "name": "AMUL BINDAAZ COATED WAFER 12 G 1 PC",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/0379/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262070379",
+    "host": "world.openfoodfacts.org",
+    "w": 928,
+    "h": 234,
+    "kb": 34.9,
+    "dh": "00002b7cfd070000",
+    "sha": "1abddc34"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/0379/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262070379",
+    "host": "world.openfoodfacts.org",
+    "w": 775,
+    "h": 173,
+    "kb": 38.3,
+    "dh": "000040191b800000",
+    "sha": "7edebaea"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/126/207/0379/front_en.9.full.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/126/207/0379/3.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/126/207/0379/4.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {}
+ },
+ "b8906030061078": {
+  "name": "FRUTINS CORN STARCH 1KG",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8905950003632": {
+  "name": "BIKAJI NAVRATAN MIX 400G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/30011831_4-bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/30011831/bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.3,
+    "dh": "0031337333333100",
+    "sha": "63adb959"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30011831_1-bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_2-bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_3-bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_5-bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch.jpg": "सामान का हिस्सा 447px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_6-bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_7-bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_8-bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_3.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_4.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/30011831_5.jpg": "सामान का हिस्सा 447px — छोटा"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/30011831/bikaji-namkeen-navrattan-mix-sub-kuch-400-g-pouch/": "bbassets CDN"
+  }
+ },
+ "g-crown-lite-non-greasy-hair-oil-70ml": {
+  "name": "CROWN LITE NON GREASY HAIR OIL 70ML",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901491981682": {
+  "name": "LAYS WAVY CREAM & ONION 44.8G",
+  "files": [],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/149/198/1682/front_en.4.full.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/149/198/1682/1.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/149/198/1682/2.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {}
+ },
+ "b8904227303369": {
+  "name": "ZED BLACK DEEP CHANDAN AGARBATTI WHOLESALE BOX (6 X 40G)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-meibao-padlock": {
+  "name": "MEIBAO PADLOCK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901652142143": {
+  "name": "PRIYAGOLD BUTTER DELITE NAMKEEN BISCUITS 70G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8904227345727": {
+  "name": "ZED BLACK SAMARPAN PURE CAMPHOR 8G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-foil-fringe-curtain-golden": {
+  "name": "FOIL FRINGE CURTAIN GOLDEN",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-birthday-banner-golden": {
+  "name": "HAPPY BIRTHDAY BANNER GOLDEN",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8939133002648": {
+  "name": "TIGER COLOURFUL BALLOONS PACKET",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901765084590": {
+  "name": "FLAIR SPRINGO BALL PEN (5 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b0820294212237": {
+  "name": "BC BIKANERI BHUJIA 400G",
+  "files": [],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/082/029/421/2237/front_de.4.full.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/082/029/421/2237/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {}
+ },
+ "b8907885001912": {
+  "name": "BUSH RASPBERRY RED FOOD COLOUR 100G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-methi-dana-fenugreek-200-g": {
+  "name": "METHI DANA (FENUGREEK) 200 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901652140200": {
+  "name": "PRIYAGOLD CLASSIC CREME CHOCO BISCUIT",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906160933146": {
+  "name": "CAKKIES MIXED FRUIT FLAVOUR CAKE 55G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8902102197508": {
+  "name": "MAXO A-GRADE MOSQUITO COIL 10 COILS",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8904227349589": {
+  "name": "ZED BLACK SANDAL PREMIUM DHOOP STICKS 9 STICKS",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901425009772": {
+  "name": "CAMLIN CARBON PAPER 100 SHEETS",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-nataraj-621-bold-pencils-1-pc-pc": {
+  "name": "NATARAJ 621 BOLD PENCILS 1 PC",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906174780095": {
+  "name": "RAJORIA PUJAN SAMAGRI BOX",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901860633662": {
+  "name": "FEVISTIK GLUE STICK 25 G",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40006125_1-pidilite-fevistik-super-glue-stick-25-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40006125_2-pidilite-fevistik-super-glue-stick-25-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40006125_3-pidilite-fevistik-super-glue-stick-25-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40006125_4-pidilite-fevistik-super-glue-stick-25-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40006125_5-pidilite-fevistik-super-glue-stick-25-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40006125_6-pidilite-fevistik-super-glue-stick-25-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40006125_7-pidilite-fevistik-super-glue-stick-25-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40006125_8-pidilite-fevistik-super-glue-stick-25-g.jpg": "सामान का हिस्सा 464px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40006125_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40006125_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40006125_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40006125_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40006125_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.amazon.in/Fevistik-Multi-Purpose-Projects-Suitable-Activities/dp/B07N85Y5L7": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://www.bigbasket.com/pd/40006125/pidilite-fevistik-super-glue-stick-25-g/": "bbassets CDN"
+  }
+ },
+ "g-kapda-brush-pbi": {
+  "name": "KAPDA BRUSH (CLOTH WASHING)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901088705639": {
+  "name": "NIHAR SHANTI AMLA BADAM HAIR OIL 62 ML",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8909106083691": {
+  "name": "VIM DISHWASH BAR TUB 480 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/2/26/0c67ecc3-8a97-43c4-b26a-e33f0ad6883a_89079_1.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/vim-dishwash-bar-tub-lemon-LRI9H6WUBV?locId=MTMuMTIzODY5MzUsODAuMTk0NDI5MTAw",
+    "host": "www.swiggy.com",
+    "w": 1920,
+    "h": 1920,
+    "kb": 38.4,
+    "dh": "00270dd9d15a1b00",
+    "sha": "9e7165f8"
+   },
+   {
+    "k": 2,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/2/26/6f37f491-df10-4fc8-9256-586d34a4d080_89079_3.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/vim-dishwash-bar-tub-lemon-LRI9H6WUBV?locId=MTMuMTIzODY5MzUsODAuMTk0NDI5MTAw",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 37.1,
+    "dh": "002b474d65638a00",
+    "sha": "1487d995"
+   },
+   {
+    "k": 3,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/2/26/162a1ad9-4fab-4c4f-8c7a-3abc0f163b6c_89079_4.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/vim-dishwash-bar-tub-lemon-LRI9H6WUBV?locId=MTMuMTIzODY5MzUsODAuMTk0NDI5MTAw",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 37.6,
+    "dh": "6060634759516919",
+    "sha": "f1382bcc"
+   },
+   {
+    "k": 4,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/2/26/8ab5fd93-a646-4083-b803-169a2047a4f6_89079_5.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/vim-dishwash-bar-tub-lemon-LRI9H6WUBV?locId=MTMuMTIzODY5MzUsODAuMTk0NDI5MTAw",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 32.1,
+    "dh": "0000136f6f6f0000",
+    "sha": "af329904"
+   },
+   {
+    "k": 5,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/InstamartAssets/ErrorStates/IM_error_api_failure",
+    "page": "https://www.swiggy.com/stores/instamart/p/vim-dishwash-bar-tub-lemon-LRI9H6WUBV?locId=MTMuMTIzODY5MzUsODAuMTk0NDI5MTAw",
+    "host": "www.swiggy.com",
+    "w": 3600,
+    "h": 3600,
+    "kb": 13.7,
+    "dh": "0041514f4f0c0c28",
+    "sha": "8e2c593a"
+   }
+  ],
+  "rej": {},
+  "pages": {
+   "https://www.swiggy.com/stores/instamart/p/vim-dishwash-bar-tub-lemon-LRI9H6WUBV?locId=MTMuMTIzODY5MzUsODAuMTk0NDI5MTAw": "5 फोटो-लिंक"
+  }
+ },
+ "g-bonfix-all-purpose-adhesive-10-ml": {
+  "name": "BONFIX ALL PURPOSE ADHESIVE 10 ML",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-pearl-premium-garbage-bags-10-bags": {
+  "name": "PEARL PREMIUM GARBAGE BAGS 10 BAGS",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901023031359": {
+  "name": "GODREJ RICH CREME HAIR COLOUR NATURAL BLACK 1.00",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906008811117": {
+  "name": "FORTUNE MAIDA 500G",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40194163_1-fortune-maida-500-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_2-fortune-maida-500-g-pouch.jpg": "सामान का हिस्सा 475px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_3-fortune-maida-500-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_4-fortune-maida-500-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_5-fortune-maida-500-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_6-fortune-maida-500-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_7-fortune-maida-500-g-pouch.jpg": "सामान का हिस्सा 475px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_8-fortune-maida-500-g-pouch.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_2.jpg": "सामान का हिस्सा 475px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_3.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_4.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_5.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/600/881/1117/front_en.3.full.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/600/881/1117/1.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/600/881/1117/2.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40194163/fortune-maida-500-g-pouch/": "bbassets CDN",
+   "https://www.jiomart.com/p/groceries/fortune-maida-refined-wheat-flour-500-g/590040929": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8901262200028": {
+  "name": "AMUL MASTI DAHI CUP",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/ciw/2025/12/17/2c932cc8-f48f-45d9-873b-30b107bc8570_WS244GHYV9_MN_16122025.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/amul-masti-dahi-cup-WS244GHYV9?storeId=1267915",
+    "host": "www.swiggy.com",
+    "w": 1920,
+    "h": 1920,
+    "kb": 38.7,
+    "dh": "0e37393d1f676f60",
+    "sha": "740d488c"
+   },
+   {
+    "k": 2,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/158912b22dd88b3f431e45fea23f0a23",
+    "page": "https://www.swiggy.com/stores/instamart/p/amul-masti-dahi-cup-WS244GHYV9?storeId=1267915",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1286,
+    "kb": 39.9,
+    "dh": "0c2727776721290e",
+    "sha": "064405f3"
+   },
+   {
+    "k": 3,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/a0c03e9503bb75ab53a4f4801b87956d",
+    "page": "https://www.swiggy.com/stores/instamart/p/amul-masti-dahi-cup-WS244GHYV9?storeId=1267915",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1286,
+    "kb": 39.1,
+    "dh": "4453160616060721",
+    "sha": "0bb0a9d5"
+   },
+   {
+    "k": 4,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/InstamartAssets/ErrorStates/IM_error_api_failure",
+    "page": "https://www.swiggy.com/stores/instamart/p/amul-masti-dahi-cup-WS244GHYV9?storeId=1267915",
+    "host": "www.swiggy.com",
+    "w": 3600,
+    "h": 3600,
+    "kb": 13.7,
+    "dh": "0041514f4f0c0c28",
+    "sha": "8e2c593a"
+   },
+   {
+    "k": 5,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/220/0028/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262200028",
+    "host": "world.openfoodfacts.org",
+    "w": 2592,
+    "h": 1944,
+    "kb": 38.6,
+    "dh": "133f5d5d5d5d5f06",
+    "sha": "47678d08"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/126/220/0028/front_en.3.full.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/126/220/0028/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.swiggy.com/stores/instamart/p/amul-masti-dahi-cup-WS244GHYV9?storeId=1267915": "4 फोटो-लिंक"
+  }
+ },
+ "g-atulya-frozen-sweet-corn-loose-kg": {
+  "name": "ATULYA AMERICAN SWEET CORN (LOOSE PER KG)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901262300537": {
+  "name": "AMUL DUETZ MANGO GOLD 60 ML",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40323656_1-amul-gold-duetz-mango-ice-cream-60-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/40323656/amul-gold-duetz-mango-ice-cream-60-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 29.6,
+    "dh": "060e0e0e0e0e1e0e",
+    "sha": "784c7fa4"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40323656_2-amul-gold-duetz-mango-ice-cream-60-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323656_3-amul-gold-duetz-mango-ice-cream-60-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323656_4-amul-gold-duetz-mango-ice-cream-60-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323656_5-amul-gold-duetz-mango-ice-cream-60-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323656_6-amul-gold-duetz-mango-ice-cream-60-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323656_7-amul-gold-duetz-mango-ice-cream-60-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323656_8-amul-gold-duetz-mango-ice-cream-60-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323656_1.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40323656_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323656_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323656_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323656_5.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/126/230/0537/front_en.5.full.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/126/230/0537/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40323656/amul-gold-duetz-mango-ice-cream-60-ml/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/amul-gold-mango-duetz-ice-cream-stick-FTWXYZCC58": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8901262300155": {
+  "name": "AMUL FUNDOO MANGO DOLLY 45 ML",
+  "files": [],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/126/230/0155/front_en.3.full.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/126/230/0155/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {}
+ },
+ "b8906029790262": {
+  "name": "PRIYAGOLD CHOCO GOLD MILK CHOCOLATE 10 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-anjeer-dry-fig-box-200-g": {
+  "name": "ANJEER DRY FIG BOX 200 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-chakli-loose-pack-140": {
+  "name": "CHAKLI LOOSE PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-gas-lighter-10": {
+  "name": "GAS LIGHTER ₹10",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-pista-chikki-400-g-box": {
+  "name": "PISTA CHIKKI 400 G BOX",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8939119455666": {
+  "name": "555 TOOFAN CHAI ₹80",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8908009530974": {
+  "name": "AGASTYA NOODLES",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901393018769": {
+  "name": "ALPENLIEBE CREAM STRAWBERRY STICK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-amar-suhag-bridal-mehandi-cone-1-pc": {
+  "name": "AMAR SUHAG BRIDAL MEHANDI CONE 1 PC",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901262178761": {
+  "name": "AMUL CHEESE POPPONS 260G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906005502322": {
+  "name": "BIKAJI CLASSIC SALTED CHIPS ₹10",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ }
+}
