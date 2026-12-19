@@ -1,0 +1,1313 @@
+{
+ "g-madhwala-masala-khakhra-350-g": {
+  "name": "MADHWALA MASALA KHAKHRA 350 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-murena-gajak-450-g-box-shrinath": {
+  "name": "MURENA GAJAK 450 G BOX (SHRINATH)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-peanut-chikki-box-krishna": {
+  "name": "PEANUT CHIKKI BOX (KRISHNA)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-punjabi-chikki-barmer-premium-pc": {
+  "name": "PUNJABI CHIKKI BADI 1 PC",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-shakkar-biscuit-gajak-450-g": {
+  "name": "SHAKKAR BISCUIT GAJAK 450 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-shri-mahalaxmi-rewri": {
+  "name": "SHRI MAHALAXMI REWRI",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-think-light-lighter-20": {
+  "name": "THINK LIGHT UNIGLOW LIGHTER ₹20",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-til-papdi-500-g-kamlesh": {
+  "name": "TIL PAPDI 500 G (BADAM PISTA ELAICHI)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-wrigley-s-boomer-jelly-watermelon-toffee": {
+  "name": "WRIGLEY'S BOOMER JELLY WATERMELON TOFFEE (JAR / LOOSE)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8909081010644": {
+  "name": "AASHIRVAAD SHUDH CHAKKI ATTA 5KG",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40127506_1-aashirvaad-shudh-chakki-atta-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_2-aashirvaad-shudh-chakki-atta-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_3-aashirvaad-shudh-chakki-atta-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_4-aashirvaad-shudh-chakki-atta-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_5-aashirvaad-shudh-chakki-atta-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_6-aashirvaad-shudh-chakki-atta-5-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_7-aashirvaad-shudh-chakki-atta-5-kg.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_8-aashirvaad-shudh-chakki-atta-5-kg.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40127506_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40127506/aashirvaad-shudh-chakki-atta-5-kg/": "bbassets CDN",
+   "https://www.jiomart.com/product/aashirvaad-shudh-whole-wheat-chakki-atta-5-kg-mr0mwm-132487249": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8906067345639": {
+  "name": "ALU-FRESHH ALUMINIUM FOIL 9 M",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-amar-suhag-bridal-mehandi-cone-box-10-pc": {
+  "name": "AMAR SUHAG BRIDAL MEHANDI CONE BOX (10 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901262070096": {
+  "name": "AMUL ALMOND BAR CHOCOLATE 35G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/0096/front_en.7.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262070096",
+    "host": "world.openfoodfacts.org",
+    "w": 1558,
+    "h": 662,
+    "kb": 36.2,
+    "dh": "0000014971010000",
+    "sha": "7c5f990e"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/0096/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262070096",
+    "host": "world.openfoodfacts.org",
+    "w": 2999,
+    "h": 696,
+    "kb": 28.9,
+    "dh": "000048c0d0c00000",
+    "sha": "c17b32a9"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/0096/4.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262070096",
+    "host": "world.openfoodfacts.org",
+    "w": 2115,
+    "h": 751,
+    "kb": 39.5,
+    "dh": "0000593979690000",
+    "sha": "deffc1ae"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/100006129_1-amul-almond-bar-almond-marshmallow-coated-creamy-milk-chocolate-35-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100006129_2-amul-almond-bar-almond-marshmallow-coated-creamy-milk-chocolate-35-g-carton.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/100006129_3-amul-almond-bar-almond-marshmallow-coated-creamy-milk-chocolate-35-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100006129_4-amul-almond-bar-almond-marshmallow-coated-creamy-milk-chocolate-35-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100006129_5-amul-almond-bar-almond-marshmallow-coated-creamy-milk-chocolate-35-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100006129_6-amul-almond-bar-almond-marshmallow-coated-creamy-milk-chocolate-35-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100006129_7-amul-almond-bar-almond-marshmallow-coated-creamy-milk-chocolate-35-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100006129_8-amul-almond-bar-almond-marshmallow-coated-creamy-milk-chocolate-35-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100006129_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100006129_2.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/100006129_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100006129_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/100006129_5.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/126/207/0096/2.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/126/207/0096/3.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/100006129/amul-almond-bar-almond-marshmallow-coated-creamy-milk-chocolate-35-g-carton/": "bbassets CDN"
+  }
+ },
+ "b8901262151344": {
+  "name": "AMUL BADAM SHAKERS CAN",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/1344/front_en.18.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262151344",
+    "host": "world.openfoodfacts.org",
+    "w": 3072,
+    "h": 4096,
+    "kb": 39.5,
+    "dh": "1b331b191d192303",
+    "sha": "9f457aa2"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/1344/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262151344",
+    "host": "world.openfoodfacts.org",
+    "w": 291,
+    "h": 664,
+    "kb": 38.7,
+    "dh": "0606060616161616",
+    "sha": "5338b6bd"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/1344/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262151344",
+    "host": "world.openfoodfacts.org",
+    "w": 521,
+    "h": 610,
+    "kb": 37.6,
+    "dh": "61030f0f0d296171",
+    "sha": "f9c753af"
+   },
+   {
+    "k": 4,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/1344/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262151344",
+    "host": "world.openfoodfacts.org",
+    "w": 3072,
+    "h": 4096,
+    "kb": 38.5,
+    "dh": "1b1b4d0f0f273323",
+    "sha": "55a64702"
+   },
+   {
+    "k": 5,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/1344/4.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262151344",
+    "host": "world.openfoodfacts.org",
+    "w": 407,
+    "h": 709,
+    "kb": 40.0,
+    "dh": "1b3b1b1b1e1e1e0f",
+    "sha": "3b59ea95"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40003716_1-amul-kool-milk-shake-badam-200-ml-can.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40003716_2-amul-kool-milk-shake-badam-200-ml-can.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40003716_3-amul-kool-milk-shake-badam-200-ml-can.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40003716_4-amul-kool-milk-shake-badam-200-ml-can.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40003716_5-amul-kool-milk-shake-badam-200-ml-can.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40003716_6-amul-kool-milk-shake-badam-200-ml-can.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40003716_7-amul-kool-milk-shake-badam-200-ml-can.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40003716_8-amul-kool-milk-shake-badam-200-ml-can.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40003716_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40003716_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40003716_3.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40003716_4.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40003716_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40003716/amul-kool-milk-shake-badam-200-ml-can/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/amul-badam-milk-shake-AB8L8932QJ": "पेज पर फोटो नहीं"
+  }
+ },
+ "bmx0hdyuf": {
+  "name": "AMUL BINDAAS",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901262150118": {
+  "name": "AMUL FRESH CREAM 1L",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40005030_2-amul-fresh-cream-25-milk-fat-low-fat-1-l-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/40005030/amul-fresh-cream-25-milk-fat-low-fat-1-l-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 30.7,
+    "dh": "0e0e16061e1e0e0e",
+    "sha": "d83e8a9b"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/0118/front_en.19.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262150118",
+    "host": "world.openfoodfacts.org",
+    "w": 1758,
+    "h": 3264,
+    "kb": 37.9,
+    "dh": "0606063333363616",
+    "sha": "7f960301"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/0118/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262150118",
+    "host": "world.openfoodfacts.org",
+    "w": 1920,
+    "h": 4160,
+    "kb": 38.0,
+    "dh": "06061e1e1e161606",
+    "sha": "2ec601e9"
+   },
+   {
+    "k": 4,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/0118/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262150118",
+    "host": "world.openfoodfacts.org",
+    "w": 1920,
+    "h": 4160,
+    "kb": 39.1,
+    "dh": "1e1e161606060606",
+    "sha": "6df8b111"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40005030_1-amul-fresh-cream-25-milk-fat-low-fat-1-l-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40005030_3-amul-fresh-cream-25-milk-fat-low-fat-1-l-carton.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40005030_4-amul-fresh-cream-25-milk-fat-low-fat-1-l-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40005030_5-amul-fresh-cream-25-milk-fat-low-fat-1-l-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40005030_6-amul-fresh-cream-25-milk-fat-low-fat-1-l-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40005030_7-amul-fresh-cream-25-milk-fat-low-fat-1-l-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40005030_8-amul-fresh-cream-25-milk-fat-low-fat-1-l-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40005030_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40005030_2.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40005030_3.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40005030_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40005030_5.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/126/215/0118/2.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/126/215/0118/4.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40005030/amul-fresh-cream-25-milk-fat-low-fat-1-l-carton/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/amul-fresh-cream-M92TQ86MH5": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8901262151863": {
+  "name": "AMUL FRESH CREAM 250ML",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40102603_3-amul-fresh-cream-25-milk-fat-low-fat-250-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/40102603/amul-fresh-cream-25-milk-fat-low-fat-250-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 26.5,
+    "dh": "0e0e1e1e1e0e0e0e",
+    "sha": "cf9d0024"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/1863/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262151863",
+    "host": "world.openfoodfacts.org",
+    "w": 3024,
+    "h": 4032,
+    "kb": 37.3,
+    "dh": "2b632323232f2b2b",
+    "sha": "fa08665a"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/1863/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262151863",
+    "host": "world.openfoodfacts.org",
+    "w": 2121,
+    "h": 1485,
+    "kb": 38.2,
+    "dh": "000121231d0d2500",
+    "sha": "18d28cfe"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40102603_1-amul-fresh-cream-25-milk-fat-low-fat-250-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40102603_2-amul-fresh-cream-25-milk-fat-low-fat-250-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40102603_4-amul-fresh-cream-25-milk-fat-low-fat-250-ml.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40102603_5-amul-fresh-cream-25-milk-fat-low-fat-250-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40102603_6-amul-fresh-cream-25-milk-fat-low-fat-250-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40102603_7-amul-fresh-cream-25-milk-fat-low-fat-250-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40102603_8-amul-fresh-cream-25-milk-fat-low-fat-250-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40102603_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40102603_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40102603_3.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40102603_4.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40102603_5.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/126/215/1863/front_en.6.full.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/126/215/1863/2.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40102603/amul-fresh-cream-25-milk-fat-low-fat-250-ml/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/amul-fresh-cream-PSOCTCPGQV": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8901262150477": {
+  "name": "AMUL KOOL CAFE 200ML BOTTLE",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/20005989_1-amul-kool-cafe-200-ml-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20005989_2-amul-kool-cafe-200-ml-pet-bottle.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/20005989_3-amul-kool-cafe-200-ml-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20005989_4-amul-kool-cafe-200-ml-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20005989_5-amul-kool-cafe-200-ml-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20005989_6-amul-kool-cafe-200-ml-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20005989_7-amul-kool-cafe-200-ml-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20005989_8-amul-kool-cafe-200-ml-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20005989_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20005989_2.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/20005989_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20005989_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/20005989_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/20005989/amul-kool-cafe-200-ml-pet-bottle/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/amul-kool-cafe-ZAGNHWNHD5": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8901262151658": {
+  "name": "AMUL MANGO LASSI 1 LTR",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/215/1658/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262151658",
+    "host": "world.openfoodfacts.org",
+    "w": 1678,
+    "h": 1200,
+    "kb": 39.3,
+    "dh": "0051614763430f00",
+    "sha": "41afb09f"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30007083_1-amul-lassi-mango-1-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007083_2-amul-lassi-mango-1-l.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/30007083_3-amul-lassi-mango-1-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007083_4-amul-lassi-mango-1-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007083_5-amul-lassi-mango-1-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007083_6-amul-lassi-mango-1-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007083_7-amul-lassi-mango-1-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007083_8-amul-lassi-mango-1-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007083_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007083_2.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/30007083_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007083_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30007083_5.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/126/215/1658/front_fr.3.full.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/126/215/1658/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/30007083/amul-lassi-mango-1-l/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/amul-mango-lassi-Y55V9F9GCP": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8901262120029": {
+  "name": "AMUL MITHAI MATE 400G TIN",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/212/0029/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262120029",
+    "host": "world.openfoodfacts.org",
+    "w": 3456,
+    "h": 4608,
+    "kb": 39.8,
+    "dh": "03133b3b1b3b3b23",
+    "sha": "db4ed332"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/212/0029/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262120029",
+    "host": "world.openfoodfacts.org",
+    "w": 3072,
+    "h": 4080,
+    "kb": 37.3,
+    "dh": "23330f0f0f2f3b1f",
+    "sha": "eb6aeb1e"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/212/0029/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262120029",
+    "host": "world.openfoodfacts.org",
+    "w": 3072,
+    "h": 4080,
+    "kb": 38.2,
+    "dh": "0303232313232b2f",
+    "sha": "9173dbaf"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/228529_1-amul-mithai-mate-sweetened-condensed-milk-400-g-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/228529_2-amul-mithai-mate-sweetened-condensed-milk-400-g-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/228529_3-amul-mithai-mate-sweetened-condensed-milk-400-g-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/228529_4-amul-mithai-mate-sweetened-condensed-milk-400-g-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/228529_5-amul-mithai-mate-sweetened-condensed-milk-400-g-tin.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/228529_6-amul-mithai-mate-sweetened-condensed-milk-400-g-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/228529_7-amul-mithai-mate-sweetened-condensed-milk-400-g-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/228529_8-amul-mithai-mate-sweetened-condensed-milk-400-g-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/228529_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/228529_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/228529_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/228529_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/228529_5.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/126/212/0029/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/228529/amul-mithai-mate-sweetened-condensed-milk-400-g-tin/": "bbassets CDN"
+  }
+ },
+ "b8901262030465": {
+  "name": "AMUL PURE GHEE 500ML JAR",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40046231_4-amul-amul-ghee-500-ml-500-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/40046231/amul-amul-ghee-500-ml-500-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.8,
+    "dh": "171b0a0b070b071f",
+    "sha": "6c66b2a3"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40046231_1-amul-amul-ghee-500-ml-500-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40046231_2-amul-amul-ghee-500-ml-500-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40046231_3-amul-amul-ghee-500-ml-500-ml.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40046231_5-amul-amul-ghee-500-ml-500-ml.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40046231_6-amul-amul-ghee-500-ml-500-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40046231_7-amul-amul-ghee-500-ml-500-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40046231_8-amul-amul-ghee-500-ml-500-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40046231_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40046231_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40046231_3.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40046231_4.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40046231_5.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40046231/amul-amul-ghee-500-ml-500-ml/": "bbassets CDN"
+  }
+ },
+ "b0820294212916": {
+  "name": "BC BOONDI 150 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8905950004127": {
+  "name": "BIKAJI BADAM LACCHA PANCHARATNA",
+  "files": [],
+  "rej": {
+   "https://www.bikaji.com/pub/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/b/a/badam-laccha-pancharatna_350g-domestic_fop.png": "480px से छोटी (212×265)"
+  },
+  "pages": {
+   "https://www.bikaji.com/badam-laccha-panchratna.html": "1 फोटो-लिंक"
+  }
+ },
+ "b8906005504319": {
+  "name": "BIKAJI KURRAM KURRAM MASALA BITE",
+  "files": [],
+  "rej": {
+   "https://www.bikaji.com/pub/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/1/8/18_-kurram-kurram-masala-bite-_munch__10rs_w330-x-h220-mm_-fop.png": "480px से छोटी (212×265)",
+   "https://www.bikaji.com/pub/media/wysiwyg/Ingredient/Bikaji_Kurram-Kurram-Peri-Peri-NF-Nt.png": "सामान का हिस्सा 383px — छोटा"
+  },
+  "pages": {
+   "https://www.bikaji.com/kurram-kurram-masala-bites.html": "2 फोटो-लिंक"
+  }
+ },
+ "b8905950004011": {
+  "name": "BIKAJI PEANUTS CLASSIC SALTED ₹10",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "ff-burger": {
+  "name": "BURGER",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b7622202330353": {
+  "name": "CADBURY 5 STAR 3D 40G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40120135_5-cadbury-5-star-3d-chocolate-bar-42-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40120135/cadbury-5-star-3d-chocolate-bar-42-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 34.2,
+    "dh": "6060607879606060",
+    "sha": "efb681ed"
+   },
+   {
+    "k": 2,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40120135_6-cadbury-5-star-3d-chocolate-bar-42-g.jpg",
+    "page": "https://www.bigbasket.com/pd/40120135/cadbury-5-star-3d-chocolate-bar-42-g/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.6,
+    "dh": "006935556c21f100",
+    "sha": "c503b37f"
+   },
+   {
+    "k": 3,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2025/5/14/f290a787-66c5-4adb-8771-9b8759ff9f18_119_2.png",
+    "page": "https://www.swiggy.com/stores/instamart/item/BLT856YEOD",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1286,
+    "kb": 39.9,
+    "dh": "000080c8e0800000",
+    "sha": "91eeba7e"
+   },
+   {
+    "k": 4,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/6/5/2271b21e-7cc1-41bc-8396-67b73805fdb1_119_3.png",
+    "page": "https://www.swiggy.com/stores/instamart/item/BLT856YEOD",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 39.1,
+    "dh": "0d1d4d4d4d690f1f",
+    "sha": "5c3d9395"
+   },
+   {
+    "k": 5,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/6/5/c62c08db-32a2-4fdd-8b3d-67c57fa50907_119_5.png",
+    "page": "https://www.swiggy.com/stores/instamart/item/BLT856YEOD",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 38.8,
+    "dh": "0e0e0e0e0e0e0e0e",
+    "sha": "0bbde08d"
+   },
+   {
+    "k": 6,
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/InstamartAssets/ErrorStates/IM_error_api_failure",
+    "page": "https://www.swiggy.com/stores/instamart/item/BLT856YEOD",
+    "host": "www.swiggy.com",
+    "w": 3600,
+    "h": 3600,
+    "kb": 13.7,
+    "dh": "0041514f4f0c0c28",
+    "sha": "8e2c593a"
+   },
+   {
+    "k": 7,
+    "url": "https://images.openfoodfacts.org/images/products/762/220/233/0353/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/7622202330353",
+    "host": "world.openfoodfacts.org",
+    "w": 3248,
+    "h": 1608,
+    "kb": 39.7,
+    "dh": "0000693d79510f00",
+    "sha": "1f177bcc"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40120135_1-cadbury-5-star-3d-chocolate-bar-42-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40120135_2-cadbury-5-star-3d-chocolate-bar-42-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40120135_3-cadbury-5-star-3d-chocolate-bar-42-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40120135_4-cadbury-5-star-3d-chocolate-bar-42-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40120135_7-cadbury-5-star-3d-chocolate-bar-42-g.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40120135_8-cadbury-5-star-3d-chocolate-bar-42-g.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40120135_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40120135_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40120135_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40120135_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40120135_5.jpg": "दोहरी (पहले से है)",
+   "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/6/5/35bab5ec-fa15-40e3-9990-49b86c01be8d_119_1.png": "दोहरी (पहले से है)",
+   "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/6/5/5d34750d-e01b-48ed-911f-cf2aea5e8c91_119_2.png": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/762/220/233/0353/1.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/762/220/233/0353/2.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40120135/cadbury-5-star-3d-chocolate-bar-42-g/": "bbassets CDN",
+   "https://www.swiggy.com/stores/instamart/item/BLT856YEOD": "6 फोटो-लिंक"
+  }
+ },
+ "b7622202324758": {
+  "name": "CADBURY DAIRY MILK CRISPELLO 35G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/762/220/232/4758/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/7622202324758",
+    "host": "world.openfoodfacts.org",
+    "w": 3000,
+    "h": 4000,
+    "kb": 37.9,
+    "dh": "23233b3333232323",
+    "sha": "13b3602c"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/762/220/232/4758/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/7622202324758",
+    "host": "world.openfoodfacts.org",
+    "w": 4000,
+    "h": 3000,
+    "kb": 39.2,
+    "dh": "0c3d336b5b050100",
+    "sha": "04ab2e2c"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/762/220/232/4758/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/7622202324758",
+    "host": "world.openfoodfacts.org",
+    "w": 3000,
+    "h": 4000,
+    "kb": 38.1,
+    "dh": "1b33273733333b3b",
+    "sha": "66a4db72"
+   },
+   {
+    "k": 4,
+    "url": "https://images.openfoodfacts.org/images/products/762/220/232/4758/4.jpg",
+    "page": "https://world.openfoodfacts.org/product/7622202324758",
+    "host": "world.openfoodfacts.org",
+    "w": 3000,
+    "h": 4000,
+    "kb": 39.6,
+    "dh": "232f2f3f3f130303",
+    "sha": "53b4f2aa"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/762/220/232/4758/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.swiggy.com/instamart/p/cadbury-dairy-milk-crispello-chocolate-bar-Z7NAHJOPCX": "पेज पर फोटो नहीं"
+  }
+ },
+ "b7622202842269": {
+  "name": "CADBURY DAIRY MILK SILK HAZELNUT",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/762/220/284/2269/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/7622202842269",
+    "host": "world.openfoodfacts.org",
+    "w": 1213,
+    "h": 2974,
+    "kb": 37.5,
+    "dh": "1606060616161606",
+    "sha": "37bc7efb"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/762/220/284/2269/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/7622202842269",
+    "host": "world.openfoodfacts.org",
+    "w": 2095,
+    "h": 870,
+    "kb": 37.0,
+    "dh": "0000410105010000",
+    "sha": "60b08b12"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/762/220/284/2269/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/7622202842269",
+    "host": "world.openfoodfacts.org",
+    "w": 1477,
+    "h": 1263,
+    "kb": 38.9,
+    "dh": "61014721211d0707",
+    "sha": "7bc3ae5a"
+   },
+   {
+    "k": 4,
+    "url": "https://images.openfoodfacts.org/images/products/762/220/284/2269/4.jpg",
+    "page": "https://world.openfoodfacts.org/product/7622202842269",
+    "host": "world.openfoodfacts.org",
+    "w": 2601,
+    "h": 1140,
+    "kb": 36.6,
+    "dh": "0000036701010000",
+    "sha": "46d7c3b6"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/762/220/284/2269/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {}
+ },
+ "g-camlin-bold-e-whiteboard-marker-box-10": {
+  "name": "CAMLIN BOLD-E WHITEBOARD MARKER BOX (10 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {
+   "https://www.amazon.in/Camlin-Bold-Whiteboard-Marker-Black/dp/B07S4GRHKR": "पेज पर गैलरी-फोटो नहीं मिली"
+  }
+ },
+ "b8901425029954": {
+  "name": "CAMLIN FINE TIP PERMANENT MARKER BLACK BOX (10 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {
+   "https://www.amazon.in/Camlin-Permanent-Marker-Black-Pack/dp/B07PBSHFX8": "पेज पर गैलरी-फोटो नहीं मिली"
+  }
+ },
+ "b8909106065932": {
+  "name": "CLINIC PLUS SHAMPOO 80 ML",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/266628_5-clinic-plus-strong-long-health-shampoo-80-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/266628/clinic-plus-strong-long-health-shampoo-80-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 31.1,
+    "dh": "7273733333333373",
+    "sha": "143a483d"
+   },
+   {
+    "k": 2,
+    "url": "https://www.bbassets.com/media/uploads/p/l/266628_6-clinic-plus-strong-long-health-shampoo-80-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/266628/clinic-plus-strong-long-health-shampoo-80-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 22.1,
+    "dh": "040c0c0c0c0e060e",
+    "sha": "a42b769f"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/266628_1-clinic-plus-strong-long-health-shampoo-80-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266628_2-clinic-plus-strong-long-health-shampoo-80-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266628_3-clinic-plus-strong-long-health-shampoo-80-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266628_4-clinic-plus-strong-long-health-shampoo-80-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266628_7-clinic-plus-strong-long-health-shampoo-80-ml.jpg": "सामान का हिस्सा 408px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/266628_8-clinic-plus-strong-long-health-shampoo-80-ml.jpg": "सामान का हिस्सा 408px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/266628_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266628_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266628_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266628_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/266628_5.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/266628/clinic-plus-strong-long-health-shampoo-80-ml/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/clinic-plus-strong-long-shampoo-with-milk-proteins-and-multivitamins-DWXARF819H": "पेज पर फोटो नहीं",
+   "https://www.jiomart.com/product/clinic-plus-strong-long-health-shampoo-80-ml-mffnbb-7545235": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8901764012501": {
+  "name": "COCA-COLA ORIGINAL TASTE 2.5L",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/176/401/2501/front_en.6.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901764012501",
+    "host": "world.openfoodfacts.org",
+    "w": 658,
+    "h": 1133,
+    "kb": 36.2,
+    "dh": "070313161616160e",
+    "sha": "6480a320"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/176/401/2501/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901764012501",
+    "host": "world.openfoodfacts.org",
+    "w": 889,
+    "h": 1020,
+    "kb": 38.4,
+    "dh": "3545412123372323",
+    "sha": "a51b044b"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/176/401/2501/4.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901764012501",
+    "host": "world.openfoodfacts.org",
+    "w": 818,
+    "h": 641,
+    "kb": 39.8,
+    "dh": "6431396d6d736363",
+    "sha": "5938108c"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40346373_1-coca-cola-soft-drink-25-l.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40346373_2-coca-cola-soft-drink-25-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40346373_3-coca-cola-soft-drink-25-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40346373_4-coca-cola-soft-drink-25-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40346373_5-coca-cola-soft-drink-25-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40346373_6-coca-cola-soft-drink-25-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40346373_7-coca-cola-soft-drink-25-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40346373_8-coca-cola-soft-drink-25-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40346373_1.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40346373_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40346373_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40346373_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40346373_5.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/176/401/2501/1.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/176/401/2501/3.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40346373/coca-cola-soft-drink-25-l/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/coca-cola-08CZODABPW": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8908000034204": {
+  "name": "DOMS DUST FREE ERASER BOX (20 PC)",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40126566_2-doms-dust-free-eraser-20-pcs.jpg",
+    "page": "https://www.bigbasket.com/pd/40126566/doms-dust-free-eraser-20-pcs/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 35.8,
+    "dh": "17160e2e33752763",
+    "sha": "b50964fa"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40126566_1-doms-dust-free-eraser-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40126566_3-doms-dust-free-eraser-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40126566_4-doms-dust-free-eraser-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40126566_5-doms-dust-free-eraser-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40126566_6-doms-dust-free-eraser-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40126566_7-doms-dust-free-eraser-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40126566_8-doms-dust-free-eraser-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40126566_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40126566_2.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40126566_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40126566_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40126566_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40126566/doms-dust-free-eraser-20-pcs/": "bbassets CDN",
+   "https://www.domsindia.com/product/doms-dust-free-eraser-20-pcs/": "HTTP 404"
+  }
+ },
+ "b8908000034259": {
+  "name": "DOMS EXTRA LONG SHARPENER BOX (20 PC)",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40228250_1-doms-extra-long-pencil-sharpeners-easy-grip-durable-compact-20-pcs.jpg": "सामान का हिस्सा 477px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40228250_2-doms-extra-long-pencil-sharpeners-easy-grip-durable-compact-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40228250_3-doms-extra-long-pencil-sharpeners-easy-grip-durable-compact-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40228250_4-doms-extra-long-pencil-sharpeners-easy-grip-durable-compact-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40228250_5-doms-extra-long-pencil-sharpeners-easy-grip-durable-compact-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40228250_6-doms-extra-long-pencil-sharpeners-easy-grip-durable-compact-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40228250_7-doms-extra-long-pencil-sharpeners-easy-grip-durable-compact-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40228250_8-doms-extra-long-pencil-sharpeners-easy-grip-durable-compact-20-pcs.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40228250_1.jpg": "सामान का हिस्सा 477px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40228250_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40228250_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40228250_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40228250_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.domsindia.com/product/doms-extra-long-pencil-sharpener-20-pcs-box/": "HTTP 404",
+   "https://www.bigbasket.com/pd/40228250/doms-extra-long-pencil-sharpeners-easy-grip-durable-compact-20-pcs/": "bbassets CDN",
+   "https://www.jiomart.com/p/groceries/doms-non-toxic-extra-long-multicoloured-pencil-sharpener-box-pack-20-pieces/603967682": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8904411803866": {
+  "name": "DOMS INXTRA 0.7 BALL PEN BLACK (5 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906073774140": {
+  "name": "DOMS REFILO PERMANENT MARKER BOX (10 PC)",
+  "files": [],
+  "rej": {
+   "https://domsindia.com/product/doms-refilo-permanent-marker-pens/{{data.full_src}}": "HTTP 404"
+  },
+  "pages": {
+   "https://domsindia.com/product/doms-refilo-permanent-marker-pens/": "1 फोटो-लिंक",
+   "https://www.amazon.in/REFILO-Permanent-HI-TECH-REFILLABLE-JAPNESE/dp/B095143M61": "पेज पर गैलरी-फोटो नहीं मिली"
+  }
+ },
+ "g-eco-healthware-cane-fiber-plate-190": {
+  "name": "ECO HEALTHWARE CANE FIBER PLATE PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-ecodine-disposable-katori": {
+  "name": "ECODINE DISPOSABLE KATORI PACKET",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8904314000508": {
+  "name": "ELKOS BETTER BALL PEN BLUE (5 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8904314002175": {
+  "name": "ELKOS CLEAR BALL PEN BLACK (5 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906187421497": {
+  "name": "FALCON JUST FRIES 9MM FRENCH FRIES",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901765098320": {
+  "name": "FLAIR COLOUR COASTER KIT",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901765118387": {
+  "name": "FLAIR MR. GRIP BALL PEN BLUE (5 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {
+   "https://www.jiomart.com/p/groceries/flair-mr-grip-ball-pen-5-pieces/604284810": "पेज पर फोटो नहीं"
+  }
+ },
+ "g-godrej-aer-power-pocket-pc": {
+  "name": "GODREJ AER POWER POCKET 1 PC",
+  "files": [],
+  "rej": {},
+  "pages": {
+   "https://www.swiggy.com/instamart/p/godrej-aer-power-pocket-bathroom-freshener-assorted-pack-CAJ0CIROI9": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8901023015397": {
+  "name": "GODREJ AER POWER POCKET SUPER SAVER (4 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {
+   "https://www.swiggy.com/instamart/p/godrej-aer-power-pocket-bathroom-freshener-assorted-pack-YPHQ9R35LR": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8904146800536": {
+  "name": "GOLDEX KLASSY BALL PEN RED (5 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901023021701": {
+  "name": "GOOD KNIGHT FLASH REFILL",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40332789_1-good-knight-flash-liquid-vaporiser-mosquito-repellent-refill-45-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/40332789/good-knight-flash-liquid-vaporiser-mosquito-repellent-refill-45-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.4,
+    "dh": "00193923490d0d00",
+    "sha": "d4268e70"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40332789_2-good-knight-flash-liquid-vaporiser-mosquito-repellent-refill-45-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40332789_3-good-knight-flash-liquid-vaporiser-mosquito-repellent-refill-45-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40332789_4-good-knight-flash-liquid-vaporiser-mosquito-repellent-refill-45-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40332789_5-good-knight-flash-liquid-vaporiser-mosquito-repellent-refill-45-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40332789_6-good-knight-flash-liquid-vaporiser-mosquito-repellent-refill-45-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40332789_7-good-knight-flash-liquid-vaporiser-mosquito-repellent-refill-45-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40332789_8-good-knight-flash-liquid-vaporiser-mosquito-repellent-refill-45-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40332789_1.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40332789_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40332789_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40332789_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40332789_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40332789/good-knight-flash-liquid-vaporiser-mosquito-repellent-refill-45-ml/": "bbassets CDN"
+  }
+ },
+ "bmwyz7f5n": {
+  "name": "KINLEY WATER 1L",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/265686_1-kinley-drinking-water-with-added-minerals-1-l-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265686_2-kinley-drinking-water-with-added-minerals-1-l-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265686_3-kinley-drinking-water-with-added-minerals-1-l-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265686_4-kinley-drinking-water-with-added-minerals-1-l-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265686_5-kinley-drinking-water-with-added-minerals-1-l-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265686_6-kinley-drinking-water-with-added-minerals-1-l-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265686_7-kinley-drinking-water-with-added-minerals-1-l-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265686_8-kinley-drinking-water-with-added-minerals-1-l-pet-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265686_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265686_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265686_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265686_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/265686_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/265686/kinley-drinking-water-with-added-minerals-1-l-pet-bottle/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/kinley-mineral-water-bottle-4YXSQROWU0": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8909106089426": {
+  "name": "LUX GLOW VITAMIN C+E JASMINE SOAP ₹10",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-mushroom-safety-matches-10-box": {
+  "name": "MACHIS BOX",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906008351545": {
+  "name": "MANNA BLACK DATES PREMIUM SELECT 400G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/600/835/1545/front_en.17.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906008351545",
+    "host": "world.openfoodfacts.org",
+    "w": 615,
+    "h": 377,
+    "kb": 38.0,
+    "dh": "0011017d79332300",
+    "sha": "38d162df"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/600/835/1545/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906008351545",
+    "host": "world.openfoodfacts.org",
+    "w": 8160,
+    "h": 3672,
+    "kb": 38.8,
+    "dh": "000055737f3e0000",
+    "sha": "ee8256cf"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/600/835/1545/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906008351545",
+    "host": "world.openfoodfacts.org",
+    "w": 615,
+    "h": 377,
+    "kb": 38.1,
+    "dh": "00333361417f7700",
+    "sha": "36160d57"
+   },
+   {
+    "k": 4,
+    "url": "https://images.openfoodfacts.org/images/products/890/600/835/1545/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906008351545",
+    "host": "world.openfoodfacts.org",
+    "w": 3672,
+    "h": 8160,
+    "kb": 36.7,
+    "dh": "0e0e1616060e1e1e",
+    "sha": "47173c02"
+   },
+   {
+    "k": 5,
+    "url": "https://images.openfoodfacts.org/images/products/890/600/835/1545/4.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906008351545",
+    "host": "world.openfoodfacts.org",
+    "w": 3672,
+    "h": 8160,
+    "kb": 39.4,
+    "dh": "161616161e160616",
+    "sha": "64fc94a8"
+   }
+  ],
+  "rej": {},
+  "pages": {}
+ },
+ "g-mythic-gulab-jal-500ml": {
+  "name": "MYTHIC GULAB JAL 500ML",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901324062670": {
+  "name": "NATARAJ HIDEY CAMOUFLAGE PENCILS (10 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {
+   "https://www.amazon.in/Nataraj-Hidey-Pencils-Writing-Ergonomic/dp/B0FD8WJQY3": "पेज पर गैलरी-फोटो नहीं मिली"
+  }
+ },
+ "b8906162710370": {
+  "name": "ROAVEN ROASTED CHANA (ANNAGIRI)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906162710240": {
+  "name": "ROAVEN SALTED PEANUTS ₹10",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-senco-top-padlock-53mm": {
+  "name": "SENCO TOP 7 LEVERS PADLOCK 53 MM",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8904389803172": {
+  "name": "SHAPE HIGHLIGHTERS 5 PCS PACK",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-sparkel-spoon-100pc": {
+  "name": "SPARKEL DISPOSABLE SPOON 100 PCS",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "bmx02hqsi": {
+  "name": "SPRITE",
+  "files": [],
+  "rej": {},
+  "pages": {
+   "https://www.swiggy.com/instamart/p/sprite-soft-drink-bottle-KWZRDPUQ9B": "पेज पर फोटो नहीं"
+  }
+ },
+ "g-subh-grass-broom": {
+  "name": "SUBH GRASS BROOM",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-sukha-nariyal-jata-pc": {
+  "name": "SUKHA NARIYAL (JATA WALA)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-sunstar-haldi-powder-1kg": {
+  "name": "SUNSTAR HALDI POWDER 1KG",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8903553003936": {
+  "name": "TEMPTIN SCHEZWAN DIP & SPREAD RS 10",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-tg-snacko-wafer-with-crunch": {
+  "name": "TG SNACKO WAFER WITH CRUNCH",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-tirupati-double-side-foam-tape-pc": {
+  "name": "TIRUPATI DOUBLE SIDE FOAM TAPE 1 YDS",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-tirupati-double-side-foam-tape-24mm-roll": {
+  "name": "TIRUPATI DOUBLE SIDE FOAM TAPE 24MM ROLL",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-tirupati-double-side-foam-tape-pack-12": {
+  "name": "TIRUPATI DOUBLE SIDE FOAM TAPE PACK (12 PC)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8904380700012": {
+  "name": "VENUS NO1 SHOE BRUSH",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-vikas-shoe-life-shoe-brush": {
+  "name": "VIKAS SHOE LIFE SHOE BRUSH",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906020731943": {
+  "name": "SAVOUR ROASTED SEVIYAN LONG CUT 125 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-555-toofan-chai": {
+  "name": "555 TOOFAN CHAI 250 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-urad-sabut-kali-500-g-packed": {
+  "name": "URAD SABUT KALI 500 G (PACKED)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-urad-dal-dhuli-500-g-packed": {
+  "name": "URAD DAL DHULI 500 G (PACKED)",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906007280105": {
+  "name": "FORTUNE SOYA HEALTH REFINED SOYABEAN OIL 15 KG TIN",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/405708_1-fortune-fortune-soy-oil-15kg-tin-15-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/405708_2-fortune-fortune-soy-oil-15kg-tin-15-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/405708_3-fortune-fortune-soy-oil-15kg-tin-15-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/405708_4-fortune-fortune-soy-oil-15kg-tin-15-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/405708_5-fortune-fortune-soy-oil-15kg-tin-15-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/405708_6-fortune-fortune-soy-oil-15kg-tin-15-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/405708_7-fortune-fortune-soy-oil-15kg-tin-15-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/405708_8-fortune-fortune-soy-oil-15kg-tin-15-kg.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/405708_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/405708_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/405708_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/405708_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/405708_5.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/600/728/0105/front_en.3.full.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/600/728/0105/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.jiomart.com/p/groceries/fortune-refined-soyabean-oil-15-kg-tin/490072097": "पेज पर फोटो नहीं",
+   "https://www.bigbasket.com/pd/405708/fortune-fortune-soy-oil-15kg-tin-15-kg/": "bbassets CDN"
+  }
+ }
+}
