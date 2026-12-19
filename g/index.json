@@ -18322,5 +18322,312 @@
   },
   "rej": {},
   "why": ""
+ },
+ "b8901786065004": {
+  "name": "EVEREST CHAAT MASALA 500 G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "g-everest-chaat-masala-500g": {
+  "name": "EVEREST CHAAT MASALA 500G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8906061250168": {
+  "name": "VIBHOR PREMIUM KACHI GHANI MUSTARD OIL 800 G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262071246": {
+  "name": "AMUL CHOCOLATE SYRUP 250 G",
+  "files": [
+   {
+    "f": "b8901262071246_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/1246/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262071246",
+    "host": "world.openfoodfacts.org",
+    "w": 1766,
+    "h": 1024,
+    "kb": 39.3,
+    "dh": "0001014145010300",
+    "sha": "fd896f88",
+    "ts": 1797657563,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901786240500": {
+  "name": "EVEREST CUMIN (JEERA) POWDER 50 G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901786270507": {
+  "name": "EVEREST DRY MANGO (AMCHUR) POWDER 50 G",
+  "files": [
+   {
+    "f": "b8901786270507_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/178/627/0507/front_en.6.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786270507",
+    "host": "world.openfoodfacts.org",
+    "w": 1721,
+    "h": 2510,
+    "kb": 39.0,
+    "dh": "3f3b233333233333",
+    "sha": "b815cc06",
+    "ts": 1797657563,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b8901786270507_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/178/627/0507/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786270507",
+    "host": "world.openfoodfacts.org",
+    "w": 1413,
+    "h": 462,
+    "kb": 37.3,
+    "dh": "0000405224000000",
+    "sha": "b058a47a",
+    "ts": 1797657563,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901786410507": {
+  "name": "EVEREST KASHMIRILAL CHILLI POWDER 50 G",
+  "files": [
+   {
+    "f": "b8901786410507_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/178/641/0507/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786410507",
+    "host": "world.openfoodfacts.org",
+    "w": 2198,
+    "h": 4096,
+    "kb": 38.9,
+    "dh": "160e0f0f0307060e",
+    "sha": "fb4480e0",
+    "ts": 1797657563,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901786091003": {
+  "name": "EVEREST CHHOLE MASALA 100 G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901786160501": {
+  "name": "EVEREST CHICKEN MASALA 50 G",
+  "files": [
+   {
+    "f": "b8901786160501_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/178/616/0501/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786160501",
+    "host": "world.openfoodfacts.org",
+    "w": 2000,
+    "h": 2666,
+    "kb": 36.6,
+    "dh": "233b3b3939393b3b",
+    "sha": "f5f6e1c6",
+    "ts": 1797657563,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901786100507": {
+  "name": "EVEREST GARAM MASALA 50 G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901786060504": {
+  "name": "EVEREST CHAAT MASALA 50 G",
+  "files": [
+   {
+    "f": "b8901786060504_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/178/606/0504/front_en.15.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786060504",
+    "host": "world.openfoodfacts.org",
+    "w": 4083,
+    "h": 6175,
+    "kb": 39.9,
+    "dh": "2303030307232303",
+    "sha": "540a3c1d",
+    "ts": 1797657563,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b8901786060504_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/178/606/0504/4.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786060504",
+    "host": "world.openfoodfacts.org",
+    "w": 2511,
+    "h": 4304,
+    "kb": 37.8,
+    "dh": "07031313131b3317",
+    "sha": "f961d4c3",
+    "ts": 1797657563,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8906005502575": {
+  "name": "BIKAJI BAAT CHEET PAPAD MOONG URAD 400 G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262030564": {
+  "name": "AMUL COW GHEE 200 ML JAR",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8901262031059": {
+  "name": "AMUL PURE GHEE 500 ML CARTON",
+  "files": [
+   {
+    "f": "b8901262031059_1.jpg",
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/ciw/2026/2/18/873bc8aa-da04-4b52-85a5-23ea53abc185_0H4796CVJ9_MN_18022026.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/amul-pure-ghee-0H4796CVJ9?storeId=1278169",
+    "host": "www.swiggy.com",
+    "w": 1900,
+    "h": 1900,
+    "kb": 37.9,
+    "dh": "0313131313131323",
+    "sha": "32dc9eb4",
+    "ts": 1797657563,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8906029790064": {
+  "name": "PRIYAGOLD SNAKKER CHOCO WAFER 20 G (BOX 30 / LOOSE) PACK (30 PC)",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "g-priyagold-snakker-choco-wafer-20-g-box-3-pc": {
+  "name": "PRIYAGOLD SNAKKER CHOCO WAFER 20 G 1 PC",
+  "files": [
+   {
+    "f": "g-priyagold-snakker-choco-wafer-20-g-box-3-pc_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/602/979/0033/front_en.10.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906029790033",
+    "host": "world.openfoodfacts.org",
+    "w": 4356,
+    "h": 1138,
+    "kb": 38.4,
+    "dh": "0000032535410000",
+    "sha": "afab1eae",
+    "ts": 1797657563,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8905950003434": {
+  "name": "BIKAJI BIKANERI BHUJIA 400 G",
+  "files": [
+   {
+    "f": "b8905950003434_1.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/595/000/3434/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8905950003434",
+    "host": "world.openfoodfacts.org",
+    "w": 1407,
+    "h": 1416,
+    "kb": 39.7,
+    "dh": "7d657575737b3d3d",
+    "sha": "b6ac3550",
+    "ts": 1797657563,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8905950003519": {
+  "name": "BIKAJI KUCH KUCH 400G",
+  "files": [
+   {
+    "f": "b8905950003519_1.jpg",
+    "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/NI_CATALOG/IMAGES/CIW/2026/4/7/bdee0775-1eac-445d-9392-2ff6ea22cd59_4384_5.png",
+    "page": "https://www.swiggy.com/stores/instamart/p/bikaji-all-in-one-kuch-kuch-KCH1V8PYVC?storeId=1395725",
+    "host": "www.swiggy.com",
+    "w": 1200,
+    "h": 1200,
+    "kb": 37.9,
+    "dh": "1e16060616160606",
+    "sha": "05ead8f5",
+    "ts": 1797657563,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
+   }
+  ],
+  "pages": {},
+  "rej": {},
+  "why": ""
+ },
+ "b8905950003571": {
+  "name": "BIKAJI TANA-TAN ALOO BHUJIA 400G",
+  "files": [],
+  "pages": {},
+  "rej": {},
+  "why": ""
  }
 }
