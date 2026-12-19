@@ -2,6 +2,9 @@
 # नतीजा नई शाखा rasoi-khoj-<run_id> पर: cand/<id>/NN.webp + cand/index.json। web/ को कभी नहीं छूता — चुनना Claude करता है, आँख से जाँचकर।
 name: rasoi-khoj
 on:
+  push:  # 19-12: Claude .github/rasoi-khoj-request बदलकर चलाए (पहली पंक्ति = डिश id, ख़ाली = सब)
+    branches: [main]
+    paths: [".github/rasoi-khoj-request"]
   workflow_dispatch:
     inputs:
       ids: { description: "डिश id (कॉमा से; ख़ाली = सब)", required: false, default: "" }
@@ -18,8 +21,10 @@ jobs:
       - name: फोटो खोजो
         continue-on-error: true
         timeout-minutes: 110
-        env: { IDS: "${{ github.event.inputs.ids }}" }
-        run: python3 scripts/rasoi_khoj.py . /tmp/out "$IDS"
+        env: { IDS: "${{ github.event.inputs.ids }}", EV: "${{ github.event_name }}" }
+        run: |
+          if [ "$EV" = "push" ]; then IDS="$(grep -v '^#' .github/rasoi-khoj-request | head -1)"; fi
+          python3 scripts/rasoi_khoj.py . /tmp/out "$IDS"
       - name: सहेजो
         if: always()
         run: |

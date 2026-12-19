@@ -49,6 +49,22 @@ def write(path, obj, tob):
     open(path, "w", encoding="utf-8").write(txt)
 
 
+KEY = re.compile(r"^(a|old|g\d|c\d{1,2})$")
+
+
+def fghar(D, tob):
+    """pub/fotoGhar.j (JSON) → सिर्फ़ फोटो-क्रम {id: {o, h}} — नोट/समय/किसने सार्वजनिक नहीं; तम्बाकू कभी नहीं।"""
+    try: j = json.loads((D or {}).get("j") or "{}")
+    except Exception: return None
+    o = {}
+    for k, v in (j or {}).items():
+        if str(k) in tob or not isinstance(v, dict) or not isinstance(v.get("o"), list): continue
+        oo = [x for x in v["o"] if isinstance(x, str) and KEY.match(x)][:12]
+        hh = [x for x in (v.get("h") or []) if isinstance(x, str) and KEY.match(x)][:12]
+        if oo: o[str(k)] = {"o": oo, "h": hh} if hh else {"o": oo}
+    return o
+
+
 def rates(R, tob, at):
     items = [{k: v for k, v in i.items() if k != "t"} for i in (R.get("items") or []) if isinstance(i, dict) and i.get("id")
              and str(i["id"]) not in tob and i.get("sb") != "tob" and not OR.TOB.search(str(i.get("n", "")) + " " + str(i.get("hi", "")))]
@@ -111,6 +127,12 @@ def main(a):
                 print(f"✓ sx.json: {len(o['items'])} सब्ज़ी · कल से बदले भाव {len(o.get('y') or {})}")
         except Exception as e:
             print("⚠ सब्ज़ी का pub/rates नहीं मिला:", str(e)[:120])
+    # 📸 19-12 फोटो-घर: मालिक का चुना फोटो-क्रम (pub/fotoGhar) → fg.json — ग्राहक-पेज यहीं से पढ़े (docs/फोटो-घर-प्रॉम्प्ट-19-12.txt)
+    try:
+        fg = fghar(doc(pid, key, "pub/fotoGhar"), tob)
+        if fg is not None: write(os.path.join(out, "fg.json"), {"j": fg, "at": at}, tob); print(f"✓ fg.json: {len(fg)} सामान का फोटो-क्रम")
+    except Exception as e:
+        print("⚠ फोटो-घर का क्रम नहीं मिला (पुरानी fg.json वैसी ही):", str(e)[:120])
     # 📸 फोटो: सिर्फ़ बिना Pages-फोटो वाले सामान, हर 3 घंटे में एक बार
     need = {str(i["id"]) for i in ((R or {}).get("items") or []) if isinstance(i, dict) and i.get("id") and not i.get("p")} - tob
     pp = os.path.join(out, "phx.json")

@@ -11,7 +11,7 @@
    (वह लिंक फिर कभी नहीं उतरता) या {id: {skip: 1, why}}।
 5. पुरानी फोटो कभी नहीं मिटती — नई फोटो अगले खाली नंबर पर; index.json में हर फ़ाइल का स्रोत।
 सिर्फ़ GitHub Actions में (workflow gallery.yml) → शाखा foto-gallery। विक्रम जी की हाँ के बाद ही Claude web/order/g में लगाता है।
-उपयोग: python3 scripts/gallery_photos.py <रिपो> <foto-gallery फ़ोल्डर> [--limit 50] [--offset 0] [--ids a,b]
+उपयोग: python3 scripts/gallery_photos.py <रिपो> <foto-gallery फ़ोल्डर> [--limit 50] [--offset 0] [--ids a,b] [--off]  (--off = बिना लिंक वाले बारकोड-सामान Open Food Facts से, 19-12)
 """
 import hashlib, io, json, os, re, sys, time, random, urllib.parse
 
@@ -210,6 +210,10 @@ def main():
             if re.match(r"https?://", pu) and pu not in L["page"]:
                 L["page"].append(pu)
     pids = [p for p in order if links[p]["img"] or links[p]["page"]]
+    offm = "--off" in a  # 19-12 फोटो-घर (विक्रम जी: "GitHub और फोटो लाए"): बिना लिंक वाले बारकोड-सामान भी — Open Food Facts से (बारकोड = वही सामान)
+    if offm and not only:
+        pids = [p for p in sorted(items) if re.fullmatch(r"b\d{8,14}", p) and not is_tob(items[p])
+                and len([f for f in (idx.get(p) or {}).get("files", []) if os.path.exists(os.path.join(gdir, f["f"]))]) < PER]
     pids = only or pids[offset:offset + limit]
     again = "--again" in a  # 15-12: जो पहले रुके (HTTP 429/403, समय ख़त्म) उन्हें दोबारा आज़माओ
     for p in pids:
@@ -251,7 +255,7 @@ def main():
         for pg in pages:
             if "bigbasket" in pg and not re.search(r"\d+ फोटो-लिंक", rec["pages"].get(pg, "")):
                 cands += [(0, u, pg) for u in bb_cdn(pg)]
-        if len(have) + len(cands) < 2:
+        if len(have) + len(cands) < (PER if offm else 2):
             bc = str(it.get("bc") or it.get("barcode") or (pid[1:] if re.fullmatch(r"b\d{8,14}", pid) else ""))
             pause()
             cands += [(8, u, f"https://world.openfoodfacts.org/product/{bc}") for u in off_imgs(bc)]

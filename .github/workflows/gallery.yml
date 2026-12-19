@@ -3,6 +3,9 @@
 # चलाना: Actions → gallery → Run (limit=50 offset=0 पहले 50 सामान; या ids=a,b)। पुरानी फोटो कभी नहीं मिटती · ⛔ तम्बाकू कभी नहीं
 name: gallery
 on:
+  push:  # 19-12: Claude .github/gallery-request बदलकर चलाए (पंक्ति = वही तर्क, जैसे "--off --limit 400")
+    branches: [main]
+    paths: [".github/gallery-request"]
   workflow_dispatch:
     inputs:
       limit: { description: "कितने सामान", required: false, default: "50" }
@@ -30,6 +33,7 @@ jobs:
         env: { LIM: "${{ github.event.inputs.limit }}", OFF: "${{ github.event.inputs.offset }}", IDS: "${{ github.event.inputs.ids }}", AGAIN: "${{ github.event.inputs.again }}", CSV: "${{ github.event.inputs.csv }}" }
         run: |
           A="--limit ${LIM:-50} --offset ${OFF:-0}"; [ -n "$IDS" ] && A="$A --ids $IDS"; [ -n "$AGAIN" ] && A="$A --again"; [ -n "$CSV" ] && A="--csv $CSV"
+          if [ "${{ github.event_name }}" = "push" ]; then A="$(grep -v '^#' .github/gallery-request | head -1)"; fi
           python3 scripts/gallery_photos.py . /tmp/fg $A
       - name: सहेजो
         if: always()
@@ -38,3 +42,12 @@ jobs:
           git config user.name "gallery bot"; git config user.email "actions@users.noreply.github.com"
           git add -A; git commit -qm "🖼️ गैलरी फोटो $(date -u +%F)" || echo "कुछ नया नहीं"
           for k in 1 2 3; do git push -q origin foto-gallery && break; git pull -q --rebase origin foto-gallery || true; sleep 5; done
+      - name: 📸 फोटो-घर की सूची (fghar.json) ताज़ा
+        if: always()
+        run: |
+          git fetch -q origin +foto-gallery:refs/remotes/origin/foto-gallery || exit 0
+          python3 scripts/fghar_list.py . || exit 0
+          git config user.name "gallery bot"; git config user.email "actions@users.noreply.github.com"
+          git add web/order/fghar.json; git diff --cached --quiet && exit 0
+          git commit -qm "📸 फोटो-घर: नई चुनने लायक फोटो की सूची"
+          for k in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

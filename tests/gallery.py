@@ -11,6 +11,7 @@ assert r.returncode == 0, "गैलरी नियम टूटा"
 html = open(os.path.join(R, "web/order/index.html"), encoding="utf-8").read()
 assert "Math.min(+G[id]||0,2)" in html, "ऑर्डर पेज 2 से ज़्यादा फोटो दिखा सकता है"
 for f in os.listdir(os.path.join(R, "web")):
+    if f == "se-fghar.js": continue  # 📸 19-12 फोटो-घर: सिर्फ़ मालिक की चुनाव-शीट, खोलने पर ही (बिलिंग कभी नहीं)
     if f.endswith((".js", ".html")) and os.path.isfile(os.path.join(R, "web", f)):
         assert not re.search(r"order/g/", open(os.path.join(R, "web", f), encoding="utf-8", errors="ignore").read()), f"ऐप की फ़ाइल {f} गैलरी फोटो खोलती है"
 b = open(os.path.join(R, "scripts/build.mjs"), encoding="utf-8").read()

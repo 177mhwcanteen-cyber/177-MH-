@@ -398,14 +398,22 @@ async function gal(id){const i=L.find(x=>x.id===id);if(!i)return;
   if(Array.isArray(i.gx)&&i.gx.length){const R2=RC[id]||[],cr=[...new Set(i.gx.map(n=>(R2.find(x=>x.n===n)||{})).filter(x=>x.by&&!/perplexity|purani/.test(x.src||"")).map(x=>x.by+" ("+(x.lic||"")+")"))];
     return sheet(esc(i.n),`<div class="gal">${i.gx.map((n,k)=>`<img src="${esc("../"+rcUrl(id,n,480))}" srcset="${esc("../"+rcUrl(id,n,480))} 480w, ${esc("../"+rcUrl(id,n))} 1200w" sizes="(max-width:640px) 100vw, 640px" alt="${esc(i.n)} — photo ${k+1}" loading="${k?"lazy":"eager"}" decoding="async">`).join("")}</div>${i.gx.length>1?`<p class="hint gdot">⇆ Swipe · ${i.gx.length} photos</p>`:""}<p class="hint gdot">${esc(i.sz||SZ(i)||"")} · <b>${rs(i.s)}</b></p>${cr.length?`<p class="hint gdot" style="font-size:10px;opacity:.7">📷 ${esc(cr.slice(0,4).join(" · "))}</p>`:""}`)}const G=await gIdx(),n=Math.min(+G[id]||0,2),M=GM||{},has=(k)=>Array.isArray(M[k])&&M[k].includes(id);
   let S=n?Array.from({length:n},(_,k)=>"g/"+encodeURIComponent(id)+"_"+(k+1)+".jpg"):photo(i)?[photo(i)]:[];if(!S.length)return;
-  if(n&&has("pehle")&&photo(i))S=[photo(i),...S];if(n&&has("old"))S=[...S,"g/"+encodeURIComponent(id)+"_old.jpg"];
+  if(n&&has("pehle")&&photo(i))S=[photo(i),...S];if(n&&has("old"))S=[...S,"g/"+encodeURIComponent(id)+"_old.jpg"];const FL=fgList(i);if(FL&&FL.length){const S2=[...new Set(FL.map(k=>k==="a"?photo0(i):fgUrl(i,k)).filter(Boolean))];if(S2.length)S=S2.slice(0,2)/* 📜 15-12: ऑनलाइन ज़्यादा से ज़्यादा 2 (आगे + पीछे) — मालिक के क्रम की पहली दो */}
   sheet(esc(i.n),`<div class="gal">${S.map((s,k)=>`<img src="${esc(s)}" alt="${esc(i.n)} — photo ${k+1}" loading="lazy" decoding="async">`).join("")}</div>${S.length>1?`<p class="hint gdot">⇆ Swipe · ${S.length} photos</p>`:""}<p class="hint gdot">${esc(i.sz||SZ(i)||"")} · <b>${rs(i.s)}</b></p>`)}
 document.addEventListener("click",e=>{const ph=e.target.closest(".t .ph");if(!ph||e.target.closest("#ov"))return;const f=ph.closest(".t")&&ph.closest(".t").querySelector("[data-fav]");if(f)gal(f.dataset.fav)});
 const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
 /* रसोई की फोटो: टाइल छोटी है → 200px वाली हल्की नकल (order/rasoi/s/, scripts/rasoi_thumbs.py) — पेज जल्दी खुले */
 /* 📸 14-12: पहले GitHub Pages की असली फोटो (≤20 KB, साफ़, बड़ी टाइल पर अच्छी) — 112px वाली Firebase नकल (PH) सिर्फ़ उन सामान पर जिनकी Pages फोटो नहीं */
 const pOf=i=>/^(https?:|data:)/.test(i.p)?i.p:"../"+i.p.replace(/^order\/rasoi\/(?!s\/|c\/)/,"order/rasoi/s/").replace(/^img\/(?!w\/)/,"img/w/");/* 📸 14-12: खाने की फोटो धुंधली-काली पट्टी के बिना (scripts/img_clean.py) */
-const photo=i=>(i&&/^blob:/.test(i.p||"")&&(i.p="p/"+i.id+".jpg"),0)||i.p&&/* 18-12: blob = फ़ोन का पता, सार्वजनिक में बेकार → अपनी p/<id>.jpg *//\/p\/[^/]+$|\/p\/[^/?]+\?/.test(i.p)?pOf(i):PH&&PH[i.id]?PH[i.id]:i.p?pOf(i):"";
+/* 📸 19-12 फोटो-घर (विक्रम जी, docs/फोटो-घर-प्रॉम्प्ट-19-12.txt): मालिक का चुना क्रम pub/fotoGhar → order-feed/fg.json (order_feed.py, हर 30 मि) — ग्राहक की कोई नई Firebase पढ़ाई नहीं।
+   चाबी: a = पहले जैसी फोटो · g1/g2 = g/<id>_N.jpg · old = g/<id>_old.jpg · c<n> = GitHub की लाई (foto-gallery शाखा)। ⭐ पहली दिखने वाली = टाइल की मुख्य; गैलरी उसी क्रम में; छिपी (h) कभी नहीं दिखती। */
+let FGC=LS.get("mh_fgc",{})||{};
+const FGB=(()=>{const r=((window.SE_CONFIG||{}).apk||{}).repo;return r?"https://raw.githubusercontent.com/"+r+"/foto-gallery/g/":""})();
+const fgUrl=(i,k)=>{const d=encodeURIComponent(i.id);return k==="old"?"g/"+d+"_old.jpg":/^g\d$/.test(k)?"g/"+d+"_"+k.slice(1)+".jpg":/^c\d+$/.test(k)&&FGB?FGB+d+"_"+k.slice(1)+".jpg":""};
+const fgList=i=>{const c=i&&FGC[i.id];if(!c||!Array.isArray(c.o)||!c.o.length)return null;const h=new Set(c.h||[]);return c.o.filter(k=>!h.has(k))};
+const photo=i=>{const L=fgList(i);if(L&&L.length&&L[0]!=="a"){const u=fgUrl(i,L[0]);if(u)return u}return photo0(i)};
+window.MHFG={photo:i=>photo(i),list:i=>fgList(i)};/* जाँच tests/fghar.py */
+const photo0=i=>(i&&/^blob:/.test(i.p||"")&&(i.p="p/"+i.id+".jpg"),0)||i.p&&/* 18-12: blob = फ़ोन का पता, सार्वजनिक में बेकार → अपनी p/<id>.jpg *//\/p\/[^/]+$|\/p\/[^/?]+\?/.test(i.p)?pOf(i):PH&&PH[i.id]?PH[i.id]:i.p?pOf(i):"";
 const bg=i=>photo(i)?`--b:url('${esc(photo(i))}')${i.pq&&/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(i.pq)?`;--q:url('${i.pq}')`:""}`:`background:linear-gradient(135deg,hsl(${(+i.h||((i.id||"").length*47))%360} 70% 92%),hsl(${(+i.h||((i.id||"").length*47))%360} 60% 80%))`;
 const openNow=()=>{if(!CF.open||!CF.close)return true;const n=new Date(),m=n.getHours()*60+n.getMinutes(),p=s=>{const[a,b]=String(s).split(":");return(+a)*60+(+b||0)};return m>=p(CF.open)&&m<p(CF.close)};
 const tot=()=>L.reduce((a,i)=>a+(Q[i.id]||0)*i.s,0),cnt=()=>L.filter(i=>Q[i.id]>0).length;
@@ -424,6 +432,7 @@ async function getJ(u,ms){const ac=window.AbortController?new AbortController():
   try{const r=await fetch(u,{cache:"no-cache",signal:ac?ac.signal:undefined});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
 const feed=f=>FEED?getJ(FEED+f).catch(()=>null):Promise.resolve(null);
 let RFB=0,RAT=0,LERR=0,lerrT=0;const rOk=j=>j&&Array.isArray(j.items)&&j.items.length>0;
+feed("fg.json").then(j=>{if(j&&j.j&&typeof j.j==="object"){FGC=j.j;try{LS.set("mh_fgc",FGC)}catch(e){}if(R){prep();draw()}}});
 async function load(){const cached=LS.get("mh_rates",null);if(cached&&!R){R=cached;RAT=+LS.get("mh_rat",0)||0;RFB=RAT&&Date.now()-RAT>FRESH?2:0;prep();draw()}
   const use=(j,old)=>{R=j;RAT=+j.at||+j.ts||Date.now();try{LS.set("mh_rates",R);LS.set("mh_rat",RAT)}catch(e){}RFB=old?2:0;LERR=0;clearTimeout(lerrT);prep();draw()};
   const f=await feed("rates.json");if(rOk(f)&&Date.now()-(+f.at||0)<FRESH)return use(f,0);
