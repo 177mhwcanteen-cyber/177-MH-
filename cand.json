@@ -1,0 +1,483 @@
+{
+ "b8901764042270": {
+  "name": "THUMS UP 750ML",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/176/404/2270/front_en.61.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901764042270",
+    "host": "world.openfoodfacts.org",
+    "w": 2088,
+    "h": 4090,
+    "kb": 39.0,
+    "dh": "0206161616161616",
+    "sha": "d50c8100"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/176/404/2270/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901764042270",
+    "host": "world.openfoodfacts.org",
+    "w": 707,
+    "h": 669,
+    "kb": 39.0,
+    "dh": "57178d9d9dd57947",
+    "sha": "dbc24368"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/176/404/2270/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901764042270",
+    "host": "world.openfoodfacts.org",
+    "w": 2448,
+    "h": 3264,
+    "kb": 38.8,
+    "dh": "3f1b0b031b332303",
+    "sha": "b8c4d02f"
+   },
+   {
+    "k": 4,
+    "url": "https://images.openfoodfacts.org/images/products/890/176/404/2270/4.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901764042270",
+    "host": "world.openfoodfacts.org",
+    "w": 3120,
+    "h": 4160,
+    "kb": 39.7,
+    "dh": "0f03131b1b171f3b",
+    "sha": "f202a8e6"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/251014_1-thums-up-soft-drink-750-ml-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251014_2-thums-up-soft-drink-750-ml-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251014_3-thums-up-soft-drink-750-ml-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251014_4-thums-up-soft-drink-750-ml-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251014_5-thums-up-soft-drink-750-ml-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251014_6-thums-up-soft-drink-750-ml-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251014_7-thums-up-soft-drink-750-ml-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251014_8-thums-up-soft-drink-750-ml-bottle.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251014_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251014_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251014_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251014_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/251014_5.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/176/404/2270/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/251014/thums-up-soft-drink-750-ml-bottle/": "bbassets CDN"
+  }
+ },
+ "b8901238310133": {
+  "name": "KANGARO HP-45 STAPLER",
+  "files": [],
+  "rej": {},
+  "pages": {
+   "https://www.jiomart.com/p/groceries/kangaro-stapler-with-quick-loading-hp45/612203632": "पेज पर फोटो नहीं"
+  }
+ },
+ "b8903553823442": {
+  "name": "TEMPTIN SCHEZWAN DIP & SPREAD 250 G",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40071537_1-rambandhu-temptin-schezwan-chatni-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40071537_2-rambandhu-temptin-schezwan-chatni-250-g.jpg": "सामान का हिस्सा 461px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40071537_3-rambandhu-temptin-schezwan-chatni-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40071537_4-rambandhu-temptin-schezwan-chatni-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40071537_5-rambandhu-temptin-schezwan-chatni-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40071537_6-rambandhu-temptin-schezwan-chatni-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40071537_7-rambandhu-temptin-schezwan-chatni-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40071537_8-rambandhu-temptin-schezwan-chatni-250-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40071537_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40071537_2.jpg": "सामान का हिस्सा 461px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40071537_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40071537_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40071537_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40071537/rambandhu-temptin-schezwan-chatni-250-g/": "bbassets CDN"
+  }
+ },
+ "b8901262173216": {
+  "name": "AMUL VANILLA ROYALE 750 ML (BUY 1 GET 1 — SINGLE PC)",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40323660_1-amul-gold-vanilla-royale-ice-cream-750-ml.jpg",
+    "page": "https://www.bigbasket.com/pd/40323660/amul-gold-vanilla-royale-ice-cream-750-ml/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 36.0,
+    "dh": "00010149d95f7000",
+    "sha": "b0238258"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/217/3216/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262173216",
+    "host": "world.openfoodfacts.org",
+    "w": 1440,
+    "h": 1920,
+    "kb": 39.8,
+    "dh": "1b3f1f2f3f333333",
+    "sha": "d13a50a4"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40323660_2-amul-gold-vanilla-royale-ice-cream-750-ml.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40323660_3-amul-gold-vanilla-royale-ice-cream-750-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323660_4-amul-gold-vanilla-royale-ice-cream-750-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323660_5-amul-gold-vanilla-royale-ice-cream-750-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323660_6-amul-gold-vanilla-royale-ice-cream-750-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323660_7-amul-gold-vanilla-royale-ice-cream-750-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323660_8-amul-gold-vanilla-royale-ice-cream-750-ml.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323660_1.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40323660_2.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40323660_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323660_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40323660_5.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/126/217/3216/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40323660/amul-gold-vanilla-royale-ice-cream-750-ml/": "bbassets CDN"
+  }
+ },
+ "b8901262030571": {
+  "name": "AMUL PURE GHEE 1 L JAR",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/191057_5-amul-amul-pure-ghee-1-l-1-l-carton.jpg",
+    "page": "https://www.bigbasket.com/pd/191057/amul-amul-pure-ghee-1-l-1-l-carton/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.4,
+    "dh": "170f1e060f0b0f17",
+    "sha": "125c67b0"
+   },
+   {
+    "k": 2,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40050536_5-amul-ghee-1-l-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/40050536/amul-ghee-1-l-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.1,
+    "dh": "230f160f0b0b0f33",
+    "sha": "ce5bbc02"
+   },
+   {
+    "k": 3,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40050536_6-amul-ghee-1-l-pouch.jpg",
+    "page": "https://www.bigbasket.com/pd/40050536/amul-ghee-1-l-pouch/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.6,
+    "dh": "0b0f1707231b0f2b",
+    "sha": "626210c9"
+   },
+   {
+    "k": 4,
+    "url": "https://www.bbassets.com/media/uploads/p/l/214784_5-amul-amul-pure-ghee-1-l-1-l-tin.jpg",
+    "page": "https://www.bigbasket.com/pd/214784/amul-amul-pure-ghee-1-l-1-l-tin/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.5,
+    "dh": "1f3b1f1f371f1b33",
+    "sha": "31938b77"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/191057_1-amul-amul-pure-ghee-1-l-1-l-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/191057_2-amul-amul-pure-ghee-1-l-1-l-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/191057_3-amul-amul-pure-ghee-1-l-1-l-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/191057_4-amul-amul-pure-ghee-1-l-1-l-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/191057_6-amul-amul-pure-ghee-1-l-1-l-carton.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/191057_7-amul-amul-pure-ghee-1-l-1-l-carton.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/191057_8-amul-amul-pure-ghee-1-l-1-l-carton.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/191057_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/191057_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/191057_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/191057_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/191057_5.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_1-amul-ghee-1-l-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_2-amul-ghee-1-l-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_3-amul-ghee-1-l-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_4-amul-ghee-1-l-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_7-amul-ghee-1-l-pouch.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_8-amul-ghee-1-l-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_5.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/214784_1-amul-amul-pure-ghee-1-l-1-l-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/214784_2-amul-amul-pure-ghee-1-l-1-l-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/214784_3-amul-amul-pure-ghee-1-l-1-l-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/214784_4-amul-amul-pure-ghee-1-l-1-l-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/214784_6-amul-amul-pure-ghee-1-l-1-l-tin.jpg": "सामान का हिस्सा 433px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/214784_7-amul-amul-pure-ghee-1-l-1-l-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/214784_8-amul-amul-pure-ghee-1-l-1-l-tin.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/214784_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/214784_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/214784_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/214784_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/214784_5.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/191057/amul-amul-pure-ghee-1-l-1-l-carton/": "bbassets CDN",
+   "https://www.bigbasket.com/pd/40050536/amul-ghee-1-l-pouch/": "bbassets CDN",
+   "https://www.bigbasket.com/pd/214784/amul-amul-pure-ghee-1-l-1-l-tin/": "bbassets CDN"
+  }
+ },
+ "b8901262260114": {
+  "name": "AMUL GOLD FULL CREAM MILK 1 LTR",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40175764_6-amul-amul-gold-1-l.jpg",
+    "page": "https://www.bigbasket.com/pd/40175764/amul-amul-gold-1-l/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 39.6,
+    "dh": "696765656d4d4d60",
+    "sha": "5bb24226"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/226/0114/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262260114",
+    "host": "world.openfoodfacts.org",
+    "w": 1962,
+    "h": 2998,
+    "kb": 38.5,
+    "dh": "3f2f3f3f2f333b27",
+    "sha": "7180e4a7"
+   },
+   {
+    "k": 3,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/226/0114/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262260114",
+    "host": "world.openfoodfacts.org",
+    "w": 1219,
+    "h": 302,
+    "kb": 26.0,
+    "dh": "000026173f320000",
+    "sha": "79983362"
+   },
+   {
+    "k": 4,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/226/0114/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262260114",
+    "host": "world.openfoodfacts.org",
+    "w": 1128,
+    "h": 1302,
+    "kb": 39.0,
+    "dh": "6b1733171333331f",
+    "sha": "3736edf4"
+   },
+   {
+    "k": 5,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/226/0114/4.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262260114",
+    "host": "world.openfoodfacts.org",
+    "w": 1407,
+    "h": 1249,
+    "kb": 39.1,
+    "dh": "9313474747470725",
+    "sha": "37c0b96f"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40175764_1-amul-amul-gold-1-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40175764_2-amul-amul-gold-1-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40175764_3-amul-amul-gold-1-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40175764_4-amul-amul-gold-1-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40175764_5-amul-amul-gold-1-l.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40175764_7-amul-amul-gold-1-l.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40175764_8-amul-amul-gold-1-l.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40175764_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40175764_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40175764_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40175764_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40175764_5.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/126/226/0114/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40175764/amul-amul-gold-1-l/": "bbassets CDN"
+  }
+ },
+ "b8901262020558": {
+  "name": "AMUL DICED CHEESE MOZZARELLA & CHEDDAR 200G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/202/0558/front_en.5.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262020558",
+    "host": "world.openfoodfacts.org",
+    "w": 1176,
+    "h": 2304,
+    "kb": 36.6,
+    "dh": "0206362226161e16",
+    "sha": "b969e92f"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40167237_1-amul-diced-cheese-blend-200-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_2-amul-diced-cheese-blend-200-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_3-amul-diced-cheese-blend-200-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_4-amul-diced-cheese-blend-200-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_5-amul-diced-cheese-blend-200-g-pouch.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_6-amul-diced-cheese-blend-200-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_7-amul-diced-cheese-blend-200-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_8-amul-diced-cheese-blend-200-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_3.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_4.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40167237_5.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://images.openfoodfacts.org/images/products/890/126/202/0558/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40167237/amul-diced-cheese-blend-200-g-pouch/": "bbassets CDN"
+  }
+ },
+ "b8906073774270": {
+  "name": "DOMS AQUA COLOUR CAKES 12 SHADES",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40193184_2-doms-water-colour-cakes-12-shades-1-pc.jpg",
+    "page": "https://www.bigbasket.com/pd/40193184/doms-water-colour-cakes-12-shades-1-pc/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 38.6,
+    "dh": "0606060607072727",
+    "sha": "613d796d"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40193184_1-doms-water-colour-cakes-12-shades-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40193184_3-doms-water-colour-cakes-12-shades-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40193184_4-doms-water-colour-cakes-12-shades-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40193184_5-doms-water-colour-cakes-12-shades-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40193184_6-doms-water-colour-cakes-12-shades-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40193184_7-doms-water-colour-cakes-12-shades-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40193184_8-doms-water-colour-cakes-12-shades-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40193184_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40193184_2.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40193184_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40193184_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40193184_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40193184/doms-water-colour-cakes-12-shades-1-pc/": "bbassets CDN"
+  }
+ },
+ "b8904411801831": {
+  "name": "DOMS E-RACER ERASER",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://www.bbassets.com/media/uploads/p/l/40356448_1-doms-e-raser-eraser-1-pc.jpg",
+    "page": "https://www.bigbasket.com/pd/40356448/doms-e-raser-eraser-1-pc/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.3,
+    "dh": "690f17333307076d",
+    "sha": "8eae417c"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40356448_2-doms-e-raser-eraser-1-pc.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40356448_3-doms-e-raser-eraser-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40356448_4-doms-e-raser-eraser-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40356448_5-doms-e-raser-eraser-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40356448_6-doms-e-raser-eraser-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40356448_7-doms-e-raser-eraser-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40356448_8-doms-e-raser-eraser-1-pc.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40356448_1.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40356448_2.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/40356448_3.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40356448_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40356448_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40356448/doms-e-raser-eraser-1-pc/": "bbassets CDN"
+  }
+ },
+ "b8906008811117": {
+  "name": "FORTUNE MAIDA 500G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/600/881/1117/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906008811117",
+    "host": "world.openfoodfacts.org",
+    "w": 2596,
+    "h": 3108,
+    "kb": 37.0,
+    "dh": "1f332b3333333b4d",
+    "sha": "4dc96965"
+   },
+   {
+    "k": 2,
+    "url": "https://images.openfoodfacts.org/images/products/890/600/881/1117/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906008811117",
+    "host": "world.openfoodfacts.org",
+    "w": 2957,
+    "h": 3875,
+    "kb": 36.9,
+    "dh": "07072f3b3333332b",
+    "sha": "738ee965"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40194163_1-fortune-maida-500-g-pouch.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_2-fortune-maida-500-g-pouch.jpg": "सामान का हिस्सा 475px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_3-fortune-maida-500-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_4-fortune-maida-500-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_5-fortune-maida-500-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_6-fortune-maida-500-g-pouch.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_7-fortune-maida-500-g-pouch.jpg": "सामान का हिस्सा 475px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_8-fortune-maida-500-g-pouch.jpg": "सामान का हिस्सा 434px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_2.jpg": "सामान का हिस्सा 475px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_3.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_4.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/40194163_5.jpg": "480px और 75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/600/881/1117/1.jpg": "दोहरी (पहले से है)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40194163/fortune-maida-500-g-pouch/": "bbassets CDN"
+  }
+ },
+ "b8901248101103": {
+  "name": "BOROPLUS AYURVEDIC ANTISEPTIC CREAM 19 ML",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/315438_1-boroplus-cream-antiseptic-19-ml-tube.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_2-boroplus-cream-antiseptic-19-ml-tube.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_3-boroplus-cream-antiseptic-19-ml-tube.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/315438_4-boroplus-cream-antiseptic-19-ml-tube.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_5-boroplus-cream-antiseptic-19-ml-tube.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_6-boroplus-cream-antiseptic-19-ml-tube.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_7-boroplus-cream-antiseptic-19-ml-tube.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_8-boroplus-cream-antiseptic-19-ml-tube.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_2.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_3.jpg": "दोहरी (पहले से है)",
+   "https://www.bbassets.com/media/uploads/p/l/315438_4.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/315438_5.jpg": "HTTP 404"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/315438/boroplus-cream-antiseptic-19-ml-tube/": "bbassets CDN"
+  }
+ }
+}
