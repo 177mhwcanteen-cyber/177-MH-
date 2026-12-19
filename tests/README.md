@@ -29,6 +29,7 @@
 | फोटो (`SPH`, `se-foto.js` SFT) | `photo.py` · असली फोटो वाली टाइल: `look.py` |
 | बारकोड-पहरा / स्कैन-गिनती (`se-bcode.js` SBC) | `bcode.py` |
 | बारकोड-नक्शा / स्कैन की रफ़्तार (`se-scx.js` SCX, `findByCode`) | `scanfast.py` + `bcode.py` |
+| 📏 सिर्फ़ 1D स्कैन / 2D छलनी (`SE.scanOk`, `SE.is2D/own2D/scanPick/scanUse`, se-platform.js) | `scan1d.py` + `bcode.py` + `scanfast.py` |
 | रैक / भाव-पट्टी (`se-rack.js` SRK) | `rack.py` |
 | रैक बदलें (`se-rkx.js` SRX) | `rkx.py` |
 | खरीद-जाँच (`se-kharid.js` SKJ) | `kharid.py` |

@@ -248,7 +248,7 @@ async function nativeScan(){
   await mlReady;
   const F=N.BarcodeFormat;
   const r=await B.scan({formats:[F.Ean13,F.Ean8,F.UpcA,F.UpcE,F.Code128,F.Code39,F.Code93,F.Itf,F.QrCode]});
-  return (r&&r.barcodes&&r.barcodes[0]&&r.barcodes[0].rawValue)||null;
+  const L=SE.scanPick(((r&&r.barcodes)||[]).filter(x=>x&&x.rawValue&&SE.scanUse(x)));return (L[0]&&L[0].rawValue)||null;/* 📏 19-12: 1D पहले, अनजान 2D कभी नहीं */
 }
 /* 💻 24-11 (GitHub: zxing-js/library — ऐप में पहले से lib/zxing.min.js): जिन ब्राउज़र में BarcodeDetector नहीं
    (Windows/Linux का Chrome, Firefox, Safari — यानी ज़्यादातर लैपटॉप) वहाँ भी लाइव कैमरा-स्कैन। BarcodeDetector जैसा ही detect() —
@@ -297,7 +297,7 @@ function webLiveScan(){
       stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280}},audio:false});
       const v=ov.querySelector("video");v.srcObject=stream;await v.play();
       const bd=await SE.detector(["ean_13","ean_8","upc_a","upc_e","code_128","code_39","itf","qr_code"]);
-      const tick=async()=>{if(stop)return;try{const r=await bd.detect(v);const ok=(r||[]).find(x=>SE.scanOk(SE.normCode(x.rawValue),x.format));if(ok){end(ok.rawValue);return}}catch(e){}setTimeout(tick,bd.zx?180:120)};tick();
+      const tick=async()=>{if(stop)return;try{const r=await bd.detect(v);const ok=SE.scanPick((r||[]).filter(x=>SE.scanOk(SE.normCode(x.rawValue),x.format)))[0];if(ok){end(ok.rawValue);return}}catch(e){}setTimeout(tick,bd.zx?180:120)};tick();
     }catch(e){end(undefined)}
   });
 }
@@ -330,10 +330,11 @@ const JUNK=/^(https?:|www\.|upi:|wifi:|mailto:|tel:|sms:|smsto:|geo:|begin:|meca
 SE.scanOk=function(code,fmt){const c=String(code||"");const f=String(fmt||"").toLowerCase().replace(/[^a-z0-9]/g,"");
   if(/^BHC1[|:-]tr_[A-Z0-9_-]{6,40}$/i.test(c))return true;/* 📦 07-12: 177→भैरव चालान का QR */
   if(c.length<4||c.length>30||/\s/.test(c)||JUNK.test(c))return false;
+  if(SE.is2D&&SE.is2D(f))return SE.own2D(c)||(typeof findByCode==="function"&&!!findByCode(c));/* 📏 19-12 पक्का नियम: 2D सिर्फ़ अपना (अंकों वाला QR भी) — देखें SE.is2D */
   if(/^\d+$/.test(c)){if([8,12,13,14].includes(c.length))return gtinOk(c)||(c.length===8&&SE.codeVariants(c).slice(1).some(gtinOk));
     if(/itf/.test(f))return c.length%2===0&&c.length>=6;return c.length>=4&&c.length<=14}
   const known=typeof findByCode==="function"&&!!findByCode(c);
-  if(/qr|datamatrix|aztec|pdf/.test(f))return known;/* QR में सामान का कोड नहीं (अंक नहीं) — दुकान में दर्ज हो तभी */
+  /* QR में सामान का कोड नहीं (अंक नहीं) — दुकान में दर्ज हो तभी */
   if(/itf|ean|upc/.test(f))return false;/* इनमें अक्षर हो ही नहीं सकते */
   if(/code39|code93|codabar/.test(f))return /^[A-Z0-9\-.\/$+%]{4,24}$/.test(c);
   return /^[\x21-\x7e]{4,24}$/.test(c)};/* Code-128 / गन: छपने लायक अक्षर, बिना स्पेस, 24 तक */
@@ -367,7 +368,7 @@ SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:1500,XGAP:800,
     if(this.on)return true;this._seen={};this._lastE=null;
     if(SE.isNative){const B=N.BarcodeScanner,F=N.BarcodeFormat;
       const pm=await B.checkPermissions().catch(()=>({}));if(pm.camera!=="granted"){const r=await B.requestPermissions().catch(()=>({}));if(r.camera!=="granted")throw {msg:"कैमरे की अनुमति नहीं मिली — फोन की सेटिंग में 177 वेट कैंटीन को कैमरा दें"}}
-      this._h.push(await B.addListener("barcodesScanned",ev=>{const L=((ev&&ev.barcodes)||[]).filter(b=>b&&b.rawValue);if(!L.length)return;const L2=L.filter(x=>!/^(https?:|www\.)/i.test(String(x.rawValue))&&SE.scanUse(x));if(!L2.length)return;const z=SE.camZone(),dp=window.devicePixelRatio||1;/* 12-12: ML Kit के कोने असली पिक्सल में — CSS पिक्सल में बदलो; खिड़की से बाहर/बहुत छोटा (दूर पड़ा) बारकोड छोड़ो */const L3=L2.map(x=>SE.boxCss(x,dp)).filter(x=>SE.scanNear(x,z));if(!L3.length){SE.camFar();return}const b=L3.length>1?SE.pickCenter(L3,(z.x0+z.x1)/2,(z.y0+z.y1)/2):L3[0];this._emit(String(b.rawValue),cb,b.format)}));
+      this._h.push(await B.addListener("barcodesScanned",ev=>{const L=((ev&&ev.barcodes)||[]).filter(b=>b&&b.rawValue);if(!L.length)return;const L2=L.filter(x=>!/^(https?:|www\.)/i.test(String(x.rawValue))&&SE.scanUse(x));if(!L2.length)return;const z=SE.camZone(),dp=window.devicePixelRatio||1;/* 12-12: ML Kit के कोने असली पिक्सल में — CSS पिक्सल में बदलो; खिड़की से बाहर/बहुत छोटा (दूर पड़ा) बारकोड छोड़ो */const L3=SE.scanPick(L2.map(x=>SE.boxCss(x,dp)).filter(x=>SE.scanNear(x,z)));if(!L3.length){SE.camFar();return}const b=L3.length>1?SE.pickCenter(L3,(z.x0+z.x1)/2,(z.y0+z.y1)/2):L3[0];this._emit(String(b.rawValue),cb,b.format)}));
       document.documentElement.classList.add("camnative");
       await B.startScan({formats:[F.Ean13,F.Ean8,F.UpcA,F.UpcE,F.Code128,F.Code39,F.Code93,F.Itf,F.Codabar,F.QrCode,F.DataMatrix].filter(Boolean)});
       try{this.canTorch=!!(await B.isTorchAvailable()).available}catch(e){this.canTorch=false}
@@ -397,7 +398,7 @@ SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:1500,XGAP:800,
           const r=await bd.detect(src);if(r&&r.length){const w=(src.videoWidth||src.width),h=(src.videoHeight||src.height);let r2=r.filter(x=>!/^(https?:|www\.)/i.test(String(x.rawValue))&&SE.scanUse(x));
             /* 12-12: दूर पड़ा / चौखटे से बाहर वाला बारकोड बिल में न जुड़े (पूरे फ्रेम वाली जाँच में भी) */
             if(r2.length&&z){r2=r2.map(x=>map?SE.boxMap(x,map):x).filter(x=>SE.scanNear(x,z));if(!r2.length)SE.camFar()}
-            if(r2.length){const b=r2.length>1?(z?SE.pickCenter(r2,(z.x0+z.x1)/2,(z.y0+z.y1)/2):SE.pickCenter(r2,w/2,h/2)):r2[0];this._emit(String(b.rawValue),cb,b.format)}}}catch(e){}
+            r2=SE.scanPick(r2);if(r2.length){const b=r2.length>1?(z?SE.pickCenter(r2,(z.x0+z.x1)/2,(z.y0+z.y1)/2):SE.pickCenter(r2,w/2,h/2)):r2[0];this._emit(String(b.rawValue),cb,b.format)}}}catch(e){}
         busy=false}
       this._t=setTimeout(tick,bd.zx?160:110)};tick();
     return true},
@@ -414,6 +415,13 @@ SE.cam={on:false,torch:false,_seen:{},_h:[],_stream:null,_t:0,GAP:1500,XGAP:800,
 /* 🐞 19-12 (विक्रम जी का वीडियो: P&G पैकेट 4987176332592 पर स्कैन चलता रहा, कुछ नहीं हुआ): पैकेट पर बारकोड के पास कंपनी का QR भी था —
    कैमरा दोनों पढ़ता, pickCenter कभी QR चुनता, फिर scanOk उसे छोड़ देता और असली बारकोड उस फ़्रेम में गुम। अब छाँटने से पहले ही
    वही कोड रखो जो आगे मान्य है (अनजान QR, ग़लत जाँच-अंक बाहर) — असली बारकोड कभी किसी फालतू कोड के पीछे न छिपे। */
+/* 📏 पक्का नियम (विक्रम जी, 19-12-2026): कैमरा सिर्फ़ 1D (लकीरों वाला) बारकोड पढ़े — EAN/UPC/Code-128/39/93/ITF/Codabar।
+   2D (QR, DataMatrix, Aztec, PDF417) — पैकेट पर कंपनी का QR, पास पड़े फ़ोन/पोस्टर/UPI का QR — कभी बिल में नहीं, और कभी असली बारकोड को न छिपाए।
+   छूट सिर्फ़ हमारे अपने 2D की (SE.own2D): 📦 चालान BHC1|tr_…, 📍 रैक-स्टिकर R7-3, 🧾 बिल-नंबर (L01-7 / BW-…), और ऐप में दर्ज सामान का कोड।
+   एक फ़्रेम में 1D भी हो और 2D भी → सिर्फ़ 1D (SE.scanPick)। जाँच tests/scan1d.py — यह नियम कभी ढीला न करें; ब्योरा docs/स्कैन-सिर्फ़-1D-प्रॉम्प्ट-19-12.txt */
+SE.is2D=function(fmt){return /qr|datamatrix|aztec|pdf/.test(String(fmt||"").toLowerCase().replace(/[^a-z0-9]/g,""))};
+SE.own2D=function(c){c=String(c||"").trim();const u=c.toUpperCase();return /^BHC1[|:-]tr_[A-Z0-9_-]{6,40}$/i.test(c)||/^R\d{1,2}-\d{1,2}$/.test(u)||/^BW-[0-9A-Z]{6}$/.test(u)||/^[A-L]\d{2}-(P\d-)?\d{1,4}$/.test(u)};
+SE.scanPick=function(L){const one=(L||[]).filter(x=>!SE.is2D(x&&x.format));return one.length?one:(L||[])};
 SE.scanUse=function(x){try{const c=SE.normCode(String(x&&x.rawValue||""));return !!c&&c.length>=4&&SE.scanOk(c,x&&x.format)}catch(e){return true}};
 SE.pickCenter=function(L,cx,cy){let best=L[0],bd=1e18;for(const b of L){let x=null,y=null;const bb=b.boundingBox||b.bounds;const cp=b.cornerPoints;
   if(bb&&bb.width!=null){x=(bb.x!=null?bb.x:bb.left)+bb.width/2;y=(bb.y!=null?bb.y:bb.top)+bb.height/2}
