@@ -1,0 +1,50 @@
+10
+==> out/t-fghar.log <==
+127.0.0.1 - - [19/Dec/2026 12:57:52] "GET /order/rates.json HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 12:57:52] "GET /order/hero.jpg HTTP/1.1" 200 -
+✅ पूरा टेस्ट पास — फोटो-घर (रैक-वार, ⭐/🙈/✅, सिर्फ़ मालिक) + ऑर्डर-पेज क्रम
+
+==> out/t-gallery.log <==
+✅ गैलरी नियम ठीक (हर सामान 1-2 फोटो, ≤40 KB) 
+✅ गैलरी टेस्ट पास
+
+==> out/t-online.log <==
+account/live/points ok
+customer page ok
+✅ ऑनलाइन दुकान टेस्ट पास
+
+==> out/t-ordershot.log <==
+rasoi 412 sw 412 items 49 title Marwar Rasoi blank []
+rasoi 412 sw 412 items 77 title Marwar Rasoi blank []
+✅ चारों टैब 360/412 — पेज आड़ा नहीं, ख़ाली डिब्बा नहीं
+
+==> out/t-org.log <==
+127.0.0.1 - - [19/Dec/2026 12:58:55] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 12:58:55] "GET /data/items/X1.json?t=1797665335616 HTTP/1.1" 404 -
+✅ संस्था-पहरा टेस्ट पास (mh177)
+
+==> out/t-perf.log <==
+लंबे काम: 52 सबसे लंबा 1152 ms
+नतीजा: {"scan": 226, "type": 182, "checkout": 462, "save": 8, "tab": 2771} सीमा {'scan': 700, 'type': 700, 'checkout': 1500, 'save': 2500, 'tab': 4000}
+✅ गति टेस्ट पास
+
+==> out/t-photo.log <==
+{'n0': 0, 'kept': 1, 'same': True, 'newer': True, 'back': True, 'isFirst': True, 'kept2': 2, 'dup': True, 'cnt': True, 'dup2': False, 'btn': True, 'rows': 2}
+✓ पुरानी फोटो बचती है + 🪞 एक फोटो कई सामान
+✅ फोटो टेस्ट पास
+
+==> out/t-rasoic.log <==
+127.0.0.1 - - [19/Dec/2026 12:59:48] "GET /order/rasoi/s/rs-dahi.jpg?v=1218 HTTP/1.1" 200 -
+rasoi/c: 62 डिश, 318 फोटो ✓
+✅ rasoic PASS
+
+==> out/t-sw.log <==
+127.0.0.1 - - [19/Dec/2026 12:59:53] "GET /p/a.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 12:59:53] "GET /data/x.json HTTP/1.1" 200 -
+✅ ऑफ़लाइन कैश टेस्ट पास
+
+==> out/t-tob.log <==
+due {'k': 'next', 't': 'अगली गिनती शाम 4:59', 'next': 1797679797762}
+JS गलतियाँ: []
+✅ tob पास
+d7681efdf081cf409e9424200cefca97331e906e Sat Dec 19 07:30:11 UTC 2026

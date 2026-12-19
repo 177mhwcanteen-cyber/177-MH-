@@ -1,0 +1,10 @@
+PASS fghar
+PASS gallery
+PASS online
+PASS ordershot
+PASS org
+PASS perf
+PASS photo
+PASS rasoic
+PASS sw
+PASS tob
