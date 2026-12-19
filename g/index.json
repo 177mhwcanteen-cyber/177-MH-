@@ -1382,6 +1382,36 @@
     "dh": "040d6d6d6c6d4d00",
     "sha": "4f451ca1",
     "ts": 1797273570
+   },
+   {
+    "f": "b8901262260114_6.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/226/0114/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262260114",
+    "host": "world.openfoodfacts.org",
+    "w": 1962,
+    "h": 2998,
+    "kb": 38.5,
+    "dh": "3f2f3f3f2f333b27",
+    "sha": "7180e4a7",
+    "ts": 1797662315,
+    "by": "duet",
+    "side": "bagal",
+    "note": ""
+   },
+   {
+    "f": "b8901262260114_7.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/126/226/0114/3.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262260114",
+    "host": "world.openfoodfacts.org",
+    "w": 1128,
+    "h": 1302,
+    "kb": 39.0,
+    "dh": "6b1733171333331f",
+    "sha": "3736edf4",
+    "ts": 1797662315,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
    }
   ],
   "pages": {
@@ -2379,6 +2409,21 @@
     "dh": "231b0747470f1b1b",
     "sha": "40fcbc17",
     "ts": 1797301021
+   },
+   {
+    "f": "b8904411801831_3.jpg",
+    "url": "https://www.bbassets.com/media/uploads/p/l/40356448_1-doms-e-raser-eraser-1-pc.jpg",
+    "page": "https://www.bigbasket.com/pd/40356448/doms-e-raser-eraser-1-pc/",
+    "host": "www.bigbasket.com",
+    "w": 500,
+    "h": 500,
+    "kb": 37.3,
+    "dh": "690f17333307076d",
+    "sha": "8eae417c",
+    "ts": 1797662315,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
    }
   ],
   "pages": {
@@ -3671,7 +3716,7 @@
   "rej": {
    "https://shop.amul.com/s/62fa94df8c13af2e242eba16/632c0a030a4b84e22b4994cc/webp/asset-1-480x480.png": "300px से छोटी (480×164)"
   },
-  "why": "कोई फोटो नहीं मिली"
+  "why": ""
  },
  "b8901262171090": {
   "name": "AMUL RAJBHOG 750 ML (BUY 1 GET 1 — SINGLE PC)",
@@ -8765,6 +8810,36 @@
     "dh": "3f3b333b3f3b3b3f",
     "sha": "c73d8e1e",
     "ts": 1797282261
+   },
+   {
+    "f": "b8906008811117_2.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/600/881/1117/front_en.3.full.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906008811117",
+    "host": "world.openfoodfacts.org",
+    "w": 2596,
+    "h": 3108,
+    "kb": 37.0,
+    "dh": "1f332b3333333b4d",
+    "sha": "4dc96965",
+    "ts": 1797662315,
+    "by": "duet",
+    "side": "aage",
+    "note": ""
+   },
+   {
+    "f": "b8906008811117_3.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/600/881/1117/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8906008811117",
+    "host": "world.openfoodfacts.org",
+    "w": 2957,
+    "h": 3875,
+    "kb": 36.9,
+    "dh": "07072f3b3333332b",
+    "sha": "738ee965",
+    "ts": 1797662315,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
    }
   ],
   "pages": {
@@ -11221,6 +11296,21 @@
     "dh": "593832323531a1a1",
     "sha": "ba118c71",
     "ts": 1797284545
+   },
+   {
+    "f": "b8901764042270_4.jpg",
+    "url": "https://images.openfoodfacts.org/images/products/890/176/404/2270/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901764042270",
+    "host": "world.openfoodfacts.org",
+    "w": 707,
+    "h": 669,
+    "kb": 39.0,
+    "dh": "57178d9d9dd57947",
+    "sha": "dbc24368",
+    "ts": 1797662315,
+    "by": "duet",
+    "side": "peeche",
+    "note": ""
    }
   ],
   "pages": {
