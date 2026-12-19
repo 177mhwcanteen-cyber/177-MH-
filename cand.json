@@ -1,0 +1,311 @@
+{
+ "b8980800494327": {
+  "name": "TAPARIA POHA 1KG",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-ruhi-poha-1kg": {
+  "name": "RUHI PREMIUM POHA 1KG",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-ruhi-soya-chunks-500g": {
+  "name": "RUHI SOYA CHUNKS 500G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901786065004": {
+  "name": "EVEREST CHAAT MASALA 500 G",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/206776_1-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_2-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_3-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_2.jpg": "HTTP 404",
+   "https://www.everestspices.com/products/chaat-masala/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली",
+   "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-2.png": "75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/206776/everest-masala-chaat-500-g-carton/": "bbassets CDN",
+   "https://www.everestspices.com/products/chaat-masala/": "3 फोटो-लिंक"
+  }
+ },
+ "b8906061250168": {
+  "name": "VIBHOR PREMIUM KACHI GHANI MUSTARD OIL 800 G",
+  "files": [],
+  "rej": {
+   "https://vibhorfoods.com/path-to-image/kachi-ghani-mustard-oil.jpg": "HTTP 404",
+   "https://vibhorfoods.com/storage/media/product/image/kachi-ghani-list-1765473682.webp": "75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://vibhorfoods.com/product/kachi-ghani-mustard-oil": "2 फोटो-लिंक"
+  }
+ },
+ "b8906015342468": {
+  "name": "EVEREST ROOH-E-TASQEEN SYRUP 750 ML",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8901262071246": {
+  "name": "AMUL CHOCOLATE SYRUP 250 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/126/207/1246/2.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901262071246",
+    "host": "world.openfoodfacts.org",
+    "w": 1766,
+    "h": 1024,
+    "kb": 39.3,
+    "dh": "0001014145010300",
+    "sha": "fd896f88"
+   }
+  ],
+  "rej": {
+   "https://images.openfoodfacts.org/images/products/890/126/207/1246/front_en.3.400.jpg": "480px से छोटी (180×400)",
+   "https://images.openfoodfacts.org/images/products/890/126/207/1246/1.jpg": "दोहरी (पहले से है)",
+   "https://images.openfoodfacts.org/images/products/890/126/207/1246/3.jpg": "75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.amul.com/products/amul-chocolatesyrub-info.php": "HTTP 404"
+  }
+ },
+ "b8906030065502": {
+  "name": "FRUTIN'S CHILLI FLAKES 40 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906030065496": {
+  "name": "FRUTIN'S OREGANO LEAVES 30 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906030065519": {
+  "name": "FRUTIN'S PIZZA SPICE MIX 50 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-wheel-brand-kewra-wb-food-essence-20-ml": {
+  "name": "WHEEL BRAND KEWRA WB FOOD ESSENCE 20 ML",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-wheel-brand-white-rose-food-essence-20-m": {
+  "name": "WHEEL BRAND WHITE ROSE FOOD ESSENCE 20 ML",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "g-everest-chaat-masala-500g": {
+  "name": "EVEREST CHAAT MASALA 500G",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/206776_1-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_2-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_3-everest-masala-chaat-500-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/206776_2.jpg": "HTTP 404",
+   "https://www.everestspices.com/products/chaat-masala/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली",
+   "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-2.png": "75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/206776/everest-masala-chaat-500-g-carton/": "bbassets CDN",
+   "https://www.everestspices.com/products/chaat-masala/": "3 फोटो-लिंक"
+  }
+ },
+ "b8901786240500": {
+  "name": "EVEREST CUMIN (JEERA) POWDER 50 G",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30002394_1-everest-cumin-powder-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_2-everest-cumin-powder-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_3-everest-cumin-powder-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002394_2.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/178/624/0500/front_en.5.400.jpg": "480px से छोटी (209×400)",
+   "https://images.openfoodfacts.org/images/products/890/178/624/0500/1.jpg": "75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/30002394/everest-cumin-powder-50-g-carton/": "bbassets CDN"
+  }
+ },
+ "b8901786270507": {
+  "name": "EVEREST DRY MANGO (AMCHUR) POWDER 50 G",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/30002499_1-everest-powder-dry-mango-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_2-everest-powder-dry-mango-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_3-everest-powder-dry-mango-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/30002499_2.jpg": "HTTP 404",
+   "https://images.openfoodfacts.org/images/products/890/178/627/0507/front_en.6.400.jpg": "480px से छोटी (274×400)",
+   "https://images.openfoodfacts.org/images/products/890/178/627/0507/1.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/627/0507/2.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/627/0507/3.jpg": "75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/30002499/everest-powder-dry-mango-50-g-carton/": "bbassets CDN",
+   "https://www.swiggy.com/instamart/p/everest-dry-mango-powder-spice-amchur-12W8JVV0T4": "पेज पर गैलरी-फोटो नहीं मिली"
+  }
+ },
+ "b8901786410507": {
+  "name": "EVEREST KASHMIRILAL CHILLI POWDER 50 G",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/40059446_1-everest-powder-kashmirilal-chilli-50-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_2-everest-powder-kashmirilal-chilli-50-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_3-everest-powder-kashmirilal-chilli-50-g.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/40059446_2.jpg": "HTTP 404",
+   "https://www.everestspices.com/products/kashmirilal-chilli-powder/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली",
+   "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-31.png": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/641/0507/front_en.3.400.jpg": "480px से छोटी (215×400)",
+   "https://images.openfoodfacts.org/images/products/890/178/641/0507/1.jpg": "75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/40059446/everest-powder-kashmirilal-chilli-50-g/": "bbassets CDN",
+   "https://www.everestspices.com/products/kashmirilal-chilli-powder/": "3 फोटो-लिंक"
+  }
+ },
+ "b8901786091003": {
+  "name": "EVEREST CHHOLE MASALA 100 G",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/268078_1-everest-chhole-masala-100-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268078_2-everest-chhole-masala-100-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268078_3-everest-chhole-masala-100-g-carton.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/268078_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268078_2.jpg": "HTTP 404",
+   "https://www.everestspices.com/products/chhole-masala/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली",
+   "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-3.png": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/609/1003/front_en.8.400.jpg": "480px से छोटी (400×209)",
+   "https://images.openfoodfacts.org/images/products/890/178/609/1003/1.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/609/1003/2.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/609/1003/3.jpg": "75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/268078/everest-chhole-masala-100-g-carton/": "bbassets CDN",
+   "https://www.jiomart.com/product/everest-chhole-masala-100-g-mffn6i-7534808": "पेज पर फोटो नहीं",
+   "https://www.swiggy.com/instamart/p/everest-chole-masala-P5K5WZWOK7": "पेज पर गैलरी-फोटो नहीं मिली",
+   "https://www.everestspices.com/products/chhole-masala/": "3 फोटो-लिंक"
+  }
+ },
+ "b8901786160501": {
+  "name": "EVEREST CHICKEN MASALA 50 G",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/268076_1-everest-chicken-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268076_2-everest-chicken-masala-50-g-carton.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/268076_3-everest-chicken-masala-50-g-carton.jpg": "सामान का हिस्सा 432px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/268076_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268076_2.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.everestspices.com/products/chicken-masala/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली",
+   "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-4.png": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/616/0501/front_en.3.400.jpg": "480px से छोटी (300×400)",
+   "https://images.openfoodfacts.org/images/products/890/178/616/0501/1.jpg": "75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/268076/everest-chicken-masala-50-g-carton/": "bbassets CDN",
+   "https://www.jiomart.com/p/groceries/everest-chicken-masala-50-g/490000089": "पेज पर फोटो नहीं",
+   "https://www.everestspices.com/products/chicken-masala/": "3 फोटो-लिंक"
+  }
+ },
+ "b8901786100507": {
+  "name": "EVEREST GARAM MASALA 50 G",
+  "files": [
+   {
+    "k": 1,
+    "url": "https://images.openfoodfacts.org/images/products/890/178/610/0507/1.jpg",
+    "page": "https://world.openfoodfacts.org/product/8901786100507",
+    "host": "world.openfoodfacts.org",
+    "w": 2176,
+    "h": 4160,
+    "kb": 40.0,
+    "dh": "1e1616162f26160e",
+    "sha": "15535987"
+   }
+  ],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/268012_1-everest-garam-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268012_2-everest-garam-masala-50-g-carton.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/268012_3-everest-garam-masala-50-g-carton.jpg": "सामान का हिस्सा 432px — छोटा",
+   "https://www.bbassets.com/media/uploads/p/l/268012_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268012_2.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.everestspices.com/products/garam-masala/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली",
+   "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-12.png": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/610/0507/front_en.4.400.jpg": "480px से छोटी (209×400)"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/268012/everest-garam-masala-50-g-carton/": "bbassets CDN",
+   "https://www.everestspices.com/products/garam-masala/": "3 फोटो-लिंक"
+  }
+ },
+ "b8901786060504": {
+  "name": "EVEREST CHAAT MASALA 50 G",
+  "files": [],
+  "rej": {
+   "https://www.bbassets.com/media/uploads/p/l/268002_1-everest-chaat-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268002_2-everest-chaat-masala-50-g-carton.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268002_3-everest-chaat-masala-50-g-carton.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://www.bbassets.com/media/uploads/p/l/268002_1.jpg": "HTTP 404",
+   "https://www.bbassets.com/media/uploads/p/l/268002_2.jpg": "HTTP 404",
+   "https://www.everestspices.com/products/chaat-masala/#primaryimage": "फोटो नहीं खुली",
+   "https://www.everestfoods.com/#/schema/logo/image/": "फोटो नहीं खुली",
+   "https://www.everestspices.com/wp-content/uploads/2021/09/Mask-group-7-2.png": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/606/0504/front_en.15.400.jpg": "480px से छोटी (264×400)",
+   "https://images.openfoodfacts.org/images/products/890/178/606/0504/1.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/606/0504/2.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/606/0504/3.jpg": "75 गुणवत्ता पर भी 40 KB से भारी",
+   "https://images.openfoodfacts.org/images/products/890/178/606/0504/4.jpg": "75 गुणवत्ता पर भी 40 KB से भारी"
+  },
+  "pages": {
+   "https://www.bigbasket.com/pd/268002/everest-chaat-masala-50-g-carton/": "bbassets CDN",
+   "https://www.everestspices.com/products/chaat-masala/": "3 फोटो-लिंक"
+  }
+ },
+ "b8906015345056": {
+  "name": "EVERPLUS HOME STYLE MIXED PICKLE 4.5 KG JAR",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906030060583": {
+  "name": "FRUTIN'S GREEN CHILLI SAUCE 650 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906030060590": {
+  "name": "FRUTIN'S SOYA SAUCE 650 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906079510797": {
+  "name": "20-20 HEALTHY TRAIL MIX 200 G JAR",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ },
+ "b8906079510261": {
+  "name": "20-20 CASHEW CHOICE PREMIUM QUALITY 250 G",
+  "files": [],
+  "rej": {},
+  "pages": {}
+ }
+}
