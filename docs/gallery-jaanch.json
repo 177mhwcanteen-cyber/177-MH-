@@ -53,7 +53,10 @@
  "b8901262260114": {
   "urls": {
    "https://image.aapkabazar.co/product/17623/1782458389081.png?type=webp&width=600": "14-12 आँख से जाँच: दुकान की सूचना (disclaimer)",
-   "https://image.aapkabazar.co/product/17623/1782458408272.png?type=webp&width=600": "14-12 आँख से जाँच: सिर्फ़ निर्माता का पता"
+   "https://image.aapkabazar.co/product/17623/1782458408272.png?type=webp&width=600": "14-12 आँख से जाँच: सिर्फ़ निर्माता का पता",
+   "https://www.bbassets.com/media/uploads/p/l/40175764_6-amul-amul-gold-1-l.jpg": "size strip",
+   "https://images.openfoodfacts.org/images/products/890/126/226/0114/2.jpg": "thin strip",
+   "https://images.openfoodfacts.org/images/products/890/126/226/0114/4.jpg": "recycle label only"
   }
  },
  "g-2020-anjeer-silver-250-g": {
@@ -132,7 +135,10 @@
  },
  "b8906073774270": {
   "skip": true,
-  "why": "हमारा पैकेट लंबा डिब्बा है, पेज पर दूसरा (पैलेट) डिज़ाइन"
+  "why": "हमारा पैकेट लंबा डिब्बा है, पेज पर दूसरा (पैलेट) डिज़ाइन",
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/40193184_2-doms-water-colour-cakes-12-shades-1-pc.jpg": "different pack design"
+  }
  },
  "b8908000034457": {
   "skip": true,
@@ -990,6 +996,32 @@
  "b8901262070010": {
   "urls": {
    "https://images.openfoodfacts.org/images/products/890/126/207/0010/front_en.11.full.jpg": "same as app photo"
+  }
+ },
+ "b8901764042270": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/176/404/2270/front_en.61.full.jpg": "cluttered fridge",
+   "https://images.openfoodfacts.org/images/products/890/176/404/2270/3.jpg": "not the product",
+   "https://images.openfoodfacts.org/images/products/890/176/404/2270/4.jpg": "blurry close-up"
+  }
+ },
+ "b8901262173216": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/40323660_1-amul-gold-vanilla-royale-ice-cream-750-ml.jpg": "new Gold pack design",
+   "https://images.openfoodfacts.org/images/products/890/126/217/3216/front_en.3.full.jpg": "hand-held blurry"
+  }
+ },
+ "b8901262030571": {
+  "urls": {
+   "https://www.bbassets.com/media/uploads/p/l/191057_5-amul-amul-pure-ghee-1-l-1-l-carton.jpg": "carton, item is jar",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_5-amul-ghee-1-l-pouch.jpg": "pouch, item is jar",
+   "https://www.bbassets.com/media/uploads/p/l/40050536_6-amul-ghee-1-l-pouch.jpg": "pouch, item is jar",
+   "https://www.bbassets.com/media/uploads/p/l/214784_5-amul-amul-pure-ghee-1-l-1-l-tin.jpg": "tin, item is jar"
+  }
+ },
+ "b8901262020558": {
+  "urls": {
+   "https://images.openfoodfacts.org/images/products/890/126/202/0558/front_en.5.full.jpg": "hand-held blurry"
   }
  }
 }
