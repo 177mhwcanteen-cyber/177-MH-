@@ -8,7 +8,6 @@ on:
     paths: [".github/fghar-khoj-request"]
 permissions:
   contents: write
-concurrency: { group: fghar-khoj, cancel-in-progress: false }
 jobs:
   k:
     runs-on: ubuntu-latest
