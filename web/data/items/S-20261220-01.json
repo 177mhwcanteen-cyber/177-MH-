@@ -1,0 +1,26 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261220-01",
+ "date": "2026-12-20",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 20-12: Everest Meat Masala ₹54 (Kurkure Puffcorn ₹48 पहले से सही, S-20261219-02)",
+ "items": [
+  {
+   "id": "b8901786150502",
+   "name": "EVEREST MEAT MASALA",
+   "short": "EVEREST MEAT MASALA",
+   "hi": "एवरेस्ट मीट मसाला",
+   "brand": "EVEREST",
+   "alias": "everest meat masala mutton masala spice",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8901786150502",
+   "mrp": 54,
+   "sale": 54,
+   "ph": "2fe0db1c"
+  }
+ ]
+}
