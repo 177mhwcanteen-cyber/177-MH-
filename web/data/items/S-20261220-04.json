@@ -1,0 +1,25 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261220-04",
+ "date": "2026-12-20",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 20-12 रात: सनस्टार धनिया पाउडर 200g ₹65 (बारकोड की फोटो नहीं आई — बाद में जुड़ेगा)",
+ "items": [
+  {
+   "id": "g-sunstar-dhaniya-powder-200g",
+   "name": "SUNSTAR DHANIYA POWDER 200G",
+   "short": "SUNSTAR DHANIYA 200G",
+   "hi": "सनस्टार धनिया पाउडर 200 ग्राम",
+   "brand": "SUNSTAR",
+   "alias": "dhaniya coriander powder धनिया",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "mrp": 65,
+   "sale": 65,
+   "ph": "badfbc81"
+  }
+ ]
+}
