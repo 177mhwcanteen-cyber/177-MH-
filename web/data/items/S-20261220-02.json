@@ -1,0 +1,27 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261220-02",
+ "date": "2026-12-20",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई की फोटो 20-12 19:08: REAL FRUIT POWER GUAVA 1L ₹115",
+ "items": [
+  {
+   "id": "b8901207004407",
+   "name": "REAL FRUIT POWER GUAVA 1L",
+   "short": "REAL GUAVA 1L",
+   "hi": "रियल अमरूद जूस 1 लीटर",
+   "brand": "REAL",
+   "size": "1L",
+   "alias": "real guava juice amrud अमरूद जूस real fruit power dabur",
+   "cat": "kirana",
+   "sub": "drinks",
+   "unit": "pc",
+   "barcode": "8901207004407",
+   "sale": 115,
+   "ph": "b517d56e",
+   "mfr": "DABUR INDIA LTD"
+  }
+ ]
+}
