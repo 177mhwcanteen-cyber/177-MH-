@@ -152,7 +152,7 @@ async def main():
         assert len(posted) == 3, posted  # 177 (किराना + सब्ज़ी एक ही ऑर्डर, 12-12 रात) + रसोई + रसोई की नकल (177 में, घंटी के लिए)
         t = await c.inner_text("#ov"); assert "Pay now" in t and "min. 30 min" in t and await c.locator("#ov a.upi[href^='upi://pay?pa=']").count() == 1, "ऑर्डर के बाद: एक ही UPI (177) — एक ऑर्डर एक बिल"
         hs = await c.evaluate("[...document.querySelectorAll('#ov a.upi')].map(a=>decodeURIComponent(a.href))")
-        assert any("pa=6367183480@okbizaxis" in h for h in hs) and not any("9460409552" in h for h in hs), hs  # 12-12 रात: सब्ज़ी 177 के बिल में → 177 का UPI
+        assert any("pa=gpay-12193164231@okbizaxis" in h for h in hs) and not any("9460409552" in h for h in hs), hs  # 12-12 रात: सब्ज़ी 177 के बिल में → 177 का UPI
         assert len(sxm) == 0, sxm  # 12-12 रात: सब्ज़ी ऐप में अलग नकल नहीं (दोहरा बिल न बने)
         assert (await c.evaluate("_orderT({id:'SXT',shop:'sabji'})"))["st"] == "out", "सब्ज़ी ऐप की ट्रैकिंग (pub/ot_) ग्राहक को दिखे"
         assert await c.locator("#ov a.wa[href*='wa.me/91']").count() == 1, "पेमेंट का स्क्रीनशॉट WhatsApp पर"

@@ -50,7 +50,7 @@ SON.rankDaily=async function(force){if(S.demo||!S.db||!S.isOwner||SON._rkb)retur
   if(!force&&c.rk&&c.rk.d===T0)return;if(!force&&Date.now()-(+LSx.get("son_rkt")||0)<3600e3)return;SON._rkb=1;LSx.set("son_rkt",String(Date.now()));
   try{const R=await SON.rankCalc();if(R&&Object.keys(R.r).length&&JSON.stringify(R)!==JSON.stringify(c.rk||{}))await SON.save({rk:R})}catch(e){}finally{SON._rkb=0}};
 SON.publish=async function(force){if(S.demo||!S.db||!(S.isOwner||S.uid))return;
-  const {rk:_rk,pin:_pin,...c}=SON.cfg(),L=SON.list(),cfg={...c,...(_rk&&_rk.sx&&Object.keys(_rk.sx).length?{sxr:_rk.sx}:{}),phone:String(S.settings.ownerPh||S.settings.shopPh||"").replace(/\D/g,"").slice(-10),upi:typeof upiId==="function"?upiId():""};
+  const {rk:_rk,pin:_pin,...c}=SON.cfg();try{if(typeof upiId==="function"&&upiId())c.upi=upiId()}catch(e){}/* 💳 21-12: ऑर्डर-पेज का UPI हमेशा ऐप का पक्का UPI_FIXED (पुरानी सेटिंग नहीं) */const L=SON.list(),cfg={...c,...(_rk&&_rk.sx&&Object.keys(_rk.sx).length?{sxr:_rk.sx}:{}),phone:String(S.settings.ownerPh||S.settings.shopPh||"").replace(/\D/g,"").slice(-10),upi:typeof upiId==="function"?upiId():""};
   /* 23-11: पूरी सूची की छाप (पहले सिर्फ़ आख़िरी 4000 अक्षर — शुरू के सामान का भाव/स्टॉक बदले तो 6 घंटे तक ग्राहक-पेज पर पुराना भाव) */
   const h=(s=>{let a=0x811c9dc5,b=5381;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=(Math.imul(b,33)+c)>>>0}return s.length+":"+a.toString(36)+b.toString(36)})(JSON.stringify([cfg,L]));
   if(!force&&LSx.get("son_h")===h&&Date.now()-(+LSx.get("son_t")||0)<6*3600e3)return;
