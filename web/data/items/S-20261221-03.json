@@ -1,0 +1,26 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261221-03",
+ "date": "2026-12-21",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 21-12: Cadbury Dairy Milk ₹45 (10% Extra पैक)",
+ "items": [
+  {
+   "id": "b7622202884160",
+   "name": "CADBURY DAIRY MILK 45",
+   "short": "CADBURY DAIRY MILK ₹45",
+   "hi": "कैडबरी डेयरी मिल्क",
+   "brand": "CADBURY",
+   "alias": "cadbury dairy milk chocolate",
+   "cat": "kirana",
+   "sub": "choco",
+   "unit": "pc",
+   "barcode": "7622202884160",
+   "mrp": 45,
+   "sale": 45,
+   "ph": "86316339"
+  }
+ ]
+}
