@@ -1,0 +1,28 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261221-02",
+ "date": "2026-12-21",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 21-12 11:30: सनस्टार लाल मिर्च पाउडर 1kg — MRP ₹520 (पैकेट), बिक्री ₹450; साथ में 100g हल्दी + 200g धनिया पाउडर फ्री (पैकेट पर छपा)। बारकोड की फोटो नहीं आई — बाद में जुड़ेगा",
+ "items": [
+  {
+   "id": "g-sunstar-red-chilli-powder-1kg",
+   "name": "SUNSTAR RED CHILLI POWDER 1KG",
+   "short": "SUNSTAR LAL MIRCH 1KG",
+   "hi": "सनस्टार लाल मिर्च पाउडर 1 किलो",
+   "brand": "SUNSTAR",
+   "size": "1kg",
+   "alias": "lal mirch red chilli powder mirchi लाल मिर्च sunstar सनस्टार",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "mrp": 520,
+   "sale": 450,
+   "ph": "09b8e8cd",
+   "mfr": "MAHALAXMI UDHYOG, BARMER",
+   "mrpOk": 1
+  }
+ ]
+}
