@@ -1,0 +1,26 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261221-01",
+ "date": "2026-12-21",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 21-12: Jellytos Yummy Bears जेली ₹10 (Free Toy)",
+ "items": [
+  {
+   "id": "b8906071889129",
+   "name": "JELLYTOS YUMMY BEARS JELLY",
+   "short": "JELLYTOS YUMMY BEARS",
+   "hi": "जेलीटोज़ यम्मी बेयर्स जेली",
+   "brand": "JELLYTOS",
+   "alias": "jellytos yummy bears jelly gummy toy strawberry mango",
+   "cat": "kirana",
+   "sub": "choco",
+   "unit": "pc",
+   "barcode": "8906071889129",
+   "mrp": 10,
+   "sale": 10,
+   "ph": "2b54b301"
+  }
+ ]
+}
