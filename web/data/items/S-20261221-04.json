@@ -1,0 +1,26 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261221-04",
+ "date": "2026-12-21",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 21-12 शाम: Everest Chicken Masala ₹106",
+ "items": [
+  {
+   "id": "b8901786161003",
+   "name": "EVEREST CHICKEN MASALA",
+   "short": "EVEREST CHICKEN MASALA",
+   "hi": "एवरेस्ट चिकन मसाला",
+   "brand": "EVEREST",
+   "alias": "everest chicken masala spice",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8901786161003",
+   "mrp": 106,
+   "sale": 106,
+   "ph": "4e3314f4"
+  }
+ ]
+}
