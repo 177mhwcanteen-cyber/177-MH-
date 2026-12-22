@@ -1292,7 +1292,7 @@ function renderBcust(){
   const b=$("#bcust");if(!b||b.contains(document.activeElement))return;
   if(S.mode==="walk"){const ok=S.cust.phone.length===10,known=ok&&S.customers.find(x=>x.id===S.cust.phone);
     b.className="bcust";b._h=null;b.innerHTML=`<label><span class="ic" id="phIc">${ok?"✅":"📱"}</span><input id="custPh" inputmode="tel" autocomplete="off" placeholder="मोबाइल नंबर" value="${esc(S.cust.phone)}" aria-label="ग्राहक का मोबाइल नंबर"></label><label><span class="ic">${known?"⭐":"🙂"}</span><input id="custNm" autocomplete="off" placeholder="ग्राहक का नाम" value="${esc(S.cust.name||(known&&known.name)||"")}" aria-label="ग्राहक का नाम"></label>`}
-  else if(S.mode==="udhar"){const p=S.parties.find(x=>x.id===S.partyId);b.className="bcust pill";b.textContent=p?`📒 ${p.name}${bal(p.id)>0?" · बाकी "+rs(bal(p.id)):""}`:"📒 नीचे उधार खाता चुनें"}
+  else if(S.mode==="udhar"){const p=S.parties.find(x=>x.id===S.partyId);b.className="bcust pill";b.textContent=p?`📒 ${p.name}${bal(p.id)>0?" · बाकी "+rs(bal(p.id)):""}`:"📒 उधार खाता चुनें"}
   else{b.className="bcust pill";b.textContent=S.inst?"🏠 "+S.inst:"🏠 नीचे संस्था चुनें"}
 }
 $("#btabs").addEventListener("input",e=>{
@@ -1729,12 +1729,14 @@ document.addEventListener("click",e=>{const t=e.target.closest("#ctray");if(!t)r
 /* ---------- checkout ---------- */
 function newBillNo(){const d=new Date(),p=n=>String(n).padStart(2,"0");return "BW"+p(d.getDate())+p(d.getMonth()+1)+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+Math.random().toString(36).slice(2,4).toUpperCase()}
 function openCheckout(){
-  if(S.mode==="udhar"&&!S.partyId){toast("पहले ऊपर उधार खाता चुनें");return}
-  if(S.mode==="inst"&&!S.inst){toast("पहले ऊपर संस्था चुनें");return}
+  /* 22-12 (विक्रम जी का वीडियो): उधार + खाता नहीं = रोक नहीं — शीट खुले, उसी में खाता खोजें/बनाएँ (docs/उधार-बिना-खाता-बिल-बनाएँ-प्रॉम्प्ट-22-12.txt) */
+  const _udAsk=S.mode==="udhar"&&!S.partyId;
+  if(S.mode==="inst"&&!S.inst){toast("पहले नीचे संस्था चुनें");return}
   if(!biller()){openBiller(openCheckout);return}
   const _t=S.bt[S.ai];const _keep=_t&&_t.no&&_t.noDate===today()?_t.no:"";
   if(S.saving)return;
   S.chk={no:_keep||(window.SF?"…":newBillNo()),disc:(S.sxOrder&&S.mode!=="inst"&&Date.now()-(+S.sxOrder.ts||0)<3*3600e3&&S.cust&&S.cust.phone&&S.cust.phone===S.sxOrder.phone&&+S.sxOrder.cpnOff)||0,pay:S.mode==="inst"?"inst":"pending",given:"",cashPart:"",upiOk:false};
+  if(_udAsk){if(!(S.cart||[]).length){toast("पहले सामान चुनें");return}S.chk.udPick="udhar";S.chk.udQ="";udAskSheet();return}
   if(window.SB&&SB.autoSave){SB.autoSave();return}
   drawCheckout();
 }
@@ -1795,6 +1797,21 @@ function udBoxHTML(){const c=S.chk,ph=S.cust.phone,nm=S.cust.name;
   <div class="row3"><input class="inp" id="udPh" inputmode="tel" placeholder="मोबाइल (ज़रूरी)" value="${esc(ph)}"><input class="inp" id="udQtr" placeholder="यूनिट (जैसे 15 भैरव)"></div>
   <input class="inp" id="udOpen" inputmode="decimal" placeholder="पिछला बाकी ₹ (हो तो)">
   <button class="big" data-udnew style="background:var(--chili);color:var(--surface)">खाता बनाकर ${c.udPick==="split"?"बाकी रकम":"पूरा बिल"} उधार में डालें</button></div>`}
+/* 22-12: उधार मोड में खाता नहीं चुना और "बिल बनाएँ" दबाया → यही शीट (रोक नहीं): खाता खोजें / नया बनाएँ / नकद में बनाएँ */
+function udAskSheet(){const c=S.chk;
+  $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="उधार खाता चुनें"><div class="grab"></div>
+  <div class="sh-head"><h3>📒 उधार किसके नाम? <small class="note">· ${rs(cartTotal())}</small></h3><button class="x" data-close aria-label="बंद करें">✕</button></div>
+  ${udBoxHTML()}<button class="big" data-udcash style="margin-top:10px;background:var(--surface2,#eef2f7);color:var(--ink,#123)">💵 उधार नहीं — नकद / UPI बिल बनाएँ</button></div></div>`;
+  const sh=$("#sheet");sh.onchange=null;
+  sh.oninput=e=>{if(e.target.id==="udQ"){c.udQ=e.target.value;const l=$("#udList");if(l)l.innerHTML=udListHTML(c.udQ)}};
+  const go=pid=>{S.partyId=pid;S.mode="udhar";try{syncTab();renderBill();renderCart()}catch(_){}closeSheet();toast("📒 उधार खाता लग गया");openCheckout()};
+  sh.onclick=async e=>{
+    if(e.target.matches("[data-close]")){closeSheet();return}
+    const up=e.target.closest("[data-udp]");if(up){go(up.dataset.udp);return}
+    if(e.target.closest("[data-udnew]")){const id=await createParty({name:$("#udName").value,phone:$("#udPh").value,qtr:$("#udQtr").value,open:$("#udOpen").value});if(id)go(id);return}
+    if(e.target.closest("[data-udcash]")){S.mode="walk";S.partyId="";try{syncTab();renderBill();renderCart()}catch(_){}closeSheet();openCheckout();return}
+  };
+  setTimeout(()=>{const f=$("#udQ");if(f)f.focus()},80)}
 function pickUdhar(pid){const c=S.chk;S.mode="udhar";S.partyId=pid;c.pay=c.udPick||"udhar";c.udPick=null;syncTab();renderBill();renderCart();drawCheckout();toast("उधार खाता लग गया — अब बिल सेव करें")}
 /* 🍛 "मारवाड़ रसोई" को दिया माल (पार्टी/संस्था के नाम में रसोई/Rasoi) → रसोई के ऐप का "🚚 आने वाला माल" (marwar-rasoi-app का inbox) —
    वहाँ मैनेजर गिनकर "मिल गया" दबाए तो उसके स्टॉक में जुड़े, "कम मिला" लिखे तो मालिक को दिखे (दोनों तरफ़ का मिलान)। बिल कभी नहीं रुकता; तम्बाकू नहीं जाता। (13-11-2026) */

@@ -87,6 +87,15 @@ async def main():
         r=await pg.evaluate(f"(()=>{{const b=S.dayBills.find(x=>x.no==='{no}')||{{}};return {{ob:outbox().map(x=>x.bill.no),err:b.saveErr||'',t:document.getElementById('toast').textContent}}}})()")
         assert no in r["ob"] and r["err"]=="permission-denied" and "अनुमति नहीं" not in r["t"], r
         print("3 permission-denied: बिल", no, "कतार में ✓")
+        # 22-12: उधार मोड + खाता नहीं → बिल-शीट में खाता-खोज, रोक/अपने-आप नकद नहीं
+        await pg.evaluate("S.db.runTransaction=window._rt;closeSheet();S.cart=[];S.tab='bill';showTab()");await pg.wait_for_timeout(150)
+        await pg.evaluate(f"handleScan('{CODE}')");await pg.wait_for_timeout(250)
+        n0=await pg.evaluate("(S.dayBills||[]).length")
+        await pg.evaluate("S.mode='udhar';S.partyId='';openCheckout()");await pg.wait_for_timeout(500)
+        u=await pg.evaluate("({q:!!document.getElementById('udQ'),n:(S.dayBills||[]).length,pick:S.chk&&S.chk.udPick})")
+        assert u["q"] and u["pick"]=="udhar" and u["n"]==n0, ("उधार बिना खाता", u)
+        await pg.evaluate("closeSheet();S.mode='walk';S.cart=[]")
+        print("  ✓ उधार मोड बिना खाता: बिल-शीट में खाता खोजें (रुका नहीं)")
         await pg.evaluate("S.db.runTransaction=window._rt;0");await pg.evaluate("flushOutbox()")
         await pg.wait_for_function(f"!!(window.__MOCK__['days/{D}/bills']||{{}})['{no}']",timeout=10000)
         print("  अनुमति लौटते ही बिल सर्वर पर ✓")
