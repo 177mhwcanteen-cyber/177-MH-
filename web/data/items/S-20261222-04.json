@@ -1,0 +1,31 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261222-04",
+ "date": "2026-12-22",
+ "by": "विक्रम जी",
+ "note": "22-12 शाम: Everest Red Chilli Sauce 190g, MRP ₹50, गिनती 3, रैक 8-3",
+ "items": [
+  {
+   "id": "b8906015340136",
+   "name": "EVEREST RED CHILLI SAUCE 190G",
+   "short": "EVEREST RED CHILLI 190G",
+   "hi": "एवरेस्ट रेड चिली सॉस 190 ग्राम",
+   "brand": "EVEREST",
+   "size": "190G",
+   "alias": "everest red chilli sauce lal mirch",
+   "cat": "kirana",
+   "sub": "sauce",
+   "unit": "pc",
+   "barcode": "8906015340136",
+   "mrp": 50,
+   "sale": 50,
+   "rack": "8-3",
+   "ph": "e655b7b4",
+   "open": {
+    "qty": 3
+   }
+  }
+ ]
+}
