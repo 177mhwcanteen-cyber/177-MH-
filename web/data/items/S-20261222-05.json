@@ -1,0 +1,32 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261222-05",
+ "date": "2026-12-22",
+ "by": "विक्रम जी",
+ "note": "22-12 रात: Chupa Chups Bubble Gum Fruits 21g (5 पीस) MRP ₹10, गिनती 20, रैक 22-2 (काउंटर)",
+ "items": [
+  {
+   "id": "b8901393029147",
+   "name": "CHUPA CHUPS BUBBLE GUM FRUITS 21G",
+   "short": "CHUPA CHUPS BUBBLE GUM",
+   "hi": "चुपा चुप्स बबल गम",
+   "brand": "CHUPA CHUPS",
+   "size": "21G",
+   "alias": "chupa chups bubble gum fruits chewing",
+   "cat": "kirana",
+   "sub": "choco",
+   "unit": "pc",
+   "barcode": "8901393029147",
+   "mrp": 10,
+   "sale": 10,
+   "rack": "22-2",
+   "ph": "7f70fffc",
+   "open": {
+    "qty": 20
+   },
+   "mrpOk": 1
+  }
+ ]
+}
