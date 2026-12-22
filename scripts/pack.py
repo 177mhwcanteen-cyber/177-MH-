@@ -114,6 +114,10 @@ def add(path):
                 x["ph"], n = photo(f, x["id"]); kb += n
         out.append({k: x[k] for k in KEEP if k in x and x[k] not in (None, "")})
     os.makedirs(D, exist_ok=True)
+    # ⛔ 22-12 (विक्रम जी: "चीज़ें छूट गईं"): एक ही खेप-id दो बार = मालिक का फ़ोन id देखकर दूसरी को "हो चुकी" मान लेता है (settings/packs.done)
+    # और नया सामान कभी नहीं चढ़ता। पुरानी id पर लिखना मना; सुधार हमेशा नई id से (--same सिर्फ़ उसी खेप को बिना छपे फिर लिखने के लिए)
+    if os.path.exists(os.path.join(D, pid + ".json")) and "--same" not in sys.argv:
+        sys.exit(f"⛔ खेप {pid} पहले से है — नई id लो (ls web/data/items | tail). दूसरी खेप उसी id पर कभी नहीं चढ़ती।")
     if src.get("org") and src["org"] != ORG: sys.exit(f"⛔ यह खेप {src['org']} की है, यह रिपो {ORG} का है — नहीं चढ़ेगी")
     cos = [{k: c[k] for k in CKEEP if c.get(k) not in (None, "", [])} for c in src.get("companies", [])]
     for c in cos:

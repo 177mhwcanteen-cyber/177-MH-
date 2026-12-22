@@ -5,25 +5,25 @@
  "id": "S-20261219-01",
  "date": "2026-12-19",
  "by": "विक्रम जी",
- "note": "19-12: Misc Item S-22 = गणेश छाप 701 तम्बाकू 12g — बिक्री भाव ₹0 था, विक्रम जी: ₹10",
+ "note": "फोटो 19-12: DR. OETKER FUNFOODS PIZZA TOPPING ALL-IN-ONE 100G — MRP ₹45, बिक्री ₹45",
  "items": [
   {
-   "id": "t-ganesh",
-   "name": "GANESH CHHAP 701 TAMBAKU 12G (1 पाउच)",
-   "short": "GANESH CHHAP 701 TAMBAKU",
+   "id": "b8906002005284",
+   "name": "DR. OETKER FUNFOODS PIZZA TOPPING ALL-IN-ONE 100 G",
+   "short": "FUNFOODS PIZZA TOPPNG 10",
+   "hi": "डॉ. ओटकर पिज़्ज़ा टॉपिंग ऑल-इन-वन 100 ग्राम",
+   "brand": "DR. OETKER",
+   "size": "100G",
+   "alias": "pizza topping pizza sauce funfoods dr oetker पिज़्ज़ा टॉपिंग सॉस",
    "cat": "kirana",
-   "sub": "tob",
+   "sub": "achar",
    "unit": "pc",
-   "secret": "S-22",
-   "upd": {
-    "sale": {
-     "from": [
-      0,
-      null
-     ],
-     "to": 10
-    }
-   }
+   "barcode": "8906002005284",
+   "mrp": 45,
+   "sale": 45,
+   "ph": "21f8d570",
+   "mfr": "DR. OETKER INDIA PVT. LTD. (FUNFOODS)",
+   "mrpOk": 1
   }
  ]
 }
