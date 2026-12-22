@@ -1,0 +1,58 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261222-02",
+ "date": "2026-12-22",
+ "by": "विक्रम जी",
+ "note": "मनजीत भाई 22-12 दोपहर: Lay's India's Magic Masala ₹35, Kurkure Masala Munch ₹35, Uncle Chipps Spicy Treat बड़ा ₹48",
+ "items": [
+  {
+   "id": "b8901491001069",
+   "name": "LAYS INDIAS MAGIC MASALA 35",
+   "short": "LAYS MAGIC MASALA ₹35",
+   "hi": "लेज़ मैजिक मसाला",
+   "brand": "LAYS",
+   "alias": "lays chips india magic masala blue",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8901491001069",
+   "mrp": 35,
+   "sale": 35,
+   "ph": "bedf6c0d",
+   "mrpOk": 1
+  },
+  {
+   "id": "b8901491001168",
+   "name": "KURKURE MASALA MUNCH 35",
+   "short": "KURKURE MASALA MUNCH ₹35",
+   "hi": "कुरकुरे मसाला मंच",
+   "brand": "KURKURE",
+   "alias": "kurkure masala munch",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8901491001168",
+   "mrp": 35,
+   "sale": 35,
+   "ph": "71a1a409",
+   "mrpOk": 1
+  },
+  {
+   "id": "b8901491003162",
+   "name": "UNCLE CHIPPS SPICY TREAT 48",
+   "short": "UNCLE CHIPPS SPICY ₹48",
+   "hi": "अंकल चिप्स स्पाइसी ट्रीट बड़ा",
+   "brand": "UNCLE CHIPPS",
+   "alias": "uncle chips spicy treat big",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8901491003162",
+   "mrp": 48,
+   "sale": 48,
+   "ph": "401f7c75"
+  }
+ ]
+}
