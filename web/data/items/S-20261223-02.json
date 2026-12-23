@@ -1,0 +1,30 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261223-02",
+ "date": "2026-12-23",
+ "by": "विक्रम जी",
+ "note": "23-12 10:11 विक्रम जी: CADBURY 5 STAR 3D 24.7G (7622202819278) MRP ₹20, गिनती 7",
+ "items": [
+  {
+   "id": "b7622202819278",
+   "name": "CADBURY 5 STAR 3D 24.7G",
+   "short": "CADBURY 5 STAR 3D 24.7G",
+   "hi": "कैडबरी 5 स्टार 3D",
+   "brand": "CADBURY",
+   "size": "24.7G",
+   "alias": "5 star 3d five star chocolate कैडबरी फाइव स्टार",
+   "cat": "kirana",
+   "sub": "choco",
+   "unit": "pc",
+   "barcode": "7622202819278",
+   "mrp": 20,
+   "sale": 20,
+   "ph": "842efc98",
+   "open": {
+    "qty": 7
+   }
+  }
+ ]
+}
