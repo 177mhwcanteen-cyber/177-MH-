@@ -93,6 +93,63 @@ def from_stock(it):
     return [dict(x, photo=ph)]
 
 
+# 🔁 23-12-2026 (विक्रम जी: "यह मैंने कई बार दिया, ऐड नहीं हुआ … अलग-अलग खातों से ऐड करूँ तो भी प्रॉपर ऐड हो"): मालिक का फ़ोन खेप का
+# सामान सिर्फ़ तब बनाता है जब ऐप में पहले से न हो — पहले से है तो sale/mrp/rack/फोटो सीधे लिखे हों तो चुपचाप छोड़ देता है, सिर्फ़ upd लगता है।
+# इसलिए: पहले से मौजूद (किसी पुरानी खेप / migrate.json / फ़ोन की असली सूची web/order/rates.json में) सामान के बदले खाने अपने-आप upd में
+# — from = अब तक का हर जाना हुआ मान (फ़ोन पर जो भी हो, लग जाए), at = इस खेप की id (पहले लगा मान दोबारा भी लगे)। जाँच: scripts/khep_jaanch.py
+AUTO = ["sale", "mrp", "rack", "ph", "name", "short", "hi", "active", "pcRate", "packSale", "perPack", "barcode", "sub", "cat"]
+RMAP = {"sale": "s", "name": "n", "hi": "hi", "sub": "sb", "cat": "c", "mrp": "m"}
+
+
+def known(iid, pid):
+    vals, exists = {}, False
+    def put(k, v):
+        if v is None or v == "": return
+        vals.setdefault(k, [])
+        if v not in vals[k]: vals[k].append(v)
+    try:
+        for f in sorted(os.listdir(D)):
+            if not f.startswith("S-") or not f.endswith(".json") or f[:-5] == pid: continue
+            for x in json.load(open(os.path.join(D, f), encoding="utf8")).get("items", []):
+                if x.get("id") != iid: continue
+                exists = True
+                for k in AUTO:
+                    put(k, x.get(k))
+                    u = (x.get("upd") or {}).get(k)
+                    if isinstance(u, dict):
+                        put(k, u.get("to"))
+                        fr = u.get("from"); [put(k, v) for v in (fr if isinstance(fr, list) else [fr]) if not isinstance(v, (list, dict))] if not (isinstance(fr, list) and len(fr) > 50) else None
+    except Exception: pass
+    try:
+        it = (json.load(open(os.path.join(R, "web", "migrate.json"), encoding="utf8")).get("items") or {}).get(iid)
+        if it: exists = True; [put(k, it.get(k)) for k in AUTO]
+    except Exception: pass
+    try:
+        for x in json.load(open(os.path.join(R, "web", "order", "rates.json"), encoding="utf8")).get("items", []):
+            if x.get("id") == iid:
+                exists = True
+                for k, rk in RMAP.items(): put(k, x.get(rk))
+    except Exception: pass
+    return exists, vals
+
+
+def auto_upd(x, pid):
+    ex, vals = known(x["id"], pid)
+    if not ex: return []
+    u = dict(x.get("upd") or {}); done = []
+    for k in AUTO:
+        if k not in x or k in u: continue
+        if k == "active" and x[k] is not False: continue
+        fr = [v for v in vals.get(k, []) if v != x[k]]
+        if k != "ph" and not fr: continue  # वही मान = कुछ बदलना नहीं
+        u[k] = {"from": fr + [None, "", 0] if k in ("mrp", "rack", "ph", "hi", "pcRate", "packSale", "perPack", "barcode") else fr, "to": x[k]}
+        done.append(k)
+    for k, v in u.items():
+        if isinstance(v, dict) and "at" not in v: v["at"] = pid
+    if u: x["upd"] = u
+    return done
+
+
 def add(path):
     src = json.load(open(path, encoding="utf8"))
     items = []
@@ -112,6 +169,8 @@ def add(path):
             f = ph if os.path.isabs(ph) else os.path.join(here, ph)
             if os.path.exists(f):
                 x["ph"], n = photo(f, x["id"]); kb += n
+        au = auto_upd(x, pid)
+        if au: print(f"🔁 {x['id']} ऐप में पहले से है → {', '.join(au)} अपने-आप upd में (सीधा लिखा तो फ़ोन छोड़ देता)")
         out.append({k: x[k] for k in KEEP if k in x and x[k] not in (None, "")})
     os.makedirs(D, exist_ok=True)
     # ⛔ 22-12 (विक्रम जी: "चीज़ें छूट गईं"): एक ही खेप-id दो बार = मालिक का फ़ोन id देखकर दूसरी को "हो चुकी" मान लेता है (settings/packs.done)
