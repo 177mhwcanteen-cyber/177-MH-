@@ -30,7 +30,7 @@ async def main():
         await login();await pg.evaluate(MK)
         # 1) दो बराबर बड़े बटन; एक दबाव = शीट बंद, पट्टी; सर्वर पर 5 सेकंड बाद; "भुगतान बाकी" में नहीं
         await pg.evaluate("(async()=>{SB.settleSheet(await __mk('T1',55))})()");await pg.wait_for_selector('[data-sbone="cash"]')
-        g=await pg.evaluate("(()=>{const a=document.querySelector('[data-sbone=cash]').getBoundingClientRect(),b=document.querySelector('[data-sbone=upi]').getBoundingClientRect();return [Math.round(a.width),Math.round(b.width),Math.round(a.height),b.bottom<=innerHeight,!document.querySelector('[data-sbok]')]})()")
+        await pg.wait_for_timeout(450);g=await pg.evaluate("(()=>{const a=document.querySelector('[data-sbone=cash]').getBoundingClientRect(),b=document.querySelector('[data-sbone=upi]').getBoundingClientRect();return [Math.round(a.width),Math.round(b.width),Math.round(a.height),b.bottom<=innerHeight,!document.querySelector('[data-sbok]')]})()")
         assert abs(g[0]-g[1])<=1 and g[2]>=60 and g[3] and g[4],g;await pg.screenshot(path=SHOTS+"/ektap.png")
         await pg.evaluate("SB.HOLD=700");await pg.click('[data-sbone="cash"]');await pg.wait_for_timeout(150)
         r=await pg.evaluate("[!document.querySelector('#sheet>*'),(document.getElementById('sbHold')||{}).textContent,__p('T1').settled,SB.unpaid().some(b=>b.no==='T1'),!!localStorage.getItem('se_set1')]")
@@ -47,6 +47,9 @@ async def main():
         # 4) ऐप बीच में बंद → खुलते ही वही भुगतान पक्का
         await pg.evaluate("(async()=>{const b=await __mk('T5',99);localStorage.setItem('se_set1',JSON.stringify({no:'T5',date:today(),k:'upi',ts:Date.now()-60000}));SB._hold=null;b.settled=false;window.__ok=await SB.holdOld()})()");await pg.wait_for_timeout(300)
         r=await pg.evaluate("[__ok,__p('T5').pay,__p('T5').settled,localStorage.getItem('se_set1')]");assert r[0] and r[1]["upi"]==99 and r[2] and r[3] is None,r
+        # 4ख) कल रात नकद दबाया, ऐप बंद, आज खुला → पैसा कल के ही गल्ले का (समय दबाने वाला; "बाद में मिला" वाली उलटी एंट्री नहीं)
+        r=await pg.evaluate("""async()=>{const y=today(new Date(Date.now()-864e5)),ts=new Date(y+'T15:30:00Z').getTime();const b={no:'Y1',ts:ts-6e4,date:y,by:S.uid,byName:'दिनेश जी',mode:'walk',lines:[],total:60,settled:false};await S.db.doc('days/'+y+'/bills/Y1').set(b);localStorage.setItem('se_set1',JSON.stringify({no:'Y1',date:y,k:'cash',ts}));const ok=await SB.holdOld();await new Promise(r=>setTimeout(r,200));const x=(__MOCK__['days/'+y+'/bills']||{}).Y1||{},g=Object.values(__MOCK__['days/'+today()+'/galla']||{});return [ok,x.settled,x.pay&&x.pay.cash,x.settleTs===ts,g.filter(q=>q.late==='Y1').length]}""")
+        assert r==[True,True,60,True,0],r
         # 5) छुट्टा गिनें (पुराना नकद रास्ता), दोबारा दबाओ = वापस; नकद+उधार वही
         r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),o={};const b=await __mk('T6',70);SB.settleSheet(b);document.querySelector('[data-sbpay="cash"]').click();await W(40);const g=document.getElementById('sbGiven');g.value='100';g.dispatchEvent(new Event('input',{bubbles:true}));o.chg=document.getElementById('sbChg').textContent;
           document.querySelector('[data-sbpay=""]').click();await W(40);o.back=!!document.querySelector('[data-sbone="cash"]');document.querySelector('[data-sbpay="cash"]').click();await W(40);document.querySelector('[data-sbok]').click();await W(250);o.p=__p('T6').pay;

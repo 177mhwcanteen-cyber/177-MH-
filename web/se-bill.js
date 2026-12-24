@@ -143,10 +143,11 @@ SB.afterSettle=function(b){
   toast("✓ बिल "+b.no+" सेव · "+how+(b.pending?" · 📴 नेट आते ही जाएगा":""));
   if(num(p.udhar)>0)SB.udSlipSheet(b);
 };
-/* ⚡ एक दबाव में भुगतान (24-12 दौर 2). जड़ (14 दिन के गल्ले): हर दिन दर्ज नकद से ₹1,000–2,800 ज़्यादा नकद मिलता था — ग्राहक नकद देता था और आदत से "UPI" दबता था।
+/* ⚡ एक दबाव में भुगतान (24-12 दौर 2). जड़ (14 दिन की गिनतियाँ, ब्योरा निजी रिपो में): गल्ले में दर्ज से ज़्यादा नकद मिलता था — ग्राहक नकद देता था और आदत से "UPI" दबता था।
    अब दो बराबर बड़े, अलग रंग के बटन: 💵 नकद मिला (हरा) · 📱 UPI आ गया (नीला) — एक ही दबाव (पहले दो)। ग़लत दब जाए तो 5 सेकंड "↩ बदलें"।
    नियमों में सेटल के बाद साथी भुगतान नहीं बदल सकता, इसलिए सर्वर पर 5 सेकंड बाद ही लिखता है: रुका भुगतान फ़ोन की याद (se_set1) में; अगला बिल/ऐप पीछे/बंद = उसी पल पक्का;
    ऐप बीच में मर जाए तो खुलते ही पक्का। ⛔ बिल पहले ही सेव है — इससे बिलिंग कभी नहीं रुकती। जाँच tests/ektap.py */
+const IST=t=>new Date(+t+19800000).toISOString().slice(0,10);
 const H1="se_set1";SB.HOLD=5000;SB._hold=null;
 SB.oneTap=function(b,k){SB.holdNow();SB._hold={no:b.no,date:b.date||today(),k,ts:Date.now(),b};try{localStorage.setItem(H1,JSON.stringify({no:b.no,date:b.date||today(),k,ts:Date.now()}))}catch(e){}
   closeSheet();try{renderPane()}catch(x){}try{beep(true)}catch(x){}try{navigator.vibrate&&navigator.vibrate(60)}catch(x){}
@@ -155,12 +156,12 @@ SB.oneTap=function(b,k){SB.holdNow();SB._hold={no:b.no,date:b.date||today(),k,ts
   clearTimeout(SB._ht);SB._ht=setTimeout(()=>SB.holdNow(),SB.HOLD)};
 /* रुका भुगतान अभी पक्का करो */
 SB.holdNow=function(){const h=SB._hold;clearTimeout(SB._ht);const el=document.getElementById("sbHold");if(el)el.remove();if(!h)return null;SB._hold=null;
-  return doSettle(h.b,{pay:h.k},true).then(ok=>{if(ok!==false)try{const j=JSON.parse(localStorage.getItem(H1)||"null");if(j&&j.no===h.no)localStorage.removeItem(H1)}catch(e){}return ok})};
+  return doSettle(h.b,{pay:h.k,ts:h.ts},true).then(ok=>{if(ok!==false)try{const j=JSON.parse(localStorage.getItem(H1)||"null");if(j&&j.no===h.no)localStorage.removeItem(H1)}catch(e){}return ok})};
 SB.holdUndo=function(){const h=SB._hold;clearTimeout(SB._ht);SB._hold=null;const el=document.getElementById("sbHold");if(el)el.remove();try{localStorage.removeItem(H1)}catch(e){}if(h)SB.settleSheet(h.b)};
 /* ऐप बीच में बंद हुआ था → वही भुगतान अब पक्का (बिल अभी भी बाकी हो तभी) */
 SB.holdOld=async function(){let j=null;try{j=JSON.parse(localStorage.getItem(H1)||"null")}catch(e){}if(!j||SB._hold||Date.now()-j.ts>3*864e5)return false;
   let b=findBill(j.no);if(!b&&S.db&&!S.demo)try{const g=await S.db.doc("days/"+j.date+"/bills/"+j.no).get();if(g.exists)b={date:j.date,...g.data()}}catch(e){return false}
-  if(!b)return false;if(b.settled===false&&!b.cancelled){const ok=await doSettle(b,{pay:j.k},true);if(ok===false)return false}try{localStorage.removeItem(H1)}catch(e){}return true};
+  if(!b)return false;if(b.settled===false&&!b.cancelled){const ok=await doSettle(b,{pay:j.k,ts:j.ts},true);if(ok===false)return false}try{localStorage.removeItem(H1)}catch(e){}return true};
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-sbundo]"))SB.holdUndo()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)SB.holdNow()});addEventListener("pagehide",()=>SB.holdNow());
 /* अगला काम शुरू = पिछला भुगतान पक्का (पट्टी रास्ते में न रहे) */
@@ -182,7 +183,7 @@ async function doSettle(b,st,quiet){
   const tot=num(b.total);const pay={cash:0,upi:0,udhar:0};
   if(st.pay==="cash")pay.cash=tot;else if(st.pay==="upi")pay.upi=tot;else if(st.pay==="udhar")pay.udhar=tot;else{const cp=Math.min(tot,num(st.cashPart));pay.cash=r2(cp);pay.udhar=r2(tot-cp)}
   const party=S.parties.find(p=>p.id===st.partyId);
-  const ch={pay,payMode:st.pay,settled:true,settleTs:Date.now()};
+  const ch={pay,payMode:st.pay,settled:true,settleTs:+st.ts||Date.now()};/* st.ts = दबाने का असली पल (एक दबाव/ऐप बीच में बंद) — गल्ले का "होना चाहिए" इसी समय से */
   if(pay.udhar>0&&party){ch.mode="udhar";ch.partyId=party.id;ch.partyName=party.name;
     const c=SB.udCheck(party,pay.udhar),ph=SB.ph10(st.ph);
     ch.udChk={before:c.before,after:c.after,lim:c.lim,days:c.days,over:c.over,stale:c.stale,...(c.over||c.stale?{why:String(st.why||"").trim()}:{}),...(c.noPh&&ph.length===10?{newPh:ph}:{})};
@@ -192,7 +193,7 @@ async function doSettle(b,st,quiet){
     if(pay.udhar>0&&party){const ent={ts:b.ts,date:b.date,partyId:party.id,partyName:party.name,type:"udhar",amt:pay.udhar,billNo:b.no,by:S.uid||"",byName:biller()};
       if(S.demo)S.ledger.push({id:b.no,...ent});else{const o=outboxGet();const inBox=o.some(x=>x.bill.no===b.no&&!(x.done&&x.done.l));if(!inBox)await S.db.collection("ledger").doc(b.no).set(ent);if(!S.ledger.find(x=>x.id===b.no))S.ledger.push({id:b.no,...ent})}}
     if(pay.udhar>0)SB._lastUd=b;
-    if(b.date&&b.date<today()&&pay.cash>0)await SB.lateCash(b,pay.cash);
+    if(b.date&&b.date<today()&&pay.cash>0&&!(st.ts&&IST(st.ts)===b.date))await SB.lateCash(b,pay.cash);
     if(quiet){try{if(!document.querySelector("#sheet>*"))renderPane()}catch(x){}return true}
     SB.afterSettle(b);
   }catch(err){toast("सेटल नहीं हुआ: "+(err.code||err.message||"")+(quiet?" — बिल "+b.no+" \"भुगतान बाकी\" में है":""));if(quiet){b.settled=false;try{renderPane()}catch(x){}}return false}

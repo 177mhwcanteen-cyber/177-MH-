@@ -176,7 +176,7 @@ SG.sheet=function(kind){
   let HM=null;if(kind==="hand"){HM={hand:1};kind="count"}else if(/^recv:/.test(kind)){const h=st.L.find(x=>x.id===kind.slice(5));HM={recv:h||null};kind="count"}
   const [ic,tt0]=KIND[kind];const tt=HM?(HM.hand?"गल्ला सौंपें — नोट गिनकर":"गल्ला लें — ख़ुद गिनकर ✅ मिला"):tt0;const n={};let coins="",amt="",to="",note="",keep="",per="",upi="";
   const AM=kind==="out"||kind==="in";
-  /* ⚡ 24-12 दौर 2 (असली बिल-डेटा से): साथी दिन में 5-6 बार गिनते हैं, पर "गल्ला बंद" 14 दिन में सिर्फ़ 4 बार — उसकी शीट 878px लंबी थी, बटन स्क्रीन से नीचे।
+  /* ⚡ 24-12 दौर 2 (असली बिल-डेटा से): साथी दिन में 5-6 बार गिनते हैं, पर "गल्ला बंद" कभी-कभार ही — उसकी शीट 878px लंबी थी, बटन स्क्रीन से नीचे।
      अब सब गल्ला-शीट (खोला/गिनती/सौंपा/लिया/बंद) एक स्क्रीन में: नोट दो-दो की पंक्ति में, आठवाँ खाना "सीधे कुल ₹", बटन पर ही कुल; UPI और कारण "चाहें तो" में।
      रात को (SG.closeAt से 45 मिनट पहले से) गिनती की शीट में दूसरा बटन "🔒 यही आख़िरी गिनती — गल्ला बंद"। */
   let all="",kp="all",dt="";const hNow=new Date().getHours()+new Date().getMinutes()/60,LATE=kind==="count"&&!HM&&!st.close&&hNow>=SG.closeAt()-.75;

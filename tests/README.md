@@ -16,6 +16,10 @@
 ## फ़ाइल / हिस्सा → टेस्ट
 | क्या छुआ (फ़ाइल · window नाम) | टेस्ट |
 |---|---|
+| 🔎 समझदार खोज / XYZ में असली सामान (`se-khoj.js` SKO, `se-xyz.js`) | `khojb.py` + `xyz.py`, `polish.py` |
+| ⚡ एक दबाव में भुगतान (`se-bill.js` SB.oneTap/holdNow/holdOld) | `ektap.py` + `faisle.py`, `fast.py` |
+| 🗄️ पूरा भंडार निजी रिपो में (`se-bhandar.js` SBH) | `bhandar.py` |
+| 🛵 ग्राहक-पेज की खोज (`web/order/index.html` fzSet/mScore) | `ordkhoj.py` + `dukan.py`, `rank.py` |
 | 📸 फोटो-घर (`se-fghar.js` SFG, `pub/fotoGhar`, ऑर्डर-पेज `MHFG`/fg.json, `scripts/fghar_list.py`) | `fghar.py` + `gallery.py` |
 | ☰ मेन्यू / सेटिंग का ढाँचा (`se-menu.js` SMN, मिले बटन `kids`, 📍 क्या कहाँ गया) | `menu.py` |
 | लेबल (`se-label.js`) | `label.py` · ढाँचा: `visual.py` |

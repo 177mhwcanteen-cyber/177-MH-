@@ -58,6 +58,8 @@
 - 📴 कोई सेव-बटन सर्वर की हाँ पर `await` करके न लटके; नई लिखाई में `runTransaction` बिना outbox के नहीं (se-offline.js SOF)।
 - ⚡ ऐप खुलना: पहचान `se_role` + सामान की नकल `SDL.fastLoad` (24-12) — खुलने के रास्ते में सर्वर का इंतज़ार मत जोड़ो; नकल से कोई लिखाई/ग्राहक-पेज नहीं (`S._itFirst`, `S._pk1` देखो)।
 - 🖼️ `SE.photoSrc` फोन की तिजोरी देता है (पारदर्शी बिंदु → blob); canvas/छपाई में `await SPV.src(it)`, सार्वजनिक सूची में `SE.photoRaw` — `blob:` कभी नहीं। तिजोरी (`se-pvault-1`) कैश-साफ़/अपडेट पर न मिटे।
+- ⚡ भुगतान एक दबाव (`SB.oneTap`): सर्वर पर 5 से. बाद लिखता है (नियमों में सेटल के बाद साथी बदल नहीं सकता) — रुका भुगतान `se_set1` में, `holdNow` हर रास्ते पर; पहले से कुछ चुना नहीं।
+- 🔎 नया खोज-डिब्बा = `SKO.or(पुराना नतीजा, शब्द, ok)`; ग़लत वर्तनी वाले मेल पर Enter से कुछ अपने-आप नहीं।
 - 💵 गल्ला-सेव बदलो तो `SG.ghMark(doc)` न हटे; "होना चाहिए" सिर्फ़ गल्ला खुलने के समय से (`SG.expAt`)। se-galla.js का GTK हिस्सा IIFE के बाहर है।
 - 🧾 बिल-पट्टी (`se-bbar.js`) कभी दो लाइन नहीं; 🧰 औज़ार श्रेणी-पट्टी में ही रहे; नया बटन पहले मिले बटन के `kids` में (`se-menu.js`)।
 - 📸 MRP पक्की करें (`se-mrp.js`): बिक्री भाव कभी अपने-आप नहीं; तम्बाकू/खुला/मिठाई/फ़ास्ट फ़ूड पर नहीं। 🍬 पीस लाइन unit kg ही (qty वज़न, `pcs` पीस)।
@@ -66,7 +68,7 @@
 - 📱 कैश-साफ़ `SHL.KEEP` (outbox, टैब, गिनती, टोकन, लॉगिन) कभी न छुए।
 
 ## ढाँचा
-- `web/index.html` मुख्य (top-level `const S`, `window.__S__` भी) + ~70 मॉड्यूल `web/se-*.js`, हर एक का काम उसकी पहली टिप्पणी में: platform (लॉगिन, OTA, कैमरा, प्रिंटर) · delta/dbc/reads/offline/pvault (डेटा, याद, फोटो) · bill/features/bbar/polish/xyz/wt/qpad (बिलिंग) · receipt/slim/fastprint/prnq/label/mtag (छपाई) · fast/disp/sabji (काउंटर) · galla/tob/audit/night/dak/claude (हिसाब) · items/inv/dem/salah/pchk/mrp/patri/charts/rpt/repx (रिपोर्ट) · online/order/orail/ring/fghar (ऑनलाइन) · menu/health/saathi (बाकी)।
+- `web/index.html` मुख्य (top-level `const S`, `window.__S__` भी) + ~70 मॉड्यूल `web/se-*.js`, हर एक का काम उसकी पहली टिप्पणी में: platform (लॉगिन, OTA, कैमरा, प्रिंटर) · delta/dbc/reads/offline/pvault/bhandar (डेटा, याद, फोटो, पूरी कॉपी) · bill/features/bbar/polish/khoj/xyz/wt/qpad (बिलिंग) · receipt/slim/fastprint/prnq/label/mtag (छपाई) · fast/disp/sabji (काउंटर) · galla/tob/audit/night/dak/claude (हिसाब) · items/inv/dem/salah/pchk/mrp/patri/charts/rpt/repx (रिपोर्ट) · online/order/orail/ring/fghar (ऑनलाइन) · menu/health/saathi (बाकी)।
 - `web/order/` = ग्राहक का ऑर्डर-पेज (🛒 177 · 🍕 फ़ास्ट फ़ूड · 🥬 सब्ज़ी · 🍛 रसोई); भाव `pub/rates` → शाखा `order-feed`।
 - Firebase `mh177-canteen` (Firestore + Email लॉगिन); नियम `firestore.rules` (विक्रम जी खुद चिपकाते हैं)। बदलाव "ऐप अपडेट करें" (OTA, GitHub Pages) से; नया Android plugin/permission हो तभी नया APK।
 - CI: `build.yml` (Pages + APK) · `design-check.yml` (पूरा सूट) · `claude-in.yml` (फ़ोन के पैक) · `order-feed.yml`, `order-rank.yml`, `gallery.yml`।
