@@ -115,8 +115,11 @@ def main():
             dst = os.path.join(OUT, "p", o["id"] + ".jpg"); data = open(src, "rb").read()
             if not os.path.isfile(dst) or open(dst, "rb").read() != data: open(dst, "wb").write(data)
             o["p"] = 1; o["pv"] = hashlib.sha1(data).hexdigest()[:8]; keep.add(o["id"] + ".jpg"); nph += 1
-    for f in os.listdir(os.path.join(OUT, "p")):
-        if f not in keep: os.remove(os.path.join(OUT, "p", f))   # सिर्फ़ पहचान-फ़ोल्डर की अपनी नकल — भैरव की असली फोटो (web/p) नहीं छूती
+    # 🖼️ 24-12 रात: पहले सूची से हटे सामान की फोटो यहाँ से मिटा दी जाती थी — पर भैरव में वह सामान बन चुका हो तो उसका पता इसी फ़ाइल पर है → टूटी फोटो,
+    # और कमज़ोर फ़ोन पर उसी एक पर अटककर बाकी फोटो भी नहीं आतीं। अब कुछ नहीं मिटता (पूरा फ़ोल्डर ~16 MB); बहुत बढ़े तो सिर्फ़ चेतावनी।
+    old = [f for f in os.listdir(os.path.join(OUT, "p")) if f not in keep]; mb = sum(os.path.getsize(os.path.join(OUT, "p", f)) for f in os.listdir(os.path.join(OUT, "p"))) / 1048576
+    if old: print(f"🖼️ सूची में नहीं, फिर भी रखीं: {len(old)} फोटो")
+    if mb > 60: print(f"::warning title=पहचान-फोटो::{mb:.0f} MB हो गई — विक्रम जी से पूछकर पुरानी हटाएँ")
     items = [{k: v for k, v in o.items() if k in KEEP} for o in items]
     body = json.dumps(items, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     v = hashlib.sha1(body.encode()).hexdigest()[:10]

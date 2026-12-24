@@ -31,24 +31,29 @@ SPV.boot=async function(){if(!ok()){SPV.ready=true;return}
     SPV.n=SPV.known.size;
     if(!weak())setTimeout(async()=>{for(let i=0;i<K.length;i+=12){if(document.hidden)await new Promise(r=>setTimeout(r,3000));await Promise.all(K.slice(i,i+12).map(async k=>{if(SPV.url.has(k.url)||!SPV.known.has(k.url))return;try{const b=await blobOf(c,k);if(b&&!SPV.url.has(k.url))SPV.url.set(k.url,URL.createObjectURL(b))}catch(e){}}));await new Promise(r=>setTimeout(r,120))}},9000)}catch(e){}
   SPV.ready=true;if(SPV.known.size&&SPV.vis.size)repaint();setTimeout(SPV.fill,5000)};/* 17-12 दोपहर: 5 से. बाद ही भराई — रिचार्ज ख़त्म होने से पहले ज़्यादा फोटो फ़ोन में */
+/* 🚫 न आने वाली फोटो पर अटको मत (24-12 रात): धीमी भराई हमेशा सूची की पहली फोटो उठाती थी — वह एक न मिले (404) तो हर 5 से. में वही दोबारा, उसके पीछे की सारी फोटो कभी नहीं आतीं
+   (भैरव के बिलिंग फ़ोन पर 21, 177 पर 9)। अब न आई फोटो को कुछ देर छोड़ो (नहीं है = 6 घंटे, नेट की गलती = 10, 20, 40, 60 मिनट), बाकी आती रहें। */
+SPV.bad=new Map();const skip=u=>{const b=SPV.bad.get(u);return !!(b&&Date.now()<b[1])},fail=(u,gone)=>{const n=((SPV.bad.get(u)||[0])[0])+1;SPV.bad.set(u,[n,Date.now()+(gone?6*3600e3:Math.min(60,5*Math.pow(2,n))*60e3)])};
+/* जो फ़ोन में नहीं पहुँचीं — id (हिसाब-रिपो के 📱 फ़ोनों का हाल में, ताकि असली कारण दिखे) */
+SPV.missIds=n=>{const L=[];try{for(const it of (S.items||[])){if(!it||it.active===false)continue;const u=SPV.raw?SPV.raw(it):"";if(ext(u)&&!SPV.known.has(u)&&!SPV.url.has(u)){L.push(it.id+(SPV.bad.has(u)?"!":""));if(L.length>=(n||12))break}}}catch(e){}return L};
 /* एक फोटो नेट से → तिजोरी */
 SPV.get=async function(u){if(!ok()||SPV.busy.has(u)||SPV.url.has(u)||navigator.onLine===false)return;SPV.busy.add(u);
   try{const r=await fetch(u,{mode:"cors",cache:"no-store"});if(r.ok){const b=await r.clone().blob();
       if(b&&b.size&&/^image\//.test(b.type||"image/")){const c=await caches.open(SPV.NAME);await c.put(u,r);SPV.known.add(u);
-        SPV.url.set(u,URL.createObjectURL(b));SPV.n=SPV.known.size;SPV.prune(u,c);if(SPV.vis.delete(u))repaint()}}}catch(e){}
+        SPV.bad.delete(u);SPV.url.set(u,URL.createObjectURL(b));SPV.n=SPV.known.size;SPV.prune(u,c);if(SPV.vis.delete(u))repaint()}else fail(u,true)}else fail(u,r.status===404||r.status===410)}catch(e){if(navigator.onLine!==false)fail(u)}
   SPV.busy.delete(u)};
 /* उसी फोटो का पुराना संस्करण (दूसरा ?v=) — नया आ चुका तभी हटे */
 SPV.prune=function(u,c){try{const base=u.split("?")[0];for(const k of Array.from(SPV.known))if(k!==u&&k.split("?")[0]===base){SPV.known.delete(k);c.delete(k);const o=SPV.url.get(k);if(o){URL.revokeObjectURL(o);SPV.url.delete(k)}}}catch(e){}};
 /* धीमी कतार — एक बार में 2, बिलिंग धीमी न हो */
 let run=0;function pump(){while(run<2&&SPV.q.length){const u=SPV.q.shift();if(SPV.url.has(u))continue;run++;SPV.get(u).finally(()=>{run--;setTimeout(pump,150)})}}
-SPV.want=function(u){if(!ok()||SPV.url.has(u)||SPV.known.has(u)||SPV.busy.has(u)||SPV.q.includes(u))return;SPV.q.push(u);if(SPV.ready)setTimeout(pump,1500)};
+SPV.want=function(u){if(!ok()||SPV.url.has(u)||SPV.known.has(u)||SPV.busy.has(u)||SPV.q.includes(u)||skip(u))return;SPV.q.push(u);if(SPV.ready)setTimeout(pump,1500)};
 /* 📥 पीछे से पूरी भराई: चालू सामान की हर बाहर वाली फोटो */
 const miss=()=>{const T=(typeof S!=="undefined"&&S.top7)||{},L=[];for(const it of (S.items||[])){if(!it||it.active===false)continue;const u=SPV.raw?SPV.raw(it):"";if(ext(u)&&!SPV.known.has(u)&&!SPV.url.has(u))L.push([+T[it.id]||0,u])}return L.sort((a,b)=>b[0]-a[0]).map(x=>x[1])};
 /* 🐢 24-12: कमज़ोर फ़ोन (177 का बिलिंग फ़ोन भी) पर पहले पूरी भराई होती ही नहीं थी → बिना नेट आधे सामान की फोटो नहीं। अब वहाँ भी, पर बहुत धीरे: एक-एक फोटो, हर 5 से.,
    सबसे ज़्यादा बिकने वाली पहले, सिर्फ़ जब बिल न बन रहा हो और 12 से. से स्क्रीन न छुई हो (≈900 फोटो = 13 MB, एक ही बार) */
 let touch=0;["pointerdown","keydown"].forEach(e=>document.addEventListener(e,()=>{touch=Date.now()},{passive:true,capture:true}));
 let sT=0;SPV.STEP=5000;const slow=()=>{clearTimeout(sT);sT=setTimeout(async()=>{try{const c=navigator.connection||{};if(!document.hidden&&navigator.onLine!==false&&!c.saveData&&!/2g/.test(c.effectiveType||"")&&typeof S!=="undefined"&&S.items&&S._itFirst&&!S.saving&&!(S.cart||[]).length&&Date.now()-touch>12000){
-      const m=miss();if(!m.length){sT=setTimeout(slow,30*60000);return}await SPV.get(m[0])}}catch(e){}slow()},SPV.STEP)};
+      const m=miss().filter(u=>!skip(u));if(!m.length){sT=setTimeout(slow,30*60000);return}await SPV.get(m[0])}}catch(e){}slow()},SPV.STEP)};
 SPV.fill=function(){if(weak()){slow();return}try{if(navigator.onLine===false||typeof S==="undefined"||!S.items)return;miss().forEach(SPV.want)}catch(e){}
   pump();setTimeout(SPV.fill,10*60000)};
 SPV.stat=()=>{let want=0,have=0;try{for(const it of (S.items||[])){if(!it||it.active===false)continue;const u=SPV.raw(it);if(ext(u)){want++;if(SPV.known.has(u)||SPV.url.has(u))have++}}}catch(e){}return {have:want?have:SPV.known.size,want}};

@@ -30,6 +30,11 @@ async def main():
         o=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),o={},D=Date.now;SHL.weak=()=>true;SPV.STEP=40;const raw=SPV.raw;SPV.raw=it=>it&&/^wk/.test(it.id)?'https://pv.test/p/'+it.id+'.jpg?v=1':'';const I=S.items;S.items=[1,2,3].map(k=>({id:'wk'+k,name:'W'+k,active:true}));S.top7={wk2:9,wk1:3};S._itFirst=1;const got=[],g=SPV.get;SPV.get=u=>{got.push(u.split('/').pop().slice(0,3));return g(u)};
           S.cart.push({id:'q',name:'Q',unit:'pc',qty:1,rate:1,amt:1});SPV.fill();await W(300);o.busy=got.length;S.cart.length=0;await W(300);o.touch=got.length;Date.now=()=>D()+20000;await W(700);o.got=got.slice();o.st=SPV.stat();Date.now=D;S.items=I;SPV.raw=raw;SPV.get=g;SPV.STEP=1e9;return o}""")
         assert o["busy"]==0 and o["got"][:3]==["wk2","wk1","wk3"] and o["st"]=={"have":3,"want":3},o
+        # 24-12 रात: सूची की पहली फोटो सर्वर पर है ही नहीं (404) → उसी पर अटके नहीं, बाकी सब आएँ; न आई id रिपोर्ट में
+        await pg.route("https://pv.test/p/zz1.jpg*",lambda r: r.fulfill(status=404,body="",headers={"Access-Control-Allow-Origin":"*"}))
+        o=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),o={},D=Date.now;SHL.weak=()=>true;SPV.STEP=40;const raw=SPV.raw;SPV.raw=it=>it&&/^zz/.test(it.id)?'https://pv.test/p/'+it.id+'.jpg?v=1':'';const I=S.items;S.items=[1,2,3,4].map(k=>({id:'zz'+k,name:'Z'+k,active:true}));S.top7={zz1:99,zz2:5};S._itFirst=1;S.cart.length=0;let n1=0;const g=SPV.get;SPV.get=u=>{if(/zz1/.test(u))n1++;return g(u)};
+          Date.now=()=>D()+60000;SPV.fill();await W(1200);o.st=SPV.stat();o.miss=SPV.missIds();o.n1=n1;Date.now=D;S.items=I;SPV.raw=raw;SPV.get=g;SPV.STEP=1e9;return o}""")
+        assert o["st"]=={"have":3,"want":4} and o["miss"]==["zz1!"] and o["n1"]==1,o
         net["on"]=False
         # 18-12: सार्वजनिक सूची (pub/rates) में blob: कभी नहीं — असली पता
         r=await pg.evaluate("""()=>{const it=(S.items||[]).find(i=>i&&i.active!==false&&/^https?:/.test(String((SE.photoRaw||SE.photoSrc)(i)||"")));if(!it)return null;const u=SE.photoRaw(it);SPV.url.set(u,"blob:https://x/1");return {app:SE.photoSrc(it),pub:SON.rawPh(it)}}""")

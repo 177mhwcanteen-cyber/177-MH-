@@ -26,7 +26,7 @@ SDAK.phone=function(){const o={sid:SDAK.sid()};const t=(k,f)=>{try{const v=f();i
   t("n",()=>typeof biller==="function"?biller():"");t("own",()=>S.isOwner?1:0);t("ver",()=>(window.SE&&SE.version)||"");t("nat",()=>window.SE&&SE.isNative?1:0);
   t("apk",()=>window.SAK&&SAK.myCode?SAK.myCode():0);t("new",()=>window.SAK&&SAK.rel&&SAK.rel.code||0);t("dev",()=>window.SSW&&SSW.dev?SSW.dev():"");
   t("mem",()=>+navigator.deviceMemory||0);t("cpu",()=>+navigator.hardwareConcurrency||0);t("net",()=>(navigator.connection||{}).effectiveType||"");
-  t("ph",()=>{const s=window.SPV&&SPV.stat?SPV.stat():null;return s?[s.have,s.want]:null});t("out",()=>typeof outbox==="function"?outbox().length:0);
+  t("ph",()=>{const s=window.SPV&&SPV.stat?SPV.stat():null;return s?[s.have,s.want]:null});t("phm",()=>{const L=window.SPV&&SPV.missIds?SPV.missIds(12):[];return L.length?L:null});t("out",()=>typeof outbox==="function"?outbox().length:0);
   t("prn",()=>JSON.parse(LS("se_prnLast")||"null"));t("perr",()=>JSON.parse(LS("se_prnErr")||"null"));t("pq",()=>window.SPQ&&SPQ.list?SPQ.list().length:0);
   t("ring",()=>{const r=window.SRG&&SRG.st;return r?{on:r.on&&!SRG.off()?1:0,run:r.running?1:0,turn:SRG.turn(),gap:SRG.gaps(r).map(g=>g[0])}:null});
   t("lite",()=>document.documentElement.classList.contains("se-lite")?1:0);return o};
