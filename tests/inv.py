@@ -127,10 +127,11 @@ async def main():
           S.cart.push({id:'k1002',key:'q',name:'X',unit:'pc',qty:1,rate:1,amt:1});SIV.askTick();o.hide=!document.getElementById('sivAsk');S.cart.length=0;
           SIV.askTick(true);document.querySelector('[data-siva="ok"]').click();await W(60);o.empty=!!document.getElementById('sivAsk');document.getElementById('sivAskN').value='24';document.querySelector('[data-siva="ok"]').click();await W(600);
           o.gone=!document.getElementById('sivAsk');o.stock=S.pstock.k1003.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get(),e=((g.data()||{}).log||[]).find(x=>x.id==='k1003');o.e=e&&[e.cnt,e.app,e.auto,e.own];o.st=SIV.cntRows(g.data()).find(c=>c.id==='k1003').st;
+          o.sw=await (async()=>{const own0=S.isOwner;S.isOwner=true;SIV.open('cnt');await W(200);const b=document.querySelector('[data-sivsw="0"]');if(!b){S.isOwner=own0;return 'नहीं'}b.click();await W(150);const off=S.settings.sawal===false&&document.querySelector('[data-sivsw="0"]').getAttribute('aria-pressed');document.querySelector('[data-sivsw="1"]').click();await W(150);const on=S.settings.sawal;closeSheet();S.isOwner=own0;return [off,on]})();
           o.again=SIV.askList().some(i=>i.id==='k1003');localStorage.setItem('siv_askd',JSON.stringify({d:today(),n:5,t:0}));document.dispatchEvent(new Event('pointerdown'));o.lim=SIV.askTick();o.tob=SIV.askList().some(i=>i.sub==='tob'||i.secret);return o}""")
         print("❓",q)
         assert q["first"]=="k1003" and q["show"] and "कितने हैं" in q["txt"] and q["hide"] and q["empty"] and q["gone"] and q["stock"]==24 and q["e"]==[24,-12,1,0] and q["st"]=="ok", q
-        assert not q["again"] and q["lim"] is False and not q["tob"], q
+        assert not q["again"] and q["lim"] is False and not q["tob"] and q["sw"]==["true",True], q
         mock=await pg.evaluate("window.__MOCK__");users=await pg.evaluate("window.__USERS__");await pg.context.close()
         # ---- मालिक: मंज़ूरी = स्टॉक ठीक ----
         pg=await page(b,mock,users);await owner(pg)

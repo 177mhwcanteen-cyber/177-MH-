@@ -186,6 +186,7 @@ function cntHTML(){const O=own(),it=V.id?IT(V.id):null,q=V.q.trim().toLowerCase(
     <div class="siv-row"><input class="inp" id="sivN" inputmode="decimal" value="${V.sc[it.id]!=null?R2(V.sc[it.id]):""}" placeholder="${it.unit==="kg"?"कितने किलो मिले":"कितने मिले (पीस)"}" aria-label="कितने मिले"><button type="button" class="big" data-sivsave>✓ सेव</button></div>${window.SMP?SMP.btn(it,"#sivN"):""}</div>`}
   h+=`<details class="siv-list"${V.list?" open":""}><summary>🗄️ पूरा रैक/खाना एक साथ गिनें</summary><div class="siv-row"><input class="inp" id="sivL" value="${E(V.list)}" placeholder="जैसे 7 या 7-3" style="max-width:120px">${btn("data-sivlg","खोलें")}</div>${listHTML()}</details>`;
   const C=SIV.cntRows(CN.D).filter(c=>O||c.by===(S.uid||""));
+  if(O){const on=(S.settings||{}).sawal!==false;h+=`<div class="siv-row"><span class="note" style="align-self:center;flex:1">❓ साथी से ख़ाली समय में "यह कितने हैं?" पूछें (दिन में ${SIV.ASK.n} तक, भीड़ में नहीं)</span>${btn(`data-sivsw="1" aria-pressed="${on}"`,"चालू")}${btn(`data-sivsw="0" aria-pressed="${!on}"`,"बंद")}</div>`}
   h+=`<h4 class="siv-h">🕘 आज की गिनती (${C.length})</h4>${C.length?`<div class="siv-w"><table class="siv-t"><thead><tr><th>सामान</th><th>मिला</th>${O?"<th>ऐप</th><th>फ़र्क</th><th>₹</th><th></th>":"<th>खाना</th>"}</tr></thead><tbody>${C.slice(0,60).map(c=>`<tr class="${c.d<0&&O?"siv-neg":""}"><th>${E(c.nm)}<small>${E(c.byName||"")}${c.rk?" · "+E(c.rk):""}</small></th><td>${R2(c.cnt)}</td>${O?`<td>${R2(c.app)}</td><td><b>${c.d>0?"+":""}${R2(c.d)}</b></td><td>${c.amt?RS(c.amt):"—"}</td><td>${c.st==="wait"?btn(`data-sivap="${c.ts}"`,"✓ मानें")+btn(`data-sivno="${c.ts}"`,"✕"):c.st==="ok"?"✅":"✕"}</td>`:`<td>${E(c.rk||"—")}</td>`}</tr>`).join("")}</tbody></table></div>`:`<p class="note">आज अभी कोई गिनती नहीं</p>`}`;
   return h}
 function topHTML(){const t=SIV.topDone();if(!t.length)return "";const k=t.filter(x=>x.c).length;
@@ -229,6 +230,7 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.c
   if(g("[data-sivbag]")){if(!BAGOK())return;b.disabled=true;const r=await SDM.bagAdd(b.dataset.sivbag,n(b.dataset.q));b.textContent=r?"✓ थैले में":"दोबारा दबाएँ";if(!r)b.disabled=false;return}
   if(g("[data-sivbago]")){V.open=false;if(typeof closeSheet==="function")closeSheet();if(window.SDM&&SDM.open)SDM.open("bag");return}
   if(g("[data-sivold]")){V.open=false;if(typeof closeSheet==="function")closeSheet();try{S.tab="stock";showTab()}catch(x){}return}
+  if(g("[data-sivsw]")){if(own()){const v=b.dataset.sivsw==="1";S.settings={...(S.settings||{}),sawal:v};saveSetting({sawal:v});draw()}return}
   if(g("[data-sivtab]")){V.tab=b.dataset.sivtab;V.rack=null;draw();return}
   if(g("[data-sivt]")){V.tab=b.dataset.sivt;if(b.dataset.sivg)V.gap=b.dataset.sivg;draw();return}
   if(g("[data-sivg]")){V.gap=b.dataset.sivg;draw();return}
