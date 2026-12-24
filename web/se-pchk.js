@@ -61,7 +61,13 @@ SPC.list=function(f,q){const fn=(F[f]||F.bad)[1];q=String(q||"").trim().toLowerC
     .sort((a,b)=>{const A=rkKey(a.rk),B=rkKey(b.rk);if(!a.rk!==!b.rk)return a.rk?1:-1;return (A[0]-B[0])||(A[1]-B[1])||(b.over-a.over)||((b.disc||0)-(a.disc||0))||String(a.it.name).localeCompare(String(b.it.name))})};
 SPC.groups=function(L){const G=[],ix={};L.forEach(x=>{const k=x.rk?SPC.rkMajor(x.rk)||x.rk:"";if(!(k in ix)){ix[k]=G.length;G.push({k,L:[]})}G[ix[k]].L.push(x)});return G};
 /* ⚡ 07-12 (पूरी-जाँच): हर स्कैन पर ऊपर की पट्टी यह गिनती 1500 सामान पर दोबारा करती थी (सस्ते फोन पर ~100ms) → सामान-सूची वही हो तो 4 से. तक याद */
-SPC.badCount=()=>{try{const k=S.items,c=SPC._bc;if(c&&c.k===k&&c.n===k.length&&Date.now()-c.t<4000)return c.v;const v=SPC.counts().bad||0;SPC._bc={k,n:k.length,t:Date.now(),v};return v}catch(e){return 0}};
+/* ⚡ 24-12 (महा-सुधार): सिर्फ़ "गड़बड़" वाला एक हिसाब (पहले 17 तरह की गिनती, हर 4 से. में, ठीक बिल बनते समय — सस्ते फ़ोन पर 160 ms) और वह भी ख़ाली समय में; तब तक पिछला अंक */
+SPC.badNow=()=>{const fn=F.bad[1];let v=0;for(const i of S.items||[])if(!i.virtual&&!i.sx&&i.active!==false&&i.id!=="xyz"&&fn(SPC.info(i)))v++;return v};
+SPC.badCount=()=>{try{const k=S.items,c=SPC._bc,age=c?Date.now()-c.t:1e9;if(c&&c.k===k&&c.n===k.length&&age<4000)return c.v;
+  if(!c||c.own!==own()||!(S.cart||[]).length&&!S.saving&&!document.querySelector("#sheet .scrim")&&age>20000){const v=SPC.badNow();SPC._bc={k,n:k.length,t:Date.now(),v,own:own()};return v}
+  if(!SPC._bi){SPC._bi=1;const run=()=>{SPC._bi=0;try{const o=SPC._bc&&SPC._bc.v,v=SPC.badNow();SPC._bc={k:S.items,n:S.items.length,t:Date.now(),v,own:own()};if(o!==v&&typeof renderBcust==="function"&&S.tab==="bill")renderBcust()}catch(e){}};
+    window.requestIdleCallback?requestIdleCallback(run,{timeout:3000}):setTimeout(run,1200)}
+  return c.v}catch(e){return 0}};
 /* 📊 13-12 (महा-जाँच चरण 4, विक्रम जी "बिना रैक सूची घटती दिखे, रैक-वार प्रगति"): तैयारी — जगह · MRP · फोटो।
    सिर्फ़ फोन में पहले से मौजूद सामान से (नई Firebase पढ़ाई नहीं); 4 से. याद। रैक-वार = उस रैक के कितने सामान में MRP + फोटो दोनों पूरे। */
 SPC.prog=function(){try{const k=S.items,c=SPC._pg;if(c&&c.k===k&&c.n===k.length&&Date.now()-c.t<4000)return c.v}catch(e){}

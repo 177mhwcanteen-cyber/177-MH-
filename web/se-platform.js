@@ -637,8 +637,10 @@ SE.prnRelease=function(w){try{if(!w||!w.a||!w.ts||w.ts===SE._relSeen)return fals
   try{if(window.SEW)SEW.crumb("prn","दूसरे फ़ोन को प्रिंटर दिया")}catch(e){}
   if(N.BtPrinter&&typeof N.BtPrinter.release==="function")Promise.resolve(N.BtPrinter.release({address:w.a})).catch(()=>{});return true}catch(e){return false}};
 SE._prnWait=async function(addr,tryP,e0){const t0=Date.now();let n=0,last=e0;
-  SE.prnMsg("प्रिंटर दूसरे फ़ोन से जुड़ा है, छप रहा है…");SE.prnAsk(addr);
-  while(Date.now()-t0<SE.PRN_WAIT){await new Promise(z=>setTimeout(z,SE.PRN_GAP[Math.min(n,SE.PRN_GAP.length-1)]));n++;SE.prnAsk(addr);
+  /* 24-12 (महा-सुधार): कितना रुकें और क्या कहें — SPQ (se-prnq.js): अभी-अभी छपा था = दूसरा फ़ोन (90 से.); लंबे समय से नहीं छपा = 20 से.; पिछली बार भी नहीं जुड़ा = बिल्कुल नहीं (पर्ची "रुकी" में) */
+  const lim=window.SPQ&&SPQ.wait?SPQ.wait():SE.PRN_WAIT;if(!(lim>0))throw e0;
+  SE.prnMsg(window.SPQ&&SPQ.waitMsg?SPQ.waitMsg():"प्रिंटर दूसरे फ़ोन से जुड़ा है, छप रहा है…");SE.prnAsk(addr);
+  while(Date.now()-t0<lim){await new Promise(z=>setTimeout(z,SE.PRN_GAP[Math.min(n,SE.PRN_GAP.length-1)]));n++;SE.prnAsk(addr);
     try{const res=await tryP();if(res&&typeof res==="object"){res.wait=Date.now()-t0;res.tries=n}SE.prnMsg("✓ बिल छप गया");return res}
     catch(x){last=x;if(!SE.prnNoConn(x))throw x}}
   throw last};
@@ -660,8 +662,9 @@ SE._rawPrint=async function(addr,data,r){const t0=Date.now();const rep=(m,x)=>{t
     /* 12-12: नया APK बताता है जुड़ने (conn) और भेजने (send) में कितना समय गया — कारण साफ़ दिखे; फोन में आख़िरी छपाई का हाल se_prnLast */
     const tm=res&&typeof res==="object"&&res.conn!=null?{conn:res.conn,send:res.send,insec:res.insec?1:0,...(res.reuse!=null?{reuse:res.reuse?1:0,again:res.again?1:0}:{}),...(res.wait?{wait:res.wait,tries:res.tries}:{})}:{};
     try{ls.set("se_prnLast",JSON.stringify({ms:Date.now()-t0,kb:Math.round(((data&&data.length)||0)*3/4/1024),r:r||"",ts:Date.now(),...tm}))}catch(e){}
+    if(r==="bill"&&window.SPQ)try{SPQ.ok(res,Date.now()-t0)}catch(e){}
     if(Date.now()-t0>8000)rep("छपाई धीमी "+Math.round((Date.now()-t0)/1000)+" से. ("+(r||"")+")",{qm:ls.get("se_qrmode")||"img",pace:ls.get("se_prnPace")||"safe",...tm});return res}
-  catch(e){rep("छपाई नहीं हुई ("+(r||"")+"): "+String(e&&(e.message||e.code)||e).slice(0,120));throw e}};
+  catch(e){if(r==="bill"&&window.SPQ)try{SPQ.fail(e,Date.now()-t0)}catch(x){}if(!(window.SPQ&&SPQ.streak>2&&SE.prnNoConn(e)))/* 24-12: वही ख़राबी बार-बार Sentry में नहीं */rep("छपाई नहीं हुई ("+(r||"")+"): "+String(e&&(e.message||e.code)||e).slice(0,120));throw e}};
 /* QR का नाप = मॉड्यूल-गिनती का पूरा गुणज — हर मॉड्यूल बराबर डॉट (धूसर/आधा डॉट नहीं) */
 SE.qrFit=function(qr,s){const n=qr&&qr.width||0;if(!n||!qr.dataset||!qr.dataset.crisp)return s;const m=Math.max(1,Math.floor(s/n));return m*n};
 /* 01-12 (सब्ज़ी एक्सप्रेस से): छपाई की कतार — एक पूरी हो तब अगली; वही बिल (उसी भुगतान-हाल में) 10 सेकंड में दोबारा (अपने-आप + 🖨️ साथ) तो दूसरी नहीं।

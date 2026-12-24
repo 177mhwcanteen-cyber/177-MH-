@@ -84,8 +84,9 @@ if(_rbt){renderBillTabs=function(){const el=document.getElementById("btabs");if(
   /* 08-12: आख़िर वाला बटन अब 🅧 XYZ (se-xyz.js SXY.btn) — 🥡 ऊपर #sbar में */
   if(S.bt.length>1&&!SBB._hinted){SBB._hinted=1;setTimeout(()=>{try{SBB.hint()}catch(e){}},400)}
   if(!bt._sbb){bt._sbb=1;bt.addEventListener("scroll",SBB.shade,{passive:true})}
-  const a=bt.querySelector('[aria-pressed="true"]');if(a){const L=a.offsetLeft-bt.offsetLeft,R=L+a.offsetWidth;if(L<bt.scrollLeft)bt.scrollLeft=L-4;else if(R>bt.scrollLeft+bt.clientWidth)bt.scrollLeft=R-bt.clientWidth+4}
-  SBB.shade()}}
+  /* ⚡ 24-12 (महा-सुधार): नापना (offsetLeft/scrollWidth) सिर्फ़ जब पट्टी सच में बदली हो, और फ़्रेम में एक बार — पहले हर स्कैन/टैप पर पूरा पन्ना नपता था */
+  const k=S.ai+"|"+S.bt.length+"|"+bt._h;if(bt._k!==k&&!bt._raf){bt._raf=1;requestAnimationFrame(()=>{bt._raf=0;bt._k=S.ai+"|"+S.bt.length+"|"+bt._h;const a=bt.querySelector('[aria-pressed="true"]');
+    if(a){const L=a.offsetLeft-bt.offsetLeft,R=L+a.offsetWidth;if(L<bt.scrollLeft)bt.scrollLeft=L-4;else if(R>bt.scrollLeft+bt.clientWidth)bt.scrollLeft=R-bt.clientWidth+4}SBB.shade()})}}}
 SBB.custPop=function(){const sh=document.getElementById("sheet");if(!sh)return;const c=S.cust||{phone:"",name:""};
   sh.innerHTML=`<div class="qscrim" data-close></div><div class="qpop sbb-pop" style="top:80px" role="dialog" aria-label="ग्राहक">
     <div class="qh"><div class="qn"><b>👤 ग्राहक का नाम / मोबाइल</b><span>ज़रूरी नहीं — ग्राहक कहे तो ही। बिल बनाते समय भी भर सकते हैं।</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>

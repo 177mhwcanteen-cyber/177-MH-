@@ -34,7 +34,8 @@ SUD.FL=[
  {k:"dupbc",t:"👯 एक बारकोड दो सामान पर",fx:"text",f:"barcode",test:it=>SUD.dupBc(it).length>0}
 ];
 SUD._bcm=null;SUD._bck="";
-SUD.bcMap=function(){const L=base(),k=L.length+"|"+L.map(i=>i.barcode||"").join(",").length;if(SUD._bcm&&SUD._bck===k)return SUD._bcm;
+SUD.bcMap=function(){/* ⚡ 24-12: 900 सामान की एक गिनती में नक्शा 900 बार बनता था (सस्ते फ़ोन पर 430 ms, हर 45 से.) — अब 60 ms में एक बार */const _n=performance.now();if(SUD._bcm&&SUD._bci===S.items&&_n-SUD._bct<60)return SUD._bcm;SUD._bct=_n;SUD._bci=S.items;
+  const L=base(),k=L.length+"|"+L.map(i=>i.barcode||"").join(",").length;if(SUD._bcm&&SUD._bck===k)return SUD._bcm;
   const m={};for(const i of L)for(const c of String(i.barcode||"").split(",").map(x=>x.trim()).filter(x=>x.length>=6))(m[c]=m[c]||[]).push(i.id);
   SUD._bck=k;return SUD._bcm=m};
 SUD.dupBc=function(it){const m=SUD.bcMap();return String(it.barcode||"").split(",").map(x=>x.trim()).filter(c=>c.length>=6&&(m[c]||[]).some(id=>id!==it.id))};

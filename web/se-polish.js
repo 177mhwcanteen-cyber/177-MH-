@@ -515,7 +515,9 @@ function words(){
   const ph=$("#custPh");if(ph&&ph.placeholder!=="मोबाइल")ph.placeholder="मोबाइल";const nm=$("#custNm");if(nm&&nm.placeholder!=="नाम")nm.placeholder="नाम";   /* */
 }
 /* हेडर की ऊँचाई → toast उसके नीचे */
-function hdrH(){const h=$("header");if(h)document.documentElement.style.setProperty("--hdrH",Math.round(h.getBoundingClientRect().height)+"px")}
+/* ⚡ 24-12 (महा-सुधार): हर बदलाव पर नापने की जगह ResizeObserver — ऊँचाई सच में बदले तभी (पहले हर टैप पर पूरा पन्ना नपता था) */
+let _hh=-1;const hSet=v=>{v=Math.round(v);if(v!==_hh){_hh=v;document.documentElement.style.setProperty("--hdrH",v+"px")}};
+function hdrH(){const h=$("header");if(!h)return;if(!h._ro&&"ResizeObserver"in window){h._ro=new ResizeObserver(E=>{const b=E[0].borderBoxSize;hSet(b&&b[0]?b[0].blockSize:h.getBoundingClientRect().height)});h._ro.observe(h,{box:"border-box"});hSet(h.getBoundingClientRect().height)}else if(!h._ro)hSet(h.getBoundingClientRect().height)}
 
 function qMark(){try{const on=typeof S!=="undefined"&&S&&S.tab==="bill"&&!!String(S.q||"").trim();document.documentElement.classList.toggle("spl-q",on)}catch(e){}}
 /* 06-12: नीचे स्क्रॉल = "बिलिंग" गोला हटे, ऊपर/रुकते ही लौटे */
@@ -548,6 +550,6 @@ function boot(){tabMark();qMark();addCss();words();hdrH()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 window.addEventListener("resize",hdrH);
 /* हल्का: बहुत सारे बदलाव हों तो भी एक फ्रेम में एक बार */
-let raf=0;const tick=()=>{raf=0;tabMark();qMark();sugg();words();zeroMarks();hdrH();if(SPL.after)try{SPL.after()}catch(e){}};
+let raf=0;const tick=()=>{raf=0;tabMark();qMark();sugg();words();if(typeof S==="undefined"||S.tab!=="bill"||document.querySelector(".ff-stat"))zeroMarks();hdrH();if(SPL.after)try{SPL.after()}catch(e){}};
 new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(tick)}).observe(document.body||document.documentElement,{childList:true,subtree:true});
 })();
