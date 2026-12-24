@@ -2387,6 +2387,7 @@ function pinGate(){
   if(!lsGet("bh_pin_ts"))lsSet("bh_pin_ts",String(Date.now()));
   if(Date.now()-(+lsGet("bh_pin_ts")||0)<PIN_MS)return;
   if(document.querySelector(".pinlock"))return;
+  if((S.cart||[]).length||S.saving){clearTimeout(pinGate.t);pinGate.t=setTimeout(pinGate,45000);return}/* 24-12: ग्राहक का बिल बीच में हो तो PIN बाद में — बिल पूरा होते ही */
   const d=document.createElement("div");d.className="pinlock";
   d.innerHTML=`<div style="font-size:44px">🔐</div><h2 style="margin:0">${esc((b=>/जी$/.test(b)?b:b+" जी")(biller()||""))}, अपना PIN डालें</h2><p style="margin:0;opacity:.85">दिन में एक-दो बार PIN पूछा जाता है ताकि आपके नाम से कोई और बिल न बनाए।</p>
   <input id="pgIn" type="password" inputmode="numeric" maxlength="${+lsGet("se_pinlen")===6?6:4}" autocomplete="off" aria-label="PIN"><p id="pgErr" style="margin:0;min-height:20px;color:#fecaca;font-weight:700"></p><button class="lnk" data-pgout>दूसरे नाम से लॉगिन करें</button>`;

@@ -83,6 +83,11 @@ async def main():
         r=await pg.evaluate("(()=>{S.saving=true;const a=S.saving,d=Date.now;Date.now=()=>d()+21000;const b=S.saving;Date.now=d;return [a,b,S.saving]})()");assert r==[True,False,False], ("अटका ताला खुद नहीं खुला", r)
         await bill(pg)
 
+        # 0ग) 12 घंटे वाला PIN ग्राहक के बिल के बीच में नहीं, बिल पूरा होते ही
+        await pg.evaluate(f"closeSheet();S.cart=[];S.tab='bill';showTab();handleScan('{CODE}')");await pg.wait_for_timeout(300)
+        r=await pg.evaluate("(()=>{const o=localStorage.getItem('bh_pin_ts'),h=localStorage.getItem('se_pinh');if(!h)localStorage.setItem('se_pinh','x');if(!localStorage.getItem('se_pinph'))localStorage.setItem('se_pinph','8209593527');localStorage.setItem('bh_pin_ts',String(Date.now()-13*36e5));const n=()=>document.querySelectorAll('.pinlock').length;const c=S.cart.length;pinGate();const a=n();S.cart=[];pinGate();const b=n();document.querySelectorAll('.pinlock').forEach(x=>x.remove());localStorage.setItem('bh_pin_ts',String(Date.now()));if(!h)localStorage.removeItem('se_pinh');clearTimeout(pinGate.t);return [c>0,a,b]})()")
+        assert r==[True,0,1], ("PIN का समय", r)
+
         # 1) सीमा से ज़्यादा छूट (भाव आधा) → बिल बने, सर्वर पर discOver, पीली पट्टी
         no=await bill(pg,"(()=>{const l=S.cart[0];l.qty=4;l.board=l.board||l.rate;l.rate=Math.round(l.board*0.6*100)/100;l.amt=Math.round(l.qty*l.rate*100)/100;l.changed=true})()")
         await pg.wait_for_function(f"!!(window.__MOCK__['days/{D}/bills']||{{}})['{no}']",timeout=8000)

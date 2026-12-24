@@ -308,6 +308,7 @@ async def main():
         print("udhar account ok")
 
         # ---------- 6) 177 MH से माल ----------
+        await pg.wait_for_function("!Object.keys(S._inflight||{}).length&&!outbox().length", timeout=15000)  # पिछले बिल का स्टॉक पीछे से कट चुका हो (धीमी मशीन पर दौड़)
         pis0 = await pg.evaluate("(window.__MOCK__.pstock.k1010||{}).qty||0")
         await pg.click('[data-tab="kharid"]'); await pg.wait_for_timeout(300)
         await pg.click('[data-psrc="mh"]'); await pg.wait_for_timeout(200)
