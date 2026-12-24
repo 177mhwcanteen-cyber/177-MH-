@@ -37,7 +37,7 @@
 2. ❌ हों तो stock.json सुधारो (फोटो देखकर), या विक्रम जी से पूछो। ⚠ "यह बारकोड ऐप में पहले से" आए तो कोई दिक्कत नहीं:
    ऐप बारकोड से मिलाकर सिर्फ़ खाली खाने भरता है।
 3. `python3 scripts/kit_import.py <zip>`. यह असली फोटो फोटो-शाखा में push करता है, खेप बनाता है (web/data/items + web/p),
-   कंपनियाँ (`docs/सामान-इनबॉक्स/companies.json`), सवाल (`sawal.md`) और पूरी जानकारी (`docs/सामान-इनबॉक्स/kaam/<batch>.json`:
+   कंपनियाँ (`docs/सामान-इनबॉक्स/companies.json`), सवाल (`sawal.md`) और पूरी जानकारी (निजी रिपो `mh177-hisab/purana-docs/samaan-kaam/<batch>.json` — उसमें ख़रीद भाव भी होता है:
    desc, geminiPrompt, ingredients — आगे ऑनलाइन दुकान के लिए) भी सँभालता है।
 4. `node scripts/build.mjs` → `tests/packs.py` + e2e → commit/push (web/data, web/p, docs) → `python3 scripts/kit.py`
    (किट की 03/09/10 ताज़ा) → push।

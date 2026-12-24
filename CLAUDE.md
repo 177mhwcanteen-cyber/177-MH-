@@ -18,10 +18,10 @@
 > 📏 24-12: यह फ़ाइल 95 KB से छोटी की गई। **हर पक्का नियम यहीं है।** किसी फ़ीचर का पूरा ब्योरा (फ़ंक्शन, तारीख़) `docs/CLAUDE-पूरी-सूची.md` में — पूरी मत पढ़ो, `grep` से वही पंक्ति। किस काम से पहले कौन-सा doc और कौन-सी जाँच → `docs/SHURU-YAHAN-SE.md` हिस्सा 4, `tests/README.md`।
 
 ## 🚦 हर नई चैट / हर Claude खाता सबसे पहले: `docs/SHURU-YAHAN-SE.md`
-अभी की हालत · विक्रम जी के जवाब बाकी · आगे क्या · 🔒 काम-ताला · टेस्ट कैसे चलाएँ। **हर काम पूरा होते ही (push से पहले) उसके हिस्से 1-3 ताज़ा करो** — पुरानी पंक्ति बदलो, नई लिखते मत जाओ (फ़ाइल 25 KB से बड़ी न हो; पुराना `docs/SHURU-purana-tak-24-12.md` में है)।
+अभी की हालत · विक्रम जी के जवाब बाकी · आगे क्या · 🔒 काम-ताला · टेस्ट कैसे चलाएँ। **हर काम पूरा होते ही (push से पहले) उसके हिस्से 1-3 ताज़ा करो** — पुरानी पंक्ति बदलो, नई लिखते मत जाओ (फ़ाइल 25 KB से बड़ी न हो; पुराना निजी रिपो `mh177-hisab/purana-docs/SHURU-purana-tak-24-12.md` में है)।
 
 ## 📒🔒 ख़रीद-बही = निजी हिसाब-रिपो
-- ख़रीद-बिल, भाव, सप्लायर सिर्फ़ `177mhwcanteen-cyber/mh177-hisab` की `kharid-bahi/` में। चढ़ाना: `python3 scripts/kharid_lock.py <mh177-hisab> add <बिल.json>` → यहाँ सिर्फ़ ताले वाली `web/data/kharid/kh.vbe.json` — फिर दोनों रिपो push। **`pack.py add` में cost/bill हो तो उसके बाद हमेशा `kharid_lock.py <हिसाब-रिपो>`।** ⛔ ख़रीद भाव/सप्लायर कभी खुले में नहीं (`org-guard` पकड़ता है; जाँच `tests/khlock.py`, `tests/bahi.py`)।
+- ख़रीद-बिल, भाव, सप्लायर सिर्फ़ `177mhwcanteen-cyber/mh177-hisab` की `kharid-bahi/` में। चढ़ाना: `python3 scripts/kharid_lock.py <mh177-hisab> add <बिल.json>` → यहाँ सिर्फ़ ताले वाली `web/data/kharid/kh.vbe.json` — फिर दोनों रिपो push। **`pack.py add` में cost/bill हो तो उसके बाद हमेशा `kharid_lock.py <हिसाब-रिपो>`।** ⛔ ख़रीद भाव/सप्लायर कभी खुले में नहीं — **शब्दों में भी नहीं** (खेप का `note`, docs, commit-संदेश, SHURU; 24-12): लिखा रह जाए तो `python3 scripts/kharid_lock.py <mh177-hisab> text` (नेट नहीं चाहिए)। `org-guard` पकड़ता है; जाँच `tests/khlock.py`, `tests/bahi.py`। बिल के बाकी सवाल निजी रिपो `purana-docs/baki-sawal.md` में।
 - 💳 हर ख़रीद-बिल चुकता (`pst:"chukta"`); "बाकी" सिर्फ़ विक्रम जी के कहने पर (`baki`)। देनदारी की जाँच/सवाल/याद कभी नहीं। 📜 पुराने बिल `purana:true`।
 - 🧾 **रोज़ का हिसाब:** बिलिंग वाला हर फ़ोन दिन के सारे बिल ताले में भेजता है (`web/se-dak.js` SDAK → `claude_box.py dak` → हिसाब-रिपो `scripts/bill_dak.py`) + मालिक के फ़ोन का पैक (`se-claude.js` SCL)। हिसाब-रिपो का README = "👀 एक नज़र"। विश्लेषण/योजना वहीं `reports/` में, यहाँ नहीं।
 

@@ -32,14 +32,14 @@ def cli():
     bill = {"sup": "RAMESH SALES", "no": "A1", "date": "2026-12-10", "total": 480, "pay": "नकद",
             "lines": [{"nm": "CADBURY 10", "qty": 2, "u": "box", "rate": 240, "pp": 24, "iid": "g-cad", "bc": "8901233000000"}]}
     json.dump(bill, open(os.path.join(B, "bills", "a1.json"), "w"), ensure_ascii=False)
-    json.dump({"version": 1, "items": [{"id": "p1", "bill": "PARLE G", "lastPur": 8.5, "barcodes": [{"code": "111"}], "old": [{"row": 4, "old": "PARLE", "mrp": 10, "sale": 10, "pur": 8.2}]}, {"id": "p2", "bill": "X", "lastPur": "", "barcodes": []}]},
+    json.dump({"version": 1, "items": [{"id": "p1", "bill": "PARLE G", "lastPur": 8.5, "barcodes": [{"code": "111"}], "old": [{"row": 4, "old": "PARLE", "mrp": 10, "sale": 10, "pur": 8.2}]}, {"id": "p2", "bill": "X", "lastPur": "", "barcodes": [], "flags": ["खरीद ₹96 > बिक्री ₹90", "नाम अलग"]}]},
               open(os.path.join(APP, "web", "pehchan.json"), "w"), ensure_ascii=False)
     # 🔒 14-12: खेप / migrate / भैरव-पहचान के खुले ख़रीद हिस्से
     ID = os.path.join(APP, "web", "data", "items"); os.makedirs(ID)
-    pk = {"app": "mh177-pack", "org": "mh177", "v": 5, "id": "S-T1", "items": [{"id": "g-cad", "name": "CADBURY", "sale": 30, "cost": 24, "bill": "RAMESH A1", "upd": {"cost": {"from": [0], "to": 25}}}, {"id": "g-x", "name": "X", "sale": 5}]}
+    pk = {"app": "mh177-pack", "org": "mh177", "v": 5, "id": "S-T1", "note": "13-12 साथी: CADBURY (रमेश cost 24 + 30)", "companies": [{"id": "c-cad", "name": "CADBURY", "dist": "ख़रीद: RAMESH (बिल A1)", "phone": "1800"}], "items": [{"id": "g-cad", "name": "CADBURY", "sale": 30, "cost": 24, "bill": "RAMESH A1", "upd": {"cost": {"from": [0], "to": 25}}}, {"id": "g-x", "name": "X", "sale": 5}]}
     open(os.path.join(ID, "S-T1.json"), "w").write(json.dumps(pk, ensure_ascii=False, indent=1))
     json.dump({"app": "mh177-packs", "org": "mh177", "v": 5, "packs": [{"id": "S-T1", "n": 2, "sha": "old", "date": "2026-12-14"}]}, open(os.path.join(ID, "index.json"), "w"), indent=1)
-    mg = {"_org": "mh177", "items": {"m1": {"name": "M1", "sale": 9, "cost": 7.5, "supplier": "KINJAL"}}, "purchases": {"pu1": {"supName": "KINJAL", "total": 100}},
+    mg = {"_org": "mh177", "items": {"m1": {"name": "M1", "sale": 9, "cost": 7.5, "supplier": "KINJAL", "src": "KINJAL बिल SH-09508/26-27 (30-10-2026)"}}, "purchases": {"pu1": {"supName": "KINJAL", "total": 100}},
           "suppliers": {"s-k": {"name": "KINJAL"}}, "_upd": {"items": {"m1": {"cost": {"from": 7, "to": 7.5}, "sale": {"from": 8, "to": 9}}}}}
     open(os.path.join(APP, "web", "migrate.json"), "w").write(json.dumps(mg, ensure_ascii=False, indent=1))
     os.makedirs(os.path.join(APP, "web", "data", "pehchan"))
@@ -62,6 +62,10 @@ def cli():
     assert json.load(open(os.path.join(APP, "web/migrate.json")))["_upd"]["items"]["m1"] == {"sale": {"from": 8, "to": 9}}, "_upd का बिक्री भाव भी हट गया"
     assert json.load(open(os.path.join(ID, "index.json")))["packs"][0]["sha"] != "old", "खेप का sha नहीं बदला"
     AP = os.path.join(HS, "kharid-bahi", "app")
+    # 🔒 24-12: शब्दों में लिखा ख़रीद-ब्योरा (note, dist, src, flags) भी निजी; बाकी जानकारी वैसी ही
+    tx = json.load(open(os.path.join(AP, "text-kharid.json"))); t1 = json.load(open(os.path.join(ID, "S-T1.json")))
+    assert tx["packs"]["S-T1"]["note"].endswith("(रमेश cost 24 + 30)") and tx["packs"]["S-T1"]["co"]["c-cad"]["dist"].startswith("ख़रीद") and tx["migrate"]["m1"]["src"].startswith("KINJAL") and tx["pehchanFlags"]["p2"] == ["खरीद ₹96 > बिक्री ₹90"], tx
+    assert "निजी" in t1["note"] and t1["companies"][0] == {"id": "c-cad", "name": "CADBURY", "phone": "1800"} and ph["items"][1]["flags"] == ["नाम अलग"], (t1, ph["items"][1])
     assert json.load(open(os.path.join(AP, "pack-kharid.json")))["S-T1"]["0"] == {"id": "g-cad", "cost": 24, "uc": {"from": [0], "to": 25}, "bill": "RAMESH A1"}
     assert json.load(open(os.path.join(AP, "migrate-kharid.json")))["purchases"]["pu1"]["total"] == 100
     assert json.load(open(os.path.join(AP, "pehchan-pc.json"))) == {"q1": 11}

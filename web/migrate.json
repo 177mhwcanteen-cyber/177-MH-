@@ -25,7 +25,6 @@
    "track": true,
    "unit": "pc",
    "secret": "S-01",
-   "src": "Kinjal बिल SH-09508/26-27 (30-10-2026)",
    "perPack": 10
   },
   "t-gfss-pk": {
@@ -52,7 +51,6 @@
    "track": false,
    "unit": "pc",
    "secret": "S-02",
-   "src": "Kinjal बिल SH-09508/26-27 (30-10-2026)",
    "perPack": 10,
    "packOf": "t-gfss"
   },
@@ -80,7 +78,6 @@
    "track": true,
    "unit": "pc",
    "secret": "S-03",
-   "src": "Kinjal बिल SH-09508/26-27 (30-10-2026)",
    "perPack": 10
   },
   "t-gfpm-pk": {
@@ -107,7 +104,6 @@
    "track": false,
    "unit": "pc",
    "secret": "S-04",
-   "src": "Kinjal बिल SH-09508/26-27 (30-10-2026)",
    "perPack": 10,
    "packOf": "t-gfpm"
   },
@@ -135,7 +131,6 @@
    "track": true,
    "unit": "pc",
    "secret": "S-05",
-   "src": "Kinjal बिल SH-09508/26-27 (30-10-2026)",
    "perPack": 20
   },
   "t-cldb-pk": {
@@ -162,7 +157,6 @@
    "track": false,
    "unit": "pc",
    "secret": "S-06",
-   "src": "Kinjal बिल SH-09508/26-27 (30-10-2026)",
    "perPack": 20,
    "packOf": "t-cldb"
   },
@@ -190,7 +184,6 @@
    "track": true,
    "unit": "pc",
    "secret": "S-07",
-   "src": "Kinjal बिल SH-09508/26-27 (30-10-2026)",
    "perPack": 20
   },
   "t-clcn-pk": {
@@ -217,7 +210,6 @@
    "track": false,
    "unit": "pc",
    "secret": "S-08",
-   "src": "Kinjal बिल SH-09508/26-27 (30-10-2026)",
    "perPack": 20,
    "packOf": "t-clcn"
   },
@@ -245,7 +237,6 @@
    "track": true,
    "unit": "pc",
    "secret": "S-09",
-   "src": "Kinjal बिल SH-09508/26-27 (30-10-2026)",
    "perPack": 20
   },
   "t-clrt-pk": {
@@ -272,7 +263,6 @@
    "track": false,
    "unit": "pc",
    "secret": "S-10",
-   "src": "Kinjal बिल SH-09508/26-27 (30-10-2026)",
    "perPack": 20,
    "packOf": "t-clrt"
   },
@@ -300,7 +290,6 @@
    "track": false,
    "unit": "pc",
    "secret": "S-11",
-   "src": "Kinjal बिल SH-09508/26-27 (30-10-2026)",
    "perPack": 500,
    "packOf": "t-gfpm"
   },
@@ -328,7 +317,6 @@
    "track": false,
    "unit": "pc",
    "secret": "S-12",
-   "src": "Kinjal बिल SH-09508/26-27 (30-10-2026)",
    "perPack": 200,
    "packOf": "t-clcn"
   },

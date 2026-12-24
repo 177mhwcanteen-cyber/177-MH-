@@ -3,6 +3,7 @@
 
   python3 scripts/kharid_lock.py <हिसाब-रिपो>                     बही से रजिस्टर बनाओ + ऐप का ताले वाला kh.vbe.json
   python3 scripts/kharid_lock.py <हिसाब-रिपो> add <बिल.json> […]  नया ख़रीद-बिल जोड़ो (bahi.py add), फिर वही
+  python3 scripts/kharid_lock.py <हिसाब-रिपो> text                सिर्फ़ खुले "लिखे हुए" ख़रीद-ब्योरे निजी में (नेट नहीं चाहिए, ताला नहीं बनता)
 
   बही: <हिसाब-रिपो>/kharid-bahi/  (data/bills, data/fp, रजिस्टर/ — सब निजी)
   खुला भाव/सप्लायर: <हिसाब-रिपो>/kharid-bahi/app/{bhav,sup}.json (निजी)
@@ -119,6 +120,70 @@ def strip_public(out):
     return pkp, mig, ppc
 
 
+# 🔒 24-12-2026 (महा-सुधार): भाव/बिल के खाने तो 14-12 से ताले में थे, पर खेप के "note", कंपनी के "dist" और पहचान-सूची के "flags" में वही बात
+# शब्दों में खुली रह गई थी (सप्लायर + बिल नंबर + रेट) — फ़ोन इन्हें कभी नहीं पढ़ता। अब पूरी बात निजी app/text-kharid.json में, यहाँ सिर्फ़ निशान।
+# सप्लायरों के नाम इस सार्वजनिक फ़ाइल में नहीं लिखे — निजी sup.json और बही से पढ़े जाते हैं।
+RID = "(?:\u0916\u093c|\u0959|\u0916)\u0930\u0940\u0926"  # ख़रीद / खरीद (दोनों लिखावट)
+TXT = re.compile(RID + r"[^\n]{0,70}?\d|" + RID + r":|\bcost\b[^\n]{0,40}?\d|लागत[^\n]{0,30}?\d|असली पड़|सप्लायर|बिल\s*(?!L\d\d-)(?:नं\.?\s*)?[#A-Z]{0,4}[-\d/]{3,}", re.I)
+NOTE = re.compile(RID + r"|\bcost\b|लागत|सप्लायर|सेल्स|एजेंसी|बिल(?!िंग)(?!\s*L\d\d-)", re.I)  # खेप का note फ़ोन कभी नहीं पढ़ता — शक हो तो भी निजी
+HIDE = "📒 ब्योरा निजी हिसाब-रिपो में"
+
+
+def sup_names(out):
+    """निजी बही से सप्लायर-नाम (पहले दो शब्द) — 4 अक्षर से छोटे या आम शब्द नहीं"""
+    N = set(); bd = os.path.join(os.path.dirname(out), "data", "bills")
+    for f in glob.glob(os.path.join(bd, "**", "*.json"), recursive=True):
+        try: j = jload(f)
+        except Exception: continue
+        for b in (j if isinstance(j, list) else [j]):
+            w = str((b or {}).get("sup") or "").upper().split() if isinstance(b, dict) else []
+            if w and len(" ".join(w[:2])) >= 6: N.add(" ".join(w[:2]))
+    hi = os.path.join(os.path.dirname(out), "sup-hindi.json")  # हिंदी/छोटे नाम — निजी
+    return N | {str(x).upper() for x in (jload(hi) if os.path.exists(hi) else []) if len(str(x)) > 2}
+
+
+def leak(t, names=()):
+    return bool(isinstance(t, str) and t != HIDE and (TXT.search(t) or any(n in t.upper() for n in names)))
+
+
+def strip_text(out):
+    """खेप note · कंपनी dist/note · migrate items.src · पहचान-सूची flags → निजी app/text-kharid.json (पुराने के साथ जोड़कर, कभी कम नहीं)"""
+    tf = os.path.join(out, "text-kharid.json"); T = jload(tf) if os.path.exists(tf) else {}; nm = sup_names(out); n = 0
+    D = os.path.join(APP, "web", "data", "items"); IDX = os.path.join(D, "index.json"); idx = jload(IDX) if os.path.exists(IDX) else None; ch = 0
+    for f in sorted(glob.glob(os.path.join(D, "*.json"))):
+        if os.path.basename(f) == "index.json": continue
+        raw = open(f, encoding="utf8").read(); j = json.loads(raw); pid = j.get("id") or os.path.basename(f)[:-5]; hit = 0
+        if leak(j.get("note"), nm) or (j.get("note") not in (None, HIDE) and NOTE.search(j["note"])): T.setdefault("packs", {}).setdefault(pid, {}).setdefault("note", j["note"]); j["note"] = HIDE; hit = 1
+        for c in j.get("companies") or []:
+            for k in ("dist", "note"):
+                if isinstance(c, dict) and leak(c.get(k), nm): T.setdefault("packs", {}).setdefault(pid, {}).setdefault("co", {}).setdefault(c.get("id", "?"), {}).setdefault(k, c.pop(k)); hit = 1
+        if hit:
+            n += 1; ch = 1; t = jsave_like(f, j, raw)
+            for P in (idx or {}).get("packs", []):
+                if P.get("id") == pid: P["sha"] = hashlib.sha1(t.encode()).hexdigest()[:10]
+    if ch and idx: raw = open(IDX, encoding="utf8").read(); jsave_like(IDX, idx, raw)
+    mp = os.path.join(APP, "web", "migrate.json")
+    if os.path.exists(mp):
+        raw = open(mp, encoding="utf8").read(); m = json.loads(raw); hit = 0
+        for iid, d in (m.get("items") or {}).items():
+            for k in ("src", "note"):
+                if isinstance(d, dict) and leak(d.get(k), nm): T.setdefault("migrate", {}).setdefault(iid, {}).setdefault(k, d.pop(k)); hit += 1
+        for col in ("companies",):
+            for iid, d in (m.get(col) or {}).items():
+                for k in ("dist", "note"):
+                    if isinstance(d, dict) and leak(d.get(k), nm): T.setdefault("migrateCo", {}).setdefault(iid, {}).setdefault(k, d.pop(k)); hit += 1
+        if hit: jsave_like(mp, m, raw); n += hit
+    php = os.path.join(APP, "web", "pehchan.json")
+    if os.path.exists(php):
+        ph = jload(php); hit = 0
+        for x in ph.get("items", []):
+            L = [t for t in x.get("flags") or [] if leak(t, ())]
+            if L: T.setdefault("pehchanFlags", {})[str(x.get("id"))] = L; x["flags"] = [t for t in x["flags"] if t not in L]; hit += 1
+        if hit: json.dump(ph, open(php, "w", encoding="utf8"), ensure_ascii=False); n += hit
+    if T: json.dump(T, open(tf, "w", encoding="utf8"), ensure_ascii=False, indent=1, sort_keys=True)
+    return n
+
+
 def main(a):
     if not a:
         print(__doc__); sys.exit(1)
@@ -131,6 +196,8 @@ def main(a):
     bd, out = os.path.join(hisab, "kharid-bahi"), os.path.join(hisab, "kharid-bahi", "app")
     if not os.path.isdir(os.path.join(bd, "data")):
         sys.exit(f"❌ {bd}/data नहीं — बही अभी निजी रिपो में नहीं आई")
+    if a[1:] == ["text"]:
+        os.makedirs(out, exist_ok=True); n = strip_text(out); print(f"🔒 {n} जगह का लिखा ख़रीद-ब्योरा निजी रिपो में (app/text-kharid.json)" if n else "✅ खुले में लिखा कोई ख़रीद-ब्योरा नहीं"); return
     env = {**os.environ, "BAHI_DIR": bd, "BAHI_OUT": out, "BAHI_ROOT": APP}
     cmd = ["python3", os.path.join(H, "bahi.py")] + (a[1:] if len(a) > 1 else ["build"])
     r = subprocess.run(cmd, env=env)
@@ -160,7 +227,7 @@ def main(a):
         json.dump(lp, open(lpf, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         if n0 < 0:
             json.dump(ph, open(php, "w", encoding="utf8"), ensure_ascii=False)
-    pkp, mig, ppc = strip_public(out)
+    pkp, mig, ppc = strip_public(out); strip_text(out)
     kid, pk = owner_pub()
     os.makedirs(KD, exist_ok=True)
     json.dump(lock({"bhav": bh, "sup": sp, "lp": lp, "pk": pkp, "mig": mig, "ppc": ppc}, kid, pk, o), open(os.path.join(KD, "kh.vbe.json"), "w", encoding="utf8"), separators=(",", ":"))

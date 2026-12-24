@@ -22,7 +22,7 @@ def items(rate): return {"d1":{"name":"AMUL GOLD 500ML","unit":"pc","sale":rate,
 async def page(ctx,mock,logged,slow,ls=None):
     pg=await ctx.new_page();pg.on("pageerror",lambda e: errs.append(str(e)[:300]))
     await pg.add_init_script(f"window.__MOCK__={json.dumps(mock)};window.__USERS__={{}};window.__LOGGED__={json.dumps(logged)};window.__SLOW__={slow};window.confirm=()=>true;window.alert=()=>{{}};window.print=()=>{{}};"
-       +("(()=>{const L=%s;for(const k in L)localStorage.setItem(k,L[k])})();"%json.dumps(ls) if ls else ""))
+       +("(()=>{if(sessionStorage.getItem('__ls1'))return;sessionStorage.setItem('__ls1','1');const L=%s;for(const k in L)localStorage.setItem(k,L[k])})();"%json.dumps(ls) if ls else ""))
     await pg.route("**/lib/vendor.js",lambda r: r.fulfill(body=MOCK,content_type="application/javascript"));await pg.route("**/config.js",lambda r: r.fulfill(body=CFG,content_type="application/javascript"))
     await pg.route("**/migrate.json",lambda r: r.fulfill(json={"_org":"mh177","items":{}}));await pg.route(re.compile(r"^(?!http://127\.0\.0\.1).*"),lambda r: r.abort())
     await pg.goto(f"http://127.0.0.1:{PORT}/index.html");return pg

@@ -45,6 +45,16 @@ export function orgGuard(R) {
   }
   if (fs.existsSync(path.join(W, "data", "kharid", "kh.vbe.json")) && fs.existsSync(path.join(W, "pehchan.json")) && fs.readFileSync(path.join(W, "pehchan.json"), "utf8").includes('"lastPur"')) bad.push("pehchan.json में ख़रीद भाव (lastPur) — scripts/kharid_lock.py चलाओ");
   if (fs.existsSync(path.join(W, "data", "kharid", "kh.vbe.json")) && fs.existsSync(path.join(W, "pehchan.json")) && /"pur"\s*:/.test(fs.readFileSync(path.join(W, "pehchan.json"), "utf8"))) bad.push("pehchan.json की पुरानी पंक्तियों में ख़रीद भाव (pur) — scripts/kharid_lock.py चलाओ");
+  // 🔒 24-12: वही बात शब्दों में (खेप का note, कंपनी का dist, पहचान-सूची का flags) — सप्लायर/बिल/रेट लिखा रह जाता था
+  if (fs.existsSync(path.join(W, "data", "kharid", "kh.vbe.json"))) {
+    const RID = "(?:\\u0916\\u093c|\\u0959|\\u0916)\\u0930\\u0940\\u0926", TX = new RegExp(RID + "[^\\n]{0,70}?\\d|" + RID + ":|\\bcost\\b[^\\n]{0,40}?\\d|लागत[^\\n]{0,30}?\\d|सप्लायर", "i"), L = [];
+    const ID = path.join(W, "data", "items");
+    if (fs.existsSync(ID)) for (const f of fs.readdirSync(ID)) { if (!f.endsWith(".json") || f === "index.json") continue; let j; try { j = JSON.parse(fs.readFileSync(path.join(ID, f), "utf8")); } catch (e) { continue; }
+      if (TX.test(j.note || "") || (j.companies || []).some(c => TX.test(c.dist || "") || TX.test(c.note || ""))) L.push(f); }
+    const MP = path.join(W, "migrate.json"); if (fs.existsSync(MP) && Object.values(JSON.parse(fs.readFileSync(MP, "utf8")).items || {}).some(d => d && TX.test(d.src || ""))) L.push("migrate.json");
+    const PH = path.join(W, "pehchan.json"); if (fs.existsSync(PH) && (JSON.parse(fs.readFileSync(PH, "utf8")).items || []).some(x => (x.flags || []).some(t => TX.test(t)))) L.push("pehchan.json");
+    if (L.length) bad.push(`${L.join(", ")} के लिखे हुए ब्योरे में ख़रीद भाव/सप्लायर — python3 scripts/kharid_lock.py <हिसाब-रिपो> text चलाओ (नेट नहीं चाहिए)`);
+  }
   // 🗂️ 07-12-2026 (विक्रम जी की पक्की मंज़ूरी): 177 की "पहचान-सूची" सिर्फ़ भैरव में, सिर्फ़ इन खेतों के साथ —
   // स्टॉक/सप्लायर/रैक/उधार/बिल/तम्बाकू-कोड (secret, rack, qty…) आया तो build रुकेगा · खरीद भाव pc ठीक (09-12-2026, विक्रम जी: एक संस्था, एक भाव)
   const PD = path.join(W, "data", "pehchan");

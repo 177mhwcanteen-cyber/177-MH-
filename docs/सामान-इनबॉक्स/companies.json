@@ -159,9 +159,7 @@
   "gst": "",
   "brands": [
    "20-20"
-  ],
-  "dist": "खरीद: LAKECITY DRY FRUITS PVT. LTD. (बिल JU/26-27/2397, 10-खरीद-भाव)",
-  "note": "स्रोत: पैक पर 'Imported/Packed & Marketed by' (r7-0013, r7-0049, r8-0071)। Consumer Care +91 702 308 0003। खरीद बिल JU/26-27/2397 (LAKECITY DRY FRUITS)"
+  ]
  },
  {
   "id": "c-everest-bev",
@@ -451,8 +449,7 @@
   "id": "c-amul",
   "phone": "",
   "fssai": "10012021000071",
-  "gst": "",
-  "dist": "आइसक्रीम खरीद: MINAXI AGENCY (AMUL) (10-खरीद-भाव)"
+  "gst": ""
  },
  {
   "name": "S. NARENDRAKUMAR & CO. (EVEREST मसाले)",
@@ -468,8 +465,7 @@
   "addr": "",
   "city": "Mumbai",
   "fssai": "",
-  "gst": "",
-  "dist": "खरीद: MAHESH ENTERPRISES (बिल 1723/26-27, 10-खरीद-भाव)"
+  "gst": ""
  },
  {
   "name": "GULAB OIL & FOODS (AHMEDABAD) PVT. LTD. (TRUE STORY)",
@@ -519,7 +515,6 @@
   "brands": [
    "BIKAJI"
   ],
-  "dist": "UTTAM COMPANY",
   "note": "r9-0002/0003"
  },
  {
@@ -1291,9 +1286,7 @@
   "gst": "",
   "brands": [
    "PROTEIN"
-  ],
-  "dist": "खुद सप्लाई करते हैं — बिल 10-11-2026 (Name: M.H)",
-  "note": "स्रोत: फोटो r21-0008.jpg (पैकेट पर Mfg. By), बिल r21-0012-bill.jpg"
+  ]
  },
  {
   "id": "c-bishnoi-foods",
@@ -1309,7 +1302,6 @@
   "brands": [
    "PROTEIN"
   ],
-  "dist": "Sandeep Foods के बिल से आया",
   "note": "स्रोत: r21-0001.jpg / r21-0002.jpg। Customer care नंबर कटा हुआ था ('80003 0295…') — नहीं लिखा"
  },
  {
@@ -1685,8 +1677,7 @@
   "brands": [
    "FORTUNE"
   ],
-  "dist": "",
-  "note": "सप्लायर: R.B. PRODUCTS"
+  "dist": ""
  },
  {
   "id": "c-lavian",

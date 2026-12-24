@@ -5,7 +5,7 @@
 2) असली फोटो → संग्रह शाखा foto-sangrah (scripts/foto.py), हर सामान के fotos में रास्ता
 3) खेप → scripts/pack.py add (web/data/items + web/p ≤20 KB) — कंपनियाँ, mfr, carton, appId समेत
 4) कंपनियाँ → docs/सामान-इनबॉक्स/companies.json (सिर्फ़ खाली खाने भरो) · सवाल → sawal.md
-5) पूरी जानकारी (desc, geminiPrompt, ingredients…) → docs/सामान-इनबॉक्स/kaam/<batch>.json (आगे ऑनलाइन दुकान के लिए)
+5) पूरी जानकारी (desc, geminiPrompt, ingredients…, ख़रीद भाव) → निजी रिपो mh177-hisab/purana-docs/samaan-kaam/<batch>.json (MH_HISAB=<रास्ता>; न मिले तो यहाँ बिना भाव के) (आगे ऑनलाइन दुकान के लिए)
 इसके बाद: build + tests/packs.py + e2e → commit/push (यह स्क्रिप्ट main में commit नहीं करती, फोटो-शाखा push करती है)।"""
 import datetime, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 
@@ -95,16 +95,22 @@ def main():
                 if v not in (None, "", []) and M[c["id"]].get(k) in (None, "", []): M[c["id"]][k] = v
     json.dump(C, open(cp, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     asks = [x for x in items if x.get("ask")]
+    # 🔒 24-12: यह रिपो सार्वजनिक है — सवाल और पूरी जानकारी में ख़रीद भाव/सप्लायर भी होते हैं, इसलिए निजी हिसाब-रिपो में
+    hs = os.environ.get("MH_HISAB") or os.path.join(R, "..", "mh177-hisab"); priv = os.path.isdir(os.path.join(hs, "kharid-bahi"))
+    KA = os.path.join(hs, "purana-docs", "samaan-kaam") if priv else os.path.join(INB, "kaam")
+    os.makedirs(KA, exist_ok=True)
     if asks:
-        with open(os.path.join(INB, "sawal.md"), "a", encoding="utf8") as f:
+        with open(os.path.join(KA, "..", "samaan-sawal.md") if priv else os.path.join(INB, "sawal.md"), "a", encoding="utf8") as f:
             f.write(f"\n## {batch} (दूसरे Claude की ZIP)\n" + "\n".join(f"- रैक {x.get('rack','?')} · {x.get('short') or x.get('name')} — {x['ask']}" for x in asks) + "\n")
     # 5) पूरी जानकारी सँभालो (thumb बिना)
-    os.makedirs(os.path.join(INB, "kaam"), exist_ok=True)
-    for x in items: x.pop("thumb", None)
-    json.dump(d, open(os.path.join(INB, "kaam", batch + ".json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    for x in items:
+        x.pop("thumb", None)
+        if not priv: [x.pop(k, None) for k in ("cost", "ask", "note", "bill", "supplier")]
+    if not priv: [d.pop(k, None) for k in ("purchases", "suppliers", "note")]
+    json.dump(d, open(os.path.join(KA, batch + ".json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     for f in ("सवाल.md", "सार.md", "जाँच.txt"):
         p = os.path.join(base, f)
-        if os.path.exists(p): shutil.copy(p, os.path.join(INB, "kaam", f"{batch}-{f}"))
+        if os.path.exists(p): shutil.copy(p, os.path.join(KA, f"{batch}-{f}")) if priv else print(f"⚠ {f} निजी रिपो में रखो (सार्वजनिक में नहीं): {p}")
     foto.push(f"📸 किट {batch}: {new} फोटो")
     print(f"✅ {batch}: {len(items)} सामान · {new} असली फोटो संग्रह में ({kb} KB) · {nc} नई कंपनी · {len(asks)} सवाल\n"
           f"अब: node scripts/build.mjs → tests/packs.py + e2e → git add web/data web/p docs → commit/push")

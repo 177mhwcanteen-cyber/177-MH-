@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""📒 खरीद-रजिस्टर — GitHub ही असली जगह (विक्रम जी, 10-12-2026). पूरा तरीका: docs/खरीद-रजिस्टर-GitHub-प्रॉम्प्ट-10-12.txt
+"""📒 खरीद-रजिस्टर — GitHub ही असली जगह (विक्रम जी, 10-12-2026). पूरा तरीका: निजी mh177-hisab/purana-docs/खरीद-रजिस्टर-GitHub-प्रॉम्प्ट-10-12.txt
 
   python3 scripts/bahi.py add <बिल.json> [और…]   नया बिल जाँचकर bills/ + fp/ में, फिर सब दोबारा बनाए
   python3 scripts/bahi.py build                  रजिस्टर (xlsx + csv + हालत.md) + web/data/kharid/bhav.json + sup.json (सप्लायर, बिना भाव) बनाए
@@ -45,7 +45,11 @@ def an(s):
     return re.sub(r"[^A-Za-z0-9]", "", str(s or "")).upper()
 
 
-ALIAS = {"N.T.C., KRISHI MANDI, BARMER": "N.T.C.", "मुस्कान मार्केटिंग": "MUSKAN MARKETING", "?": "? (दुकान का नाम नहीं)"}
+ALIAS = {"?": "? (दुकान का नाम नहीं)"}
+try:  # दुकानों के अलग-अलग लिखे नाम निजी फ़ाइल में (सप्लायर-नाम इस सार्वजनिक फ़ाइल में नहीं)
+    ALIAS.update({k: v for k, v in json.load(open(os.path.join(BH, "sup-alias.json"), encoding="utf8")).items() if k != "_"})
+except Exception:
+    pass
 SKIP = re.compile(r"WAGES|ROUND|मज़दूरी|मजदूरी|FREIGHT|भाड़ा|HAMALI|हमाली", re.I)
 
 
