@@ -24,7 +24,10 @@ SB.waNotice=(txt,ph)=>{try{if(window.SE&&SE.wa)SE.wa(ph,txt);else location.href=
 async function patchBill(b,ch){
   Object.assign(b,ch);
   const o=outboxGet();const i=o.findIndex(x=>x.bill.no===b.no);
-  if(i>-1&&!(o[i].done&&o[i].done.b)){Object.assign(o[i].bill,ch);outboxSet(o);return}
+  if(i>-1&&!(o[i].done&&o[i].done.b)){Object.assign(o[i].bill,ch);
+    /* 🏁 बिल अभी सर्वर पर जा ही रहा है → पुराना रूप पहुँचेगा; यह बदलाव उसके ठीक बाद (index.html lateOb) */
+    if((S._inflight&&S._inflight[b.no])||(typeof flushing!=="undefined"&&flushing))o[i].late={...(o[i].late||{}),...ch};
+    outboxSet(o);return}
   if(S.demo||!S.db)return;
   await S.db.doc("days/"+b.date+"/bills/"+b.no).update(ch);
 }

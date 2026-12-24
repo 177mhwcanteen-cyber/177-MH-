@@ -2475,11 +2475,19 @@ async function commitBill(item){
       else if(bill.mode==="udhar"&&bill.partyId)await withTimeout(S.db.collection("parties").doc(bill.partyId).update({lastCart,lastTs:bill.ts}),8000)}catch(e){}f.c=1;sv()}
   if(!f.s){if(!item.localStock)await adjStock(trackedPairs(bill.lines,-1),"बिल "+bill.no);else{for(const [id,d] of trackedPairs(bill.lines,-1)){try{await S.db.collection("pstock").doc(id).set({qty:SE.inc(r2(d)),ts:Date.now(),byName:bill.byName,last:"बिल "+bill.no},{merge:true})}catch(e){}}}f.s=1;sv()}
 }
+/* 🏁 24-12 दौर 2: बिल सर्वर पर जा रहा था और उसी बीच भुगतान/बदलाव हुआ (patchBill → late) — पहले बिल पहुँचते ही कतार से हट जाता और वह भुगतान (या उधार की एंट्री) खो जाता था।
+   अब पहुँचने के बाद वही बदलाव भी भेजो; न जाए तो बिल कतार में ही रहे (बिल/स्टॉक दोबारा नहीं — done के निशान), अगली बार फिर। true = सब पहुँचा */
+async function lateOb(no,done){const x=outbox().find(y=>y.bill.no===no);if(!x||!x.late)return true;const b=x.bill,L=x.late;
+  try{await withTimeout(S.db.doc("days/"+b.date+"/bills/"+no).update(L),9000);
+    if(+((L.pay||{}).udhar)>0&&b.partyId)await withTimeout(S.db.collection("ledger").doc(no).set({ts:b.ts,date:b.date,partyId:b.partyId,partyName:b.partyName||"",type:"udhar",amt:+L.pay.udhar,billNo:no,by:b.by||"",byName:b.byName||""}),9000);
+    const y=outbox().find(z=>z.bill.no===no);return !(y&&y.late&&JSON.stringify(y.late)!==JSON.stringify(L))||lateOb(no,done)}
+  catch(e){const c=String(e&&(e.code||e.name)||"");if(OBR.hard(c)){try{window.SEW&&SEW.report("भेजते समय का बदलाव नहीं लगा: "+c,{bill:no,k:Object.keys(L).join(",")})}catch(z){}return true}/* सर्वर पर पहले से पक्का (मालिक ने सेटल किया) — कतार में हमेशा न अटके */
+    const cur=outbox(),i=cur.findIndex(y=>y.bill.no===no);if(i>-1){cur[i].done={...(done||{}),b:1,s:1,c:1,l:1};saveOutbox(cur)}return false}}
 /* ⚡ 05-12: धीमे नेट पर बिल पीछे भेजो — पहले कतार में (ऐप बंद हो तो flushOutbox पूरा करे), भेज दिया तो कतार से हटाओ */
 function bgCommit(item,run){
   S._inflight=S._inflight||{};const no=item.bill.no;S._inflight[no]=Date.now();item._ob=1;
   try{const o=outbox();if(!o.find(x=>x.bill.no===no)){o.push({...item,done:{...item.done}});saveOutbox(o)}}catch(e){}netbar();
-  run.then(()=>{saveOutbox(outbox().filter(x=>x.bill.no!==no));try{window.SBK&&SBK.ok(no)}catch(x){}},()=>{const cur=outbox(),i=cur.findIndex(x=>x.bill.no===no);if(i>-1){cur[i].done={...item.done};saveOutbox(cur)}})
+  run.then(async()=>{if(!await lateOb(no,item.done))return;saveOutbox(outbox().filter(x=>x.bill.no!==no));try{window.SBK&&SBK.ok(no)}catch(x){}},()=>{const cur=outbox(),i=cur.findIndex(x=>x.bill.no===no);if(i>-1){cur[i].done={...item.done};saveOutbox(cur)}})
     .finally(()=>{delete S._inflight[no];netbar()});
 }
 let flushing=false;
@@ -2491,7 +2499,7 @@ async function flushOutbox(){
      और गलती कहीं दिखती नहीं थी। अब: पक्की गलती (अनुमति/गलत डेटा) वाला बिल अलग, बाकी आगे भेजो; कारण पट्टी पर + Sentry में;
      3 बार अटका बिल मालिक के फोन से चढ़ता है (OBR)। सिर्फ़ नेट/कोटा वाली गलती पर रुको। ब्योरा docs/बिल-कतार-अटकी-प्रॉम्प्ट-10-12.txt */
   for(const item of [...o]){if(S._inflight&&S._inflight[item.bill.no]&&Date.now()-S._inflight[item.bill.no]<60000)continue;/* ⚡ पीछे पहले से भेजा जा रहा — दोबारा नहीं (स्टॉक दोहरा न कटे) */
-    try{await commitBill(item);o=outbox().filter(x=>x.bill.no!==item.bill.no);saveOutbox(o);sent++;S.obErr="";try{window.SBK&&SBK.ok(item.bill.no)}catch(x){}}
+    try{await commitBill(item);if(!await lateOb(item.bill.no,item.done))break;o=outbox().filter(x=>x.bill.no!==item.bill.no);saveOutbox(o);sent++;S.obErr="";try{window.SBK&&SBK.ok(item.bill.no)}catch(x){}}
     catch(e){const code=String(e&&(e.code||e.name)||"unknown"),msg=String(e&&(e.message||e.msg)||(code==="timeout"?"नेट धीमा — समय पर जवाब नहीं":"")||(typeof e==="object"?JSON.stringify(e):e)||"").slice(0,140),hard=OBR.hard(code);S.obErr=code;
       const cur=outbox();const i=cur.findIndex(x=>x.bill.no===item.bill.no);
       if(i>-1){const pe=cur[i].err||{};cur[i].done=item.done;cur[i].err={c:code,m:msg,ts:Date.now(),n:(pe.c===code?(+pe.n||0):0)+1};saveOutbox(cur);
