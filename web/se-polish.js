@@ -73,7 +73,7 @@ html body #bcust input{width:100%!important;min-width:0}
 /* दो पट्टियाँ (स्टॉक + तारीख) एक-दूसरे पर नहीं — तारीख वाली फोटो के नीचे छोटी पंक्ति */
 html body .grid:not(.rows) .card>.xp{position:static!important;align-self:flex-start;margin:3px 6px 0;display:inline-block;width:max-content;border-radius:6px}
 /* ── भुगतान शीट ── मुख्य बटन हमेशा नीचे दिखे */
-html body .sheet .sb-bot{position:sticky;bottom:0;z-index:3;background:var(--surface,#fff);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));margin-top:6px;box-shadow:0 -8px 16px -10px rgba(0,0,0,.18)}
+html body .sheet .sb-bot{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));z-index:3;background:var(--surface,#fff);padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px));margin-top:6px;box-shadow:0 -8px 16px -10px rgba(0,0,0,.18)}
 /* रद्द — ऊपर रहे पर शांत (गलती से न दबे) */
 html body .sheet .sb-cx{background:transparent!important;color:var(--muted)!important;border:1.5px solid var(--line)!important;font-size:12.5px!important;font-weight:700;padding:4px 10px!important;min-height:32px;border-radius:99px!important}
 /* QR के पास के ठप्पे छोटे, सीधे */
