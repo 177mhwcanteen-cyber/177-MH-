@@ -1,0 +1,39 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261224-01",
+ "date": "2026-12-24",
+ "by": "विक्रम जी",
+ "note": "24-12 विक्रम जी की हाँ: सिर्फ़ MRP ठीक — Amul Gold 500ml 36→38 (12-11 की बढ़ोतरी), Amul Masti Dahi 1kg 80→85। बिक्री भाव नहीं छुआ",
+ "items": [
+  {
+   "id": "b8901262260107",
+   "name": "AMUL GOLD FULL CREAM MILK 500 ML",
+   "short": "AMUL GOLD MILK 500ML",
+   "upd": {
+    "mrp": {
+     "from": [
+      36
+     ],
+     "to": 38,
+     "at": "S-20261224-01"
+    }
+   }
+  },
+  {
+   "id": "b8901262200677",
+   "name": "AMUL MASTI DAHI 1 KG POUCH",
+   "short": "AMUL MASTI DAHI 1KG",
+   "upd": {
+    "mrp": {
+     "from": [
+      80
+     ],
+     "to": 85,
+     "at": "S-20261224-01"
+    }
+   }
+  }
+ ]
+}

@@ -162,6 +162,7 @@ def add(path):
         sys.exit("❌ app = mh177-pack या mh177-stock होना चाहिए")
     here = os.path.dirname(os.path.abspath(path)); out = []; kb = 0
     for x in items:
+        if not str(x.get("name") or "").strip(): sys.exit(f"❌ {x.get('id')}: name ज़रूरी (सिर्फ़ upd वाली पंक्ति में भी) — बिना नाम फ़ोन पंक्ति छोड़ देता है और auto_upd नाम ख़ाली कर देता (24-12)")
         x = dict(x); x["name"] = cap(x.get("name")); x["short"] = cap(x.get("short") or x["name"])[:24]
         x["id"] = x.get("id") or make_id(x)
         ph = x.pop("photo", None)
