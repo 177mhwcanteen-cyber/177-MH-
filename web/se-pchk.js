@@ -33,7 +33,7 @@ SPC.info=function(it){const mrp=n(it.mrp),sale=n(it.sale),cost=costOf(it);
 SPC.all=()=>(S.items||[]).filter(i=>!i.virtual&&!i.sx&&i.active!==false&&i.id!=="xyz").map(SPC.info);
 /* 🪞 13-12 महा-जाँच चरण 5 (शक वाली फोटो): दुकान में खींची एक ही फोटो दो अलग सामान पर = एक पर गलत लगी है। फोन की याद से, पढ़ाई नहीं, 4 से. याद */
 const dupSet=()=>{const k=S.items||[],P=(window.SE&&SE.photos)||{},c=SPC._dp;if(c&&c.k===k&&c.p===P&&c.n===k.length&&Date.now()-c.t<4000)return c.v;
-  const M=new Map();k.forEach(i=>{if(i.active===false||i.virtual||i.sx)return;let u="";try{u=window.SE&&SE.photoSrc?String(SE.photoSrc(i)||""):""}catch(e){}if(!/^data:image\//.test(u))return;const a=M.get(u);a?a.push(i.id):M.set(u,[i.id])});
+  const M=new Map();k.forEach(i=>{if(i.active===false||i.virtual||i.sx)return;let u="";try{u=window.SE&&SE.photoSrc?String((SE.photoRaw||SE.photoSrc)(i)||""):""}catch(e){}if(!/^data:image\//.test(u))return;const a=M.get(u);a?a.push(i.id):M.set(u,[i.id])});
   const v=new Set();M.forEach(a=>{if(a.length>1)a.forEach(id=>v.add(id))});SPC._dp={k,p:P,n:k.length,t:Date.now(),v};return v};
 SPC.dupSet=dupSet;
 const F={

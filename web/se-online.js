@@ -21,7 +21,10 @@ SON.rawPh=i=>{let u="";try{u=String((SE.photoRaw||SE.photoSrc).call(SE,i)||"")}c
 SON.inStock=it=>{const q=id=>+(S.pstock&&S.pstock[id]&&S.pstock[id].qty)||0;
   /* 23-11: पैकेट वाला सामान — पीस वाले में कम से कम एक पैकेट जितने पीस हों तभी "स्टॉक में" */
   if(!it.track&&it.packOf&&+it.perPack>0){const pa=typeof item==="function"?item(it.packOf):null;if(pa&&pa.track)return q(pa.id)>=+it.perPack||q(it.id)>0?1:0}/* पैकेट की अपनी गिनती हो तब भी "स्टॉक में" */
-  return !it.track?1:(q(it.id)>0?1:0)};
+  /* 🛒 24-12 (महा-सुधार): गिनती माइनस में = ऐप में माल चढ़ा ही नहीं, पर दुकान में है और रोज़ बिक रहा है — पहले ऐसे 33 सबसे ज़्यादा बिकने वाले सामान (अमूल गोल्ड, स्प्राइट…) ग्राहक को दिखते ही नहीं थे।
+     अब पिछले 3 दिन में बिका हो तो "स्टॉक में"। गिनती ठीक 0 (सच में ख़त्म / हाथ से 0 किया) = ख़त्म ही। */
+  if(!it.track)return 1;const n=q(it.id);return n>0?1:n<0&&SON.selling(it.id)?1:0};
+SON.selling=id=>{try{if(S.sold3&&S.sold3.has(id))return true;if(S.billsDate===(typeof today==="function"?today():""))return (S.dayBills||[]).some(b=>!b.cancelled&&(b.lines||[]).some(l=>l.id===id))}catch(e){}return false};
 /* 🔥 14-12 (विक्रम जी): बिक्री-रैंक — जो सबसे ज़्यादा बिकता है वही ग्राहक-पेज पर सबसे ऊपर।
    मालिक का फोन दिन में एक बार (SON.rankDaily) पिछले 30 दिन की बिक्री (days/<d>/meta/dsale — SDM की याद, लगभग 0 नई पढ़ाई; आख़िरी 7 दिन ×2)
    + S.top7 (15 दिन में कितने बिलों में) से "बिक्री-अंक" गिनता है → settings/main.online.rk = {d, r:{id:क्रम}, nw:[नए]} → हर फोन pub/rates में।
@@ -50,6 +53,7 @@ SON.rankDaily=async function(force){if(S.demo||!S.db||!S.isOwner||SON._rkb)retur
   if(!force&&c.rk&&c.rk.d===T0)return;if(!force&&Date.now()-(+LSx.get("son_rkt")||0)<3600e3)return;SON._rkb=1;LSx.set("son_rkt",String(Date.now()));
   try{const R=await SON.rankCalc();if(R&&Object.keys(R.r).length&&JSON.stringify(R)!==JSON.stringify(c.rk||{}))await SON.save({rk:R})}catch(e){}finally{SON._rkb=0}};
 SON.publish=async function(force){if(S.demo||!S.db||!(S.isOwner||S.uid))return;
+  if(!force&&!(S._itFirst&&S._pk1))return;/* 24-12: सामान और स्टॉक दोनों असली (Firebase) आ जाएँ तभी — अधूरी/पुरानी सूची ग्राहक-पेज पर नहीं */
   const {rk:_rk,pin:_pin,...c}=SON.cfg();try{if(typeof upiId==="function"&&upiId())c.upi=upiId()}catch(e){}/* 💳 21-12: ऑर्डर-पेज का UPI हमेशा ऐप का पक्का UPI_FIXED (पुरानी सेटिंग नहीं) */const L=SON.list(),cfg={...c,...(_rk&&_rk.sx&&Object.keys(_rk.sx).length?{sxr:_rk.sx}:{}),phone:String(S.settings.ownerPh||S.settings.shopPh||"").replace(/\D/g,"").slice(-10),upi:typeof upiId==="function"?upiId():""};
   /* 23-11: पूरी सूची की छाप (पहले सिर्फ़ आख़िरी 4000 अक्षर — शुरू के सामान का भाव/स्टॉक बदले तो 6 घंटे तक ग्राहक-पेज पर पुराना भाव) */
   const h=(s=>{let a=0x811c9dc5,b=5381;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=(Math.imul(b,33)+c)>>>0}return s.length+":"+a.toString(36)+b.toString(36)})(JSON.stringify([cfg,L]));

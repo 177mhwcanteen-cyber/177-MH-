@@ -216,7 +216,7 @@ SX.poster=async function(){toast("🖼️ भाव-पोस्टर बन �
   x.fillStyle="#fff";x.font='800 64px "Baloo 2",sans-serif';x.textAlign="center";x.fillText("🛒 177 वेट कैंटीन",W/2,92);
   x.font='700 34px "Mukta",sans-serif';x.fillStyle="#ffb067";x.fillText("आज के ताज़ा भाव · "+fdate(today()),W/2,142);
   const cols=3,rowsN=Math.ceil(L.length/cols),top=180,bot=1160,cw=(W-80)/cols,ch=Math.min(150,(bot-top)/Math.max(1,rowsN));
-  const imgs=await Promise.all(L.map(i=>loadImg(SE.photoSrc(i))));
+  const imgs=await Promise.all(L.map(i=>Promise.resolve(window.SPV&&SPV.src&&!(SE.photos||{})[i.id]?SPV.src(i):SE.photoSrc(i)).then(loadImg)))/* 24-12: तिजोरी वाली फोटो पक्के पते से (canvas) */;
   L.forEach((it,k)=>{const cx=40+(k%cols)*cw,cy=top+Math.floor(k/cols)*ch;const pad=8;
     x.fillStyle="rgba(255,255,255,.96)";const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
     rr(cx+pad,cy+pad,cw-2*pad,ch-2*pad,20);x.fill();const s=ch-2*pad-16;

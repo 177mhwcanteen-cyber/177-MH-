@@ -138,16 +138,21 @@ SDM.SUPS=()=>{const set=new Set();Object.values((SDM.sj||{}).items||{}).forEach(
 let DS=LS.g("sdm_ds",{})||{};
 const DCUT=()=>dAdd(T(),-2);
 const dsKeep=()=>{const lim=dAdd(T(),-(SDM.DAYS+10)),cut=DCUT(),O=own(),keep={};Object.keys(DS).forEach(d=>{if(d<lim){delete DS[d];return}const x=DS[d];
-  if(!x||x.t||d>cut||!(n(x.n)>0))return;keep[d]=O?x:{v:1,q:x.q||{},n:n(x.n)}});LS.s("sdm_ds",keep)};
+  if(!x||x.t||d>cut||!(n(x.n)>0))return;keep[d]=O?x:{v:1,q:x.q||{},n:n(x.n),...(x.b?{b:x.b}:{})}});LS.s("sdm_ds",keep)};
+SDM.keep=()=>dsKeep();
 SDM.daySum=function(bills){const st=window.SIV&&SIV.stat?SIV.stat(bills):{};const q={},a={};Object.entries(st).forEach(([id,o])=>{if(o.q){q[id]=R2(o.q);a[id]=Math.round(n(o.amt))}});
-  return {v:1,q,a,n:(bills||[]).filter(b=>b&&!b.cancelled&&b.mode!=="inst").length}};
+  /* b = कितने बिलों में (24-12): "सबसे ज़्यादा बिकने वाले" का क्रम (S.top7) अब इसी सार से — पहले हर फ़ोन रोज़ 15 दिन के सारे बिल पढ़ता था (≈2,000+ पढ़ाई) */
+  const b={};(bills||[]).forEach(x=>{if(!x||x.cancelled)return;new Set((x.lines||[]).map(l=>l.id)).forEach(id=>{if(id)b[id]=(b[id]||0)+1})});
+  return {v:1,q,a,b,n:(bills||[]).filter(b=>b&&!b.cancelled&&b.mode!=="inst").length}};
 SDM.days=()=>{const t=T(),L=[];for(let i=SDM.DAYS;i>=1;i--)L.push(dAdd(t,-i));return L};
 /* याद में रखो: ok = सर्वर से पक्का + दिन ≤ आज−2 → फोन की याद; नहीं तो सिर्फ़ इस बार (t:1)। n=0 = याद में नहीं (अगली बार फिर देखो) */
-const dsPut=(d,s,ok)=>{const x={v:1,q:(s&&s.q)||{},n:n(s&&s.n),...(own()&&s&&s.a?{a:s.a}:{})};if(x.n>0){if(!(ok&&d<=DCUT()))x.t=1;DS[d]=x}return x};
+const dsPut=(d,s,ok)=>{const x={v:1,q:(s&&s.q)||{},n:n(s&&s.n),...(s&&s.b?{b:s.b}:{}),...(own()&&s&&s.a?{a:s.a}:{})};if(x.n>0){if(!(ok&&d<=DCUT()))x.t=1;DS[d]=x}return x};
 /* 14-12: कल का दिन (याद में पक्का नहीं) — फ़ोन में 6 घंटे तक वही, हर बार ऐप खुलने पर कल के बिल दोबारा न पढ़ें (Firebase सीमा) */
 const YK="sdm_y",yGet=d=>{try{const y=JSON.parse(localStorage.getItem(YK)||"null");if(y&&y.d===d&&Date.now()-y.ts<216e5&&!!y.o===own())return y.s}catch(e){}return null},
-  ySet=(d,s)=>{try{localStorage.setItem(YK,JSON.stringify({d,ts:Date.now(),o:own()?1:0,s:{q:s.q,n:s.n,...(own()&&s.a?{a:s.a}:{})}}))}catch(e){}};
-SDM.loadDay=async function(d,force){if(!force&&DS[d])return DS[d];const db=DB(),pers=d<=DCUT();
+  ySet=(d,s)=>{try{localStorage.setItem(YK,JSON.stringify({d,ts:Date.now(),o:own()?1:0,s:{q:s.q,n:s.n,...(s.b?{b:s.b}:{}),...(own()&&s.a?{a:s.a}:{})}}))}catch(e){}};
+/* 24-12: एक ही दिन दो जगह से एक साथ माँगा (बेस्टसेलर-क्रम + माँग-सूची) तो एक ही पढ़ाई */
+const FLY={};SDM.loadDay=function(d,force){if(force)return loadDay0(d,true);if(DS[d])return Promise.resolve(DS[d]);return FLY[d]||(FLY[d]=loadDay0(d,false).finally(()=>{delete FLY[d]}))};
+async function loadDay0(d,force){if(!force&&DS[d])return DS[d];const db=DB(),pers=d<=DCUT();
   if(!pers&&!force){const y=yGet(d);if(y)return dsPut(d,y,false)}
   if(!db){if(window.SRR&&SRR.dayBills){try{return dsPut(d,SDM.daySum(await SRR.dayBills(d)),false)}catch(e){}}return null}
   const ref=db.doc("days/"+d+"/meta/dsale");let ex=null,off=false;
@@ -159,9 +164,9 @@ SDM.loadDay=async function(d,force){if(!force&&DS[d])return DS[d];const db=DB(),
   if(!off){try{bills=(await db.collection("days/"+d+"/bills").get({source:"server"})).docs.map(x=>x.data());SDM.reads.bills+=bills.length}catch(e){off=true}}
   if(bills==null){try{bills=window.SRR&&SRR.dayBills?await SRR.dayBills(d):[]}catch(e){bills=[]}}  /* बिना सर्वर: दिखाओ, लिखो/याद मत रखो */
   const s=SDM.daySum(bills),x=dsPut(d,s,!off);if(!pers&&!off&&s.n>0)ySet(d,s);
-  if(!off&&pers&&s.n>0&&(!ex||!(n(ex.n)>0)||(force&&n(ex.n)!==s.n)||(own()&&!ex.a))){try{await ref.set({v:1,q:s.q,n:s.n,...(own()?{a:s.a}:{}),ts:Date.now(),...WHO()});SDM.writes.dsale++}catch(e){}}
+  if(!off&&pers&&s.n>0&&(!ex||!(n(ex.n)>0)||(force&&n(ex.n)!==s.n)||(own()&&!ex.a))){try{await ref.set({v:1,q:s.q,n:s.n,b:s.b||{},...(own()?{a:s.a}:{}),ts:Date.now(),...WHO()});SDM.writes.dsale++}catch(e){}}
   /* सिर्फ़ ≤ आज−2; पहले से हो तो नहीं (पुराना खाली doc = ठीक करो; मालिक का 🔄 = बिल-गिनती बदली हो तो; मालिक के फोन पर ₹ न हो तो एक बार) */
-  return x};
+  return x}
 let LD=null;SDM.prog="";
 SDM.loadSales=function(force){if(LD&&!force)return LD;LD=(async()=>{const L=SDM.days(),cut=DCUT();Object.keys(DS).forEach(d=>{if(d>cut&&DS[d]&&!DS[d].t)delete DS[d]});/* पुराने ऐप ने कल का भी याद रखा था */const miss=L.filter(d=>!DS[d]);let k=0;if(miss.length)SDM.prog="0/"+miss.length;
     for(let i=0;i<miss.length;i+=4){await Promise.all(miss.slice(i,i+4).map(d=>SDM.loadDay(d).catch(()=>null)));k+=Math.min(4,miss.length-i);SDM.prog=k+"/"+miss.length;

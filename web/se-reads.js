@@ -14,7 +14,9 @@ const SRD=window.SRD={LIM:{r:50000,w:20000}};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=n=>{try{return Math.round(+n||0).toLocaleString("en-IN")}catch(e){return String(Math.round(+n||0))}};
 /* Firebase का दिन: प्रशांत समय (PST/PDT) की तारीख */
-SRD.qday=function(now){const t=now||Date.now();try{const s=new Date(t).toLocaleDateString("en-CA",{timeZone:"America/Los_Angeles"});if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s}catch(e){}
+/* ⚡ 24-12: हर पढ़ाई/लिखाई पर Intl से तारीख़ बनती थी (सस्ते फ़ोन पर हर बिल में 40 ms) — एक मिनट तक वही */
+let QM={t:0,v:""};SRD.qday=function(now){if(!now&&QM.v&&Date.now()-QM.t<60e3)return QM.v;const v=qday0(now);if(!now)QM={t:Date.now(),v};return v};
+function qday0(now){const t=now||Date.now();try{const s=new Date(t).toLocaleDateString("en-CA",{timeZone:"America/Los_Angeles"});if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s}catch(e){}
   return new Date(t-8*36e5).toISOString().slice(0,10)};
 /* रास्ते से हिस्सा: तारीख → *, लंबी id → * (meta/settings/pub जैसे नाम वाले खाने रहते हैं) */
 const NAMED=/^(meta|settings|pub|ownerCfg|rulesv|days)$/;

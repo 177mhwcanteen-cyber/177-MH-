@@ -2102,8 +2102,8 @@ function codes(it){return String(it.barcode||"").split(/[,\s]+/).filter(Boolean)
    मालिक ने बाद में फिर छिपाया (hidTs > revTs) या ख़ुद बंद किया (rev:0) तो बंद ही रहे। */
 function reviveSave(it){try{if(S.demo||!S.db||!it)return;const o={revTs:+it.revTs||Date.now(),revBy:typeof biller==="function"?biller():"",revUid:S.uid||"",...(S.isOwner?{active:true,rev:0}:{rev:1})};
   S.db.collection("items").doc(it.id).set(o,{merge:true}).catch(e=>{try{SE.report&&SE.report(e,"revive")}catch(x){}})}catch(e){}}
-function revFix(d){if(d&&d.active===false&&d.rev===1&&!(+d.hidTs>(+d.revTs||0))){d.active=true;
-    if(S.isOwner&&!S.demo&&S.db){const D=revFix.d||(revFix.d=new Set());if(!D.has(d.id)){D.add(d.id);S.db.collection("items").doc(d.id).set({active:true,rev:0},{merge:true}).catch(()=>{D.delete(d.id)})}}}return d}
+function revFix(d,ro){if(d&&d.active===false&&d.rev===1&&!(+d.hidTs>(+d.revTs||0))){d.active=true;
+    if(!ro&&S.isOwner&&!S.demo&&S.db){const D=revFix.d||(revFix.d=new Set());if(!D.has(d.id)){D.add(d.id);S.db.collection("items").doc(d.id).set({active:true,rev:0},{merge:true}).catch(()=>{D.delete(d.id)})}}}return d}
 async function reviveByCode(code,f0){const V=window.SE&&SE.codeVariants?SE.codeVariants(code):[String(code||"").trim()];
   let it=f0&&f0.active===false?f0:null;if(!it)for(const v of V){it=S.items.find(i=>i.active===false&&(i.id==="b"+v||codes(i).includes(v)));if(it)break}
   if(!it&&window.SPN&&SPN.find){const x=SPN.find(code);if(x){const e=item(x.id);if(e&&e.active===false)it=e}}
@@ -3043,7 +3043,7 @@ document.addEventListener("click",async e=>{
 /* ⏱️ 20-11-2026: ऐप खुलने का समय नापो (सामान की सूची पहली बार आने तक) — आख़िरी 10 बार इसी फोन में, 8 सेकंड से ज़्यादा तो Sentry में।
    इसी से पता चलेगा कि "देर से न खोलें तो ऐप धीमा" असल में कहाँ अटकता है (नेट / Firebase / फोन)। */
 function bootMark(s){if(bootMark.done)return;bootMark.done=1;try{const t=Math.round(performance.now()),c=!!(s&&s.metadata&&s.metadata.fromCache);
-  const L=JSON.parse(localStorage.getItem("se_boot")||"[]").slice(-9);L.push({t,c,n:S.items.length,d:Date.now(),on:navigator.onLine});localStorage.setItem("se_boot",JSON.stringify(L));
+  const L=JSON.parse(localStorage.getItem("se_boot")||"[]").slice(-9);L.push({t,c,f:S._fast&&!S._itFirst?1:0,n:S.items.length,d:Date.now(),on:navigator.onLine});localStorage.setItem("se_boot",JSON.stringify(L));
   if(t>8000&&window.SEW)SEW.report("ऐप धीमा खुला: "+(t/1000).toFixed(1)+" सेकंड",{ms:t,cache:c,items:S.items.length,online:navigator.onLine,mem:navigator.deviceMemory||"",net:(navigator.connection||{}).effectiveType||""})}catch(e){}}
 function bootTxt(){try{const L=JSON.parse(localStorage.getItem("se_boot")||"[]");if(!L.length)return "";const a=L.map(x=>x.t/1000),avg=a.reduce((p,q)=>p+q,0)/a.length;
   return `⏱️ ऐप खुलने में: अभी ${a[a.length-1].toFixed(1)} से. · औसत ${avg.toFixed(1)} से. (${L.length} बार)`}catch(e){return ""}}
@@ -3123,8 +3123,23 @@ function loadDemo(){
   S.parties=[{id:"jco",name:"JCO मेस",phone:""},{id:"officers",name:"अफसर मेस",phone:""}];
   S.settings={upi:"",payee:"177 Wet Canteen",insts:["15 भैरव कैंटीन","मारवाड़ रसोई (होटल)","अमूल स्टोर"]};
 }
+/* 📦 सामान + स्टॉक (और बाद में Firestore वाली फोटो) — ऐप खुलते ही सबसे पहले */
+const _hiCmp=new Intl.Collator("hi").compare;/* ⚡ 24-12: localeCompare(…,"hi") हर बार नया कोलेटर बनाता था — 1,550 सामान की छँटाई सस्ते फ़ोन पर 1 से.+ */
+function bootItems(){
+  const sortItems=a=>a.sort((x,y)=>(x.order??999)-(y.order??999)||_hiCmp(x.name,y.name));
+  /* ⚡ 07-12 (पूरी-जाँच): खेप चढ़ते समय 100+ सामान एक साथ लिखे जाते हैं → हर एक पर 1500 सामान छँटना + पूरा बिल दोबारा (फोन अटकता था)।
+     अब पहली बार तुरंत, बाद के बदलाव 60ms में जोड़कर एक बार */
+  const show=(L,s,ro)=>{S.items=L;bootMark(s);if(window.SR)SR.addVirtual();if(window.SSX)SSX.merge();if(!ro&&S.isOwner&&window.SF&&S.items.some(i=>!i.plu&&!i.virtual))SF.ensurePLU();S.cart.forEach(l=>{const it=item(l.id);if(it&&!l.changed&&!l.free&&!l.pcs){l.board=priceOf(it);l.rate=l.board;l.cost=+it.cost||0;l.amt=r2(l.qty*l.rate)}});paneSoon();renderCart()};
+  let ph=0;const photos=()=>{if(ph)return;ph=1;setTimeout(()=>SE.watchPhotos(()=>paneSoon()),1500)};setTimeout(photos,20000);
+  const _itApply=s=>{show(sortItems(s.docs.map(d=>revFix({id:d.id,...d.data()}))),s);photos();if(SDL.fastSoon)SDL.fastSoon();
+    if(!_itApply.n){_itApply.n=1;try{const L=JSON.parse(localStorage.getItem("se_boot")||"[]");if(L.length){L[L.length-1].r=Math.round(performance.now());localStorage.setItem("se_boot",JSON.stringify(L))}}catch(e){}}/* r = Firebase की असली सूची कब आई */};
+  /* पिछली बार की नकल (SDL.fastLoad) — असली सूची से पहले पहुँचे तभी */
+  if(SDL.fastLoad)SDL.fastLoad(S.uid).then(j=>{if(!j||S._itFirst)return;S._fast=j.ts;if(!Object.keys(S.pstock||{}).length)S.pstock=j.pstock||{};show(j.items.map(d=>revFix(d,1)),{metadata:{fromCache:true}},1)});
+  SDL.listen("items",s=>{if(!S._itFirst){S._itFirst=1;_itApply(s);return}S._itSnap=s;if(S._itT)return;S._itT=setTimeout(()=>{S._itT=0;_itApply(S._itSnap)},60)},()=>toast("सामान की लिस्ट लोड नहीं हुई"));
+  SDL.listen("pstock",s=>{S.pstock={};s.docs.forEach(d=>S.pstock[d.id]=d.data());S._pk1=1;if(SDL.fastSoon)SDL.fastSoon();billSoon();if(S.tab==="day")paneSoon()/* ⚡ 07-12: हर बिल पर पूरा दिन का हिसाब तुरंत नहीं — 40ms में जोड़कर एक बार */},()=>{});
+}
 async function boot(){
-  S.staff=lsGet("se_staff");S.view=lsGet("se_view")||"grid";S.sortTop=lsGet("se_sort")!=="0";try{S.top7=JSON.parse(lsGet("se_top7")||"{}")}catch(e){S.top7={}}try{S.bt=JSON.parse(lsGet("se_tabs")||"[]")}catch(e){S.bt=[]}
+  S.staff=lsGet("se_staff");S.view=lsGet("se_view")||"grid";S.sortTop=lsGet("se_sort")!=="0";try{S.top7=JSON.parse(lsGet("se_top7")||"{}")}catch(e){S.top7={}}try{const x=JSON.parse(lsGet("se_sold3")||"null");S.sold3=new Set(x&&x.ids||[])}catch(e){S.sold3=new Set()}try{S.bt=JSON.parse(lsGet("se_tabs")||"[]")}catch(e){S.bt=[]}
   try{const old=JSON.parse(lsGet("se_held")||"[]");old.forEach(h=>S.bt.push({mode:h.mode,partyId:h.partyId,inst:h.inst,cust:h.cust,cart:h.cart,ts:h.ts}));lsSet("se_held","[]")}catch(e){}
   if(!S.bt.length)S.bt=[blankTab()];loadTab(0);
   renderTabs();showTab();
@@ -3134,7 +3149,8 @@ async function boot(){
   S.user={id:async()=>fb.uid,isOwner:async()=>fb.isOwner,me:async()=>({id:fb.uid,name:fb.name})};
   SE._busy=()=>S.saving||cartTotal()>0;
   renderTabs();
-  SE.watchPhotos(()=>paneSoon());
+  /* ⚡ 24-12: Firebase की याद एक-एक करके पढ़ी जाती है — पहले सामान+स्टॉक, फिर बाकी; भारी "photos" सामान आने के बाद (पहले सबसे आगे थी) */
+  bootItems();
   if(window.SF)SF.onDb(db);
   if(window.SK)SK.onDb(db);
   if(S.isOwner)db.collection("staff").onSnapshot(s=>{S.staffDocs=s.docs.map(d=>({id:d.id,...d.data()}));setSoon()},()=>{});
@@ -3143,18 +3159,12 @@ async function boot(){
   setTimeout(()=>SE.checkUpdate(toast),4000);SE.autoUpdateLoop(toast);if(window.SM)SM.watch();SE.beforeUpdate=()=>{try{syncTab()}catch(e){}};
   if(S.isOwner&&!S.demo)setTimeout(autoNewData,6000);
   if(S.isOwner&&!S.demo&&window.SPK)setTimeout(()=>SPK.apply(),9000);
-  const sortItems=a=>a.sort((x,y)=>(x.order??999)-(y.order??999)||x.name.localeCompare(y.name,"hi"));
-  /* ⚡ 07-12 (पूरी-जाँच): खेप चढ़ते समय 100+ सामान एक साथ लिखे जाते हैं → हर एक पर 1500 सामान छँटना + पूरा बिल दोबारा (फोन अटकता था)।
-     अब पहली बार तुरंत, बाद के बदलाव 60ms में जोड़कर एक बार */
-  const _itApply=s=>{S.items=sortItems(s.docs.map(d=>revFix({id:d.id,...d.data()})));bootMark(s);if(window.SR)SR.addVirtual();if(window.SSX)SSX.merge();if(S.isOwner&&window.SF&&S.items.some(i=>!i.plu&&!i.virtual))SF.ensurePLU();S.cart.forEach(l=>{const it=item(l.id);if(it&&!l.changed&&!l.free&&!l.pcs){l.board=priceOf(it);l.rate=l.board;l.cost=+it.cost||0;l.amt=r2(l.qty*l.rate)}});paneSoon();renderCart()};
-  SDL.listen("items",s=>{if(!S._itFirst){S._itFirst=1;_itApply(s);return}S._itSnap=s;if(S._itT)return;S._itT=setTimeout(()=>{S._itT=0;_itApply(S._itSnap)},60)},()=>toast("सामान की लिस्ट लोड नहीं हुई"));
   db.doc("settings/main").onSnapshot(s=>{S.settings=s.exists?s.data():{};if(window.SDL)SDL.sync();try{if(window.SE&&SE.prnRelease)SE.prnRelease(S.settings.prnWant)}catch(e){}checkLock();if(s.exists&&S.isOwner&&window.SF&&SF.lblPush)SF.lblPush();if(S.tab!=="set")paneSoon()});
   if(S.isOwner)db.collection("presence").onSnapshot(s=>{S.presence=s.docs.map(d=>d.data());if(S.tab==="bills"&&!paneTyping($("#p-bills")))renderBills()},()=>{});
   setTimeout(()=>{flushOutbox();beat();netbar()},1500);
   if(S.isOwner)setTimeout(()=>guardQ(guardInit),2500);
   SDL.listen("parties",s=>{const all=s.docs.map(d=>({id:d.id,...d.data()}));S.parties=all.filter(p=>!p.deleted);S.partiesDel=all.filter(p=>p.deleted);if(window.SR&&SR.watchDel)SR.watchDel(S.partiesDel);paneSoon()});
   SDL.listen("ledger",s=>{S.ledger=s.docs.map(d=>({id:d.id,...d.data()}));paneSoon();if(S.isOwner)guardQ(guardLedger)});
-  SDL.listen("pstock",s=>{S.pstock={};s.docs.forEach(d=>S.pstock[d.id]=d.data());billSoon();if(S.tab==="day")paneSoon()/* ⚡ 07-12: हर बिल पर पूरा दिन का हिसाब तुरंत नहीं — 40ms में जोड़कर एक बार */},()=>{});
   SDL.listen("customers",s=>{S.customers=s.docs.map(d=>({id:d.id,...d.data()}));billSoon()},()=>{});
   try{SDL.boot()}catch(e){}
   if(S.isOwner)db.collection("priceLog").orderBy("ts","desc").limit(30).onSnapshot(s=>{S.priceLog=s.docs.map(d=>d.data())},()=>{});
@@ -3164,9 +3174,15 @@ async function boot(){
 }
 async function loadTop7(){
   if(lsGet("se_top7d")===today()&&Object.keys(S.top7||{}).length)return;
-  try{const ds=[];for(let i=0;i<=14;i++){const x=new Date();x.setDate(x.getDate()-i);ds.push(today(x))}
-    const all=await Promise.all(ds.map(d=>S.db.collection("days/"+d+"/bills").get().then(q=>q.docs.map(x=>x.data())).catch(()=>[])));
-    const sc={};all.flat().forEach(b=>{if(b.cancelled)return;const seen=new Set();(b.lines||[]).forEach(l=>{if(!seen.has(l.id)){seen.add(l.id);sc[l.id]=(sc[l.id]||0)+1}})});
+  try{const sc={},ds=[];for(let i=0;i<=14;i++){const x=new Date();x.setDate(x.getDate()-i);ds.push(today(x))}
+    /* 🔥 24-12 (महा-सुधार): बीते दिन = दिन का सार (meta/dsale, 1 पढ़ाई, फिर फ़ोन की याद — SDM.loadDay); आज = पहले से खुले बिल। पहले हर फ़ोन रोज़ 15 दिन के सारे बिल पढ़ता था */
+    const put=(o,cap)=>Object.entries(o||{}).forEach(([id,q])=>{const v=cap?Math.min(10,Math.ceil(+q||0)):+q||0;if(v>0)sc[id]=(sc[id]||0)+v}),cnt=L=>{const c={};L.forEach(b=>{if(b&&!b.cancelled)new Set((b.lines||[]).map(l=>l.id)).forEach(id=>{c[id]=(c[id]||0)+1})});return c};
+    const rec=new Set();
+    if(window.SDM&&SDM.loadDay){if(S.billsDate===today()){const c=cnt(S.dayBills||[]);put(c);Object.keys(c).forEach(k=>rec.add(k))}
+      for(let k=1;k<ds.length;k+=4)await Promise.all(ds.slice(k,k+4).map(async(d,j)=>{const x=await SDM.loadDay(d).catch(()=>null);if(!x)return;x.b?put(x.b):put(x.q,1);if(k+j<=3)Object.keys(x.q||{}).forEach(id=>rec.add(id))}));
+      try{SDM.keep&&SDM.keep()}catch(e){}}
+    else{const all=await Promise.all(ds.map(d=>S.db.collection("days/"+d+"/bills").get().then(q=>q.docs.map(x=>x.data())).catch(()=>[])));put(cnt(all.flat()))}
+    if(rec.size){S.sold3=rec;lsSet("se_sold3",JSON.stringify({d:today(),ids:[...rec]}))}
     if(Object.keys(sc).length){S.top7=sc;lsSet("se_top7",JSON.stringify(sc));lsSet("se_top7d",today());if(S.tab==="bill"&&!$("#p-bill").contains(document.activeElement))renderBill()}
   }catch(e){}
 }

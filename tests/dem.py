@@ -74,7 +74,7 @@ async def main():
           for(const [id,x] of Object.entries(P))Object.assign(item(id),x);for(const [id,q] of Object.entries(Q))S.pstock[id]={...(S.pstock[id]||{}),qty:q};
           for(let k=1;k<=30;k++){const d=da(k);await S.db.doc('days/'+d+'/bills/T'+k).set({no:'T'+k,date:d,by:'own',lines:[{id:'k1001',qty:2,rate:120,amt:240},{id:'k1004',qty:1,rate:120,amt:120}],total:360})}
           await S.db.doc('days/'+da(3)+'/meta/dsale').set({v:1,q:{k1001:2,k1004:1},a:{k1001:240,k1004:120},n:1,keep:1});
-          window.__MOCK_READS=[];localStorage.removeItem('sdm_ds');localStorage.removeItem('sdm_y');
+          window.__MOCK_READS=[];localStorage.removeItem('sdm_ds');localStorage.removeItem('sdm_y');Object.assign(SDM.reads,{dsale:0,bills:0});/* 24-12: ऐप खुलते ही बेस्टसेलर-क्रम (loadTop7) भी यही सार पढ़ता है — यहाँ सिर्फ़ माँग-सूची की पढ़ाई गिनो */
           /* 🔍 पॉपअप → तीसरा खाना */
           S.tab='bill';showTab();await W(300);document.querySelector('#btabs [data-sbbjp]').click();await W(150);
           o.jo=[...document.querySelectorAll('#sheet .sbb-jpop [data-sbbjo]')].map(b=>b.dataset.sbbjo);document.querySelector('#sheet [data-sbbjo="dm"]').click();

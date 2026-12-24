@@ -86,7 +86,7 @@ SPH.isShop=i=>SPH.has(i)&&i.photoSrc==="shop"&&!i.photoOk&&!["mithai","fast"].in
 /* जिनकी असली फोटो चाहिए: ① फोटो नहीं ② खराब/धुंधली ③ दुकान में खींची (पैकेट) */
 SPH.need=()=>{const A=S.items.filter(pub),r=[];A.forEach(i=>{if(!SPH.has(i))r.push({i,w:0});else if(SPH.isBad(i))r.push({i,w:1});else if(SPH.isShop(i))r.push({i,w:2})});return r};
 SPH.scan=async function(){const A=S.items.filter(i=>pub(i)&&SPH.has(i)),q=qGet();let k=0,bad=0;
-  for(const i of A){const u=SE.photoSrc(i);const v=/^data:/.test(u)?String(u).length:String(u).split("?")[1]||u;if(!(q[i.id]&&q[i.id].v===v)){try{const r=await SPH.score(u);q[i.id]={v,why:r.why,s:r.sharp}}catch(e){}}
+  for(const i of A){const u=String((SE.photoRaw||SE.photoSrc)(i)||"");/* 24-12: पहचान असली पते से (blob हर बार अलग → हर बार सब दोबारा जाँचता था) */const v=/^data:/.test(u)?String(u).length:String(u).split("?")[1]||u;if(!(q[i.id]&&q[i.id].v===v)){try{const r=await SPH.score(window.SPV&&SPV.src&&!/^data:/.test(u)?await SPV.src(i):u);q[i.id]={v,why:r.why,s:r.sharp}}catch(e){}}
     if(q[i.id]&&q[i.id].why)bad++;if(++k%25===0){toast(`🔍 ${k}/${A.length} जाँची…`);await new Promise(r=>setTimeout(r,0))}}
   LSx.set(QK,JSON.stringify(q));return {n:A.length,bad}};
 async function mark(id,p){const it=item(id);if(!it)return;Object.assign(it,p);if(!S.demo&&S.db)try{await S.db.doc("items/"+id).update(p)}catch(e){toast("सेव नहीं हुआ")}}

@@ -81,6 +81,9 @@
 | साथी-निगरानी (`se-saathi.js` SSW) | `saathi.py` |
 | चार काम 01-12 (गल्ला-घंटी, छोटी पर्ची, se-claude SCL) | `chaar.py` |
 | 🧾 बिल-डाक (`se-dak.js` SDAK: बिलिंग फ़ोन से पूरे दिन के बिल, बीते दिन पक्के, फ़ोनों का हाल; `scripts/claude_box.py` dak; हिसाब-रिपो `scripts/bill_dak.py`) | `dak.py` (+ हिसाब-रिपो `bill_dak.py --test`) |
+| 🖨️ रुकी पर्ची (`se-prnq.js` SPQ, `SE._prnWait`, `printBill` की गलती) | `prnq.py` + `prnkeep.py` + `tokprn.py` |
+| 🏠 ग्राहक-पेज का होम (खोज सब दुकानों में, श्रेणी-टाइल `homeCats`, एक कार्ड बदलना `touchCard`, `mukhya.json`), `SON.inStock` | `dukan.py` (+ `khoj.py`, `stores.py`, `rank.py`) |
+| ⚡ ऐप तुरंत खुलना (`se_role`, `SDL.fastLoad/fastSave`, `bootItems`, `SDL.listen` base) | `turant.py` (+ `delta.py`, `saathi.py`) |
 | ♻️ बंद सामान स्कैन से चालू (`reviveByCode`, `revFix`, `rev:1`) | `revive.py` + `pehchan.py` |
 | धीमे फ़ोन की रफ़्तार | `perf.py` (6× धीमा CPU) |
 

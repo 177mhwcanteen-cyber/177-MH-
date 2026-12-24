@@ -113,7 +113,7 @@ async def main():
           const t=L[2];document.querySelector(`[data-spctap="${t.id}"]`).click();await W(150);
           o.open=!!document.querySelector(`[data-spcrow="${t.id}"] .spc-x`)&&!!document.getElementById('rnRk')&&!!document.querySelector('[data-spcph]');
           document.getElementById('rnMrp').value='30';document.getElementById('rnRk').value='11-3';document.querySelector(`[data-spcsave="${t.id}"]`).click();await W(700);
-          o.saved=[t.mrp,t.rack];o.gone=!document.querySelector(`[data-spcrow="${t.id}"]`);o.next=SPC.openId;
+          {const t1=item(t.id);o.saved=[t1.mrp,t1.rack]}/* 24-12: सूची ताज़ा हो जाए तो t पुराना object */o.gone=!document.querySelector(`[data-spcrow="${t.id}"]`);o.next=SPC.openId;
           o.fix=(window.SUD&&SUD.log||[]).filter(e=>e.id===t.id).map(e=>e.k).sort();
           o.dn=(document.querySelector('.spc-dn')||{}).textContent||'';
           const q=L[0];const qi=document.querySelector(`[data-spcmrp="${q.id}"]`);o.quick=!!qi;

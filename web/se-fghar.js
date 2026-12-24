@@ -19,7 +19,7 @@ const REPO=(((window.SE_CONFIG||{}).apk||{}).repo)||"177mhwcanteen-cyber/177-MH-
 const CB="https://raw.githubusercontent.com/"+REPO+"/foto-gallery/g/";
 const PB=()=>{const u=(window.SE_CONFIG||{}).updateUrl||"";return /^https?:/.test(u)&&!(location.href.indexOf(u)===0)?u.replace(/\/?$/,"/"):""};/* order/g सिर्फ़ वेबसाइट (Pages) पर है, APK के अंदर नहीं */
 const SRC={a:"ऐप वाली",g1:"ऑनलाइन आगे",g2:"ऑनलाइन पीछे",old:"पुरानी ऐप",c:"GitHub नई"};
-let FG={},GI=null,GM=null,FGL=null,loaded=0,saveT=0,dirty=0;
+let FG={},GI=null,GM=null,FGL=null,MKF=null,loaded=0,saveT=0,dirty=0;
 const F={f:"all",q:"",rack:"",shown:12,sel:{},back:null};
 SFG.ok=()=>typeof S!=="undefined"&&(S.isOwner||S.demo);
 /* सामान-सूची (रैक के क्रम में) */
@@ -32,7 +32,8 @@ SFG.keys=function(i){const id=i.id,K=[];
   const n=Math.min(+((GI||{})[id])||0,2);for(let k=1;k<=n;k++)K.push("g"+k);
   if(GM&&Array.isArray(GM.old)&&GM.old.includes(id))K.push("old");
   ((FGL||{})[id]||[]).forEach(n=>K.push("c"+n));
-  if(n&&!(GM&&Array.isArray(GM.pehle)&&GM.pehle.includes(id))&&K[0]==="a"&&K.includes("g1")){/* 15-12: आगे वाली ऑनलाइन मुख्य, ऐप वाली बाद में (अपवाद "pehle") */K.splice(0,1);K.splice(1,0,"a")}
+  /* 24-12: ⭐ वही जो ग्राहक की टाइल पर सच में दिखती है — order/mukhya.json (नहीं तो ऐप वाली); सूची न मिले तो पुराना नियम */
+  if(n&&(MKF?!!MKF[id]:!(GM&&Array.isArray(GM.pehle)&&GM.pehle.includes(id)))&&K[0]==="a"&&K.includes("g1")){/* 15-12: आगे वाली ऑनलाइन मुख्य, ऐप वाली बाद में (अपवाद "pehle") */K.splice(0,1);K.splice(1,0,"a")}
   return K};
 SFG.url=function(i,k,big){const id=encodeURIComponent(i.id);
   if(k==="a")return window.SE&&SE.photoSrc?SE.photoSrc(i):"";
@@ -48,7 +49,7 @@ const tay=i=>!!(FG[i.id]&&FG[i.id].t);
 const stk=i=>{const q=S.pstock&&S.pstock[i.id];return q&&q.qty!=null?+q.qty:null};
 async function load(){if(loaded)return;loaded=1;
   const gj=async u=>{try{const r=await fetch(u,{cache:"no-cache"});return r.ok?await r.json():null}catch(e){return null}};
-  const [a,b,c]=await Promise.all([gj(PB()+"order/g/index.json"),gj(PB()+"order/g/meta.json"),gj(PB()+"order/fghar.json")]);GI=a||{};GM=b||{};FGL=c||{};
+  const [a,b,c,m]=await Promise.all([gj(PB()+"order/g/index.json"),gj(PB()+"order/g/meta.json"),gj(PB()+"order/fghar.json"),gj(PB()+"order/mukhya.json")]);GI=a||{};GM=b||{};FGL=c||{};MKF=m&&m.m||null;
   try{const L=JSON.parse(localStorage.getItem("sfg_j")||"null");if(L)FG=L}catch(e){}
   if(!S.demo&&S.db)try{const d=await S.db.doc("pub/fotoGhar").get();const j=d.exists&&d.data().j;if(j)FG=Object.assign({},FG,JSON.parse(j))}catch(e){}}
 function save(){dirty=1;try{localStorage.setItem("sfg_j",JSON.stringify(FG))}catch(e){}clearTimeout(saveT);saveT=setTimeout(async()=>{dirty=0;if(S.demo||!S.db)return;

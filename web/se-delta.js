@@ -57,15 +57,15 @@ SDL.listen=function(col,fn0,err){const db=S.db;let un=null,dead=0;
   const full=why=>{SDL.mode[col]="पूरा"+(why?" ("+why+")":"");return db.collection(col).onSnapshot(s=>{
       SDL.raw[col]=s.docs;SDL.count(col,served(s));if(!(s.metadata&&s.metadata.fromCache)){LS.s("sdl_f_"+col,Date.now());LS.s("sdl_n_"+col,s.docs.length)}fn(s)},err)};
   if(!SDL.useDelta())return full("");
-  const M=new Map();let fell=0;
-  const emit=meta=>{const del=SDL.dels,docs=[];M.forEach((d,id)=>{if(!del[col+"/"+id])docs.push(d)});SDL.raw[col]=docs;
+  const M=new Map();let fell=0,base=0;/* 24-12: फ़ोन की याद पूरी पढ़े बिना कभी खाली सूची न भेजो — sdlDel की खबर पहले आ जाए तो ऐप "0 सामान" के साथ खुलता था (Sentry MH177-CANTEEN-9: items 0) */
+  const emit=meta=>{if(!base)return;const del=SDL.dels,docs=[];M.forEach((d,id)=>{if(!del[col+"/"+id])docs.push(d)});SDL.raw[col]=docs;
     fn({docs,size:docs.length,empty:!docs.length,metadata:meta||{fromCache:false,hasPendingWrites:false},docChanges:()=>[],forEach:f=>docs.forEach(f),_sdl:1})};
   SDL._emit[col]=()=>emit();
   Promise.resolve().then(()=>db.collection(col).get({source:"cache"})).then(c=>{if(dead)return;
     const docs=(c&&c.docs)||[],n=+LS.g("sdl_n_"+col)||0,f=+LS.g("sdl_f_"+col)||0;
     if(!docs.length||docs.length<n*0.9||Date.now()-f>SDL.FULLDAYS*864e5){un=full(!docs.length?"याद खाली":docs.length<n*0.9?"याद कम":"3 दिन");return}
     let mx=0;docs.forEach(d=>{M.set(d.id,d);const u=+((d.data()||{}).uts)||0;if(u>mx)mx=u});
-    SDL.mode[col]="बदला ही";emit({fromCache:true,hasPendingWrites:false});
+    SDL.mode[col]="बदला ही";base=1;emit({fromCache:true,hasPendingWrites:false});
     un=db.collection(col).where("uts",">",Math.max(0,mx-SDL.MARGIN)).onSnapshot(s=>{
       (s.docs||[]).forEach(d=>M.set(d.id,d));SDL.count(col,served(s));LS.s("sdl_n_"+col,Math.max(n,M.size));emit(s.metadata)},e=>{if(!dead&&!fell){fell=1;un=full("गलती")}});
   }).catch(()=>{if(!dead)un=full("याद नहीं")});
@@ -109,6 +109,21 @@ SDL.open=function(){try{const r=SDL.reads||{};const rows=SDL.COLS.map(c=>`<tr><t
   <div class="srp-btns" style="margin-top:12px"><button class="big ghost" onclick="SDL.fresh()">🔄 सामान पूरा ताज़ा करें</button>${S.isOwner?`<button class="big" onclick="SDL.tryOn().then(()=>SDL.open())">🔁 फिर जाँचें</button>`:""}</div>`)}catch(e){}};
 
 /* शुरू: listeners index.html से (SDL.listen); यहाँ — मिटाए-निशान, घड़ी, मालिक की जाँच हर 30 मिनट */
+/* ---------- 4. ⚡ तुरंत खुलना (24-12-2026, महा-सुधार) ----------
+   नापा: 177 का बिलिंग फ़ोन (2 GB) 8–19 सेकंड में सामान दिखाता था — Firebase की अपनी याद से 1,550 सामान + स्टॉक + फोटो पढ़ना सस्ते फ़ोन पर धीमा है।
+   अब सामान + स्टॉक की एक छोटी नकल (Cache Storage में एक फ़ाइल, सिर्फ़ इसी खाते की) ख़ाली समय में रखी जाती है और खुलते ही वही दिखे;
+   Firebase की असली सूची आते ही उसकी जगह ले लेती है। नकल सिर्फ़ दिखाने/बिल बनाने के लिए — उससे कोई लिखाई (PLU, ग्राहक-पेज) नहीं होती। */
+SDL.FAST="se-fast-1";const FU="/__se_fast.json",fOk=()=>!!(window.caches&&caches.open);
+SDL.fastLoad=async function(uid){try{if(!fOk()||!uid)return null;const c=await caches.open(SDL.FAST),r=await c.match(FU);if(!r)return null;const j=await r.json();
+    if(!j||j.v!==1||j.uid!==uid||j.org!==((window.SE_CONFIG||{}).org||"")||!(Date.now()-j.ts<14*864e5)||!Array.isArray(j.items)||!j.items.length)return null;return j}catch(e){return null}};
+let fT=0,fAt=0,fDirty=0;
+SDL.fastSave=async function(){fT=0;try{if(!fOk()||!hasS()||S.demo||!S.uid||!S._itFirst||!S._pk1||!(S.items||[]).length)return false;
+    const items=S.items.filter(i=>i&&i.id&&!i.virtual&&!i.sx).map(i=>{const {_oc,...o}=i;return o}),c=await caches.open(SDL.FAST);
+    await c.put(FU,new Response(JSON.stringify({v:1,uid:S.uid,org:(window.SE_CONFIG||{}).org||"",ts:Date.now(),items,pstock:S.pstock||{}}),{headers:{"Content-Type":"application/json"}}));fAt=Date.now();fDirty=0;return true}catch(e){return false}};
+/* बदलाव के बाद: 5 मिनट में ज़्यादा से ज़्यादा एक बार, जब बिल न बन रहा हो; ऐप पीछे जाए तो तुरंत */
+SDL.fastSoon=function(){fDirty=1;if(fT)return;fT=setTimeout(()=>{fT=0;const busy=hasS()&&(S.saving||(S.cart||[]).length);if(busy){SDL.fastSoon();return}(window.requestIdleCallback||(f=>setTimeout(f,50)))(()=>SDL.fastSave(),{timeout:4000})},Math.max(20e3,3e5-(Date.now()-fAt)))};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&fDirty&&Date.now()-fAt>60e3)SDL.fastSave()});
+
 SDL.boot=function(){if(SDL._boot||!hasS()||!S.db||S.demo)return;SDL._boot=1;SDL.watchDel();setTimeout(SDL.clock,6000);
   setTimeout(()=>SDL.tryOn(),45000);setInterval(()=>{if(!document.hidden)SDL.tryOn()},30*60e3)};
 const addAct=()=>{if(!window.SMN||!SMN.ACTS||SMN.ACTS.some(a=>a.k==="sdl"))return;

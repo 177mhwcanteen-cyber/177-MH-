@@ -20,8 +20,17 @@ async def main():
         assert o["blob"]=="blob:" and o["inC"],o
         net["on"]=False
         await pg.reload();await pg.wait_for_function("window.SPV&&SPV.ready",timeout=15000)
-        o=await pg.evaluate("u=>({b:(SPV.url.get(u)||'').slice(0,5),src:SE.photoSrc({id:'x1',ph:'a1'})})",U)
-        assert o["b"]=="blob:",o
+        # 24-12: खुलते ही सिर्फ़ सूची (known) — फोटो स्क्रीन पर माँगते ही डिस्क से, बिना नेट; तब तक पारदर्शी बिंदु, नेट वाला पता कभी नहीं
+        h0=net["hits"]
+        o=await pg.evaluate("""async u=>{const W=ms=>new Promise(r=>setTimeout(r,ms));SPV.raw=(f=>it=>it&&it.id==='x1'?u:f(it))(SPV.raw);const k=SPV.need(u),d=document.createElement('div');d.innerHTML='<i class="phbg"></i><img src="'+k+'">';document.body.appendChild(d);
+          const o={known:SPV.known.has(u),eager:SPV.url.has(u),k:k.slice(0,22)};await W(500);const im=d.querySelector('img');o.src=im.src.slice(0,5);o.nat=im.naturalWidth;o.bg=d.querySelector('.phbg').style.backgroundImage.slice(5,10);o.src2=(await SPV.src({id:'x1'})).slice(0,5);d.remove();return o}""",U)
+        assert o["known"] and not o["eager"] and o["k"]=="data:image/gif;base64," and o["src"]=="blob:" and o["nat"]>0 and o["bg"]=="blob:" and o["src2"]=="blob:" and net["hits"]==h0,o
+        # 24-12: कमज़ोर फ़ोन पर भी पूरी भराई — एक-एक, ज़्यादा बिकने वाली पहले; बिल बन रहा हो या स्क्रीन छू रहे हों तो नहीं
+        net["on"]=True
+        o=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),o={},D=Date.now;SHL.weak=()=>true;SPV.STEP=40;const raw=SPV.raw;SPV.raw=it=>it&&/^wk/.test(it.id)?'https://pv.test/p/'+it.id+'.jpg?v=1':'';const I=S.items;S.items=[1,2,3].map(k=>({id:'wk'+k,name:'W'+k,active:true}));S.top7={wk2:9,wk1:3};S._itFirst=1;const got=[],g=SPV.get;SPV.get=u=>{got.push(u.split('/').pop().slice(0,3));return g(u)};
+          S.cart.push({id:'q',name:'Q',unit:'pc',qty:1,rate:1,amt:1});SPV.fill();await W(300);o.busy=got.length;S.cart.length=0;await W(300);o.touch=got.length;Date.now=()=>D()+20000;await W(700);o.got=got.slice();o.st=SPV.stat();Date.now=D;S.items=I;SPV.raw=raw;SPV.get=g;SPV.STEP=1e9;return o}""")
+        assert o["busy"]==0 and o["got"][:3]==["wk2","wk1","wk3"] and o["st"]=={"have":3,"want":3},o
+        net["on"]=False
         # 18-12: सार्वजनिक सूची (pub/rates) में blob: कभी नहीं — असली पता
         r=await pg.evaluate("""()=>{const it=(S.items||[]).find(i=>i&&i.active!==false&&/^https?:/.test(String((SE.photoRaw||SE.photoSrc)(i)||"")));if(!it)return null;const u=SE.photoRaw(it);SPV.url.set(u,"blob:https://x/1");return {app:SE.photoSrc(it),pub:SON.rawPh(it)}}""")
         if r: assert r["app"].startswith("blob:") and not r["pub"].startswith("blob:") and r["pub"], r
