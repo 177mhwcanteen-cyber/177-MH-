@@ -299,7 +299,7 @@ SX.toolsHTML=function(){if(!S.isOwner)return "";const d=today(),pm=dayAdd(d.slic
   <div class="card2 sxc"><h3 style="margin:0 0 8px">🧰 मालिक के औज़ार</h3><div class="sx-tools">
     <button data-sxmonth="${cm}">📄<span>इस महीने का A4</span></button><button data-sxmonth="${pm}">📄<span>पिछला महीना A4</span></button>
     <button data-sxposter>🖼️<span>भाव-पोस्टर</span></button><button data-sxbk>📦<span>बैकअप फ़ाइल</span></button></div>
-    <p class="note" style="margin:6px 0 0">${ago==null?"⚠ बैकअप फ़ाइल अभी तक नहीं बनी — एक बार बनाकर Google Drive में रखें":ago>7?`⚠ आख़िरी बैकअप फ़ाइल ${ago} दिन पहले — नई बनाएँ`:`✓ आख़िरी बैकअप फ़ाइल ${ago?ago+" दिन पहले":"आज"}`} · रोज़ का बैकअप अपने-आप सर्वर पर</p>
+    <p class="note" style="margin:6px 0 0">${ago==null?"⚠ बैकअप फ़ाइल अभी तक नहीं बनी — एक बार बनाकर Google Drive में रखें":ago>7?`⚠ आख़िरी बैकअप फ़ाइल ${ago} दिन पहले — नई बनाएँ`:`✓ आख़िरी बैकअप फ़ाइल ${ago?ago+" दिन पहले":"आज"}`} · रोज़ का बैकअप अपने-आप सर्वर पर</p>${window.SBH?SBH.line():""}
     <h4 style="margin:10px 0 4px">📊 Vyapar / Excel फ़ाइल</h4><div class="bf-r"><label class="bf-d">से<input type="date" id="sxvF" value="${SX.vy.from}"></label><label class="bf-d">तक<input type="date" id="sxvT" value="${SX.vy.to}"></label></div>
     <div class="row2" style="margin-top:6px"><button class="big ghost" data-sxvy="sale">🧾 बिक्री फ़ाइल</button><button class="big ghost" data-sxvy="buy">🛒 खरीद फ़ाइल</button></div></div>
   ${SX.wasteHTML()}`};

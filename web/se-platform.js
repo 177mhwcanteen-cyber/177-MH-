@@ -620,7 +620,7 @@ SE._warmAt=0;
 SE.prnWarm=function(){try{if(!SE.isNative||!SE.printer||!SE.printer.addr||SE.printer.type==="tspl"||SE.printBusy)return false;
   const k=SE.prnKeep();if(!k)return false;const now=Date.now();if(now-SE._warmAt<20000)return false;SE._warmAt=now;
   if(!N.BtPrinter||typeof N.BtPrinter.warm!=="function")return false;
-  Promise.resolve(N.BtPrinter.warm({address:SE.printer.addr,keep:k})).catch(()=>{});return true}catch(e){return false}};
+  Promise.resolve(N.BtPrinter.warm({address:SE.printer.addr,keep:k})).then(r=>{if(r&&r.ok===false&&window.SPQ&&SPQ.pre)SPQ.pre(r.err)}).catch(()=>{});return true}catch(e){return false}};
 SE.prnPace=function(){const k=ls.get("se_prnPace")||"safe";return SE.PACE[k]||SE.PACE.safe};
 /* 🛡️ 06-12 (विक्रम जी: टोकन की जगह उल्टे-सीधे अक्षर, QR का नीचे का हिस्सा बिगड़ा): छपाई ख़त्म होते ही Bluetooth बंद → आख़िरी कुछ बाइट
    प्रिंटर तक पहुँचे ही नहीं → QR अधूरा → अगले काम (टोकन) की शुरुआत QR में खप गई, बाकी टोकन-तस्वीर अक्षर बनकर छपी।
@@ -649,7 +649,7 @@ SE.prnRelease=function(w){try{if(!w||!w.a||!w.ts||w.ts===SE._relSeen)return fals
   if(N.BtPrinter&&typeof N.BtPrinter.release==="function")Promise.resolve(N.BtPrinter.release({address:w.a})).catch(()=>{});return true}catch(e){return false}};
 SE._prnWait=async function(addr,tryP,e0){const t0=Date.now();let n=0,last=e0;
   /* 24-12 (महा-सुधार): कितना रुकें और क्या कहें — SPQ (se-prnq.js): अभी-अभी छपा था = दूसरा फ़ोन (90 से.); लंबे समय से नहीं छपा = 20 से.; पिछली बार भी नहीं जुड़ा = बिल्कुल नहीं (पर्ची "रुकी" में) */
-  const lim=window.SPQ&&SPQ.wait?SPQ.wait():SE.PRN_WAIT;if(!(lim>0))throw e0;
+  const lim=window.SPQ&&SPQ.wait?SPQ.wait(e0):SE.PRN_WAIT;if(!(lim>0))throw e0;
   SE.prnMsg(window.SPQ&&SPQ.waitMsg?SPQ.waitMsg():"प्रिंटर दूसरे फ़ोन से जुड़ा है, छप रहा है…");SE.prnAsk(addr);
   while(Date.now()-t0<lim){await new Promise(z=>setTimeout(z,SE.PRN_GAP[Math.min(n,SE.PRN_GAP.length-1)]));n++;SE.prnAsk(addr);
     try{const res=await tryP();if(res&&typeof res==="object"){res.wait=Date.now()-t0;res.tries=n}SE.prnMsg("✓ बिल छप गया");return res}

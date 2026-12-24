@@ -45,7 +45,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         ctx = await b.new_context(viewport={"width": 360, "height": 780}, service_workers="block", device_scale_factor=2)
-        await ctx.add_init_script("window.__rsClock='19:30';if(!sessionStorage.getItem('k')){sessionStorage.setItem('k','1');localStorage.clear();localStorage.setItem('mh_seg','\"rasoi\"');localStorage.setItem('mh_acc',JSON.stringify({nm:'Test',ph:'9876543210',ts:1}))}")
+        await ctx.add_init_script("window.__rsClock='19:30';Date.prototype.getHours=function(){return 19};if(!sessionStorage.getItem('k')){sessionStorage.setItem('k','1');localStorage.clear();localStorage.setItem('mh_seg','\"rasoi\"');localStorage.setItem('mh_acc',JSON.stringify({nm:'Test',ph:'9876543210',ts:1}))}")
         async def fs(route):
             u, m = route.request.url, route.request.method
             if m == "POST" and "/documents/orders" in u:

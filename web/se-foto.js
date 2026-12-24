@@ -18,7 +18,7 @@ SFT.list=function(f){f=f||F.f;if(!window.SPH||!SPH.need||typeof S==="undefined")
   return L.slice().sort((a,b)=>rkKey(a)-rkKey(b)||nm(a).localeCompare(nm(b)))};
 SFT.counts=function(){const c={none:0,bad:0,shop:0};if(!window.SPH||!SPH.need)return c;SPH.need().forEach(x=>{c[["none","bad","shop"][x.w]]++});return c};
 const find=()=>{const q=F.q.trim().toLowerCase();const L=SFT.list(q?"all":F.f);if(!q)return L;
-  return L.filter(i=>[i.name,i.short,i.hi,i.brand,i.code,i.barcode,i.bc,i.rack].some(v=>v&&String(v).toLowerCase().includes(q)))};
+  const H=L.filter(i=>[i.name,i.short,i.hi,i.brand,i.code,i.barcode,i.bc,i.rack].some(v=>v&&String(v).toLowerCase().includes(q)));return window.SKO?SKO.or(H,q,i=>L.includes(i)):H};
 const thumb=i=>{const s=window.SE&&SE.photoSrc?SE.photoSrc(i):"";return s?`<img class="sft-im" src="${E(s)}" alt="" loading="lazy">`:`<span class="sft-im sft-no" aria-hidden="true">📦</span>`};
 const bc=i=>i.barcode||i.bc||i.code||"";
 const rowsHTML=L=>L.length?`<div class="sft-l">${L.slice(0,150).map(i=>`<div class="sft-r" data-sftrow="${E(i.id)}">${thumb(i)}<div class="sft-m"><b>${E(nm(i))}</b><small>${rk(i)?"📍 "+E(rk(i))+" · ":""}${bc(i)?E(bc(i))+" · ":""}${i.mrp?"MRP ₹"+E(i.mrp):""}</small></div><button type="button" class="chip sft-cam" data-sftone="${E(i.id)}" aria-label="${E(nm(i))} की फ़ोटो खींचें">📷</button></div>`).join("")}${L.length>150?`<p class="note">और ${L.length-150} — खोज से ढूँढें</p>`:""}</div>`

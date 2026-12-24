@@ -63,6 +63,9 @@ async def main():
         await pg.wait_for_selector("#lock",state="hidden");await pg.wait_for_timeout(1200)
         await pg.evaluate("document.querySelectorAll('.pinlock,#sgNag,.sgnag').forEach(x=>x.remove());S.tab='bill';showTab()")
         await bill(pg,a["bc"],1)
+        # 🟢 24-12: ट्रे में सामान हो तो बिल के ऊपर कुछ नहीं खुलता, निशान भी नहीं लगता; ट्रे ख़ाली होते ही खुलता है
+        r=await pg.evaluate("(()=>{closeSheet&&closeSheet();S.tab='bill';SRP.NIGHT_H=0;localStorage.removeItem('se_night_st');S.cart.push({id:'zz',key:'zz',name:'X',unit:'pc',qty:1,rate:1,amt:1});SNT.staffAuto();const a=[!!document.querySelector('#sheet>*'),localStorage.getItem('se_night_st')];S.cart.length=0;return a})()")
+        assert r==[False,None],r
         await pg.evaluate("closeSheet&&closeSheet();SRP.NIGHT_H=0;localStorage.removeItem('se_night_st');SNT.staffAuto()");await pg.wait_for_timeout(400)
         txt=await pg.evaluate("SNT._st||''");print("साथी:",txt)
         if not txt: print("डीबग:",await pg.evaluate("JSON.stringify({own:!!S.isOwner,uid:S.uid,demo:S.demo,h:SRP.NIGHT_H,ls:localStorage.getItem('se_night_st')})"))

@@ -73,7 +73,7 @@ html body #bcust input{width:100%!important;min-width:0}
 /* दो पट्टियाँ (स्टॉक + तारीख) एक-दूसरे पर नहीं — तारीख वाली फोटो के नीचे छोटी पंक्ति */
 html body .grid:not(.rows) .card>.xp{position:static!important;align-self:flex-start;margin:3px 6px 0;display:inline-block;width:max-content;border-radius:6px}
 /* ── भुगतान शीट ── मुख्य बटन हमेशा नीचे दिखे */
-html body .sheet .sb-bot{position:sticky;bottom:0;z-index:3;background:var(--surface,#fff);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));margin-top:6px;box-shadow:0 -8px 16px -10px rgba(0,0,0,.18)}
+html body .sheet .sb-bot{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));z-index:3;background:var(--surface,#fff);padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px));margin-top:6px;box-shadow:0 -8px 16px -10px rgba(0,0,0,.18)}
 /* रद्द — ऊपर रहे पर शांत (गलती से न दबे) */
 html body .sheet .sb-cx{background:transparent!important;color:var(--muted)!important;border:1.5px solid var(--line)!important;font-size:12.5px!important;font-weight:700;padding:4px 10px!important;min-height:32px;border-radius:99px!important}
 /* QR के पास के ठप्पे छोटे, सीधे */
@@ -266,9 +266,6 @@ html body .sheet p.note:has(+ [data-prngo]){font-size:11px!important;opacity:.7}
 /* लॉगिन: अंक-पैड थोड़ा छोटा, सब ऊपर की खाली जगह में ठीक */
 html body #lock .pad button,html body #lock .pad [data-k]{min-height:58px}
 /* खोज में न मिला: "क्या आपका मतलब…" */
-html body .spl-sug{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 8px}
-html body .spl-sug b{width:100%;text-align:center;font-size:13px;color:var(--muted);font-weight:700}
-html body .spl-sug button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:700;min-height:36px}
 /* भुगतान शीट (अँधेरी थीम): बिल का कागज़ चमके नहीं — हल्की छाया */
 html[data-theme="dark"] body .paper.pp-c{box-shadow:0 0 0 1px #2a2d43}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .paper.pp-c{box-shadow:0 0 0 1px #2a2d43;filter:brightness(.96)}}
@@ -528,24 +525,7 @@ let scrT=0;window.addEventListener("scroll",()=>{const h=document.documentElemen
 function tabMark(){try{if(typeof S!=="undefined"&&S&&document.documentElement.dataset.tab!==S.tab)document.documentElement.dataset.tab=S.tab}catch(e){}}
 function zeroMarks(){$$(".ff-stat").forEach(k=>{const B=[...k.querySelectorAll("b")];k.classList.toggle("spl-z",B.length>0&&B.every(b=>/^[₹\s]*0(\.0+)?%?$/.test(b.textContent.trim())))});$$("#p-bills .kpis>div,#p-bills .kpi").forEach(k=>{const b=k.querySelector("b");k.classList.toggle("spl-z0",!!b&&/^₹?\s*0(\.0+)?$/.test(b.textContent.trim()))});$$("#p-udhar .kpi.hero").forEach(k=>{const b=k.querySelector("b");k.classList.toggle("spl-z",!!b&&/^₹\s*0(\.0+)?$/.test(b.textContent.trim()))})}
 
-/* "क्या आपका मतलब…" — खोज में कुछ न मिले तो मिलते-जुलते नाम (छोटी गलती/आधा शब्द) */
-function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
-  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
-function sugg(){try{
-  if(typeof S==="undefined"||S.tab!=="bill")return;const q=String(S.q||"").trim().toLowerCase();const g=$("#grid");if(!g)return;
-  const em=g.querySelector(":scope>.empty");const old=g.querySelector(".spl-sug");
-  if(!q||!em||q.length<2){if(old)old.remove();return}
-  if(old&&old.dataset.q===q)return;
-  const w=q.split(/\s+/).filter(x=>x.length>=2);const sc=[];
-  (S.items||[]).forEach(it=>{if(it.active===false)return;const nm=String(it.name||"").toLowerCase();const hi=String(it.hi||"");const words=nm.split(/[^a-z0-9]+/).filter(Boolean);
-    let best=9;w.forEach(x=>words.forEach(y=>{const d=lev(x,y.slice(0,Math.max(x.length,y.length>x.length+1?x.length+1:y.length)));if(d<best)best=d}));
-    if(hi&&w.some(x=>hi.includes(x)))best=0;if(best<=1||(best<=2&&q.length>=5))sc.push([best,it])});
-  sc.sort((a,b)=>a[0]-b[0]);const top=sc.slice(0,6);if(old)old.remove();if(!top.length)return;
-  const d=document.createElement("div");d.className="spl-sug";d.dataset.q=q;
-  d.innerHTML="<b>क्या आपका मतलब…</b>"+top.map(([,it])=>`<button type="button" data-splq="${String(it.name).replace(/"/g,"&quot;")}">${(window.SE&&SE.capNm?SE.capNm(it.short||it.name):it.name).replace(/</g,"&lt;")}</button>`).join("");
-  em.after(d)}catch(e){}}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-splq]");if(!b)return;const q=$("#q");if(!q)return;q.value=b.dataset.splq;q.dispatchEvent(new Event("input",{bubbles:true}))});
-
+/* 24-12 दौर 2: "क्या आपका मतलब…" वाले बटन हटे — मिलते-जुलते सामान अब सीधे टाइलों में (se-khoj.js), एक ही दबाव में बिल में */
 function boot(){tabMark();qMark();addCss();words();hdrH()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 /* 🏗️ 24-12 (महा-सुधार चरण 7) — कटी चीज़ें साफ़ */
@@ -573,6 +553,6 @@ html body .ff-sh.ff-sh:not(.dp-sh) .ff-t .ff-ph.ff-ph{width:auto!important;max-w
 `;(document.head||document.documentElement).appendChild(st)}
 window.addEventListener("resize",hdrH);
 /* हल्का: बहुत सारे बदलाव हों तो भी एक फ्रेम में एक बार */
-let raf=0;const tick=()=>{raf=0;tabMark();qMark();sugg();words();if(typeof S==="undefined"||S.tab!=="bill"||document.querySelector(".ff-stat"))zeroMarks();hdrH();if(SPL.after)try{SPL.after()}catch(e){}};
+let raf=0;const tick=()=>{raf=0;tabMark();qMark();words();if(typeof S==="undefined"||S.tab!=="bill"||document.querySelector(".ff-stat"))zeroMarks();hdrH();if(SPL.after)try{SPL.after()}catch(e){}};
 new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(tick)}).observe(document.body||document.documentElement,{childList:true,subtree:true});
 })();

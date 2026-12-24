@@ -245,7 +245,7 @@ function lineHTML(l){const g=gain(l.rate,l.mrp),dear=l.last&&num(l.rate)>l.last*
         <label class="mk-in mrp"><span>MRP</span><input data-f="mrp" inputmode="decimal" value="${esc(l.mrp)}" placeholder="0" aria-label="MRP"></label></div>${l.perOpen?`<label class="mk-cr">🧺 1 क्रेट/डिब्बे/कार्टन में <input data-f="per" inputmode="numeric" value="${perOf(l)||""}" placeholder="पीस"> पीस</label>`:""}</div>
     <div class="mk-am"><b>${rs(amt)}</b><button type="button" class="mk-x" data-del aria-label="${esc(l.name)} हटाएँ">✕</button></div></div>`}
 function searchHits(){const q=String(D.q||"").trim().toLowerCase();if(q.length<2)return "";
-  const hits=S.items.filter(i=>i.active!==false&&!i.virtual&&(i.name.toLowerCase().includes(q)||String(i.hi||"").includes(D.q.trim())||String(i.code||"")===q||String(i.barcode||"")===q)).slice(0,6);
+  const hits=S.items.filter(i=>i.active!==false&&!i.virtual&&(i.name.toLowerCase().includes(q)||String(i.hi||"").includes(D.q.trim())||String(i.code||"")===q||String(i.barcode||"")===q)).slice(0,6);if(!hits.length&&window.SKO)hits.push(...SKO.or([],q,i=>!i.virtual,6));
   return `<div class="mk-hits">${hits.map(i=>`<button type="button" data-hit="${esc(i.id)}">${tileHTML(i,"mini")}<span>${esc(SE.capNm(i.name))}</span></button>`).join("")}<button type="button" class="nw" data-hitnew>➕ "${esc(D.q.trim())}" नया</button></div>`}
 function draftHTML(){const L=D.lines,ai=D.ai,unm=L.filter(l=>l.ai&&!l.bar).length,pct=totPct();
   return `<div class="mk-bar1"><button class="mk-back" data-mkback aria-label="वापस">‹</button><div class="mk-id"><b>${esc(D.shop||"नई खरीद")}</b><span>${esc(D.no)} · ${D.loc?"📍✓":"📍✗"} · ${esc(biller())}</span></div>

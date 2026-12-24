@@ -222,6 +222,10 @@ def check():
             if x.get("cost") and x.get("sale") and float(x["sale"]) < float(x["cost"]): warn.append(f"खरीद से कम: {x['name']}")
             if x.get("rack") and not re.fullmatch(r"\d{1,2}-\d{1,2}", str(x["rack"])): warn.append(f"रैक ग़लत: {x['name']} '{x['rack']}'")
             if not x.get("ph"): warn.append(f"फोटो नहीं: {x['name']}")
+            elif not x.get("phid") and not os.path.exists(os.path.join(P, x["id"] + ".jpg")):  # 24-12: पैकेट पर पीस वाली फोटो का निशान था पर फ़ाइल नहीं → टाइल टूटी रहती थी
+                pc = os.path.join(P, str(x.get("packOf") or "") + ".jpg")
+                if x.get("packOf") and os.path.exists(pc): open(os.path.join(P, x["id"] + ".jpg"), "wb").write(open(pc, "rb").read()); print("🖼️", x["id"], "← पीस वाली फोटो")
+                else: warn.append(f"फोटो का निशान है पर फ़ाइल नहीं: {x['name']}")
             if len(x["name"]) > 24 and x.get("short", "") == x["name"][:24]: warn.append(f"छोटा नाम (short) कटा हुआ — खुद लिखो: {x['name']}")
             if x.get("mfr") and x["mfr"] not in cids: warn.append(f"🏭 कंपनी {x['mfr']} किसी खेप की companies में नहीं: {x['name']}")
             if x.get("sub") == "tob" and not x.get("secret"): warn.append(f"🔒 तम्बाकू पर secret कोड नहीं: {x['name']}")

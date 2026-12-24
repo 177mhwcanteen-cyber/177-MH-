@@ -85,7 +85,7 @@ async def main():
         await pg.evaluate("S.co=S.co||{};const b=document.querySelector('[data-pay=\"cash\"]');if(b)b.click()");await pg.wait_for_timeout(300)
         if os.environ.get("PERF_COUNT"): await pg.evaluate("__C={};window.__MOCK_LOG=[]")
         await prof_start(cdp);t0=await pg.evaluate("performance.now()")
-        await pg.evaluate("(document.querySelector('#sheet [data-save]')||document.querySelector('#sheet [data-sbok]')||{click:()=>saveBill()}).click()")
+        await pg.evaluate("(document.querySelector('#sheet [data-save]')||document.querySelector('#sheet [data-sbone],#sheet [data-sbok]')||{click:()=>saveBill()}).click()")
         await pg.wait_for_function("!S.saving&&S.cart.length===0",timeout=90000)
         R_["save"]=await pg.evaluate(f"performance.now()-{t0}");print("सेव (ms):",round(R_["save"]));
         if os.environ.get("PERF_COUNT"): await pg.wait_for_timeout(500);print("गिनती सेव:",await pg.evaluate("JSON.stringify(__C)"));print("लिखाई:",await pg.evaluate("JSON.stringify(__MOCK_LOG.reduce((a,p)=>(a[p]=(a[p]||0)+1,a),{}))"));await pg.evaluate("__C={}")

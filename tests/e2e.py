@@ -133,7 +133,7 @@ async def main():
         await pg.click("#cartbtn"); await pg.wait_for_timeout(400)
         await pg.screenshot(path=f"{SHOTS}/4-checkout.png")
         # 🧾 सब्ज़ी एक्सप्रेस वाला तरीका: बिल देखें = बिल पक्का सेव; फिर भुगतान चिप → ✓
-        await pg.wait_for_selector("[data-sbok]"); await pg.wait_for_timeout(500)
+        await pg.wait_for_selector("[data-sbone]"); await pg.wait_for_timeout(500)
         await pg.click('[data-sbpay="cash"]'); await pg.wait_for_timeout(150); await pg.click("[data-sbok]"); await pg.wait_for_timeout(1200)
         await pg.screenshot(path=f"{SHOTS}/5-after-save.png")
         bl = bills_of(await pg.evaluate("window.__MOCK__"))

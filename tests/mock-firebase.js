@@ -1,3 +1,5 @@
+/* 🌙 24-12: रात 10–12 के बीच चलने पर "आज का सार" अपने-आप खुलकर टेस्ट के क्लिक ढक देता था (charts/din) — टेस्ट में आज का दिखा हुआ मानो; night.py/rpt.py खुद निशान हटाकर जाँचते हैं */
+try{const _d=new Date(),_k=_d.getFullYear()+"-"+String(_d.getMonth()+1).padStart(2,"0")+"-"+String(_d.getDate()).padStart(2,"0");localStorage.setItem("se_night",_k);localStorage.setItem("se_night_st",_k)}catch(e){}
 /* पुराने टेस्ट सेटिंग के हर हिस्से को सीधे छूते हैं → सेटिंग पहले जैसी लंबी (नया मेन्यू tests/menu.py में जाँचा जाता है) */
 if(window.__SET_FLAT__===undefined)window.__SET_FLAT__=true;
 /* टेस्ट के लिए नकली Firebase (असली नेटवर्क नहीं) */

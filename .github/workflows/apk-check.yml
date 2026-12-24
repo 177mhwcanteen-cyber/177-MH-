@@ -1,0 +1,33 @@
+# 🔧 24-12-2026: Android (Java/Manifest) बदला तो main पर जाने से पहले शाखा पर ही compile की जाँच।
+# कुछ डिप्लॉय/रिलीज़ नहीं होता, कोई चाबी नहीं लगती — सिर्फ़ "Java बनता है या नहीं"। पहले यह main पर APK बनते समय ही पता चलता था।
+name: apk-check
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["android/**", ".github/workflows/apk-check.yml"]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: apk-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - name: Android SDK
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKM" ]; then yes | "$SDKM" --licenses > /dev/null || true; "$SDKM" "platforms;android-36" "build-tools;36.0.0" > /dev/null || true; fi
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Java बनाकर देखो
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew --no-daemon :app:compileReleaseJavaWithJavac

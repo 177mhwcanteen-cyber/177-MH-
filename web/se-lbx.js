@@ -39,7 +39,7 @@ if(document.readyState!=="complete")window.addEventListener("load",()=>{wrapQ();
 const isTagIt=it=>!!it&&!it.virtual&&it.active!==false&&+it.tag===1;
 SLX.tagItems=()=>(typeof S!=="undefined"&&S.items||[]).filter(isTagIt).sort((a,b)=>String(a.code||"9").localeCompare(String(b.code||"9")));
 SLX.find=function(q){q=String(q||"").trim().toLowerCase();if(q.length<2)return [];
-  return (S.items||[]).filter(i=>!i.virtual&&i.active!==false&&((i.name||"")+" "+(i.short||"")+" "+(i.hi||"")+" "+(i.alias||"")+" "+(i.code||"")+" "+(i.barcode||"")).toLowerCase().includes(q)).slice(0,12)};
+  const L=(S.items||[]).filter(i=>!i.virtual&&i.active!==false&&((i.name||"")+" "+(i.short||"")+" "+(i.hi||"")+" "+(i.alias||"")+" "+(i.code||"")+" "+(i.barcode||"")).toLowerCase().includes(q)).slice(0,12);return window.SKO?SKO.or(L,q,i=>!i.virtual):L};
 const pic=it=>{try{const u=window.SE&&SE.photoSrc?SE.photoSrc(it):"";if(u)return `<img src="${H(u)}" alt="" loading="lazy">`}catch(e){}return `<span class="lx-em">${it.emoji||"🏷️"}</span>`};
 const chip=(it,n)=>`<button type="button" class="lx-c" data-lxadd="${H(it.id)}" aria-label="${H(nm(it))} — लेबल-लिस्ट में जोड़ें">${pic(it)}<span class="lx-t"><b>${H(nm(it))}</b><small>${RS(it.sale)}${it.code?` · कोड ${H(it.code)}`:""} · ${(window.SMT&&SMT.auto&&SMT.auto(it))||!it.barcode?"🏷️ टैग":"▮▮ बारकोड"}</small></span>${n?`<em>${n}</em>`:""}</button>`;
 const qn=id=>{try{const L=JSON.parse(localStorage.getItem("se_lq")||"[]");const r=(L||[]).find(x=>x.id===id);return r?+r.n||0:0}catch(e){return 0}};
