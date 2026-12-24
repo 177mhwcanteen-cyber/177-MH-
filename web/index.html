@@ -1235,7 +1235,11 @@ function ftime(ts){const d=new Date(ts);return isNaN(d)?d.toLocaleTimeString("hi
 function fdate(s){const [y,m,d]=s.split("-");return d+"-"+m+"-"+y}
 function lsGet(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function toast(m,ms){if(document.documentElement.classList.contains("camon")){const c=$("#camlast");if(c)c.textContent=m;if(/^[✓📦]/.test(m))return}const t=$("#toast");t.textContent=m;t.classList.toggle("xw",!!ms);t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,ms||2200)}
+function toast(m,ms){if(document.documentElement.classList.contains("camon")){const c=$("#camlast");if(c)c.textContent=m;if(/^[✓📦]/.test(m))return}const t=$("#toast"),now=Date.now(),imp=/^[^\p{L}\d]*(⚠|🚨|❌)|नहीं (हुआ|हुई|गया|गई|मिला)/u.test(m);
+  /* 🔔 24-12: ज़रूरी सूचना (⚠ 🚨 "सेव नहीं हुआ") पर बाद की मामूली सूचना ("तम्बाकू गिनती बाकी") नहीं चढ़ती — उसके हटते ही दिखती है */
+  if(toast._imp&&now<toast._end&&!imp){clearTimeout(toast._q);toast._q=setTimeout(()=>toast(m,ms),toast._end-now+40);return}
+  const d=ms||(imp?3200:2200);toast._imp=imp;toast._end=now+(imp?Math.min(d,4000):0);
+  t.textContent=m;t.classList.toggle("xw",!!ms);t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;toast._imp=false},d)}
 function insts(){return (S.settings.insts&&S.settings.insts.length)?S.settings.insts:["177 वेट कैंटीन","मारवाड़ रसोई (होटल)","रामविनायक डोसा पॉइंट","सब्ज़ी एक्सप्रेस"]}
 /* ⚡ 07-12 (पूरी-जाँच): item() हर बार 1500 सामान में ढूँढता था (हर स्कैन/बिल-पंक्ति पर सैकड़ों बार) → id→जगह की तालिका;
    जगह पर वही सामान न मिले (सूची बदली/बीच में बदला) तो तालिका दोबारा — गलत सामान कभी नहीं */

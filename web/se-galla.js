@@ -243,7 +243,7 @@ SG.sheet=function(kind){
       if(!S.galla.some(g=>g.id===id))S.galla.push({id,...doc});
       if(!AM)SG.ghMark(doc);if(doc.adv)SG.ghAdv(id,doc,false);/* ⏰ 01-12: फोन की घंटी-सेवा को "इस घंटे की गिनती हो गई" — इसके बिना घंटी गिनने के बाद भी बजती रहती थी (docs/चार-काम-01-12-प्रॉम्प्ट.txt) */
       LSg.set("sg_last_"+today(),String(doc.ts));if(!AM){LSg.set("sg_cd","0");SG.cdDraw();if(window.SRG&&SRG.start&&SE.isNative)setTimeout(()=>{try{SRG.start(false)}catch(x){}},300)}closeSheet();beep(true);
-      toast(kind==="in"?"✓ गल्ले में "+rs(total)+" डाले — दर्ज":kind==="out"?"✓ "+rs(total)+" दर्ज हुए"+(doc.adv?" — लौटने पर 🔁 हिसाब ज़रूर दर्ज करें":""):S.isOwner?"✓ गल्ला "+(kind==="open"?"खुला":kind==="close"?"बंद हुआ":"गिनती सेव")+" · कुल "+rs(total)+" — धन्यवाद 🙏":"✅ आपकी गिनती दर्ज हो गई — धन्यवाद 🙏");
+      toast(kind==="in"?"✓ गल्ले में "+rs(total)+" डाले — दर्ज":kind==="out"?"✓ "+rs(total)+" दर्ज हुए"+(doc.adv?" — लौटने पर 🔁 हिसाब ज़रूर दर्ज करें":""):S.isOwner?"✓ गल्ला "+(kind==="open"?"खुला":kind==="close"?"बंद हुआ":"गिनती सेव")+" · कुल "+rs(total)+" — धन्यवाद 🙏":"✅ आपकी गिनती दर्ज हो गई — धन्यवाद 🙏 · 💵 नकद मिले तो बिल में \"नकद मिला\" ही दबाएँ",S.isOwner||kind==="in"||kind==="out"?0:3600);
       if(kind==="close"&&doc.keep!=null&&S.isOwner)saveSetting({float:doc.keep});
       if(S.tab==="day")renderDay();const nb=document.getElementById("sgNag");if(nb)nb.remove();
     }catch(err){delete sb.dataset.busy;sb.disabled=false;toast("सेव नहीं हुआ — नेट देखें और दोबारा दबाएँ")}
@@ -281,6 +281,7 @@ SG.dayHTML=function(){
     ${now.out?`<div class="stkmeta"><span>− दिया / निकाला</span><b>${rs(now.out)}</b></div>`:""}
     ${now.rv?`<div class="stkmeta"><span>${now.rv<0?"− वापसी में नकद लौटाया":"+ लौटाए माल का नकद मिला"}</span><b>${rs(Math.abs(now.rv))}</b></div>`:""}
     <div class="amtline" style="margin:0"><span>अभी गल्ले में होना चाहिए</span><b>${rs(now.exp)}</b></div>
+    ${lastC&&lastC.kind!=="open"&&num(lastC.total)-SG.expAt(lastC.ts).exp>50?`<p class="note" style="margin:4px 0 0">💵 गिनती दर्ज से ज़्यादा = अक्सर ग्राहक ने नकद दिया और बिल में "UPI" दब गया। (साथी को यह नहीं दिखता)</p>`:""}
     ${(()=>{const u=SG.upiApp(),lw=[...st.L].reverse().find(g=>g.upi!=null);return u.tot||lw?`<div class="stkmeta"><span>📱 UPI — ऐप में (बिल ${rs(u.bill)}${u.jama?" + वसूली "+rs(u.jama):""})${lw?` · ${esc(lw.byName||"")} ने ${ftime(lw.ts)} पर लिखा ${rs(lw.upi)}`:""}</span><b>${lw?pill(r2(num(lw.upi)-SG.upiApp(lw.ts).tot)):rs(u.tot)}</b></div>`:""})()}
     ${isT&&st.open&&!st.close&&gap!=null&&gap>=SG.hrs()?`<div class="warn">⏰ आख़िरी गिनती ${gap} घंटे पहले हुई थी</div>`:""}
     ${isT&&!st.open?`<div class="warn">🌅 आज अभी तक गल्ला नहीं खोला गया</div>`:""}${(()=>{const og=isT&&SG.openGap();return og&&Math.abs(og.df)>20?`<div class="warn" style="border-color:#dc2626;color:#b91c1c">🚨 सुबह ${esc(og.by)} ने ${rs(og.open)} से खोला, पर ${og.cdate?fdate(og.cdate)+" रात ":""}${esc(og.closeBy)} ने कल के लिए ${rs(og.keep)} छोड़े थे → ${og.df<0?rs(-og.df)+" कम":"+"+rs(og.df)+" ज़्यादा"}। दोनों से पूछें।</div>`:""})()}

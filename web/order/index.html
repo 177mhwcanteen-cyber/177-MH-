@@ -570,19 +570,29 @@ const SYN=[["oil","tel","तेल"],["atta","flour","आटा"],["rice","chawa
   /* 🔎 15-12 (विक्रम जी + Perplexity की जाँच): */["bhindi","okra","ladyfinger","भिंडी"],["paneer","paner","panir"],["chicken","chiken","chikan","murga","murgh","चिकन"],["biryani","biriyani","briyani","बिरयानी"],["noodles","maggi","maggie","magi","chowmein","मैगी"],["curd","dahi","yogurt","दही"],["tomato","tamatar","tamater","टमाटर"],["icecream","ice-cream","kulfi","आइसक्रीम"],["notebook","copy","register","कॉपी"],["diaper","pampers","huggies"],["sanitary","pad","whisper","stayfree"],["colddrink","softdrink","cola","कोल्डड्रिंक"],["cauliflower","gobhi","gobi","फूलगोभी"],["spinach","palak","पालक"],["coriander","dhaniya","dhania","धनिया"],["brinjal","baingan","बैंगन"],["garlic","lahsun","लहसुन"],["ginger","adrak","अदरक"],["peas","matar","मटर"],["banana","kela","केला"],["apple","seb","सेब"]];
 const nz=t=>String(t||"").toLowerCase().normalize("NFC").replace(/\u093c/g,"").replace(/ee/g,"i").replace(/oo/g,"u").replace(/ph/g,"f").replace(/w/g,"v").replace(/z/g,"j").replace(/([kgcjtdpbs])h/g,"$1").replace(/([a-z])\1+/g,"$1").replace(/[^a-z0-9\u0900-\u097f]+/g,"");
 const SYNM=new Map();const synAdd=g=>{const n=g.map(nz).filter(Boolean);if(n.length<2)return;n.forEach(x=>{const o=SYNM.get(x);SYNM.set(x,o?[...new Set([...o,...n])]:n)})};SYN.forEach(synAdd);
-/* syn.json (web/order/syn.json) — नए शब्द बिना कोड बदले: [["bhindi","okra","भिंडी"],…] */fetch("syn.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)){j.forEach(g=>Array.isArray(g)&&synAdd(g.map(String)));L.forEach(i=>{delete i._w});if(qs)draw()}}).catch(()=>{});
+/* syn.json (web/order/syn.json) — नए शब्द बिना कोड बदले: [["bhindi","okra","भिंडी"],…] */fetch("syn.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)){j.forEach(g=>Array.isArray(g)&&synAdd(g.map(String)));L.forEach(i=>{delete i._w;delete i._nw});if(qs)draw()}}).catch(()=>{});
 const QCAT=Object.fromEntries(Object.entries({milk:"dairy",curd:"dairy",butter:"dairy",paneer:"dairy",egg:"dairy",icecream:"ice",colddrink:"cold",juice:"cold",sweets:"mithai"}).map(([k,v])=>[nz(k),v]));/* "milk" → पहले दूध (Dairy), मिल्क-केक बाद में */
 function dl(a,b,m){if(Math.abs(a.length-b.length)>m)return m+1;let p=[],c=[];for(let j=0;j<=b.length;j++)p[j]=j;for(let i=1;i<=a.length;i++){c=[i];let lo=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<lo)lo=c[j]}if(lo>m)return m+1;p=c}return p[b.length]}
 const fz=(a,W)=>{if(a.length<5)return false;const m=a.length>=8?2:1;return W.some(w=>w.length>=4&&(dl(a,w,m)<=m||(w.length>a.length&&dl(a,w.slice(0,a.length),m)<=m)))};
-const alts=t=>{const n=nz(t);if(!n)return [];return SYNM.get(n)||(n.length>=3?[...SYNM.keys()].filter(k=>k.length>=4&&k.startsWith(n)).flatMap(k=>SYNM.get(k)).concat(n):[n])};
+const alts=t=>{const n=nz(t);if(!n)return [];const A=[...(SYNM.get(n)||(n.length>=3?[...SYNM.keys()].filter(k=>k.length>=4&&k.startsWith(n)).flatMap(k=>SYNM.get(k)).concat(n):[n]))];A.q=n;return A};
 const wordsOf=i=>i._w||(i._w=(i.n+" "+(i.hi||"")+" "+(i.e||"")+" "+(i.sz||"")).split(/[\s,()\/+\-.&]+/).map(nz).filter(Boolean));
+const nmW=i=>i._nw||(i._nw=String(i.n).split(/[\s,()\/+\-.&]+/).map(nz).filter(Boolean));/* नाम में लिखा शब्द हिंदी-विवरण वाले से ऊपर ("chini" → SUGAR CHEENI, कोको पाउडर नहीं) */
 const catW=i=>i._cw||(i._cw=(cinfo(ocat(i))[0][1]+" "+(i.sb||"")+" "+(i.c||"")).split(/[\s,&]+/).map(nz).filter(Boolean));
 /* अंक: 4.5 पक्का शब्द + सही श्रेणी · 4 पक्का शब्द · 3 शुरुआत · 2 बीच में · 1.5 ग़लत वर्तनी (1-2 अक्षर) · 1 सिर्फ़ श्रेणी */
 let FZON=false;/* ग़लत वर्तनी वाला मेल सिर्फ़ तब, जब किसी भी दुकान में सही मेल न मिले (नहीं तो "bhindi" पर "boondi" आ जाता) */
-const fzSet=TK=>{FZON=false;if(TK&&!L.some(i=>vegOk(i)&&mScore(i,TK)>0))FZON=true};
-function mScore(i,toks){let sc=9;const W=wordsOf(i);for(const T of toks){let b=0;for(const a of T){if(!a)continue;if(W.some(w=>w===a))b=Math.max(b,4);else if(W.some(w=>w.startsWith(a)))b=Math.max(b,3);else if(a.length>=3&&W.some(w=>w.includes(a)))b=Math.max(b,2);else if(catW(i).some(w=>w.startsWith(a)))b=Math.max(b,1)}
+/* 🔎 24-12 दौर 2: कुछ न मिले (या सिर्फ़ श्रेणी/शब्द के बीच वाला कमज़ोर मेल हो) तो बिलिंग ऐप वाली समझदार खोज (../se-khoj.js — आवाज़ से मिलाना: "dairymilk", "khajoor", "biskit", "gulabjamun")।
+   फ़ाइल खोज का डिब्बा छूने पर ही आती है — पेज खुलने पर कोई बोझ नहीं; न आए तो पुराना तरीका (1-2 अक्षर का फ़र्क)। */
+let SKM=null,SKA=null,skS=0,FZT=0;/* FZT = नतीजे "मिलते-जुलते" हैं (पक्के नहीं) → शीर्षक में साफ़ लिखो और "मँगाएँ" का रास्ता भी दो */
+const skLoad=()=>{if(skS)return;skS=1;const s=document.createElement("script");s.src="../se-khoj.js";s.async=true;s.onload=()=>{if(qs)draw()};s.onerror=()=>{skS=0};document.head.appendChild(s)};
+const fzSet=TK=>{FZON=false;SKM=null;FZT=0;if(!TK)return;let b=0;for(const i of L)if(vegOk(i)){const x=mScore(i,TK);if(x>b){b=x;if(b>=3)return}}
+  if(window.SKO&&TK.q){if(!SKA||SKA.s!==L||SKA.length!==L.length){SKA=L.map(i=>({id:i.id,name:i.n+" "+(i.sz||""),short:"",hi:i.hi||"",alias:i.e||"",cw:cinfo(ocat(i))[0][1]+" "+(i.sb||"")}));SKA.s=L}
+    const R0=SKO.search(TK.q,{items:SKA,max:40}),mn=Math.max(b?.9:.835,R0.length&&R0[0].full&&R0[0].sc>=.93?R0[0].sc-.1:0),R1=R0.filter(x=>x.full&&x.sc>=mn),R=R1.length||b?R1:R0.filter(x=>x.sc>=.66&&!x.full);/* दो शब्दों में से एक मिला ("vim liquid" → VIM BAR) */
+    if(R.length){SKM=new Map(R.map(x=>[x.it.id,1+Math.min(1,x.sc)*.9]));FZT=R[0].full&&R[0].sc>=.93?0:1;return}}
+  if(!b)FZON=true,FZT=1};
+const resH=(n,sm)=>FZT?`<div class="sec">≈ Similar to “${esc(qs)}” <small>मिलते-जुलते सामान</small></div>`:`<div class="sec">🔎 ${n} result${n>1?"s":""} <small>${sm}</small></div>`;
+function mScore(i,toks){if(SKM)return SKM.get(i.id)||0;let sc=9;const W=wordsOf(i);for(const T of toks){let b=0;for(const a of T){if(!a)continue;/* लिखा हुआ शब्द ढीला मिले, उसका दूसरा नाम पक्का ("whisper" → pad → PADLOCK/PAPAD नहीं) */const own=a===T.q;if(W.some(w=>w===a))b=Math.max(b,nmW(i).includes(a)?4.2:4);else if((own||a.length>=4)&&W.some(w=>w.startsWith(a)))b=Math.max(b,3);else if(a.length>=(own?3:5)&&W.some(w=>w.includes(a)))b=Math.max(b,2);else if(catW(i).some(w=>w.startsWith(a)))b=Math.max(b,1)}
     if(b>=3&&QCAT[T[0]]===ocat(i))b+=.5;if(!b&&FZON&&T.some(a=>fz(a,W)))b=1.5;if(!b)return 0;sc=Math.min(sc,b)}return sc}
-const qToks=q=>String(q||"").trim().split(/\s+/).filter(Boolean).map(alts).filter(a=>a.length);
+const qToks=q=>{const A=String(q||"").trim().split(/\s+/).filter(Boolean).map(alts).filter(a=>a.length);A.q=String(q||"").trim();return A};
 /* ↕ छाँटना: 🔥 लोकप्रिय (डिफ़ॉल्ट) · ₹ सस्ता पहले · ₹ महँगा पहले · 🆕 नया */
 let SORT=LS.get("mh_sort","pop");if(!["pop","lo","hi","new"].includes(SORT))SORT="pop";
 const SRT=[["pop","🔥 Popular"],["lo","₹ Low to high"],["hi","₹ High to low"],["new","🆕 New"]];
@@ -635,7 +645,7 @@ function homeFind(TK){fzSet(TK);const MS={},all=L.filter(i=>stOn(stOf(i))&&liste
     veg=nv?`<p class="hint" style="margin:8px 4px"><button type="button" class="lnk" data-veg="nonveg">🟤 ${nv} non-veg dish${nv>1?"es":""} hidden — show non-veg</button></p>`:"";
   if(!F.length){if(!nv)missRec(qs);return `<div class="empty">😕 No match for "${esc(qs)}" in any shop${nv?"":" — we can try to get it for you."}${veg}</div>`+(nv?"":askH(qs))}
   rqSave(qs);sortBy(F,SORT);if(SORT==="pop"||SORT==="new")F.sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]);
-  return (new Set(F.map(stOf)).size>1?sChips(TK):"")+`<div class="sec">🔎 ${F.length} result${F.length>1?"s":""} <small>सब दुकानों में · best match first</small></div>${srtBar()}<div class="g">${F.slice(0,120).map(card).join("")}</div>`+veg}
+  return (new Set(F.map(stOf)).size>1?sChips(TK):"")+resH(F.length,"सब दुकानों में · best match first")+`${srtBar()}<div class="g">${F.slice(0,120).map(card).join("")}</div>`+veg+(FZT?askH(qs):"")}
 /* 🧺 24-12: होम पर "Shop by category" — सबसे ज़्यादा बिकने वाली श्रेणियाँ, एक टैप में सीधे वहीं (Blinkit जैसा) */
 function homeCats(){if(!stOn("mh"))return "";const G={};L.forEach(i=>{if(stOf(i)!=="mh"||i.k===0||!vegOk(i))return;const c=ocat(i);if(c==="more")return;(G[c]=G[c]||[]).push(i)});
   const sc=c=>{const r=G[c].map(rkOf).filter(x=>x>0).sort((a,b)=>a-b);return r.length?r.slice(0,3).reduce((a,b)=>a+b,0)/Math.min(3,r.length)+(r.length<3?60:0):9e3};
@@ -666,7 +676,7 @@ function draw(){if(!R&&!LX.length&&!LR.length){if(LERR)$("#m").innerHTML=lerrH()
     const rest=F.filter(i=>ocat(i)==="more");if(rest.length)html+=`<div class="sec">🛍️ More <small>${rest.length} items</small></div><div class="g">${rest.map(card).join("")}</div>`}
   else if(!s){const [c,S]=cinfo(cat);html=`<div class="sec">${c[2]} ${esc(c[1])} <small>${S.nv?"Non-Veg · ":""}${F.length} items</small></div>${srtBar()}<div class="g">${F.slice(0,300).map(card).join("")}</div>`}
   else{const O=TK?L.filter(i=>stOf(i)!==SEG&&stOn(stOf(i))&&vegOk(i)&&(MS[i.id]=mScore(i,TK))>0).sort(POP).sort((a,b)=>(a.k===0)-(b.k===0)||MS[b.id]-MS[a.id]).slice(0,8):[];rqSave(qs);
-    html=sChips(TK)+`<div class="sec">🔎 ${F.length} result${F.length>1?"s":""} <small>best match first · then most bought</small></div>${srtBar()}<div class="g">${F.slice(0,300).map(card).join("")}</div>`
+    html=sChips(TK)+resH(F.length,"best match first · then most bought")+`${srtBar()}<div class="g">${F.slice(0,300).map(card).join("")}</div>`+(FZT?askH(qs):"")
     +(NVH?`<p class="hint" style="margin:8px 4px"><button type="button" class="lnk" data-veg="nonveg">🟤 ${NVH} non-veg dish${NVH>1?"es":""} hidden — show non-veg</button></p>`:"")
     +(O.length?`<div class="sec">🔎 Also in other shops <small>दूसरी दुकानों में भी</small></div><div class="hs">${O.map(card).join("")}</div>`:"")}
   setM(html);bar();bnRun();mqRun();noEmpty();const rn=$("#rkn");if(rn)rn.textContent=L.some(i=>rkOf(i)>0)?"🔥 Order of items = what sells most here, updated daily · ":""}
@@ -742,7 +752,7 @@ document.addEventListener("click",e=>{const sb=e.target.closest("[data-st]"),vb=
   const so=e.target.closest("[data-srt]");if(so){SORT=so.dataset.srt;LS.set("mh_sort",SORT);draw();return}
   const go=e.target.closest("[data-go]");if(go){const t=document.getElementById(go.dataset.go);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});return}
   const c=e.target.closest("[data-c]");if(c){cat=c.dataset.c;document.querySelectorAll("#cats button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===cat)));draw();window.scrollTo({top:0,behavior:"smooth"});const on=document.querySelector(`#cats [data-c="${cat}"]`);if(on)try{on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}catch(x){}return}});
-let qT=0;$("#q").addEventListener("input",e=>{qs=e.target.value.trim();clearTimeout(qT);qT=setTimeout(draw,160)});
+let qT=0;$("#q").addEventListener("focus",skLoad);$("#q").addEventListener("input",e=>{skLoad();qs=e.target.value.trim();clearTimeout(qT);qT=setTimeout(draw,160)});
 $("#cbar").onclick=()=>cart();$("#myo").onclick=()=>myOrders();
 const close=()=>{$("#ov").innerHTML="";document.body.style.overflow=""};/* 🚪 15-12 (विक्रम जी): पहले देखो, बाद में नाम — Welcome अब अपने-आप नहीं खुलता */
 const sheet=(title,body,btn)=>{$("#ov").innerHTML=`<div class="scrim" data-x><div class="sheet" role="dialog" aria-label="${esc(title)}"><div class="sh"><h2>${title}</h2><button class="x" type="button" data-x aria-label="Close">✕</button></div>${body}</div>${btn||""}</div>`;document.body.style.overflow="hidden";

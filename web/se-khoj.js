@@ -49,7 +49,7 @@ let IX=null;
 SKO.index=function(items){const T=new Map(),A=items||[];
   const put=(f,i,w,raw)=>{if(!f||f.length<1)return;let t=T.get(f);if(!t){t={f,r:raw&&/^[a-z]{4,}$/.test(raw)?raw:"",k:sk(f),n:/^\d/.test(f),L:new Map()};T.set(f,t)}const o=t.L.get(i)||0;if(w>o)t.L.set(i,w)};
   A.forEach((it,i)=>{if(!it||it.active===false)return;const en=root.SN&&SN.en?SN.en(it):"";
-    [[it.name,1],[it.short,1],[it.hi,.98],[en,.98],[it.alias,.95]].forEach(([s,w])=>{if(!s)return;const W0=SKO.words(s).filter(x=>!PKG.test(x)),W=W0.map(SKO.fold);W.forEach((f,k)=>{put(f,i,w,W0[k]);if(k&&f.length>1&&W[k-1].length>1&&f.length<=7&&W[k-1].length<=7&&!/^\d/.test(f))put(W[k-1]+f,i,w*.96)})})});
+    [[it.name,1],[it.short,1],[it.hi,.98],[en,.98],[it.alias,.95],[it.cw,.87]/* श्रेणी के शब्द — सिर्फ़ ऑर्डर-पेज देता है */].forEach(([s,w])=>{if(!s)return;const W0=SKO.words(s).filter(x=>!PKG.test(x)),W=W0.map(SKO.fold);W.forEach((f,k)=>{put(f,i,w,W0[k]);if(k&&f.length>1&&W[k-1].length>1&&f.length<=7&&W[k-1].length<=7&&!/^\d/.test(f))put(W[k-1]+f,i,w*.96)})})});
   IX={src:A,n:A.length,at:Date.now(),T:[...T.values()].map(t=>{t.L=[...t.L];return t})};return IX};
 const idx=items=>{const A=items||(typeof S!=="undefined"&&S.items)||[];if(!IX||IX.src!==A||IX.n!==A.length||Date.now()-IX.at>5*60e3)SKO.index(A);return IX};
 SKO.warm=()=>{try{idx()}catch(e){}};
