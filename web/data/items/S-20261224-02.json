@@ -1,0 +1,25 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261224-02",
+ "date": "2026-12-24",
+ "by": "विक्रम जी",
+ "note": "24-12 16:30 मनजीत भाई: खुली चीनी 1 किलो पैकेट ₹65 (बिना बारकोड — 4 अंक कोड वाला टैग)",
+ "items": [
+  {
+   "id": "g-sugar-cheeni-1kg-loose-pack",
+   "name": "SUGAR (CHEENI) 1 KG LOOSE PACK",
+   "short": "SUGAR CHEENI 1KG",
+   "hi": "चीनी 1 किलो",
+   "alias": "sugar cheeni chini shakkar चीनी शक्कर खुली चीनी",
+   "emoji": "🍚",
+   "cat": "kirana",
+   "sub": "rashan",
+   "unit": "pc",
+   "sale": 65,
+   "ph": "d8b9ccc9",
+   "tag": 1
+  }
+ ]
+}
