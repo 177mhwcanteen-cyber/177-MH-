@@ -55,8 +55,8 @@ async def main():
         # 7) सेटल-शीट: पहले से कुछ चुना नहीं, बटन बंद → नकद चुनते ही चालू
         await pg.evaluate("""S.isOwner=false;S.uid='u2';SB.settleSheet({no:'L11-9',id:'b9',date:today(),ts:Date.now(),total:120,sub:120,mode:'cash',by:'u2',byName:'मनोहर',lines:[{id:'zz',name:'T',qty:1,rate:120,amt:120}]})""")
         await pg.wait_for_timeout(300)
-        assert await pg.evaluate("document.querySelector('[data-sbok]').disabled") is True
-        assert "पहले चुनें" in await pg.inner_text("[data-sbok]")
+        # 24-12 दौर 2: "पहले चुनें" वाला धुंधला बटन हटा — दो बराबर बटन: नकद मिला / UPI आ गया (एक दबाव, tests/ektap.py); पहले से कुछ चुना अब भी नहीं
+        assert await pg.locator("[data-sbok]").count() == 0 and await pg.locator('[data-sbone="cash"]').is_visible() and await pg.locator('[data-sbone="upi"]').is_visible()
         assert await pg.evaluate("[...document.querySelectorAll('[data-sbpay]')].every(b=>b.getAttribute('aria-pressed')!=='true')")
         await pg.screenshot(path=os.path.join(SHOTS, "faisle-settle.png"))
         await pg.click('[data-sbpay="cash"]'); await pg.wait_for_timeout(200)

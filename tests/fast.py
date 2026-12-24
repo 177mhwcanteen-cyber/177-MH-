@@ -128,7 +128,7 @@ async def main():
         await pg.evaluate("(()=>{if(!item('t-cola'))S.items.push({id:'t-cola',name:'COCA COLA 750ML',cat:'kirana',unit:'pc',sale:40,active:true});quickAdd(item('t-cola'),1)})()")
         # बिल: टोकन नंबर
         await pg.click("[data-ffgo]"); await pg.wait_for_timeout(500)
-        await pg.wait_for_selector("[data-sbok]"); await pg.click('[data-sbpay="cash"]'); await pg.wait_for_timeout(150); await pg.click("[data-sbok]"); await pg.wait_for_timeout(1200)
+        await pg.wait_for_selector("[data-sbone]"); await pg.click('[data-sbpay="cash"]'); await pg.wait_for_timeout(150); await pg.click("[data-sbok]"); await pg.wait_for_timeout(1200)
         b = await pg.evaluate("(()=>{const B=Object.values(window.__MOCK__['days/'+today()+'/bills']||{});S.dayBills=B;const b=B.find(x=>x.tok);return b?{no:b.no,tok:b.tok,n:b.lines.length}:null})()")
         assert b and b["tok"] == 1 and b["n"] == 3, b
         t2 = await pg.evaluate("SFF.reserveTok()"); assert t2 == 2, t2

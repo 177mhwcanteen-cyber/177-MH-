@@ -15,7 +15,7 @@ SB.loadOld=async function(force){if(S.demo||!S.db)return;if(!force&&Date.now()-S
   SB._old=L.filter(b=>!b.cancelled).sort((a,b)=>num(a.ts)-num(b.ts));try{SB.tick()}catch(e){}};
 /* 23-11: जिस बिल की रद्द-अर्ज़ी विक्रम जी के पास है, वह "भुगतान बाकी" में नहीं (उसका फ़ैसला मालिक के पास) */
 const crOf=no=>window.SF&&SF.crOf?SF.crOf(no):null;
-const unpaid=()=>(SB._old||[]).filter(b=>b.date!==today()).concat(S.dayBills||[]).filter(b=>b.settled===false&&!b.cancelled&&(b.date===today()||b.date>=dAdd(today(),-6))&&!crOf(b.no));
+const unpaid=()=>(SB._old||[]).filter(b=>b.date!==today()).concat(S.dayBills||[]).filter(b=>b.settled===false&&!b.cancelled&&!(SB._hold&&SB._hold.no===b.no)&&(b.date===today()||b.date>=dAdd(today(),-6))&&!crOf(b.no));
 SB.unpaid=unpaid;
 /* सर्वर पर या फोन (बिना नेट) में बिल बदलो */
 SB.patchBill=(b,ch)=>patchBill(b,ch);
@@ -43,7 +43,7 @@ SB.settleSheet=function(b,offline){
     const party=S.parties.find(p=>p.id===st.partyId);
     const needParty=st.pay==="udhar"||st.pay==="split";
     let ui="";
-    if(st.pay==="upi")ui=upiId()?`<p class="note sb-upin">📱 QR से स्कैन करवाएँ · पैसा आने का मैसेज देखकर ही नीचे दबाएँ</p>`:`<div class="warn">UPI ID सेटिंग में नहीं है</div>`;
+    if(!st.pay)ui=upiId()?`<p class="note sb-upin">📱 UPI: पैसा आने का मैसेज देखकर ही दबाएँ · 💵 नकद मिले तो नकद ही दबाएँ</p>`:`<div class="warn">UPI ID सेटिंग में नहीं है</div>`;
     if(st.pay==="cash"){const g=num(st.given);ui=`<div class="sb-line">💵 दिए ₹<input class="inp" id="sbGiven" inputmode="decimal" value="${esc(st.given)}" placeholder="ज़रूरी नहीं" aria-label="ग्राहक ने कितने दिए"><span>→ लौटाने <b id="sbChg">${g>0?rs(Math.max(0,r2(g-tot))):"—"}</b></span></div>`}
     if(st.pay==="split")ui=`<div class="sb-line">💵 अभी नकद ₹<input class="inp" id="sbCash" inputmode="decimal" value="${esc(st.cashPart)}" aria-label="अभी कितना नकद मिला"><span>→ उधार <b style="color:var(--chili)">${rs(Math.max(0,r2(tot-num(st.cashPart))))}</b></span></div>`;
     if(needParty){
@@ -53,16 +53,17 @@ SB.settleSheet=function(b,offline){
           <div class="udlist">${L.map(p=>`<button data-sbp="${esc(p.id)}"><div>${esc(p.name)}<br><span>${p.qtr?esc(p.qtr)+" · ":""}${esc(p.phone||"नंबर नहीं")}</span></div><span>${bal(p.id)>0?"बाकी "+rs(bal(p.id)):"साफ़"}</span></button>`).join("")||'<p class="note" style="margin:4px">कोई नहीं मिला</p>'}</div>
           <button class="big ghost" data-sbnewp>+ नया उधार खाता</button></div>`;
     }
-    const ok=!!st.pay&&!(needParty&&!party)&&!(st.pay==="upi"&&!upiId());
+    const ok=!!st.pay&&!(needParty&&!party);
     const udBtn=needParty&&party?"📒 "+rs(SB.udAmt(b,st))+" उधार पक्का करें — "+party.name:"";
-    const big=!st.pay?"👆 पहले चुनें — नकद, UPI या उधार":st.pay==="upi"?"✓ पैसा आ गया · सेव "+rs(tot):udBtn?udBtn:st.pay==="split"?"✓ सेव + सेटल · नकद "+rs(Math.min(tot,num(st.cashPart)))+" + उधार":"✓ सेव + सेटल "+rs(tot);
+    const big=udBtn?udBtn:st.pay==="split"?"✓ सेव + सेटल · नकद "+rs(Math.min(tot,num(st.cashPart)))+" + उधार":"✓ सेव + सेटल "+rs(tot);
     $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px sb1" role="dialog" aria-label="बिल और भुगतान"><div class="grab"></div>
     <div class="sh-head ppc-sh"><h3>🧾 बिल <small class="note">· ${esc(b.no)}</small> <span class="sb-ok">${offline||b.pending?"📴 फोन में सेव":"✓ सेव"}</span></h3>${(S.cancelReqs||[]).some(r=>r.no===b.no)?'<span class="sb-cx wait">⏳ रद्द अर्ज़ी गई</span>':'<button class="sb-cx" data-sbcancel>🚫 रद्द</button>'}<button class="x" data-close aria-label="बंद करें">✕</button></div>
     ${SF.compactPaperHTML(b,{qr:true,qrId:"sbqr",tap:true,hint:st.pay})}
-    <div class="paym paym4" role="group" aria-label="भुगतान का तरीका">${[["upi","📱","UPI"],["cash","💵","नकद"],["udhar","📒","उधार"],["split","🔀","नकद+उधार"]].map(([k,i,v])=>`<button data-sbpay="${k}" aria-pressed="${st.pay===k}"><i>${i}</i>${v}</button>`).join("")}</div>
+    <div class="paym paym3" role="group" aria-label="भुगतान का दूसरा तरीका">${[["udhar","📒","उधार"],["split","🔀","नकद+उधार"],["cash","🧮","छुट्टा गिनें"]].map(([k,i,v])=>`<button data-sbpay="${k}" aria-pressed="${st.pay===k}"><i>${i}</i>${v}</button>`).join("")}</div>
     ${ui}
     <div class="sb-act4"><button data-sbedit2><i>✏️</i>एडिट</button><button data-sbphoto><i>📷</i>फोटो${b.photoN?" ("+b.photoN+")":""}</button><button data-sbshare class="wa" aria-label="WhatsApp पर भेजें"><i class="wa-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path fill="#25d366" d="M7 9h10v1.6H7zM7 12h7v1.6H7z"/></svg></i>WhatsApp</button><button data-sbprint><i>🖨️</i>प्रिंट</button></div>
-    <div class="sb-bot"><button class="big ghost" data-sblater>➕ नया ग्राहक</button><button class="big ${st.pay==="upi"?"haldi":""}" data-sbok ${ok?"":"disabled"}>${esc(big)}</button></div>
+    ${st.pay?`<div class="sb-bot"><button class="big ghost" data-sbpay="">‹ वापस</button><button class="big" data-sbok ${ok?"":"disabled"}>${esc(big)}</button></div>`
+      :`<div class="sb-bot sb-one"><button class="big ghost sb-nx" data-sblater aria-label="नया ग्राहक — इस बिल का भुगतान बाद में"><i>➕</i><small>नया ग्राहक</small></button><button class="sb-c" data-sbone="cash"><i>💵</i><span>नकद मिला<b>${rs(tot)}</b></span></button><button class="sb-u" data-sbone="upi" ${upiId()?"":"disabled"}><i>📱</i><span>UPI आ गया<b>${rs(tot)}</b></span></button></div>`}
     </div></div>`;
     if(window.SF&&SF.drawPaperQR)SF.drawPaperQR(b,"sbqr",240);
   };
@@ -78,13 +79,14 @@ SB.settleSheet=function(b,offline){
     if(e.target.closest("[data-sbphoto]")){if(window.SF&&SF.addBillPhoto)SF.addBillPhoto(b,()=>{const x=sh.querySelector("[data-sbphoto]");if(x)x.innerHTML="<i>📷</i>फोटो ("+b.photoN+")"});return}
     if(e.target.closest("[data-sbshare]")){const p=S.parties.find(x=>x.id===st.partyId);if(window.SF)SF.shareBill(b,(p&&p.phone)||b.custPhone,false);return}
     if(e.target.closest("[data-sbprint]")){if(typeof printBill==="function")printBill(b);return}
-    const p=e.target.closest("[data-sbpay]");if(p){st.pay=p.dataset.sbpay;draw();return}
+    const o1=e.target.closest("[data-sbone]");if(o1){if(!o1.disabled)SB.oneTap(b,o1.dataset.sbone);return}
+    const p=e.target.closest("[data-sbpay]");if(p){st.pay=st.pay===p.dataset.sbpay?"":p.dataset.sbpay;draw();if(st.pay==="cash"){const g=$("#sbGiven");if(g)g.focus()}return}
     const pp=e.target.closest("[data-sbp]");if(pp){st.partyId=pp.dataset.sbp;draw();return}
     if(e.target.closest("[data-sbpch]")){st.partyId="";st.ph="";st.why="";draw();return}
     if(e.target.closest("[data-sbnewp]")){openNewParty(id=>{b._np=id;setTimeout(()=>SB.settleSheet(b),50)});return}
     if(e.target.closest("[data-sbedit2]")){SB.editSheet(b);return}
     if(e.target.closest("[data-sbok]")){
-      if(!st.pay){toast("👆 पहले चुनें — नकद, UPI या उधार");return}
+      if(!st.pay)return;
       const party=S.parties.find(p=>p.id===st.partyId);
       if((st.pay==="udhar"||st.pay==="split")&&party){const c=SB.udCheck(party,SB.udAmt(b,st));
         if(st.pay==="split"&&!(SB.udAmt(b,st)>0)){toast("नकद पूरा मिल गया — 💵 नकद चुनें");return}
@@ -141,6 +143,34 @@ SB.afterSettle=function(b){
   toast("✓ बिल "+b.no+" सेव · "+how+(b.pending?" · 📴 नेट आते ही जाएगा":""));
   if(num(p.udhar)>0)SB.udSlipSheet(b);
 };
+/* ⚡ एक दबाव में भुगतान (24-12 दौर 2). जड़ (14 दिन के गल्ले): हर दिन दर्ज नकद से ₹1,000–2,800 ज़्यादा नकद मिलता था — ग्राहक नकद देता था और आदत से "UPI" दबता था।
+   अब दो बराबर बड़े, अलग रंग के बटन: 💵 नकद मिला (हरा) · 📱 UPI आ गया (नीला) — एक ही दबाव (पहले दो)। ग़लत दब जाए तो 5 सेकंड "↩ बदलें"।
+   नियमों में सेटल के बाद साथी भुगतान नहीं बदल सकता, इसलिए सर्वर पर 5 सेकंड बाद ही लिखता है: रुका भुगतान फ़ोन की याद (se_set1) में; अगला बिल/ऐप पीछे/बंद = उसी पल पक्का;
+   ऐप बीच में मर जाए तो खुलते ही पक्का। ⛔ बिल पहले ही सेव है — इससे बिलिंग कभी नहीं रुकती। जाँच tests/ektap.py */
+const H1="se_set1";SB.HOLD=5000;SB._hold=null;
+SB.oneTap=function(b,k){SB.holdNow();SB._hold={no:b.no,date:b.date||today(),k,ts:Date.now(),b};try{localStorage.setItem(H1,JSON.stringify({no:b.no,date:b.date||today(),k,ts:Date.now()}))}catch(e){}
+  closeSheet();try{renderPane()}catch(x){}try{beep(true)}catch(x){}try{navigator.vibrate&&navigator.vibrate(60)}catch(x){}
+  let el=document.getElementById("sbHold");if(!el){el=document.createElement("div");el.id="sbHold";el.setAttribute("role","status");document.body.appendChild(el)}
+  el.className=k==="cash"?"c":"u";el.innerHTML=`<span>${k==="cash"?"💵 नकद":"📱 UPI"} <b>${rs(b.total)}</b> <small>${esc(b.no)}${b.pending?" · 📴":""}</small></span><button type="button" data-sbundo>↩ बदलें</button><i style="animation-duration:${SB.HOLD}ms"></i>`;
+  clearTimeout(SB._ht);SB._ht=setTimeout(()=>SB.holdNow(),SB.HOLD)};
+/* रुका भुगतान अभी पक्का करो */
+SB.holdNow=function(){const h=SB._hold;clearTimeout(SB._ht);const el=document.getElementById("sbHold");if(el)el.remove();if(!h)return null;SB._hold=null;
+  return doSettle(h.b,{pay:h.k},true).then(ok=>{if(ok!==false)try{const j=JSON.parse(localStorage.getItem(H1)||"null");if(j&&j.no===h.no)localStorage.removeItem(H1)}catch(e){}return ok})};
+SB.holdUndo=function(){const h=SB._hold;clearTimeout(SB._ht);SB._hold=null;const el=document.getElementById("sbHold");if(el)el.remove();try{localStorage.removeItem(H1)}catch(e){}if(h)SB.settleSheet(h.b)};
+/* ऐप बीच में बंद हुआ था → वही भुगतान अब पक्का (बिल अभी भी बाकी हो तभी) */
+SB.holdOld=async function(){let j=null;try{j=JSON.parse(localStorage.getItem(H1)||"null")}catch(e){}if(!j||SB._hold||Date.now()-j.ts>3*864e5)return false;
+  let b=findBill(j.no);if(!b&&S.db&&!S.demo)try{const g=await S.db.doc("days/"+j.date+"/bills/"+j.no).get();if(g.exists)b={date:j.date,...g.data()}}catch(e){return false}
+  if(!b)return false;if(b.settled===false&&!b.cancelled){const ok=await doSettle(b,{pay:j.k},true);if(ok===false)return false}try{localStorage.removeItem(H1)}catch(e){}return true};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-sbundo]"))SB.holdUndo()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)SB.holdNow()});addEventListener("pagehide",()=>SB.holdNow());
+/* अगला काम शुरू = पिछला भुगतान पक्का (पट्टी रास्ते में न रहे) */
+document.addEventListener("pointerdown",e=>{const h=SB._hold;if(h&&Date.now()-h.ts>600&&!(e.target.closest&&e.target.closest("#sbHold")))setTimeout(()=>{if(SB._hold===h)SB.holdNow()},0)},{passive:true,capture:true});
+{const c=document.createElement("style");c.textContent=`.paym.paym3{grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.paym3 button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:4px 4px;font-size:13px;white-space:nowrap;border-radius:12px;line-height:1.15}.paym3 button i{font-style:normal;font-size:18px}
+html body .sheet .sb-bot.sb-one{display:grid;grid-template-columns:62px 1fr 1fr;gap:8px;align-items:stretch}.sb-one .sb-nx{display:grid;align-content:center;justify-items:center;gap:2px;min-height:64px;padding:4px 2px;margin:0}.sb-one .sb-nx i{font-style:normal;font-size:18px;line-height:1}.sb-one .sb-nx small{font-size:11px;line-height:1.1;font-weight:700}
+.sb-c,.sb-u{display:flex;align-items:center;justify-content:center;gap:9px;min-height:64px;border:0;border-radius:16px;color:#fff;font:800 16px/1.15 var(--f-body);cursor:pointer;padding:4px 8px;text-align:left}.sb-c{background:#15803d}.sb-u{background:#1d4ed8}.sb-c i,.sb-u i{font-style:normal;font-size:26px}.sb-c b,.sb-u b{display:block;font:800 20px/1.1 var(--f-display);font-variant-numeric:tabular-nums}.sb-c:active,.sb-u:active{transform:scale(.97)}.sb-u:disabled{opacity:.45}
+#sbHold{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + var(--hdrH,120px) + 8px);z-index:70;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 20px);padding:7px 8px 9px 14px;border-radius:14px;color:#fff;background:#1d4ed8;box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:15.5px;overflow:hidden}#sbHold.c{background:#15803d}
+#sbHold span{white-space:nowrap}#sbHold b{font-size:18px}#sbHold small{opacity:.92;font-size:12.5px}#sbHold button{white-space:nowrap;flex:none;min-height:38px;padding:0 14px;border:0;border-radius:10px;background:#fff;color:#14281d;font-weight:800;font-size:14.5px;cursor:pointer}#sbHold>i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.75);transform-origin:left;animation:sbh linear forwards}@keyframes sbh{to{transform:scaleX(0)}}`;document.head.appendChild(c)}
+setTimeout(function w(){try{if(typeof S!=="undefined"&&S.db&&S.uid&&!S.demo){SB.holdOld();return}}catch(e){}setTimeout(w,4000)},6000);
 SB.udSlipSheet=function(b){
   $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="उधार की पर्ची"><div class="grab"></div>
   <div class="sh-head"><div><h3>📒 ${rs(b.pay.udhar)} उधार चढ़ा</h3><span class="note">${esc(b.partyName||"")} · खाते में कुल बाकी ${rs(bal(b.partyId))}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
@@ -148,7 +178,7 @@ SB.udSlipSheet=function(b){
   <button class="big ghost" data-close style="margin-top:8px">आगे बढ़ें → नया बिल</button></div></div>`;
   $("#sheet").onclick=e=>{if(e.target.matches("[data-close]"))closeSheet()};
 };
-async function doSettle(b,st){
+async function doSettle(b,st,quiet){
   const tot=num(b.total);const pay={cash:0,upi:0,udhar:0};
   if(st.pay==="cash")pay.cash=tot;else if(st.pay==="upi")pay.upi=tot;else if(st.pay==="udhar")pay.udhar=tot;else{const cp=Math.min(tot,num(st.cashPart));pay.cash=r2(cp);pay.udhar=r2(tot-cp)}
   const party=S.parties.find(p=>p.id===st.partyId);
@@ -163,8 +193,9 @@ async function doSettle(b,st){
       if(S.demo)S.ledger.push({id:b.no,...ent});else{const o=outboxGet();const inBox=o.some(x=>x.bill.no===b.no&&!(x.done&&x.done.l));if(!inBox)await S.db.collection("ledger").doc(b.no).set(ent);if(!S.ledger.find(x=>x.id===b.no))S.ledger.push({id:b.no,...ent})}}
     if(pay.udhar>0)SB._lastUd=b;
     if(b.date&&b.date<today()&&pay.cash>0)await SB.lateCash(b,pay.cash);
+    if(quiet){try{if(!document.querySelector("#sheet>*"))renderPane()}catch(x){}return true}
     SB.afterSettle(b);
-  }catch(err){toast("सेटल नहीं हुआ: "+(err.code||err.message||""))}
+  }catch(err){toast("सेटल नहीं हुआ: "+(err.code||err.message||"")+(quiet?" — बिल "+b.no+" \"भुगतान बाकी\" में है":""));if(quiet){b.settled=false;try{renderPane()}catch(x){}}return false}
 }
 
 /* 💵 पिछले दिन का बिल आज नकद सेटल: पैसा आज के गल्ले में आया, उस दिन के गल्ले में नहीं —
