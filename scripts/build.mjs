@@ -30,7 +30,10 @@ for (const f of ["index.html", "display.html", "pehchan.json", "se-platform.js",
   if (fs.existsSync(path.join(W, f))) cp(path.join(W, f), path.join(OUT, f));
 if (fs.existsSync(path.join(W, "order"))) cp(path.join(W, "order"), path.join(OUT, "order")); /* 🛵 ग्राहक का ऑर्डर पेज (/order/) */
 /* 🖼️ 15-12: ऑर्डर पेज की आगे/पीछे फोटो (order/g) सिर्फ़ वेबसाइट पर — ऐप के ऑफ़लाइन कैश (sw.js) और OTA ज़िप में कभी नहीं (विक्रम जी: बिलिंग में ये कभी लोड न हों) */
-if (fs.existsSync(path.join(OUT, "order", "g"))) fs.rmSync(path.join(OUT, "order", "g"), { recursive: true, force: true });
+/* ⚖️ 24-12 (विक्रम जी: "ऐप हल्का रहे"): 18-19 दिसंबर से रसोई की डिश-फोटो (order/rasoi, ~49 MB) भी ऐप के अंदर जा रही थीं — हर अपडेट ~52 MB और APK 80 MB,
+   जबकि ऐप उन्हें कभी दिखाता ही नहीं (ग्राहक-पेज वेबसाइट से खोलता है)। अब WEB_ONLY की चीज़ें सिर्फ़ वेबसाइट पर; नीचे अपडेट-ज़िप की सीमा का पहरा। */
+const WEB_ONLY = ["g", "rasoi"];
+for (const d of WEB_ONLY) rm(path.join(OUT, "order", d));
 if (fs.existsSync(path.join(W, "sounds"))) cp(path.join(W, "sounds"), path.join(OUT, "sounds")); /* 🎵 घंटी की धुनें (ऐप में सुनने को) */
 if (fs.existsSync(path.join(W, "img"))) cp(path.join(W, "img"), path.join(OUT, "img")); else fs.mkdirSync(path.join(OUT, "img"), { recursive: true });
 cp(path.join(R, "node_modules/qrcodejs/qrcode.min.js"), path.join(OUT, "lib/qrcode.min.js"));
@@ -86,13 +89,16 @@ try { new Function(fs.readFileSync(path.join(OUT, "sw.js"), "utf8")); } catch (e
 cp(OUT, DIST);
 /* 📦 सामान की खेपें + असली फोटो: सिर्फ़ वेबसाइट (Pages/CDN) पर — OTA ज़िप में नहीं, ताकि 5000 फोटो के बाद भी अपडेट हल्का रहे */
 for (const d of ["data", "p"]) if (fs.existsSync(path.join(W, d))) cp(path.join(W, d), path.join(DIST, d));
-if (fs.existsSync(path.join(W, "order", "g"))) cp(path.join(W, "order", "g"), path.join(DIST, "order", "g"));
+for (const d of WEB_ONLY) if (fs.existsSync(path.join(W, "order", d))) cp(path.join(W, "order", d), path.join(DIST, "order", d));
 fs.mkdirSync(path.join(DIST, "update"), { recursive: true });
 const zipName = `bundle-${VERSION}.zip`;
 execSync(`cd "${OUT}" && zip -qr "${path.join(DIST, "update", zipName)}" . -x sw.js "order/*.pdf"`);
+/* 📏 पहरा: अपडेट हर साथी के मोबाइल-नेट से उतरता है — भारी फ़ाइल ग़लती से ऐप में चली जाए तो build यहीं रुके (सीमा बढ़ाने से पहले देखो कि फोटो वेबसाइट पर ही क्यों नहीं) */
+const zipMB = fs.statSync(path.join(DIST, "update", zipName)).size / 1048576, ZIP_MAX = 16;
+if (zipMB > ZIP_MAX) throw new Error(`📏 ऐप का अपडेट ${zipMB.toFixed(1)} MB — सीमा ${ZIP_MAX} MB। सबसे भारी: ` + files.map(f => [f, fs.statSync(path.join(OUT, f)).size]).sort((x, y) => y[1] - x[1]).slice(0, 5).map(x => `${x[0]} ${(x[1] / 1048576).toFixed(1)}`).join(", "));
 fs.writeFileSync(path.join(DIST, "update/version.json"),
   JSON.stringify({ version: VERSION, url: "update/" + zipName, minNative: NATIVE_MIN, built: now.toISOString(),
     /* 🔐 Capgo 8.5x ज़िप का SHA-256 माँगता है — बिना इसके "Failed to download from" (विक्रम जी का फोन, 09-11-2026) */
     checksum: (await import("node:crypto")).createHash("sha256").update(fs.readFileSync(path.join(DIST, "update", zipName))).digest("hex") }, null, 1));
 fs.writeFileSync(path.join(DIST, ".nojekyll"), "");
-console.log("बना:", VERSION, "·", files.length, "फ़ाइलें");
+console.log("बना:", VERSION, "·", files.length, "फ़ाइलें · अपडेट", zipMB.toFixed(1), "MB");
