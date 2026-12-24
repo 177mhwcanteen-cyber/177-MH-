@@ -15,5 +15,16 @@ for f in os.listdir(os.path.join(R, "web")):
     if f.endswith((".js", ".html")) and os.path.isfile(os.path.join(R, "web", f)):
         assert not re.search(r"order/g/", open(os.path.join(R, "web", f), encoding="utf-8", errors="ignore").read()), f"ऐप की फ़ाइल {f} गैलरी फोटो खोलती है"
 b = open(os.path.join(R, "scripts/build.mjs"), encoding="utf-8").read()
-assert 'fs.rmSync(path.join(OUT, "order", "g")' in b, "build: गैलरी फोटो ऐप के कैश/ज़िप में जा सकती हैं"
+# ⚖️ 24-12: भारी फोटो सिर्फ़ वेबसाइट पर (build.mjs WEB_ONLY) — सूची, हटाना (OUT) और वेबसाइट पर रखना (DIST) तीनों चाहिए
+m = re.search(r"const WEB_ONLY = \[([^\]]*)\]", b)
+only = re.findall(r'"([^"]+)"', m.group(1)) if m else []
+assert {"g", "rasoi"} <= set(only), f"build: गैलरी/रसोई की फोटो ऐप के कैश/ज़िप में जा सकती हैं {only}"
+assert re.search(r"for \(const d of WEB_ONLY\) rm\(path\.join\(OUT, \"order\", d\)\)", b), "build: WEB_ONLY ऐप से हटती नहीं"
+assert re.search(r"of WEB_ONLY\)[^\n]*cp\([^\n]*DIST, \"order\", d\)", b), "build: WEB_ONLY की फोटो वेबसाइट पर नहीं पहुँचतीं"
+assert re.search(r"zipMB > ZIP_MAX\) throw", b), "build: अपडेट की सीमा का पहरा नहीं"
+www = os.path.join(R, "www")
+if os.path.exists(os.path.join(www, "order", "index.html")):  # build हो चुका (GitHub पर हमेशा) → असली नतीजा भी देखो
+    for d in only:
+        assert not os.path.exists(os.path.join(www, "order", d)), f"build: order/{d} ऐप के अंदर मिला"
+    print("असली build में भी नहीं:", ", ".join("order/" + d for d in only))
 print("✅ गैलरी टेस्ट पास")
