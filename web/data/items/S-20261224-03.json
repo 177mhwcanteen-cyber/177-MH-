@@ -1,0 +1,31 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261224-03",
+ "date": "2026-12-24",
+ "by": "विक्रम जी",
+ "note": "24-12: MDH Deggi Mirch 100g MRP ₹125, गिनती 9 (आवाज़ से 'नौ' = 'No' लिखा आया), रैक 6-8",
+ "items": [
+  {
+   "id": "b8902167000034",
+   "name": "MDH DEGGI MIRCH CHILLI POWDER 100 G",
+   "short": "MDH DEGGI MIRCH 100G",
+   "hi": "एमडीएच देगी मिर्च 100 ग्राम",
+   "brand": "MDH",
+   "size": "100g",
+   "alias": "degi mirch lal mirch chilli powder देगी लाल मिर्च",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8902167000034",
+   "mrp": 125,
+   "sale": 125,
+   "rack": "6-8",
+   "ph": "a43203e2",
+   "open": {
+    "qty": 9
+   }
+  }
+ ]
+}
