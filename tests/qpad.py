@@ -36,7 +36,7 @@ async def main():
         await pg.evaluate("S.tab='bill';showTab()");await pg.wait_for_timeout(300)
         id=await pg.evaluate("(S.items.find(x=>x.active!==false&&isPc(x.unit)&&(+x.sale>0)&&document.querySelector(`#grid [data-item=\"${CSS.escape(x.id)}\"]`))||{}).id")
         assert id, "पीस वाला सामान"
-        await pg.evaluate(f"S.cart=[];quickAdd(item('{id}'),4);refreshAfterCart()");await pg.wait_for_timeout(300)
+        await pg.evaluate(f"S.cart=[];quickAdd(item('{id}'),4);refreshAfterCart()");await pg.wait_for_timeout(700)  # कार्ड का उछाल (.38 से.) पूरा हो तब नापो
         g=await pg.evaluate(f"""()=>{{const c=document.querySelector('#grid [data-item="{id}"] .cstep');const [m,n,p]=[c.children[0],c.children[1],c.children[2]].map(x=>x.getBoundingClientRect());
           return {{nw:n.width,g1:n.left-m.right,g2:p.left-n.right}}}}""")
         print("टाइल",g);r=await pg.evaluate(f"""()=>{{const c=document.querySelector('#grid [data-item="{id}"]'),s=c.querySelector('.cstep');return [c.getBoundingClientRect().right,s.children[2].getBoundingClientRect().right]}}""")

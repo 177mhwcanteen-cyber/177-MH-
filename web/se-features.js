@@ -1362,9 +1362,9 @@ SF.paperHTML=function(b,o){
 };
 function drawQR(id,amt,no,size){const el=document.getElementById(id);if(!el||!window.QRCode||!upiId())return;el.innerHTML="";
   /* ⚡ 24-12: पहले शीट दिखे, QR अगले फ़्रेम में; साफ़ QR (पूरे पिक्सल, 4 खाने किनारा) — पर्ची वाला ही */
-  const z=size||190;el.style.minHeight=z+"px";el.style.minWidth=z+"px";
+  const z=size||190;if(!el.classList.contains("ppc-qr")){el.style.minHeight=z+"px";el.style.minWidth=z+"px"}/* बिल वाले हरे डिब्बे का नाप CSS में पक्का है */
   const put=()=>{if(!el.isConnected||el.childNodes.length)return;const q=SF.qrCanvas(+amt||0,no);if(!q||!q.dataset.crisp){drawQR0(el,amt,no,size);return}
-    const m=q.width,k=Math.max(3,Math.ceil(z*(window.devicePixelRatio||1)/m)),c=document.createElement("canvas");c.width=c.height=m*k;const x=c.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(q,0,0,m*k,m*k);
+    /* स्क्रीन पर 2 खाने किनारा (बाकी डिब्बे की सफ़ेद जगह) — QR जितना बड़ा हो सके */const m=q.width-4,k=Math.max(3,Math.ceil(z*(window.devicePixelRatio||1)/m)),c=document.createElement("canvas");c.width=c.height=m*k;const x=c.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(q,2,2,m,m,0,0,m*k,m*k);
     c.style.cssText=`width:${z}px;height:${z}px;display:block`;c.setAttribute("role","img");c.setAttribute("aria-label","भुगतान का QR");el.appendChild(c)};
   requestAnimationFrame(()=>setTimeout(put,0))}
 function drawQR0(el,amt,no,size){
