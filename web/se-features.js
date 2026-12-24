@@ -759,8 +759,8 @@ ${M.byBills?`- 🌙 रात की गिनती नहीं हुई → 
 `;
   if(C)t+=`
 ## 2. गल्ला मिलान (नकद)
-- सुबह खुला पैसा: ₹${C.float}
-- + नकद बिक्री: ₹${C.cashSale}
+- सुबह खुला पैसा: ₹${C.float}${C.t0?" ("+ftime(C.t0)+" पर)":""}${C.pre?`\n- 🌙 खुलने से पहले: ${ftime(C.pre.ts)} पर ₹${C.pre.close} गिने − ₹${C.pre.out} दिए + ₹${C.pre.cash} नकद = ₹${C.pre.exp}; खुला ₹${C.pre.open} (${C.pre.df>0?"+":""}₹${C.pre.df})`:""}
+- + नकद बिक्री${C.t0?" (गल्ला खुलने के बाद; पूरे दिन की ₹"+C.cashDay+")":""}: ₹${C.cashSale}
 - + उधारी की नकद वसूली: ₹${C.jamaCash}
 - − नकद खर्च + गल्ले से खरीद: ₹${C.khCash}
 - − गल्ले से पैसा दिया/निकाला (वापस आया घटाकर): ₹${C.out||0}
@@ -826,9 +826,8 @@ ${(()=>{const L=(S.ledger||[]).filter(l=>l.date===d);return L.length?TH(["कि
       else if(l.changed)ex.push(["भाव बदला",b.no,ftime(b.ts),b.byName,l.name+": बोर्ड ₹"+l.board+" → ₹"+l.rate,"फर्क ₹"+r2((num(l.board)-num(l.rate))*num(l.qty))]);
     });
   });
-  const dec=all.map(b=>SF.decodeBill(b.no)).filter(Boolean).filter(x=>x.date===d);
-  const bySlot={};dec.forEach(x=>(bySlot[x.dev||0]||(bySlot[x.dev||0]=[])).push(x.serial));
-  Object.entries(bySlot).forEach(([dev,ss])=>{ss.sort((a,b)=>a-b);const miss=[];for(let i=1;i<=ss[ss.length-1];i++)if(!ss.includes(i))miss.push(i);if(miss.length)ex.push(["बिल नंबर का क्रम टूटा",dev==="0"?"सर्वर क्रम":"फोन-क्रम "+dev,"","","गायब क्रम: "+miss.slice(0,30).join(", "),"(बिल बना पर सेव नहीं हुआ या मिटा)"])});
+  /* 🔢 24-12 (महा-सुधार): क्रम सब फ़ोन मिलाकर (SAU.gaps) — पहले बिना-नेट वाले नंबर (L13-P4-9) अलग गिनने से हर दिन "क्रम टूटा" की झूठी चेतावनी */
+  try{const G=window.SAU&&SAU.gaps?SAU.gaps(d):[];if(G.length)ex.push(["बीच का बिल-नंबर नहीं","सब फ़ोन मिलाकर","","",G.length+" नंबर: "+G.slice(0,30).map(g=>g.s).join(", ")+(G.length>30?"…":""),"(सामान ट्रे में आया, नंबर लिया, बिल नहीं बना — पूछें)"])}catch(e){}
   (S.cancelReqs||[]).filter(r=>r.date===d).forEach(r=>ex.push(["रद्द की अर्ज़ी (बाकी)",r.no,"",r.byName,"₹"+r.total,r.reason]));
   S.items.filter(i=>i.addedTs&&dOf(i.addedTs)===d).forEach(i=>ex.push(["नया सामान जोड़ा",i.name,ftime(i.addedTs),i.addedByName||"","₹"+i.sale+"/"+U(i),i.pending?"मंज़ूरी बाकी":""]));
   t+=ex.length?TH(["किस्म","बिल/सामान","समय","किसने","क्या","टिप्पणी"])+"\n"+T(ex):"कोई अपवाद नहीं";
@@ -883,7 +882,7 @@ SF.auditData=async function(d,X){
   return {v:1,org:(window.SE_CONFIG&&SE_CONFIG.org)||"",d,ts:Date.now(),ver:(window.SE&&SE.version)||"",
     sale:{tot:M.sales,n:sale.length,cash:sum(sale,b=>b.pay&&b.pay.cash),upi:sum(sale,b=>b.pay&&b.pay.upi),ud:sum(sale,b=>b.pay&&b.pay.udhar),inst:M.instVal,instN:inst.length,board:M.expSale,profit:M.profit,known:M.known!=null?M.known:r2(M.sales-(M.noCostAmt||0)),noCost:M.noCostAmt||0,byBills:!!M.byBills},
     purch:{n:livePurch().length,amt:M.buyAll},hrs,items,staff,ex,
-    galla:C?{float:C.float,cashSale:C.cashSale,jama:C.jamaCash,kh:C.khCash,out:C.out||0,rv:C.rv||0,exp:C.expected,counted:C.counted,diff:C.diff,rows:G.filter(g=>g.kind!=="count").map(g=>[g.kind,num(g.total),g.byName||"",g.to||g.person||"",g.ts])}:null,
+    galla:C?{float:C.float,cashSale:C.cashSale,jama:C.jamaCash,kh:C.khCash,out:C.out||0,rv:C.rv||0,exp:C.expected,counted:C.counted,diff:C.diff,t0:C.t0||0,cashDay:C.cashDay!=null?C.cashDay:C.cashSale,pre:C.pre||null,rows:G.filter(g=>g.kind!=="count").map(g=>[g.kind,num(g.total),g.byName||"",g.to||g.person||"",g.ts])}:null,
     price:(S.priceLog||[]).filter(l=>dOf(l.ts)===d&&l.field!=="cost").map(l=>[l.name,num(l.old),num(l.new),l.byName||"",l.ts]),
     night:{done:!!(S.stock&&S.stock.nightTs),by:(S.stock&&S.stock.nightBy)||""},
     kharch:(S.kharch||[]).map(k=>[k.what||k.note||k.name||"",num(k.amt),k.mode==="upi"?"upi":"cash",k.byName||""]),

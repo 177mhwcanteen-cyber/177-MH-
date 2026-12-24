@@ -79,7 +79,9 @@ SG.graphHTML=function(own){const sl=SG.slots();if(!sl.length)return "";const val
 SG.list=()=>{const L=(S.galla||[]).filter(g=>!g.void);return (!S.isOwner&&SG.gh&&S.billsDate===today()?L.concat(ghStub(SG.gh,today(),L)):L.slice()).sort((a,b)=>a.ts-b.ts)};
 SG.state=function(){const L=SG.list();const open=L.find(g=>g.kind==="open")||null;const closes=L.filter(g=>g.kind==="close");
   const counts=L.filter(g=>g.kind==="open"||g.kind==="count"||g.kind==="close");const last=counts.length?counts[counts.length-1]:null;
-  return {L,open,close:closes.length?closes[closes.length-1]:null,last,outs:L.filter(g=>g.kind==="out"),ins:L.filter(g=>g.kind==="in")}};
+  /* 💵 24-12 (महा-सुधार): सुबह गल्ला खोलने से पहले वाली "बंद" गिनती कल रात की है — आज की नहीं (पहले वह हो तो रात का 🔒 "गल्ला बंद" बटन दिन भर छिप जाता और हज़ारों का झूठा फ़र्क दिखता) */
+  const cl=open?closes.filter(g=>g.ts>open.ts):closes;
+  return {L,open,close:cl.length?cl[cl.length-1]:null,last,outs:L.filter(g=>g.kind==="out"),ins:L.filter(g=>g.kind==="in")}};
 /* 🕵️ 11-12: सुबह खुला ≠ कल रात "कल के लिए छोड़ा" — मालिक को लाल (कौन खोला, कौन बंद किया) */
 SG.openGap=function(){const st=SG.state();if(!st.open)return null;const C=OLD.filter(g=>g.kind==="close"&&!g.void&&g.date!==st.open.date).sort((a,b)=>b.ts-a.ts)[0];if(!C)return null;
   const keep=C.keep!=null?num(C.keep):null;if(keep==null)return null;return {open:num(st.open.total),keep,df:r2(num(st.open.total)-keep),by:st.open.byName||"",closeBy:C.byName||"",cdate:C.date||""}};
@@ -136,8 +138,14 @@ SG.backSheet=function(ref){if(!biller()){openBiller(()=>SG.backSheet(ref));retur
       toast(Math.abs(doc.fark)<=1?"✓ हिसाब पूरा — "+esc(doc.person):"⚠ हिसाब में "+rs(doc.fark)+" फ़र्क — विक्रम जी को दिखेगा");if(S.tab==="day"&&typeof renderDay==="function")renderDay();const nb=document.getElementById("sgNag");if(nb)nb.remove()}
     catch(err){delete bb.dataset.busy;bb.disabled=false;toast("सेव नहीं हुआ — नेट देखें")}}};
 /* cashCalc (दिन का हिसाब) के लिए: खोला/बंद/दिया */
-SG.forCalc=function(){const st=SG.state();if(!st.open&&!st.close&&!st.outs.length)return null;
-  return {float:st.open?num(st.open.total):null,counted:st.close?num(st.close.total):null,out:r2(st.outs.reduce((a,o)=>a+num(o.total),0)-st.L.filter(g=>g.kind==="back"||g.kind==="in").reduce((a,g)=>a+num(g.total),0)),closeBy:st.close?st.close.byName:""}};
+/* 💵 24-12 (महा-सुधार): जोड़-घटाव सिर्फ़ गल्ला खुलने (t0) के बाद का — पहले सुबह खोलने से पहले दिया पैसा भी घटता था (22-12: "होना चाहिए" माइनस में)।
+   खुलने से पहले की बातें अलग: pre = कल रात वाली गिनती − दिया + बीच की नकद = इतने से खुलना चाहिए था; df = असल में कितना ज़्यादा/कम खुला */
+SG.mv=L=>r2(L.filter(g=>g.kind==="out").reduce((a,g)=>a+num(g.total),0)-L.filter(g=>g.kind==="back"||g.kind==="in").reduce((a,g)=>a+num(g.total),0));
+SG.pre=function(st){st=st||SG.state();if(!st.open)return null;const P=st.L.filter(g=>g.ts<st.open.ts),c=P.filter(g=>g.kind==="close"||g.kind==="count").pop();if(!c)return null;
+  const cash=r2((S.dayBills||[]).filter(b=>!b.cancelled&&b.mode!=="inst"&&(b.settleTs||b.ts)>c.ts&&(b.settleTs||b.ts)<=st.open.ts).reduce((a,b)=>a+num(b.pay&&b.pay.cash),0)),out=SG.mv(P.filter(g=>g.ts>=c.ts)),exp=r2(num(c.total)+cash-out);
+  return {ts:c.ts,close:num(c.total),out,cash,exp,open:num(st.open.total),df:r2(num(st.open.total)-exp),by:c.byName||""}};
+SG.forCalc=function(){const st=SG.state();if(!st.open&&!st.close&&!st.outs.length)return null;const t0=st.open?st.open.ts:0;
+  return {t0,t1:st.close?st.close.ts:0,float:st.open?num(st.open.total):null,counted:st.close?num(st.close.total):null,out:SG.mv(st.L.filter(g=>g.ts>t0)),closeBy:st.close?st.close.byName:"",pre:SG.pre(st)}};
 
 SG.listen=function(d){S.galla=[];SG.gh=null;if(S.demo||!S.db)return ()=>{};let first=true;
   /* 🙈 14-12 (विक्रम जी, भाग 5): साथी का फ़ोन सिर्फ़ अपनी गल्ला-एंट्री पढ़ता है (Firebase नियम भी यही) + meta/gh (बिना रकम) */
@@ -256,6 +264,7 @@ SG.dayHTML=function(){
   if(SG.rng!=="t")return `<div class="card2" data-ds="paisa"><h3>💵 गल्ला <small class="note">(सिर्फ़ आपको)</small></h3>${SG.fltHTML()}${SG.rangeHTML()}</div>`;
   const now=SG.expAt(Date.now()),lastC=st.last,gap=lastC?Math.round((Date.now()-lastC.ts)/36e5*10)/10:null;
   return `<div class="card2" data-ds="paisa"><h3>💵 गल्ला — दिन भर <small class="note">(सिर्फ़ आपको)</small></h3>${SG.fltHTML()}${SG.handHTML()}
+    ${(()=>{const p=SG.pre(st);return p&&(p.out||Math.abs(p.df)>5)?`<div class="sg-pre${Math.abs(p.df)>20?" bad":""}">🌙 खुलने से पहले: ${ftime(p.ts)} पर ${rs(p.close)} गिने${p.out?" − "+rs(p.out)+" दिए":""}${p.cash?" + "+rs(p.cash)+" नकद":""} = ${rs(p.exp)} · खुला ${rs(p.open)}${Math.abs(p.df)>5?` <b>(${p.df>0?"+"+rs(p.df)+" ज़्यादा":rs(-p.df)+" कम"})</b>`:" ✓"}</div>`:""})()}
     <div class="stkmeta"><span>${st.open?"सुबह खुला ("+ftime(st.open.ts)+")":"सुबह खुला पैसा (सेटिंग से)"}</span><b>${rs(now.base)}</b></div>
     <div class="stkmeta"><span>+ नकद बिक्री</span><b>${rs(now.cash)}</b></div>
     ${now.jama?`<div class="stkmeta"><span>+ उधारी वसूली (नकद)</span><b>${rs(now.jama)}</b></div>`:""}
@@ -434,6 +443,7 @@ html.camon .sgnag{display:none}
 .sg-flt{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}.sg-flt .chip{padding:6px 11px;font-size:13px}
 .sg-dt{position:relative;display:inline-flex;align-items:center;gap:4px}.sg-dt input{border:0;background:transparent;font:inherit;color:inherit;width:9.2em;min-width:0;padding:0}
 .kpis.sg-k{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.sg-k .kpi b{font-size:17px}.sg-e{opacity:.6}.sg-e .mid b{font-size:14px}.sg-dr .mid span{line-height:1.5}
+.sg-pre{font-size:13px;line-height:1.45;color:var(--muted);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:7px 10px;margin:0 0 6px}.sg-pre.bad b{color:var(--chili)}
 .sg-st{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;min-height:44px;padding:10px 12px;margin:0 0 8px;border-radius:12px;font-size:15px;border:1px solid var(--line,#e5e7eb);background:var(--card,#fff)}.sg-st span{font-size:13px;color:var(--muted)}.sg-st.ok{border-color:var(--ok,#16a34a)}.sg-st.due{border-color:var(--bad,#dc2626)}.sg-st.due b{color:var(--bad,#dc2626)}.sg-st.ok b{color:var(--ok,#16a34a)}
 .sg-graph{min-width:0;max-width:100%;overflow:hidden;margin:8px 0;border:1px solid var(--line,#e5e7eb);border-radius:14px;padding:8px 10px;background:var(--card,#fff)}
 .sg-gh{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:4px}.sg-gh span{color:var(--muted)}

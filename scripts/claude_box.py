@@ -69,7 +69,28 @@ def fetch(d):
         if not doc: continue
         o = {k: val(v) for k, v in doc.get("fields", {}).items()}
         json.dump(o, open(p, "w"), ensure_ascii=False); print("नया:", day)
-    raasta(d, rest.err, max(dates.values()) if dates else None)
+    dk = dak(d)
+    raasta(d, rest.err, max([*dates.values(), *dk]) if (dates or dk) else None)
+
+
+def dak(d):
+    """🧾 24-12 बिल-डाक (web/se-dak.js): बिलिंग वाले फ़ोन के ताले वाले बिल pub/cs_<दिन>_<फ़ोन> → claude/in/b_<दिन>_<फ़ोन>.json।
+    सूची pub/cs_idx = {d:{<दिन>_<फ़ोन>: समय}, fin:{<दिन>: समय}}; "पक्के" दिन claude/in/_dak.json में। पिछले 15 दिन के ही।"""
+    ix = rest("cs_idx")
+    if not ix: rest.err = "" if "404" in rest.err else rest.err; return []  # डाक वाला ऐप अभी किसी फ़ोन में नहीं
+    I = val({"mapValue": {"fields": ix.get("fields", {})}}) or {}
+    K, fin = I.get("d") or {}, I.get("fin") or {}
+    days = sorted({k[:10] for k in K if re.fullmatch(r"\d{4}-\d{2}-\d{2}_[a-z0-9]{4}", k)})[-15:]
+    for k, ts in sorted(K.items()):
+        if k[:10] not in days or not re.fullmatch(r"\d{4}-\d{2}-\d{2}_[a-z0-9]{4}", k): continue
+        p = f"{d}/claude/in/b_{k}.json"
+        if os.path.exists(p) and json.load(open(p)).get("ts") == ts: continue
+        doc = rest("cs_" + k)
+        if not doc: continue
+        json.dump({a: val(v) for a, v in doc.get("fields", {}).items()}, open(p, "w"), ensure_ascii=False); print("बिल-डाक:", k)
+    p = f"{d}/claude/in/_dak.json"; o = {"fin": fin}
+    if not os.path.exists(p) or json.load(open(p)) != o: json.dump(o, open(p, "w"))
+    return [t for t in K.values() if isinstance(t, int)]
 
 
 def keys(pem):

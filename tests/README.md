@@ -80,6 +80,8 @@
 | XYZ (`se-xyz.js` SXY) | `xyz.py` |
 | साथी-निगरानी (`se-saathi.js` SSW) | `saathi.py` |
 | चार काम 01-12 (गल्ला-घंटी, छोटी पर्ची, se-claude SCL) | `chaar.py` |
+| 🧾 बिल-डाक (`se-dak.js` SDAK: बिलिंग फ़ोन से पूरे दिन के बिल, बीते दिन पक्के, फ़ोनों का हाल; `scripts/claude_box.py` dak; हिसाब-रिपो `scripts/bill_dak.py`) | `dak.py` (+ हिसाब-रिपो `bill_dak.py --test`) |
+| ♻️ बंद सामान स्कैन से चालू (`reviveByCode`, `revFix`, `rev:1`) | `revive.py` + `pehchan.py` |
 | धीमे फ़ोन की रफ़्तार | `perf.py` (6× धीमा CPU) |
 
 `tests/desk.py` 04-12 से पहले से फेल है — हमारी गलती नहीं (docs/SHURU-YAHAN-SE.md हिस्सा 0)।

@@ -39,6 +39,17 @@ async def main():
           const d=await S.db.collection('items').doc('k1001').get();o.db=d.exists?d.data().active:null;return o}""")
         print(r)
         assert r["active"] is True and r["inCart"] and r["rev"] and r["db"] is True, r
+        # ♻️ 24-12: साथी का फ़ोन active नहीं लिख सकता → rev:1 निशान; हर फ़ोन उसे चालू माने; मालिक का फ़ोन पक्का करे; बाद में छिपाया = बंद ही
+        q=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),o={},C=S.db.collection('items'),real=C.constructor;
+          await C.doc('k1001').set({active:false,rev:0,revTs:1},{merge:true});await W(200);const it=S.items.find(i=>i.id==='k1001');o.off=it.active;
+          S.isOwner=false;const w=[];const od=S.db.collection.bind(S.db);S.db.collection=n=>{const c=od(n);if(n!=='items')return c;return {doc:id=>{const d=c.doc(id);return {set:(x,y)=>{w.push(x);if('active' in x)return Promise.reject({code:'permission-denied'});return d.set(x,y)},get:()=>d.get(),update:x=>d.update(x)}}}};
+          try{SCX.build()}catch(e){}await handleScan('2000000100104');await W(300);S.db.collection=od;o.w=w;o.db=(await C.doc('k1001').get()).data();o.mem=S.items.find(i=>i.id==='k1001').active;
+          /* दूसरे साथी का फ़ोन: सूची दोबारा आई */const f=revFix({id:'zz',active:false,rev:1,revTs:5});o.other=f.active;o.hid=revFix({id:'zy',active:false,rev:1,revTs:5,hidTs:9}).active;o.plain=revFix({id:'zx',active:false,revTs:5}).active;
+          /* मालिक का फ़ोन */S.isOwner=true;revFix.d=new Set();const x=(await C.doc('k1001').get()).data();revFix({id:'k1001',...x});await W(200);o.db2=(await C.doc('k1001').get()).data();return o}""")
+        print({k:v for k,v in q.items() if k not in('db','db2')})
+        assert q["off"] is False and q["mem"] is True and q["db"]["active"] is False and q["db"]["rev"]==1 and q["db"]["revUid"], q
+        assert all("active" not in x for x in q["w"]) and q["other"] is True and q["hid"] is False and q["plain"] is False, q
+        assert q["db2"]["active"] is True and q["db2"]["rev"]==0, q["db2"]
         await b.close()
     assert not errs, errs
     print("✅ revive पास")

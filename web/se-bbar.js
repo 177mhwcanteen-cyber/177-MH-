@@ -187,17 +187,19 @@ SBB.hint=function(){try{if(localStorage.getItem("se_swhint"))return false;localS
    बटन दबाने पर नंबर न आया हो तो 800 ms बाद बिना-नेट वाला (SF.offBillNo); देर से आया नंबर फिर "बचे नंबर" में। */
 SBB.WAIT=800;
 const day=()=>typeof today==="function"?today():"";
+/* 🔢 24-12 (महा-सुधार): नंबर की तारीख़ नंबर से ही (L20-174 = 20 तारीख़) — रात में माँगा नंबर सुबह आए तो आज का नहीं माना जाए (21-12 को "L20-174" बन गया था) */
+const noDay=no=>{try{const x=window.SF&&SF.decodeBill&&SF.decodeBill(no);return (x&&x.date)||day()}catch(e){return day()}};
 const spare=()=>{try{return JSON.parse(localStorage.getItem("se_spare_no")||"[]").filter(x=>x&&x.date===day())}catch(e){return []}};
 const spareSet=L=>{try{localStorage.setItem("se_spare_no",JSON.stringify(L.slice(-20)))}catch(e){}};
 SBB.spare=spare;
-SBB.putSpare=function(no){if(!no)return;const L=spare();if(!L.some(x=>x.no===no)){L.push({no,date:day()});spareSet(L)}};
+SBB.putSpare=function(no){if(!no)return;const L=spare();if(noDay(no)!==day())return;if(!L.some(x=>x.no===no)){L.push({no,date:day()});spareSet(L)}};
 const takeSpare=()=>{const L=spare();const x=L.shift();spareSet(L);return x?x.no:""};
 const live=t=>typeof S!=="undefined"&&(S.bt||[]).includes(t);
 const keepTabs=()=>{try{localStorage.setItem("se_tabs",JSON.stringify(S.bt))}catch(e){}};
 SBB.pre=function(){if(typeof S==="undefined"||S.demo||!window.SF||!SF.reserveBillNo)return null;const t=S.bt[S.ai];if(!t)return null;
   if(t.no&&t.noDate===day())return Promise.resolve(t.no);if(t._noP&&t._noD===day())return t._noP;
   const sp=takeSpare();if(sp){t.no=sp;t.noDate=day();keepTabs();return Promise.resolve(sp)}
-  t._noD=day();const p=t._noP=SF.reserveBillNo().then(no=>{delete t._noP;
+  t._noD=day();const p=t._noP=SF.reserveBillNo().then(no=>{delete t._noP;if(noDay(no)!==day())return "";/* कल का नंबर — छोड़ो, नया माँगो */
     if(live(t)&&!t._used&&!t.no){t.no=no;t.noDate=day();keepTabs()}else SBB.putSpare(no);return no},()=>{delete t._noP;return ""});
   Object.defineProperty(t,"_noP",{value:p,enumerable:false,writable:true,configurable:true});return p};
 SBB.preTok=function(){if(typeof S==="undefined"||S.demo||!window.SFF||!SFF.reserveTok||S.mode==="inst")return;const t=S.bt[S.ai];if(!t||t.tok&&t.tokDate===day()||t._tokP)return;

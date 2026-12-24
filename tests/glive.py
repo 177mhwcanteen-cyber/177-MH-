@@ -74,6 +74,16 @@ async def main():
           return {a,b,c,card:(document.querySelector('.glv')||{}).innerHTML||''}}""")
         print("UPI",u["a"][-90:],"|",u["c"][-60:])
         assert "999" in u["a"] and "अभी UPI नहीं लिखा" in u["a"] and "मिला" in u["b"] and "499 कम" in u["c"] and "glv-upi" in u["card"], u
+        # 💵 24-12 (22-12 का असली क़िस्सा): सुबह कल वाला गल्ला गिना 7,791 → 7,200 दिए → 200 नकद बिके → 1,781 से खोला → 100 दिए → 500 नकद बिके
+        w=await pg.evaluate("""()=>{const t0=Date.now()-6*36e5,G=S.galla,B=S.dayBills,g=(k,m,total,o)=>({id:'w'+m,kind:k,ts:t0+m*6e4,total,byName:'दिनेश जी',by:'st1',date:S.billsDate,...(o||{})}),bl=(m,c)=>({no:'W'+m,ts:t0+m*6e4,date:S.billsDate,total:c,pay:{cash:c,upi:0,udhar:0},lines:[],byName:'दिनेश जी',settled:true});
+          S.galla=[g('close',0,7791),g('out',10,2000),g('out',12,5000),g('out',14,200),g('open',60,1781),g('out',65,100)];S.dayBills=[bl(-30,900),bl(30,200),bl(90,500)];
+          const a=cashCalc(S.billsDate),st=SG.state();renderDay();const h=document.getElementById('p-day').innerHTML,o={a,open:!!st.open,close:!!st.close,btn:/data-sg="close"/.test(h),pre:/sg-pre bad/.test(h)};
+          /* रात को बंद: 2,181 होना चाहिए, 2,150 गिने → 31 कम; बंद होने के बाद का बिल फ़र्क नहीं बदलता */
+          S.galla.push(g('close',200,2150));S.dayBills.push(bl(210,300));o.b=cashCalc(S.billsDate);S.galla=G;S.dayBills=B;renderDay();return o}""")
+        print("सुबह/रात",w)
+        assert w["a"]["expected"]==2181 and w["a"]["counted"] is None and w["a"]["diff"] is None and w["a"]["cashSale"]==500 and w["a"]["cashDay"]==1600 and w["a"]["out"]==100, w["a"]
+        assert w["a"]["pre"]["exp"]==791 and w["a"]["pre"]["df"]==990 and w["open"] and not w["close"] and w["btn"] and w["pre"], w
+        assert w["b"]["expected"]==2181 and w["b"]["counted"]==2150 and w["b"]["diff"]==-31, w["b"]
         assert not [e for e in errs if "404" not in e], errs
         print("✅ गल्ला-लाइव टेस्ट पास")
         await b.close()

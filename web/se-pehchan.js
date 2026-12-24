@@ -35,7 +35,7 @@ window.SPN=(function(){
     return it};
   /* पहचान-सूची से सामान बनाओ (पैकेट हो तो उसका पीस वाला भी) — लौटाए सामान, या null */
   SPN.adopt=async function(x,depth){if(!x)return null;const ex=typeof item==="function"?item(x.id):null;
-    if(ex){if(ex.active===false&&typeof reviveByCode==="function"){/* ♻️ 18-12: बंद = दुकान में है → चालू */ex.active=true;try{if(!S.demo&&S.db)await S.db.collection("items").doc(ex.id).set({active:true,revTs:Date.now(),revBy:typeof biller==="function"?biller():""},{merge:true})}catch(e){}try{window.SCX&&SCX.build&&SCX.build()}catch(e){}}return ex}
+    if(ex){if(ex.active===false&&typeof reviveByCode==="function"){/* ♻️ 18-12: बंद = दुकान में है → चालू */ex.active=true;ex.revTs=Date.now();ex.revBy=typeof biller==="function"?biller():"";try{reviveSave(ex)}catch(e){}/* 24-12: साथी = rev:1, मालिक = active:true */try{window.SCX&&SCX.build&&SCX.build()}catch(e){}}return ex}
     if(x.pk&&!(depth>0)&&!item(x.pk)&&SPN.byId&&SPN.byId.get(x.pk))await SPN.adopt(SPN.byId.get(x.pk),1);
     const it=SPN.toItem(x);
     try{if(!S.demo&&S.db)await S.db.collection("items").doc(x.id).set(it);if(!item(x.id))S.items.push({id:x.id,...it});

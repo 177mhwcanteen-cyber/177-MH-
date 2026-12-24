@@ -67,7 +67,8 @@ async def main():
         assert len(items) == 32, len(items)
         assert all(v.get("code") and v.get("barcode") for v in items.values()), "every item needs code + barcode"
         st = await pg.evaluate("window.__MOCK__.settings.main")
-        assert st["upi"] == "gpay-12193164231@okbizaxis" and st["payee"] == "177 MH WET CANTEEN", st
+        # 💳 24-12: असली UPI हमेशा UPI_FIXED (upiId()) — settings.upi सिर्फ़ पुरानी नकल है, उससे कोई QR नहीं बनता
+        assert await pg.evaluate("upiId()") == "gpay-12193164231@okbizaxis" and st["payee"] == "177 MH WET CANTEEN", st
         await pg.evaluate("window.__MOCK__.items.k1001.sale=111")
         await pg.click("[data-migrate]"); await pg.wait_for_timeout(2500)
         assert await pg.evaluate("window.__MOCK__.items.k1001.sale") == 111, "migration overwrote data!"

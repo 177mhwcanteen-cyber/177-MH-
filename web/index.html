@@ -2082,12 +2082,18 @@ document.addEventListener("change",e=>{
 function codes(it){return String(it.barcode||"").split(/[,\s]+/).filter(Boolean)}
 /* ⚡ 14-12 (भाग B): findByCode = पहले बारकोड-नक्शा (SCX, O(1), फोन की याद में) — वही पुराना नियम; नक्शा न हो/गड़बड़ हो तो findByCode0 (पुराना सीधा तरीका) */
 /* ♻️ 18-12: बंद सामान स्कैन पर अपने-आप चालू — बिलिंग कभी न रुके (नियम 16); हर बार revTs/revBy + मालिक की रिपोर्ट में priceLog नहीं, items.rev */
+/* ♻️ 24-12 (महा-सुधार): साथी का फ़ोन `active` नहीं बदल सकता (Firebase नियम) — इसलिए उसका "चालू किया" सेव ही नहीं होता था और सामान अगली बार फिर छिपा मिलता।
+   अब साथी सिर्फ़ निशान लिखता है rev:1 (नियम में मना नहीं); हर फ़ोन rev:1 वाले को चालू मानता है (revFix), मालिक का फ़ोन खुलते ही पक्का active:true कर देता है।
+   मालिक ने बाद में फिर छिपाया (hidTs > revTs) या ख़ुद बंद किया (rev:0) तो बंद ही रहे। */
+function reviveSave(it){try{if(S.demo||!S.db||!it)return;const o={revTs:+it.revTs||Date.now(),revBy:typeof biller==="function"?biller():"",revUid:S.uid||"",...(S.isOwner?{active:true,rev:0}:{rev:1})};
+  S.db.collection("items").doc(it.id).set(o,{merge:true}).catch(e=>{try{SE.report&&SE.report(e,"revive")}catch(x){}})}catch(e){}}
+function revFix(d){if(d&&d.active===false&&d.rev===1&&!(+d.hidTs>(+d.revTs||0))){d.active=true;
+    if(S.isOwner&&!S.demo&&S.db){const D=revFix.d||(revFix.d=new Set());if(!D.has(d.id)){D.add(d.id);S.db.collection("items").doc(d.id).set({active:true,rev:0},{merge:true}).catch(()=>{D.delete(d.id)})}}}return d}
 async function reviveByCode(code,f0){const V=window.SE&&SE.codeVariants?SE.codeVariants(code):[String(code||"").trim()];
   let it=f0&&f0.active===false?f0:null;if(!it)for(const v of V){it=S.items.find(i=>i.active===false&&(i.id==="b"+v||codes(i).includes(v)));if(it)break}
   if(!it&&window.SPN&&SPN.find){const x=SPN.find(code);if(x){const e=item(x.id);if(e&&e.active===false)it=e}}
   if(!it)return null;const ts=Date.now(),nm=typeof biller==="function"?biller():"";
-  it.active=true;it.revTs=ts;it.revBy=nm;
-  try{if(!S.demo&&S.db)S.db.collection("items").doc(it.id).set({active:true,revTs:ts,revBy:nm,revUid:S.uid||""},{merge:true}).catch(e=>{try{SE.report&&SE.report(e,"revive")}catch(x){}})}catch(e){}
+  it.active=true;it.revTs=ts;it.revBy=nm;reviveSave(it);
   try{window.SCX&&SCX.build&&SCX.build()}catch(e){}
   toast("♻️ "+SE.capNm(it.name)+" — बंद था, स्कैन से चालू किया");return it}
 function findByCode(c){if(window.SCX&&SCX.find){try{return SCX.find(c)}catch(e){}}return findByCode0(c)}
@@ -2579,6 +2585,9 @@ function cashCalc(d){
   const khCash=r2(S.kharch.filter(k=>k.mode!=="upi"&&!k.adv).reduce((a,k)=>a+(+k.amt||0),0)+(window.SF?SF.gallaPaid():0)+(window.SF&&SF.gallaSupPay?SF.gallaSupPay(d):0));
   const khAll=r2(S.kharch.reduce((a,k)=>a+(+k.amt||0),0));
   const cl=S.close||{};const G=window.SG?SG.forCalc():null;
+  /* 💵 24-12 (महा-सुधार): गल्ला खुला हो तो सब कुछ खुलने के समय से (SG.expAt — दिन के हिसाब वाला ही जोड़); बंद हो चुका तो बंद होने के समय तक।
+     cashSale = खुलने के बाद की नकद (जोड़ मिले), cashDay = पूरे दिन की नकद */
+  if(G&&G.t0&&SG.expAt){const x=SG.expAt(G.counted!=null&&G.t1?G.t1:Infinity);return {cashSale:x.cash,cashDay:cashSale,jamaCash:x.jama,khCash:r2(x.kh+x.pu),khAll,float:x.base,out:x.out,rv:r2(x.rv),expected:x.exp,counted:G.counted,diff:G.counted==null?null:r2(G.counted-x.exp),t0:G.t0,pre:G.pre}}
   const float=G&&G.float!=null?G.float:cl.float!=null&&cl.float!==""?+cl.float:(+S.settings.float||0);
   const out=G?G.out:0;
   const rvCash=window.SV?SV.cashAt(d,0,Infinity):0;/* ↩️ वापसी: नकद लौटाया (−) / मिला (+) */
@@ -3117,7 +3126,7 @@ async function boot(){
   const sortItems=a=>a.sort((x,y)=>(x.order??999)-(y.order??999)||x.name.localeCompare(y.name,"hi"));
   /* ⚡ 07-12 (पूरी-जाँच): खेप चढ़ते समय 100+ सामान एक साथ लिखे जाते हैं → हर एक पर 1500 सामान छँटना + पूरा बिल दोबारा (फोन अटकता था)।
      अब पहली बार तुरंत, बाद के बदलाव 60ms में जोड़कर एक बार */
-  const _itApply=s=>{S.items=sortItems(s.docs.map(d=>({id:d.id,...d.data()})));bootMark(s);if(window.SR)SR.addVirtual();if(window.SSX)SSX.merge();if(S.isOwner&&window.SF&&S.items.some(i=>!i.plu&&!i.virtual))SF.ensurePLU();S.cart.forEach(l=>{const it=item(l.id);if(it&&!l.changed&&!l.free&&!l.pcs){l.board=priceOf(it);l.rate=l.board;l.cost=+it.cost||0;l.amt=r2(l.qty*l.rate)}});paneSoon();renderCart()};
+  const _itApply=s=>{S.items=sortItems(s.docs.map(d=>revFix({id:d.id,...d.data()})));bootMark(s);if(window.SR)SR.addVirtual();if(window.SSX)SSX.merge();if(S.isOwner&&window.SF&&S.items.some(i=>!i.plu&&!i.virtual))SF.ensurePLU();S.cart.forEach(l=>{const it=item(l.id);if(it&&!l.changed&&!l.free&&!l.pcs){l.board=priceOf(it);l.rate=l.board;l.cost=+it.cost||0;l.amt=r2(l.qty*l.rate)}});paneSoon();renderCart()};
   SDL.listen("items",s=>{if(!S._itFirst){S._itFirst=1;_itApply(s);return}S._itSnap=s;if(S._itT)return;S._itT=setTimeout(()=>{S._itT=0;_itApply(S._itSnap)},60)},()=>toast("सामान की लिस्ट लोड नहीं हुई"));
   db.doc("settings/main").onSnapshot(s=>{S.settings=s.exists?s.data():{};if(window.SDL)SDL.sync();try{if(window.SE&&SE.prnRelease)SE.prnRelease(S.settings.prnWant)}catch(e){}checkLock();if(s.exists&&S.isOwner&&window.SF&&SF.lblPush)SF.lblPush();if(S.tab!=="set")paneSoon()});
   if(S.isOwner)db.collection("presence").onSnapshot(s=>{S.presence=s.docs.map(d=>d.data());if(S.tab==="bills"&&!paneTyping($("#p-bills")))renderBills()},()=>{});
@@ -3186,6 +3195,7 @@ boot();
 <script src="se-desk.js"></script>
 <script src="se-sabji.js"></script>
 <script src="se-claude.js"></script>
+<script src="se-dak.js"></script>
 <script src="se-slim.js"></script>
 <script src="se-fast.js"></script>
 <script src="se-disp.js"></script>
