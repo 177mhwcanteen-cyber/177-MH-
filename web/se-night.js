@@ -82,8 +82,11 @@ window.SNT=(function(){
     SRP.nightAuto=function(force){/* 07-12: पढ़ाई फेल हो (कोटा) तो हर मिनट नहीं, 10 मिनट बाद */if(own()&&!S.demo&&SNT.logD!==T()){if(!force&&Date.now()-(SNT._failTs||0)<10*60e3)return false;SNT.load(true).then(()=>{try{au(force)}catch(e){}});return false}return au(force)}};
   hook();setTimeout(hook,500);
   /* 👤 साथी: रात 10 बजे सिर्फ़ अपनी बिक्री (एक बार) */
+  SNT.busy=()=>{try{return !!((S.cart||[]).length||String(S.q||"").trim()||S.saving||(window.SB&&SB._hold)||document.documentElement.classList.contains("camon")||document.querySelector("#sheet>*"))}catch(e){return false}};
   SNT.staffAuto=function(){try{if(typeof S==="undefined"||own()||!S.uid||S.demo)return;const d=T(),H=window.SRP&&SRP.NIGHT_H!=null?SRP.NIGHT_H:22;
-    if(new Date().getHours()<H||localStorage.getItem("se_night_st")===d)return;localStorage.setItem("se_night_st",d);
+    if(new Date().getHours()<H||localStorage.getItem("se_night_st")===d)return;
+    /* 🟢 24-12: रात 10 बजे बिल बनाते-बनाते यह पन्ना बिलिंग के ऊपर खुल जाता था — ट्रे में सामान/खोज/कैमरा/कोई शीट हो तो अभी नहीं, अगले मिनट फिर देखो */
+    if(SNT.busy())return;localStorage.setItem("se_night_st",d);
     const ok=((S.billsDate===d?S.dayBills:[])||[]).filter(b=>!b.cancelled&&b.by===S.uid);let c=0,u=0,ud=0,tot=0;ok.forEach(b=>{const p=b.pay||{};c+=n(p.cash);u+=n(p.upi);ud+=n(p.udhar);tot+=n(b.total)});
     const nmv=typeof biller==="function"?biller():"";const txt=`🌙 ${nmv} — आज आपकी बिक्री ${RS(tot)} (${ok.length} बिल) · नकद ${RS(c)} · UPI ${RS(u)} · उधार ${RS(ud)}`+(tot-c-u-ud>0.5?` · ⏳ भुगतान बाकी ${RS(tot-c-u-ud)}`:"");
     const sh=document.getElementById("sheet");if(sh&&!sh.querySelector(".sheet,.qpop")){sh.innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="आज की आपकी बिक्री"><div class="grab"></div>

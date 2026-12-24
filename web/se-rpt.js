@@ -323,7 +323,7 @@ SRP.rkHTML=function(){const X=SRP.days();if(!X)return bar()+wait;const {rows,day
 /* 🌙 रात 10 बजे अपने-आप (मालिक का फोन, ऐप खुला/पीछे चालू हो तो) — दिन में एक बार सार की शीट + फोन की सूचना */
 SRP.NIGHT_H=22;
 SRP.nightAuto=function(force){try{if(typeof S==="undefined"||!S.isOwner||S.demo&&!force)return false;const d=T(),h=new Date().getHours();
-  if(!force&&(h<SRP.NIGHT_H||localStorage.getItem("se_night")===d))return false;localStorage.setItem("se_night",d);
+  if(!force&&(h<SRP.NIGHT_H||localStorage.getItem("se_night")===d||(window.SNT&&SNT.busy&&SNT.busy())))return false;localStorage.setItem("se_night",d);/* 24-12: बिल के बीच में नहीं — ट्रे ख़ाली होने पर */
   const x=SRP.night(),txt=`बिक्री ${RS(x.a.total)} (${x.a.n} बिल)`+(x.net!=null?` · बचा ${RS(x.net)}`:"")+` · गल्ला ${x.cc.diff==null?"गिना नहीं":Math.abs(x.cc.diff)<=5?"✓":RS(x.cc.diff)}`;
   try{if(window.Notification&&Notification.permission==="granted")new Notification("🌙 177 MH — आज का सार",{body:txt,tag:"night-"+d})}catch(e){}
   try{const P=window.Capacitor&&Capacitor.Plugins;if(P&&P.LocalNotifications&&P.LocalNotifications.schedule)P.LocalNotifications.schedule({notifications:[{id:2200,title:"🌙 177 MH — आज का सार",body:txt}]}).catch(()=>{})}catch(e){}

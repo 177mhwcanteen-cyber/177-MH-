@@ -16,6 +16,7 @@
 ## फ़ाइल / हिस्सा → टेस्ट
 | क्या छुआ (फ़ाइल · window नाम) | टेस्ट |
 |---|---|
+| 🏪 बिलिंग का कोई भी हिस्सा (बिल → भुगतान → कतार, तीनों तरह का नेट, ऐप बीच में बंद) | `din.py` (18 बिल का व्यस्त घंटा) |
 | 🔎 समझदार खोज / XYZ में असली सामान (`se-khoj.js` SKO, `se-xyz.js`) | `khojb.py` + `xyz.py`, `polish.py` |
 | ⚡ एक दबाव में भुगतान (`se-bill.js` SB.oneTap/holdNow/holdOld) | `ektap.py` + `faisle.py`, `fast.py` |
 | 🗄️ पूरा भंडार निजी रिपो में (`se-bhandar.js` SBH) | `bhandar.py` |
