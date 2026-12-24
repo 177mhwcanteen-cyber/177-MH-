@@ -65,6 +65,9 @@ async def main():
           document.querySelector('[data-sbpay=""]').click();await W(40);o.back=!!document.querySelector('[data-sbone="cash"]');document.querySelector('[data-sbpay="cash"]').click();await W(40);document.querySelector('[data-sbok]').click();await W(250);o.p=__p('T6').pay;
           SB.settleSheet(await __mk('T7',50));document.querySelector('[data-sbpay="split"]').click();await W(40);o.sp=document.querySelector('[data-sbok]').disabled;closeSheet();return o}""")
         assert "30" in r["chg"] and r["back"] and r["p"]["cash"]==70 and r["sp"] is True,r
+        # 6) 🔔 "नहीं हुआ" पर मामूली सूचना नहीं चढ़ती, बाद में दिखती है; "⚠" पर नई सूचना तुरंत; अपने-आप वाली याद (soft) रुकती है
+        r=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),t=()=>document.getElementById('toast').textContent,T=__t,o=[];document.getElementById('toast').hidden=true;T._imp=false;T('सेव नहीं हुआ: नेट');T('✓ जुड़ा');o.push(t());await W(3500);o.push(t());T('⚠ तारीख देख लें');T('✓ दूसरा');o.push(t());T.soft('🔐 गिनती बाकी');o.push(t());await W(3200);o.push(t());return o}""")
+        assert r==['सेव नहीं हुआ: नेट','✓ जुड़ा','✓ दूसरा','✓ दूसरा','🔐 गिनती बाकी'],r
         assert not errs, errs
         await b.close();print("✅ एक दबाव में भुगतान: नकद/UPI बराबर बड़े, 5 से. में बदलें, कुछ नहीं खोता")
 asyncio.run(main())
