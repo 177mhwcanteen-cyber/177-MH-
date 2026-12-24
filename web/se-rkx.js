@@ -142,7 +142,7 @@ SRX.isOpen=()=>V.open&&!!$("#srxSheet");
 function pick(id,o){const it=item(id);if(!it)return;V.id=id;const L=SRX.locs(it);o=o||{};V.done=null;
   V.from=can(o.from)||(L[0]&&L[0].k)||"";V.to=can(o.to)||(V.preTo&&V.preTo!==V.from?V.preTo:"");const f=L.find(l=>l.k===V.from);V.n=o.n||(f&&f.q!=null?f.q:"");V.mk=false;V.kh=""}
 function hits(q){q=String(q||"").trim().toLowerCase();if(!q)return [];const bc=typeof findByCode==="function"?findByCode(q):null;
-  const L=act().filter(i=>((i.name||"")+" "+(i.short||"")+" "+(i.hi||"")+" "+(i.alias||"")).toLowerCase().includes(q)||String(i.code||"").startsWith(q));if(bc&&!L.includes(bc))L.unshift(bc);return L.slice(0,12)}
+  const L=act().filter(i=>((i.name||"")+" "+(i.short||"")+" "+(i.hi||"")+" "+(i.alias||"")).toLowerCase().includes(q)||String(i.code||"").startsWith(q));if(bc&&!L.includes(bc))L.unshift(bc);return (window.SKO?SKO.or(L,q,i=>!i.virtual):L).slice(0,12)}
 const locPills=i=>SRX.locs(i).map(x=>`<em class="${x.main?"m":""}">📍${H(x.k||"जगह नहीं")}${x.q!=null&&x.k?" · "+x.q:""}</em>`).join("");
 const row=(i,attr,right)=>`<button type="button" class="rx-row" ${attr}>${tileHTML(i)}<span class="rx-rt"><b>${H(NM(i))}</b><small>${i.code?"#"+H(i.code)+" ":""}${locPills(i)}</small></span>${right||'<i class="rx-chev">›</i>'}</button>`;
 

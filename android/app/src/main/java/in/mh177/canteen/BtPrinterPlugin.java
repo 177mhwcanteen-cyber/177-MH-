@@ -14,6 +14,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.pdf.PdfDocument;
 import android.net.Uri;
+import androidx.activity.result.ActivityResult;
 import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -31,6 +32,7 @@ import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
@@ -91,6 +93,37 @@ public class BtPrinterPlugin extends Plugin {
         }
         JSObject r = new JSObject();
         r.put("devices", arr);
+        call.resolve(r);
+    }
+
+    /** 🔵 24-12 (दौर 2, भैरव में Bluetooth बंद रहने से पर्ची नहीं छपी): Android की अपनी "Bluetooth चालू करें?" खिड़की — साथी एक बार दबाए, बस।
+        ऐप चुपचाप कभी चालू नहीं करता। {on:true/false} */
+    @PluginMethod
+    public void btOn(PluginCall call) {
+        if (needPerm()) { requestPermissionForAlias("bt", call, "afterPermOn"); return; }
+        doOn(call);
+    }
+
+    @PermissionCallback
+    private void afterPermOn(PluginCall call) {
+        if (needPerm()) { call.reject("Bluetooth की अनुमति नहीं मिली"); return; }
+        doOn(call);
+    }
+
+    private void doOn(PluginCall call) {
+        BluetoothAdapter a = adapter();
+        if (a == null) { call.reject("इस फोन में Bluetooth नहीं है"); return; }
+        if (a.isEnabled()) { JSObject r = new JSObject(); r.put("on", true); call.resolve(r); return; }
+        try { startActivityForResult(call, new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), "btOnDone"); }
+        catch (Exception e) { call.reject("bluetooth: " + e.getMessage()); }
+    }
+
+    @ActivityCallback
+    private void btOnDone(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        BluetoothAdapter a = adapter();
+        JSObject r = new JSObject();
+        r.put("on", a != null && a.isEnabled());
         call.resolve(r);
     }
 
@@ -827,6 +860,7 @@ public class BtPrinterPlugin extends Plugin {
                 case "a11y": i = new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS); break;
                 case "battery": i = new Intent(android.provider.Settings.ACTION_BATTERY_SAVER_SETTINGS); break;
                 case "air": i = new Intent(android.provider.Settings.ACTION_AIRPLANE_MODE_SETTINGS); break; /* 13-12: बिल अटके तो एरोप्लेन बंद-चालू */
+                case "bt": i = new Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS); break;
                 case "wifi": i = new Intent(android.provider.Settings.ACTION_WIFI_SETTINGS); break;
                 default: i = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + c.getPackageName()));
             }

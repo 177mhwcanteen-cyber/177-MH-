@@ -1407,7 +1407,11 @@ function billList(){
   const catOk=i=>S.flt==="fav"?!!(window.SA&&SA.isFav(i)):S.flt==="low"?isLow(i):S.flt==="exp"?!!expInfo(i):(S.cat==="all"||mcat(i)===S.cat)&&(S.sub==="all"||(S.cat==="mela"?melaSub(i):i.sub)===S.sub);
   const hit=i=>String(i.name).toLowerCase().includes(ql)||String(i.short||"").toLowerCase().includes(ql)||String(i.hi||"").includes(q)||i.id.includes(ql)||String(i.alias||"").toLowerCase().includes(ql)||SN.en(i).toLowerCase().includes(ql)||String(i.code||"")===q||codes(i).includes(q)||(ql.length>=2&&String(i.rack||"").toLowerCase()===ql);/* 📍 A3-2 = उस खाने का सारा सामान */
   const exact=q&&S.items.find(i=>i.active!==false&&String(i.code||"")===q);
-  const list=exact?[exact]:S.items.filter(i=>i.active!==false&&!(i.cat==="mela"&&!melaOn())&&!(window.SFF&&SFF.hide(i,q))&&(q?true:catOk(i)&&!isVariant(i))&&(!q||hit(i)));
+  let list=exact?[exact]:S.items.filter(i=>i.active!==false&&!(i.cat==="mela"&&!melaOn())&&!(window.SFF&&SFF.hide(i,q))&&(q?true:catOk(i)&&!isVariant(i))&&(!q||hit(i)));
+  /* 🔎 24-12 दौर 2: "कुछ नहीं मिला" (ILAISHI, HAJ MOLA, AMUL MILK…) → मिलते-जुलते सामान (se-khoj.js); सही मेल हो तो कुछ नहीं बदलता */
+  if(q&&!exact&&window.SKO){let z=null;try{z=SKO.assist(q,list,i=>!(i.cat==="mela"&&!melaOn())&&!(window.SFF&&SFF.hide(i,q)))}catch(e){}
+    if(z)list=z.list;const sz=SKO.asSize(qq,list);if(sz){list=sz;qq=0}/* "amul milk 500" = 500ML, 500 पीस नहीं */
+    SKO._fz=z&&z.fz?q:"";if(z)return {raw,q,qq,list,fz:z.fz}}
   if(S.sortTop){const sc=S.top7||{};list.sort((a,b)=>(sc[b.id]||0)-(sc[a.id]||0))}
   /* 🥬 02-12 बग: ऐप खुलते ही "सब" में सबसे पहले सब्ज़ी दिखती थी (आभासी sx- सामान का order 0,1,2…) — "सब" में सब्ज़ी हमेशा आख़िर में;
      🥬 सब्ज़ी टैब में 177 में सबसे ज़्यादा बिकने वाली सबसे पहले */
@@ -1417,6 +1421,9 @@ function billList(){
   if(q&&window.SFF&&SFF.rank)list.sort((a,b)=>SFF.rank(b)-SFF.rank(a));/* 🍬 01-12: काउंटर पर मौजूद मिठाई खोज में सबसे ऊपर *//* 23-11: छोटे अक्षर में लिखें (ma) तब भी MAGGI ऊपर */
   return {raw,q,qq,list};
 }
+/* ⚖️ 24-12 दौर 2: खोज में लिखी मात्रा ("काजू कतली 500") किलो वाले सामान पर वज़न-पॉपअप के नियम से ही (10 या ज़्यादा = ग्राम) — पहले 500 किलो बिल में जाता था */
+const qqFor=(x,q)=>{q=+(q==null?S.qq:q)||0;return q>0&&x&&x.unit==="kg"&&window.SWT?SWT.parse(q):q};
+const qqTxt=(L,q)=>L.every(i=>isPc(i.unit))?q+" पीस":L.every(i=>i.unit==="kg")?(window.SWT&&SWT.lbl?SWT.lbl(SWT.parse(q))[0]:q+" कि.ग्रा"):q;
 function clearSearch(){if(S.q){S.q="";$("#q").value="";S.qq=0}}
 /* 🔍 27-11 (विक्रम जी): कैमरा (स्कैनर) खुला हो और नाम खोजें तो नतीजे स्कैनर के ऊपर फोटो के साथ — दबाओ = वही काम जो टाइल दबाने का
    (बिल / लेबल-मोड / भाव-मोड)। "✕ खोज हटाएँ" = खोज साफ़, स्कैनर फिर साफ़ दिखे; स्कैनर बंद नहीं करना पड़ता। ब्योरा: docs/खोज-ओवरले-प्रॉम्प्ट.txt */
@@ -1427,7 +1434,7 @@ function qOverlay(){let o=document.getElementById("qov");const camOn_=document.d
     o.addEventListener("click",e=>{
       if(e.target.closest("[data-qovx]")){clearSearch();renderBill();try{document.activeElement&&document.activeElement.blur()}catch(x){}return}
       const b=e.target.closest("[data-qov]");if(!b)return;const id=b.dataset.qov;const t=document.querySelector(`#grid [data-item="${CSS.escape(id)}"]`);
-      if(t){const h=t.querySelector(".tile")||t;h.click()}else{const x=item(id);if(x)quickAdd(x,S.qq>0?S.qq:1)}
+      if(t){const h=t.querySelector(".tile")||t;h.click()}else{const x=item(id);if(x)quickAdd(x,S.qq>0?qqFor(x):1)}
       try{document.activeElement&&document.activeElement.blur()}catch(x){}})}
   const hd=document.querySelector("header"),top=hd?Math.max(0,Math.round(hd.getBoundingClientRect().bottom)):0;
   o.style.top=top+"px";o.style.maxHeight=Math.max(180,Math.round(innerHeight*.56)-top+Math.round(innerHeight*.12))+"px";
@@ -1469,7 +1476,7 @@ function renderBill(){setTimeout(qOverlay,0);setTimeout(()=>{try{const t=$("#ctr
   const bl=billList(),searching=!!bl.raw;
   ["#modes","#custbox","#cats","#cats2"].forEach(x=>$(x).hidden=searching);if(S.demo)$("#demo").hidden=searching||!S.demo;
   const tip=$("#qtip");tip.hidden=!searching;S.qq=bl.qq;
-  if(searching){tip.className="qtip"+(bl.list.length===1||bl.qq?" go":"");tip.textContent=bl.list.length?(bl.qq?`टैप करें → ${bl.qq} ${bl.list.length===1&&bl.list[0].unit!=="kg"?"पीस":"कि.ग्रा"} सीधा बिल में`:`${bl.list.length} मिलीं · टैप करके मात्रा चुनें`)+(bl.list.length===1?" · या ✓/Enter दबाएँ":""):""}
+  if(searching){tip.className="qtip"+(bl.list.length===1||bl.qq?" go":"");tip.textContent=bl.fz&&bl.list.length?`≈ “${bl.q}” जैसे ${bl.list.length} मिले · सही वाला दबाएँ`:bl.list.length?(bl.qq?`टैप करें → ${qqTxt(bl.list,bl.qq)} सीधा बिल में`:`${bl.list.length} मिलीं · टैप करके मात्रा चुनें`)+(bl.list.length===1&&!bl.fz?" · या ✓/Enter दबाएँ":""):""}
   const act=S.items.filter(i=>i.active!==false);if(!S._melaInit&&melaOn()&&act.some(i=>i.cat==="mela")){S._melaInit=1;if(S.cat==="all")S.cat="mela"}const nLow=act.filter(isLow).length,nExp=act.filter(i=>expInfo(i)).length;
   $("#greet").hidden=searching;if(!searching)$("#greet").innerHTML=greetHTML();
   const _tl=(window.SR?SR.rateChipHTML():"")+(window.SL?SL.chipHTML():"")+(window.SRX?SRX.chipHTML():"")+(window.SUD?SUD.chipHTML():""),_to=!!S.toolsOpen||/chip[^"]* on"/.test(_tl);/* चरण 4: औज़ार एक बटन में; कोई मोड चालू हो तो खुला ही रहे */
@@ -1550,7 +1557,7 @@ $("#p-bill").addEventListener("click",e=>{
   if(e.target.closest("[data-custtoggle]")){S.showCust=!S.showCust;renderBill();if(S.showCust){const f=$("#custPh");if(f)f.focus()}return}
   if(e.target.closest("[data-repeat]")){repeatLast();return}
 
-  const it=e.target.closest("[data-item]");if(it){const x=item(it.dataset.item);if(!S.qq&&!S.q&&packsOf(x).length&&!e.target.closest(".qplus")){openPack(x);return}if(priceOf(x)>0){if(S.qq>0)quickAdd(x,S.qq);else if(isPc(x.unit))quickAdd(x,1);else openQty(x)}else if(S.mode!=="inst"&&S.isOwner)priceAsk(x);else toast(S.mode==="inst"?"इसका खरीद रेट नहीं डाला गया":"इसका बिक्री रेट नहीं डाला गया — मालिक से पूछें");}
+  const it=e.target.closest("[data-item]");if(it){const x=item(it.dataset.item);if(!S.qq&&!S.q&&packsOf(x).length&&!e.target.closest(".qplus")){openPack(x);return}if(priceOf(x)>0){if(S.qq>0)quickAdd(x,qqFor(x));else if(isPc(x.unit))quickAdd(x,1);else openQty(x)}else if(S.mode!=="inst"&&S.isOwner)priceAsk(x);else toast(S.mode==="inst"?"इसका खरीद रेट नहीं डाला गया":"इसका बिक्री रेट नहीं डाला गया — मालिक से पूछें");}
 });
 $("#p-bill").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-item]")){e.preventDefault();e.target.click()}});
 /* बीच की गिनती दबाओ → वहीं लिखो (5, 6…) · Enter/बाहर दबाते ही लागू · 0 = हटाओ */
@@ -1587,7 +1594,7 @@ function restoreHeld(i){
 }
 $("#q").addEventListener("input",e=>{S.q=e.target.value;renderBill()});
 $("#q").addEventListener("focus",()=>{if(S.tab!=="bill"){S.tab="bill";showTab()}window.scrollTo(0,0)});
-$("#q").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.defaultPrevented)return;const bl=billList();if(bl.list.length!==1)return;e.preventDefault();const x=bl.list[0];if(!(priceOf(x)>0)){toast("इसका रेट नहीं डाला गया");return}if(bl.qq>0)quickAdd(x,bl.qq);else if(isPc(x.unit))quickAdd(x,1);else{clearSearch();renderBill();openQty(x)}});
+$("#q").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.defaultPrevented)return;const bl=billList();if(bl.fz){e.preventDefault();try{e.target.blur()}catch(x){}return}/* 🔎 मिलता-जुलता = ख़ुद दबाएँ */if(bl.list.length!==1)return;e.preventDefault();const x=bl.list[0];if(!(priceOf(x)>0)){toast("इसका रेट नहीं डाला गया");return}if(bl.qq>0)quickAdd(x,qqFor(x,bl.qq));else if(isPc(x.unit))quickAdd(x,1);else{clearSearch();renderBill();openQty(x)}});
 /* ✨ 03-12: जुड़ते ही "बिल बनाएँ" पट्टी हल्की उछले + ऊपर छोटा हरा "+₹x" बुलबुला (काले संदेश की जगह) */
 function addFx(amt){try{const b=$("#cartbtn");if(!b)return;b.classList.remove("bump");requestAnimationFrame(()=>b.classList.add("bump"));/* ⚡ 24-12: offsetWidth से पूरा पन्ना नपता था */try{if(localStorage.getItem("se_hap")!=="0"&&navigator.vibrate)navigator.vibrate(12)}catch(x){}/* 12-12: हल्की थरथराहट = जुड़ गया */
   if(amt>0){const f=document.createElement("span");f.className="addfx";f.textContent="+"+rs(amt);b.appendChild(f);setTimeout(()=>f.remove(),720)}}catch(e){}}
@@ -3238,6 +3245,7 @@ boot();
 <script src="se-slim.js"></script>
 <script src="se-fast.js"></script>
 <script src="se-disp.js"></script>
+<script src="se-khoj.js"></script>
 <script src="se-xyz.js"></script>
 <script src="se-qpad.js"></script>
 <script src="se-wt.js"></script>

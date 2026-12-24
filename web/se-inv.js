@@ -172,7 +172,7 @@ function gapHTML(){const G=SIV.gaps(),L=G[V.gap]||[];if(V.gap==="neg"&&L.length&
   <p class="note">पंक्ति दबाएँ = ✏️ वहीं ठीक करें (MRP · बिक्री · खरीद · रैक)</p>
   ${L.length?`<div class="siv-w"><table class="siv-t"><thead><tr><th>सामान</th><th>खाना</th><th>खरीद</th><th>बिक्री</th><th>MRP</th><th>स्टॉक</th></tr></thead><tbody>${L.slice(0,150).map(it=>`<tr data-sive="${E(it.id)}"><th>${E(NM(it))}</th><td>${E(CANON(it.rack)||"—")}</td><td>${n(it.cost)?R2(it.cost):"—"}</td><td>${n(it.sale)?R2(it.sale):"—"}</td><td>${n(it.mrp)?R2(it.mrp):"—"}</td><td>${it.track?R2(STK(it.id)):"—"}</td></tr>`).join("")}</tbody></table></div>${L.length>150?`<p class="note">+${L.length-150} और</p>`:""}`:`<p class="note">✅ इसमें कोई नहीं</p>`}`}
 function cntHTML(){const O=own(),it=V.id?IT(V.id):null,q=V.q.trim().toLowerCase();
-  const R=q.length>=2?SIV.items().filter(i=>((i.name||"")+" "+(i.short||"")+" "+(i.hi||"")+" "+(i.code||"")+" "+(i.bc||"")).toLowerCase().includes(q)).slice(0,8):[];
+  let R=q.length>=2?SIV.items().filter(i=>((i.name||"")+" "+(i.short||"")+" "+(i.hi||"")+" "+(i.code||"")+" "+(i.bc||"")).toLowerCase().includes(q)).slice(0,8):[];if(window.SKO)R=SKO.or(R,q,SIV.real,8);
   const camOn=document.documentElement.classList.contains("camon");
   let h=`<p class="note">${O?"आपकी गिनती = स्टॉक उसी समय पक्का।":"गिनकर लिखें — ऐप का स्टॉक नहीं दिखेगा (अंधी गिनती), फ़र्क मालिक देखेंगे।"} खाने का स्टिकर स्कैन = उस खाने में गिनती।</p>
   <div class="siv-row">${btn("data-sivcam",camOn?"📷 कैमरा बंद":"📷 स्कैन करें")}${V.rk?`<span class="chip siv-rk">📍 खाना ${E(V.rk)} ${btn("data-sivrk0","✕","padding:0 6px")}</span>`:""}</div>

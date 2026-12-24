@@ -35,7 +35,7 @@ async def main():
         await pg.fill('[data-sgn="100"]', "5"); await pg.click("[data-sgsave]"); await pg.wait_for_timeout(400)
         g1 = await pg.evaluate(gh); assert g1 and g1["d"] and g1["h"] == await pg.evaluate("new Date().getHours()") and g1["closed"] is False, g1
         await pg.evaluate("SG.sheet('count')"); await pg.wait_for_timeout(200)
-        await pg.fill('[data-sgn="100"]', "6"); await pg.click("[data-sgsave]"); await pg.wait_for_timeout(400)
+        await pg.fill("#sgAll", "600"); await pg.click("[data-sgsave]"); await pg.wait_for_timeout(400)
         g2 = await pg.evaluate(gh); assert g2["ts"] >= g1["ts"] and g2["by"] == "मुकेश भाई", g2
         await pg.evaluate("SG.sheet('out')"); await pg.wait_for_timeout(200)
         await pg.click('[data-sgto="🙋 साथी ने अपने लिए लिया"]'); await pg.fill("#sgAmt", "50"); await pg.fill("#sgPer", "मुकेश भाई")

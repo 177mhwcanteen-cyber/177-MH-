@@ -83,13 +83,22 @@ async def main():
         await pg.evaluate("closeSheet();window._dbk=S.dayBills;S.dayBills=[{no:'U1',ts:Date.now()-60000,pay:{upi:300,cash:0},items:[]}];S.staff='मनोहर जी';S.isOwner=false;S.uid='u2'")
         await pg.evaluate("SG.sheet('count')"); await pg.wait_for_timeout(200)
         assert await pg.locator('[data-sgn="2000"]').count() == 0 and await pg.locator('[data-sgn="500"]').count() == 1 and await pg.locator("#sgUpi").count() == 1
-        await pg.fill('[data-sgn="500"]', "4"); await pg.fill('[data-sgn="10"]', "3"); await pg.fill("#sgUpi", "250")
+        # ⚡ 24-12 दौर 2: गिनती/बंद = एक बड़ी रकम + एक बटन; नोट-वार और UPI "चाहें तो" में (खोलकर)
+        assert await pg.locator("#sgAll").is_visible() and not await pg.locator('[data-sgn="500"]').is_visible() and await pg.evaluate("(()=>{const b=document.querySelector('[data-sgsave]').getBoundingClientRect();return b.bottom<=innerHeight})()")
+        await pg.evaluate("document.querySelectorAll('.sg-dt').forEach(d=>d.open=true)")
+        await pg.fill('[data-sgn="500"]', "4"); await pg.fill('[data-sgn="10"]', "3"); assert await pg.input_value("#sgAll")=="2030"; await pg.fill("#sgUpi", "250")
         assert "2,030" in await pg.text_content("#sgTot") or "2030" in await pg.text_content("#sgTot")
         await pg.click("[data-sgsave]"); await pg.wait_for_timeout(400)
         G = await pg.evaluate("window.__MOCK__['days/'+today()+'/galla']")
         c = [g for g in G.values() if g.get("kind") == "count" and g.get("upi") == 250]; assert c and c[0]["notes"]["500"] == 4 and c[0]["total"] == 2030, c
         r = await pg.evaluate("S.isOwner=true;SG.upiRow(S.galla.find(g=>g.upi===250))")
         assert "ऐप में" in r and "50" in r and "कम" in r, r
+        # 🔒 24-12 दौर 2: 10 सेकंड वाली बंदी — एक रकम + एक बटन; keep = सब, कोई सवाल नहीं; याद का समय पिछले दिनों के आख़िरी बिल से
+        q = await pg.evaluate("""async()=>{S.isOwner=false;S.uid='u2';S.staff='मनोहर जी';let asked=0;const c=window.confirm;window.confirm=()=>{asked++;return true};SG.sheet('close');await new Promise(r=>setTimeout(r,150));const i=document.getElementById('sgAll');i.value='2280';i.dispatchEvent(new Event('input',{bubbles:true}));
+          const b=document.querySelector('[data-sgsave]'),t=b.textContent,n=S.galla.length;b.click();await new Promise(r=>setTimeout(r,500));const g=S.galla[S.galla.length-1],m=S.galla.length-n;window.confirm=c;S.galla.pop();const G=__MOCK__['days/'+today()+'/galla'];Object.keys(G).forEach(k=>{if(G[k].kind==='close')delete G[k]});
+          const day=n=>{const x=new Date();x.setDate(x.getDate()-n);return today(x)};localStorage.removeItem('sg_lb');const d0=SG.closeAt();localStorage.setItem('sg_lb',JSON.stringify({[day(1)]:20.5,[day(2)]:20.9,[day(3)]:21.4,[day(4)]:13}));const d1=SG.closeAt();localStorage.setItem('sg_lb',JSON.stringify({[day(1)]:23,[day(2)]:23,[day(3)]:23}));const d2=SG.closeAt();localStorage.removeItem('sg_lb');S.isOwner=true;S.uid='own';return {t,m,asked,g,d0,d1,d2}}""")
+        assert "2,280" in q["t"] and q["m"] == 1 and q["asked"] == 0 and q["g"]["kind"] == "close" and q["g"]["total"] == 2280 and q["g"]["keep"] == 2280 and q["g"]["quick"] == 1 and not q["g"].get("inc"), q
+        assert q["d0"] == 21 and abs(q["d1"] - (20.9 - 1 / 3)) < .01 and q["d2"] == 21.75, q
         # 🔢 11-12: बीच से गायब बिल-नंबर (101,102,104 → 103) — बिना नेट वाला P3 भी गिना, रद्द गायब नहीं
         gp = await pg.evaluate("""(()=>{const d=today(),E=(n,p)=>SF.encodeBill(d,n,p||0);const k=S.repDate;S.repDate=d;
           S.dayBills=[1,2,4,7].map(n=>({no:E(n),date:d,ts:Date.now()-n*1000,byName:'मनोहर जी',pay:{cash:10},items:[]})).concat([{no:E(5,3),date:d,ts:1,byName:'दिनेश जी',pay:{}},{no:E(6),date:d,ts:2,cancelled:true,byName:'दिनेश जी',pay:{}}]);

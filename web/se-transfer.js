@@ -57,7 +57,7 @@ window.STR=(function(){
     toast("🧾 बिल "+no+" से "+STR.cart.length+" सामान भरे"+(skip.length?" · ⚠ छूटे: "+skip.join(", "):""))};
   STR.sendSheet=function(){if(!own()){toast("चालान सिर्फ़ मालिक");return}STR.open=true;STR.q="";STR.draw()};
   STR.draw=function(){if(!STR.open)return;const C=STR.cart,tot=R2(C.reduce((a,l)=>a+l.qty*l.sale,0)),pcs=R2(C.reduce((a,l)=>a+l.qty,0));
-    const q=String(STR.q||"").trim().toLowerCase(),hits=q.length>=2?(S.items||[]).filter(i=>!i.virtual&&i.active!==false&&[i.name,i.short,i.hi,i.code,i.barcode].join(" ").toLowerCase().includes(q)).slice(0,8):[];
+    const q=String(STR.q||"").trim().toLowerCase(),h0=q.length>=2?(S.items||[]).filter(i=>!i.virtual&&i.active!==false&&[i.name,i.short,i.hi,i.code,i.barcode].join(" ").toLowerCase().includes(q)).slice(0,8):[],hits=window.SKO?SKO.or(h0,q,i=>!i.virtual,8):h0;
     sheet(`<div class="grab"></div><div class="sh-head"><div><h3>📦 ${E(peerName())} को भेजा — चालान</h3><span class="note">स्कैन करें या नाम खोजें · सेव = यहाँ का स्टॉक घटेगा, ${E(peerName())} में QR स्कैन से बढ़ेगा</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
       ${STR.srcBill?`<p class="note str-src">🧾 बिल ${E(STR.srcBill)} से भरा — 177 का स्टॉक दोबारा नहीं घटेगा${(STR.skip||[]).length?` · ⚠ छूटे (सामान नहीं): ${E(STR.skip.join(", "))}`:""}</p>`:`<div class="str-bill" style="display:flex;gap:6px;align-items:center"><input style="flex:1" class="inp" id="strBill" placeholder="🧾 177 का बिल नंबर (जैसे L08-221)" autocomplete="off"><button type="button" class="big ghost" data-strbill>बिल से भरें</button></div>`}
       <input class="inp" id="strQ" placeholder="🔍 सामान का नाम / कोड" value="${E(STR.q||"")}" autocomplete="off">

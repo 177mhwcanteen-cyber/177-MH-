@@ -108,6 +108,7 @@ async def main():
 
         # 12) ⚖ 11-12 शाम: बंदी पर "कल के लिए छोड़ा" खाली = फिर भी सेव, inc:["कल के लिए छोड़ा"]
         await pg.evaluate("SG.sheet('close')"); await pg.wait_for_timeout(200)
+        await pg.click('[data-sgkp="some"]'); await pg.wait_for_timeout(120)
         await pg.evaluate("document.querySelectorAll('.sheet input[inputmode]').forEach(i=>{if(i.id!=='sgKeep'){i.value='1';i.dispatchEvent(new Event('input',{bubbles:true}))}})")
         n0 = await pg.evaluate("(S.galla||[]).length")
         await pg.click("[data-sgsave]"); await pg.wait_for_timeout(300)

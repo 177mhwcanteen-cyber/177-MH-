@@ -57,12 +57,11 @@ async def main():
             await pg.evaluate("S.cart=[];refreshAfterCart()")
             await pg.fill("#q", ""); await pg.wait_for_timeout(300)
             ok(not await pg.evaluate("document.documentElement.classList.contains('spl-q')"), f"[{theme}] खोज हटाई = पुरानी जाली")
-            # "क्या आपका मतलब…" — गलत लिखा (bikjai) तो BIKAJI सुझाव, दबाते ही वही खोज
+            # 🔎 गलत लिखा (bikjai) → BIKAJI की टाइलें सीधे (se-khoj.js)
             await pg.fill("#q", "bikjai"); await pg.wait_for_timeout(500)
-            sg = await pg.evaluate("[...document.querySelectorAll('.spl-sug [data-splq]')].map(b=>b.textContent)")
-            ok(any("BIKAJI" in x for x in sg), f"[{theme}] सुझाव: {sg[:3]}")
-            await pg.click(".spl-sug [data-splq]"); await pg.wait_for_timeout(400)
-            ok(await pg.evaluate("document.querySelectorAll('#grid [data-item]').length>0"), f"[{theme}] सुझाव दबाया = नतीजे")
+            sg = await pg.evaluate("[...document.querySelectorAll('#grid [data-item]')].slice(0,3).map(b=>b.textContent.toUpperCase())")
+            ok(sg and "BIKAJI" in sg[0], f"[{theme}] ग़लत लिखा = मिलता-जुलता सामान सीधे टाइलों में: {[x[:24] for x in sg]}")
+            ok((await pg.inner_text("#qtip")).startswith("≈"), f"[{theme}] ऊपर ≈ लिखा दिखे")
             await pg.fill("#q", ""); await pg.wait_for_timeout(300)
             # फास्ट फूड शीट: ₹0 वाली पट्टी छिपी
             await pg.evaluate("SFF.sheet()"); await pg.wait_for_timeout(500)

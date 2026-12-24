@@ -147,7 +147,7 @@ SRK.print=async function(L,title){L=(L||[]).filter(Boolean);if(!L.length){toast(
 /* ---------- UI ---------- */
 function hits(q){q=String(q||"").trim().toLowerCase();if(!q)return [];const byC=findByCode(q);
   const L=act().filter(i=>((i.name||"")+" "+(i.hi||"")+" "+(i.short||"")+" "+(i.alias||"")).toLowerCase().includes(q)||String(i.code||"")===q);
-  if(byC&&!L.includes(byC))L.unshift(byC);return L.slice(0,10)}
+  if(byC&&!L.includes(byC))L.unshift(byC);return (window.SKO?SKO.or(L,q,i=>!i.virtual&&i.id!=="xyz"):L).slice(0,10)}
 const locTxt=it=>{const a=SRK.canon(it.rack),g=SRK.canon(it.grack);return (a?"📍 "+esc(a):"<em>जगह नहीं</em>")+(g?" · 🚪 "+esc(g):"")};
 const row=(it,btn)=>`<div class="srk-r">${tileHTML(it)}<div><b>${esc(NM(it))}</b><span>${locTxt(it)}${+it.sale>0?" · "+rs(+it.sale):""}${it.code?" · #"+esc(it.code):""}</span></div>${btn||""}</div>`;
 const setBtn=i=>`<button type="button" class="srk-b" data-srkset="${esc(i.id)}">→ ${esc(V.rack||"?")}</button>`;

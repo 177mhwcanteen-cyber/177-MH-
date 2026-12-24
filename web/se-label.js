@@ -347,7 +347,7 @@ const _slRun=async function(rows){
 function hits(q){q=String(q||"").trim().toLowerCase();if(!q)return [];
   const byCode=findByCode(q);
   const L=S.items.filter(i=>i.active!==false&&SL.okIt(i)&&(((i.name||"")+" "+(i.hi||"")+" "+(i.alias||"")+" "+(i.short||"")).toLowerCase().includes(q)||String(i.code||"")===q));
-  if(byCode&&!L.includes(byCode))L.unshift(byCode);return L.slice(0,12)}
+  if(byCode&&!L.includes(byCode))L.unshift(byCode);return (window.SKO?SKO.or(L,q,i=>SL.okIt(i)):L).slice(0,12)}
 const hitsHTML=()=>hits(V.q).map(i=>`<button type="button" data-sladd="${esc(i.id)}">${tileHTML(i)}<span><b>${esc(SL.dataOf(i).name)}</b><small>${+i.sale>0?rs(+i.sale):"भाव नहीं"}${i.code?" · #"+esc(i.code):""}${doneTag(i)}${i.rack&&typeof rkOf==="function"?` · 📍${esc(rkOf(i))}`:""}</small></span><em>＋</em></button>`).join("")||(V.q.trim()?`<p class="note" style="margin:4px 0">"${esc(V.q)}" नहीं मिला</p>`:"");
 function rowHTML(r){const it=item(r.id);if(!it)return "";const d=SL.dataOf(it,r),sh=SL.cfg().show,id=esc(r.id);
   return `<div class="sl-row${V.flash===r.id?" flash":""}${V.prev===r.id?" sel":""}">

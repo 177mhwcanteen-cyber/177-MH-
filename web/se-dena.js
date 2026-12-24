@@ -40,7 +40,7 @@ SDN.calc=function(d){d=d||T();const M={};const k=(w,i)=>w+"|"+i;
 SDN.short=function(d){const P={};for(const o of SDN.calc(d))if(o.short>0){const p=P[o.who]||(P[o.who]={who:o.who,n:0,amt:0,why:[]});p.n++;p.amt+=o.amt;p.why.push(o.nm+" "+o.short+" कम")}return Object.values(P)};
 const people=()=>{const s=new Set(((S.settings||{}).billers||[]).map(b=>b&&b.name||b).filter(x=>typeof x==="string"&&x));for(const e of SDN.evs())s.add(e.who);return [...s]};
 const F={who:"",iid:"",q:"",qs:"",k:"give"};
-function find(q){q=String(q||"").trim().toLowerCase();if(q.length<2)return [];return (S.items||[]).filter(it=>it&&it.active!==false&&((it.name||"")+" "+(it.short||"")+" "+(it.hi||"")+" "+(it.code||"")+" "+(it.bc||"")).toLowerCase().includes(q)).slice(0,8)}
+function find(q){q=String(q||"").trim().toLowerCase();if(q.length<2)return [];const L=(S.items||[]).filter(it=>it&&it.active!==false&&((it.name||"")+" "+(it.short||"")+" "+(it.hi||"")+" "+(it.code||"")+" "+(it.bc||"")).toLowerCase().includes(q)).slice(0,8);return window.SKO?SKO.or(L,q,i=>!i.virtual,8):L}
 function rowsHTML(){const L=SDN.calc();if(!L.length)return `<p class="note">आज किसी साथी को माल नहीं दिया गया।</p>`;const O=own();let last="";
   return `<div class="sdn-w"><table class="sdn-t"><thead><tr><th>सामान</th><th>दिया</th><th>बिका</th><th>बचना चाहिए</th><th>मिला</th><th>कमी</th></tr></thead><tbody>${L.map(o=>{const h=o.who!==last?`<tr class="sdn-p"><th colspan="6">👤 ${E(o.who)}</th></tr>`:"";last=o.who;
     const sh=o.short==null?`<td class="sdn-0">गिनती बाकी</td>`:o.short>0?`<td class="sdn-r">${o.short}${O&&o.amt?`<small>${RS(o.amt)}</small>`:""}</td>`:o.short<0?`<td>+${-o.short}</td>`:`<td class="sdn-g">✓</td>`;

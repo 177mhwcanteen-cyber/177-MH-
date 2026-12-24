@@ -205,7 +205,7 @@ SB.editSheet=function(b){
   const step=l=>l.unit==="kg"?0.25:1;
   const draw=()=>{
     const tot=Math.round(sumLines(E));
-    const L=q?S.items.filter(i=>i.active!==false&&!i.virtual&&(+i.sale||0)>0&&((i.name+" "+(i.short||"")+" "+(i.hi||"")+" "+(i.alias||"")+" "+(window.SN?SN.en(i):"")+" "+i.id).toLowerCase().includes(q.toLowerCase())||String(i.code||"")===q.trim())).slice(0,12):[];/* 23-11: हिंदी नाम / 4 अंक कोड से भी */
+    let L=q?S.items.filter(i=>i.active!==false&&!i.virtual&&(+i.sale||0)>0&&((i.name+" "+(i.short||"")+" "+(i.hi||"")+" "+(i.alias||"")+" "+(window.SN?SN.en(i):"")+" "+i.id).toLowerCase().includes(q.toLowerCase())||String(i.code||"")===q.trim())).slice(0,12):[];if(q&&window.SKO)L=SKO.or(L,q,i=>!i.virtual&&(+i.sale||0)>0);/* 23-11: हिंदी नाम / 4 अंक कोड से भी */
     $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="बिल बदलें"><div class="grab"></div>
     <div class="sh-head ppc-sh"><h3>✏️ बिल बदलें <small class="note">· ${esc(b.no)}</small></h3><button class="x" data-close aria-label="बंद करें">✕</button></div>
     <p class="note" style="margin:0 0 8px">मात्रा बदलें, नया सामान जोड़ें, या <b>भाव पर दबाकर</b> सिर्फ़ इस बिल का भाव बदलें। हर बदलाव दर्ज होगा${S.isOwner?"":" और विक्रम जी को दिखेगा"}।</p>
