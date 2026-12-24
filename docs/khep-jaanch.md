@@ -1,4 +1,4 @@
-# 🔍 खेप-जाँच — 24-12-2026 16:46 IST
+# 🔍 खेप-जाँच — 24-12-2026 21:04 IST
 पिछले 30 दिन की खेपें बनाम फ़ोन की असली सूची (rates.json, 24-12 00:16)।
 फ़ोन पर तभी चढ़ता है जब मालिक का फ़ोन ऐप खोले — rates.json रोज़ 03:20 आता है, इसलिए आज की खेप कल दिखेगी।
 
@@ -41,8 +41,9 @@
 - `b8909081010644` AASHIRVAAD SHUDH CHAKKI ATTA 5KG: खेप S-20261128-07 → ₹250 · फ़ोन पर ₹245
 - `g-madhwala-masala-khakhra-350-g` MADHWALA MASALA KHAKHRA 350 G: खेप S-20261125-01 → ₹90 · फ़ोन पर ₹100
 
-## ⏳ फ़ोन पर नहीं मिला (6) — नया/छिपा/ऑनलाइन बंद या अभी चढ़ा नहीं
+## ⏳ फ़ोन पर नहीं मिला (7) — नया/छिपा/ऑनलाइन बंद या अभी चढ़ा नहीं
 - `g-sugar-cheeni-1kg-loose-pack` SUGAR (CHEENI) 1 KG LOOSE PACK (आख़िरी खेप 20261224)
+- `b8902167000034` MDH DEGGI MIRCH CHILLI POWDER 100 G (आख़िरी खेप 20261224)
 - `b8906002005284` DR. OETKER FUNFOODS PIZZA TOPPING ALL-IN-ONE 100 G (आख़िरी खेप 20261219)
 - `b8906079510162` 20-20 DIVINE ROASTED & SALTED PISTACHIOS (आख़िरी खेप 20261215)
 - `b8901764082405` KINLEY PACKAGED DRINKING WATER 1L (आख़िरी खेप 20261215)
