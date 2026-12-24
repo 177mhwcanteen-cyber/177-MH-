@@ -1,6 +1,6 @@
 # 🧪 कौन-सी फ़ाइल छुई → कौन-सा टेस्ट (14-12-2026 सफ़ाई #15/16)
 
-> यह CLAUDE.md नियम 3 की लंबी टेस्ट-लाइन की तालिका है। **वह लाइन ही असली नियम है** — दोनों में फ़र्क दिखे तो CLAUDE.md सही, यह फ़ाइल ठीक करो।
+> **यही असली तालिका है** (24-12 से CLAUDE.md नियम 3 सीधे इसी को मानता है)। नया टेस्ट/मॉड्यूल बनाओ तो यहाँ एक पंक्ति जोड़ो।
 > हर टेस्ट `node scripts/build.mjs` के बाद **www की नकल** पर चलाओ, कभी सीधे `web` पर नहीं (packs/org नकली खेप लिखते हैं):
 > `rm -rf /tmp/w && cp -r www /tmp/w && mkdir -p /tmp/w/data/items && echo '[]' > /tmp/w/data/items/index.json && python3 tests/<टेस्ट>.py /tmp/w /tmp/sh`
 > हर बार: `tests/e2e.py` (हर टैब बिना JS error)। "✅ पूरा टेस्ट पास" आए तभी commit/push।
@@ -84,6 +84,10 @@
 | 🖨️ रुकी पर्ची (`se-prnq.js` SPQ, `SE._prnWait`, `printBill` की गलती) | `prnq.py` + `prnkeep.py` + `tokprn.py` |
 | 🏠 ग्राहक-पेज का होम (खोज सब दुकानों में, श्रेणी-टाइल `homeCats`, एक कार्ड बदलना `touchCard`, `mukhya.json`), `SON.inStock` | `dukan.py` (+ `khoj.py`, `stores.py`, `rank.py`) |
 | ⚡ ऐप तुरंत खुलना (`se_role`, `SDL.fastLoad/fastSave`, `bootItems`, `SDL.listen` base) | `turant.py` (+ `delta.py`, `saathi.py`) |
+| 🗄️ पुराने दिनों के बिल की याद / 🔥 पढ़ाई-मीटर (`se-dbc.js` SBD, `se-reads.js` SRD) | `dbc.py` + `reads.py` |
+| 📴 बिना नेट पूरा ऐप (`se-offline.js` SOF) · 🖼️ फोटो-तिजोरी (`se-pvault.js` SPV, `SE.photoSrc`) | `offline.py` · `pvault.py` (+ `health.py`, `bkp.py`, `galla.py`) |
+| 🎨 बिलिंग प्रीमियम रूप (`html.prem`) · पुराना बनाम नया गति | `premroop.py` + `perfab.py` |
+| बाकी छोटे: ऐप की तरह सेव `a2hs.py` · ऑर्डर-पेज की तस्वीरें `ordershot.py` · रसोई कार्ट `rasoic.py` · छोटी स्क्रीन `narrow.py` · ऑडिट-पैक `audit.py`, `audit2.py` · सार `sar.py` · गुप्त कोड `gupt.py` | उसी नाम की |
 | ♻️ बंद सामान स्कैन से चालू (`reviveByCode`, `revFix`, `rev:1`) | `revive.py` + `pehchan.py` |
 | धीमे फ़ोन की रफ़्तार | `perf.py` (6× धीमा CPU) |
 
