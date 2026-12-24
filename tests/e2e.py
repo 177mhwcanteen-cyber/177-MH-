@@ -312,7 +312,7 @@ async def main():
         pis0 = await pg.evaluate("(window.__MOCK__.pstock.k1010||{}).qty||0")
         await pg.click('[data-tab="kharid"]'); await pg.wait_for_timeout(300)
         await pg.click('[data-psrc="mh"]'); await pg.wait_for_timeout(200)
-        await pg.evaluate("handleScan('8906079510407')"); await pg.wait_for_selector("#piQ")
+        await pg.evaluate("handleScan('8906079510407')"); await pg.wait_for_selector("#piQ"); await pg.wait_for_timeout(120)  # शीट 40 ms बाद भाव वाले खाने पर जाती है — उससे पहले लिखा "3" भाव में चला जाता था
         await pg.fill("#piQ", "3"); await pg.fill("#piR", "300")
         await pg.evaluate("document.querySelector('#piE').value=new Date(Date.now()+40*864e5).toISOString().slice(0,10)")
         await pg.click("[data-pisave]"); await pg.wait_for_timeout(300)
@@ -321,7 +321,7 @@ async def main():
         m = await pg.evaluate("window.__MOCK__")
         pu = list(m["purchases"].values())
         assert pu and pu[-1]["src"] == "mh" and pu[-1]["pay"] == "mh", pu[-1:]
-        assert abs(m["pstock"]["k1010"]["qty"] - (pis0 + 3)) < 1e-6, (pis0, m["pstock"]["k1010"])
+        assert abs(m["pstock"]["k1010"]["qty"] - (pis0 + 3)) < 1e-6, (pis0, m["pstock"]["k1010"], [(x.get("d"), x.get("why"), x.get("ts")) for x in m.get("stockLog", {}).values() if x.get("itemId") == "k1010"], pu[-1].get("lines"))
         assert any(x["itemId"] == "k1010" for x in m.get("batches", {}).values()), "batch missing"
         assert await pg.locator("[data-mhsent]").count() == 1 and "wa.me/91" in (await pg.get_attribute("[data-mhsent]", "href"))
         print("177 MH ok")

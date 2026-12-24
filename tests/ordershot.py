@@ -22,6 +22,7 @@ JS = r"""()=>{const W=innerWidth,sc=e=>!!e.closest('.hs,.cats,.stores,.srt,.bnt,
  const t1=document.querySelector('#ttl');return {cut:t1.scrollWidth>t1.clientWidth+1,sw:document.documentElement.scrollWidth,W,bad:bad.slice(0,10),empty,blank:blank.slice(0,10),clash:eta.width>0&&h1.right>eta.left+1,bnw:bn?Math.round(bn.clientWidth):0,slides,title:document.querySelector('#ttl').textContent,seg:document.body.dataset.seg,items:document.querySelectorAll('#m .t').length}}"""
 
 RATES = json.load(open(os.path.join(WWW, "order", "rates.json"), encoding="utf-8")) if os.path.exists(os.path.join(WWW, "order", "rates.json")) else None
+if RATES is None: print("⏭ इस रिपो में order/rates.json नहीं (भैरव, 17-12 विक्रम जी) — पेज वही है, रूप की जाँच 177 में होती है: छोड़ा"); sys.exit(0)
 def fsv(v):
     if isinstance(v, bool): return {"booleanValue": v}
     if isinstance(v, int): return {"integerValue": str(v)}
