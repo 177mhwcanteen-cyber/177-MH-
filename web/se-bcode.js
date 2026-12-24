@@ -319,7 +319,7 @@ SBC.onNew=function(id,tries){const it=item(id);if(!it){if((tries||0)<10)setTimeo
     if(t.closest("[data-nwatt]")){SBC.arm={id,kind:"attach"};t.closest("[data-nwatt]").textContent="📷 अब बारकोड स्कैन करें…";if(typeof camOn==="function")camOn();return}
     if(t.closest("[data-nwlbl]")){addLbl(id,defN(it));closeSheet();return}}};
 
-const barHTML=()=>{const n=SBC.todoList().length;return n?`<button type="button" id="sbcBar" class="sbc-bar" data-sbcopen>🏷️ <b>${n}</b> सामान पर बारकोड नहीं — फोटो, स्टॉक के साथ देखें, लेबल छापें ›</button>`:`<span id="sbcBar"></span>`};
+const barHTML=()=>{const n=SBC.todoList().length;return n?`<button type="button" id="sbcBar" class="sbc-bar" data-sbcopen>🏷️ <b>${n}</b> सामान पर बारकोड नहीं — फोटो, स्टॉक के साथ देखें, लेबल छापें ›</button>`:`<span id="sbcBar"></span>`};
 SBC.chip=()=>{const n=SBC.todoList().length;return n?`<button data-dgo="bcode" class="warn">🏷️ बारकोड चाहिए <b>${n}</b></button>`:""};
 SBC.settingsHTML=function(){const L=SBC.list(),d=(S.items||[]).filter(i=>SBC.cand(i)&&SBC.disc(i)>0).length,ok=(S.items||[]).filter(i=>SBC.cand(i)&&SBC.okOf(i)).length;
   return `<div class="card2" id="sbcCard"><h3 style="margin:0 0 4px">🏷️ बारकोड पहरा</h3>

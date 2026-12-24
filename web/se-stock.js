@@ -36,7 +36,7 @@ SK.render=function(){
   <div class="skstats"><div><i class="ic">📦</i><b>${T.length}</b><span>सामान</span></div><div class="${low.length?"bad":""}"><i class="ic">⚠️</i><b>${low.length}</b><span>कम स्टॉक</span></div><div class="${xp.length?"warn":""}"><i class="ic">⏰</i><b>${xp.length}</b><span>एक्सपायरी</span></div>
   ${S.isOwner?`<div><i class="ic">💰</i><b style="font-size:clamp(13px,4.2vw,18px)">${rs(Math.round(val))}</b><span>माल की लागत</span></div>`:""}</div>
   ${S.isOwner&&T.some(it=>qOf(it)>0&&!costOf(it))?`<p class="note" style="margin:-4px 0 6px;color:var(--chili)">⚠ ${T.filter(it=>qOf(it)>0&&!costOf(it)).length} सामान का खरीद भाव नहीं भरा — "सेटिंग" में "खरीद ₹" भरें, या अगली बार "माल आया" में भाव लिखें</p>`:""}
-  ${S.isOwner&&mrpVal>0?`<p class="note" style="margin:-4px 0 10px">इसी माल की MRP कीमत ${rs(mrpVal)} · बिकने पर लगभग फायदा ${rs(r2(T.reduce((a,it)=>a+Math.max(0,qOf(it))*((+it.sale||0)-costOf(it)),0)))}</p>`:""}
+  ${S.isOwner&&mrpVal>0?`<p class="note" style="margin:-4px 0 10px">इसी माल की MRP कीमत ${rs(Math.round(mrpVal))}${(K=>K.length?` · बिकने पर लगभग फायदा ${rs(Math.round(K.reduce((a,it)=>a+qOf(it)*((+it.sale||0)-costOf(it)),0)))}${T.some(it=>qOf(it)>0&&!(costOf(it)>0))?` (सिर्फ़ ${K.length} सामान का, जिनका खरीद भाव पता है)`:""}`:"")(T.filter(it=>qOf(it)>0&&costOf(it)>0))}</p>`:""}
   <button class="big" data-skstart>🔢 गिनती शुरू करें</button>
   ${window.SO?SO.btnHTML():""}
   <div class="row2" style="margin:8px 0 0"><button class="big ghost" data-skwaste>🗑️ खराब / एक्सपायर हटाएँ</button><button class="big ghost" data-skin>📦 माल आया</button></div>

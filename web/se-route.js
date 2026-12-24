@@ -75,8 +75,8 @@ SR.start=async function(){
   if(SR.st.native)setInterval(async()=>{if(document.hidden||SR.st.unsupported)return;try{const r=await BP().trackStatus();const was=SR.gateOn();apply(r);if(was!==SR.gateOn()){SR.banner();if(!SR.gateOn())setTimeout(SR.tick,500)}}catch(e){}},20000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(SR.tick,800)});
 };
-/* लोकेशन का सारा काम सिर्फ़ मालिक का — बिलर के फोन पर कोई पट्टी/संदेश नहीं; कमी मालिक को "रूट" टैब में दिखती है */
-SR.banner=function(){{const x=document.getElementById("locbar");if(x)x.hidden=true}try{SR.gate()}catch(e){}if(!SR.SHOW_BAR)return;
+/* लोकेशन का काम मालिक का — बिलर को सिर्फ़ तब एक पीली पट्टी जब उसके फ़ोन की लोकेशन बंद हो (SR.gateOn); कमी मालिक को "लोकेशन" टैब में भी दिखती है */
+SR.banner=function(){{const x=document.getElementById("locbar");if(x)x.hidden=true}if(!SR.SHOW_BAR&&!SR.gateOn())return;
   if(S.isOwner||S.demo)return;let el=document.getElementById("locbar");
   if(!el){el=document.createElement("button");el.id="locbar";el.className="locbar";el.type="button";const nb=document.getElementById("netbar");if(nb)nb.insertAdjacentElement("afterend",el);else document.body.prepend(el);el.onclick=SR.fixLoc}
   const s=SR.st;let t="";
@@ -86,25 +86,15 @@ SR.banner=function(){{const x=document.getElementById("locbar");if(x)x.hidden=tr
   else if(s.native&&s.running===false&&s.perm)t="📍 लोकेशन चालू करें — यहाँ दबाएँ";
   el.hidden=!t;el.textContent=t;
 };
-/* 🔒 लोकेशन बंद/अनुमति नहीं → बिलिंग रुकी (सिर्फ़ नई APK पर; मालिक "लोकेशन" टैब से बंद कर सकते हैं) */
+/* 📍 24-12 (पत्थर का नियम 16, "बिलिंग कभी न रुके"): पहले लोकेशन बंद होते ही साथी के फ़ोन पर पूरी स्क्रीन का ताला लगता था — बैटरी-सेवर ने GPS बंद किया तो काउंटर पर बिल बनना ही रुक जाता।
+   अब सिर्फ़ ऊपर पीली पट्टी (दबाते ही चालू करने की जगह) + मालिक को सूचना; बिल बनते रहते हैं। मालिक "लोकेशन" टैब से पट्टी भी बंद कर सकते हैं। */
 const locReq=()=>(S.settings||{}).locReq!==false;
 SR.gateOn=function(){const s=SR.st;return !S.isOwner&&!S.demo&&s.native&&!s.unsupported&&locReq()&&(s.perm===false||s.gps===false)};
-SR.gate=function(){let el=document.getElementById("locgate");const on=SR.gateOn();
-  if(!on){if(el)el.hidden=true;return}
-  if(!el){el=document.createElement("div");el.id="locgate";el.className="locgate";el.setAttribute("role","alertdialog");document.body.appendChild(el);
-    el.addEventListener("click",e=>{if(e.target.closest("[data-locfix]"))SR.fixLoc()})}
-  const s=SR.st;
-  el.innerHTML=`<div class="lg-box"><div class="lg-ic">📍</div><h2>लोकेशन चालू करें</h2>
-    <p>${s.perm===false?"ऐप चलाने के लिए <b>लोकेशन की अनुमति</b> देनी होगी — नीचे दबाकर “Allow / अनुमति दें” चुनें।":"ऐप चलाने के लिए फोन की <b>लोकेशन (GPS)</b> चालू होनी चाहिए।"}</p>
-    <button class="big" data-locfix>📍 ${s.perm===false?"अनुमति दें":"लोकेशन चालू करें"}</button>
-    <p class="note">चालू करते ही ऐप अपने-आप खुल जाएगा</p></div>`;
-  el.hidden=false;try{if(document.activeElement)document.activeElement.blur()}catch(e){}
-};
 /* मालिक: किसी साथी के फोन में लोकेशन बंद/अनुमति नहीं → तुरंत सूचना (हर बदलाव पर एक बार) */
 const liveSeen={};let liveInit=false;
 function liveAlerts(L){
   (L||[]).forEach(v=>{const bad=v.perm===false?"perm":v.gps===false?"gps":"";const k=bad+"|"+(v.seen?Math.floor(v.seen/36e5):0);const was=liveSeen[v.id];liveSeen[v.id]=bad;
-    if(liveInit&&bad&&was!==bad&&Date.now()-(+v.seen||0)<15*60000){toast("📍 "+(v.name||"साथी")+" के फोन में "+(bad==="perm"?"ऐप की लोकेशन अनुमति बंद है":"लोकेशन (GPS) बंद है")+" — उनकी बिलिंग रुकी है");try{beep(false)}catch(e){}}});
+    if(liveInit&&bad&&was!==bad&&Date.now()-(+v.seen||0)<15*60000){toast("📍 "+(v.name||"साथी")+" के फोन में "+(bad==="perm"?"ऐप की लोकेशन अनुमति बंद है":"लोकेशन (GPS) बंद है")+" — उन्हें चालू करने को कहें (बिलिंग चल रही है)");try{beep(false)}catch(e){}}});
   liveInit=true}
 SR.fixLoc=async function(){
   const s=SR.st;
@@ -502,7 +492,7 @@ SR.renderRoute=function(){
   <div class="rt-f"><div class="rt-chips">${[[today(),"आज"],[yd,"कल"]].map(([v,t])=>`<button class="chip" data-rday="${v}" aria-pressed="${R.date===v}">${t}</button>`).join("")}<input class="inp" type="date" id="rDate" value="${R.date}" aria-label="तारीख"></div>
     ${P.length?`<div class="rt-chips"><button class="chip" data-rwho="" aria-pressed="${!R.who}">👥 सब</button>${P.map(([u,n])=>`<button class="chip" data-rwho="${esc(u)}" aria-pressed="${R.who===u}"><i class="rdot" style="background:${colorOf(u)}"></i>${esc(n||"फोन")}</button>`).join("")}</div>`:""}</div>
   <div class="card2 rlive" id="rLive">${liveHTML()}</div>${delivHTML()}${opensHTML()}
-  <div class="seg" style="margin:0 0 10px"><span class="note" style="align-self:center">लोकेशन बंद हो तो साथी की बिलिंग रोकें:</span><button class="chip" data-locreq="1" aria-pressed="${locReq()}">✅ हाँ, रोकें</button><button class="chip" data-locreq="0" aria-pressed="${!locReq()}">नहीं</button></div>
+  <div class="seg" style="margin:0 0 10px"><span class="note" style="align-self:center">साथी की लोकेशन बंद हो तो उन्हें पीली पट्टी दिखे:</span><button class="chip" data-locreq="1" aria-pressed="${locReq()}">हाँ</button><button class="chip" data-locreq="0" aria-pressed="${!locReq()}">नहीं</button></div><p class="note" style="margin:-4px 2px 10px">यह सिर्फ़ याद है — बिलिंग कभी नहीं रुकती।</p>
   <div class="rmapw${R.big?" big":""}" id="rmapw"><div id="rmap" class="rmap" role="img" aria-label="साथी का रास्ता नक्शे पर"></div>
     <div class="rctl"><button data-rsat aria-label="नक्शे का प्रकार बदलें">${{osm:"🗺️ नक्शा",clean:"🧭 साफ़",sat:"🛰️ सैटेलाइट"}[R.sty]} ▾</button><button data-rlbl aria-pressed="${R.lbl}">🏷️ नाम</button><button data-rme>📍 मैं</button><button data-rbig>${R.big?"✕ छोटा":"⛶ बड़ा"}</button></div></div>
   ${d&&d.pts.some(u=>u.P.length>1)?playHTML(d):""}

@@ -6,7 +6,7 @@
  4) नेट बंद → बिल कतार में, नेट आते ही सर्वर पर
  5) MRP से ऊपर भाव → SPC.guard ok (सिर्फ़ चेतावनी)
  6) "पैसा निकाला" बिना नाम → सेव (inc)   7) ₹500+ ख़र्च बिना पर्ची-फ़ोटो → सेव (noPh)
- 8) मालिक के ऑडिटर कार्ड में लाल कारण
+ 8) मालिक के ऑडिटर कार्ड में लाल कारण   0) लोकेशन/GPS बंद → पीली पट्टी, ताला नहीं (24-12)
 उपयोग: python3 tests/kabhi.py <www> <shots>"""
 import asyncio, json, os, sys, threading, http.server, functools, re
 from playwright.async_api import async_playwright
@@ -67,6 +67,21 @@ async def main():
         assert await pg.evaluate("!S.isOwner"), "साथी लॉगिन नहीं हुआ"
         D=await pg.evaluate("today()")
         srv=lambda no: pg.evaluate(f"(window.__MOCK__['days/{D}/bills']||{{}})['{no}']||null")
+
+        # 0) 24-12: फ़ोन की लोकेशन/GPS बंद (या अनुमति नहीं) → पूरी स्क्रीन का ताला नहीं, सिर्फ़ पीली पट्टी; बिल बनता है
+        for st in ("perm=true;SR.st.gps=false","perm=false;SR.st.gps=true"):
+            await pg.evaluate(f"SR.st.native=true;SR.st.unsupported=false;SR.st.running=false;SR.st.{st};SR.banner()")
+            g=await pg.evaluate("({bar:!document.getElementById('locbar').hidden,t:document.getElementById('locbar').textContent,lock:[...document.querySelectorAll('body>*')].some(e=>{const c=getComputedStyle(e);return c.position==='fixed'&&c.display!=='none'&&e.offsetHeight>innerHeight*.9&&e.offsetWidth>innerWidth*.9&&c.pointerEvents!=='none'})})")
+            assert g["bar"] and "📍" in g["t"] and not g["lock"], g
+            await bill(pg)
+        await pg.evaluate("SR.st.perm=true;SR.st.gps=true;SR.st.running=true;SR.banner()");assert await pg.evaluate("document.getElementById('locbar').hidden"), "GPS चालू होते ही पट्टी नहीं हटी"
+        await pg.evaluate("SR.st.native=false;SR.st.gps=null;SR.st.perm=null")
+
+        # 0ख) बिल सेव होने के बाद किसी और हिस्से में गलती → अगला बिल फिर भी; पिछली सेव अटकी रह गई हो तो ताला खुद खुले
+        await pg.evaluate("window._rp=rasoiPush;rasoiPush=()=>{throw new Error('जाँच: रसोई टूटी')};0");await bill(pg);assert not await pg.evaluate("S.saving"), "सेव के बाद S.saving अटका"
+        await bill(pg);await pg.evaluate("rasoiPush=window._rp;0")
+        r=await pg.evaluate("(()=>{S.saving=true;const a=S.saving,d=Date.now;Date.now=()=>d()+21000;const b=S.saving;Date.now=d;return [a,b,S.saving]})()");assert r==[True,False,False], ("अटका ताला खुद नहीं खुला", r)
+        await bill(pg)
 
         # 1) सीमा से ज़्यादा छूट (भाव आधा) → बिल बने, सर्वर पर discOver, पीली पट्टी
         no=await bill(pg,"(()=>{const l=S.cart[0];l.qty=4;l.board=l.board||l.rate;l.rate=Math.round(l.board*0.6*100)/100;l.amt=Math.round(l.qty*l.rate*100)/100;l.changed=true})()")
@@ -132,7 +147,7 @@ async def main():
         print("7 ₹800 ख़र्च बिना पर्ची: सेव ✓")
         await pg.screenshot(path=os.path.join(SHOTS,"kabhi-staff.png"))
 
-        # 8) मालिक के ऑडिटर कार्ड में लाल कारण
+        # 8) मालिक के ऑडिटर कार्ड में लाल कारण   0) लोकेशन/GPS बंद → पीली पट्टी, ताला नहीं (24-12)
         why=await pg.evaluate("(()=>{S.isOwner=true;const R=SAU.rows(today());S.isOwner=false;return R.map(o=>[o.lim,(o.why||[]).join(' | ')])})()")
         allw=" ".join(x[1] for x in why)
         assert any(x[0]>=1 for x in why) and "छूट" in allw, why

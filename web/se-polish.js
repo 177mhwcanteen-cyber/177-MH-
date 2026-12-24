@@ -563,6 +563,13 @@ html body #ctray{box-shadow:0 -6px 24px rgba(15,23,42,.14),0 12px 0 0 var(--surf
 @media (max-width:479px){html.spl-q.spl-q body #p-bill #grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}html.spl-q.spl-q body #grid .card .tile{height:76px!important}
 html.spl-q.spl-q body #grid .card .nm{font-size:12px!important;line-height:14.5px!important;-webkit-line-clamp:3!important}html.spl-q.spl-q body #grid .card .pr{font-size:13.5px!important}html.spl-q.spl-q body #grid .card .pr b{font-size:14.5px!important}}
 html.spl-q.spl-q body #grid .card .pr .offp{display:none!important}
+/* 5. बाज़ार खरीद हरी, "फोटो से माल" बैंगनी, फास्ट फूड अलग नीला था → सब ऊपर की पट्टी वाला एक ही नील (--hdr) */
+html body .mk-head,html body .sicard.sicard,html body .ff-sh.ff-sh:not(.dp-sh) .sh-head.sh-head{background:var(--hdr,linear-gradient(135deg,#0d1a33,#1b3566))!important;box-shadow:0 6px 18px -8px rgba(8,16,40,.5)!important}
+html body .mk-head .mk-new.mk-new{background:#fff!important;color:#1e1b4b!important;box-shadow:0 3px 10px rgba(0,0,0,.2)!important}html body .mk-head .mk-new.mk-new small{color:#4b4f6b!important;opacity:1}
+/* 5ख. फास्ट फूड की फोटो 100% चौड़ी + 6px हाशिया = कार्ड से 4px बाहर, दायाँ कोना कटा */
+html body .ff-sh.ff-sh:not(.dp-sh) .ff-t .ff-ph.ff-ph{width:auto!important;max-width:calc(100% - 12px)}
+/* 6. "दिन का हिसाब" फ़ोन पर दो बड़ी लाइन लेता था (ऊपर टैब पर भी यही लिखा है) */
+@media (max-width:479px){html body #p-day .daterow h2.sec{font-size:17px;line-height:1.15}}
 `;(document.head||document.documentElement).appendChild(st)}
 window.addEventListener("resize",hdrH);
 /* हल्का: बहुत सारे बदलाव हों तो भी एक फ्रेम में एक बार */
