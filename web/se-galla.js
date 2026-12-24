@@ -176,18 +176,18 @@ SG.sheet=function(kind){
   let HM=null;if(kind==="hand"){HM={hand:1};kind="count"}else if(/^recv:/.test(kind)){const h=st.L.find(x=>x.id===kind.slice(5));HM={recv:h||null};kind="count"}
   const [ic,tt0]=KIND[kind];const tt=HM?(HM.hand?"गल्ला सौंपें — नोट गिनकर":"गल्ला लें — ख़ुद गिनकर ✅ मिला"):tt0;const n={};let coins="",amt="",to="",note="",keep="",per="",upi="";
   const AM=kind==="out"||kind==="in";
-  /* ⚡ 24-12 दौर 2: 13 दिन में एक बार भी "गल्ला बंद" नहीं हुआ — शीट में 10 खाने थे और बटन स्क्रीन से नीचे। अब बंद/गिनती = एक रकम + एक बटन (10 सेकंड);
-     नोट-वार, UPI, नोट — सब वहीं, पर "चाहें तो" में। सुबह खोलना, सौंपना, लेना = पहले जैसा नोट-वार। */
-  const QK=(kind==="close"||kind==="count")&&!HM;let all="",kp="all",dt="";
-  const nsum=()=>r2(NOTES.reduce((a,v)=>a+v*num(n[v]),0)+num(coins));const tot=()=>AM?num(amt):QK&&!(nsum()>0)?num(all):nsum();
-  const gridH=()=>`<div class="sg-grid">${NOTES.map(v=>`<label class="sg-row"><span class="sg-n">₹${v}</span><span class="sg-x">×</span><input class="inp" data-sgn="${v}" inputmode="numeric" value="${esc(n[v]||"")}" placeholder="0" aria-label="₹${v} के कितने नोट"><b data-sgr="${v}">${n[v]?rs(v*num(n[v])):""}</b></label>`).join("")}
-      <label class="sg-row"><span class="sg-n">🪙 सिक्के</span><span class="sg-x">₹</span><input class="inp" id="sgCoin" inputmode="numeric" value="${esc(coins)}" placeholder="0" aria-label="सिक्कों के कुल रुपये"><b></b></label></div>`;
-  const quickH=()=>`<label class="sg-all"><span>गल्ले में अभी कुल नकद</span><div><i>₹</i><input id="sgAll" inputmode="numeric" enterkeyhint="done" autocomplete="off" value="${esc(nsum()>0?String(nsum()):all)}" placeholder="0" aria-label="गल्ले में कुल नकद रुपये"></div></label>
-    ${kind==="close"?`<div class="sg-kp"><span>रात को गल्ले में</span><button type="button" class="chip" data-sgkp="all" aria-pressed="${kp==="all"}">सब छोड़ा</button><button type="button" class="chip" data-sgkp="some" aria-pressed="${kp==="some"}">कुछ निकाल लिया</button></div>${kp==="some"?`<label class="fld">गल्ले में कितना छोड़ा ₹<input class="inp" id="sgKeep" inputmode="numeric" value="${esc(keep)}" placeholder="जैसे 1000"></label>`:""}`:""}
-    <button class="big" data-sgsave>${kind==="close"?"🔒 गल्ला बंद करें":"✓ गिनती सेव करें"} · <b id="sgTot">${rs(tot())}</b></button>
-    <details class="sg-dt" data-sgdt="n"${dt==="n"?" open":""}><summary>🧮 नोट-वार गिनना हो तो</summary>${gridH()}</details>
-    <details class="sg-dt" data-sgdt="u"${dt==="u"?" open":""}><summary>📱 UPI / कुछ बताना हो तो</summary><label class="fld">UPI में आज कितना आया ₹ <small class="note">(बैंक ऐप में दिखे तो)</small><input class="inp" id="sgUpi" inputmode="numeric" value="${esc(upi)}" placeholder="जैसे 4350"></label>
-      <label class="fld">कम/ज़्यादा का कारण<input class="inp" id="sgNote" value="${esc(note)}" placeholder="जैसे: 200 खुले के डिब्बे में डाले"></label></details>`;
+  /* ⚡ 24-12 दौर 2 (असली बिल-डेटा से): साथी दिन में 5-6 बार गिनते हैं, पर "गल्ला बंद" 14 दिन में एक बार भी नहीं — उसकी शीट 878px लंबी थी, बटन स्क्रीन से नीचे।
+     अब सब गल्ला-शीट (खोला/गिनती/सौंपा/लिया/बंद) एक स्क्रीन में: नोट दो-दो की पंक्ति में, आठवाँ खाना "सीधे कुल ₹", बटन पर ही कुल; UPI और कारण "चाहें तो" में।
+     रात को (SG.closeAt से 45 मिनट पहले से) गिनती की शीट में दूसरा बटन "🔒 यही आख़िरी गिनती — गल्ला बंद"। */
+  let all="",kp="all",dt="";const hNow=new Date().getHours()+new Date().getMinutes()/60,LATE=kind==="count"&&!HM&&!st.close&&hNow>=SG.closeAt()-.75;
+  const nsum=()=>r2(NOTES.reduce((a,v)=>a+v*num(n[v]),0)+num(coins));const tot=()=>AM?num(amt):nsum()>0?nsum():num(all);
+  const gridH=()=>`<div class="sg-g2">${NOTES.map(v=>`<label><span>₹${v}</span><i>×</i><input data-sgn="${v}" inputmode="numeric" autocomplete="off" value="${esc(n[v]||"")}" placeholder="0" aria-label="₹${v} के कितने नोट"><b data-sgr="${v}">${n[v]?rs(v*num(n[v])):""}</b></label>`).join("")}
+      <label><span>🪙 सिक्के</span><i>₹</i><input id="sgCoin" inputmode="numeric" autocomplete="off" value="${esc(coins)}" placeholder="0" aria-label="सिक्कों के कुल रुपये"></label>
+      <label class="all"><span>सीधे कुल</span><i>₹</i><input id="sgAll" inputmode="numeric" autocomplete="off" value="${esc(nsum()>0?"":all)}" placeholder="0" aria-label="नोट-वार न गिनना हो तो सीधे कुल नकद"></label></div>`;
+  const keepH=()=>`<div class="sg-kp"><span>रात को गल्ले में</span><button type="button" class="chip" data-sgkp="all" aria-pressed="${kp==="all"}">सब छोड़ा</button><button type="button" class="chip" data-sgkp="some" aria-pressed="${kp==="some"}">कुछ निकाल लिया</button></div>${kp==="some"?`<label class="fld" style="margin:0 0 10px">गल्ले में कितना छोड़ा ₹<input class="inp" id="sgKeep" inputmode="numeric" value="${esc(keep)}" placeholder="जैसे 1000"></label>`:""}`;
+  const extraH=()=>HM&&HM.recv?"":`<details class="sg-dt"${dt?" open":""}><summary>📱 UPI${kind==="open"?"":" / कुछ बताना हो तो"}</summary>
+      ${kind==="open"?`<label class="fld">📱 कल का पूरा UPI बैंक में कितना दिखा? ₹ <small class="note">(चाहें तो)</small><input class="inp" id="sgUpi" inputmode="numeric" value="${esc(upi)}" placeholder="जैसे 6200"></label>`:`<label class="fld">📱 UPI में आज अब तक कितना आया? ₹ <small class="note">(बैंक ऐप में दिखे तो)</small><input class="inp" id="sgUpi" inputmode="numeric" value="${esc(upi)}" placeholder="जैसे 4350"></label>
+      <label class="fld">कम/ज़्यादा का कारण<input class="inp" id="sgNote" value="${esc(note)}" placeholder="जैसे: 200 खुले के डिब्बे में डाले"></label>`}</details>`;
   const draw=()=>{
     $("#sheet").innerHTML=`<div class="scrim" data-close><div class="sheet px sg-sh" role="dialog" aria-label="${tt}"><div class="grab"></div>
     <div class="sh-head"><div><h3>${ic} ${tt}</h3><span class="note">${esc(biller())} · ${ftime(Date.now())}</span></div><button class="x" data-close aria-label="बंद करें">✕</button></div>
@@ -198,33 +198,30 @@ SG.sheet=function(kind){
       <div class="seg">${OUT_TO.map(x=>`<button class="chip" data-sgto="${esc(x)}" aria-pressed="${x===to}">${esc(x)}</button>`).join("")}</div>
       ${!to?`<p class="note" style="margin:6px 0 0;font-weight:700">👆 पहले चुनें — पैसा किसे दिया / कहाँ गया</p>`:""}${to&&!NOPER(to)?`<label class="fld">${to==="बैंक में जमा"?"किसने बैंक में जमा कराया (नाम)":"कौन ले गया / किसको दिए (नाम)"}<input class="inp" id="sgPer" value="${esc(per)}" placeholder="जैसे रविंद्र जी" list="sgPerL"></label><datalist id="sgPerL">${[...new Set(SG.advAll().filter(g=>g.person).map(g=>g.person).concat(((S.settings||{}).billers||[]).map(b=>b&&b.name||b).filter(x=>typeof x==="string")))].map(n=>`<option value="${esc(n)}">`).join("")}</datalist>`:""}
       <label class="fld">किस लिए${NONOTE(to)?" (चाहें तो)":""}<input class="inp" id="sgNote" value="${esc(note)}" placeholder="${to===ADV?"जैसे: मजीशा से डिस्पोज़ल":to===SELF?"जैसे: घर का काम, एडवांस":"जैसे: शाम को विक्रम जी आए थे"}"></label>`
-    :QK?quickH():`${HM&&HM.hand?`<label class="fld">🔄 गल्ला किसे सौंप रहे हैं (अगले साथी का नाम)<input class="inp" id="sgPer" value="${esc(per)}" placeholder="जैसे मनोहर जी"></label>`:""}${HM&&HM.recv?`<p class="note" style="margin:0 0 6px;font-weight:700">🔄 ${esc(HM.recv.byName||"साथी")} ने ${ftime(HM.recv.ts)} पर गल्ला सौंपा — उनकी गिनती देखे बिना ख़ुद गिनें</p>`:""}<p class="note" style="margin:0 0 8px">${kind==="open"?"सुबह गल्ले में जो नोट हैं, गिनकर लिखें":kind==="close"?"दुकान बंद करते समय पूरे नोट गिनकर लिखें":"अभी गल्ले के नोट गिनकर लिखें"} — कितने-कितने नोट हैं:</p>
-    ${gridH()}
-    ${kind==="close"?`<label class="fld" style="margin-top:8px">इसमें से कल के लिए गल्ले में छोड़ा ₹ (ज़रूरी, कुछ नहीं तो 0)<input class="inp" id="sgKeep" inputmode="numeric" value="${esc(keep)}" placeholder="जैसे 1000"></label>`:""}
-    ${kind==="close"||kind==="count"?`<label class="fld" style="margin-top:8px">📱 UPI में आज अब तक कितना आया? ₹ <small class="note">(QR / बैंक ऐप में देखकर${kind==="close"?" — रात की बंदी में ज़रूर":", चाहें तो"})</small><input class="inp" id="sgUpi" inputmode="numeric" value="${esc(upi)}" placeholder="जैसे 4350"></label>`:kind==="open"?`<label class="fld" style="margin-top:8px">📱 कल का पूरा UPI बैंक में कितना दिखा? ₹ <small class="note">(चाहें तो)</small><input class="inp" id="sgUpi" inputmode="numeric" value="${esc(upi)}" placeholder="जैसे 6200"></label>`:""}
-    ${kind!=="open"?`<label class="fld" style="margin-top:8px">कुछ बताना हो — कम/ज़्यादा का कारण (चाहें तो)<input class="inp" id="sgNote" value="${esc(note)}" placeholder="जैसे: 200 खुले के डिब्बे में डाले"></label>`:""}`}
-    ${QK?"":`<div class="amtline sg-tot"><span>कुल</span><b id="sgTot">${rs(tot())}</b></div>
-    <button class="big" data-sgsave>✓ सेव करें</button>`}</div></div>`;
-    const f=AM?$("#sgAmt"):QK?$("#sgAll"):document.querySelector('[data-sgn="500"]');if(f)setTimeout(()=>f.focus(),60);
+    :`${HM&&HM.hand?`<label class="fld">🔄 गल्ला किसे सौंप रहे हैं (अगले साथी का नाम)<input class="inp" id="sgPer" value="${esc(per)}" placeholder="जैसे मनोहर जी"></label>`:""}${HM&&HM.recv?`<p class="note" style="margin:0 0 6px;font-weight:700">🔄 ${esc(HM.recv.byName||"साथी")} ने ${ftime(HM.recv.ts)} पर गल्ला सौंपा — उनकी गिनती देखे बिना ख़ुद गिनें</p>`:""}<p class="note" style="margin:0 0 6px">${kind==="open"?"सुबह गल्ले में जो नोट हैं":kind==="close"?"दुकान बंद करते समय के नोट":"अभी गल्ले के नोट"} — कितने-कितने:</p>
+    ${gridH()}${kind==="close"?keepH():""}`}
+    <button class="big sg-go" data-sgsave>${AM?"✓ सेव करें":kind==="close"?"🔒 गल्ला बंद करें":"✓ सेव करें"} · <b id="sgTot">${rs(tot())}</b></button>
+    ${LATE?`<button class="big ghost sg-last" data-sgsave="close">🔒 यही आख़िरी गिनती — गल्ला बंद</button>`:""}${AM?"":extraH()}</div></div>`;
+    const f=AM?$("#sgAmt"):document.querySelector('[data-sgn="500"]');if(f)setTimeout(()=>f.focus(),60);
   };
   draw();const sh=$("#sheet");
   sh.oninput=e=>{const t=e.target;
     if(t.id==="sgAll"){all=t.value.replace(/[^\d.]/g,"");if(nsum()>0){NOTES.forEach(v=>{delete n[v]});coins="";sh.querySelectorAll("[data-sgn],#sgCoin").forEach(x=>x.value="");sh.querySelectorAll("[data-sgr]").forEach(x=>x.textContent="")}}/* रकम सीधी लिखी = वही चले */
     if(t.dataset.sgn){n[t.dataset.sgn]=t.value.replace(/\D/g,"");const r=sh.querySelector(`[data-sgr="${t.dataset.sgn}"]`);if(r)r.textContent=n[t.dataset.sgn]?rs(+t.dataset.sgn*num(n[t.dataset.sgn])):""}
     if(t.id==="sgCoin")coins=t.value;if(t.id==="sgAmt")amt=t.value;if(t.id==="sgNote")note=t.value;if(t.id==="sgPer")per=t.value;if(t.id==="sgKeep")keep=t.value;if(t.id==="sgUpi")upi=t.value.replace(/[^\d.]/g,"");
-    const T=$("#sgTot");if(T)T.textContent=rs(tot());if(QK&&(t.dataset.sgn||t.id==="sgCoin")){const A=$("#sgAll");if(A)A.value=nsum()>0?String(nsum()):all}};
+    const T=$("#sgTot");if(T)T.textContent=rs(tot());if((t.dataset.sgn||t.id==="sgCoin")&&nsum()>0){all="";const A=$("#sgAll");if(A)A.value=""}};
   sh.onkeydown=e=>{if(e.key!=="Enter")return;const I=[...sh.querySelectorAll("input")];const i=I.indexOf(e.target);if(i>-1&&i<I.length-1){e.preventDefault();I[i+1].focus()}};
   sh.onchange=null;
   sh.onclick=async e=>{
     if(e.target.matches("[data-close]")){closeSheet();return}
-    const kb=e.target.closest("[data-sgkp]");if(kb){kp=kb.dataset.sgkp;const D=sh.querySelector("details[open]");dt=D?D.dataset.sgdt:"";draw();if(kp==="some")setTimeout(()=>{const k=$("#sgKeep");if(k)k.focus()},80);return}
+    const kb=e.target.closest("[data-sgkp]");if(kb){kp=kb.dataset.sgkp;dt=sh.querySelector("details[open]")?1:0;draw();if(kp==="some")setTimeout(()=>{const k=$("#sgKeep");if(k)k.focus()},80);return}
     const o=e.target.closest("[data-sgto]");if(o){to=o.dataset.sgto;draw();return}
-    if(!e.target.closest("[data-sgsave]"))return;
+    const sv=e.target.closest("[data-sgsave]");if(!sv)return;if(sv.dataset.sgsave==="close"&&kind==="count")kind="close";
     const total=tot();
     if(kind==="out"&&!(total>0)){toast("कितने रुपये — यह लिखें");return}
     /* ⚖ 11-12 शाम (पत्थर का नियम "बिलिंग कभी न रुके", विक्रम जी): नाम / किस लिए / किसे दिया / कल के लिए छोड़ा — खाली हो तो भी सेव,
        doc पर inc:[खाली खाने] → साथी को पीली पट्टी, ऑडिटर कार्ड में लाल "अधूरा"। सिर्फ़ रकम ज़रूरी (₹0 का "पैसा दिया" कुछ नहीं होता)। */
-    const inc=[];if(QK&&kind==="close"&&kp==="all")keep=String(total);
+    const inc=[];if(kind==="close"&&kp==="all")keep=String(total);
     if(kind==="out"&&!to)inc.push("किसे दिया");
     if(kind==="out"&&to&&!NOPER(to)&&!String(per).trim())inc.push(to==="बैंक में जमा"?"किसने जमा कराया":"कौन ले गया");
     if(kind==="out"&&!NONOTE(to)&&!String(note).trim())inc.push("किस लिए");
@@ -236,7 +233,7 @@ SG.sheet=function(kind){
     if(!AM&&!(total>0)&&!confirm("गल्ले में कुछ नहीं है — फिर भी सेव करें?"))return;
     const notes={};NOTES.forEach(v=>{if(num(n[v])>0)notes[v]=num(n[v])});
     const doc={kind,total,ts:Date.now(),date:today(),by:S.uid||"",byName:biller(),
-      ...(kind==="in"?{person:String(per).trim().slice(0,30),note:String(note).trim().slice(0,120)}:kind==="out"?{to:to||"",note:String(note).trim().slice(0,120),...(String(per).trim()&&!NOPER(to)?{person:String(per).trim().slice(0,30)}:{}),...(to===ADV?{adv:true}:{})}:{notes,coins:num(coins),...(QK&&!(nsum()>0)?{quick:1}:{}),...(String(note).trim()?{note:String(note).trim().slice(0,120)}:{})}),...(kind==="close"&&String(keep).trim()!==""?{keep:num(keep)}:{}),...(inc.length?{inc}:{}),...(HM&&HM.hand?{hand:{to:String(per).trim().slice(0,30)}}:{}),...(HM&&HM.recv?{recv:{id:HM.recv.id,from:HM.recv.byName||""}}:{}),...(!AM&&String(upi).trim()!==""?(kind==="open"?{upiY:num(upi)}:{upi:num(upi)}):{})};
+      ...(kind==="in"?{person:String(per).trim().slice(0,30),note:String(note).trim().slice(0,120)}:kind==="out"?{to:to||"",note:String(note).trim().slice(0,120),...(String(per).trim()&&!NOPER(to)?{person:String(per).trim().slice(0,30)}:{}),...(to===ADV?{adv:true}:{})}:{notes,coins:num(coins),...(!(nsum()>0)&&total>0?{quick:1}:{}),...(String(note).trim()?{note:String(note).trim().slice(0,120)}:{})}),...(kind==="close"&&String(keep).trim()!==""?{keep:num(keep)}:{}),...(inc.length?{inc}:{}),...(HM&&HM.hand?{hand:{to:String(per).trim().slice(0,30)}}:{}),...(HM&&HM.recv?{recv:{id:HM.recv.id,from:HM.recv.byName||""}}:{}),...(!AM&&String(upi).trim()!==""?(kind==="open"?{upiY:num(upi)}:{upi:num(upi)}):{})};
     const id="g"+doc.ts.toString(36)+Math.random().toString(36).slice(2,5);
     const sb=e.target.closest("[data-sgsave]");if(sb.dataset.busy)return;sb.dataset.busy="1";sb.disabled=true;/* 23-11: "पैसा दिया"/गिनती दो बार दबने पर दो एंट्री नहीं (गल्ला कम दिखता था) — 24-11: रोक सिर्फ़ इसी बटन पर */
     try{if(S.demo)S.galla.push({id,...doc});else{/* 🐢 17-12 (विक्रम जी: "यह भी सेव नहीं हो रहा"): धीमे नेट पर set() का वादा सर्वर की हाँ तक लटका रहता था → बटन धुंधला, शीट बंद नहीं।
@@ -414,7 +411,7 @@ SG.nag=function(force){
   const st=SG.state();let msg="",k="";
   if(SG.openAdv().some(x=>Date.now()-x.ts>=2*36e5)){const x=SG.openAdv()[0];msg=`🛒 ${x.person||"साथी"} को ${rs(x.total)} खरीद के लिए दिए थे (${x.date!==today()?fdate(x.date)+" ":""}${ftime(x.ts)}) — बिल और बचे पैसे लेकर हिसाब दर्ज करें`;k="back"}
   else if(!st.open){msg="🌅 आज का गल्ला खोलें — सुबह गल्ले में कितने नोट हैं, गिनकर लिखें";k="open"}
-  else if(!st.close&&h>=SG.closeAt()){msg="🔒 दुकान बंद करने से पहले — गल्ले की कुल रकम लिख दें (10 सेकंड)";k="close"}
+  else if(!st.close&&h>=SG.closeAt()){msg="🔒 दुकान बंद करने से पहले गल्ला बंद करें — नोट गिनकर लिख दें";k="close"}
   else if(!st.close&&SG.hrs()===1&&(()=>{const c=SG.slots().find(x=>x.st==="now");return c&&!c.e})()){msg="⏰ "+hh(new Date().getHours())+" — इस घंटे की गल्ला गिनती बाकी है। नोट गिनकर लिख दें (1 मिनट)";k="count"}
   else if(!st.close&&SG.hrs()>1&&st.last&&Date.now()-st.last.ts>=SG.hrs()*36e5){msg="💵 गल्ला गिनती का समय — नोट गिनकर लिख दें (1 मिनट)";k="count"}
   /* 🎲 27-11 (विक्रम जी): "रैंडमली" — हर घंटे एक अनजान मिनट (तारीख+घंटे से, 5–50), पिछली गिनती 25 मिनट से पुरानी हो तो */
@@ -452,8 +449,9 @@ document.addEventListener("click",e=>{
 setTimeout(()=>{try{SG.loadOld().then(()=>{if(S.tab==="day"&&typeof renderDay==="function")renderDay()})}catch(e){}},8000);setTimeout(()=>{try{SG.nag()}catch(e){}},25000);setInterval(()=>{try{SG.nag();SG.ownerPing();SG.ownerMiss()}catch(e){}},60000);
 
 const css=document.createElement("style");css.textContent=`
-.sg-all{display:block;margin:2px 0 10px}.sg-all>span{display:block;font-size:15px;font-weight:800;margin:0 2px 5px}.sg-all>div{display:flex;align-items:center;gap:6px;padding:4px 14px;border-radius:16px;border:2px solid var(--sky);background:var(--sky-bg)}.sg-all i{font-style:normal;font:800 30px/1 var(--f-display);color:var(--sky)}
-html body .sg-all input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:800 34px/1.25 var(--f-display);font-variant-numeric:tabular-nums;padding:4px 0;box-shadow:none}
+.sg-g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}.sg-g2 label{position:relative;display:flex;align-items:center;gap:4px;min-height:50px;padding:0 6px 0 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);min-width:0}.sg-g2 label:focus-within{border-color:var(--sky);background:var(--sky-bg)}
+.sg-g2 span{flex:none;font-weight:800;font-size:16px;white-space:nowrap}.sg-g2 i{font-style:normal;color:var(--muted);font-size:14px}html body .sg-g2 input{flex:1;min-width:0;width:40px;border:0;outline:0;box-shadow:none;background:none;color:var(--ink);text-align:center;font:800 22px/1.2 var(--f-display);padding:4px 0}
+.sg-g2 b{flex:none;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.sg-g2 .all{border-style:dashed}.sg-g2 .all span{font-size:14px;color:var(--muted)}.sg-go b{font-variant-numeric:tabular-nums}.sg-last{margin-top:8px}
 .sg-kp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}.sg-kp>span{font-size:14px;font-weight:700;color:var(--muted);margin-right:2px}.sg-kp .chip{min-height:40px}
 .sg-dt{display:inline-block;margin:8px 6px 0 0;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--surface)}.sg-dt[open]{display:block;margin-right:0}.sg-dt summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;list-style:none}.sg-dt summary::after{content:"›";margin-left:auto;padding-left:8px;font-size:20px;transition:transform .15s}.sg-dt[open] summary::after{transform:rotate(90deg)}.sg-dt[open]{padding-bottom:10px}
 .sg-grid{display:grid;gap:6px}.sg-row{display:grid;grid-template-columns:72px 16px 1fr 84px;align-items:center;gap:6px}

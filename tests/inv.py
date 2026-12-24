@@ -121,6 +121,16 @@ async def main():
         print(r)
         assert r["tabs"]==0 and r["blind"] and r["stock"]==r["app"] and r["e"]==[6,round(6-r["app"],2),0] and r["noAud"], r
         await pg.screenshot(path=os.path.join(SHOTS,"inv-staff.png"),full_page=False)
+        # ❓ 24-12 दौर 2: एक सवाल — ख़ाली काउंटर पर "कितने हैं?"; माइनस वाला पहले, लिखते ही स्टॉक ठीक (auto), सामान डालते ही ग़ायब, दिन में 5 से ज़्यादा नहीं
+        q=await pg.evaluate("""async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),o={},it=item('k1003');closeSheet();S.tab='bill';showTab();S.cart.length=0;const g0=document.getElementById('sgNag');if(g0)g0.remove();it.track=true;it.unit='pc';await S.db.collection('pstock').doc('k1003').set({qty:-12},{merge:true});await W(150);S.pstock.k1003={qty:-12};
+          S.dayBills=[{no:'a',ts:Date.now()-36e5,total:100,lines:[{id:'k1003',qty:2,amt:100}]}];o.first=SIV.askList()[0].id;o.show=SIV.askTick(true);o.txt=(document.getElementById('sivAsk')||{}).textContent;
+          S.cart.push({id:'k1002',key:'q',name:'X',unit:'pc',qty:1,rate:1,amt:1});SIV.askTick();o.hide=!document.getElementById('sivAsk');S.cart.length=0;
+          SIV.askTick(true);document.querySelector('[data-siva="ok"]').click();await W(60);o.empty=!!document.getElementById('sivAsk');document.getElementById('sivAskN').value='24';document.querySelector('[data-siva="ok"]').click();await W(600);
+          o.gone=!document.getElementById('sivAsk');o.stock=S.pstock.k1003.qty;const g=await S.db.doc('days/'+today()+'/meta/invc').get(),e=((g.data()||{}).log||[]).find(x=>x.id==='k1003');o.e=e&&[e.cnt,e.app,e.auto,e.own];o.st=SIV.cntRows(g.data()).find(c=>c.id==='k1003').st;
+          o.again=SIV.askList().some(i=>i.id==='k1003');localStorage.setItem('siv_askd',JSON.stringify({d:today(),n:5,t:0}));document.dispatchEvent(new Event('pointerdown'));o.lim=SIV.askTick();o.tob=SIV.askList().some(i=>i.sub==='tob'||i.secret);return o}""")
+        print("❓",q)
+        assert q["first"]=="k1003" and q["show"] and "कितने हैं" in q["txt"] and q["hide"] and q["empty"] and q["gone"] and q["stock"]==24 and q["e"]==[24,-12,1,0] and q["st"]=="ok", q
+        assert not q["again"] and q["lim"] is False and not q["tob"], q
         mock=await pg.evaluate("window.__MOCK__");users=await pg.evaluate("window.__USERS__");await pg.context.close()
         # ---- मालिक: मंज़ूरी = स्टॉक ठीक ----
         pg=await page(b,mock,users);await owner(pg)

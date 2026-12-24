@@ -76,7 +76,7 @@ SIV.score=function(rows,G,X){const N=Math.max(1,rows.length),trk=rows.filter(r=>
   return {n:P.reduce((a,x)=>a+x.p,0),parts:P}};
 /* गिनती का लॉग → पंक्तियाँ (मंज़ूर/✕/बाकी) */
 SIV.cntRows=function(D){D=D||{};const ap=D.ap||{},no=D.no||{};return (D.log||[]).map(e=>{const it=IT(e.id),c=it?n(it.cost)||n(it.sale):0;
-    return {...e,st:e.own?"ok":ap[e.ts]?"ok":no[e.ts]?"no":"wait",amt:R2(n(e.d)*c)}}).sort((a,b)=>b.ts-a.ts)};
+    return {...e,st:e.own||e.auto?"ok":ap[e.ts]?"ok":no[e.ts]?"no":"wait",amt:R2(n(e.d)*c)}}).sort((a,b)=>b.ts-a.ts)};
 /* 🔢 14-12 (सुझाव 4): रोज़ 10 बड़े सामान की अंधी गिनती — A-श्रेणी (80% बिक्री) बारी-बारी, हर दिन अलग 10।
    सूची मालिक का फ़ोन बनाकर invc.top में रखता है (सब फ़ोन वही देखें); न हो तो महँगे गिने-जाने वाले सामान से। */
 SIV.TOPN=10;
@@ -98,11 +98,13 @@ const cref=()=>{try{return !S.demo&&S.db?S.db.doc("days/"+T()+"/meta/invc"):null
 SIV.loadCnt=async function(force){const d=T();if(CN.d!==d)CN={d,D:{log:[],ap:{},no:{}},ts:0};if(!force&&Date.now()-CN.ts<30e3)return CN.D;const r=cref();if(!r)return CN.D;
   try{const g=await r.get();const x=g&&g.exists?g.data():{};CN.D={log:x.log||[],ap:x.ap||{},no:x.no||{},top:x.top||null};CN.ts=Date.now()}catch(e){}return CN.D};
 const cput=async(obj,mem)=>{mem();const r=cref();if(!r)return true;try{await r.set(obj,{merge:true});return true}catch(e){toast("गिनती सेव नहीं हुई — नेट देखें, दोबारा दबाएँ");return false}};
-/* गिनती सेव — मालिक = स्टॉक उसी समय पक्का; साथी = दर्ज, मालिक की मंज़ूरी से */
+/* गिनती सेव — मालिक = स्टॉक उसी समय पक्का; साथी = दर्ज, मालिक की मंज़ूरी से।
+   24-12 दौर 2: ऐप का स्टॉक माइनस हो तो साथी की गिनती भी उसी समय लगती है (auto:1) — माइनस अपने-आप में ग़लत है, उसमें छिपाने को कुछ नहीं; पुराना अंक stockLog में रहता है */
 SIV.count=async function(id,cnt,rk){const it=IT(id);if(!it||!(cnt>=0))return null;const app=it.track?STK(id):0,d=R2(cnt-app),O=own();
-  const e={ts:Date.now(),id,nm:NM(it),cnt:R2(cnt),app:R2(app),d,rk:rk||"",by:S.uid||"",byName:typeof biller==="function"?biller():"",own:O?1:0};
+  const e={ts:Date.now(),id,nm:NM(it),cnt:R2(cnt),app:R2(app),d,rk:rk||"",by:S.uid||"",byName:typeof biller==="function"?biller():"",own:O?1:0};if(!O&&it.track&&app<-0.001)e.auto=1;
   const FV=window.firebase&&firebase.firestore&&firebase.firestore.FieldValue;
   const ok=await cput({log:FV?FV.arrayUnion(e):[e],ts:e.ts},()=>{CN.D.log=(CN.D.log||[]).concat([e])});if(!ok)return null;
+  if(e.auto&&typeof adjStock==="function")await adjStock([[id,d]],"गिनती ("+(e.byName||"साथी")+") · पहले "+e.app);
   if(O&&d&&typeof adjStock==="function"){if(!it.track&&S.db&&!S.demo){try{await S.db.collection("items").doc(id).set({track:true},{merge:true});it.track=true}catch(x){}}await adjStock([[id,d]],"गिनती (इन्वेंट्री)"+(rk?" "+rk:""))}
   return e};
 SIV.approve=async function(ts,yes){if(!own())return false;const e=(CN.D.log||[]).find(x=>x.ts===+ts);if(!e)return false;
@@ -263,7 +265,34 @@ const css=document.createElement("style");css.textContent=`.siv-sh .siv-tabs{dis
 .siv-card{border:2px solid var(--brand,#1e40af);border-radius:12px;padding:10px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.siv-card .inp{flex:1;min-width:120px;font-size:20px}.siv-res{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.siv-rk{background:var(--soft,#eef2ff)}
 .siv-list{margin:10px 0}.siv-sh .siv-tabs .siv-old{background:var(--surface2,#f2f2f5);color:var(--ink)}.siv-t td .chip{white-space:nowrap}
 .siv-top{margin:8px 0;border:2px solid var(--line);border-radius:12px;padding:0 8px}.siv-top summary{min-height:40px;line-height:40px;font-weight:700;cursor:pointer}.siv-list summary{min-height:40px;line-height:40px;font-weight:700;cursor:pointer}.siv-li{width:100px}.siv-bad{border-color:var(--red,#dc2626)}
-html.camon .siv-sh{max-height:56vh}`;document.head.appendChild(css);
+html.camon .siv-sh{max-height:56vh}
+.siv-ask{display:flex;align-items:center;gap:8px;margin:8px 0 10px;padding:7px 8px;border-radius:14px;background:var(--sky-bg);border:1px solid var(--sky);color:var(--ink)}html.camon .siv-ask,html.spl-q .siv-ask{display:none}
+.siv-ai{flex:none;width:42px;height:42px;border-radius:10px;overflow:hidden;background:#fff;display:grid;place-items:center;font-size:22px}.siv-ai img{width:100%;height:100%;object-fit:contain}.siv-at{flex:1;min-width:0}.siv-at small{display:block;font-size:12.5px;color:var(--muted);font-weight:700}.siv-at b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.2}
+html body .siv-ask input{flex:none;width:62px;min-height:44px;box-sizing:border-box;text-align:center;font:800 20px/1 var(--f-display);border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 4px}.siv-ask input.bad{border-color:var(--chili)}
+.siv-ask button{flex:none;min-width:40px;min-height:44px;border-radius:10px;border:0;background:none;color:var(--muted);font-size:17px;font-weight:800;cursor:pointer}.siv-ask button.ok{background:var(--sky);color:var(--surface);min-width:46px;font-size:20px}`;document.head.appendChild(css);
+/* ❓ एक सवाल (24-12 दौर 2): 60 से ज़्यादा सामान का स्टॉक माइनस था — गिनती का पन्ना कोई खोलता नहीं। अब जब काउंटर ख़ाली हो (4 मिनट से बिल नहीं, ट्रे ख़ाली,
+   फ़ोन हाथ में) तो बिलिंग पर एक छोटी पट्टी: "यह दुकान में अभी कितने हैं?" — अंक, ✓, बस। दिन में ज़्यादा से ज़्यादा 5, आधे घंटे में एक, 10–20 बजे,
+   45 से. में अपने-आप हटे, सामान डालते ही ग़ायब। पहले वे जो बिक रहे हैं और माइनस हैं, फिर आज के 10 बड़े। तम्बाकू नहीं (तिजोरी की अपनी गिनती)। ⛔ कोई रोक नहीं। */
+const LJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")||d}catch(e){return d}},LW=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+SIV.ASK={n:5,gap:30*60e3,quiet:4*60e3,show:45e3,again:7*864e5};
+SIV.askList=function(){const now=Date.now(),A=LJ("siv_ask",{}),tob=i=>i.secret||i.sub==="tob"||(typeof isTob==="function"&&isTob(i)),ok=i=>i&&SIV.real(i)&&i.track&&!tob(i)&&i.unit!=="kg"&&!(now-(+A[i.id]||0)<SIV.ASK.again),sold={};
+  ((typeof S!=="undefined"&&S.dayBills)||[]).forEach(b=>{if(b&&!b.cancelled)(b.lines||[]).forEach(l=>{if(l&&l.id!=="xyz"){const x=IT(l.id),k=x&&x.packOf||l.id;sold[k]=(sold[k]||0)+n(l.amt)}})});
+  const neg=SIV.items().filter(i=>ok(i)&&STK(i.id)<-0.001).sort((a,b)=>(sold[b.id]||0)-(sold[a.id]||0)||STK(a.id)-STK(b.id)),top=SIV.topDone().filter(x=>!x.c).map(x=>IT(x.id)).filter(i=>ok(i)&&!neg.includes(i));return neg.concat(top)};
+let touch=0;if(typeof document!=="undefined")document.addEventListener("pointerdown",()=>{touch=Date.now()},{passive:true,capture:true});
+const askOff=()=>{const e=document.getElementById("sivAsk");if(e)e.remove()};
+SIV.askTick=function(force){try{const el=document.getElementById("sivAsk"),busy=(S.cart||[]).length||String(S.q||"").trim()||S.tab!=="bill"||document.hidden||document.querySelector("#sheet>*");
+    if(el){if(busy)askOff();return false}if(busy||document.getElementById("sgNag")||document.documentElement.classList.contains("camon"))return false;
+    const d=T(),st=LJ("siv_askd",{});if(st.d!==d){st.d=d;st.n=0;st.t=0}
+    if(!force){if(own()||S.demo||!S.db||(S.settings||{}).sawal===false||S.billsDate!==d)return false;const h=new Date().getHours();if(h<10||h>=20||st.n>=SIV.ASK.n||Date.now()-st.t<SIV.ASK.gap||Date.now()-touch>2*60e3)return false;
+      const lb=(S.dayBills||[]).reduce((a,b)=>Math.max(a,+b.ts||0),0);if(Date.now()-lb<SIV.ASK.quiet)return false}
+    const it=SIV.askList()[0];if(!it)return false;st.n++;st.t=Date.now();LW("siv_askd",st);const ph=window.SE&&SE.photoSrc?SE.photoSrc(it):"";
+    const b=document.createElement("div");b.id="sivAsk";b.className="siv-ask";b.dataset.id=it.id;b.setAttribute("role","group");b.setAttribute("aria-label","एक सवाल — "+NM(it)+" कितने हैं");
+    b.innerHTML=`<span class="siv-ai">${ph?`<img src="${E(ph)}" alt="">`:E(it.emoji||"📦")}</span><div class="siv-at"><small>❓ दुकान में अभी कितने हैं?</small><b>${E(NM(it))}</b></div><input id="sivAskN" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="0" aria-label="कितने हैं"><button type="button" class="ok" data-siva="ok" aria-label="लिखें">✓</button><button type="button" data-siva="no" aria-label="बाद में">✕</button>`;
+    const m=document.getElementById("main");if(m)m.prepend(b);else document.body.appendChild(b);clearTimeout(SIV._at);SIV._at=setTimeout(()=>{const i=document.getElementById("sivAskN");if(i&&(document.activeElement===i||i.value))return;askOff()},SIV.ASK.show);return true}catch(e){return false}};
+SIV.askSave=async function(){const e=document.getElementById("sivAsk"),i=document.getElementById("sivAskN");if(!e||!i||e.dataset.busy)return;const v=String(i.value).trim();if(!/^\d{1,5}$/.test(v)){i.focus();i.classList.add("bad");return}
+  e.dataset.busy=1;const x=await SIV.count(e.dataset.id,+v,"");if(!x){delete e.dataset.busy;return}const A=LJ("siv_ask",{});A[e.dataset.id]=Date.now();LW("siv_ask",A);askOff();toast("✅ लिख लिया — धन्यवाद 🙏")};
+if(typeof document!=="undefined"){document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-siva]");if(!b)return;if(b.dataset.siva==="ok"){SIV.askSave();return}const el=document.getElementById("sivAsk"),A=LJ("siv_ask",{});if(el){A[el.dataset.id]=Date.now()-SIV.ASK.again+864e5;LW("siv_ask",A)}askOff()});
+  document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="sivAskN"){e.preventDefault();SIV.askSave()}});setInterval(()=>SIV.askTick(),20000)}
 const reg=()=>{if(window.SMN&&SMN.ACTS&&!SMN.ACTS.some(a=>a.k==="siv")){SMN.ACTS.push({k:"siv",i:"📦",t:"इन्वेंट्री-केंद्र",d:"ऑडिटर · रैक-वार स्टॉक · मँगाना · तेज़/धीमा · XYZ · स्कैन-गिनती",g:"roz",run:()=>SIV.open(),need:"SIV",kw:"inventory stock audit ginti count rack mangana reorder xyz dmart स्टॉक गिनती रैक मँगाना ऑडिटर"});return true}return false};
 if(!reg()){let t=0;const iv=setInterval(()=>{if(reg()||++t>40)clearInterval(iv)},250)}
 return SIV})();
