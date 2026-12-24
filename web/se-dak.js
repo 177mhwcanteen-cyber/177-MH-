@@ -2,7 +2,7 @@
    जड़: रोज़ का हिसाब सिर्फ़ मालिक के फ़ोन से जाता था और तभी जब उनका ऐप सामने खुला हो — शाम को न खोला तो शाम की सारी बिक्री रिपोर्ट से ग़ायब।
    अब जिस फ़ोन पर बिल बनते हैं वही फ़ोन दिन के सारे बिल ताले में भेजता है:
      आज     → हर 12 मिनट (रात 8 के बाद 5), सिर्फ़ जब कुछ बदला हो; ऐप पीछे जाते ही भी
-     बीते दिन → अगली बार ऐप खुलते ही पिछले 10 दिन में जो "पक्का" नहीं, उसके सारे बिल एक बार (fin) — फिर वह दिन पूरा
+     बीते दिन → अगली बार ऐप खुलते ही पिछले 14 दिन में जो "पक्का" नहीं, उसके सारे बिल एक बार (fin) — फिर वह दिन पूरा
    रास्ता: pub/cs_<दिन>_<फ़ोन> + pub/cs_idx (सिर्फ़ समय, कोई गिनती/₹ खुले में नहीं) → claude-in → claude-data/claude/in/b_<दिन>_<फ़ोन>.json
            → निजी हिसाब-रिपो scripts/bill_dak.py बिल-नंबर से जोड़ता है (दोहराव कभी नहीं)।
    ताला वही जो मालिक के पैक का (SCL: AES-GCM, चाबी हिसाब-रिपो की RSA से बंद)। ग्राहक का मोबाइल नंबर इसमें नहीं जाता।
@@ -10,7 +10,7 @@
 (function(){
 "use strict";
 if(window.SDAK)return;
-const SDAK=window.SDAK={GAP:12*60e3,NIGHT:5*60e3,HIDE:90e3,BACK:10,st:{sent:0,fin:0,err:""},_sig:"",_busy:0,_redo:new Set()};
+const SDAK=window.SDAK={GAP:12*60e3,NIGHT:5*60e3,HIDE:90e3,BACK:14,st:{sent:0,fin:0,err:""},_sig:"",_busy:0,_redo:new Set()};
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const N=v=>{const x=+v;return isFinite(x)?Math.round(x*1000)/1000:0};
 const T=()=>typeof today==="function"?today():new Date().toISOString().slice(0,10);
@@ -30,9 +30,11 @@ SDAK.phone=function(){const o={sid:SDAK.sid()};const t=(k,f)=>{try{const v=f();i
   t("prn",()=>JSON.parse(LS("se_prnLast")||"null"));t("perr",()=>JSON.parse(LS("se_prnErr")||"null"));t("pq",()=>window.SPQ&&SPQ.list?SPQ.list().length:0);
   t("ring",()=>{const r=window.SRG&&SRG.st;return r?{on:r.on&&!SRG.off()?1:0,run:r.running?1:0,turn:SRG.turn(),gap:SRG.gaps(r).map(g=>g[0])}:null});
   t("lite",()=>document.documentElement.classList.contains("se-lite")?1:0);return o};
-SDAK.build=function(d,bills,fin){const it={};bills.forEach(b=>(b.lines||[]).forEach(l=>{if(!l.id||it[l.id]||l.id==="xyz")return;let x=null;try{x=typeof item==="function"?item(l.id):null}catch(e){}
+/* 💵 गल्ले की एंट्री भी (इस फ़ोन की अपनी — खोला/गिना/दिया/बंद), ताकि हिसाब-रिपो "गल्ले में होना चाहिए" सही समय से जोड़े */
+SDAK.gl=L=>(L||[]).filter(g=>g&&!g.void&&g.ts).map(g=>[g.kind||"",N(g.total),g.byName||"",String(g.to||g.person||"").slice(0,40),+g.ts]);
+SDAK.build=function(d,bills,fin,gl){const it={};bills.forEach(b=>(b.lines||[]).forEach(l=>{if(!l.id||it[l.id]||l.id==="xyz")return;let x=null;try{x=typeof item==="function"?item(l.id):null}catch(e){}
     let c="";try{c=x?(typeof mcat==="function"?mcat(x):x.cat)||"":""}catch(e){}it[l.id]=[(x&&x.name)||l.name||"",(x&&x.unit)||l.unit||"",c]}));
-  return {v:1,org:(window.SE_CONFIG&&SE_CONFIG.org)||"",d,ts:Date.now(),ver:(window.SE&&SE.version)||"",fin:fin?1:0,bills:bills.map(SDAK.row),it,ph:SDAK.phone()}};
+  return {v:1,org:(window.SE_CONFIG&&SE_CONFIG.org)||"",d,ts:Date.now(),ver:(window.SE&&SE.version)||"",fin:fin?1:0,bills:bills.map(SDAK.row),it,gl:SDAK.gl(gl),ph:SDAK.phone()}};
 /* ताला: gzip → AES-GCM (फ़ोन की चाबी) → चाबी हिसाब-रिपो की RSA से बंद */
 const b64=u=>{let s="";const a=new Uint8Array(u);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)};
 const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -41,10 +43,10 @@ SDAK.gz=async function(t){const raw=new TextEncoder().encode(t);try{if(typeof Co
 SDAK.seal=async function(o){const P=await SCL.getPub(),K=await SCL.key(),iv=crypto.getRandomValues(new Uint8Array(12)),g=await SDAK.gz(JSON.stringify(o));
   const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},K.k,g.b),pk=await crypto.subtle.importKey("spki",unb(P.pub),{name:"RSA-OAEP",hash:"SHA-256"},false,["encrypt"]);
   return {v:1,kid:P.kid,wk:b64(await crypto.subtle.encrypt({name:"RSA-OAEP"},pk,K.raw)),iv:b64(iv),ct:b64(ct),z:g.z}};
-SDAK.put=async function(d,bills,fin){const x=await SDAK.seal(SDAK.build(d,bills,fin)),ts=Date.now(),k=d+"_"+SDAK.sid();x.ts=ts;x.d=d;
+SDAK.put=async function(d,bills,fin,gl){const x=await SDAK.seal(SDAK.build(d,bills,fin,gl)),ts=Date.now(),k=d+"_"+SDAK.sid();x.ts=ts;x.d=d;
   await S.db.doc("pub/cs_"+k).set(x);await S.db.doc("pub/cs_idx").set({d:{[k]:ts},...(fin?{fin:{[d]:ts}}:{}),ts},{merge:true});return ts};
 /* आज के बिल बदले? (नया बिल, सेटल, रद्द, बदलाव — किसी भी फ़ोन से) */
-SDAK.sig=function(L){let a=0,m=0,c=0,s=0,e=0;L.forEach(b=>{a+=+b.total||0;m=Math.max(m,+b.ts||0,+b.settleTs||0);if(b.cancelled)c++;if(b.settled===false)s++;e+=(b.edits||[]).length});return [T(),L.length,Math.round(a*100),m,c,s,e].join("|")};
+SDAK.sig=function(L){let a=0,m=0,c=0,s=0,e=0;L.forEach(b=>{a+=+b.total||0;m=Math.max(m,+b.ts||0,+b.settleTs||0);if(b.cancelled)c++;if(b.settled===false)s++;e+=(b.edits||[]).length});return [T(),L.length,Math.round(a*100),m,c,s,e,(S.galla||[]).length].join("|")};
 /* सिर्फ़ वही फ़ोन भेजे जिसने आज बिल बनाया (या मालिक) — हर फ़ोन नहीं */
 SDAK.mine=L=>!!S.isOwner||L.some(b=>b.by===S.uid);
 SDAK.today=()=>{try{return S.billsDate===T()&&Array.isArray(S.dayBills)?S.dayBills:null}catch(e){return null}};
@@ -52,12 +54,13 @@ SDAK.tick=async function(now){if(SDAK._busy||!SDAK.ok())return false;const L=SDA
   if(!now&&(S.saving||document.querySelector(".scrim")))return false;/* बिल बन रहा/शीट खुली — अगले मिनट */
   const g=SDAK.sig(L);if(g===(SDAK._sig||LS("mh_daksig")||""))return false;
   const h=new Date().getHours(),gap=now?SDAK.HIDE:(h>=20||h<6)?SDAK.NIGHT:SDAK.GAP;if(Date.now()-SDAK.st.sent<gap)return false;
-  SDAK._busy=1;try{SDAK.st.sent=await SDAK.put(T(),L,false);SDAK._sig=g;LS("mh_daksig",g);SDAK.st.err="";return true}
+  SDAK._busy=1;try{SDAK.st.sent=await SDAK.put(T(),L,false,S.galla);SDAK._sig=g;LS("mh_daksig",g);SDAK.st.err="";return true}
   catch(e){SDAK.st.err=String(e&&(e.code||e.message)||e).slice(0,80);SDAK.st.sent=Date.now()-gap+3*60e3;return false}finally{SDAK._busy=0}};
 /* 📌 बीते दिन पक्के: जो पहला फ़ोन खुले वही भेजे (हर दिन से पहले सूची दोबारा देखो — दो फ़ोन दोहरी पढ़ाई न करें) */
 SDAK.idx=async function(){const g=await S.db.doc("pub/cs_idx").get();return (g&&g.exists?g.data():null)||{}};
 SDAK.fin=async function(d){const q=await S.db.collection("days/"+d+"/bills").get(),L=q.docs.map(x=>x.data()).filter(b=>b&&b.no);
-  if(L.length)await SDAK.put(d,L,true);else await S.db.doc("pub/cs_idx").set({fin:{[d]:Date.now()}},{merge:true});SDAK.st.fin=Date.now();return L.length};
+  let G=[];if(L.length)try{const c=S.db.collection("days/"+d+"/galla"),g=await(S.isOwner?c:c.where("by","==",S.uid)).get();G=g.docs.map(x=>x.data())}catch(e){}
+  if(L.length)await SDAK.put(d,L,true,G);else await S.db.doc("pub/cs_idx").set({fin:{[d]:Date.now()}},{merge:true});SDAK.st.fin=Date.now();return L.length};
 SDAK.back=async function(){if(SDAK._bk||!SDAK.ok())return 0;const t=T();if(LS("mh_dakfin")===t)return 0;SDAK._bk=1;let n=0;
   try{let I=await SDAK.idx();SDAK.st.idx=I;for(let k=1;k<=SDAK.BACK;k++){const d=back(t,k);if((I.fin||{})[d])continue;if(n){await new Promise(r=>setTimeout(r,SDAK.WAIT||4000));I=await SDAK.idx();if((I.fin||{})[d])continue}
       if(!SDAK.ok())return n;await SDAK.fin(d);n++}

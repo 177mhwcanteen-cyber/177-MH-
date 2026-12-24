@@ -45,7 +45,8 @@ async def main():
         Y=[bill("L23-1",now-864e5,y(1),"st1","दिनेश जी न्यू",[ln("a1","AMUL GOLD",1,38)],{"cash":38,"upi":0,"udhar":0}),
            bill("L23-2",now-863e5,y(1),"st1","दिनेश जी न्यू",[ln("a2","DOSA",2,100)],{"cash":0,"upi":200,"udhar":0})]
         r=await pg.evaluate("""async a=>{S.isOwner=false;S.uid="st1";SCL.getPub=async()=>({kid:"kT",pub:a.pub});SDAK.WAIT=1;SDAK.RW=30;
-          for(const b of a.Y)await S.db.doc("days/"+b.date+"/bills/"+b.no).set(b);S.dayBills=a.B;S.billsDate=today();localStorage.removeItem("mh_dakfin");
+          for(const b of a.Y)await S.db.doc("days/"+b.date+"/bills/"+b.no).set(b);await S.db.doc("days/"+a.y1+"/galla/g1").set({kind:"open",total:1500,by:"st1",byName:"दिनेश जी न्यू",ts:5});await S.db.doc("days/"+a.y1+"/galla/g2").set({kind:"out",total:700,by:"st2",byName:"मनजीत भाई",to:"राजू",ts:9});
+          S.galla=[{id:"x",kind:"open",total:2000,by:"st1",byName:"दिनेश जी न्यू",ts:11},{id:"y",kind:"out",total:300,by:"st1",byName:"दिनेश जी न्यू",to:"विक्रम जी",ts:12},{id:"z",kind:"out",total:99,void:true,by:"st1",ts:13}];S.dayBills=a.B;S.billsDate=today();localStorage.removeItem("mh_dakfin");
           const o={};o.t1=await SDAK.tick();o.t2=await SDAK.tick();/* कुछ नहीं बदला = दोबारा नहीं */
           S.dayBills=[...a.B,{...a.B[0],no:"L24-4",ts:Date.now()}];o.t3=await SDAK.tick();/* 12 मिनट से पहले नहीं */
           SDAK.st.sent=Date.now()-95e3;o.t4=await SDAK.tick(true);/* ऐप पीछे गया = 90 से. काफ़ी */
@@ -55,16 +56,19 @@ async def main():
           o.back=await SDAK.back();o.back2=await SDAK.back();
           const k=today()+"_"+SDAK.sid();o.sid=SDAK.sid();o.doc=(await S.db.doc("pub/cs_"+k).get()).data();o.idx=(await S.db.doc("pub/cs_idx").get()).data();o.y=(await S.db.doc("pub/cs_"+a.y1+"_"+SDAK.sid()).get()).data();return o}""",{"B":B,"Y":Y,"pub":PUB,"y1":y(1)})
         assert [r["t%d"%k] for k in range(1,8)]==[True,False,False,True,False,True,False], [r["t%d"%k] for k in range(1,8)]
-        assert r["back"]==10 and r["back2"]==0, (r["back"],r["back2"])
+        assert r["back"]==14 and r["back2"]==0, (r["back"],r["back2"])
         # खुले में सिर्फ़ ताला + समय — कोई गिनती, ₹, नाम नहीं
         assert set(r["doc"])=={"v","kid","wk","iv","ct","z","ts","d"}, set(r["doc"])
         assert set(r["idx"])=={"d","fin","ts"} and all(isinstance(v,int) for v in list(r["idx"]["d"].values())+list(r["idx"]["fin"].values())), r["idx"]
-        assert set(r["idx"]["fin"])=={y(k) for k in range(1,11)}, r["idx"]["fin"]
+        assert set(r["idx"]["fin"])=={y(k) for k in range(1,15)}, r["idx"]["fin"]
         o=unseal(r["doc"]);assert o["d"]==T and o["org"]=="mh177" and o["fin"]==0 and [x[0] for x in o["bills"]]==["L24-1","L24-2","L24-3","L24-4","L24-5"], o
         raw=json.dumps(o,ensure_ascii=False);assert "9876543210" not in raw, "मोबाइल नंबर नहीं जाना चाहिए"
         x=o["bills"][1];assert x[2]=="मनजीत भाई" and x[4]==150 and x[5]==150 and x[16][1][1]=="चावल", x
         assert o["bills"][2][12]==7 and o["it"]["a1"][0]=="AMUL GOLD" and o["ph"]["sid"]==r["sid"] and "out" in o["ph"], o["ph"]
-        yy=unseal(r["y"]);assert yy["fin"]==1 and len(yy["bills"])==2 and yy["d"]==y(1), yy
+        # 💵 गल्ला: आज की अपनी एंट्री (रद्द नहीं); बीते दिन की सिर्फ़ अपनी (नियम: साथी दूसरे की नहीं पढ़ता)
+        assert o["gl"]==[["open",2000,"दिनेश जी न्यू","",11],["out",300,"दिनेश जी न्यू","विक्रम जी",12]], o["gl"]
+        yy=unseal(r["y"]);assert yy["gl"]==[["open",1500,"दिनेश जी न्यू","",5]], yy["gl"]
+        assert yy["fin"]==1 and len(yy["bills"])==2 and yy["d"]==y(1), yy
         # बीते दिन का बिल बाद में सेटल → वही दिन फिर पक्का
         z=await pg.evaluate("""async a=>{const b=a.Y[0];const t0=(await S.db.doc("pub/cs_idx").get()).data().fin[b.date];await new Promise(r=>setTimeout(r,20));
           await S.db.doc("days/"+b.date+"/bills/"+b.no).update({cancelled:true});SBD.mark(b.date);await new Promise(r=>setTimeout(r,1200));

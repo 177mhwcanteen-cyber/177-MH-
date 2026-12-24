@@ -8,7 +8,10 @@ on:
     branches: [main]
     # 📏 GitHub की सीमा बचाओ: सिर्फ़ लिखा-पढ़ी (docs, टेस्ट, md) बदले तो कुछ नहीं बनता
     paths-ignore: ["docs/**", "**/*.md", "tests/**", "checks/**", "apps-script/**"]
+  # हाथ से / दूसरे workflow से चलाओ: सिर्फ़ वेब; APK तभी जब Android वाला हिस्सा पिछली APK के बाद बदला हो, या apk = हाँ
   workflow_dispatch:
+    inputs:
+      apk: { type: boolean, default: false, description: "नई APK भी बनाओ (Android न बदला हो तब भी)" }
 
 permissions:
   contents: write
@@ -31,10 +34,15 @@ jobs:
         with:
           fetch-depth: 50
       # 📱 नई APK सिर्फ़ तब, जब Android वाला हिस्सा बदले (वरना "ऐप अपडेट करें" ही काफ़ी) — हर push पर APK से GitHub भरता नहीं
+      # 24-12: पहले हर workflow_dispatch पर APK बनता था — भैरव में पहचान-सूची रोज़ रात build चलाती है, इसलिए रोज़ बेकार नई APK (और ऐप में "नया APK" पट्टी)
       - id: nat
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          B="${{ github.event.before }}"; N=false
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "$B" ] || ! git cat-file -e "$B" 2>/dev/null; then N=true
+          B="${{ github.event.before }}"; N=false; F="android capacitor.config.json package.json package-lock.json web/src"
+          if [ "${{ inputs.apk }}" = "true" ]; then N=true
+          elif [ -z "$B" ] || ! git cat-file -e "$B" 2>/dev/null; then
+            T=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=20" --jq '[.[].tag_name|select(startswith("app-v"))][0] // ""' 2>/dev/null || true)
+            if [ -n "$T" ] && git fetch -q --depth 1 origin "refs/tags/$T:refs/tags/$T" && git diff --quiet "$T" HEAD -- $F && ! git diff "$T" HEAD -- scripts/build.mjs | grep -Eq '^[-+].*NATIVE_MIN *='; then echo "Android वाला हिस्सा $T जैसा ही"; else N=true; fi
           elif git diff --name-only "$B" "${{ github.sha }}" | grep -Eq '^(android/|capacitor\.config\.json|package(-lock)?\.json|web/src/)'; then N=true
           elif git diff "$B" "${{ github.sha }}" -- scripts/build.mjs | grep -Eq '^[-+].*NATIVE_MIN *='; then N=true; fi
           # 🔴 13-12: "ज़रूरी" APK = ऐप की मशीन बदली (Java/Manifest — प्रिंटर, अनुमति) या NATIVE_MIN बढ़ा → ऐप में लाल पट्टी (web/se-apk.js)
