@@ -1,0 +1,25 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261225-01",
+ "date": "2026-12-25",
+ "by": "विक्रम जी",
+ "note": "25-12: King's Refined Soyabean Oil बोतल ₹95 (मनजीत भाई की फोटो); साइज़, छपा MRP, गिनती, रैक बाकी",
+ "items": [
+  {
+   "id": "b8906007284011",
+   "name": "KING'S REFINED SOYABEAN OIL BOTTLE",
+   "short": "KING'S SOYA OIL BOTTLE",
+   "hi": "किंग्स सोयाबीन तेल बोतल",
+   "brand": "KING'S",
+   "alias": "kings soyabean soya oil tel सोया तेल रिफाइंड",
+   "cat": "kirana",
+   "sub": "oil",
+   "unit": "pc",
+   "barcode": "8906007284011",
+   "sale": 95,
+   "ph": "a0e90333"
+  }
+ ]
+}
