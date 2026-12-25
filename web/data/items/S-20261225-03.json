@@ -1,0 +1,25 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261225-03",
+ "date": "2026-12-25",
+ "by": "विक्रम जी",
+ "note": "25-12: कलौंजी 50g ₹45 (नाम विक्रम जी ने पक्का किया)",
+ "items": [
+  {
+   "id": "g-kalonji-50g-loose",
+   "name": "KALONJI (NIGELLA SEEDS) 50 G LOOSE PACK",
+   "short": "KALONJI 50G",
+   "hi": "कलौंजी 50 ग्राम",
+   "size": "50g",
+   "alias": "kalonji kalaunji mangrela nigella कलौंजी मंगरैला",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "sale": 45,
+   "ph": "503d9737",
+   "tag": 1
+  }
+ ]
+}
