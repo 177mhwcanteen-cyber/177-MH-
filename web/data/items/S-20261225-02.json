@@ -1,0 +1,39 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261225-02",
+ "date": "2026-12-25",
+ "by": "विक्रम जी",
+ "note": "25-12: खुले मसाले — लौंग 50g ₹125, काला तिल 100g ₹30 (मनजीत भाई की फोटो)",
+ "items": [
+  {
+   "id": "g-laung-cloves-50g-loose",
+   "name": "LAUNG (CLOVES) 50 G LOOSE PACK",
+   "short": "LAUNG CLOVES 50G",
+   "hi": "लौंग 50 ग्राम",
+   "size": "50g",
+   "alias": "laung long lavang clove cloves लौंग लोंग",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "sale": 125,
+   "ph": "557ff844",
+   "tag": 1
+  },
+  {
+   "id": "g-kala-til-100g-loose",
+   "name": "KALA TIL (BLACK SESAME) 100 G LOOSE PACK",
+   "short": "KALA TIL 100G",
+   "hi": "काला तिल 100 ग्राम",
+   "size": "100g",
+   "alias": "kala til black sesame काले तिल",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "sale": 30,
+   "ph": "3e5bbb77",
+   "tag": 1
+  }
+ ]
+}
