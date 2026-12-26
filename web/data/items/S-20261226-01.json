@@ -1,0 +1,24 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261226-01",
+ "date": "2026-12-26",
+ "by": "विक्रम जी",
+ "note": "26-12: पाव (बन) का सादा पैकेट ₹50, बिना कंपनी",
+ "items": [
+  {
+   "id": "g-pav-bun-packet-loose",
+   "name": "PAV (BUN) PACKET",
+   "short": "PAV PACKET",
+   "hi": "पाव पैकेट",
+   "alias": "pav pao bun paav bread पाव बन डबलरोटी",
+   "cat": "mithai",
+   "sub": "bakery",
+   "unit": "pc",
+   "sale": 50,
+   "ph": "1f3fab26",
+   "tag": 1
+  }
+ ]
+}
