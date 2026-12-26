@@ -1,5 +1,5 @@
-# 🔍 खेप-जाँच — 25-12-2026 07:26 IST
-पिछले 30 दिन की खेपें बनाम फ़ोन की असली सूची (rates.json, 25-12 07:02)।
+# 🔍 खेप-जाँच — 26-12-2026 07:22 IST
+पिछले 30 दिन की खेपें बनाम फ़ोन की असली सूची (rates.json, 26-12 06:45)।
 फ़ोन पर तभी चढ़ता है जब मालिक का फ़ोन ऐप खोले — rates.json रोज़ 03:20 आता है, इसलिए आज की खेप कल दिखेगी।
 
 ## ❌ खेप नहीं लगी (0) — फ़ोन पर अब भी पुराना भाव (ठीक करना है: नई खेप, pack.py अपने-आप upd बनाता है)
@@ -31,6 +31,7 @@
 - `g-moongfali-dana-raw-peanuts-500-g-loose-p` MOONGFALI DANA (RAW PEANUTS) 500 G LOOSE PACK: खेप S-20261109-03 → ₹89 · फ़ोन पर ₹90
 - `g-toor-dal-500-g-packed` TOOR DAL 500 G (PACKED): खेप S-20261109-04 → ₹70 · फ़ोन पर ₹75
 - `g-chana-dal-500-g-packed` CHANA DAL 500 G (PACKED): खेप S-20261109-04 → ₹50 · फ़ोन पर ₹60
+- `b8908019008142` APPLETON ROASTED & SALTED CASHEW 250 G: खेप S-20261110-03 → ₹290 · फ़ोन पर ₹300
 - `ff-sandwich` SANDWICH: खेप S-20261203-01 → ₹90 · फ़ोन पर ₹70
 - `g-green-grapes-box` GREEN GRAPES BOX: खेप S-20261205-02 → ₹120 · फ़ोन पर ₹100
 - `g-strawberry-box` STRAWBERRY BOX: खेप S-20261209-01 → ₹100 · फ़ोन पर ₹80
@@ -39,7 +40,6 @@
 - `b683125237232` PATEL BRAND SUPER FINE MAMRA: खेप S-20261202-01 → ₹60 · फ़ोन पर ₹50
 - `g-imli-tamarind-loose-kg` IMLI TAMARIND (LOOSE PER KG): खेप S-20261202-03 → ₹250 · फ़ोन पर ₹100
 - `b8909081010644` AASHIRVAAD SHUDH CHAKKI ATTA 5KG: खेप S-20261128-07 → ₹250 · फ़ोन पर ₹245
-- `g-madhwala-masala-khakhra-350-g` MADHWALA MASALA KHAKHRA 350 G: खेप S-20261125-01 → ₹90 · फ़ोन पर ₹100
 
 ## ⏳ फ़ोन पर नहीं मिला (5) — नया/छिपा/ऑनलाइन बंद या अभी चढ़ा नहीं
 - `b8906002005284` DR. OETKER FUNFOODS PIZZA TOPPING ALL-IN-ONE 100 G (आख़िरी खेप 20261219)
