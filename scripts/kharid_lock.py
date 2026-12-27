@@ -23,7 +23,7 @@ def org():
     return re.search(r'org:\s*"([a-z0-9]+)"', open(os.path.join(APP, "web", "config.js"), encoding="utf8").read()).group(1)
 
 
-def owner_pub():
+def owner_pub(hisab=None):
     """मालिक के फ़ोन की खुली चाबी — Firestore pub/obk (सार्वजनिक get; मालिक का फ़ोन लिखता है)"""
     from cryptography.hazmat.primitives import serialization
     if os.environ.get("KH_PUB"):  # जाँच के लिए: "kid:base64-spki"
@@ -33,7 +33,13 @@ def owner_pub():
     proj = re.search(r'projectId:\s*"([^"]+)"', F).group(1); api = re.search(r'apiKey:\s*"([^"]+)"', F).group(1)
     u = f"https://firestore.googleapis.com/v1/projects/{proj}/databases/(default)/documents/pub/obk?key={api}"
     rq = urllib.request.Request(u, headers={"Referer": "https://177mhwcanteen-cyber.github.io/"})
-    f = json.load(urllib.request.urlopen(rq, timeout=30)).get("fields", {})
+    try: f = json.load(urllib.request.urlopen(rq, timeout=30)).get("fields", {})
+    except Exception as e:  # 27-12: जिस चैट में Firestore नहीं खुलता — हिसाब-रिपो का Action यही खुली चाबी chabi/malik-pub.json में रखता है (scripts/malik_chabi.py)
+        q = os.path.join(hisab or "", "chabi", "malik-pub.json")
+        if not (hisab and os.path.exists(q)): raise
+        m = jload(q)
+        if m.get("_org") != org(): sys.exit("⛔ संस्था-पहरा: मालिक की चाबी दूसरी संस्था की")
+        print("🔑 Firestore नहीं खुला — हिसाब-रिपो वाली खुली चाबी से"); return m["kid"], serialization.load_der_public_key(base64.b64decode(m["pub"]))
     return f["kid"]["stringValue"], serialization.load_der_public_key(base64.b64decode(f["pub"]["stringValue"]))
 
 
@@ -228,7 +234,7 @@ def main(a):
         if n0 < 0:
             json.dump(ph, open(php, "w", encoding="utf8"), ensure_ascii=False)
     pkp, mig, ppc = strip_public(out); strip_text(out)
-    kid, pk = owner_pub()
+    kid, pk = owner_pub(hisab)
     os.makedirs(KD, exist_ok=True)
     json.dump(lock({"bhav": bh, "sup": sp, "lp": lp, "pk": pkp, "mig": mig, "ppc": ppc}, kid, pk, o), open(os.path.join(KD, "kh.vbe.json"), "w", encoding="utf8"), separators=(",", ":"))
     for f in ("bhav.json", "sup.json"):
