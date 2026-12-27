@@ -1,0 +1,85 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261227-01",
+ "date": "2026-12-27",
+ "by": "विक्रम जी",
+ "note": "27-12: मनजीत भाई की फोटो — बैम्बिनो ऑल इन वन ₹75, गपाटा सपाटा पानी पूरी पापड़ ₹50, लिंक सिग्नेटा पेन ₹20 (पैक पर ₹20), ओडोनिल सैंडल स्प्रे ₹175 रैक 11-31",
+ "items": [
+  {
+   "id": "b8901242126508",
+   "name": "BAMBINO SAVOURY ALL IN ONE NAMKEEN",
+   "short": "BAMBINO ALL IN ONE",
+   "hi": "बैम्बिनो ऑल इन वन नमकीन",
+   "brand": "BAMBINO",
+   "alias": "bambino all in one namkeen nimkin mixture mix savoury बैम्बिनो बेम्बिनो नमकीन मिक्सचर",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8901242126508",
+   "sale": 75,
+   "ph": "bc672bbc"
+  },
+  {
+   "id": "b8904430105743",
+   "name": "GAJANAND GAPATA SAPATA PANI PURI PAPAD",
+   "short": "GAPATA SAPATA PANI PURI",
+   "hi": "गजानंद गपाटा सपाटा पानी पूरी पापड़",
+   "brand": "GAJANAND",
+   "alias": "gapata sapata golgappa gol gappa puchka panipuri pani patashe patashi papad गोलगप्पा पानी पताशे पताशी पुचका पापड़",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "barcode": "8904430105743",
+   "sale": 50,
+   "ph": "1d992b4a",
+   "mfr": "c-gajanand"
+  },
+  {
+   "id": "b8904106846819",
+   "name": "LINC SIGNETTA RETRACTABLE BALL PEN 0.7MM",
+   "short": "LINC SIGNETTA PEN 0.7",
+   "hi": "लिंक सिग्नेटा बॉल पेन 0.7",
+   "brand": "LINC",
+   "size": "0.7mm",
+   "alias": "linc link signetta pen ball pen gift box लिंक पेन सिग्नेटा पैन",
+   "cat": "stationery",
+   "sub": "pen",
+   "unit": "pc",
+   "barcode": "8904106846819",
+   "mrp": 20,
+   "sale": 20,
+   "ph": "7b145b82",
+   "mrpOk": 1
+  },
+  {
+   "id": "b8901207034046",
+   "name": "DABUR ODONIL ROOM SPRAY SANDAL BOUQUET",
+   "short": "ODONIL SPRAY SANDAL",
+   "hi": "ओडोनिल रूम स्प्रे सैंडल (चंदन)",
+   "brand": "ODONIL",
+   "alias": "odonil room freshener spray sandal chandan air freshener ओडोनिल रूम फ्रेशनर चंदन",
+   "cat": "daily",
+   "sub": "home",
+   "unit": "pc",
+   "barcode": "8901207034046",
+   "sale": 175,
+   "rack": "11-31",
+   "ph": "f8dce557"
+  }
+ ],
+ "companies": [
+  {
+   "id": "c-gajanand",
+   "name": "GAJANAND FOODS PVT LTD",
+   "care": "+91 99255 91111",
+   "web": "gajanand.com",
+   "city": "Santej, Gandhinagar 382721, Gujarat",
+   "brands": [
+    "GAJANAND"
+   ],
+   "note": "स्रोत: गपाटा सपाटा पैकेट की फोटो 27-12"
+  }
+ ]
+}
