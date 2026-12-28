@@ -1,0 +1,45 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261228-01",
+ "date": "2026-12-28",
+ "by": "विक्रम जी",
+ "note": "28-12: मनजीत भाई की फोटो — फनफूड्स पिज़्ज़ा टॉपिंग 315g ₹98, जिलेट गार्ड रेज़र ₹28 (चाट मसाला 50g और गार्ड कार्ट्रिज पहले से हैं)",
+ "items": [
+  {
+   "id": "b8906002000111",
+   "name": "DR. OETKER FUNFOODS PIZZA TOPPING ALL-IN-ONE 315 G",
+   "short": "FUNFOODS PIZZA TOPNG 315",
+   "hi": "फनफूड्स पिज़्ज़ा टॉपिंग ऑल इन वन 315 ग्राम",
+   "brand": "FUNFOODS",
+   "size": "315g",
+   "alias": "dr oetker fun foods pizza topping sauce spread पिज़्ज़ा सॉस टॉपिंग",
+   "cat": "kirana",
+   "sub": "achar",
+   "unit": "pc",
+   "barcode": "8906002000111",
+   "mrp": 98,
+   "sale": 98,
+   "ph": "cc497230",
+   "mfr": "c-dr-oetker",
+   "mrpOk": 1
+  },
+  {
+   "id": "b4987176332592",
+   "name": "GILLETTE GUARD RAZOR WITH BLADE 1 PC",
+   "short": "GILLETTE GUARD RAZOR",
+   "hi": "जिलेट गार्ड रेज़र (हैंडल + ब्लेड)",
+   "brand": "GILLETTE",
+   "alias": "gillette guard razor rejar rejer handle hendal shaving जिलेट रेज़र हैंडल उस्तरा",
+   "cat": "daily",
+   "sub": "personal",
+   "unit": "pc",
+   "barcode": "4987176332592",
+   "mrp": 28,
+   "sale": 28,
+   "ph": "e0f892be",
+   "mrpOk": 1
+  }
+ ]
+}
