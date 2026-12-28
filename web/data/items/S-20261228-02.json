@@ -1,0 +1,32 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261228-02",
+ "date": "2026-12-28",
+ "by": "विक्रम जी",
+ "note": "28-12: Rajshree गन्ने की प्लेट 50 पीस पैकेट ₹150 (छपा MRP 339), 10 पैकेट, स्टोर में",
+ "items": [
+  {
+   "id": "b8908017305274",
+   "name": "RAJSHREE SUGARCANE BAGASSE ROUND PLATE (50 PC PACK)",
+   "short": "RAJSHREE PLATE 50PC",
+   "hi": "राजश्री गन्ने की गोल प्लेट (50 पीस पैकेट)",
+   "brand": "RAJSHREE",
+   "size": "50pc",
+   "alias": "rajshri disposable plate bagasse डिस्पोज़ल प्लेट राजश्री",
+   "cat": "kirana",
+   "sub": "disposal",
+   "unit": "pc",
+   "barcode": "8908017305274",
+   "mrp": 339,
+   "sale": 150,
+   "rack": "STORE",
+   "ph": "0b522336",
+   "open": {
+    "qty": 10
+   },
+   "mrpOk": 1
+  }
+ ]
+}
