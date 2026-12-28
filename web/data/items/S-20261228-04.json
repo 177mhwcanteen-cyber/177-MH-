@@ -1,0 +1,49 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261228-04",
+ "date": "2026-12-28",
+ "by": "विक्रम जी",
+ "note": "28-12 विक्रम जी: हाजमोला Mr आम एक पीस ₹1 (पहले ₹10), भैरव जैसा",
+ "items": [
+  {
+   "id": "g-hajmola-mr-aam-pc",
+   "name": "DABUR HAJMOLA MR AAM 1 PC",
+   "short": "HAJMOLA MR AAM 1 PC",
+   "upd": {
+    "sale": {
+     "from": [
+      10
+     ],
+     "to": 1,
+     "at": "S-20261228-04"
+    },
+    "mrp": {
+     "from": [
+      10,
+      null,
+      "",
+      0
+     ],
+     "to": 1,
+     "at": "S-20261228-04"
+    },
+    "name": {
+     "from": [
+      "HAJMOLA MR AAM 1 PC"
+     ],
+     "to": "DABUR HAJMOLA MR AAM 1 PC",
+     "at": "S-20261228-04"
+    },
+    "short": {
+     "from": [
+      "DABUR HAJMOLA MR AAM 1 P"
+     ],
+     "to": "HAJMOLA MR AAM 1 PC",
+     "at": "S-20261228-04"
+    }
+   }
+  }
+ ]
+}
