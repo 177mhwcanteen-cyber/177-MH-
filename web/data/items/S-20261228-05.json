@@ -1,0 +1,53 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261228-05",
+ "date": "2026-12-28",
+ "by": "विक्रम जी",
+ "note": "28-12: मनजीत भाई की फोटो — MDH चिकन मसाला ₹50, सांभर मसाला ₹46, गरम मसाला ₹60 (वज़न और छपा MRP फोटो में नहीं)",
+ "items": [
+  {
+   "id": "b8902167000836",
+   "name": "MDH CHICKEN MASALA",
+   "short": "MDH CHICKEN MASALA",
+   "hi": "एमडीएच चिकन मसाला",
+   "brand": "MDH",
+   "alias": "mdh chicken masala murga chikan चिकन मुर्गा मसाला",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8902167000836",
+   "sale": 50,
+   "ph": "4923bf6b"
+  },
+  {
+   "id": "b8902167000768",
+   "name": "MDH SAMBHAR MASALA",
+   "short": "MDH SAMBHAR MASALA",
+   "hi": "एमडीएच सांभर मसाला",
+   "brand": "MDH",
+   "alias": "mdh sambhar sambar samber masala सांभर साम्बर मसाला",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8902167000768",
+   "sale": 46,
+   "ph": "5d498754"
+  },
+  {
+   "id": "b8902167000782",
+   "name": "MDH GARAM MASALA",
+   "short": "MDH GARAM MASALA",
+   "hi": "एमडीएच गरम मसाला",
+   "brand": "MDH",
+   "alias": "mdh garam masala गरम मसाला",
+   "cat": "kirana",
+   "sub": "masala",
+   "unit": "pc",
+   "barcode": "8902167000782",
+   "sale": 60,
+   "ph": "683c64d9"
+  }
+ ]
+}
