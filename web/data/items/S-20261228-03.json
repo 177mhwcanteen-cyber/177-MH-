@@ -1,0 +1,57 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261228-03",
+ "date": "2026-12-28",
+ "by": "विक्रम जी",
+ "note": "28-12: मनजीत भाई की फोटो — 20-20 रोस्टेड बादाम नमकीन 200g ₹310, 20-20 रोस्टेड काजू काली मिर्च ₹300, चीयरफुल टिशू 33x33 ₹55 (छपा MRP 58)",
+ "items": [
+  {
+   "id": "b8906079510353",
+   "name": "20-20 DIVINE ROASTED ALMOND SALTED 200 G POUCH",
+   "short": "20-20 ROAST ALMOND 200G",
+   "hi": "20-20 डिवाइन रोस्टेड बादाम नमकीन 200 ग्राम",
+   "brand": "20-20",
+   "size": "200g",
+   "alias": "roasted badam salted almond namkeen bhuna badam भुना बादाम",
+   "cat": "kirana",
+   "sub": "dryfruit",
+   "unit": "pc",
+   "barcode": "8906079510353",
+   "sale": 310,
+   "ph": "3e8f4e36",
+   "mfr": "c-lakecity"
+  },
+  {
+   "id": "b8906079510315",
+   "name": "20-20 DIVINE ROASTED CASHEW BLACK PEPPER POUCH",
+   "short": "20-20 CASHEW BLK PEPPER",
+   "hi": "20-20 डिवाइन रोस्टेड काजू काली मिर्च",
+   "brand": "20-20",
+   "alias": "roasted kaju black pepper cashew kali mirch bhuna kaju भुना काजू काली मिर्च",
+   "cat": "kirana",
+   "sub": "dryfruit",
+   "unit": "pc",
+   "barcode": "8906079510315",
+   "sale": 300,
+   "ph": "eb0ba691",
+   "mfr": "c-lakecity"
+  },
+  {
+   "id": "g-cheerful-tissue-33x33",
+   "name": "CHEERFUL TISSUE PAPER 33X33 CM 2 PLY",
+   "short": "CHEERFUL TISSUE 33X33",
+   "hi": "चीयरफुल टिशू पेपर 33x33",
+   "brand": "CHEERFUL",
+   "alias": "tissue napkin paper cheerful टिशू नैपकिन",
+   "cat": "kirana",
+   "sub": "disposal",
+   "unit": "pc",
+   "mrp": 58,
+   "sale": 55,
+   "ph": "001c2be0",
+   "mrpOk": 1
+  }
+ ]
+}
