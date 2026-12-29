@@ -1,0 +1,32 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261229-04",
+ "date": "2026-12-29",
+ "by": "विक्रम जी",
+ "note": "29-12 विक्रम जी: गायत्री केर सांगरी अचार 500g ₹298 → ₹220",
+ "items": [
+  {
+   "id": "b8908013486403",
+   "name": "GAYATRI KER SANGARI PICKLE 500 G JAR",
+   "short": "GAYATRI KER SANGRI 500G",
+   "upd": {
+    "sale": {
+     "from": [
+      298
+     ],
+     "to": 220,
+     "at": "S-20261229-04"
+    },
+    "name": {
+     "from": [
+      "GAYATRI KER SANGRI 500G"
+     ],
+     "to": "GAYATRI KER SANGARI PICKLE 500 G JAR",
+     "at": "S-20261229-04"
+    }
+   }
+  }
+ ]
+}
