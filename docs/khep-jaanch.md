@@ -1,16 +1,17 @@
-# 🔍 खेप-जाँच — 28-12-2026 07:14 IST
-पिछले 30 दिन की खेपें बनाम फ़ोन की असली सूची (rates.json, 27-12 21:23)।
+# 🔍 खेप-जाँच — 29-12-2026 09:32 IST
+पिछले 30 दिन की खेपें बनाम फ़ोन की असली सूची (rates.json, 29-12 09:03)।
 फ़ोन पर तभी चढ़ता है जब मालिक का फ़ोन ऐप खोले — rates.json रोज़ 03:20 आता है, इसलिए आज की खेप कल दिखेगी।
 
 ## ❌ खेप नहीं लगी (0) — फ़ोन पर अब भी पुराना भाव (ठीक करना है: नई खेप, pack.py अपने-आप upd बनाता है)
 
-## ✏️ फ़ोन पर अलग भाव (36) — शायद ऐप में हाथ से बदला (priceLog देखें) — विक्रम जी से पूछे बिना न बदलें
+## ✏️ फ़ोन पर अलग भाव (37) — शायद ऐप में हाथ से बदला (priceLog देखें) — विक्रम जी से पूछे बिना न बदलें
 - `b8901262200677` AMUL MASTI DAHI 1 KG POUCH: खेप S-20261110-13 → ₹80 · फ़ोन पर ₹85
 - `b8901262260107` AMUL GOLD FULL CREAM MILK 500 ML: खेप S-20261110-13 → ₹36 · फ़ोन पर ₹38
 - `b8906079511121` 20-20 CALIFORNIA ALMONDS 250 G (YELLOW POUCH): खेप S-20261109-03 → ₹375 · फ़ोन पर ₹320
 - `b8906079510803` 20-20 PUMPKIN SEED 200 G JAR: खेप S-20261109-03 → ₹209 · फ़ोन पर ₹240
 - `b38612261457` 20-20 FLAX SEED 200 G JAR: खेप S-20261109-03 → ₹180 · फ़ोन पर ₹120
 - `b8906079510872` 20-20 BRAIN NUT WALNUT KERNELS 250 G BOX: खेप S-20261109-03 → ₹413 · फ़ोन पर ₹380
+- `g-royal-german-cream-roll-pc` ROYAL GERMAN BAKE CREAM ROLL 1 PC: खेप S-20261216-03 → ₹15 · फ़ोन पर ₹12
 - `g-khari-packet` KHARI PACKET: खेप S-20261216-05 → ₹50 · फ़ोन पर ₹40
 - `b8904043901015` TATA SALT 1KG: खेप S-20261109-01 → ₹32 · फ़ोन पर ₹34
 - `g-kala-chana-black-chickpeas-500-g-loose-p` KALA CHANA (BLACK CHICKPEAS) 500 G LOOSE PACK: खेप S-20261109-03 → ₹55 · फ़ोन पर ₹60
@@ -36,11 +37,11 @@
 - `ff-sandwich` SANDWICH: खेप S-20261203-01 → ₹90 · फ़ोन पर ₹70
 - `g-green-grapes-box` GREEN GRAPES BOX: खेप S-20261205-02 → ₹120 · फ़ोन पर ₹100
 - `g-strawberry-box` STRAWBERRY BOX: खेप S-20261209-01 → ₹100 · फ़ोन पर ₹80
-- `b690225106467` INDIA GATE SONA MASOORI RICE 5 KG: खेप S-20261206-01 → ₹430 · फ़ोन पर ₹480
+- `b690225106467` INDIA GATE SONA MASOORI RICE 5 KG: खेप S-20261206-01 → ₹430 · फ़ोन पर ₹450
+- `b690225103138` INDIA GATE DUBAR BASMATI RICE 5 KG: खेप S-20261206-01 → ₹700 · फ़ोन पर ₹696
 - `ms-vip-dryfruit-laddu` VIP DRY FRUIT LADDU: खेप S-20261205-06 → ₹1000 · फ़ोन पर ₹800
 - `b683125237232` PATEL BRAND SUPER FINE MAMRA: खेप S-20261202-01 → ₹60 · फ़ोन पर ₹50
 - `g-imli-tamarind-loose-kg` IMLI TAMARIND (LOOSE PER KG): खेप S-20261202-03 → ₹250 · फ़ोन पर ₹100
-- `b8909081010644` AASHIRVAAD SHUDH CHAKKI ATTA 5KG: खेप S-20261128-07 → ₹250 · फ़ोन पर ₹245
 
 ## ⏳ फ़ोन पर नहीं मिला (5) — नया/छिपा/ऑनलाइन बंद या अभी चढ़ा नहीं
 - `b8906002005284` DR. OETKER FUNFOODS PIZZA TOPPING ALL-IN-ONE 100 G (आख़िरी खेप 20261219)
