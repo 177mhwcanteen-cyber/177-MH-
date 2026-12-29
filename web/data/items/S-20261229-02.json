@@ -1,0 +1,39 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261229-02",
+ "date": "2026-12-29",
+ "by": "विक्रम जी",
+ "note": "29-12: गायत्री अथाना मिर्ची अचार (हरी) 200g ₹49 → ₹50",
+ "items": [
+  {
+   "id": "b8908013486021",
+   "name": "GAYATRI ATHANA MIRCHI ACHAR (GREEN) 200 G POUCH",
+   "short": "GAYATRI ATHANA HARI 200G",
+   "upd": {
+    "sale": {
+     "from": [
+      49
+     ],
+     "to": 50,
+     "at": "S-20261229-02"
+    },
+    "name": {
+     "from": [
+      "GAYATRI ATHANA HARI 200G"
+     ],
+     "to": "GAYATRI ATHANA MIRCHI ACHAR (GREEN) 200 G POUCH",
+     "at": "S-20261229-02"
+    },
+    "short": {
+     "from": [
+      "GAYATRI ATHANA MIRCHI AC"
+     ],
+     "to": "GAYATRI ATHANA HARI 200G",
+     "at": "S-20261229-02"
+    }
+   }
+  }
+ ]
+}
