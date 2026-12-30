@@ -97,7 +97,7 @@ async def main():
           const f=SML.tokList(b).map(x=>x.hi+' × '+x.qty);return {err,jobs:one.length,n:n(one),nNo:n(no),nOff:n(off),nMix:n(mix),kit:String(mix[0]).includes('KITCHEN TOKEN'),kitOne:s.includes('KITCHEN TOKEN'),bytes:s.length-String(off[0]).length,inv:s.includes('\x1dB\x01'),parts:['1/3','2/3','3/3'].every(t=>s.includes(t)),f,pv:sh.toDataURL()}}""")
         import base64; open(f"{SHOTS}/8-tokens.png", "wb").write(base64.b64decode(z.pop("pv").split(",")[1])); print("tokens", z)
         assert z["f"] == ["पनीर डोसा × 3", "मसाला चिकन × 4", "तंदूरी बटर रोटी × 15"], z
-        assert not z["err"] and z["jobs"] == 1 and z["n"] == 3 and z["nNo"] == 0 and z["nOff"] == 0 and z["nMix"] == 1 and z["kit"] and not z["kitOne"] and not z["inv"] and z["parts"] and z["bytes"] < 16000, z
+        assert not z["err"] and z["jobs"] == 1 and z["n"] == 3 and z["nNo"] == 0 and z["nOff"] == 0 and z["nMix"] == 1 and z["kit"] and not z["kitOne"] and not z["inv"] and z["parts"] and z["bytes"] < 25500, z
         await pg.evaluate("SML.open()"); await pg.wait_for_timeout(200); await pg.screenshot(path=f"{SHOTS}/7-on-sheet.png")
         await pg.click("[data-ml=kot]"); await pg.wait_for_timeout(200); assert not await pg.evaluate("SFF.isKot({id:'m-pnr-dosa'})")
         await pg.click("[data-ml=kot]"); assert await pg.evaluate("SFF.isKot({id:'m-pnr-dosa'})&&!SFF.isKot({id:'zz-shop'})")

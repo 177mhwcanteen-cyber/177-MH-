@@ -75,25 +75,25 @@ const TF='"Baloo 2","Mukta","Noto Sans Devanagari","Noto Sans",sans-serif';
 /* ✂ + कटी लकीर (कैंची खुद बनी — हर फ़ोन के फ़ॉन्ट में ✂ एक-सी नहीं) */
 SML.cutCanvas=function(W){const h=24,{c,x}=cvs(W,h),m=h/2;x.lineWidth=2.4;[[5.5],[18.5]].forEach(([y])=>{x.beginPath();x.arc(8,y,4,0,7);x.stroke()});
   x.beginPath();x.moveTo(11.5,7.5);x.lineTo(32,17.5);x.moveTo(11.5,16.5);x.lineTo(32,6.5);x.stroke();for(let i=40;i<W-6;i+=16)x.fillRect(i,m-1,10,3);return c};
-/* "मसाला चिकन × 4" — बड़ा, बीच में, एक पंक्ति में; बहुत लंबा हो तो मात्रा नीचे */
-SML.nameCanvas=function(o,W){const k=W/384,P=x=>Math.round(x*k),q="× "+o.qty,m=cvs(8,8).x,w=(t,z)=>{m.font=`800 ${z}px ${TF}`;return m.measureText(t).width},room=W-P(26),gap=P(12);
-  let a=P(50),z=P(58);while(a>P(34)&&w(o.hi,a)+gap+w(q,z)>room)a-=1;const one=w(o.hi,a)+gap+w(q,z)<=room;
-  if(!one){a=P(50);while(a>P(20)&&w(o.hi,a)>room)a-=1}
-  const nw=w(o.hi,a),qw=w(q,z),tot=one?nw+gap+qw:Math.max(nw,qw),x0=Math.floor((W-tot)/16)*8,H=one?P(72):P(136),Wc=Math.min(W,Math.ceil((x0+tot+4)/8)*8),{c,x}=cvs(Wc,H);
-  const put=(t,s,X,Y)=>{x.font=`800 ${s}px ${TF}`;x.fillText(t,X,Y)};
-  if(one){put(o.hi,a,x0,P(38));put(q,z,x0+nw+gap,P(38))}else{put(o.hi,a,x0+(tot-nw)/2,P(36));put(q,z,x0+(tot-qw)/2,P(102))}return c};
+/* 30-12 18:25 (विक्रम जी: "टोकन थोड़ा बड़ा, बीच में जगह, लंबा छपे तो दिक्कत नहीं"): नाम अपनी पंक्ति में जितना बड़ा आए, नीचे और बड़ी मात्रा।
+   दो अलग कसी तस्वीरें = दाएँ का खाली हिस्सा प्रिंटर को नहीं जाता */
+const word=(t,W,max,min,H)=>{const k=W/384,P=n=>Math.round(n*k),m=cvs(8,8).x,w=z=>{m.font=`800 ${z}px ${TF}`;return m.measureText(t).width};let z=P(max);while(z>P(min)&&w(z)>W-P(26))z--;
+  const tw=w(z),x0=Math.max(0,Math.floor((W-tw)/16)*8),{c,x}=cvs(Math.min(W,Math.ceil((x0+tw+4)/8)*8),P(H));x.font=`800 ${z}px ${TF}`;x.fillText(t,x0,P(H/2+2));return c};
+SML.nameCanvas=(o,W)=>word(o.hi,W,64,22,96);SML.qtyCanvas=(o,W)=>word("× "+o.qty,W,84,40,72);
+const shopNm=()=>{try{return String((window.SRc&&SRc.slimCfg().shop)||"").toUpperCase()}catch(e){return ""}},BYE="Thank you! Enjoy your meal";
 const tkNo=b=>"TOKEN #"+String(b.tok).padStart(2,"0"),tm=b=>{const d=new Date(b.ts||Date.now()),h=d.getHours();return (h%12||12)+":"+String(d.getMinutes()).padStart(2,"0")+(h<12?" AM":" PM")};
 const foot=(b,i,n)=>"Bill "+(b.no||"")+(n>1?"  "+(i+1)+"/"+n:"");
 /* तेज़ छपाई (se-fastprint): प्रिंटर के अक्षर + सिर्फ़ नाम और ✂ लकीर की छोटी तस्वीर */
 SML.tokPrint=function(b,K){const L=SML.tokList(b);if(!L.length)return 0;const B=K.B,fd=n=>B.raw(0x1b,0x4a,n),cut=SML.cutCanvas(K.W);B.raw(0x1b,0x40,0x1b,0x74,0,0x1b,0x32);
-  L.forEach((o,i)=>{K.raster(cut);fd(16);K.LN("=".repeat(K.COLS));K.C(tkNo(b),0x11,1);
-    try{K.raster(SML.nameCanvas(o,K.W))}catch(e){K.C(o.name+" x "+o.qty,0x11,1)}
-    K.LN("-".repeat(K.COLS));K.LR(foot(b,i,L.length),tm(b));K.LN("=".repeat(K.COLS));fd(30)});K.raster(cut);return L.length};
+  /* खाली जगह = ESC J (सिर्फ़ कागज़ आगे, डेटा नहीं); 8 डॉट = 1 मिमी */
+  L.forEach((o,i)=>{K.raster(cut);fd(56);K.LN("=".repeat(K.COLS));fd(14);if(shopNm())K.C(shopNm(),0,1);fd(10);K.C(tkNo(b),0x11,1);fd(16);
+    try{const n=SML.nameCanvas(o,K.W),q=SML.qtyCanvas(o,K.W);K.raster(n);fd(6);K.raster(q)}catch(e){K.C(o.name+" x "+o.qty,0x11,1)}
+    fd(18);K.LN("-".repeat(K.COLS));K.LR(foot(b,i,L.length),tm(b));fd(8);K.C(BYE);fd(8);K.LN("=".repeat(K.COLS));fd(56)});K.raster(cut);return L.length};
 /* झलक / तस्वीर वाली छपाई */
-SML.tokCanvas=function(b,W){const L=SML.tokList(b);if(!L.length)return null;W=W||384;const k=W/384,P=n=>Math.round(n*k),cut=SML.cutCanvas(W),N=L.map(o=>SML.nameCanvas(o,W)),{c,x}=cvs(W,N.reduce((a,n)=>a+n.height+24+P(136),P(44)));let y=P(8);
-  const ln=h=>{x.fillRect(P(6),y,W-P(12),h)};
-  L.forEach((o,i)=>{x.drawImage(cut,0,y);y+=24+P(14);ln(P(3));y+=P(24);x.font=`800 ${P(28)}px ${TF}`;const t=tkNo(b);x.fillText(t,(W-x.measureText(t).width)/2,y);y+=P(20);
-    x.drawImage(N[i],0,y);y+=N[i].height+P(6);ln(1);y+=P(18);x.font=`700 ${P(19)}px ${TF}`;x.fillText(foot(b,i,L.length),P(8),y);const u=tm(b);x.fillText(u,W-P(8)-x.measureText(u).width,y);y+=P(16);ln(P(3));y+=P(28)});
+SML.tokCanvas=function(b,W){const L=SML.tokList(b);if(!L.length)return null;W=W||384;const k=W/384,P=n=>Math.round(n*k),cut=SML.cutCanvas(W),{c,x}=cvs(W,L.length*P(560)+P(60));let y=P(8);
+  const ln=h=>{x.fillRect(P(6),y,W-P(12),h)},C=(t,z,w)=>{x.font=`${w} ${P(z)}px ${TF}`;x.fillText(t,(W-x.measureText(t).width)/2,y)};
+  L.forEach((o,i)=>{const n=SML.nameCanvas(o,W),q=SML.qtyCanvas(o,W);x.drawImage(cut,0,y);y+=24+P(56);ln(P(3));y+=P(30);if(shopNm()){C(shopNm(),20,700);y+=P(38)}C(tkNo(b),32,800);y+=P(34);
+    x.drawImage(n,0,y);y+=n.height+P(6);x.drawImage(q,0,y);y+=q.height+P(18);ln(1);y+=P(20);x.font=`700 ${P(19)}px ${TF}`;x.fillText(foot(b,i,L.length),P(8),y);const u=tm(b);x.fillText(u,W-P(8)-x.measureText(u).width,y);y+=P(32);C(BYE,18,600);y+=P(24);ln(P(3));y+=P(56)});
   x.drawImage(cut,0,y);y+=30;const o=cvs(W,y);o.x.drawImage(c,0,0);return o.c};
 SML.sample=function(){const L=SML.items(),pick=["m27-msl-chicken","m-pnr-dosa","m-btr-roti"].map(id=>L.find(i=>i.id===id)).filter(Boolean),I=(pick.length?pick:L.slice(0,3)),Q=[4,3,15];
   const lines=I.map((i,n)=>({id:i.id,name:i.name,qty:Q[n],unit:i.unit||"pc",rate:+i.sale,amt:Q[n]*i.sale})),t=lines.reduce((a,l)=>a+l.amt,0),ts=Date.now();
