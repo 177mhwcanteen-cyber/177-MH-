@@ -1,0 +1,221 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20261230-01",
+ "date": "2026-12-30",
+ "by": "विक्रम जी",
+ "note": "🎪 मेला 2027 — बोर्ड के 10 आइटम",
+ "items": [
+  {
+   "id": "m-pnr-dosa",
+   "name": "PANEER DOSA",
+   "short": "PANEER DOSA",
+   "upd": {
+    "name": {
+     "from": [
+      "Paneer Dosa"
+     ],
+     "to": "PANEER DOSA",
+     "at": "S-20261230-01"
+    }
+   }
+  },
+  {
+   "id": "m-msl-dosa",
+   "name": "MASALA DOSA",
+   "short": "MASALA DOSA",
+   "upd": {
+    "name": {
+     "from": [
+      "Masala Dosa"
+     ],
+     "to": "MASALA DOSA",
+     "at": "S-20261230-01"
+    }
+   }
+  },
+  {
+   "id": "m-manch",
+   "name": "MANCHURIAN",
+   "short": "MANCHURIAN",
+   "ph": "79add08c",
+   "upd": {
+    "ph": {
+     "from": [
+      null,
+      "",
+      0
+     ],
+     "to": "79add08c",
+     "at": "S-20261230-01"
+    },
+    "name": {
+     "from": [
+      "Manchurian"
+     ],
+     "to": "MANCHURIAN",
+     "at": "S-20261230-01"
+    }
+   }
+  },
+  {
+   "id": "m-pavbhaji",
+   "name": "PAV BHAJI",
+   "short": "PAV BHAJI",
+   "upd": {
+    "name": {
+     "from": [
+      "Pav Bhaji"
+     ],
+     "to": "PAV BHAJI",
+     "at": "S-20261230-01"
+    }
+   }
+  },
+  {
+   "id": "m-chowmein",
+   "name": "CHOWMEIN",
+   "short": "CHOWMEIN",
+   "upd": {
+    "name": {
+     "from": [
+      "Chowmein"
+     ],
+     "to": "CHOWMEIN",
+     "at": "S-20261230-01"
+    }
+   }
+  },
+  {
+   "id": "m-btr-roti",
+   "name": "TANDOORI BUTTER ROTI",
+   "short": "TANDOORI BUTTER ROTI",
+   "ph": "a4717671",
+   "upd": {
+    "ph": {
+     "from": [
+      null,
+      "",
+      0
+     ],
+     "to": "a4717671",
+     "at": "S-20261230-01"
+    },
+    "name": {
+     "from": [
+      "Tandoori Butter Roti"
+     ],
+     "to": "TANDOORI BUTTER ROTI",
+     "at": "S-20261230-01"
+    }
+   }
+  },
+  {
+   "id": "m27-pln-dosa",
+   "name": "PLAIN DOSA",
+   "short": "PLAIN DOSA",
+   "hi": "प्लेन डोसा",
+   "alias": "plain dosa sada सादा डोसा प्लेन",
+   "emoji": "🫓",
+   "cat": "mela",
+   "unit": "pc",
+   "code": "7010",
+   "sale": 80,
+   "track": false,
+   "ph": "5fef807d"
+  },
+  {
+   "id": "m27-msl-chicken",
+   "name": "MASALA CHICKEN",
+   "short": "MASALA CHICKEN",
+   "hi": "मसाला चिकन",
+   "alias": "masala chicken मसाला चिकन",
+   "emoji": "🍗",
+   "cat": "mela",
+   "unit": "pc",
+   "code": "7011",
+   "sale": 220,
+   "track": false,
+   "ph": "91f33164"
+  },
+  {
+   "id": "m27-pnr-btr",
+   "name": "PANEER BUTTER MASALA",
+   "short": "PANEER BUTTER MASALA",
+   "hi": "पनीर बटर मसाला",
+   "alias": "paneer butter masala पनीर बटर मसाला",
+   "emoji": "🍲",
+   "cat": "mela",
+   "unit": "pc",
+   "code": "7012",
+   "sale": 190,
+   "track": false,
+   "ph": "87383387"
+  },
+  {
+   "id": "m-burger",
+   "name": "AALOO TIKKI BURGER",
+   "short": "AALOO TIKKI BURGER",
+   "upd": {
+    "name": {
+     "from": [
+      "Burger",
+      "BURGER"
+     ],
+     "to": "AALOO TIKKI BURGER",
+     "at": "S-20261230-01"
+    },
+    "hi": {
+     "from": [
+      "बर्गर"
+     ],
+     "to": "आलू टिक्की बर्गर",
+     "at": "S-20261230-01"
+    }
+   }
+  },
+  {
+   "id": "m-chk-kadhai",
+   "name": "CHICKEN KADHAI",
+   "short": "CHICKEN KADHAI",
+   "upd": {
+    "active": {
+     "from": [
+      true
+     ],
+     "to": false,
+     "at": "S-20261230-01"
+    },
+    "name": {
+     "from": [
+      "Chicken Kadhai"
+     ],
+     "to": "CHICKEN KADHAI",
+     "at": "S-20261230-01"
+    }
+   }
+  },
+  {
+   "id": "m-pnr-kadhai",
+   "name": "PANEER KADHAI",
+   "short": "PANEER KADHAI",
+   "upd": {
+    "active": {
+     "from": [
+      true
+     ],
+     "to": false,
+     "at": "S-20261230-01"
+    },
+    "name": {
+     "from": [
+      "Paneer Kadhai"
+     ],
+     "to": "PANEER KADHAI",
+     "at": "S-20261230-01"
+    }
+   }
+  }
+ ]
+}
