@@ -73,7 +73,7 @@
 | 🏭 कंपनी-वार माँग / थैला (`se-dem.js` SDM) | `dem.py` |
 | 🆔 किस्में मूल पर / दोहरा बारकोड (`SRR.roll`, `SUD.dupBc`, items.par) | `pid.py` |
 | 🛠️ सुधार / रैक जाँच / खोज के समय ट्रे (`se-sudhar.js` SUD) | `sudhar.py` |
-| 🎪 मेला-मोड (`se-mela.js` SML, `melaOn/melaAt/melaKot`) | `mela.py` + `e2e.py`, `fast.py` |
+| 🎪 मेला-मोड (`se-mela.js` SML, `melaOn/melaAt/melaKot`) | `mela.py` + `e2e.py`, `fast.py`, `tokprn.py` |
 | ⚡ फास्ट फूड / टोकन / बिल-हिस्से / डिस्पोज़ल (`se-fast.js` SFF, `se-disp.js` SDP) | `fast.py` |
 | पूरा सुधार / बिलिंग v2 / सूचनाएँ (`se-polish.js` SPL) | `polish.py` |
 | उधार·संस्था रजिस्टर (`se-khata.js` SKT) | `khata.py` |

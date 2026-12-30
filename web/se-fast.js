@@ -43,7 +43,7 @@ const kBase=id=>{const f=SFF.LIST.find(x=>x.half===id);return f?f.id:id};
 SFF.kotDef=id=>IDS.has(id)||SFF.menuSet().has(id);
 SFF.isKot=l=>{if(!l)return false;const id=kBase(typeof l==="string"?l:l.id);if(!id||String(id).startsWith("sx-")||(typeof l==="object"&&l.sx))return false;
   {const t0=it(id);if(t0&&typeof isTob==="function"&&isTob(t0))return false}/* 🔒 11-12 ऑडिट-2: तम्बाकू कभी रसोई-टोकन पर नहीं (असली नाम छप जाता) */
-  {const m0=it(id);if(m0&&m0.cat==="mela"&&S.settings&&S.settings.melaKot)return true}/* 🎪 30-12: मेला-शीट का 🎟️ बटन (मालिक) */
+  {const m0=it(id);if(m0&&m0.cat==="mela"&&typeof S!=="undefined"&&(S.settings||{}).melaKot!==false)return true}/* 🎪 30-12 शाम (विक्रम जी): मेले के हर आइटम का अलग टोकन अपने-आप; मालिक मेला-शीट से बंद कर सकें */
   const v=SFF.kotSel()[id];if(v===1||v===true)return true;if(v===0||v===false)return false;
   const i=it(id)||{};if(i.kot===false)return false;if(i.kot===true)return true;return SFF.kotDef(id)};
 /* चुनने की सूची: मेन्यू + दुकान का फास्ट/नाश्ता + जिन पर पहले से चुनाव है */

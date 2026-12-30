@@ -10,6 +10,7 @@ const SML=window.SML={};
 SML.ORD=["m-pnr-dosa","m-msl-dosa","m-manch","m-pavbhaji","m27-pln-dosa","m-burger","m-chowmein","m27-msl-chicken","m27-pnr-btr","m-btr-roti"];
 const $=s=>document.querySelector(s),H=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const tkOn=()=>cfg().melaKot!==false;
 const say=(m,t)=>{try{toast(m,t)}catch(e){}};
 const cfg=()=>S.settings||{},at=()=>String(+cfg().melaAt||1),own=()=>!!(S.isOwner||S.demo);
 const R=n=>"₹"+(Math.round((+n||0)*100)/100).toLocaleString("en-IN");
@@ -60,16 +61,51 @@ SML.open=function(only){const sh=$("#sheet"),o=own()&&!only,on=!!cfg().melaOn,L=
   sh.innerHTML=`<div class="scrim" data-close><div class="sheet px" role="dialog" aria-label="मेला"><div class="grab"></div><div class="sh-head"><h3>🎪 मेला ${on?"चालू है":"बंद है"}</h3><button class="x" data-close aria-label="बंद करें">✕</button></div>
   ${o?`<button type="button" class="big ${on?"ghost":""}" data-ml="${on?"stop":"start"}">${on?"⏹ मेला बंद करें — पूरी दुकान वापस":"🎪 मेला चालू करें"}</button>
   <p class="note" style="margin:6px 0">${on?"बंद करते ही सभी फ़ोनों पर पूरी दुकान लौट आएगी।":"चालू करते ही सभी फ़ोनों पर सिर्फ़ ये आइटम दिखेंगे। जिस फ़ोन पर दुकान भी बेचनी हो, वहाँ 🏪 दुकान दबाएँ।"}</p>
-  <button type="button" class="chip" data-ml="kot" role="switch" aria-checked="${!!cfg().melaKot}">🎟️ बिल के नीचे टोकन: ${cfg().melaKot?"चालू":"बंद"}</button>`:""}
+  <div class="ml-kt"><button type="button" class="chip" data-ml="kot" role="switch" aria-checked="${tkOn()}">🎟️ हर आइटम का अलग टोकन: ${tkOn()?"चालू":"बंद"}</button><button type="button" class="chip" data-ml="namuna">🖨️ नमूना छापें</button></div>`:""}
   ${on?`<div id="mlRep"><p class="note">हिसाब ला रहे हैं…</p></div>`:""}
   ${o?`<h4 class="ml-h">मेले के रेट (${L.length})</h4><table class="ml-t"><tbody>${L.map(i=>`<tr><td>${H(i.hi||i.name)}</td><td>${R(i.sale)}</td></tr>`).join("")}</tbody></table>`:""}</div></div>`;
   sh.onclick=e=>{if(e.target.matches("[data-close]"))closeSheet()};
   if(on)SML.bills().then(b=>{const x=$("#mlRep");if(x)x.innerHTML=SML.repHTML(SML.calc(b),b._miss)})};
+/* ================= 🎟️ हर आइटम का अलग टोकन (30-12 शाम) — docs/मेला-अलग-टोकन-प्रॉम्प्ट-30-12.txt ================= */
+SML.isMl=l=>{if(!l)return false;const i=typeof item==="function"?item(l.id):null;return i?i.cat==="mela":/^m(27)?-/.test(String(l.id||""))};
+SML.tokList=function(b){if(!b||!b.tok||!window.SFF)return [];const M=new Map();(b.lines||[]).forEach(l=>{if(!SML.isMl(l)||!SFF.isKot(l)||!(+l.qty>0))return;const o=M.get(l.id);if(o)o.qty+=+l.qty;else M.set(l.id,{id:l.id,name:l.realName||l.name,l,qty:+l.qty})});
+  const L=SML.sort([...M.values()]);L.forEach(o=>{o.qty=Math.round(o.qty*100)/100;o.hi=(window.SRc&&SRc.hiName?SRc.hiName(o.l):"")||o.name});return L};
+const cvs=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.fillStyle=x.strokeStyle="#000";x.textBaseline="middle";return {c,x}};
+const TF='"Baloo 2","Mukta","Noto Sans Devanagari","Noto Sans",sans-serif';
+/* ✂ + कटी लकीर (कैंची खुद बनी — हर फ़ोन के फ़ॉन्ट में ✂ एक-सी नहीं) */
+SML.cutCanvas=function(W){const h=24,{c,x}=cvs(W,h),m=h/2;x.lineWidth=2.4;[[5.5],[18.5]].forEach(([y])=>{x.beginPath();x.arc(8,y,4,0,7);x.stroke()});
+  x.beginPath();x.moveTo(11.5,7.5);x.lineTo(32,17.5);x.moveTo(11.5,16.5);x.lineTo(32,6.5);x.stroke();for(let i=40;i<W-6;i+=16)x.fillRect(i,m-1,10,3);return c};
+/* "मसाला चिकन × 4" — बड़ा, बीच में, एक पंक्ति में; बहुत लंबा हो तो मात्रा नीचे */
+SML.nameCanvas=function(o,W){const k=W/384,P=x=>Math.round(x*k),q="× "+o.qty,m=cvs(8,8).x,w=(t,z)=>{m.font=`800 ${z}px ${TF}`;return m.measureText(t).width},room=W-P(26),gap=P(12);
+  let a=P(50),z=P(58);while(a>P(34)&&w(o.hi,a)+gap+w(q,z)>room)a-=1;const one=w(o.hi,a)+gap+w(q,z)<=room;
+  if(!one){a=P(50);while(a>P(20)&&w(o.hi,a)>room)a-=1}
+  const nw=w(o.hi,a),qw=w(q,z),tot=one?nw+gap+qw:Math.max(nw,qw),x0=Math.floor((W-tot)/16)*8,H=one?P(72):P(136),Wc=Math.min(W,Math.ceil((x0+tot+4)/8)*8),{c,x}=cvs(Wc,H);
+  const put=(t,s,X,Y)=>{x.font=`800 ${s}px ${TF}`;x.fillText(t,X,Y)};
+  if(one){put(o.hi,a,x0,P(38));put(q,z,x0+nw+gap,P(38))}else{put(o.hi,a,x0+(tot-nw)/2,P(36));put(q,z,x0+(tot-qw)/2,P(102))}return c};
+const tkNo=b=>"TOKEN #"+String(b.tok).padStart(2,"0"),tm=b=>{const d=new Date(b.ts||Date.now()),h=d.getHours();return (h%12||12)+":"+String(d.getMinutes()).padStart(2,"0")+(h<12?" AM":" PM")};
+const foot=(b,i,n)=>"Bill "+(b.no||"")+(n>1?"  "+(i+1)+"/"+n:"");
+/* तेज़ छपाई (se-fastprint): प्रिंटर के अक्षर + सिर्फ़ नाम और ✂ लकीर की छोटी तस्वीर */
+SML.tokPrint=function(b,K){const L=SML.tokList(b);if(!L.length)return 0;const B=K.B,fd=n=>B.raw(0x1b,0x4a,n),cut=SML.cutCanvas(K.W);B.raw(0x1b,0x40,0x1b,0x74,0,0x1b,0x32);
+  L.forEach((o,i)=>{K.raster(cut);fd(16);K.LN("=".repeat(K.COLS));K.C(tkNo(b),0x11,1);
+    try{K.raster(SML.nameCanvas(o,K.W))}catch(e){K.C(o.name+" x "+o.qty,0x11,1)}
+    K.LN("-".repeat(K.COLS));K.LR(foot(b,i,L.length),tm(b));K.LN("=".repeat(K.COLS));fd(30)});K.raster(cut);return L.length};
+/* झलक / तस्वीर वाली छपाई */
+SML.tokCanvas=function(b,W){const L=SML.tokList(b);if(!L.length)return null;W=W||384;const k=W/384,P=n=>Math.round(n*k),cut=SML.cutCanvas(W),N=L.map(o=>SML.nameCanvas(o,W)),{c,x}=cvs(W,N.reduce((a,n)=>a+n.height+24+P(136),P(44)));let y=P(8);
+  const ln=h=>{x.fillRect(P(6),y,W-P(12),h)};
+  L.forEach((o,i)=>{x.drawImage(cut,0,y);y+=24+P(14);ln(P(3));y+=P(24);x.font=`800 ${P(28)}px ${TF}`;const t=tkNo(b);x.fillText(t,(W-x.measureText(t).width)/2,y);y+=P(20);
+    x.drawImage(N[i],0,y);y+=N[i].height+P(6);ln(1);y+=P(18);x.font=`700 ${P(19)}px ${TF}`;x.fillText(foot(b,i,L.length),P(8),y);const u=tm(b);x.fillText(u,W-P(8)-x.measureText(u).width,y);y+=P(16);ln(P(3));y+=P(28)});
+  x.drawImage(cut,0,y);y+=30;const o=cvs(W,y);o.x.drawImage(c,0,0);return o.c};
+SML.sample=function(){const L=SML.items(),pick=["m27-msl-chicken","m-pnr-dosa","m-btr-roti"].map(id=>L.find(i=>i.id===id)).filter(Boolean),I=(pick.length?pick:L.slice(0,3)),Q=[4,3,15];
+  const lines=I.map((i,n)=>({id:i.id,name:i.name,qty:Q[n],unit:i.unit||"pc",rate:+i.sale,amt:Q[n]*i.sale})),t=lines.reduce((a,l)=>a+l.amt,0),ts=Date.now();
+  return {no:"NAMUNA-"+String(ts).slice(-4),date:today(),ts,tok:7,mode:"walk",lines,sub:t,total:t,disc:0,byName:"",pay:null,settled:false}};
+SML.samplePrint=async function(){const b=SML.sample(),o={date:fdate(b.date)+"  "+ftime(b.ts),fq,paid:false};
+  try{const h=await SE.printReceipt(b,{...(window.SRc&&SRc.slimOn&&SRc.slimOn()?SRc.slimOpts(b,o):o),qr:null,kot:true});say(h==="web"?"प्रिंट खुल गया":"🖨️ नमूना छप रहा है")}catch(e){say("प्रिंटर नहीं जुड़ा — चालू करके दोबारा दबाएँ",4000)}};
 document.addEventListener("click",e=>{const b=e.target instanceof Element&&e.target.closest("[data-ml]");if(!b)return;const k=b.dataset.ml;
   if(k==="rep")SML.open(true);else if(k==="open")SML.open();
   else if(k==="shop"){LS.set("se_mela_shop",at());renderBill();say("🏪 इस फ़ोन पर पूरी दुकान — मेला बाकी फ़ोनों पर चालू है",3500)}
   else if(k==="back"){LS.set("se_mela_shop",null);renderBill()}
-  else if(k==="kot"&&own()){save({melaKot:!cfg().melaKot});SML.open()}
+  else if(k==="kot"&&own()){save({melaKot:!tkOn()});SML.open()}
+  else if(k==="namuna")SML.samplePrint()
   else if(k==="start"||k==="stop"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent=k==="start"?"✓ पक्का? दोबारा दबाएँ — मेला चालू":"✓ पक्का? दोबारा दबाएँ — मेला बंद";return}closeSheet();SML[k]()}});
 const reg=()=>{if(window.SMN&&SMN.ACTS&&!SMN.ACTS.some(a=>a.k==="mela"))SMN.ACTS.push({k:"mela",i:"🎪",t:"मेला",d:"मेला चालू/बंद · मेले के रेट · बिक्री",g:"roz",o:1,run:()=>SML.open(),need:"SML",kw:"mela fair new year मेला"})};
 reg();setTimeout(reg,1500);
@@ -82,6 +118,7 @@ html.mela-on body #sbar#sbar#sbar,html.mela-on body #cats#cats#cats,html.mela-on
 html.mela-on body #grid#grid.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
 html.mela-on body #grid#grid .tile{aspect-ratio:3/2!important}
 @media(min-width:700px){html.mela-on body #grid#grid.grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+.ml-kt{display:flex;flex-wrap:wrap;gap:6px}.ml-kt .chip{min-height:38px}
 .ml-tot{display:grid;grid-template-columns:1.4fr .7fr 1fr 1fr;gap:6px;margin:10px 0}.ml-tot div{background:var(--bg);border-radius:12px;padding:8px}.ml-tot small{display:block;color:var(--muted);font-size:12px}.ml-tot b{font-size:17px}
 .ml-t{width:100%;border-collapse:collapse;font-size:15px}.ml-t td,.ml-t th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}.ml-t td:not(:first-child),.ml-t th:not(:first-child){text-align:right}.ml-h{margin:14px 0 4px}`;
 document.head.appendChild(st);

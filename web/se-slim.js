@@ -20,6 +20,7 @@ R.slimCfg=function(){let c={};try{c=(R.cfg().slim)||{}}catch(e){}return {...SDEF
 R.saveSlim=function(patch){const cur=R.slimCfg();R.save({slim:{...cur,...patch,show:{...cur.show,...(patch.show||{})},tk:{...cur.tk,...(patch.tk||{})},ch:{...cur.ch,...(patch.ch||{})}}})};
 R.chOn=()=>{try{return !!R.slimCfg().ch.on}catch(e){return false}};
 const F='"Mukta","Noto Sans","Noto Sans Devanagari",sans-serif',FB='"Baloo 2","Mukta","Noto Sans",sans-serif';
+const kotOne=l=>!!(window.SFF&&SFF.isKot(l))&&!(window.SML&&SML.isMl&&SML.isMl(l));/* 🎪 30-12 */
 function canvasKit(W){const c=document.createElement("canvas");c.width=W;c.height=5000;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,c.height);x.fillStyle="#000";x.textBaseline="top";return {c,x}}
 function crop(c,y){const out=document.createElement("canvas");out.width=c.width;out.height=Math.max(1,Math.ceil(y));out.getContext("2d").drawImage(c,0,0);return out}
 const isAscii=t=>/^[\x20-\x7e]+$/.test(String(t||""));
@@ -105,7 +106,7 @@ R.slim=function(b,o,widthPx,sc){o=o||{};sc=sc||R.slimCfg();const th=sc.theme||"c
    ब्योरा docs/तेज़-बिल-और-सादा-टोकन-प्रॉम्प्ट-09-12.txt */
 R.tokTheme=function(){const c=R.slimCfg();return c.tokRaster===1&&c.tok2&&c.tok2!=="txt"?c.tok2:"txt"};
 /* पंक्तियाँ: {t:लिखाई, big:1 (4 गुना बड़ा), b:1 मोटा, c:1 बीच में} — cols = 32 (2 इंच) / 48 (3 इंच) */
-R.kotTxt=function(b,o,cols,tkc){const L=(b.lines||[]).filter(l=>window.SFF&&SFF.isKot(l));if(!L.length||!b.tok)return null;const tk=tkc||R.slimCfg().tk||{};
+R.kotTxt=function(b,o,cols,tkc){const L=(b.lines||[]).filter(kotOne);if(!L.length||!b.tok)return null;const tk=tkc||R.slimCfg().tk||{};
   cols=cols||32;const I=cols-4,A=t=>String(t==null?"":t).replace(/₹\s*/g,"Rs.").replace(/[ऀ-ॿ]+/g,"").replace(/[^\x20-\x7e]/g,"").replace(/\s+/g," ").trim();
   const P=(t,n,r)=>{t=String(t);return t.length>=n?t.slice(0,n):r?" ".repeat(n-t.length)+t:t+" ".repeat(n-t.length)};
   const box=t=>"| "+P(t,I)+" |",rule="+"+"-".repeat(cols-2)+"+",mid="|"+"-".repeat(cols-2)+"|";
@@ -135,7 +136,7 @@ R.kotTxtCanvas=function(b,o,widthPx,tkc){const W=widthPx||(SE.printer&&SE.printe
   return crop(c,y+Math.round(cw))};
 /* 10-12 (विक्रम जी): डोसा वाले भाई के लिए — "1. मसाला डोसा × 2" मोटे हिंदी अक्षरों में। सफ़ेद पर काला, कोई भराई नहीं;
    चौड़ाई = सबसे लंबी पंक्ति तक (8 का गुणज) ताकि छपाई का डेटा कम रहे। ब्योरा docs/डोसा-वाले-के-लिए-हिंदी-टोकन-प्रॉम्प्ट-10-12.txt */
-R.kotHiBlock=function(b,widthPx){const L=(b.lines||[]).filter(l=>window.SFF&&SFF.isKot(l));if(!L.length)return null;
+R.kotHiBlock=function(b,widthPx){const L=(b.lines||[]).filter(kotOne);if(!L.length)return null;
   const W=widthPx||(SE.printer&&SE.printer.width)||384,k=W/384,px=n=>Math.max(1,Math.round(n*k)),{c,x}=canvasKit(W);
   const FS=px(34),LH=px(42),GAP=px(8),PADL=px(4);let y=px(4),maxX=0;
   x.font=`800 ${FS}px ${FB}`;const tw=t=>x.measureText(t).width;
@@ -146,7 +147,7 @@ R.kotHiBlock=function(b,widthPx){const L=(b.lines||[]).filter(l=>window.SFF&&SFF
   const Wc=Math.min(W,Math.ceil((maxX+2)/8)*8),out=document.createElement("canvas");out.width=Wc;out.height=Math.ceil(y);out.getContext("2d").drawImage(c,0,0);return out};
 /* ================= 🎟️ टोकन (KOT) — 7 डिज़ाइन ================= */
 /* lines = फास्ट फूड वाली पंक्तियाँ; ऊपर ✂ काटने की लाइन, चारों ओर बॉर्डर, बड़ा टोकन नंबर, सामान + फुल/हाफ + भाव */
-R.kot=function(b,o,widthPx,theme,tkc){o=o||{};const L=(b.lines||[]).filter(l=>window.SFF&&SFF.isKot(l));if(!L.length||!b.tok)return null;const tk=tkc||R.slimCfg().tk;
+R.kot=function(b,o,widthPx,theme,tkc){o=o||{};const L=(b.lines||[]).filter(kotOne);if(!L.length||!b.tok)return null;const tk=tkc||R.slimCfg().tk;
   const th=theme||R.tokTheme();if(th==="txt")return R.kotTxtCanvas(b,o,widthPx,tkc);if(th==="hi")return R.kotHi(b,o,widthPx,tkc);const W=widthPx||SE.printer.width,k=W/384,px=n=>Math.round(n*k),P=Math.round(W*.05),MID=W/2;
   const {c,x}=canvasKit(W);let y=px(6);
   const font=(sz,w,fam)=>{x.font=`${w||700} ${sz}px ${fam||F}`};
@@ -185,7 +186,7 @@ const HIW={BURGER:"बर्गर",CHOWMEIN:"चाउमीन",MOMOS:"मो�
 R.hiName=function(l){const i=typeof item==="function"?item(l.id):null;let h=String((i&&i.hi)||l.hi||"").trim();
   if(!h){const w=String(l.name||"").toUpperCase().replace(/[^A-Z ]/g," ").split(/\s+/).filter(Boolean);const t=w.map(x=>HIW[x]).filter(Boolean);if(t.length&&t.length>=Math.ceil(w.length/2))h=t.join(" ")}
   return h};
-R.kotHi=function(b,o,widthPx,tkc){const L=(b.lines||[]).filter(l=>window.SFF&&SFF.isKot(l));if(!L.length||!b.tok)return null;const tk=tkc||R.slimCfg().tk;
+R.kotHi=function(b,o,widthPx,tkc){const L=(b.lines||[]).filter(kotOne);if(!L.length||!b.tok)return null;const tk=tkc||R.slimCfg().tk;
   const W=widthPx||SE.printer.width,k=W/384,px=n=>Math.round(n*k),P=Math.round(W*.045),MID=W/2;const {c,x}=canvasKit(W,2400);
   const font=(sz,w,fam)=>{x.font=`${w||700} ${sz}px ${fam||F}`};const tw=t=>x.measureText(t).width;
   const ox=P,ow=W-2*P,oy=px(14),bx=ox+px(10),bw=ow-px(20);let y=oy+px(14);const y0=y;
@@ -223,6 +224,9 @@ R.kotHi=function(b,o,widthPx,tkc){const L=(b.lines||[]).filter(l=>window.SFF&&SF
     font(px(26),800,"Noto Sans Symbols 2","Segoe UI Symbol",F);font(px(26),800,'"Noto Sans Symbols 2","Segoe UI Symbol","DejaVu Sans",sans-serif');[[ox,oy],[ox+ow,oy],[ox,oy1],[ox+ow,oy1]].forEach(([a,bb])=>{const s="✂",sw=tw(s);x.fillStyle="#fff";x.fillRect(a-sw/2-px(2),bb-px(14),sw+px(4),px(28));x.fillStyle="#000";x.fillText(s,a-sw/2,bb-px(14))})}
   return crop(c,oy1+px(16))};
 
+/* 🎪 30-12: मेले के आइटम इस एक टोकन में नहीं — हर एक का अलग (se-mela.js SML.tokCanvas), यहाँ नीचे जुड़ते हैं (झलक + तस्वीर वाली छपाई) */
+R.kot1=R.kot;R.kot=function(b,o,widthPx,theme,tkc){const a=R.kot1(b,o,widthPx,theme,tkc),m=window.SML&&SML.tokCanvas?SML.tokCanvas(b,widthPx||SE.printer.width):null;if(!a||!m)return a||m;
+  const c=document.createElement("canvas");c.width=a.width;c.height=a.height+m.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(a,0,0);x.drawImage(m,0,a.height);return c};
 /* बिल + नीचे टोकन एक ही तस्वीर (एक ही छपाई — दो छपाई आपस में न मिलें) */
 const BASE=SE.receiptCanvas;
 SE.receiptCanvas=function(b,o,w){if(o&&o.slim&&b&&b.mode==="inst"&&R.slimCh){try{return R.slimCh(b,o,w)}catch(e){console.warn("slimCh",e)}}const cv=BASE(b,o,w);try{if(o&&o.kot&&b&&b.tok&&b.mode!=="inst"&&window.SFF){const t=R.kot(b,o,cv.width);if(t){const out=document.createElement("canvas");out.width=cv.width;out.height=cv.height+t.height;const g=out.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,out.width,out.height);g.drawImage(cv,0,0);g.drawImage(t,0,cv.height);return out}}}catch(e){console.warn("kot",e)}return cv};

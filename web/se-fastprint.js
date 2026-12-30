@@ -96,9 +96,11 @@ SFP.build=function(b,o){o=o||{};SFP._txtNo=null;const R=window.SRc,sc=R&&R.slimC
       for(const r of T){if(r.hiBlock){try{const hb=R.kotHiBlock&&R.kotHiBlock(b,W);if(hb){B.raw(rasterBytes(hb,0));hiOk=true;SFP.lastTokHi=hb.width+"x"+hb.height}}catch(e){console.warn("kotHi",e)}continue}
         if(r.en&&hiOk)continue;if(r.big){AL(1);BOLD(1);SIZE(0x33);B.txt(r.t);SIZE(0);BOLD(0);B.raw(0x0a);AL(0)}else{if(r.b)BOLD(1);LN(r.t);if(r.b)BOLD(0)}}
       B.raw(ESC,0x64,4,GS,0x56,0x42,0);SFP.lastTokTxt=T.length;SFP._txtNo=b.no}}catch(e){console.warn("kotTxt",e)}}
+  /* 🎪 30-12 (विक्रम जी): मेले के हर आइटम का अलग टोकन, ✂ लकीर के साथ — इसी काम में */
+  if(tokOn&&window.SML&&SML.tokPrint){try{if(SML.tokPrint(b,{B,LN,C,LR,raster:c=>B.raw(rasterBytes(c,0)),W,COLS})){B.raw(ESC,0x64,4,GS,0x56,0x42,0);SFP._txtNo=b.no}}catch(e){console.warn("melaTok",e)}}
   /* पुराना: तस्वीर वाला टोकन (मालिक ने खुद चुना हो) — अलग छपाई-काम */
   const parts=[new Uint8Array(B.a)];
-  if(raster){try{const t=R.kot(b,o,W);if(t){parts.push(new Uint8Array([ESC,0x40,...rasterBytes(t,0),ESC,0x64,4,GS,0x56,0x42,0]))}}catch(e){}}
+  if(raster){try{const t=(R.kot1||R.kot)(b,o,W);if(t){parts.push(new Uint8Array([ESC,0x40,...rasterBytes(t,0),ESC,0x64,4,GS,0x56,0x42,0]))}}catch(e){}}
   return parts.length===1?parts[0]:Object.assign(parts[0],{more:parts.slice(1)})};
 SFP.parts=u=>[u,...(u.more||[])];
 SFP.TOK_WAIT=[1200,1500,2500];   /* टोकन भेजने से पहले रुकना (ms) — हर नाकाम कोशिश के बाद अगला */

@@ -66,6 +66,7 @@ async def main():
         await pg.evaluate("(document.querySelector('#sheet [data-save]')||{click:()=>saveBill()}).click()"); await pg.wait_for_timeout(1500); await pg.screenshot(path=f"{SHOTS}/4b-bill.png")
         b = await pg.evaluate("Object.values(__MOCK__['days/'+today()+'/bills']||{})")
         assert len(b) == 1 and b[0]["total"] == 295, b
+        assert b[0].get("tok", 0) >= 1, ("बिल पर टोकन नंबर अपने-आप", b)
         q = await pg.evaluate("(()=>{S.dayBills=Object.values(__MOCK__['days/'+today()+'/bills']);const r=SML.calc(S.dayBills);return [r.amt,r.n,r.by['m-pnr-dosa'].q]})()"); assert q == [295, 1, 2], ("असली बिल हिसाब में", q)
         await pg.evaluate("closeSheet()")
 
@@ -84,10 +85,24 @@ async def main():
         assert r == [340, 280, 60, 2, 1, 60, 1], r
         await pg.click("[data-ml=rep]"); await pg.wait_for_timeout(600); await pg.screenshot(path=f"{SHOTS}/6-report.png"); await pg.evaluate("closeSheet()")
 
-        # 🎟️ टोकन: अपने-आप बंद, मालिक चालू करे तो
-        assert not await pg.evaluate("SFF.isKot({id:'m-pnr-dosa'})")
-        await pg.evaluate("SML.open()"); await pg.wait_for_timeout(200); await pg.click("[data-ml=kot]"); await pg.wait_for_timeout(200)
-        assert await pg.evaluate("SFF.isKot({id:'m-pnr-dosa'})&&!SFF.isKot({id:'zz-shop'})"); await pg.screenshot(path=f"{SHOTS}/7-on-sheet.png"); await pg.click("[data-ml=kot]"); await pg.evaluate("closeSheet()")
+        # 🎟️ हर आइटम का अलग टोकन, अपने-आप (30-12 शाम): एक ही छपाई-काम, आइटम-वार जोड़, बोर्ड का क्रम, बाइट कम
+        z = await pg.evaluate("""async()=>{const L=(id,q)=>{const i=item(id);return {id,name:i.name,qty:q,unit:'pc',rate:i.sale,amt:q*i.sale}};
+          const b={no:'L30-9',date:today(),ts:Date.now(),tok:7,mode:'walk',total:1335,disc:0,byName:'x',lines:[L('m-btr-roti',10),L('m27-msl-chicken',4),L('m-pnr-dosa',3),L('m-btr-roti',5)]};
+          const k={c:SE.canDirect,r:SE.rawPrint},C=[];SE.canDirect=()=>true;SE.rawPrint=async(a,d)=>{C.push(atob(d))};localStorage.setItem('se_prn','AA:BB');localStorage.setItem('se_prn_t','escpos');
+          const o={...SRc.slimOpts(b,{date:'30-12-2026',fq}),kot:true};let err='';const pr=async x=>{C.length=0;try{await SE.printReceipt(x,o)}catch(e){err=String(e.message||e)}return C.slice()};
+          const one=await pr(b),s=one[0]||'';const no=await pr({...b,no:'L30-10',tok:0,lines:b.lines.slice()});
+          S.settings.melaKot=false;const off=await pr({...b,no:'L30-11'});S.settings.melaKot=true;
+          const mix=await pr({...b,no:'L30-12',lines:[L('m-burger',1),{id:'ff-dosa-masala',name:'MASALA DOSA',qty:1,unit:'pc',rate:100,amt:100}]});
+          const cv=SRc.kot(b,o,384),sh=SE.receiptCanvas(b,o,384);SE.canDirect=k.c;SE.rawPrint=k.r;localStorage.removeItem('se_prn');localStorage.removeItem('se_prn_t');const n=x=>(String(x[0]).match(/TOKEN #07/g)||[]).length;
+          const f=SML.tokList(b).map(x=>x.hi+' × '+x.qty);return {err,jobs:one.length,n:n(one),nNo:n(no),nOff:n(off),nMix:n(mix),kit:String(mix[0]).includes('KITCHEN TOKEN'),kitOne:s.includes('KITCHEN TOKEN'),bytes:s.length-String(off[0]).length,inv:s.includes('\x1dB\x01'),parts:['1/3','2/3','3/3'].every(t=>s.includes(t)),f,pv:sh.toDataURL()}}""")
+        import base64; open(f"{SHOTS}/8-tokens.png", "wb").write(base64.b64decode(z.pop("pv").split(",")[1])); print("tokens", z)
+        assert z["f"] == ["पनीर डोसा × 3", "मसाला चिकन × 4", "तंदूरी बटर रोटी × 15"], z
+        assert not z["err"] and z["jobs"] == 1 and z["n"] == 3 and z["nNo"] == 0 and z["nOff"] == 0 and z["nMix"] == 1 and z["kit"] and not z["kitOne"] and not z["inv"] and z["parts"] and z["bytes"] < 16000, z
+        await pg.evaluate("SML.open()"); await pg.wait_for_timeout(200); await pg.screenshot(path=f"{SHOTS}/7-on-sheet.png")
+        await pg.click("[data-ml=kot]"); await pg.wait_for_timeout(200); assert not await pg.evaluate("SFF.isKot({id:'m-pnr-dosa'})")
+        await pg.click("[data-ml=kot]"); assert await pg.evaluate("SFF.isKot({id:'m-pnr-dosa'})&&!SFF.isKot({id:'zz-shop'})")
+        assert await pg.evaluate("(()=>{const n=S.dayBills.length;const b=SML.sample();return b.lines.length===3&&SML.tokList(b).length===3&&S.dayBills.length===n})()")
+        await pg.evaluate("closeSheet()")
 
         # साथी: बंद का बटन नहीं, दुकान और हिसाब हैं
         await pg.evaluate("S.isOwner=false;renderBill()"); await pg.wait_for_timeout(200)
