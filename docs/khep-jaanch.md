@@ -1,12 +1,13 @@
-# 🔍 खेप-जाँच — 31-12-2026 07:29 IST
-पिछले 30 दिन की खेपें बनाम फ़ोन की असली सूची (rates.json, 30-12 18:09)।
+# 🔍 खेप-जाँच — 01-01-2027 07:44 IST
+पिछले 30 दिन की खेपें बनाम फ़ोन की असली सूची (rates.json, 31-12 21:53)।
 फ़ोन पर तभी चढ़ता है जब मालिक का फ़ोन ऐप खोले — rates.json रोज़ 03:20 आता है, इसलिए आज की खेप कल दिखेगी।
 
 ## ❌ खेप नहीं लगी (0) — फ़ोन पर अब भी पुराना भाव (ठीक करना है: नई खेप, pack.py अपने-आप upd बनाता है)
 
-## ✏️ फ़ोन पर अलग भाव (37) — शायद ऐप में हाथ से बदला (priceLog देखें) — विक्रम जी से पूछे बिना न बदलें
+## ✏️ फ़ोन पर अलग भाव (42) — शायद ऐप में हाथ से बदला (priceLog देखें) — विक्रम जी से पूछे बिना न बदलें
 - `b8901262200677` AMUL MASTI DAHI 1 KG POUCH: खेप S-20261110-13 → ₹80 · फ़ोन पर ₹85
 - `b8901262260107` AMUL GOLD FULL CREAM MILK 500 ML: खेप S-20261110-13 → ₹36 · फ़ोन पर ₹38
+- `b8980800494310` TAPARIA SOOJI: खेप S-20261220-03 → ₹45 · फ़ोन पर ₹35
 - `b8906079511121` 20-20 CALIFORNIA ALMONDS 250 G (YELLOW POUCH): खेप S-20261109-03 → ₹375 · फ़ोन पर ₹320
 - `b8906079510803` 20-20 PUMPKIN SEED 200 G JAR: खेप S-20261109-03 → ₹209 · फ़ोन पर ₹240
 - `b38612261457` 20-20 FLAX SEED 200 G JAR: खेप S-20261109-03 → ₹180 · फ़ोन पर ₹120
@@ -17,14 +18,17 @@
 - `g-kala-chana-black-chickpeas-500-g-loose-p` KALA CHANA (BLACK CHICKPEAS) 500 G LOOSE PACK: खेप S-20261109-03 → ₹55 · फ़ोन पर ₹60
 - `b8906079510001` 20-20 CALIFORNIA ALMONDS GLUTEN FREE SNACK 250 G (BLUE POUCH): खेप S-20261109-03 → ₹415 · फ़ोन पर ₹330
 - `b8900019951367` RAJBHOG MAKHANA 250 G: खेप S-20261109-04 → ₹260 · फ़ोन पर ₹240
+- `b8906007288095` FORTUNE KACHI GHANI MUSTARD OIL 1 L: खेप S-20261109-04 → ₹220 · फ़ोन पर ₹230
 - `b8904411804740` DOMS UNICORN STATIONERY KIT: खेप S-20261213-01 → ₹141 · फ़ोन पर ₹140
 - `b8906020730014` SAVOUR NUTRI SOYA CHUNKS 200 G: खेप S-20261110-13 → ₹49 · फ़ोन पर ₹50
 - `g-5-star-sugar-bura-1-kg` 5 STAR SUGAR BURA 1 KG: खेप S-20261124-03 → ₹80 · फ़ोन पर ₹90
 - `b8901262200622` AMUL MASTI DAHI POUCH 390 G: खेप S-20261110-13 → ₹35 · फ़ोन पर ₹37
 - `b0648564085219` GAJVAR KING'S PREMIUM DATES WITH SEED (KHAJOOR) 500 G: खेप S-20261112-03 → ₹90 · फ़ोन पर ₹99
 - `g-hing-jeera-chana-500-g-shraddha` HING JEERA CHANA 500 G (SHRADDHA BITES): खेप S-20261122-01 → ₹100 · फ़ोन पर ₹110
+- `b8901207025365` DABUR HONEY: खेप S-20261129-03 → ₹150 · फ़ोन पर ₹120
 - `b8901396117209` LIZOL LAVENDER FLOOR CLEANER 975 ML: खेप S-20261129-03 → ₹249 · फ़ोन पर ₹220
 - `b8901396113003` LIZOL FLORAL FLOOR CLEANER 500 ML: खेप S-20261129-03 → ₹129 · फ़ोन पर ₹120
+- `b4987176177490` ARIEL MATIC 1 KG: खेप S-20261129-03 → ₹290 · फ़ोन पर ₹250
 - `b8901262151863` AMUL FRESH CREAM 250ML: खेप S-20261209-09 → ₹70 · फ़ोन पर ₹75
 - `b8901393024630` MENTOS RAINBOW STICK: खेप S-20261213-04 → ₹35 · फ़ोन पर ₹10
 - `b8906005502575` BIKAJI BAAT CHEET PAPAD MOONG URAD 400 G: खेप S-20261110-03 → ₹135 · फ़ोन पर ₹140
@@ -40,6 +44,7 @@
 - `b690225106467` INDIA GATE SONA MASOORI RICE 5 KG: खेप S-20261206-01 → ₹430 · फ़ोन पर ₹450
 - `b690225103138` INDIA GATE DUBAR BASMATI RICE 5 KG: खेप S-20261206-01 → ₹700 · फ़ोन पर ₹696
 - `ms-vip-dryfruit-laddu` VIP DRY FRUIT LADDU: खेप S-20261205-06 → ₹1000 · फ़ोन पर ₹800
+- `g-rony-large-tooth-picks-dibbi` RONY LARGE TOOTH PICKS (DIBBI): खेप S-20261203-04 → ₹40 · फ़ोन पर ₹25
 - `b683125237232` PATEL BRAND SUPER FINE MAMRA: खेप S-20261202-01 → ₹60 · फ़ोन पर ₹50
 - `g-imli-tamarind-loose-kg` IMLI TAMARIND (LOOSE PER KG): खेप S-20261202-03 → ₹250 · फ़ोन पर ₹100
 
