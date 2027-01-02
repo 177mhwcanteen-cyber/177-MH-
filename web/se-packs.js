@@ -43,19 +43,21 @@ async function xloc(it,X,pk,R){if(!own())return;const nm=typeof biller==="functi
   await S.db.collection("openings").doc(mark).set({kind:"xloc",itemId:it.id,pack:pk,x:X,add,ts,done:true});R.cnt++}
 /* 🧾 खरीद-बिल का माल आया (22-11-2026, विक्रम जी: "स्टॉक में चला दो") — खेप में {id, inq:48, bill:"lakecity-2813"}:
    मौजूदा स्टॉक में +inq (गिनती नहीं, जोड़)। हर खेप-सामान एक बार ही (openings/in_<खेप>_<id>), stockLog में बिल का नाम। */
-async function inq(it,q,bill,pk,R,tz){if(!own()||!(q>0))return;const nm=typeof biller==="function"?biller():"",ts=Date.now();
-  const mark="in_"+pk+"_"+it.id;try{const g=await S.db.collection("openings").doc(mark).get();if(g.exists){R.same++;return}}catch(e){return}
+/* 📅 02-01-2027 (विक्रम जी: "जिस तारीख को सामान गया उसी में एंट्री"): खेप पर aaya:{no,date,ts} → stockLog की तारीख़ वही (सच में कब चढ़ा = uts);
+   सामान पर biq:{q,why} = उसके बाद XYZ जैसे दूसरे नाम से बिका → स्टॉक से घटे (निशान bq_, एक बार) */
+async function inq(it,q,bill,pk,R,tz,A,cut){if(!own()||!(q>0)&&!cut)return;const nm=typeof biller==="function"?biller():"",ts=Date.now();
+  const mark=(cut?"bq_":"in_")+pk+"_"+it.id;try{const g=await S.db.collection("openings").doc(mark).get();if(g.exists){R.same++;return}}catch(e){return}
   const cur=(S.pstock||{})[it.id];let base=cur&&isFinite(+cur.qty)?+cur.qty:0;
   if(!cur){try{const o=await S.db.collection("openings").where("itemId","==",it.id).get();for(const d of o.docs){const v=d.data()||{};if(v.kind==="count"&&!v.done){base+=+v.qty||0;await d.ref.update({done:true,doneTs:ts,auto:true})}}}catch(e){}}
   const nq=Math.round((base+q)*1000)/1000;
   await S.db.collection("openings").doc(mark).set({kind:"in",itemId:it.id,pack:pk,bill:bill||"",add:q,before:base,ts,done:true});
-  await S.db.collection("pstock").doc(it.id).set({qty:nq,ts,by:S.uid||"",byName:nm,last:"🧾 खरीद-बिल का माल"},{merge:true});
-  S.db.collection("stockLog").doc("i"+ts.toString(36)+it.id.slice(-4)).set({itemId:it.id,d:q,why:"🧾 माल आया"+(bill?" · बिल "+bill:"")+" ("+pk+") · पहले "+base,ts,date:today(),by:S.uid||"",byName:nm}).catch(()=>{});
-  S.pstock=S.pstock||{};S.pstock[it.id]={...(cur||{}),qty:nq,ts};R.inq=(R.inq||0)+1
+  await S.db.collection("pstock").doc(it.id).set({qty:nq,ts,by:S.uid||"",byName:nm,last:cut?"🅧 दूसरे नाम से बिका":"🧾 खरीद-बिल का माल"},{merge:true});
+  S.db.collection("stockLog").doc((cut?"q":"i")+ts.toString(36)+it.id.slice(-4)).set({itemId:it.id,d:q,why:cut?"🅧 "+cut.why+" ("+pk+") · पहले "+base:"🧾 माल आया"+(bill?" · बिल "+bill:A&&A.no?" · 177 बिल "+A.no:"")+" ("+pk+") · पहले "+base,ts:A&&+A.ts||ts,date:A&&A.date||today(),...(A?{uts:ts}:{}),by:S.uid||"",byName:nm}).catch(()=>{});
+  S.pstock=S.pstock||{};S.pstock[it.id]={...(cur||{}),qty:nq,ts};if(cut)return;R.inq=(R.inq||0)+1
   /* 🔐 16-12 (विक्रम जी): खेप में tzIn ("gd"/"dr") = तिजोरी में उसी दिन "📦 माल आया" (पीस में) — अगली अंधी गिनती का "होना चाहिए" सही रहे; id पक्का = दोहराव नहीं */
   if(tz==="gd"||tz==="dr"){const d=typeof today==="function"?today():"";if(d){const id="pk_"+String(pk).replace(/[^\w-]/g,"_")+"_"+it.id,e={k:"buy",loc:tz,ts,by:S.uid||"",bn:"📦 खेप "+pk,c:{[it.id]:q},note:bill?"बिल "+bill:""};
     try{await S.db.doc("days/"+d+"/meta/tobx").set({ev:{[id]:e}},{merge:true});R.tz=(R.tz||0)+1;if(window.STZ&&STZ.day){const D=STZ.day(d);D.ev[id]=e;STZ.redraw&&STZ.redraw()}}catch(e2){}}}}
-async function one(x,pk,R){
+async function one(x,pk,R,A){
   if(!x||!x.id||!x.name){R.bad++;return}
   const name=window.SE&&SE.capNm?SE.capNm(x.name):String(x.name).toUpperCase();
   const ex=match(x),ts=Date.now();
@@ -81,7 +83,7 @@ async function one(x,pk,R){
     if(Object.keys(p).length){await S.db.collection("items").doc(ex.id).set(p,{merge:true});
       for(const k of PRICE)if(k in p&&typeof logPrice==="function")logPrice(ex.id,k,ex[k]||0,p[k]);
       Object.assign(ex,p);R.fill++}else R.same++;x._id=ex.id}
-  if(+x.inq>0){const it2=item(x._id)||ex;if(it2)await inq(it2,+x.inq,x.bill||"",pk,R,x.tzIn)}
+  if(+x.inq>0){const it2=item(x._id)||ex;if(it2){await inq(it2,+x.inq,x.bill||"",pk,R,x.tzIn,A);if(x.biq&&+x.biq.q>0)await inq(it2,-x.biq.q,"",pk,R,"",A,x.biq)}}
   /* ✏️ भाव/रैक बदलना (22-11): {upd:{sale:{from:[249,280],to:255}}} — अभी का मान from हो तभी (applyUpd, priceLog में)। खेप Pages से आती है, इसलिए ऐप का बंडल पुराना हो तब भी पहुँचे */
   if(ex&&x.upd&&typeof x.upd==="object"&&typeof applyUpd==="function"){try{const n=await applyUpd({_upd:{items:{[ex.id]:x.upd}}});if(n)R.upd=(R.upd||0)+n}catch(e){}}
   /* गिनती → सिर्फ़ ओपनिंग गिनती (स्टॉक नहीं) */
@@ -181,9 +183,11 @@ SPK.apply=async function(force){
       /* पहले पीस वाले, फिर पैकेट (packOf को पीस मिल जाए) */
       /* 03-12: जिस सामान से बारकोड हटाना है (upd.barcode) वह सबसे पहले — वरना दूसरे सामान पर वही बारकोड जोड़ते समय "पहले से किसी और का" मानकर छूट जाता था (सरप्राइज़ एग: जार से हटा, एक पीस पर लगा ही नहीं) */
       const L=[...pk.items].sort((a,b)=>((a.upd&&a.upd.barcode)?0:1)-((b.upd&&b.upd.barcode)?0:1)||(a.packOf?1:0)-(b.packOf?1:0));
-      for(const x of L)try{await one(x,P.id,R)}catch(e){R.bad++}
+      for(const x of L)try{await one(x,P.id,R,pk.aaya||null)}catch(e){R.bad++}
       /* 22-11: किसी सामान में गलती हो तो खेप "चढ़ गई" मत लिखो — अगली बार फिर आज़माओ (हर कदम दोहराने पर सुरक्षित: नया नहीं बनता, माल/गिनती का निशान) */
       if(R.bad){say("⚠ खेप "+P.id+": "+R.bad+" सामान नहीं चढ़े"+(R.miss?" ("+R.miss.join(", ")+")":"")+" — अगली बार फिर कोशिश");out.packs++;for(const k in R)if(typeof R[k]==="number")out[k]+=R[k];continue}
+      /* 📦 177 से आया बिल: भैरव की ख़रीद में उसी तारीख़ पर (p-177-<बिल>, स्टॉक ऊपर जुड़ चुका → noStock) */
+      if(pk.aaya&&pk.aaya.no&&window.STR&&STR.purchase)try{await STR.purchase({no:pk.aaya.no,docId:"pk_"+P.id,lines:pk.items.filter(x=>+x.inq>0).map(x=>({id:x.id,name:x.name,unit:x.unit,qty:+x.inq,recv:+x.inq}))},pk.aaya)}catch(e){}
       await ref.set({done:{[P.id]:{ts:Date.now(),by:S.uid||"",n:L.length,...R}}},{merge:true});
       out.packs++;for(const k in R)if(typeof R[k]==="number")out[k]+=R[k]}
     out.stock=await SPK.autoStock();try{await SPK.fillExp()}catch(e){}

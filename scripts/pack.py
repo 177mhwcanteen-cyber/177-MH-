@@ -16,7 +16,7 @@ P = os.path.join(R, "web", "p")
 IDX = os.path.join(D, "index.json")
 ORG = (re.search(r'org:\s*"([a-z0-9]+)"', open(os.path.join(R, "web", "config.js"), encoding="utf8").read()) or [None, "mh177"])[1]  # 🏢 संस्था
 KEEP = ["id", "name", "short", "hi", "brand", "size", "alias", "emoji", "cat", "sub", "unit", "code", "barcode", "mrp", "sale", "cost",
-        "perPack", "packOf", "track", "min", "rack", "secret", "ph", "mfr", "fotos", "ctn", "open", "offer", "packMrp", "subtitle", "xloc", "inq", "bill", "upd", "find", "phid", "tag", "mrpOk", "pcRate", "pcWt", "tzIn"]
+        "perPack", "packOf", "track", "min", "rack", "secret", "ph", "mfr", "fotos", "ctn", "open", "offer", "packMrp", "subtitle", "xloc", "inq", "bill", "upd", "find", "phid", "tag", "mrpOk", "pcRate", "pcWt", "tzIn", "biq"]
 CKEEP = ["id", "name", "phone", "care", "email", "web", "addr", "city", "fssai", "gst", "brands", "dist", "note"]
 
 
@@ -183,7 +183,7 @@ def add(path):
     for c in cos:
         c["name"] = cap(c["name"])
         if not re.fullmatch(r"c-[a-z0-9-]{2,40}", c.get("id", "")): sys.exit(f"❌ कंपनी id ग़लत (c-<नाम>): {c}")
-    doc = {"app": "mh177-pack", "org": ORG, "v": 5, "id": pid, "date": src.get("date", ""), "by": src.get("by", ""), "note": src.get("note", ""), "items": out, **({"min": src["min"]} if src.get("min") else {})}
+    doc = {"app": "mh177-pack", "org": ORG, "v": 5, "id": pid, "date": src.get("date", ""), "by": src.get("by", ""), "note": src.get("note", ""), "items": out, **({"min": src["min"]} if src.get("min") else {}), **({"aaya": src["aaya"]} if src.get("aaya") else {})}
     if cos: doc["companies"] = cos
     txt = json.dumps(doc, ensure_ascii=False, indent=1)
     open(os.path.join(D, pid + ".json"), "w", encoding="utf8").write(txt + "\n")

@@ -145,6 +145,14 @@ async def main():
         assert tzv == ["buy", "gd", 7, "बिल KTC-T"], tzv
         r6 = await pg.evaluate("SPK.apply(true)"); assert r6.get("tz") == 0, ("तिजोरी में दोबारा नहीं", r6)
         assert await pg.evaluate("S.pstock['g-test-pc'].qty") == q0 + 24
+        # 📅 02-01-2027: aaya = जिस तारीख़ को माल गया उसी में एंट्री + ख़रीद; biq = उसके बाद दूसरे नाम से बिका → घटे; दोबारा नहीं
+        json.dump({"app": "mh177-pack", "org": "mh177", "v": 5, "id": "S-TEST-05", "aaya": {"no": "L31-97", "date": "2026-12-31", "ts": 1798710206307}, "items": [{"id": "g-test-pc", "name": "X", "inq": 5, "biq": {"q": 2, "why": "XYZ में बिका"}}]},
+                  open(os.path.join(WWW, "data/items/S-TEST-05.json"), "w"), ensure_ascii=False)
+        json.dump({"app": "mh177-packs", "v": 5, "packs": [{"id": f"S-TEST-0{k}", "n": 1, "sha": f"x{k}"} for k in range(1, 6)]}, open(os.path.join(WWW, "data/items/index.json"), "w"))
+        r7 = await pg.evaluate("SPK.apply()"); assert r7["inq"] == 1 and r7["bad"] == 0, r7
+        v7 = await pg.evaluate("(()=>{const m=window.__MOCK__,L=Object.values(m.stockLog||{}).filter(x=>String(x.why).includes('S-TEST-05')),p=(m.purchases||{})['p-177-L31-97'];return {q:S.pstock['g-test-pc'].qty,L:L.map(x=>[x.d,x.date,x.ts]).sort((a,b)=>a[0]-b[0]),p:p&&[p.date,p.noStock,p.lines.length,p.lines[0].qty]}})()")
+        assert v7 == {"q": q0 + 27, "L": [[-2, "2026-12-31", 1798710206307], [5, "2026-12-31", 1798710206307]], "p": ["2026-12-31", True, 1, 5]}, v7
+        await pg.evaluate("SPK.apply(true)"); assert await pg.evaluate("S.pstock['g-test-pc'].qty") == q0 + 27
         bcs = await pg.evaluate("item('g-test-pc').barcode")
         assert bcs.split(",")[-1] == "8906079599991" and bcs.startswith("2"), bcs
         assert await pg.evaluate("findByCode('8906079599991').id") == "g-test-pc"
