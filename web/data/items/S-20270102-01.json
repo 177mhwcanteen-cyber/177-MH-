@@ -1,0 +1,53 @@
+{
+ "app": "mh177-pack",
+ "org": "mh177",
+ "v": 5,
+ "id": "S-20270102-01",
+ "date": "2027-01-02",
+ "by": "विक्रम जी",
+ "note": "खुले पैक नमकीन 200 ग्राम — 3 तरह",
+ "items": [
+  {
+   "id": "g-mix-namkeen-200g",
+   "name": "MIX NAMKEEN 200G",
+   "short": "MIX NAMKEEN 200G",
+   "hi": "मिक्स नमकीन 200 ग्राम",
+   "size": "200g",
+   "alias": "mixture namkeen namkin mix मिक्सचर नमकीन",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "sale": 50,
+   "track": true,
+   "ph": "05b8fdac"
+  },
+  {
+   "id": "g-gathiya-mota-200g",
+   "name": "GATHIYA MOTA 200G",
+   "short": "GATHIYA MOTA 200G",
+   "hi": "मोटा गाठिया 200 ग्राम",
+   "size": "200g",
+   "alias": "gathiya ganthiya mota sev namkeen namkin गांठिया नमकीन मोटी सेव",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "sale": 50,
+   "track": true,
+   "ph": "a380ff04"
+  },
+  {
+   "id": "g-gathiya-patla-200g",
+   "name": "GATHIYA PATLA 200G",
+   "short": "GATHIYA PATLA 200G",
+   "hi": "पतला गाठिया 200 ग्राम",
+   "size": "200g",
+   "alias": "gathiya ganthiya patla sev ajwain namkeen namkin गांठिया नमकीन सेव",
+   "cat": "kirana",
+   "sub": "namkeen",
+   "unit": "pc",
+   "sale": 50,
+   "track": true,
+   "ph": "c26140c7"
+  }
+ ]
+}
