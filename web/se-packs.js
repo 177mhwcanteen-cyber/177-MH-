@@ -57,6 +57,17 @@ async function inq(it,q,bill,pk,R,tz,A,cut){if(!own()||!(q>0)&&!cut)return;const
   /* 🔐 16-12 (विक्रम जी): खेप में tzIn ("gd"/"dr") = तिजोरी में उसी दिन "📦 माल आया" (पीस में) — अगली अंधी गिनती का "होना चाहिए" सही रहे; id पक्का = दोहराव नहीं */
   if(tz==="gd"||tz==="dr"){const d=typeof today==="function"?today():"";if(d){const id="pk_"+String(pk).replace(/[^\w-]/g,"_")+"_"+it.id,e={k:"buy",loc:tz,ts,by:S.uid||"",bn:"📦 खेप "+pk,c:{[it.id]:q},note:bill?"बिल "+bill:""};
     try{await S.db.doc("days/"+d+"/meta/tobx").set({ev:{[id]:e}},{merge:true});R.tz=(R.tz||0)+1;if(window.STZ&&STZ.day){const D=STZ.day(d);D.ev[id]=e;STZ.redraw&&STZ.redraw()}}catch(e2){}}}}
+/* 🔗 02-01-2027 (विक्रम जी की हाँ): एक सामान दो नाम से बना हो → खेप में असली सामान पर jodo:["दोहरा id"] — दोहरे का पूरा स्टॉक (माइनस भी) असली में, दोहरा 0।
+   छिपाना और बारकोड उसी खेप में upd से। पुराने बिल/बिक्री वैसी ही, कुछ नहीं मिटता; निशान jd_ = एक ही बार */
+async function jodo(it,ids,pk){if(!own()||!it)return;const nm=typeof biller==="function"?biller():"";
+  for(const d of ids){if(!d||d===it.id)continue;const mk=S.db.collection("openings").doc("jd_"+pk+"_"+d);if((await mk.get()).exists)continue;
+    const g=await S.db.collection("pstock").doc(d).get(),q=Math.round((g.exists&&+(g.data()||{}).qty||0)*1000)/1000,ts=Date.now(),w=S.db.batch(),dn=(item(d)||{}).name||d;
+    w.set(mk,{kind:"jodo",itemId:it.id,from:d,pack:pk,add:q,ts,done:true});
+    if(q){const P=(id,v,why)=>{w.set(S.db.collection("pstock").doc(id),{qty:SE.inc(v),ts,by:S.uid||"",byName:nm,last:"🔗 दोहरा नाम एक किया"},{merge:true});
+        w.set(S.db.collection("stockLog").doc("j_"+pk.replace(/[^\w-]/g,"_")+"_"+id+"_"+d),{itemId:id,d:v,why,ts,date:today(),by:S.uid||"",byName:nm})};
+      P(it.id,q,"🔗 "+dn+" का स्टॉक यहाँ जुड़ा ("+pk+")");P(d,-q,"🔗 स्टॉक "+it.name+" में गया ("+pk+")")}
+    await w.commit();
+    if(q){S.pstock=S.pstock||{};const m=S.pstock[it.id],o=S.pstock[d];if(!m||+m.ts!==ts)S.pstock[it.id]={...(m||{}),qty:Math.round(((m&&+m.qty||0)+q)*1000)/1000,ts};if(!o||+o.ts!==ts)S.pstock[d]={...(o||{}),qty:0,ts}}}}
 async function one(x,pk,R,A){
   if(!x||!x.id||!x.name){R.bad++;return}
   const name=window.SE&&SE.capNm?SE.capNm(x.name):String(x.name).toUpperCase();
@@ -84,6 +95,7 @@ async function one(x,pk,R,A){
       for(const k of PRICE)if(k in p&&typeof logPrice==="function")logPrice(ex.id,k,ex[k]||0,p[k]);
       Object.assign(ex,p);R.fill++}else R.same++;x._id=ex.id}
   if(+x.inq>0){const it2=item(x._id)||ex;if(it2){await inq(it2,+x.inq,x.bill||"",pk,R,x.tzIn,A);if(x.biq&&+x.biq.q>0)await inq(it2,-x.biq.q,"",pk,R,"",A,x.biq)}}
+  if(Array.isArray(x.jodo)&&ex)await jodo(ex,x.jodo,pk);
   /* ✏️ भाव/रैक बदलना (22-11): {upd:{sale:{from:[249,280],to:255}}} — अभी का मान from हो तभी (applyUpd, priceLog में)। खेप Pages से आती है, इसलिए ऐप का बंडल पुराना हो तब भी पहुँचे */
   if(ex&&x.upd&&typeof x.upd==="object"&&typeof applyUpd==="function"){try{const n=await applyUpd({_upd:{items:{[ex.id]:x.upd}}});if(n)R.upd=(R.upd||0)+n}catch(e){}}
   /* गिनती → सिर्फ़ ओपनिंग गिनती (स्टॉक नहीं) */

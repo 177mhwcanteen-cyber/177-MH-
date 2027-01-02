@@ -153,6 +153,15 @@ async def main():
         v7 = await pg.evaluate("(()=>{const m=window.__MOCK__,L=Object.values(m.stockLog||{}).filter(x=>String(x.why).includes('S-TEST-05')),p=(m.purchases||{})['p-177-L31-97'];return {q:S.pstock['g-test-pc'].qty,L:L.map(x=>[x.d,x.date,x.ts]).sort((a,b)=>a[0]-b[0]),p:p&&[p.date,p.noStock,p.lines.length,p.lines[0].qty]}})()")
         assert v7 == {"q": q0 + 27, "L": [[-2, "2026-12-31", 1798710206307], [5, "2026-12-31", 1798710206307]], "p": ["2026-12-31", True, 1, 5]}, v7
         await pg.evaluate("SPK.apply(true)"); assert await pg.evaluate("S.pstock['g-test-pc'].qty") == q0 + 27
+        # 🔗 jodo: दोहरे नाम का माइनस स्टॉक असली में, दोहरा 0 + छिपा, बारकोड असली पर; दोबारा नहीं
+        await pg.evaluate("(async()=>{const a={name:'JD MAIN',cat:'kirana',unit:'pc',sale:20,barcode:'8906079588881',active:true},b={name:'JD DUP',cat:'kirana',unit:'pc',sale:20,barcode:'3906079588881',active:true};for(const [i,d,q] of [['jdm',a,12],['jdd',b,-18]]){await S.db.collection('items').doc(i).set(d);if(!item(i))S.items.push({id:i,...d});await S.db.collection('pstock').doc(i).set({qty:q,ts:1});S.pstock[i]={qty:q,ts:1}}})()")
+        json.dump({"app": "mh177-pack", "org": "mh177", "v": 5, "id": "S-TEST-06", "items": [{"id": "jdm", "name": "JD MAIN", "jodo": ["jdd"], "upd": {"barcode": {"from": ["8906079588881"], "to": "8906079588881,3906079588881"}}}, {"id": "jdd", "name": "JD DUP", "upd": {"active": {"from": [True], "to": False}, "barcode": {"rm": "3906079588881"}}}]},
+                  open(os.path.join(WWW, "data/items/S-TEST-06.json"), "w"), ensure_ascii=False)
+        json.dump({"app": "mh177-packs", "v": 5, "packs": [{"id": f"S-TEST-0{k}", "n": 1, "sha": f"x{k}"} for k in range(1, 7)]}, open(os.path.join(WWW, "data/items/index.json"), "w"))
+        r8 = await pg.evaluate("SPK.apply()"); assert r8["bad"] == 0, r8
+        J = "(()=>{const m=window.__MOCK__.pstock;return [m.jdm.qty,m.jdd.qty,S.pstock.jdm.qty,S.pstock.jdd.qty,item('jdd').active,findByCode('3906079588881').id,findByCode('8906079588881').id]})()"
+        v8 = await pg.evaluate(J); assert v8 == [-6, 0, -6, 0, False, "jdm", "jdm"], v8
+        await pg.evaluate("SPK.apply(true)"); assert await pg.evaluate(J) == v8, "दोबारा न जुड़े"
         bcs = await pg.evaluate("item('g-test-pc').barcode")
         assert bcs.split(",")[-1] == "8906079599991" and bcs.startswith("2"), bcs
         assert await pg.evaluate("findByCode('8906079599991').id") == "g-test-pc"
