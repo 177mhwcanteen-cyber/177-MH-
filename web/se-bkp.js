@@ -59,7 +59,7 @@ SBK.code=function(){const o=OB();return (typeof S!=="undefined"&&S.obErr)||(o.fi
 SBK.barHTML=function(n){const r=SBK.reason(SBK.code()),off=navigator.onLine===false;
   /* 17-12 (विक्रम जी: "इसका क्या जवाब देना, कुछ पता नहीं"): एक साफ़ लाइन — बिल सुरक्षित, कुछ नहीं करना; लंबा "क्या करें" सिर्फ़ जब कारण नेट नहीं */
   const netish=off||r.k==="net"||r.k==="wait";
-  return `<div class="nbk-t">⏳ ${n} बिल फ़ोन में सुरक्षित — ${netish?"नेट ठीक होते ही अपने-आप जाएँगे। बिलिंग चालू रखें, कुछ नहीं करना।":E(r.t)}</div>
+  return `<div class="nbk-t">⏳ ${n} बिल फ़ोन में सुरक्षित — ${netish?(SBK.hs.st==="try"?"ऐप ख़ुद दोबारा जोड़ रहा है…":SBK.hs.st==="still"?"नेट है, सर्वर से नहीं जुड़ा; ऐप ख़ुद कोशिश कर रहा है।":"नेट ठीक होते ही अपने-आप जाएँगे।")+" बिलिंग चालू रखें, कुछ नहीं करना।":E(r.t)}</div>
     ${!netish&&r.do?`<div class="nbk-do">👉 ${E(r.do)}</div>`:""}
     <div class="nbk-b nbk-1"><button type="button" data-sbk="send">🔁 अभी भेजें</button><button type="button" data-sbk="net">📶 नेट जोड़ें</button>${own()?`<button type="button" data-sbk="save">💾 बैकअप</button>`:`<button type="button" data-sbk="wa">📤 मालिक को</button>`}</div>
     ${SBK.st.at?`<div class="nbk-s">🔐 ताले वाला बैकअप: ${E(SBK.st.n)} बिल · ${E(ago(SBK.st.at))}${SBK.st.where?" · "+E(SBK.st.where):""}</div>`:""}`};
@@ -86,6 +86,30 @@ SBK.netHelp=function(){const sh=document.getElementById("sheet");if(!sh)return;
     ${has("openSettings")?`<button class="big" data-sbk="set-net">📶 नेट की सेटिंग खोलें</button><button class="big ghost" data-sbk="set-air">✈ एरोप्लेन मोड की सेटिंग</button>`:""}
     <button class="big ghost" data-close>ठीक है</button></div></div>`;
   sh.onclick=e=>{if(e.target.matches("[data-close]")||e.target.closest("[data-close]")){if(typeof closeSheet==="function")closeSheet()}}};
+
+/* ---------------- 2b) 🩹 अपने-आप जोड़ना (02-01-2027) ----------------
+   01-01 को भैरव के फ़ोन में 24 बिल 3 घंटे 20 मिनट रुके रहे: कतार हर 45 से. कोशिश करती थी, पर उसी पुराने कनेक्शन पर; "📶 नेट जोड़ें" किसी को हाथ से दबाना पड़ता था।
+   अब सबसे पुराना रुका बिल 3 मिनट से ज़्यादा पुराना हो तो ऐप ख़ुद देखे: Google तक नेट जा रहा है? हाँ → Firestore का कनेक्शन बंद करके नया, फिर बिल भेजो।
+   बिलिंग नहीं रुकती, ऐप दोबारा नहीं खुलता, कुछ नहीं मिटता। पहले 3, फिर 5, फिर हर 10 मिनट। नतीजा se_heal में (हिसाब-रिपो "📱 फ़ोनों का हाल") — असली कारण पक्का दिखे:
+   ok = नेट था, कनेक्शन अटका था, जुड़ गया · still = नेट था पर अब भी नहीं गए · nonet = फ़ोन में नेट ही नहीं। ब्योरा docs/रुके-बिल-अपने-आप-प्रॉम्प्ट-02-01.txt */
+SBK.HEAL={min:180000,gap:[0,300000,600000],probe:"https://firestore.googleapis.com/"};
+SBK.hs={n:0,at:0,st:""};
+SBK.probe=async function(){if(navigator.onLine===false)return false;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{await fetch(SBK.HEAL.probe+"?t="+Date.now(),{mode:"no-cors",cache:"no-store",signal:c.signal});return true}finally{clearTimeout(t)}}catch(e){return false}};
+SBK.healLog=(st,from,left)=>{try{const L=JSON.parse(LS("se_heal")||"[]"),z=L[L.length-1],r={ts:Date.now(),st,n:from,left,c:SBK.code()};
+  /* एक ही रुकावट = एक पंक्ति (पहली बार का समय रहे, हाल नया) */if(z&&!z.end&&Date.now()-z.ts<864e5){z.st=st;z.left=left;z.n=Math.max(z.n,from);z.c=r.c||z.c;if(!left)z.end=Date.now()}else{if(!left)r.end=r.ts;L.push(r)}LS("se_heal",JSON.stringify(L.slice(-12)))}catch(e){}};
+SBK.heal=async function(){if(SBK._hl||typeof S==="undefined"||S.demo||!S.db)return "";const H=SBK.HEAL,now=Date.now(),o=OB();
+  if(!o.length){if(SBK.hs.n){SBK.healLog(SBK.hs.st==="nonet"?"nonet":"ok",0,0);SBK.hs={n:0,at:0,st:""}}return ""}
+  const k=SBK.reason(SBK.code()).k;if(k==="quota"||k==="rule")return "";/* वहाँ दोबारा जोड़ने से कुछ नहीं होता */
+  const old=Math.min(...o.map(x=>+(x.bill&&x.bill.ts)||now));if(now-old<H.min||now-SBK.hs.at<H.gap[Math.min(SBK.hs.n,H.gap.length-1)])return "";
+  SBK._hl=1;SBK.hs.at=now;SBK.hs.n++;const n0=o.length;let st="nonet";
+  try{if(await SBK.probe()){SBK.hs.st="try";try{netbar()}catch(e){}
+      if(S.db.disableNetwork){try{await S.db.disableNetwork();await new Promise(r=>setTimeout(r,700))}catch(e){}finally{try{await S.db.enableNetwork()}catch(e){}}}
+      const F=S._inflight||{};for(const x of Object.keys(F))if(Date.now()-F[x]>60000)delete F[x];
+      try{await Promise.race([flushOutbox(),new Promise(r=>setTimeout(r,25000))])}catch(e){}
+      st=OB().length<n0?"ok":"still"}
+  }finally{SBK._hl=0}
+  SBK.hs.st=st;SBK.healLog(st,n0,OB().length);if(!OB().length)SBK.hs={n:0,at:0,st:""};try{netbar()}catch(e){}return st};
+setInterval(()=>{try{SBK.heal()}catch(e){}},30000);
 
 /* ---------------- 3) 🔐 ताला ---------------- */
 SBK.keys=function(){const L=[];const h=CFG().bkp;if(h&&h.pub)L.push({to:"hisab",kid:h.kid||"h",pub:h.pub});

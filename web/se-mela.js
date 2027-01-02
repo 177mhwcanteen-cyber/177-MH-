@@ -14,6 +14,11 @@ const tkOn=()=>cfg().melaKot!==false;
 const say=(m,t)=>{try{toast(m,t)}catch(e){}};
 const cfg=()=>S.settings||{},at=()=>String(+cfg().melaAt||1),own=()=>!!(S.isOwner||S.demo);
 const R=n=>"₹"+(Math.round((+n||0)*100)/100).toLocaleString("en-IN");
+/* 02-01-2027 (विक्रम जी: "मेला ख़त्म, सब सामान्य कर दो"): यह वाला मेला ख़त्म — हर फ़ोन पर बंद, मालिक का फ़ोन खुलते ही सर्वर पर भी बंद।
+   अगला मेला ☰ → 🎪 मेला → चालू से नए melaAt के साथ — उस पर इसका असर नहीं */
+SML.OVER={at:1798633371469,end:1798818715780};
+SML.norm=function(){const c=cfg();if(!c.melaOn||+c.melaAt!==SML.OVER.at)return false;const p={melaOn:false,melaEnd:SML.OVER.end};S.settings={...c,...p};
+  if(own()&&!S.demo&&S.db&&!SML._nw){SML._nw=1;try{Promise.resolve(S.db.doc("settings/main").set(p,{merge:true})).catch(()=>{SML._nw=0})}catch(e){SML._nw=0}}return true};
 SML.live=()=>!!cfg().melaOn&&SML.items().length>0;/* आइटम न हों तो मोड नहीं — ख़ाली स्क्रीन कभी नहीं */
 SML.shop=()=>LS.get("se_mela_shop")===at();
 SML.on=()=>SML.live()&&!SML.shop();
@@ -21,7 +26,7 @@ SML.items=()=>SML.sort((S.items||[]).filter(i=>i.cat==="mela"&&i.active!==false&
 SML.sort=L=>{const o=i=>{const k=SML.ORD.indexOf(i.id);return k<0?99:k};return L.slice().sort((a,b)=>o(a)-o(b))};
 /* हर बिलिंग-चित्र से पहले (renderBill): मोड लगाओ */
 let was=null,tk=0;
-SML.tick=function(){let on=false;try{on=SML.on()}catch(e){}
+SML.tick=function(){let on=false;try{SML.norm();on=SML.on()}catch(e){}
   document.documentElement.classList.toggle("mela-on",on);
   if(on){S.cat="mela";S.sub="all";S.flt="";S.rateMode=false;S.lblMode=false;S.toolsOpen=false;S.view=S.view==="list"?"grid":S.view;
     if(S.q){S.q="";const q=$("#q");if(q)q.value=""}
@@ -43,15 +48,15 @@ SML.start=function(){if(!own())return;if(!SML.items().length){say("मेले 
   LS.set("se_mela_shop",null);S.tab="bill";save({melaOn:true,melaAt:Date.now()});say("🎪 मेला चालू — सभी फ़ोनों पर सिर्फ़ मेले के आइटम",3500)};
 SML.stop=function(){if(!own())return;save({melaOn:false,melaEnd:Date.now()});say("🏪 मेला बंद — पूरी दुकान वापस",3000)};
 /* 📊 melaAt से अब तक (रात 12 के बाद भी); साथी को सिर्फ़ अपने बिल */
-SML.calc=function(bills){const r={amt:0,cash:0,upi:0,other:0,n:0,by:{}},T0=+cfg().melaAt||0,me=S.uid,seen=new Set();
-  (bills||[]).forEach(b=>{if(!b||b.cancelled||seen.has(b.no)||(+b.ts||0)<T0||(!own()&&b.by!==me))return;seen.add(b.no);
+SML.calc=function(bills){const r={amt:0,cash:0,upi:0,other:0,n:0,by:{}},T0=+cfg().melaAt||0,T1=cfg().melaOn?Infinity:+cfg().melaEnd||Infinity,me=S.uid,seen=new Set();
+  (bills||[]).forEach(b=>{if(!b||b.cancelled||seen.has(b.no)||(+b.ts||0)<T0||(+b.ts||0)>T1||(!own()&&b.by!==me))return;seen.add(b.no);
     const L=(b.lines||[]).filter(l=>{const i=item(l.id);return i?i.cat==="mela":/^m(27)?-/.test(l.id)});if(!L.length)return;
     const a=L.reduce((x,l)=>x+(+l.amt||0),0),all=(b.lines||[]).reduce((x,l)=>x+(+l.amt||0),0)||1,k=a/all,net=a-(+b.disc||0)*k,p=b.pay||{};
     r.n++;r.amt+=net;const c=(+p.cash||0)*k,u=(+p.upi||0)*k;r.cash+=c;r.upi+=u;r.other+=net-c-u;
     L.forEach(l=>{const o=r.by[l.id]||(r.by[l.id]={q:0,a:0,n:l.name});o.q+=+l.qty||0;o.a+=+l.amt||0})});return r};
 SML.bills=async function(){let L=(S.billsDate===today()?S.dayBills||[]:[]).slice();const T0=+cfg().melaAt||0;if(S.demo||!S.db||!T0)return L;
   const iso=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")},D=[];
-  for(let t=T0,k=0;k<4;t+=864e5,k++){const d=iso(t);if(d>today())break;if(d!==today()||S.billsDate!==today())D.push(d)}
+  for(let t=T0,k=0;k<4;t+=864e5,k++){const d=iso(t);if(d>today()||(!cfg().melaOn&&+cfg().melaEnd&&d>iso(+cfg().melaEnd)))break;if(d!==today()||S.billsDate!==today())D.push(d)}
   for(const d of D)try{let q=S.db.collection("days/"+d+"/bills");if(!own())q=q.where("by","==",S.uid||"");(await q.get()).docs.forEach(x=>L.push(x.data()))}catch(e){L._miss=1}return L};
 SML.repHTML=function(r,miss){const rows=Object.entries(r.by).sort((a,b)=>b[1].a-a[1].a).map(([id,o])=>{const i=item(id)||{};return `<tr><td>${H(i.hi||o.n)}</td><td>${Math.round(o.q*100)/100}</td><td>${R(o.a)}</td></tr>`}).join("");
   return `<div class="ml-tot"><div><small>${own()?"मेले की बिक्री":"मेरी मेला-बिक्री"}</small><b>${R(r.amt)}</b></div><div><small>बिल</small><b>${r.n}</b></div><div><small>नकद</small><b>${R(r.cash)}</b></div><div><small>UPI</small><b>${R(r.upi)}</b></div></div>
@@ -62,10 +67,11 @@ SML.open=function(only){const sh=$("#sheet"),o=own()&&!only,on=!!cfg().melaOn,L=
   ${o?`<button type="button" class="big ${on?"ghost":""}" data-ml="${on?"stop":"start"}">${on?"⏹ मेला बंद करें — पूरी दुकान वापस":"🎪 मेला चालू करें"}</button>
   <p class="note" style="margin:6px 0">${on?"बंद करते ही सभी फ़ोनों पर पूरी दुकान लौट आएगी।":"चालू करते ही सभी फ़ोनों पर सिर्फ़ ये आइटम दिखेंगे। जिस फ़ोन पर दुकान भी बेचनी हो, वहाँ 🏪 दुकान दबाएँ।"}</p>
   <div class="ml-kt"><button type="button" class="chip" data-ml="kot" role="switch" aria-checked="${tkOn()}">🎟️ हर आइटम का अलग टोकन: ${tkOn()?"चालू":"बंद"}</button><button type="button" class="chip" data-ml="namuna">🖨️ नमूना छापें</button></div>`:""}
-  ${on?`<div id="mlRep"><p class="note">हिसाब ला रहे हैं…</p></div>`:""}
+  ${on?`<div id="mlRep"><p class="note">हिसाब ला रहे हैं…</p></div>`:+cfg().melaAt&&+cfg().melaEnd&&o?`<div id="mlRep"><button type="button" class="chip" data-ml="last" style="min-height:38px;margin-top:8px">📊 पिछले मेले का हिसाब</button></div>`:""}
   ${o?`<h4 class="ml-h">मेले के रेट (${L.length})</h4><table class="ml-t"><tbody>${L.map(i=>`<tr><td>${H(i.hi||i.name)}</td><td>${R(i.sale)}</td></tr>`).join("")}</tbody></table>`:""}</div></div>`;
   sh.onclick=e=>{if(e.target.matches("[data-close]"))closeSheet()};
-  if(on)SML.bills().then(b=>{const x=$("#mlRep");if(x)x.innerHTML=SML.repHTML(SML.calc(b),b._miss)})};
+  if(on)SML.showRep()};
+SML.showRep=()=>SML.bills().then(b=>{const x=$("#mlRep");if(x)x.innerHTML=SML.repHTML(SML.calc(b),b._miss)});
 /* ================= 🎟️ हर आइटम का अलग टोकन (30-12 शाम) — docs/मेला-अलग-टोकन-प्रॉम्प्ट-30-12.txt ================= */
 SML.isMl=l=>{if(!l)return false;const i=typeof item==="function"?item(l.id):null;return i?i.cat==="mela":/^m(27)?-/.test(String(l.id||""))};
 SML.tokList=function(b){if(!b||!b.tok||!window.SFF)return [];const M=new Map();(b.lines||[]).forEach(l=>{if(!SML.isMl(l)||!SFF.isKot(l)||!(+l.qty>0))return;const o=M.get(l.id);if(o)o.qty+=+l.qty;else M.set(l.id,{id:l.id,name:l.realName||l.name,l,qty:+l.qty})});
@@ -105,6 +111,7 @@ document.addEventListener("click",e=>{const b=e.target instanceof Element&&e.tar
   else if(k==="shop"){LS.set("se_mela_shop",at());renderBill();say("🏪 इस फ़ोन पर पूरी दुकान — मेला बाकी फ़ोनों पर चालू है",3500)}
   else if(k==="back"){LS.set("se_mela_shop",null);renderBill()}
   else if(k==="kot"&&own()){save({melaKot:!tkOn()});SML.open()}
+  else if(k==="last"){b.disabled=true;b.textContent="हिसाब ला रहे हैं…";SML.showRep()}
   else if(k==="namuna")SML.samplePrint()
   else if(k==="start"||k==="stop"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent=k==="start"?"✓ पक्का? दोबारा दबाएँ — मेला चालू":"✓ पक्का? दोबारा दबाएँ — मेला बंद";return}closeSheet();SML[k]()}});
 const reg=()=>{if(window.SMN&&SMN.ACTS&&!SMN.ACTS.some(a=>a.k==="mela"))SMN.ACTS.push({k:"mela",i:"🎪",t:"मेला",d:"मेला चालू/बंद · मेले के रेट · बिक्री",g:"roz",o:1,run:()=>SML.open(),need:"SML",kw:"mela fair new year मेला"})};

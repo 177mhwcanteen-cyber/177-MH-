@@ -117,6 +117,13 @@ async def main():
         await pg.evaluate("S.isOwner=true;renderBill();SML.open()"); await pg.wait_for_timeout(200); await pg.click("[data-ml=stop]"); await pg.click("[data-ml=stop]"); await pg.wait_for_timeout(400)
         assert await pg.locator("#sbar").is_visible() and await pg.locator("#mlBar").count() == 0 and await pg.locator("#tabs button").count() == n0
         assert await pg.locator('#grid [data-item^="m-"]').count() == 0, "बंद: मेला-आइटम दुकान में नहीं"
+        # 02-01-2027: ख़त्म मेला अपने-आप बंद + मालिक का फ़ोन सर्वर पर भी; हिसाब सिर्फ़ उसी मेले का; नया मेला फिर चले
+        v = await pg.evaluate("""async()=>{const O=SML.OVER;SML._nw=0;S.settings={melaOn:true,melaAt:O.at,melaKot:true};renderBill();await new Promise(r=>setTimeout(r,200));
+          const m=(await S.db.doc('settings/main').get()).data()||{},L=(ts,no)=>({no,ts,by:'own',lines:[{id:'m-burger',name:'B',qty:1,amt:60}],pay:{upi:60}});
+          const c=SML.calc([L(O.at+5,'a'),L(O.end+9e6,'b')]);SML.open();const last=!!document.querySelector('[data-ml=last]');closeSheet();
+          const off=[S.settings.melaOn,SML.on(),m.melaOn,m.melaEnd===O.end,c.n,last];S.isOwner=false;S.settings={melaOn:true,melaAt:O.at};SML.tick();off.push(S.settings.melaOn);S.isOwner=true;
+          SML.start();await new Promise(r=>setTimeout(r,200));off.push(SML.on());SML.stop();return off}""")
+        assert v == [False, False, False, True, 1, True, False, True], v
         assert not errs, errs
         print("✅ मेला-मोड टेस्ट पास")
 

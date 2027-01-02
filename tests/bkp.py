@@ -106,6 +106,22 @@ async def main():
         await pg.route(re.compile(r"^https://raw\.githubusercontent\.com/177mhwcanteen-cyber/177-MH-/claude-data/claude/obk/.*"),gh)
         pl=await pg.evaluate("""async()=>{const d=new Date().toISOString().slice(0,10);await SBK.pull();const a=(await S.db.collection('days/'+d+'/bills').doc('QC1').get()).exists;const n1=SBK.last;await SBK.pull();return {a,n1,seen:Object.keys(JSON.parse(localStorage.getItem('sbk_seen')||'{}'))}}""")
         print(pl,len(hits));assert pl["a"] and pl["n1"]["add"]==1 and pl["seen"]==["mh177-1312-1200-abc.vbe"] and len(hits)==3, (pl,hits)
+        # 7b) 🩹 02-01: अटका कनेक्शन अपने-आप नया (नेट हो तभी), बिल एक ही बार, सीमा वाली गलती पर नहीं
+        h=await pg.evaluate("""async()=>{const d=new Date().toISOString().slice(0,10),C=[];localStorage.removeItem('se_heal');S.obErr='';S._inflight={};saveOutbox([]);SBK.hs={n:0,at:0,st:''};
+          let stuck=true;S.db.disableNetwork=async()=>{C.push('off')};S.db.enableNetwork=async()=>{C.push('on');stuck=false};
+          S.db.runTransaction=async f=>{if(stuck)throw {code:'unavailable',message:'x'};return __rt(f)};
+          const x=__mk('QH1',40);saveOutbox([x]);const r={};r.fresh=await SBK.heal();/* अभी का बिल — छेड़ो मत */
+          x.bill.ts=Date.now()-240000;saveOutbox([x]);const pr=SBK.probe;SBK.probe=async()=>false;r.nonet=await SBK.heal();r.c1=C.length;r.soon=await SBK.heal();
+          SBK.hs.at-=400000;SBK.probe=async()=>true;r.ok=await SBK.heal();r.calls=C.join();r.left=outbox().length;r.doc=(await S.db.collection('days/'+d+'/bills').doc('QH1').get()).exists;r.log=JSON.parse(localStorage.getItem('se_heal'));
+          C.length=0;stuck=true;S.obErr='resource-exhausted';const y=__mk('QH2',5);y.bill.ts=Date.now()-9e5;saveOutbox([y]);r.quota=await SBK.heal();r.qc=C.length;
+          S.obErr='unavailable';SBK.hs={n:0,at:0,st:''};S.db.enableNetwork=async()=>{};r.still=await SBK.heal();r.bar=SBK.barHTML(1);r.kept=outbox().length;
+          saveOutbox([]);S.obErr='';SBK.hs={n:0,at:0,st:''};SBK.probe=pr;S.db.runTransaction=__rt;return r}""")
+        print(h);assert h["fresh"]=="" and h["nonet"]=="nonet" and h["c1"]==0 and h["soon"]=="" and h["ok"]=="ok" and h["calls"]=="off,on" and h["left"]==0 and h["doc"], h
+        assert len(h["log"])==1 and h["log"][0]["st"]=="ok" and h["log"][0].get("end") and h["quota"]=="" and h["qc"]==0 and h["still"]=="still" and h["kept"]==1 and "ख़ुद कोशिश" in h["bar"], h
+        # पट्टी के तीनों बटन बड़े अक्षर पर भी पट्टी के अंदर
+        w=await pg.evaluate("""()=>{const o=S.isOwner;S.isOwner=false;saveOutbox([__mk('QW',5)]);S._inflight={};netbar();const nb=document.getElementById('netbar');nb.querySelectorAll('button').forEach(b=>b.style.fontSize='21px');
+          const R=nb.getBoundingClientRect().right,r=[...nb.querySelectorAll('button')].map(b=>Math.round(R-b.getBoundingClientRect().right));saveOutbox([]);S.isOwner=o;netbar();return r}""")
+        print(w);assert len(w)==3 and min(w)>=0, w
         # 8) 70% पर पीली चेतावनी
         lv=await pg.evaluate("""()=>window.SRD?[SRD.level({r:0,w:0,n:1}),SRD.level({r:0,w:SRD.LIM.w*.72,n:1}),SRD.level({r:0,w:SRD.LIM.w*.85,n:1})]:null""")
         print(lv);assert lv is None or (lv[1]==70 and lv[2]==80), lv
